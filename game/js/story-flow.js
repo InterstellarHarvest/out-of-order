@@ -463,9 +463,12 @@
     shown += ev.paras.length;
     if (surface === 'focus') {
       G.surfaces.appendA(texts);
-      refreshArt();
       after = afterFocusPage;
-      return setPhase('typing');
+      // Typing first, then the art: presented() must see this passage as typing (only what precedes it, and the
+      // beats its typed words have reached), or a beat / until state of this node would flip before its words
+      // (game issue #32: the Focus A key cabinet showed its after-the-lever frame from the first letter).
+      setPhase('typing');
+      return refreshArt();
     }
     texts = texts.filter(function (t) { return t !== ''; });
     var groups = G.surfaces.groupsB(texts);
@@ -492,16 +495,18 @@
     });
   }
   function takeContinue() {
-    if (group && group.next < group.groups.length) {
+    var focusPage = !(group && group.next < group.groups.length);
+    if (!focusPage) {
       var g = group.groups[group.next++];
       G.surfaces.appendB(g.map(function (i) { return group.texts[i]; }));
       after = afterGroup;
     } else {
       G.surfaces.nextPageA();
-      refreshArt();
       after = afterFocusPage;
     }
     setPhase('typing');
+    // After the phase (see present): the next Focus A page's picture, with this passage's beats as typed so far.
+    if (focusPage) refreshArt();
   }
 
   function typingDone() {

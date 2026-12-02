@@ -119,6 +119,8 @@ jobs:
         run: node game/qa/validate_ch02_art.js
       - name: Chapter 3 Pavilion (29-image intake vs approved hashes, narrative fidelity, every route variant from real Chapter 2 endings, items, checks, saves; docs/104)
         run: node game/qa/validate_ch03.js
+      - name: Chapter 4 main-scene redesign (30 approved frames vs the storyboard receipt, legacy art byte-identical, 109-node + beat dispatch, real routes, saves, unchanged narrative and scope; game issue #32, docs/108)
+        run: node game/qa/validate_ch04_redesign.js
       - name: Death controls (restore points, attempt-scoped dice, saves; RETRY / CHECKPOINT rules)
         run: node game/qa/validate_death_controls.js
       - name: Presentation capabilities C1 text-led / C2 voice-led (import, validator, rules, gameplay-unchanged proof, mutants; storyboard docs/137)
@@ -142,6 +144,7 @@ jobs:
             game/qa/ch01_art_results.json
             game/qa/ch02_art_results.json
             game/qa/ch03_results.json
+            game/qa/ch04_redesign_results.json
             game/qa/death_controls_results.json
             game/qa/asset_results.json
           if-no-files-found: ignore

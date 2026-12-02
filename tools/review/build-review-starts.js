@@ -101,7 +101,22 @@ const CH4 = [
   ['ch4-fatal-stall', 'fatal_stall_final_occupancy', true, 'FINAL OCCUPANCY'],
   ['ch4-fatal-boiler', 'fatal_boiler_pressed_and_steamed', true, 'PRESSED AND STEAMED'],
   ['ch4-fatal-lot61', 'fatal_lot61_folded', true, 'FOLDED FOR CONVENIENCE'],
-  ['ch4-fatal-gown', 'fatal_bridal_made_to_measure', true, 'MADE TO MEASURE']
+  ['ch4-fatal-gown', 'fatal_bridal_made_to_measure', true, 'MADE TO MEASURE'],
+  // Game issue #32: the approved 30-frame main-scene redesign, at the moments its node and beat states change.
+  // 'check': a moment one real roll leads to; the save stands on that decision, from a seed whose roll goes there.
+  ['ch4-auctioneer-arrival', 'hotel_auctioneer_arrival', false, 'redesigned lobby, then the preserved door-removal beat'],
+  ['ch4-stall-crane', 'hotel_stall_lot_claimed', false, 'restroom contained, then the crane from "Something shifts overhead."'],
+  ['ch4-valve-flood', 'hotel_valve_flood', 'check', 'restroom flooded (Eddie on the towel basket)'],
+  ['ch4-wheel-return', 'hotel_wheel_return', false, 'restroom active jet until "One turn. A second.", then contained'],
+  ['ch4-key-cabinet', 'hotel_key_master_cabinet', false, 'restroom active jet until the red lever, then contained'],
+  ['ch4-staff-boxes', 'hotel_staff_lavatory_move_boxes', false, 'staff lavatory boxes until "She begins removing boxes.", then SOLD'],
+  ['ch4-staff-permit', 'hotel_staff_lavatory_temporary_use_permit', false, 'staff lavatory SOLD until the clipboard beat, then the permit'],
+  ['ch4-corridor-walk', 'hotel_stall_public_corridor_walk', false, 'redesigned public corridor'],
+  ['ch4-loading-dock', 'hotel_service_arrival', false, 'loading dock with the cake'],
+  ['ch4-ballroom', 'hotel_wedding_arrival', false, 'ballroom with the organizer and florist'],
+  ['ch4-upper-salvage', 'hotel_upper_salvage_arrival', false, 'upper salvage with the clerk'],
+  ['ch4-porter-chair', 'hotel_collection_stairs', false, 'service passage with the porters and the chair'],
+  ['ch4-boiler-relieved', 'hotel_boiler_pressure_relieved', 'check', 'redesigned boiler room, then the preserved relieved beat']
 ];
 const ch4Starts = [];
 // Source playthroughs: the Chapter 3 routes above; each route's first few seeds, entered into Chapter 4.
@@ -125,6 +140,7 @@ for (const [id, target, fatal, note] of CH4) {
     const seeds = seedsOf(name);
     if (!seeds.length) continue;
     const r = search(seeds[0].entry, fatal ? (s) => deadlyInput(s, target) : (s) => s.node === target);
+    // (fatal is true or 'check': both stand on the deciding roll)
     if (!r) continue;
     for (const cand of fatal ? seeds : [seeds[0]]) {
       let s = cand.entry;
@@ -142,8 +158,8 @@ for (const [id, target, fatal, note] of CH4) {
     if (found) { found.entry = seeds.find((x) => x.seed === found.seed).entry; break; }
   }
   if (!found) throw new Error('no review playthrough reaches ' + target);
-  ch4Starts.push({ id, group: 'Chapter 4 moments (real playthroughs)', label: 'CH4 ' + (fatal ? 'FATAL ' + note : target.toUpperCase().replace(/_/g, ' ')),
-    note: 'stands on ' + found.state.node + '; ' + (found.input.choice || found.input.verb + ' ' + found.input.item).toUpperCase() + (fatal ? ' is fatal on this playthrough' : ' leads to ' + target + ' (' + note + ')') + ' · via CH3 ' + found.from.toUpperCase().replace(/_/g, ' '),
+  ch4Starts.push({ id, group: 'Chapter 4 moments (real playthroughs)', label: 'CH4 ' + (fatal === true ? 'FATAL ' + note : target.toUpperCase().replace(/_/g, ' ')),
+    note: 'stands on ' + found.state.node + '; ' + (found.input.choice || found.input.verb + ' ' + found.input.item).toUpperCase() + (fatal === true ? ' is fatal on this playthrough' : (fatal ? ' rolls into ' : ' leads to ') + target + ' (' + note + ')') + ' · via CH3 ' + found.from.toUpperCase().replace(/_/g, ' '),
     next: found.input,
     // The restore point real play records on entering Chapter 4 (docs/96), so CHECKPOINT works from this save as in play.
     seed: found.seed, node: found.state.chapter + ':' + found.state.node,

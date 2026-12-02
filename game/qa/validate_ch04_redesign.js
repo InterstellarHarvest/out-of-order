@@ -1,0 +1,336 @@
+#!/usr/bin/env node
+// Chapter 4 approved main-scene artwork redesign (game issue #32, docs/108). Node only.
+//
+//   1. intake     the 30 approved native frames: byte-identical to the storyboard integration receipt (public
+//                 CYOA-storyboard 2c0ebc4, docs/chapter-04/art-regeneration/completion/; copied here byte for byte as
+//                 docs/108_ch04_storyboard_integration_receipt_20261201.json), git blob, size, decoded 314x206, opaque
+//   2. legacy     every file under art/ at game main f8bb064 is still byte-identical (the integration only adds);
+//                 every superseded game-owned reference stays installed, declared unbound, at its approved bytes
+//   3. registry   the pinned projection registers exactly the receipt's 30 states (24 bound to its 109 nodes, 6 unbound
+//                 bases), status approved (never integrated before a game report), base records unchanged
+//   4. build      the built story binds the 24 states at the receipt's nodes; the 6 unbound bases are not in the build
+//   5. dispatch   every Chapter 4 node of the 16 redesigned scenes, at every beat phase: the effective scene image
+//                 (game-owned beat state, else canonical node state, else the base, as js/story-flow.js applyArt) is
+//                 the receipt's frame, except the designed beat timings and the preserved game-owned states listed
+//                 below; no old base image is ever shown; no actor frame leaks to a node outside its receipt nodes
+//   6. routes     real playthroughs (tools/review, real dice) reach every redesigned moment: settled and pre-beat art
+//   7. unchanged  narrative, items, cast, portraits, Focus A, INSPECT, deaths and the other surfaces' dispatch are
+//                 exactly game main f8bb064's; the playable scope is still Prologue + Chapters 1-4 (no Chapter 5)
+//   8. saves      real saves written by game main f8bb064 migrate into this build and show the expected art
+// Writes game/qa/ch04_redesign_results.json. Exit code 1 on any failure.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const zlib = require('zlib');
+const crypto = require('crypto');
+const ROOT = path.resolve(__dirname, '../..');
+const Rules = require('../js/rules.js');
+const { story, build } = require('../content/story.generated.js');
+
+const results = [];
+function check(group, name, ok, detail) {
+  results.push({ group, name, ok: !!ok });
+  if (!ok) console.error('FAIL [' + group + '] ' + name + (detail === undefined ? '' : ' ' + JSON.stringify(detail).slice(0, 900)));
+}
+const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
+const gitBlob = (b) => crypto.createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex');
+const J = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const hashOf = (o) => sha256(Buffer.from(JSON.stringify(o)));
+
+// Pins. Never edit to make a test pass.
+const STORYBOARD = '2c0ebc4b276398765db4226e50f575c4f4e6c2e4';
+const RECEIPT_FILE = 'docs/108_ch04_storyboard_integration_receipt_20261201.json';
+const RECEIPT_BLOB = 'f65b791aa037d0b4a44192d4dbfa054efbe1a10c'; // its blob at STORYBOARD
+// Game main f8bb064 (before this integration): the narrative and every surface this integration must not touch.
+const MAIN_NARRATIVE = '18c0a12456651d4c5362c7dc391feddc370310d6e906f8e172c67a780d0b9922';
+const MAIN_OTHER_ASSETS = 'a40fb6a91332e6039e1a4dfabb7cde7e658ee1ae9922b03382c2bec594571e15';
+const MAIN_SCENE_STATES = '8238dd62564cfdc9f6d74d8be896ee3eef1197642779da1486d2b43a43c320e5';
+const MAIN_KEPT_ART_STATES = '85da8e02ca4e60ca4d669ef120f310edfef541e98c5970e91a791da9998392b6'; // all but the 3 reconciled scene keys
+
+const R = J(RECEIPT_FILE);
+const C4 = 'chapter-04:';
+const REDESIGNED = [...new Set(R.frames.map((f) => f.scene))];
+const frameOf = (scene, st) => R.frames.find((f) => f.scene === 'grand_bellevue/' + scene && f.stateId === 'redesign_20261201_' + st);
+const P = (scene, st) => frameOf(scene, st).path;
+
+// The designed beat timings (docs/108 section 4): within one node, which approved frame shows before and from the beat.
+// Everywhere else the receipt's node-level frame is the effective image for the whole node.
+const TIMED = [
+  { node: 'hotel_restroom_plumber', beat: 'A violent jet of water erupts', before: P('restroom', 'contained'), from: P('restroom', 'active_jet') },
+  { node: 'hotel_stall_lot_claimed', beat: 'Something shifts overhead.', before: P('restroom', 'contained'), from: P('restroom', 'crane') },
+  { node: 'hotel_wheel_return', beat: 'One turn. A second.', before: P('restroom', 'active_jet'), from: P('restroom', 'contained') },
+  { node: 'hotel_key_master_cabinet', beat: 'Inside is a single large red lever.', before: P('restroom', 'active_jet'), from: P('restroom', 'contained') },
+  { node: 'hotel_staff_lavatory_move_boxes', beat: 'She begins removing boxes.', before: P('staff_lavatory', 'base'), from: P('staff_lavatory', 'sold') },
+  { node: 'hotel_staff_lavatory_temporary_use_permit', beat: 'She places her clipboard on the toilet seat.', before: P('staff_lavatory', 'sold'), from: P('staff_lavatory', 'permit') }
+];
+// Preserved game-owned states (game issue #32 step 4: not newly approved replacement assets; their authored behavior is
+// kept). They are drawn on the OLD backgrounds: an old-background discontinuity reported for targeted native-pixel review
+// (docs/108 section 6), never silently removed.
+const PRESERVED = {
+  'art/scenes/grand_bellevue/lobby/states/lobby_doors_removed.png': 'lobby door removal',
+  'art/scenes/grand_bellevue/lobby/states/lot61_open.png': 'Lot 61 booth open',
+  'art/scenes/grand_bellevue/lobby/states/lot61_packed.png': 'Lot 61 booth packed',
+  'art/scenes/grand_bellevue/boiler_room/states/boiler_relieved.png': 'boiler relieved',
+  'art/scenes/grand_bellevue/boiler_room/states/boiler_inspection_hold.png': 'boiler inspection hold',
+  'art/scenes/grand_bellevue/boiler_room/states/boiler_staff_access.png': 'boiler staff access'
+};
+const SUPERSEDED = ['restroom_active_leak', 'restroom_contained', 'restroom_flood_onset', 'restroom_stall_lifting', 'staff_lavatory_cleared', 'staff_lavatory_permit', 'public_corridor_flood'];
+
+// A PNG decoder for 8-bit non-interlaced RGB, palette (PLTE + optional tRNS) and RGBA: the opacity contract needs pixels.
+function decodePng(buf) {
+  const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20), depth = buf[24], ct = buf[25], interlace = buf[28];
+  if (depth !== 8 || interlace !== 0 || [2, 3, 6].indexOf(ct) === -1) return { w, h, ct, unsupported: true };
+  const idat = [];
+  let trns = null, plte = null;
+  for (let o = 8; o < buf.length;) {
+    const len = buf.readUInt32BE(o), type = buf.toString('ascii', o + 4, o + 8), data = buf.subarray(o + 8, o + 8 + len);
+    if (type === 'IDAT') idat.push(data); else if (type === 'tRNS') trns = data; else if (type === 'PLTE') plte = data;
+    o += 12 + len;
+  }
+  let raw;
+  try { raw = zlib.inflateSync(Buffer.concat(idat)); } catch (e) { return { w, h, ct, error: 'corrupt image data: ' + e.message }; }
+  const bpp = ct === 6 ? 4 : ct === 2 ? 3 : 1, stride = w * bpp, px = Buffer.alloc(h * stride);
+  if (raw.length !== h * (stride + 1)) return { w, h, ct, error: 'truncated image data' };
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (stride + 1)], line = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1));
+    for (let x = 0; x < stride; x++) {
+      const a = x >= bpp ? px[y * stride + x - bpp] : 0, b = y ? px[(y - 1) * stride + x] : 0, c = x >= bpp && y ? px[(y - 1) * stride + x - bpp] : 0;
+      const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+      const pred = f === 0 ? 0 : f === 1 ? a : f === 2 ? b : f === 3 ? (a + b) >> 1 : (pa <= pb && pa <= pc ? a : pb <= pc ? b : c);
+      px[y * stride + x] = (line[x] + pred) & 255;
+    }
+  }
+  const alpha = new Set();
+  if (ct === 6) for (let i = 3; i < px.length; i += 4) alpha.add(px[i]);
+  else if (ct === 3) { for (let i = 0; i < px.length; i++) { if (!plte || px[i] * 3 >= plte.length) return { w, h, ct, error: 'palette index out of range' }; alpha.add(trns && px[i] < trns.length ? trns[px[i]] : 255); } }
+  else alpha.add(trns ? -1 : 255); // an RGB tRNS colour key is not opaque by contract
+  return { w, h, ct, alpha: [...alpha].sort((x, y) => x - y) };
+}
+
+// 1. Intake ----------------------------------------------------------------------------------------
+const rb = fs.readFileSync(path.join(ROOT, RECEIPT_FILE));
+check('intake', 'the receipt is the storyboard file byte for byte (git blob ' + RECEIPT_BLOB.slice(0, 12) + ' at ' + STORYBOARD.slice(0, 7) + ')', gitBlob(rb) === RECEIPT_BLOB, gitBlob(rb));
+check('intake', 'the receipt pins 30 frames (16 scenes), 109 authored nodes, 6 unbound', R.frames.length === 30 && REDESIGNED.length === 16
+  && R.counts.selectedFrames === 30 && R.counts.authoredNodesMapped === 109 && R.counts.unboundFrames === 6
+  && R.frames.reduce((n, f) => n + f.nodes.length, 0) === 109 && R.frames.filter((f) => !f.nodes.length).length === 6);
+const allNodes = R.frames.flatMap((f) => f.nodes);
+check('intake', 'no node is mapped to two frames', new Set(allNodes).size === allNodes.length);
+for (const f of R.frames) {
+  const file = path.join(ROOT, f.path);
+  if (!fs.existsSync(file)) { check('intake', f.path + ' installed', false); continue; }
+  const b = fs.readFileSync(file), png = decodePng(b);
+  check('intake', f.path + ': exact approved bytes (SHA-256 ' + f.sha256.slice(0, 12) + ', git blob, ' + f.bytes + ' bytes)', sha256(b) === f.sha256 && gitBlob(b) === f.gitBlobSha && b.length === f.bytes, { sha: sha256(b) });
+  check('intake', f.path + ': native 314x206, fully opaque, decodes whole', !png.error && !png.unsupported && png.w === 314 && png.h === 206 && same(png.alpha, [255]), png);
+  check('intake', f.path + ': installed at the registered game path (art/scenes/grand_bellevue/states/, no source/originals/review)',
+    /^art\/scenes\/grand_bellevue\/states\/[a-z_]+_redesign_20261201_[a-z_]+\.png$/.test(f.path) && f.key === 'scenes:' + f.scene + '#states:' + f.stateId);
+}
+
+// 2. Legacy preserved ------------------------------------------------------------------------------
+const MAIN_ART = J('game/qa/fixtures/ch04_redesign_main_art_blobs.json');
+const changed = Object.entries(MAIN_ART.files).filter(([p, blob]) => !fs.existsSync(path.join(ROOT, p)) || gitBlob(fs.readFileSync(path.join(ROOT, p))) !== blob).map(([p]) => p);
+check('legacy', 'all ' + Object.keys(MAIN_ART.files).length + ' files under art/ at game main f8bb064 are present and byte-identical, apart from the reconciled dispatch file',
+  same(changed, ['art/grand_bellevue.conditional-art.json']), changed);
+const COND = J('art/grand_bellevue.conditional-art.json');
+const refById = Object.fromEntries(COND.references.map((r) => [r.id, r]));
+for (const id of SUPERSEDED) {
+  const r = refById[id];
+  const b = r && fs.existsSync(path.join(ROOT, r.path)) ? fs.readFileSync(path.join(ROOT, r.path)) : null;
+  check('legacy', 'superseded reference ' + id + ': still installed at its approved bytes, declared unbound with its replacement named', !!b && sha256(b) === r.sha256 && gitBlob(b) === r.gitBlob
+    && typeof r.unbound === 'string' && /superseded by the approved redesign scenes:grand_bellevue\/[a-z_]+#states:redesign_20261201_[a-z_]+ \(game issue #32\)/.test(r.unbound), r && r.unbound);
+}
+const NEWREFS = COND.references.filter((r) => /_redesign_/.test(r.id));
+check('legacy', 'the game-owned beat states reference only approved redesign frames, at the receipt\'s bytes and storyboard source', NEWREFS.length === 4 && NEWREFS.every((r) => {
+  const f = R.frames.find((x) => x.path === r.path);
+  return f && r.sha256 === f.sha256 && r.gitBlob === f.gitBlobSha && r.source.revision === STORYBOARD && r.source.path === 'assets/selected/' + f.path && r.source.record === f.key && r.surface === 'scene' && r.base === f.scene;
+}), NEWREFS.map((r) => r.id));
+// One file, two keys (game/qa/validate_assets.js EF-A1, re-timed-state exception): each beat reference is the very file of the
+// one canonical state its source names, in the same scene, and the build emits that state too (nothing installed twice).
+{
+  const SS = require(path.join(ROOT, 'game/content/story.generated.js')).story.assets.sceneStates || {};
+  check('legacy', 'each beat reference shares its file with exactly the canonical state it names (same scene), which the build also shows', NEWREFS.every((r) => {
+    const m = /^scenes:([a-z0-9_]+\/[a-z0-9_]+)#states:([a-z0-9_]+)$/.exec(r.source.record);
+    const same = Object.keys(SS).flatMap((k) => SS[k].filter((x) => x.path === r.path).map((x) => k + '#' + x.id));
+    return m && m[1] === r.base && same.length === 1 && same[0] === m[1] + '#' + m[2];
+  }), NEWREFS.map((r) => r.source.record));
+}
+check('legacy', 'the restroom and staff lavatory portrait backgrounds (close views) and every Focus A / INSPECT reference stay bound', ['restroom_active_leak_close', 'staff_lavatory_cleared_close', 'staff_lavatory_permit_close'].every((id) => refById[id] && !refById[id].unbound)
+  && COND.references.filter((r) => r.surface === 'focus' || r.surface === 'inspect').every((r) => ['collection_ring_recovered', 'bridal_panel_provisional', 'autofit_manual_slack', 'bridal_panel_inspect_provisional'].includes(r.id) === !!r.unbound));
+
+// 3. Registry (the pinned projection) --------------------------------------------------------------
+const LOCK = J('story/canon.lock.json');
+const ART = J('story/artwork.draft.json');
+check('registry', 'story/ is the projection of storyboard ' + STORYBOARD.slice(0, 7) + ' (PR #60 merge)', LOCK.revision === STORYBOARD);
+for (const f of R.frames) {
+  const rec = ART.scenes[f.scene], st = rec && (rec.states || []).find((s) => s.id === f.stateId);
+  const sel = st && st.selection;
+  check('registry', f.key + ': approved replace state at its game path, notes naming the receipt SHA-256 first, selection = the receipt nodes' + (f.nodes.length ? '' : ' (unbound: null)'),
+    !!st && st.layer === 'replace' && st.status === 'approved' && st.assetPath === f.path && st.suggestedFilename === f.path
+    && (/SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(st.notes || '') || [])[1] === f.sha256
+    && (f.nodes.length ? same(sel, { at: f.nodes.map((n) => C4 + n) }) : sel === null), st);
+}
+check('registry', 'the 16 base records are unchanged: integrated at their original game paths (their replacement waits for a game report)', REDESIGNED.every((s) => ART.scenes[s].status === 'integrated' && ART.scenes[s].assetPath === 'art/scenes/' + s + '.png'));
+
+// 4. Build ------------------------------------------------------------------------------------------
+const SS = story.assets.sceneStates || {};
+for (const f of R.frames) {
+  const st = (SS[f.scene] || []).find((s) => s.id === f.stateId);
+  if (f.nodes.length) check('build', f.key + ' is bound at its ' + f.nodes.length + ' node(s)', !!st && st.layer === 'replace' && st.path === f.path && same(st.at, f.nodes.map((n) => C4 + n)) && !st.if && st.focus === undefined, st);
+  else check('build', f.key + ' (unbound base) is installed and verified but not in the build', !st && !build.art.some((a) => a.path === f.path));
+}
+check('build', 'the build reports the 24 bound frames as approved (not integrated)', R.frames.filter((f) => f.nodes.length).every((f) => build.art.some((a) => a.path === f.path && a.status === 'approved')));
+
+// 5. Dispatch ---------------------------------------------------------------------------------------
+const CH = story.chapters['chapter-04'];
+const sceneOf = (nid) => CH.nodes[nid].scene || CH.scene;
+const artStateList = story.assets.artStates || {};
+// The authored beats a node's scene dispatch can wait for, in reading order.
+function runsOf(n) { return (Array.isArray(n.text) ? n.text : [n.text]).flatMap((r) => (typeof r === 'string' ? r.split('\n') : [r.desc || r.say || r.act || ''])); }
+function beatsAt(nid) {
+  const out = [];
+  (artStateList['scene:' + sceneOf(nid)] || []).forEach((st) => {
+    if (st.at.includes(C4 + nid)) ['beat', 'until'].forEach((k) => { if (st[k] !== undefined && !out.includes(st[k])) out.push(st[k]); });
+    if (st.after && st.after.node === C4 + nid && !out.includes(st.after.beat)) out.push(st.after.beat);
+  });
+  const runs = runsOf(CH.nodes[nid]);
+  const pos = (b) => runs.findIndex((t) => t.indexOf(b) === 0);
+  out.forEach((b) => check('dispatch', nid + ': beat "' + b + '" begins exactly one paragraph or run of the node', runs.filter((t) => t.indexOf(b) === 0).length === 1));
+  return out.sort((a, b) => pos(a) - pos(b));
+}
+// The image js/story-flow.js applyArt draws: the game-owned state, else the canonical replace state, else the base.
+function effective(nid, presentedBeats, arrivalSeen) {
+  const scene = sceneOf(nid);
+  const state = { chapter: 'chapter-04', node: nid, flags: {}, inventory: [], items: {}, checks: {}, transcript: [] };
+  const presented = (nodeKey, text) => (nodeKey === C4 + nid ? presentedBeats.includes(text) : arrivalSeen && nodeKey === C4 + 'hotel_auctioneer_arrival');
+  const cond = Rules.artAt(story, state, presented).scene;
+  if (cond.id) return (artStateList['scene:' + scene].find((s) => s.id === cond.id) || {}).path;
+  const canon = (SS[scene] || []).filter((s) => s.at && s.at.includes(C4 + nid));
+  if (canon.length > 1) return 'TWO CANONICAL STATES';
+  return canon.length ? canon[0].path : story.assets.scenes[scene];
+}
+const receiptFrame = Object.fromEntries(R.frames.flatMap((f) => f.nodes.map((n) => [n, f.path])));
+const redesignedNodes = Object.keys(CH.nodes).filter((nid) => REDESIGNED.includes(sceneOf(nid)));
+check('dispatch', 'the receipt maps every Chapter 4 node of the 16 redesigned scenes (' + redesignedNodes.length + '), and only those', same(redesignedNodes.slice().sort(), Object.keys(receiptFrame).sort()), redesignedNodes.filter((n) => !receiptFrame[n]));
+check('dispatch', 'no game-owned scene state of the 16 scenes has a flag / inventory / check condition (beat and node only; no node-entry effect is a cue)',
+  REDESIGNED.every((s) => (artStateList['scene:' + s] || []).every((st) => !st.if)));
+const shownAt = {}; // path -> nodes where it is ever the effective image
+const oldBases = new Set(REDESIGNED.map((s) => story.assets.scenes[s]));
+for (const nid of redesignedNodes) {
+  const beats = beatsAt(nid), timed = TIMED.find((t) => t.node === nid);
+  const variants = nid === 'hotel_auctioneer_arrival' || sceneOf(nid) !== 'grand_bellevue/lobby' ? [true] : [false, true]; // arrival seen in this playthrough?
+  for (const seen of variants) {
+    for (let k = 0; k <= beats.length; k++) {
+      const got = effective(nid, beats.slice(0, k), seen), phase = k ? 'from "' + beats[k - 1] + '"' : 'on arrival';
+      (shownAt[got] = shownAt[got] || new Set()).add(nid);
+      let want = receiptFrame[nid];
+      if (timed) want = beats.slice(0, k).includes(timed.beat) ? timed.from : timed.before;
+      const ok = got === want || !!PRESERVED[got];
+      check('dispatch', nid + ' ' + phase + (variants.length > 1 ? (seen ? ' (doors already removed)' : ' (first visit)') : '') + ': ' + (PRESERVED[got] ? 'preserved game-owned ' + PRESERVED[got] : path.basename(want)), ok && !oldBases.has(got), { got, want });
+    }
+  }
+  if (timed) check('dispatch', nid + ': the beat timing is in force (' + path.basename(timed.before) + ' until "' + timed.beat + '", then ' + path.basename(timed.from) + ')',
+    effective(nid, [], true) === timed.before && effective(nid, beats, true) === timed.from);
+}
+for (const f of R.frames.filter((x) => x.nodes.length)) {
+  const allowed = new Set(f.nodes.concat(TIMED.filter((t) => t.before === f.path || t.from === f.path).map((t) => t.node)));
+  const leaks = [...(shownAt[f.path] || [])].filter((n) => !allowed.has(n));
+  check('dispatch', path.basename(f.path) + ': shown only at its receipt nodes and designed beat moments (no actor leak)', !leaks.length && (shownAt[f.path] || new Set()).size > 0, leaks);
+}
+check('dispatch', 'the preserved game-owned states are the only pre-redesign images any redesigned node can show (old-background discontinuity, docs/108 section 6)',
+  Object.keys(shownAt).filter((p) => !R.frames.some((f) => f.path === p)).every((p) => !!PRESERVED[p]), Object.keys(shownAt).filter((p) => !R.frames.some((f) => f.path === p)));
+check('dispatch', 'none of the 16 old base images is shown at any redesigned node', [...oldBases].every((p) => !shownAt[p]));
+const reusedOld = Object.entries(ART.scenes).filter(([id, r]) => /^grand_bellevue\//.test(id) && r.status === 'reused').map(([id, r]) => id + ' -> ' + r.assetPath);
+check('dispatch', 'the four reused scene records still show their approved sources unchanged (reported in docs/108 section 6, not redesigned)', same(reusedOld.sort(), [
+  'grand_bellevue/bridal_corridor -> art/scenes/grand_bellevue/service_passage.png', 'grand_bellevue/freight_lift -> art/scenes/grand_bellevue/upper_salvage.png',
+  'grand_bellevue/refreshment_table -> art/scenes/grand_bellevue/ballroom.png', 'grand_bellevue/wedding_entry -> art/scenes/grand_bellevue/ballroom.png']), reusedOld);
+
+// 6. Real routes ------------------------------------------------------------------------------------
+const box = {};
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'tools/review/review-starts.generated.js'), 'utf8'), { window: box });
+check('routes', 'the review starts are built for this content', box.REVIEW_STARTS.version === story.version);
+const START = Object.fromEntries(box.REVIEW_STARTS.starts.map((s) => [s.id, s]));
+// [start, the node it must arrive at, settled frame, pre-beat frame (if timed)]
+const ROUTES = [
+  ['ch3-locomotion_fail', 'entry_locomotion_fail', P('loading_lane', 'crew')],
+  ['ch3-presenter_help_end-pass', 'entry_presenter_help_end', P('service_alley', 'sofa')],
+  ['ch3-attendant_honest_end', 'entry_attendant_honest_end', P('service_alley', 'delivery')],
+  ['ch3-backstage_exit-pass', 'entry_backstage_exit', P('lobby', 'base')],
+  ['ch4-loading-dock', 'hotel_service_arrival', P('loading_dock', 'cake')],
+  ['ch4-ballroom', 'hotel_wedding_arrival', P('ballroom', 'organizer_florist')],
+  ['ch4-upper-salvage', 'hotel_upper_salvage_arrival', P('upper_salvage', 'clerk')],
+  ['ch4-porter-chair', 'hotel_collection_stairs', P('service_passage', 'porter_chair')],
+  ['ch4-corridor-walk', 'hotel_stall_public_corridor_walk', P('public_corridor', 'base')],
+  ['ch4-restroom-burst', 'hotel_restroom_plumber', P('restroom', 'active_jet'), P('restroom', 'contained')],
+  ['ch4-stall-crane', 'hotel_stall_lot_claimed', P('restroom', 'crane'), P('restroom', 'contained')],
+  ['ch4-valve-flood', 'hotel_valve_flood', P('restroom', 'flooded_eddie')],
+  ['ch4-wheel-return', 'hotel_wheel_return', P('restroom', 'contained'), P('restroom', 'active_jet')],
+  ['ch4-key-cabinet', 'hotel_key_master_cabinet', P('restroom', 'contained'), P('restroom', 'active_jet')],
+  ['ch4-staff-boxes', 'hotel_staff_lavatory_move_boxes', P('staff_lavatory', 'sold'), P('staff_lavatory', 'base')],
+  ['ch4-staff-permit', 'hotel_staff_lavatory_temporary_use_permit', P('staff_lavatory', 'permit'), P('staff_lavatory', 'sold')],
+  ['ch4-boiler-relieved', 'hotel_boiler_pressure_relieved', 'art/scenes/grand_bellevue/boiler_room/states/boiler_relieved.png', P('boiler_room', 'base')],
+  ['ch4-auctioneer-arrival', 'hotel_auctioneer_arrival', 'art/scenes/grand_bellevue/lobby/states/lobby_doors_removed.png', P('lobby', 'base')]
+];
+function routeArt(state, presented) {
+  const v = Rules.view(story, state), cond = Rules.artAt(story, state, presented).scene;
+  if (cond.id) return artStateList['scene:' + v.scene].find((s) => s.id === cond.id).path;
+  return v.sceneArt.replace ? SS[v.scene].find((s) => s.id === v.sceneArt.replace).path : story.assets.scenes[v.scene];
+}
+for (const [id, node, settled, before] of ROUTES) {
+  const s = START[id];
+  if (!s) { check('routes', id + ' exists', false); continue; }
+  const m = Rules.migrate(story, s.save);
+  const input = s.next || { choice: Rules.view(story, m.state).cards[0].id };
+  let t = m.ok && Rules.step(story, m.state, input).state;
+  // A Chapter 3 ending's CONTINUE lands on hotel_entry_dispatch, whose one open card routes by ch3_exit_route.
+  if (t && t.node === 'hotel_entry_dispatch') { const cards = Rules.view(story, t).cards; t = cards.length === 1 && Rules.step(story, t, { choice: cards[0].id }).state; }
+  const here = t && t.chapter === 'chapter-04' && t.node === node;
+  check('routes', id + ' (real playthrough, seed ' + s.seed + '): ' + (input.choice || input.verb + ' ' + input.item) + ' arrives at ' + node, here, t && t.node);
+  if (!here) continue;
+  check('routes', node + ' settled: ' + path.basename(settled), routeArt(t) === settled, routeArt(t));
+  if (before) {
+    const beatsHere = beatsAt(node);
+    // Presented: everything before this node's passage; none of its own beats yet.
+    const pre = (nodeKey, text) => nodeKey !== C4 + node && t.transcript.some((e) => e.src === 'text' && e.chapter + ':' + e.node === nodeKey && e.runs.some((r) => typeof r.text === 'string' && r.text.indexOf(text) === 0));
+    check('routes', node + ' before "' + beatsHere[0] + '": ' + path.basename(before), routeArt(t, pre) === before, routeArt(t, pre));
+  }
+}
+
+// 7. Unchanged --------------------------------------------------------------------------------------
+const S = story;
+check('unchanged', 'narrative, items, cast, initial state, files and marks are exactly game main f8bb064\'s (no narrative revision)',
+  hashOf({ chapters: S.chapters, items: S.items, cast: S.cast, initialState: S.initialState, files: S.files, marks: S.marks, start: S.start }) === MAIN_NARRATIVE);
+check('unchanged', 'base scenes, portraits, Focus A, text-led scenes and INSPECT views are exactly game main f8bb064\'s',
+  hashOf({ scenes: S.assets.scenes, portraits: S.assets.portraits, focus: S.assets.focus, textLedScenes: S.assets.textLedScenes, inspectViews: S.assets.inspectViews }) === MAIN_OTHER_ASSETS);
+const keptSS = {}; Object.keys(SS).filter((k) => !REDESIGNED.includes(k)).forEach((k) => { keptSS[k] = SS[k]; });
+check('unchanged', 'every other chapter\'s scene states are exactly game main f8bb064\'s', hashOf(keptSS) === MAIN_SCENE_STATES);
+const keptAS = {}; Object.keys(artStateList).filter((k) => !/^scene:grand_bellevue\/(restroom|staff_lavatory|public_corridor)$/.test(k)).forEach((k) => { keptAS[k] = artStateList[k]; });
+check('unchanged', 'game-owned dispatch outside the restroom / staff lavatory / corridor scenes (lobby, Lot 61, boiler, portrait backgrounds, Focus A) is exactly game main f8bb064\'s', hashOf(keptAS) === MAIN_KEPT_ART_STATES);
+check('unchanged', 'the public corridor has no game-owned state left (the canonical flooded frame replaces the reference for the same node)', !artStateList['scene:grand_bellevue/public_corridor']);
+const CFG = J('tools/story-sync/config.json');
+check('unchanged', 'playable scope stays Prologue + Chapters 1-4: the sync allowlist, the lock and the build; Chapter 5 is pinned but not consumed',
+  same(CFG.chapters, ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04']) && same(LOCK.chapters, CFG.chapters) && same(build.chapters.map((c) => c.id), CFG.chapters)
+  && same(LOCK.notConsumed.chapters, ['chapter-05']) && !story.chapters['chapter-05'] && !fs.readdirSync(path.join(ROOT, 'story/chapters')).some((f) => /chapter-05/.test(f)));
+const DEATHS = require('../content/death-presentations.generated.js');
+check('unchanged', 'the death popups are the four Chapter 4 fatal vignettes (and earlier chapters\'), none of Chapter 5', DEATHS.entries.filter((e) => /^chapter-04:/.test(e.id)).length === 4 && !DEATHS.entries.some((e) => /^chapter-05:/.test(e.id)));
+
+// 8. Saves ------------------------------------------------------------------------------------------
+const FIX = 'game/qa/fixtures/ch04_save_compat/';
+const idx = J(FIX + 'index.json');
+for (const [k, v] of Object.entries(idx.saves)) {
+  const raw = fs.readFileSync(path.join(ROOT, FIX + v.file), 'utf8').trim();
+  const m = Rules.migrate(story, raw), want = JSON.parse(raw);
+  const ok = m.ok && m.state.chapter + ':' + m.state.node === v.node && want.version === idx.version && idx.version !== story.version;
+  check('saves', 'a real save from game main f8bb064 (' + k + ' at ' + v.node + ') migrates into this build at the same node', ok, m.reason);
+  if (!ok || !v.next) continue;
+  const t = Rules.step(story, m.state, v.next).state, a = routeArt(t);
+  const redesigned = t.chapter === 'chapter-04' && redesignedNodes.includes(t.node);
+  check('saves', k + ': its next step still works and shows an installed image (' + path.basename(a) + (redesigned ? ', a redesigned node: no old base' : ', not a redesigned scene') + ')', !!a && fs.existsSync(path.join(ROOT, a)) && !(redesigned && oldBases.has(a)));
+}
+
+const failed = results.filter((r) => !r.ok);
+const by = {};
+results.forEach((r) => { by[r.group] = by[r.group] || [0, 0]; by[r.group][1]++; if (r.ok) by[r.group][0]++; });
+fs.writeFileSync(path.join(__dirname, 'ch04_redesign_results.json'), JSON.stringify({ schema: 'cyoa-ch04-redesign-validation-v1', storyboard: STORYBOARD, total: results.length, passed: results.length - failed.length, groups: by, results }, null, 1) + '\n');
+console.log('Chapter 4 redesign validation: ' + (results.length - failed.length) + '/' + results.length + ' passed (' + Object.keys(by).map((g) => g + ' ' + by[g][0] + '/' + by[g][1]).join(', ') + ')');
+if (failed.length) process.exitCode = 1;
