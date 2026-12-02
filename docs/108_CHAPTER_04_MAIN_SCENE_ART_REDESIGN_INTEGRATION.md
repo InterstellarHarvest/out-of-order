@@ -268,7 +268,33 @@ Real saves written by game main `f8bb064` migrate into this build at the same no
 
 | Suite | Result |
 |---|---|
-QA_TABLE
+| Story sync: up to date, projection, re-projection from the public storyboard, drift, self-test | PASS (content `ad95a0aaea3d`, storyboard `2c0ebc4`) |
+| Route validation v1 / v2 | 49/49 · 49/49 |
+| Rules (engine, fixtures, mutants) | 178/178 |
+| Story import acceptance | 107/107 |
+| Biology Park routes (engine) | 157/157 |
+| Chapter 1 / Chapter 2 production art (Node) | 261/261 · 326/326 |
+| Chapter 3 Pavilion (Node) | 453/453 |
+| **Chapter 4 main-scene redesign (`validate_ch04_redesign.js`, new)** | **449/449** (intake 93, legacy 11, registry 32, build 31, dispatch 206, routes 45, unchanged 7, saves 24) |
+| Death controls (Node) | 45/45 |
+| Presentation capabilities (Node) | 33/33 |
+| Assets (static / in the browser) | 62/62 · 100/100 |
+| CI artifact policy | 150/150 |
+| Imported story in the browser | 132/132 |
+| House of Tomorrow full branch | 154/154 |
+| Chapter 1 art in the browser | 164/164 |
+| Rest Assured death presentation | PASS |
+| Death controls in the browser | 102/102 |
+| Chapter 2 art in the browser | 224/224 |
+| Biology Park full routes + Inspector | 346/346 |
+| Chapter 3 Pavilion in the browser | 248/248 |
+| **Chapter 4 + Form 27B-6 in the browser (`run_ch04_qa.js`, with the redesign routes)** | **168/168** (Chromium + Firefox; redesign 126/126: 18 real-playthrough moments, beat timing, exact-4× pixel match, reload) |
+| Presentation capabilities in the browser | 28/28 |
+| M2 reception (`run_qa.js`) | 521/528. Static 44/44, Chromium 242/242. **Firefox 235/242: pre-existing.** The same choice-box scroll/thumb checks fail on untouched game main `f8bb064` (234/242 there, run the same day on this Mac). The reception plays on the v1 flow; nothing here touches it. |
+| Polish lab | 143/143 |
+| Layout lab | PASS (only the 8 known failures) |
+
+Run: `node tools/ci/run-local-qa.js full` (Chromium + Firefox, macOS, Node 20.20.2), every step of `.github/workflows/qa.yml`, at `b9f980f`. The last commit adds only the receipt-pinned admission in `run_qa.js` (section 11), rerun on its own: static 44/44. Redesign screenshots, two browsers, at exact 4×: `game/qa/ch04_screenshots/{chromium,firefox}-redesign-*.png` (QA output, not committed).
 
 New review starts (`tools/review/build-review-starts.js`, real playthroughs) cover every redesigned moment:
 - auctioneer arrival, stall crane, valve flood (roll), wheel return, key cabinet, staff boxes, staff permit;
@@ -310,5 +336,7 @@ Each change below follows from the re-pin or this integration and is written int
 | `validate_ch01_art.js` (registry) | House-record counts and the House scene-state list now look only at `house_of_tomorrow/` scenes | The checks collected every scene's states. Before this pin only House scenes had any, so the 30 Grand Bellevue redesign states were miscounted as House records. |
 | `validate_story_import.js` (baseline, art-status) | +24 shown redesign frames at `approved`, pinned to the receipt bytes; 23 shown conditional references (was 26: −7 superseded, +4 beat references) | Same shape as the #27 `CH4_STATUS` switch. `REDESIGN_STATUS` stays `approved` until `sync.js publish` records integration evidence (section 9), never before it. |
 | `validate_assets.js` (EF-A1) | The re-timed-state exception, with two negative controls | Section 4. |
+| `run_qa.js` (M2 static guard) | The 6 canonically unbound redesign bases are admitted by exact path and the SHA-256 in the storyboard receipt | They are installed but shown by no state, so neither the build's art list nor an `art/` provenance file names them. They are admitted the way the other pinned art is admitted, with no folder wildcard. |
+| `run_ch04_qa.js` (reload) | After a reload, the check reads through a page-break CONTINUE before comparing frames | A reload replays the node's text from the save cursor, so the beat state times again. The crane beat sits on the second page. The check still requires the same step and node, the contained frame before the beat, and the crane after it. |
 | `run_ch04_qa.js` (redesign) | Judging starts at the node's own text, after the chosen card's echo and any cross-fade | Probe: the card echo types over the previous scene, then the scene fades. That is the engine's normal step, not an actor leak. |
 

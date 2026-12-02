@@ -95,6 +95,7 @@ const STORY_UI_ART = { ['art/ui/shell/' + NARRATIVE_OVERLAY.image]: NARRATIVE_OV
 const PROVENANCE = ['art/house_of_tomorrow.provenance.json', 'art/house_of_tomorrow.batch_b.provenance.json', 'art/biology_park.provenance.json', 'art/deaths/rest_assured_voluntary.provenance.json',
   'art/pavilion_reboot.provenance.json', 'art/grand_bellevue.provenance.json', 'art/items/pavilion/pavilion_temporary_staff_pass.provenance.json',
   'art/grand_bellevue.conditional-art.json', 'art/ui/chapter_transition/provenance.json'];
+const REDESIGN_RECEIPT = 'docs/108_ch04_storyboard_integration_receipt_20261201.json';
 const STORY_UI_DATA = ['art/ui/shell/narrative-overlay.manifest.js'].concat(PROVENANCE);
 const PANEL_ART = 'art/ui/overlays/notes_files_panel.png'; // NOTES v1 (lab option only since Round 2)
 const FILES_PANEL = 'art/ui/overlays/files_panel.png';
@@ -242,6 +243,9 @@ function staticChecks() {
   // default chair, is admitted only by its exact path and the sha256 the provenance record pins.
   const provenanceArt = {};
   PROVENANCE.forEach((f) => { const j = JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')); (j.images || j.references).forEach((r) => { provenanceArt[r.path] = r.sha256; }); });
+  // Game issue #32 (docs/108): the 30 approved Chapter 4 redesign frames are pinned by the storyboard integration receipt,
+  // including the 6 canonically unbound bases the build installs but does not show.
+  JSON.parse(fs.readFileSync(path.join(ROOT, REDESIGN_RECEIPT), 'utf8')).frames.forEach((r) => { provenanceArt[r.path] = r.sha256; });
   const pinnedByProvenance = (f) => f in provenanceArt && fs.existsSync(path.join(ROOT, f)) && sha256(fs.readFileSync(path.join(ROOT, f))) === provenanceArt[f];
   const unexpected = added.filter((f) => !(f in OWNER_ART) && !(f in PRODUCTION_ART) && !(f in storyArt) && !(f in STORY_UI_ART) && STORY_UI_DATA.indexOf(f) === -1 && !pinnedByProvenance(f));
   check(b, 'nothing was added to art/, design/ or the lab except the owner\'s pinned art, the approved reception art, the imported story\'s registered art and the hash-pinned House provenance art', unexpected.length === 0, unexpected);
