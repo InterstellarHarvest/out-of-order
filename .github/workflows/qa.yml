@@ -52,7 +52,7 @@ on:
         type: boolean
         default: false
       scope:
-        description: 'quick = the content checks only (~5 min); chromium = everything, browsers in Chromium only (~35 min); full = everything in Chromium and Firefox (~65 min)'
+        description: 'quick = the content checks only (~5 min); chromium = everything, browsers in Chromium only (~35 min); full = everything in Chromium and Firefox (~90 min)'
         type: choice
         options: [quick, chromium, full]
         default: quick
@@ -162,8 +162,11 @@ jobs:
     runs-on: ubuntu-24.04
     # Both browsers measured on GitHub's runner 2026-11-24 (run 45313464297): Playwright install ~12 min, then the
     # suites ~32 min through Chapter 3 alone; at 45 minutes the job was cut off before M2 reception, polish lab and
-    # layout lab (as was main's run 45262294661). 75 leaves room for the complete Chromium + Firefox run.
-    timeout-minutes: 75
+    # layout lab (as was main's run 45262294661). 75 left room for the complete Chromium + Firefox run until
+    # game issue #32 (docs/108): run 47198139594 reached Chapter 4 at 54 minutes (install ~6, earlier suites ~48)
+    # and was cut off 21 minutes into it. Chapter 4 now plays 26 redesign moments per browser (~25 min locally),
+    # and ~11 minutes of suites follow it, so the complete run is ~90 minutes. 105 leaves room for it.
+    timeout-minutes: 105
     env:
       PLAYWRIGHT_VERSION: 1.59.1
       QA_BROWSERS: ${{ github.event_name == 'workflow_dispatch' && inputs.scope == 'chromium' && 'chromium' || 'chromium,firefox' }}

@@ -444,5 +444,7 @@ Run: `node tools/ci/run-local-qa.js full` at `f3a39d3`, which is every step of `
 
 `sync.js verify` and `verify --online` both report story/ = canonical `5f6c255`.
 
+**CI time limit:** PR run 47198139594 passed the content job. Its browser job was cut off at the 75-minute limit, 21 minutes into the Chapter 4 suite, after every earlier suite had passed in both browsers. The suite now plays 26 redesign moments per browser. The browser job limit is raised to 105 minutes, pinned by `check-qa-artifacts.js` (docs/105). No suite was skipped or loosened.
+
 `sync.js publish` is not run, so the storyboard's game-integration report stays historical. As the handoff requires, it waits until an actual merged game build is verified (section 9). The branch's `sync.js report` output is attached to the PR.
 
