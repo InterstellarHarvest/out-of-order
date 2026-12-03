@@ -1,0 +1,103 @@
+{
+ "about": "Real saves written by game main f8bb064 (its tools/review/review-starts.generated.js, real playthroughs with real dice, content 255247375): game issue #32 proves they restore into the redesign build unchanged.",
+ "story": "the-acceptable-error",
+ "version": 255247375,
+ "saves": {
+  "ch3-presenter_help_end-pass": {
+   "file": "ch3-presenter_help_end-pass.json",
+   "node": "chapter-03:presenter_help_end",
+   "next": null
+  },
+  "ch3-backstage_exit-pass": {
+   "file": "ch3-backstage_exit-pass.json",
+   "node": "chapter-03:backstage_exit",
+   "next": null
+  },
+  "ch3-backstage_exit": {
+   "file": "ch3-backstage_exit.json",
+   "node": "chapter-03:backstage_exit",
+   "next": null
+  },
+  "ch3-locomotion_fail": {
+   "file": "ch3-locomotion_fail.json",
+   "node": "chapter-03:locomotion_fail",
+   "next": null
+  },
+  "ch3-paper_problem_end": {
+   "file": "ch3-paper_problem_end.json",
+   "node": "chapter-03:paper_problem_end",
+   "next": null
+  },
+  "ch3-attendant_honest_end": {
+   "file": "ch3-attendant_honest_end.json",
+   "node": "chapter-03:attendant_honest_end",
+   "next": null
+  },
+  "ch3-door_dash_fail": {
+   "file": "ch3-door_dash_fail.json",
+   "node": "chapter-03:door_dash_fail",
+   "next": null
+  },
+  "ch3-door_reverse_end": {
+   "file": "ch3-door_reverse_end.json",
+   "node": "chapter-03:door_reverse_end",
+   "next": null
+  },
+  "ch4-bridal-door": {
+   "file": "ch4-bridal-door.json",
+   "node": "chapter-04:hotel_bridal_room",
+   "next": {
+    "choice": "bridal_room_inspect_door"
+   }
+  },
+  "ch4-bixby": {
+   "file": "ch4-bixby.json",
+   "node": "chapter-04:hotel_wheel_buyer_lead",
+   "next": {
+    "choice": "wheel_find_buyer"
+   }
+  },
+  "ch4-lot61": {
+   "file": "ch4-lot61.json",
+   "node": "chapter-04:hotel_ring_inspect_inscription",
+   "next": {
+    "choice": "inscription_find_restroom"
+   }
+  },
+  "ch4-restroom-burst": {
+   "file": "ch4-restroom-burst.json",
+   "node": "chapter-04:hotel_restroom_entry",
+   "next": {
+    "choice": "meet_plumber"
+   }
+  },
+  "ch4-fatal-stall": {
+   "file": "ch4-fatal-stall.json",
+   "node": "chapter-04:hotel_stall_lot_claimed",
+   "next": {
+    "choice": "stall_grab_crane"
+   }
+  },
+  "ch4-fatal-boiler": {
+   "file": "ch4-fatal-boiler.json",
+   "node": "chapter-04:hotel_boiler_pressure_intro",
+   "next": {
+    "choice": "boiler_volunteer_relief"
+   }
+  },
+  "ch4-fatal-lot61": {
+   "file": "ch4-fatal-lot61.json",
+   "node": "chapter-04:hotel_lot61_pod_auction",
+   "next": {
+    "choice": "lot61_enter_pod"
+   }
+  },
+  "ch4-fatal-gown": {
+   "file": "ch4-fatal-gown.json",
+   "node": "chapter-04:hotel_bridal_gown_try",
+   "next": {
+    "choice": "autofit_hidden_roll"
+   }
+  }
+ }
+}

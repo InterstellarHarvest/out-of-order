@@ -91,6 +91,12 @@ const STORIES = {
   imported: require('../content/story.generated.js').story
 };
 
+// Conditional-art reference id -> the canonical record it was copied from (source.record), from the game-owned dispatch
+// files the import reads (story/runtime-settings.json conditionalArt). Used only by the re-timed-state exception (EF-A1).
+const COND_SOURCE = {};
+require('../../story/runtime-settings.json').conditionalArt.forEach((f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')).references
+  .forEach((r) => { if (r.source && r.source.record) COND_SOURCE[r.id] = r.source.record; }));
+
 // The contract, for one story ---------------------------------------------------------------
 // Every rule returns its own findings, so a negative control can show which rule caught it.
 function audit(story) {
@@ -127,7 +133,16 @@ function audit(story) {
   // is a scene key, and all but exactly one (the source) are records the build reports as `reused`.
   const REUSED = new Set((story === STORIES.imported ? require('../content/story.generated.js').build.art : []).filter((a) => a.kind === 'scene' && a.status === 'reused').map((a) => 'scene:' + a.id));
   const reusedScene = (ks) => ks.every((k) => /^scene:[a-z0-9_]+\/[a-z0-9_]+$/.test(k)) && ks.filter((k) => !REUSED.has(k)).length === 1;
-  Object.keys(byPath).forEach((p) => { if (byPath[p].length > 1 && !sharedSceneBackground(byPath[p]) && !reusedScene(byPath[p])) out.A1.push('one file registered under ' + byPath[p].length + ' keys: ' + byPath[p].join(', ') + ' (' + p + ')'); });
+  // A third exception (game issue #32, docs/108 section 4): the game-owned conditional-art dispatch RE-TIMES one canonical
+  // scene state at a text beat (the storyboard selection is per node). Exactly two keys, `scene:<S>#<state>` and
+  // `cond:scene:<S>#<ref>`, of the same scene, and that conditional-art reference names exactly this record as its source.
+  const retimedState = (ks) => {
+    if (ks.length !== 2) return false;
+    const st = ks.map((k) => /^scene:([a-z0-9_]+\/[a-z0-9_]+)#([a-z0-9_]+)$/.exec(k)).filter(Boolean);
+    const cd = ks.map((k) => /^cond:scene:([a-z0-9_]+\/[a-z0-9_]+)#([a-z0-9_]+)$/.exec(k)).filter(Boolean);
+    return st.length === 1 && cd.length === 1 && st[0][1] === cd[0][1] && COND_SOURCE[cd[0][2]] === 'scenes:' + st[0][1] + '#states:' + st[0][2];
+  };
+  Object.keys(byPath).forEach((p) => { if (byPath[p].length > 1 && !sharedSceneBackground(byPath[p]) && !reusedScene(byPath[p]) && !retimedState(byPath[p])) out.A1.push('one file registered under ' + byPath[p].length + ' keys: ' + byPath[p].join(', ') + ' (' + p + ')'); });
   // EF-A2: the file exists and its PNG size is its class's.
   keys.forEach((k) => {
     const e = reg[k];
@@ -272,6 +287,14 @@ for (const id of Object.keys(STORIES)) {
   const IMP = require('../content/story.generated.js').story;
   caught('one background file under two speakers for different scenes (duplicate registration)', 'A1', mut(IMP, (s) => {
     s.assets.portraits.pavilion_presenter.backgrounds['pavilion_reboot/urgency_stage'] = s.assets.portraits.pavilion_attendant.backgrounds['pavilion_reboot/record_printer']; }), /one file registered under 2 keys/);
+  // The re-timed-state exception is exact (game issue #32): a conditional reference sharing the file of a canonical state it
+  // does NOT name as its source, or a third key on the same file, is still a duplicate.
+  caught('conditional reference on the file of a canonical state it does not name (duplicate registration)', 'A1', mut(IMP, (s) => {
+    const cs = s.assets.sceneStates['grand_bellevue/restroom'].find((x) => x.id === 'redesign_20261201_contained');
+    s.assets.artStates['scene:grand_bellevue/restroom'].filter((x) => x.ref === 'restroom_redesign_active_jet').forEach((x) => { x.path = cs.path; }); }), /one file registered under 2 keys: .*redesign_20261201_contained/);
+  caught('a third key on a re-timed canonical file (duplicate registration)', 'A1', mut(IMP, (s) => {
+    const cs = s.assets.sceneStates['grand_bellevue/restroom'].find((x) => x.id === 'redesign_20261201_crane');
+    s.assets.sceneStates['grand_bellevue/restroom'].find((x) => x.id === 'redesign_20261201_contained').path = cs.path; }), /one file registered under 3 keys/);
   caught('production null art', 'A3', mut(R, (s) => { s.assets.portraits.receptionist.backgrounds.reception = null; }), /null art in a production story: portrait:receptionist:background:reception/);
   caught('production null item art', 'A3', mut(R, (s) => { s.items.wc_key.inspectArt = null; }), /null art in a production story: inspect:wc_key/);
   for (const dir of ['review', 'source', 'originals']) {

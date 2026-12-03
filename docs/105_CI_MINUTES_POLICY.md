@@ -29,12 +29,12 @@ The full run happened on every push to a non-draft PR and on every push to `main
 | Push to a draft PR | nothing (unchanged since docs/100) | **0** |
 | Non-draft routine PR push, or push to `main`, not touching the importer | content job, quick | **~5** |
 | ... touching the importer or what it imports | quick + the story-import acceptance suite | **~17–25** |
-| Non-draft gameplay/story/art/QA PR | content + full Chromium and Firefox browser suites | **~65**, only on the reviewed PR |
-| Non-draft PR with `full-browser-qa` label | content + full Chromium and Firefox browser suites | **~65** |
-| Version-tag push (`v*`) | content + full Chromium and Firefox browser suites | **~65**, release verification |
+| Non-draft gameplay/story/art/QA PR | content + full Chromium and Firefox browser suites | **~90**, only on the reviewed PR |
+| Non-draft PR with `full-browser-qa` label | content + full Chromium and Firefox browser suites | **~90** |
+| Version-tag push (`v*`) | content + full Chromium and Firefox browser suites | **~90**, release verification |
 | Actions → QA → Run workflow, scope `quick` | content job, quick | **~5** |
 | ... scope `chromium` | everything, browser suites in Chromium only | **~40** |
-| ... scope `full` (the old run) | everything, Chromium and Firefox | **~65** |
+| ... scope `full` (the old run) | everything, Chromium and Firefox | **~90** |
 
 The old policy charged about 70 minutes for every row except the first two. The amended policy
 keeps the substantial savings for routine/tooling/docs changes and avoids repeating the browser
@@ -80,8 +80,12 @@ objects. Anchoring them with a ref is an owner decision (none of them contains o
 
 **Browser job time limit:** the same run cut the browser job off at its 45-minute limit after 9 of
 12 suites had passed in both browsers (Playwright install ~12 min; the suites through Chapter 3
-~32 min). `main`'s run 45262294661 was cut off the same way. The limit is now 75 minutes, pinned by
+~32 min). `main`'s run 45262294661 was cut off the same way. The limit became 75 minutes, pinned by
 the policy check. Nothing else changed, and no suite was skipped or loosened.
+
+On 2026-12-03 (game issue #32, docs/108), PR run 47198139594 was cut off at 75 minutes. It was 21 minutes into the
+Chapter 4 suite, which now plays 26 redesign moments per browser, and every earlier suite had passed. The complete run is
+~90 minutes, so the limit is now 105, pinned by the policy check. No suite was skipped or loosened.
 
 **Other changes:**
 - `import --check` was dropped from CI. `import --verify` already builds `story/` (the same import and reachability walk) and fails on a build error, so the second walk was pure duplication.

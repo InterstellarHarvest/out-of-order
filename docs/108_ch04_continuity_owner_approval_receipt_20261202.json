@@ -1,0 +1,126 @@
+{
+  "status": "owner-approved; storyboard QA pending; not game-integrated",
+  "approval": {
+    "date": "2026-12-02",
+    "response": "approve",
+    "reviewCommit": "f321f69f24f4a698dc888af1aa712957aa7e0b7b"
+  },
+  "conditional": [
+    {
+      "id": "lobby_doors_removed",
+      "key": "scenes:grand_bellevue/lobby#states:continuity_20261202_lobby_doors_removed",
+      "assetPath": "art/scenes/grand_bellevue/states/continuity_20261202_lobby_doors_removed.png",
+      "sha256": "d37822bbe31bf687f20b0c230f7f1a73f959fd23172f557008cca0b561a69f90",
+      "gitBlob": "183b3c70512c53bfb32bf4d0360118b8f7ec708a",
+      "sourcePath": "docs/chapter-04/art-regeneration/completion/continuity_20261202/lobby_doors_removed_1x.png",
+      "selection": null
+    },
+    {
+      "id": "lot61_open",
+      "key": "scenes:grand_bellevue/lobby#states:continuity_20261202_lot61_open",
+      "assetPath": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_open.png",
+      "sha256": "a9f71f350eb0b7b0e8f135be8c11f9432eaf4c7f295a3164ec6a4ec158e856fd",
+      "gitBlob": "350ec90a04ffc603f8e7358608d8f68cf9b83c75",
+      "sourcePath": "docs/chapter-04/art-regeneration/completion/continuity_20261202/lot61_open_1x.png",
+      "selection": null
+    },
+    {
+      "id": "lot61_packed",
+      "key": "scenes:grand_bellevue/lobby#states:continuity_20261202_lot61_packed",
+      "assetPath": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_packed.png",
+      "sha256": "c931e3e9e7c1960d18b340acb910b5bb13a2a9af43a4aa69ae11b5c64861c855",
+      "gitBlob": "aa113465edaba10123004452188c7ae7fd94d1a6",
+      "sourcePath": "docs/chapter-04/art-regeneration/completion/continuity_20261202/lot61_packed_1x.png",
+      "selection": null
+    },
+    {
+      "id": "boiler_relieved",
+      "key": "scenes:grand_bellevue/boiler_room#states:continuity_20261202_boiler_relieved",
+      "assetPath": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_relieved.png",
+      "sha256": "1ac0d1efaa1ce56e2447bfb7015a8cee70110b0d253e477f3bf9f8a6c3de06ab",
+      "gitBlob": "ab64b7b67ddd786f2d383414190bb07cc8e5b123",
+      "sourcePath": "docs/chapter-04/art-regeneration/completion/continuity_20261202/boiler_relieved_1x.png",
+      "selection": null
+    },
+    {
+      "id": "boiler_inspection_hold",
+      "key": "scenes:grand_bellevue/boiler_room#states:continuity_20261202_boiler_inspection_hold",
+      "assetPath": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_inspection_hold.png",
+      "sha256": "48f6faaacea36efc4cbc75d51de118895b4818a9a5ead36cdf1f9186b5a3e7d9",
+      "gitBlob": "536e3d089c28a18f3baead592dde32ddc8886442",
+      "sourcePath": "docs/chapter-04/art-regeneration/completion/continuity_20261202/boiler_inspection_hold_1x.png",
+      "selection": null
+    },
+    {
+      "id": "boiler_staff_access",
+      "key": "scenes:grand_bellevue/boiler_room#states:continuity_20261202_boiler_staff_access",
+      "assetPath": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_staff_access.png",
+      "sha256": "bfd19066902d941d4664da778a2aefdc9035fda273d75f5d73ceab4a93895774",
+      "gitBlob": "2f09dcc71c6374ea19a87293fdbb37e89fd24fb8",
+      "sourcePath": "docs/chapter-04/art-regeneration/completion/continuity_20261202/boiler_staff_access_1x.png",
+      "selection": null
+    }
+  ],
+  "aliases": [
+    {
+      "alias": "refreshment_table",
+      "sourceKey": "scenes:grand_bellevue/ballroom#states:redesign_20261201_base",
+      "key": "scenes:grand_bellevue/refreshment_table#states:continuity_20261202_quiet",
+      "assetPath": "art/scenes/grand_bellevue/states/refreshment_table_continuity_20261202_quiet.png",
+      "sha256": "8a9319c2d4509a2839f57d04e2e706ccddfce9f49aaae515b26d0a7beb5effb6",
+      "gitBlob": "aec9c6cacc6d36669826bdc0614c52fe5c0b73c9",
+      "selection": {
+        "at": [
+          "chapter-04:hotel_commodore_bixby",
+          "chapter-04:hotel_bixby_emergency",
+          "chapter-04:hotel_bixby_trade"
+        ]
+      }
+    },
+    {
+      "alias": "wedding_entry",
+      "sourceKey": "scenes:grand_bellevue/ballroom#states:redesign_20261201_base",
+      "key": "scenes:grand_bellevue/wedding_entry#states:continuity_20261202_quiet",
+      "assetPath": "art/scenes/grand_bellevue/states/wedding_entry_continuity_20261202_quiet.png",
+      "sha256": "8a9319c2d4509a2839f57d04e2e706ccddfce9f49aaae515b26d0a7beb5effb6",
+      "gitBlob": "aec9c6cacc6d36669826bdc0614c52fe5c0b73c9",
+      "selection": {
+        "at": [
+          "chapter-04:entry_door_reverse_end"
+        ]
+      }
+    },
+    {
+      "alias": "bridal_corridor",
+      "sourceKey": "scenes:grand_bellevue/service_passage#states:redesign_20261201_base",
+      "key": "scenes:grand_bellevue/bridal_corridor#states:continuity_20261202_quiet",
+      "assetPath": "art/scenes/grand_bellevue/states/bridal_corridor_continuity_20261202_quiet.png",
+      "sha256": "39691a57e5d12dc4b2e5980c06b55754e77bc25232280593d7a7706e72350b8b",
+      "gitBlob": "3e11a3e774f6a07ca49bc5fa24a74b6e59d11c9f",
+      "selection": {
+        "at": [
+          "chapter-04:hotel_bridal_corridor_exit"
+        ]
+      }
+    },
+    {
+      "alias": "freight_lift",
+      "sourceKey": "scenes:grand_bellevue/upper_salvage#states:redesign_20261201_base",
+      "key": "scenes:grand_bellevue/freight_lift#states:continuity_20261202_quiet",
+      "assetPath": "art/scenes/grand_bellevue/states/freight_lift_continuity_20261202_quiet.png",
+      "sha256": "8014af6a3cfe8fc916d716c11e65f2b20127f448ec9e5335e13cef5116e63830",
+      "gitBlob": "572f8a990005904868088eaa29d2b128a9f036aa",
+      "selection": {
+        "at": [
+          "chapter-04:hotel_freight_wc_misunderstanding"
+        ]
+      }
+    }
+  ],
+  "narrative": {
+    "node": "entry_attendant_honest_end",
+    "old": "a man carrying an enormous flower arrangement",
+    "next": "someone carrying an enormous flower arrangement"
+  },
+  "legacy": "No existing art records, files or game integration report modified. Alias state uses a distinct path with same git blob as quiet approved source."
+}

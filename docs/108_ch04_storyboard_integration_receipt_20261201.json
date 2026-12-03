@@ -1,0 +1,704 @@
+{
+  "schema": "ch04-redesign-storyboard-integration-v1",
+  "authorization": "Owner replied 'do it' following recommendation to proceed directly to storyboard integration.",
+  "sourceCommit": "1013cfb8ae661c0482003d4a69cd910f6a84ff37",
+  "approvalCommit": "d42cd527f934f91c48e8813e964872b1228e1faa",
+  "scope": "Storyboard selected replacement states; original game-integrated bases retained for prior build integrity",
+  "counts": {
+    "selectedFrames": 30,
+    "authoredNodesMapped": 109,
+    "unboundFrames": 6
+  },
+  "frames": [
+    {
+      "scene": "grand_bellevue/lobby",
+      "stateId": "redesign_20261201_base",
+      "key": "scenes:grand_bellevue/lobby#states:redesign_20261201_base",
+      "path": "art/scenes/grand_bellevue/states/lobby_redesign_20261201_base.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot64/lobby_podium_contact_v01_1x.png",
+      "gitBlobSha": "3a5abe9f35dfb7847c658ae2c7f63cf34f81e9ab",
+      "sha256": "c30f9b549dc0ae3756291a1ce2c6f67c83398cb1514426cbf6997a3bb456323d",
+      "bytes": 53367,
+      "nodes": [
+        "entry_backstage_exit",
+        "hotel_lobby_view",
+        "hotel_auctioneer_arrival",
+        "hotel_auction_reopen_53",
+        "hotel_auction_testimonial",
+        "hotel_auction_bride_ally",
+        "hotel_auction_dispute_ticket",
+        "hotel_auction_chair_lot31",
+        "hotel_chair_vegetation_inspection",
+        "hotel_chair_examiner_inspection",
+        "hotel_chair_stapler_stealth",
+        "hotel_chair_stapler_caught",
+        "hotel_chair_staff_escort",
+        "hotel_chair_ring_focus",
+        "hotel_ring_retrieved",
+        "hotel_ring_slips",
+        "hotel_ring_in_pocket",
+        "hotel_ring_show_bride",
+        "hotel_bride_ring_handover",
+        "hotel_bride_ring_bathroom",
+        "hotel_collection_ring_to_bride",
+        "hotel_lot61_pod_auction",
+        "hotel_lot61_pod_escaped",
+        "fatal_lot61_folded",
+        "hotel_lot61_pod_declined",
+        "hotel_ring_inspect_inscription",
+        "hotel_auctioneer_restroom_inventory",
+        "hotel_auctioneer_lot14_dispute",
+        "hotel_auctioneer_lot14_recall"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:entry_backstage_exit",
+          "chapter-04:hotel_lobby_view",
+          "chapter-04:hotel_auctioneer_arrival",
+          "chapter-04:hotel_auction_reopen_53",
+          "chapter-04:hotel_auction_testimonial",
+          "chapter-04:hotel_auction_bride_ally",
+          "chapter-04:hotel_auction_dispute_ticket",
+          "chapter-04:hotel_auction_chair_lot31",
+          "chapter-04:hotel_chair_vegetation_inspection",
+          "chapter-04:hotel_chair_examiner_inspection",
+          "chapter-04:hotel_chair_stapler_stealth",
+          "chapter-04:hotel_chair_stapler_caught",
+          "chapter-04:hotel_chair_staff_escort",
+          "chapter-04:hotel_chair_ring_focus",
+          "chapter-04:hotel_ring_retrieved",
+          "chapter-04:hotel_ring_slips",
+          "chapter-04:hotel_ring_in_pocket",
+          "chapter-04:hotel_ring_show_bride",
+          "chapter-04:hotel_bride_ring_handover",
+          "chapter-04:hotel_bride_ring_bathroom",
+          "chapter-04:hotel_collection_ring_to_bride",
+          "chapter-04:hotel_lot61_pod_auction",
+          "chapter-04:hotel_lot61_pod_escaped",
+          "chapter-04:fatal_lot61_folded",
+          "chapter-04:hotel_lot61_pod_declined",
+          "chapter-04:hotel_ring_inspect_inscription",
+          "chapter-04:hotel_auctioneer_restroom_inventory",
+          "chapter-04:hotel_auctioneer_lot14_dispute",
+          "chapter-04:hotel_auctioneer_lot14_recall"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/restroom",
+      "stateId": "redesign_20261201_base",
+      "key": "scenes:grand_bellevue/restroom#states:redesign_20261201_base",
+      "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_base.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot06/restroom_empty_approved_layout_muted_v04_1x.png",
+      "gitBlobSha": "e237b9ef772f01e04d881faf32ef97788aa939db",
+      "sha256": "ed8508459669e3101fd1be0170a9acc875b3eb4a154a1825cf4acfc1fff6c66b",
+      "bytes": 37533,
+      "nodes": [],
+      "selection": null
+    },
+    {
+      "scene": "grand_bellevue/service_passage",
+      "stateId": "redesign_20261201_base",
+      "key": "scenes:grand_bellevue/service_passage#states:redesign_20261201_base",
+      "path": "art/scenes/grand_bellevue/states/service_passage_redesign_20261201_base.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot62/passage_empty_native_touch_v01_1x.png",
+      "gitBlobSha": "3e11a3e774f6a07ca49bc5fa24a74b6e59d11c9f",
+      "sha256": "39691a57e5d12dc4b2e5980c06b55754e77bc25232280593d7a7706e72350b8b",
+      "bytes": 53685,
+      "nodes": [
+        "hotel_bride_service_shortcut",
+        "hotel_wedding_service_shortcut",
+        "hotel_water_outage_confirmation"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_bride_service_shortcut",
+          "chapter-04:hotel_wedding_service_shortcut",
+          "chapter-04:hotel_water_outage_confirmation"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/ballroom",
+      "stateId": "redesign_20261201_base",
+      "key": "scenes:grand_bellevue/ballroom#states:redesign_20261201_base",
+      "path": "art/scenes/grand_bellevue/states/ballroom_redesign_20261201_base.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot64/ballroom_piano_contact_v01_1x.png",
+      "gitBlobSha": "aec9c6cacc6d36669826bdc0614c52fe5c0b73c9",
+      "sha256": "8a9319c2d4509a2839f57d04e2e706ccddfce9f49aaae515b26d0a7beb5effb6",
+      "bytes": 63599,
+      "nodes": [],
+      "selection": null
+    },
+    {
+      "scene": "grand_bellevue/loading_dock",
+      "stateId": "redesign_20261201_base",
+      "key": "scenes:grand_bellevue/loading_dock#states:redesign_20261201_base",
+      "path": "art/scenes/grand_bellevue/states/loading_dock_redesign_20261201_base.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot63/loading_dock_prop_touch_v01_1x.png",
+      "gitBlobSha": "3f1bfa056556d2e6bab8e335a4092f09d870df76",
+      "sha256": "95800360f4678afe74b77326c9e5a1d4e80c4cfcbbc7c0c25b5c27d67591905a",
+      "bytes": 62256,
+      "nodes": [],
+      "selection": null
+    },
+    {
+      "scene": "grand_bellevue/loading_lane",
+      "stateId": "redesign_20261201_base",
+      "key": "scenes:grand_bellevue/loading_lane#states:redesign_20261201_base",
+      "path": "art/scenes/grand_bellevue/states/loading_lane_redesign_20261201_base.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot63/loading_lane_prop_touch_v01_1x.png",
+      "gitBlobSha": "dde0fd5505842f353955dadbd871898999d15f9c",
+      "sha256": "1c56bf51a0dd5662823f3bd666368f1919462583da643c67eadacdc0ee2ca57e",
+      "bytes": 34373,
+      "nodes": [],
+      "selection": null
+    },
+    {
+      "scene": "grand_bellevue/service_alley",
+      "stateId": "redesign_20261201_base",
+      "key": "scenes:grand_bellevue/service_alley#states:redesign_20261201_base",
+      "path": "art/scenes/grand_bellevue/states/service_alley_redesign_20261201_base.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/completion/native_pixel_corrections_20261201/service_alley_empty_1x.png",
+      "gitBlobSha": "23493d4f90ae24acba1e762b16a9e772ac5436ed",
+      "sha256": "dfd9d79d4ad369932f7d010d8401a643c96677abd72d2d1507cd5898d3e18d31",
+      "bytes": 28415,
+      "nodes": [],
+      "selection": null
+    },
+    {
+      "scene": "grand_bellevue/staff_lavatory",
+      "stateId": "redesign_20261201_base",
+      "key": "scenes:grand_bellevue/staff_lavatory#states:redesign_20261201_base",
+      "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_base.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot63/staff_storage_prop_touch_v01_1x.png",
+      "gitBlobSha": "3147bb7f27d7c9f95787b93aa23e2fc6666dfbfa",
+      "sha256": "6205b609e561bade91a885bd8bad2275c230fd78f7de0c35d1575a1c6ddeb016",
+      "bytes": 29103,
+      "nodes": [
+        "hotel_staff_lavatory_storage"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_staff_lavatory_storage"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/bridal_lavatory",
+      "stateId": "redesign_20261201_base",
+      "key": "scenes:grand_bellevue/bridal_lavatory#states:redesign_20261201_base",
+      "path": "art/scenes/grand_bellevue/states/bridal_lavatory_redesign_20261201_base.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot63/bridal_lavatory_prop_touch_v01_1x.png",
+      "gitBlobSha": "ec5eb3b658822e4213e42bc08bf73c7d0d6b07e2",
+      "sha256": "dd319695373e354bd2574c8a72c1980f15012508efadf35cab6f58a7c4a00e09",
+      "bytes": 34488,
+      "nodes": [
+        "hotel_seashell_room",
+        "hotel_seashell_inspect",
+        "hotel_seashell_first_attempt",
+        "hotel_seashell_instructions",
+        "hotel_seashell_complaint",
+        "hotel_seashell_second_attempt",
+        "hotel_seashell_assessment_appeal"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_seashell_room",
+          "chapter-04:hotel_seashell_inspect",
+          "chapter-04:hotel_seashell_first_attempt",
+          "chapter-04:hotel_seashell_instructions",
+          "chapter-04:hotel_seashell_complaint",
+          "chapter-04:hotel_seashell_second_attempt",
+          "chapter-04:hotel_seashell_assessment_appeal"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/upper_salvage",
+      "stateId": "redesign_20261201_base",
+      "key": "scenes:grand_bellevue/upper_salvage#states:redesign_20261201_base",
+      "path": "art/scenes/grand_bellevue/states/upper_salvage_redesign_20261201_base.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot64/upper_salvage_stall_contact_v01_1x.png",
+      "gitBlobSha": "572f8a990005904868088eaa29d2b128a9f036aa",
+      "sha256": "8014af6a3cfe8fc916d716c11e65f2b20127f448ec9e5335e13cef5116e63830",
+      "bytes": 52924,
+      "nodes": [],
+      "selection": null
+    },
+    {
+      "scene": "grand_bellevue/bridal_dressing_room",
+      "stateId": "redesign_20261201_base",
+      "key": "scenes:grand_bellevue/bridal_dressing_room#states:redesign_20261201_base",
+      "path": "art/scenes/grand_bellevue/states/bridal_dressing_room_redesign_20261201_base.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot64/bridal_dressing_rack_contact_v01_1x.png",
+      "gitBlobSha": "dca277cc361fcb5d7b502b208f6390db90b3fb89",
+      "sha256": "6838b99be2afb3ae909cc041e796b649bf24cc158ad2f229ad62c170ea60ede4",
+      "bytes": 42838,
+      "nodes": [
+        "hotel_bridal_room",
+        "hotel_bridal_door_knock",
+        "hotel_bridal_door_focus",
+        "hotel_bridal_criteria",
+        "hotel_bridal_false_claim",
+        "hotel_bridal_emergency_override",
+        "hotel_bridal_ring_argument",
+        "hotel_bridal_gown_focus",
+        "hotel_bridal_gown_motor",
+        "hotel_bridal_gown_camera",
+        "hotel_bridal_gown_try",
+        "fatal_bridal_made_to_measure",
+        "hotel_bridal_autofit_survived",
+        "hotel_bridal_door_options"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_bridal_room",
+          "chapter-04:hotel_bridal_door_knock",
+          "chapter-04:hotel_bridal_door_focus",
+          "chapter-04:hotel_bridal_criteria",
+          "chapter-04:hotel_bridal_false_claim",
+          "chapter-04:hotel_bridal_emergency_override",
+          "chapter-04:hotel_bridal_ring_argument",
+          "chapter-04:hotel_bridal_gown_focus",
+          "chapter-04:hotel_bridal_gown_motor",
+          "chapter-04:hotel_bridal_gown_camera",
+          "chapter-04:hotel_bridal_gown_try",
+          "chapter-04:fatal_bridal_made_to_measure",
+          "chapter-04:hotel_bridal_autofit_survived",
+          "chapter-04:hotel_bridal_door_options"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/maintenance",
+      "stateId": "redesign_20261201_base",
+      "key": "scenes:grand_bellevue/maintenance#states:redesign_20261201_base",
+      "path": "art/scenes/grand_bellevue/states/maintenance_redesign_20261201_base.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot49/maintenance_quiet_brass_v03b_40c_1x.png",
+      "gitBlobSha": "e6f979cb980bb7e2196a650881edd58f9d47181d",
+      "sha256": "0296fb20dfe9fe266facfb6e8318043163cea1b9b840daf798485685353eba6d",
+      "bytes": 49770,
+      "nodes": [
+        "hotel_pipe_tunnel",
+        "hotel_isolator_panel",
+        "hotel_isolator_restrooms",
+        "hotel_isolator_entire",
+        "hotel_boiler_groom_encounter",
+        "hotel_groom_show_ring",
+        "hotel_groom_directions_to_lavatory",
+        "hotel_groom_leave_behind",
+        "hotel_boiler_service_passage"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_pipe_tunnel",
+          "chapter-04:hotel_isolator_panel",
+          "chapter-04:hotel_isolator_restrooms",
+          "chapter-04:hotel_isolator_entire",
+          "chapter-04:hotel_boiler_groom_encounter",
+          "chapter-04:hotel_groom_show_ring",
+          "chapter-04:hotel_groom_directions_to_lavatory",
+          "chapter-04:hotel_groom_leave_behind",
+          "chapter-04:hotel_boiler_service_passage"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/public_corridor",
+      "stateId": "redesign_20261201_base",
+      "key": "scenes:grand_bellevue/public_corridor#states:redesign_20261201_base",
+      "path": "art/scenes/grand_bellevue/states/public_corridor_redesign_20261201_base.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot62/corridor_dry_native_touch_v01_1x.png",
+      "gitBlobSha": "1e3d2a3fb797e168474ff5a394bcd4491eae89be",
+      "sha256": "b1b0d299fb1e82de6ba007e1747e07fac798b3058a665f0836dbcfe3a04a2ca9",
+      "bytes": 42579,
+      "nodes": [
+        "hotel_stall_public_corridor_walk"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_stall_public_corridor_walk"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/service_stairs",
+      "stateId": "redesign_20261201_base",
+      "key": "scenes:grand_bellevue/service_stairs#states:redesign_20261201_base",
+      "path": "art/scenes/grand_bellevue/states/service_stairs_redesign_20261201_base.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot64/service_stairs_trolley_contact_v01_1x.png",
+      "gitBlobSha": "17a8969cddd2bdb63af08992f920c0acb02e1cdd",
+      "sha256": "3e0801139d73534b0d07027e0057d392591b4c9994532014636439dae488ba79",
+      "bytes": 45144,
+      "nodes": [
+        "hotel_maintenance_dock_exit"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_maintenance_dock_exit"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/boiler_access",
+      "stateId": "redesign_20261201_base",
+      "key": "scenes:grand_bellevue/boiler_access#states:redesign_20261201_base",
+      "path": "art/scenes/grand_bellevue/states/boiler_access_redesign_20261201_base.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot59/boiler_access_material_clusters_v04_48c_1x.png",
+      "gitBlobSha": "a99bd0f5105539a0db8b9c3fd27f0539db4a499f",
+      "sha256": "01bc60ee2176cde40de964d4e1054e738c90d2a1f4de987a57e7b92fd2e2e0b7",
+      "bytes": 56235,
+      "nodes": [
+        "hotel_collection_slip_unnoticed",
+        "hotel_collection_slip_spotted"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_collection_slip_unnoticed",
+          "chapter-04:hotel_collection_slip_spotted"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/boiler_room",
+      "stateId": "redesign_20261201_base",
+      "key": "scenes:grand_bellevue/boiler_room#states:redesign_20261201_base",
+      "path": "art/scenes/grand_bellevue/states/boiler_room_redesign_20261201_base.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot59/boiler_room_material_clusters_v06_48c_1x.png",
+      "gitBlobSha": "6ad8b2e34b26bda4994a33d7210676c692456b52",
+      "sha256": "ba6faf8bb5b93fad0c24429a5d2730dd3483e3f427bc37baadef3bd22381796f",
+      "bytes": 57783,
+      "nodes": [
+        "hotel_boiler_pressure_intro",
+        "hotel_boiler_pressure_relieved",
+        "fatal_boiler_pressed_and_steamed",
+        "hotel_boiler_dispute_hold",
+        "hotel_boiler_staff_access"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_boiler_pressure_intro",
+          "chapter-04:hotel_boiler_pressure_relieved",
+          "chapter-04:fatal_boiler_pressed_and_steamed",
+          "chapter-04:hotel_boiler_dispute_hold",
+          "chapter-04:hotel_boiler_staff_access"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/restroom",
+      "stateId": "redesign_20261201_contained",
+      "key": "scenes:grand_bellevue/restroom#states:redesign_20261201_contained",
+      "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_contained.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/completion/npc_scene_review_20261201/restroom_contained_1x.png",
+      "gitBlobSha": "b3ef17504e324d82511d1fe5e55ee68110f8daf9",
+      "sha256": "841378293610080795a136362966d26ed4632a4ee8fca051dbb8e00b43bcb8c7",
+      "bytes": 25384,
+      "nodes": [
+        "hotel_restroom_entry",
+        "hotel_restroom_plumber",
+        "hotel_valve_braced",
+        "hotel_stall_lot_claimed",
+        "hotel_wheel_return",
+        "hotel_key_master_cabinet"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_restroom_entry",
+          "chapter-04:hotel_restroom_plumber",
+          "chapter-04:hotel_valve_braced",
+          "chapter-04:hotel_stall_lot_claimed",
+          "chapter-04:hotel_wheel_return",
+          "chapter-04:hotel_key_master_cabinet"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/restroom",
+      "stateId": "redesign_20261201_active_jet",
+      "key": "scenes:grand_bellevue/restroom#states:redesign_20261201_active_jet",
+      "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_active_jet.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/completion/npc_scene_review_20261201/restroom_active_1x.png",
+      "gitBlobSha": "3c26bf8102b35106ab581e8e38b06d04e5a8e2b1",
+      "sha256": "86e56ab0b3eef95bbe2b6ca860f4cf0ff78ab69b9aeadc960d98df08a944287d",
+      "bytes": 25438,
+      "nodes": [
+        "hotel_wheel_buyer_lead",
+        "hotel_lot_receipt_study"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_wheel_buyer_lead",
+          "chapter-04:hotel_lot_receipt_study"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/restroom",
+      "stateId": "redesign_20261201_flooded_eddie",
+      "key": "scenes:grand_bellevue/restroom#states:redesign_20261201_flooded_eddie",
+      "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_flooded_eddie.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot66/restroom_flood_eddie_basket_scale_v02_1x.png",
+      "gitBlobSha": "2850270b46aa2504f207dd776036fdeb6b717bf4",
+      "sha256": "cf8c55fb0b6e90c41b4f1b62c7df63cc96d856d8b4807dfcd3c0ff25e5d2ea76",
+      "bytes": 37835,
+      "nodes": [
+        "hotel_valve_flood"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_valve_flood"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/restroom",
+      "stateId": "redesign_20261201_crane",
+      "key": "scenes:grand_bellevue/restroom#states:redesign_20261201_crane",
+      "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_crane.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/completion/npc_scene_review_20261201/restroom_crane_1x.png",
+      "gitBlobSha": "f942826c86393f3943975eb263b3add76dee083d",
+      "sha256": "5775df40ff44d8bb4f03dc956cb42697891cce317f1859ed769e2b5777e7c822",
+      "bytes": 25246,
+      "nodes": [
+        "hotel_stall_porter_protest",
+        "hotel_stall_crane_success",
+        "fatal_stall_final_occupancy"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_stall_porter_protest",
+          "chapter-04:hotel_stall_crane_success",
+          "chapter-04:fatal_stall_final_occupancy"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/service_passage",
+      "stateId": "redesign_20261201_porter_chair",
+      "key": "scenes:grand_bellevue/service_passage#states:redesign_20261201_porter_chair",
+      "path": "art/scenes/grand_bellevue/states/service_passage_redesign_20261201_porter_chair.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot62/passage_action_native_touch_v01_1x.png",
+      "gitBlobSha": "ceb6acdae5ff651c9f78e71f7db976b79f8df80a",
+      "sha256": "67c77316984f366774c316010bbf89f87e2c8c2e950cfc8373ee26e65d1877c0",
+      "bytes": 56140,
+      "nodes": [
+        "hotel_chair_follow_collection",
+        "hotel_chair_staff_escort_loading",
+        "hotel_collection_stairs",
+        "hotel_collection_ring_focus",
+        "hotel_collection_ring_porter_recovery",
+        "hotel_collection_ring_stapler_recovery",
+        "hotel_collection_ring_in_pocket",
+        "hotel_collection_porters_groom_clue",
+        "hotel_collection_staff_pass",
+        "hotel_collection_staff_pass_first",
+        "hotel_collection_staff_pass_recognized",
+        "hotel_collection_staff_pass_authorized"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_chair_follow_collection",
+          "chapter-04:hotel_chair_staff_escort_loading",
+          "chapter-04:hotel_collection_stairs",
+          "chapter-04:hotel_collection_ring_focus",
+          "chapter-04:hotel_collection_ring_porter_recovery",
+          "chapter-04:hotel_collection_ring_stapler_recovery",
+          "chapter-04:hotel_collection_ring_in_pocket",
+          "chapter-04:hotel_collection_porters_groom_clue",
+          "chapter-04:hotel_collection_staff_pass",
+          "chapter-04:hotel_collection_staff_pass_first",
+          "chapter-04:hotel_collection_staff_pass_recognized",
+          "chapter-04:hotel_collection_staff_pass_authorized"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/public_corridor",
+      "stateId": "redesign_20261201_flooded",
+      "key": "scenes:grand_bellevue/public_corridor#states:redesign_20261201_flooded",
+      "path": "art/scenes/grand_bellevue/states/public_corridor_redesign_20261201_flooded.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot62/corridor_flood_native_touch_v01_1x.png",
+      "gitBlobSha": "726deabd8a941e4f30e413f1a068a0e002c318ec",
+      "sha256": "f114c280c50b794fc922c03178332693bf297dbd1b0b1789ed59f89a0f2a99e5",
+      "bytes": 50041,
+      "nodes": [
+        "hotel_flooded_public_corridor"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_flooded_public_corridor"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/staff_lavatory",
+      "stateId": "redesign_20261201_sold",
+      "key": "scenes:grand_bellevue/staff_lavatory#states:redesign_20261201_sold",
+      "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_sold.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot63/staff_sold_prop_touch_v01_1x.png",
+      "gitBlobSha": "b4b2b4a8207a35f59bd75a2c1b05d2623b7143a6",
+      "sha256": "abf24393c02ceec54eb952bd3097a4127c7b5b9f6a4844703f7901cd45912572",
+      "bytes": 31183,
+      "nodes": [
+        "hotel_staff_lavatory_move_boxes"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_staff_lavatory_move_boxes"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/staff_lavatory",
+      "stateId": "redesign_20261201_permit",
+      "key": "scenes:grand_bellevue/staff_lavatory#states:redesign_20261201_permit",
+      "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_permit.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/pilot63/staff_permit_prop_touch_v01_1x.png",
+      "gitBlobSha": "24f97927b6cb8cab9afc5a4097e7e0d09d22521a",
+      "sha256": "0ca027deb47eea7b5c2da1c8ac73897d7d1cc1489376891fd50c78d19a2dc0d6",
+      "bytes": 31612,
+      "nodes": [
+        "hotel_staff_lavatory_temporary_use_permit"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_staff_lavatory_temporary_use_permit"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/service_alley",
+      "stateId": "redesign_20261201_sofa",
+      "key": "scenes:grand_bellevue/service_alley#states:redesign_20261201_sofa",
+      "path": "art/scenes/grand_bellevue/states/service_alley_redesign_20261201_sofa.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/completion/native_pixel_corrections_20261201/service_alley_sofa_1x.png",
+      "gitBlobSha": "9f5b607d42c5314114e80e1af4112e2d5a665e23",
+      "sha256": "c83cb3a5cb1efd48b9cf170ebd7d0fd3c8e5bf37203463270149c546fa00e572",
+      "bytes": 31160,
+      "nodes": [
+        "entry_presenter_help_end"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:entry_presenter_help_end"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/service_alley",
+      "stateId": "redesign_20261201_delivery",
+      "key": "scenes:grand_bellevue/service_alley#states:redesign_20261201_delivery",
+      "path": "art/scenes/grand_bellevue/states/service_alley_redesign_20261201_delivery.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/completion/native_pixel_corrections_20261201/service_alley_delivery_1x.png",
+      "gitBlobSha": "ddae63085bdaa58577c9bdf6ffdc33c8a220ff2d",
+      "sha256": "04e08f415eed4a342d2bb9056f8e2044c276e69ed55f0e0f5bd16702b2ecd4f9",
+      "bytes": 32392,
+      "nodes": [
+        "entry_attendant_honest_end"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:entry_attendant_honest_end"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/loading_lane",
+      "stateId": "redesign_20261201_crew",
+      "key": "scenes:grand_bellevue/loading_lane#states:redesign_20261201_crew",
+      "path": "art/scenes/grand_bellevue/states/loading_lane_redesign_20261201_crew.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/completion/native_pixel_corrections_20261201/loading_lane_1x.png",
+      "gitBlobSha": "864e84b56146d11200e3bd55e8bcf901596ab428",
+      "sha256": "980b6e8d308095569c319787eba8d8ca221fc76049ce927e5d1dd4e3155d92fa",
+      "bytes": 26587,
+      "nodes": [
+        "entry_locomotion_fail"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:entry_locomotion_fail"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/loading_dock",
+      "stateId": "redesign_20261201_cake",
+      "key": "scenes:grand_bellevue/loading_dock#states:redesign_20261201_cake",
+      "path": "art/scenes/grand_bellevue/states/loading_dock_redesign_20261201_cake.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/completion/npc_scene_review_20261201/loading_dock_1x.png",
+      "gitBlobSha": "e608f916a8668b388f4fc12ae942d47626ec92c0",
+      "sha256": "cd4787b8e3597a9550a34af690e2f3a750cc8773351d17dd314493a643eca531",
+      "bytes": 37357,
+      "nodes": [
+        "hotel_service_arrival",
+        "hotel_service_foreman",
+        "hotel_service_park_exit"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_service_arrival",
+          "chapter-04:hotel_service_foreman",
+          "chapter-04:hotel_service_park_exit"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/ballroom",
+      "stateId": "redesign_20261201_organizer_florist",
+      "key": "scenes:grand_bellevue/ballroom#states:redesign_20261201_organizer_florist",
+      "path": "art/scenes/grand_bellevue/states/ballroom_redesign_20261201_organizer_florist.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/completion/native_pixel_corrections_20261201/ballroom_1x.png",
+      "gitBlobSha": "8bd591331045a700af2c91d52bc5cd03d97dc29d",
+      "sha256": "2c3e9df85a7c375abf93433f2daef15a645f4d7444450d45a82bc2195e376aaf",
+      "bytes": 36679,
+      "nodes": [
+        "hotel_bridal_organizer",
+        "hotel_wedding_arrival"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_bridal_organizer",
+          "chapter-04:hotel_wedding_arrival"
+        ]
+      }
+    },
+    {
+      "scene": "grand_bellevue/upper_salvage",
+      "stateId": "redesign_20261201_clerk",
+      "key": "scenes:grand_bellevue/upper_salvage#states:redesign_20261201_clerk",
+      "path": "art/scenes/grand_bellevue/states/upper_salvage_redesign_20261201_clerk.png",
+      "sourcePath": "docs/chapter-04/art-regeneration/completion/npc_scene_review_20261201/upper_salvage_1x.png",
+      "gitBlobSha": "0a7fe07c85df62224b7cf583eedce14374123b43",
+      "sha256": "4764c97c41c858d82b61051ebc6f33e87d4e3a24b9b58a9a32d4d0bb7d590060",
+      "bytes": 31478,
+      "nodes": [
+        "hotel_upper_salvage_arrival",
+        "hotel_upper_salvage_clerk_directions"
+      ],
+      "selection": {
+        "at": [
+          "chapter-04:hotel_upper_salvage_arrival",
+          "chapter-04:hotel_upper_salvage_clerk_directions"
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "sourceGitBlobIDs": true,
+    "sourceBytes": true,
+    "decodedNativeDimensions": true,
+    "sha256": true,
+    "noOverlappingNodeSelections": true,
+    "completeCoverageOf16SceneIDs": true,
+    "storyUnchanged": true,
+    "originalGameIntegrationReportUnchanged": true
+  },
+  "runtimeOpenIssues": [
+    "Beat-aware dispatch for hotel_restroom_plumber (contained before jet; active from violent jet), hotel_stall_lot_claimed (contained before CLANK; crane after cables), hotel_wheel_return and hotel_key_master_cabinet (flow/flood until shutoff then contained). Do not treat node-entry effects as timed cues.",
+    "Existing game-owned conditional art for lobby, restroom, corridor etc. must be reconciled, not silently removed. Unreviewed older state art may need separate native correction or preservation.",
+    "Approved empty masters with no current default node are registered unbound. Use exact selected bytes for eventual base replacement, without falsely labeling them integrated into the game.",
+    "Existing story text describes a man carrying flowers in the Service Alley; selected delivery scene depicts a woman. No narrative changed; preserve owner-approved image and flag discrepancy for gameplay PMO."
+  ]
+}

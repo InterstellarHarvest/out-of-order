@@ -1,6 +1,6 @@
 {
   "schema": "cyoa-conditional-art-v1",
-  "about": "GAME-OWNED conditional art dispatch for Chapter 4 (game issue #27, game docs/107 section 5). The 28 approved preserved conditional references of public docs/152 section 4, copied byte-for-byte, and when each is shown: the authored node(s), the real state, and the authored text beat at which it starts (beat) or stops (until). They are references, not storyboard selections: no key, flag or story id is added. A state with a region draws only that rectangle of its own opaque image over the selected image (the NEW-18 water, combinable with the wheel states: its difference box is disjoint from theirs). \"inspect\": a presentation-only INSPECT action on a Focus A node (public docs/145 and docs/152 section 5) opening its approved 565x451 square image in the inspector window; its title and text quote the node itself (the panel name from its text, and its first text run), never new prose.",
+  "about": "GAME-OWNED conditional art dispatch for Chapter 4 (game issue #27, game docs/107 section 5). The 28 approved preserved conditional references of public docs/152 section 4, copied byte-for-byte, and when each is shown: the authored node(s), the real state, and the authored text beat at which it starts (beat) or stops (until). They are references, not storyboard selections: no key, flag or story id is added. A state with a region draws only that rectangle of its own opaque image over the selected image (the NEW-18 water, combinable with the wheel states: its difference box is disjoint from theirs). \"inspect\": a presentation-only INSPECT action on a Focus A node (public docs/145 and docs/152 section 5) opening its approved 565x451 square image in the inspector window; its title and text quote the node itself (the panel name from its text, and its first text run), never new prose. Game issue #32 (game docs/108): the approved 30-frame main-scene redesign (storyboard 2c0ebc4) is shown by its canonical node-level scene states; this file keeps only the within-node beats those states cannot express, as references to the exact approved redesign frames (source.record names the canonical state): the restroom burst and crane from their beats, the active jet until the shutoff beats, and the staff lavatory boxes and SOLD frames until theirs. The seven old main-scene references they supersede stay installed at their approved bytes, declared unbound with the replacement named. The lobby door removal, Lot 61 and Boiler states are not newly approved replacements and keep their authored behavior (old backgrounds; docs/108 section 6). Game issue #32, owner continuity approval 2026-12-02 (storyboard PR #85): the lobby door removal, Lot 61 and boiler states keep every id, node, beat and after-rule, and now show the approved continuity frames drawn on the redesigned lobby and boiler room; their earlier references stay installed, unbound as superseded.",
   "storyboard": {
     "repo": "InterstellarHarvest/CYOA-storyboard",
     "revision": "8bb4993b23764b0316d5b1b4336887a587e848b3"
@@ -19,7 +19,8 @@
         "repo": "InterstellarHarvest/CYOA-storyboard",
         "revision": "8bb4993b23764b0316d5b1b4336887a587e848b3",
         "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-04/b2-19/lobby-doors-removed.png"
-      }
+      },
+      "unbound": "superseded by the approved continuity scenes:grand_bellevue/lobby#states:continuity_20261202_lobby_doors_removed (game issue #32, owner approval 2026-12-02): shown at the same states, beats and nodes through continuity_lobby_doors_removed"
     },
     {
       "id": "lot61_open",
@@ -34,7 +35,8 @@
         "repo": "InterstellarHarvest/CYOA-storyboard",
         "revision": "8bb4993b23764b0316d5b1b4336887a587e848b3",
         "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-04/b2-19/lot61-open.png"
-      }
+      },
+      "unbound": "superseded by the approved continuity scenes:grand_bellevue/lobby#states:continuity_20261202_lot61_open (game issue #32, owner approval 2026-12-02): shown at the same states, beats and nodes through continuity_lot61_open"
     },
     {
       "id": "lot61_packed",
@@ -49,7 +51,8 @@
         "repo": "InterstellarHarvest/CYOA-storyboard",
         "revision": "8bb4993b23764b0316d5b1b4336887a587e848b3",
         "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-04/b2-19/lot61-packed.png"
-      }
+      },
+      "unbound": "superseded by the approved continuity scenes:grand_bellevue/lobby#states:continuity_20261202_lot61_packed (game issue #32, owner approval 2026-12-02): shown at the same states, beats and nodes through continuity_lot61_packed"
     },
     {
       "id": "restroom_active_leak",
@@ -64,7 +67,8 @@
         "repo": "InterstellarHarvest/CYOA-storyboard",
         "revision": "8bb4993b23764b0316d5b1b4336887a587e848b3",
         "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-04/b2-18/restroom-active-leak-main.png"
-      }
+      },
+      "unbound": "superseded by the approved redesign scenes:grand_bellevue/restroom#states:redesign_20261201_active_jet (game issue #32): shown from the same beat through restroom_redesign_active_jet"
     },
     {
       "id": "restroom_contained",
@@ -79,7 +83,8 @@
         "repo": "InterstellarHarvest/CYOA-storyboard",
         "revision": "8bb4993b23764b0316d5b1b4336887a587e848b3",
         "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-04/b2-18/restroom-contained-main.png"
-      }
+      },
+      "unbound": "superseded by the approved redesign scenes:grand_bellevue/restroom#states:redesign_20261201_contained (game issue #32): the canonical node-level state; the shutoff beats end the pre-shutoff states (until)"
     },
     {
       "id": "restroom_flood_onset",
@@ -94,7 +99,8 @@
         "repo": "InterstellarHarvest/CYOA-storyboard",
         "revision": "8bb4993b23764b0316d5b1b4336887a587e848b3",
         "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-04/b2-18/restroom-flood-onset-main.png"
-      }
+      },
+      "unbound": "superseded by the approved redesign scenes:grand_bellevue/restroom#states:redesign_20261201_flooded_eddie (game issue #32): the canonical state at hotel_valve_flood"
     },
     {
       "id": "restroom_stall_lifting",
@@ -109,6 +115,39 @@
         "repo": "InterstellarHarvest/CYOA-storyboard",
         "revision": "8bb4993b23764b0316d5b1b4336887a587e848b3",
         "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-04/b2-18/restroom-stall-lifting-main.png"
+      },
+      "unbound": "superseded by the approved redesign scenes:grand_bellevue/restroom#states:redesign_20261201_crane (game issue #32): shown from the same beat through restroom_redesign_crane"
+    },
+    {
+      "id": "restroom_redesign_active_jet",
+      "surface": "scene",
+      "base": "grand_bellevue/restroom",
+      "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_active_jet.png",
+      "sha256": "86e56ab0b3eef95bbe2b6ca860f4cf0ff78ab69b9aeadc960d98df08a944287d",
+      "gitBlob": "3c26bf8102b35106ab581e8e38b06d04e5a8e2b1",
+      "width": 314,
+      "height": 206,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2c0ebc4b276398765db4226e50f575c4f4e6c2e4",
+        "path": "assets/selected/art/scenes/grand_bellevue/states/restroom_redesign_20261201_active_jet.png",
+        "record": "scenes:grand_bellevue/restroom#states:redesign_20261201_active_jet"
+      }
+    },
+    {
+      "id": "restroom_redesign_crane",
+      "surface": "scene",
+      "base": "grand_bellevue/restroom",
+      "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_crane.png",
+      "sha256": "5775df40ff44d8bb4f03dc956cb42697891cce317f1859ed769e2b5777e7c822",
+      "gitBlob": "f942826c86393f3943975eb263b3add76dee083d",
+      "width": 314,
+      "height": 206,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2c0ebc4b276398765db4226e50f575c4f4e6c2e4",
+        "path": "assets/selected/art/scenes/grand_bellevue/states/restroom_redesign_20261201_crane.png",
+        "record": "scenes:grand_bellevue/restroom#states:redesign_20261201_crane"
       }
     },
     {
@@ -139,7 +178,8 @@
         "repo": "InterstellarHarvest/CYOA-storyboard",
         "revision": "8bb4993b23764b0316d5b1b4336887a587e848b3",
         "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-04/b2-07/CH4-B2-37-cleared-v01.png"
-      }
+      },
+      "unbound": "superseded by the approved redesign scenes:grand_bellevue/staff_lavatory#states:redesign_20261201_sold (game issue #32): the canonical state at hotel_staff_lavatory_move_boxes from its beat"
     },
     {
       "id": "staff_lavatory_permit",
@@ -154,6 +194,135 @@
         "repo": "InterstellarHarvest/CYOA-storyboard",
         "revision": "8bb4993b23764b0316d5b1b4336887a587e848b3",
         "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-04/b2-07/CH4-B2-37-permit-v01.png"
+      },
+      "unbound": "superseded by the approved redesign scenes:grand_bellevue/staff_lavatory#states:redesign_20261201_permit (game issue #32): the canonical state at hotel_staff_lavatory_temporary_use_permit from its beat"
+    },
+    {
+      "id": "staff_lavatory_redesign_base",
+      "surface": "scene",
+      "base": "grand_bellevue/staff_lavatory",
+      "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_base.png",
+      "sha256": "6205b609e561bade91a885bd8bad2275c230fd78f7de0c35d1575a1c6ddeb016",
+      "gitBlob": "3147bb7f27d7c9f95787b93aa23e2fc6666dfbfa",
+      "width": 314,
+      "height": 206,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2c0ebc4b276398765db4226e50f575c4f4e6c2e4",
+        "path": "assets/selected/art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_base.png",
+        "record": "scenes:grand_bellevue/staff_lavatory#states:redesign_20261201_base"
+      }
+    },
+    {
+      "id": "staff_lavatory_redesign_sold",
+      "surface": "scene",
+      "base": "grand_bellevue/staff_lavatory",
+      "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_sold.png",
+      "sha256": "abf24393c02ceec54eb952bd3097a4127c7b5b9f6a4844703f7901cd45912572",
+      "gitBlob": "b4b2b4a8207a35f59bd75a2c1b05d2623b7143a6",
+      "width": 314,
+      "height": 206,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2c0ebc4b276398765db4226e50f575c4f4e6c2e4",
+        "path": "assets/selected/art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_sold.png",
+        "record": "scenes:grand_bellevue/staff_lavatory#states:redesign_20261201_sold"
+      }
+    },
+    {
+      "id": "continuity_lobby_doors_removed",
+      "surface": "scene",
+      "base": "grand_bellevue/lobby",
+      "path": "art/scenes/grand_bellevue/states/continuity_20261202_lobby_doors_removed.png",
+      "sha256": "d37822bbe31bf687f20b0c230f7f1a73f959fd23172f557008cca0b561a69f90",
+      "gitBlob": "183b3c70512c53bfb32bf4d0360118b8f7ec708a",
+      "width": 314,
+      "height": 206,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "5f6c255ed9e7b56e6d3a03a9d404de03568b9a79",
+        "path": "assets/selected/art/scenes/grand_bellevue/states/continuity_20261202_lobby_doors_removed.png",
+        "record": "scenes:grand_bellevue/lobby#states:continuity_20261202_lobby_doors_removed"
+      }
+    },
+    {
+      "id": "continuity_lot61_open",
+      "surface": "scene",
+      "base": "grand_bellevue/lobby",
+      "path": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_open.png",
+      "sha256": "a9f71f350eb0b7b0e8f135be8c11f9432eaf4c7f295a3164ec6a4ec158e856fd",
+      "gitBlob": "350ec90a04ffc603f8e7358608d8f68cf9b83c75",
+      "width": 314,
+      "height": 206,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "5f6c255ed9e7b56e6d3a03a9d404de03568b9a79",
+        "path": "assets/selected/art/scenes/grand_bellevue/states/continuity_20261202_lot61_open.png",
+        "record": "scenes:grand_bellevue/lobby#states:continuity_20261202_lot61_open"
+      }
+    },
+    {
+      "id": "continuity_lot61_packed",
+      "surface": "scene",
+      "base": "grand_bellevue/lobby",
+      "path": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_packed.png",
+      "sha256": "c931e3e9e7c1960d18b340acb910b5bb13a2a9af43a4aa69ae11b5c64861c855",
+      "gitBlob": "aa113465edaba10123004452188c7ae7fd94d1a6",
+      "width": 314,
+      "height": 206,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "5f6c255ed9e7b56e6d3a03a9d404de03568b9a79",
+        "path": "assets/selected/art/scenes/grand_bellevue/states/continuity_20261202_lot61_packed.png",
+        "record": "scenes:grand_bellevue/lobby#states:continuity_20261202_lot61_packed"
+      }
+    },
+    {
+      "id": "continuity_boiler_relieved",
+      "surface": "scene",
+      "base": "grand_bellevue/boiler_room",
+      "path": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_relieved.png",
+      "sha256": "1ac0d1efaa1ce56e2447bfb7015a8cee70110b0d253e477f3bf9f8a6c3de06ab",
+      "gitBlob": "ab64b7b67ddd786f2d383414190bb07cc8e5b123",
+      "width": 314,
+      "height": 206,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "5f6c255ed9e7b56e6d3a03a9d404de03568b9a79",
+        "path": "assets/selected/art/scenes/grand_bellevue/states/continuity_20261202_boiler_relieved.png",
+        "record": "scenes:grand_bellevue/boiler_room#states:continuity_20261202_boiler_relieved"
+      }
+    },
+    {
+      "id": "continuity_boiler_inspection_hold",
+      "surface": "scene",
+      "base": "grand_bellevue/boiler_room",
+      "path": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_inspection_hold.png",
+      "sha256": "48f6faaacea36efc4cbc75d51de118895b4818a9a5ead36cdf1f9186b5a3e7d9",
+      "gitBlob": "536e3d089c28a18f3baead592dde32ddc8886442",
+      "width": 314,
+      "height": 206,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "5f6c255ed9e7b56e6d3a03a9d404de03568b9a79",
+        "path": "assets/selected/art/scenes/grand_bellevue/states/continuity_20261202_boiler_inspection_hold.png",
+        "record": "scenes:grand_bellevue/boiler_room#states:continuity_20261202_boiler_inspection_hold"
+      }
+    },
+    {
+      "id": "continuity_boiler_staff_access",
+      "surface": "scene",
+      "base": "grand_bellevue/boiler_room",
+      "path": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_staff_access.png",
+      "sha256": "bfd19066902d941d4664da778a2aefdc9035fda273d75f5d73ceab4a93895774",
+      "gitBlob": "2f09dcc71c6374ea19a87293fdbb37e89fd24fb8",
+      "width": 314,
+      "height": 206,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "5f6c255ed9e7b56e6d3a03a9d404de03568b9a79",
+        "path": "assets/selected/art/scenes/grand_bellevue/states/continuity_20261202_boiler_staff_access.png",
+        "record": "scenes:grand_bellevue/boiler_room#states:continuity_20261202_boiler_staff_access"
       }
     },
     {
@@ -199,7 +368,8 @@
         "repo": "InterstellarHarvest/CYOA-storyboard",
         "revision": "8bb4993b23764b0316d5b1b4336887a587e848b3",
         "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-04/b2-08/CH4-B2-42-relieved-v01.png"
-      }
+      },
+      "unbound": "superseded by the approved continuity scenes:grand_bellevue/boiler_room#states:continuity_20261202_boiler_relieved (game issue #32, owner approval 2026-12-02): shown at the same states, beats and nodes through continuity_boiler_relieved"
     },
     {
       "id": "boiler_inspection_hold",
@@ -214,7 +384,8 @@
         "repo": "InterstellarHarvest/CYOA-storyboard",
         "revision": "8bb4993b23764b0316d5b1b4336887a587e848b3",
         "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-04/b2-08/CH4-B2-42-inspection-hold-v01.png"
-      }
+      },
+      "unbound": "superseded by the approved continuity scenes:grand_bellevue/boiler_room#states:continuity_20261202_boiler_inspection_hold (game issue #32, owner approval 2026-12-02): shown at the same states, beats and nodes through continuity_boiler_inspection_hold"
     },
     {
       "id": "boiler_staff_access",
@@ -229,7 +400,8 @@
         "repo": "InterstellarHarvest/CYOA-storyboard",
         "revision": "8bb4993b23764b0316d5b1b4336887a587e848b3",
         "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-04/b2-08/CH4-B2-42-staff-access-v01.png"
-      }
+      },
+      "unbound": "superseded by the approved continuity scenes:grand_bellevue/boiler_room#states:continuity_20261202_boiler_staff_access (game issue #32, owner approval 2026-12-02): shown at the same states, beats and nodes through continuity_boiler_staff_access"
     },
     {
       "id": "boiler_relieved_close",
@@ -349,7 +521,8 @@
         "repo": "InterstellarHarvest/CYOA-storyboard",
         "revision": "8bb4993b23764b0316d5b1b4336887a587e848b3",
         "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-04/b2-11/CH4-NEW-04-public-corridor-flood-v04.png"
-      }
+      },
+      "unbound": "superseded by the approved redesign scenes:grand_bellevue/public_corridor#states:redesign_20261201_flooded (game issue #32): the canonical state at the same node, which this reference showed for the whole node"
     },
     {
       "id": "chair_seam_open",
@@ -465,7 +638,7 @@
     "scene:grand_bellevue/lobby": [
       {
         "id": "lot61_packed",
-        "ref": "lot61_packed",
+        "ref": "continuity_lot61_packed",
         "at": [
           "chapter-04:hotel_lot61_pod_escaped"
         ],
@@ -473,7 +646,7 @@
       },
       {
         "id": "lot61_open",
-        "ref": "lot61_open",
+        "ref": "continuity_lot61_open",
         "at": [
           "chapter-04:hotel_lot61_pod_auction"
         ],
@@ -481,7 +654,7 @@
       },
       {
         "id": "lot61_open_demonstration",
-        "ref": "lot61_open",
+        "ref": "continuity_lot61_open",
         "at": [
           "chapter-04:hotel_lot61_pod_declined",
           "chapter-04:hotel_lot61_pod_escaped",
@@ -490,7 +663,7 @@
       },
       {
         "id": "lobby_doors_removed",
-        "ref": "lobby_doors_removed",
+        "ref": "continuity_lobby_doors_removed",
         "at": [
           "chapter-04:entry_backstage_exit",
           "chapter-04:hotel_lobby_view",
@@ -530,68 +703,36 @@
     ],
     "scene:grand_bellevue/restroom": [
       {
-        "id": "restroom_stall_lifting",
-        "ref": "restroom_stall_lifting",
-        "at": [
-          "chapter-04:hotel_stall_lot_claimed"
-        ],
-        "beat": "Something shifts overhead."
-      },
-      {
-        "id": "restroom_stall_lifting_after",
-        "ref": "restroom_stall_lifting",
-        "at": [
-          "chapter-04:hotel_stall_crane_success",
-          "chapter-04:hotel_stall_porter_protest"
-        ]
-      },
-      {
-        "id": "restroom_contained",
-        "ref": "restroom_contained",
-        "at": [
-          "chapter-04:hotel_wheel_return"
-        ],
-        "beat": "One turn. A second."
-      },
-      {
-        "id": "restroom_contained_lever",
-        "ref": "restroom_contained",
-        "at": [
-          "chapter-04:hotel_key_master_cabinet"
-        ],
-        "beat": "Inside is a single large red lever."
-      },
-      {
-        "id": "restroom_contained_held",
-        "ref": "restroom_contained",
-        "at": [
-          "chapter-04:hotel_valve_braced",
-          "chapter-04:hotel_stall_lot_claimed"
-        ]
-      },
-      {
-        "id": "restroom_flood_onset",
-        "ref": "restroom_flood_onset",
-        "at": [
-          "chapter-04:hotel_valve_flood"
-        ]
-      },
-      {
-        "id": "restroom_active_leak",
-        "ref": "restroom_active_leak",
+        "id": "restroom_redesign_active_jet_burst",
+        "ref": "restroom_redesign_active_jet",
         "at": [
           "chapter-04:hotel_restroom_plumber"
         ],
         "beat": "A violent jet of water erupts"
       },
       {
-        "id": "restroom_active_leak_held",
-        "ref": "restroom_active_leak",
+        "id": "restroom_redesign_crane_lift",
+        "ref": "restroom_redesign_crane",
         "at": [
-          "chapter-04:hotel_wheel_buyer_lead",
-          "chapter-04:hotel_wheel_return",
+          "chapter-04:hotel_stall_lot_claimed"
+        ],
+        "beat": "Something shifts overhead."
+      },
+      {
+        "id": "restroom_redesign_active_before_shutoff",
+        "ref": "restroom_redesign_active_jet",
+        "at": [
+          "chapter-04:hotel_wheel_return"
+        ],
+        "until": "One turn. A second."
+      },
+      {
+        "id": "restroom_redesign_active_before_lever",
+        "ref": "restroom_redesign_active_jet",
+        "at": [
           "chapter-04:hotel_key_master_cabinet"
-        ]
+        ],
+        "until": "Inside is a single large red lever."
       }
     ],
     "background:grand_bellevue/restroom": [
@@ -613,27 +754,20 @@
     ],
     "scene:grand_bellevue/staff_lavatory": [
       {
-        "id": "staff_lavatory_permit",
-        "ref": "staff_lavatory_permit",
-        "at": [
-          "chapter-04:hotel_staff_lavatory_temporary_use_permit"
-        ],
-        "beat": "She places her clipboard on the toilet seat."
-      },
-      {
-        "id": "staff_lavatory_cleared",
-        "ref": "staff_lavatory_cleared",
+        "id": "staff_lavatory_redesign_base_before_clearing",
+        "ref": "staff_lavatory_redesign_base",
         "at": [
           "chapter-04:hotel_staff_lavatory_move_boxes"
         ],
-        "beat": "She begins removing boxes."
+        "until": "She begins removing boxes."
       },
       {
-        "id": "staff_lavatory_cleared_held",
-        "ref": "staff_lavatory_cleared",
+        "id": "staff_lavatory_redesign_sold_before_permit",
+        "ref": "staff_lavatory_redesign_sold",
         "at": [
           "chapter-04:hotel_staff_lavatory_temporary_use_permit"
-        ]
+        ],
+        "until": "She places her clipboard on the toilet seat."
       }
     ],
     "background:grand_bellevue/staff_lavatory": [
@@ -664,7 +798,7 @@
     "scene:grand_bellevue/boiler_room": [
       {
         "id": "boiler_relieved",
-        "ref": "boiler_relieved",
+        "ref": "continuity_boiler_relieved",
         "at": [
           "chapter-04:hotel_boiler_pressure_relieved"
         ],
@@ -672,7 +806,7 @@
       },
       {
         "id": "boiler_inspection_hold",
-        "ref": "boiler_inspection_hold",
+        "ref": "continuity_boiler_inspection_hold",
         "at": [
           "chapter-04:hotel_boiler_dispute_hold"
         ],
@@ -680,7 +814,7 @@
       },
       {
         "id": "boiler_staff_access",
-        "ref": "boiler_staff_access",
+        "ref": "continuity_boiler_staff_access",
         "at": [
           "chapter-04:hotel_boiler_staff_access"
         ],
@@ -765,15 +899,6 @@
           221,
           99,
           42
-        ]
-      }
-    ],
-    "scene:grand_bellevue/public_corridor": [
-      {
-        "id": "public_corridor_flood",
-        "ref": "public_corridor_flood",
-        "at": [
-          "chapter-04:hotel_flooded_public_corridor"
         ]
       }
     ],

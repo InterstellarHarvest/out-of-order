@@ -100,7 +100,8 @@ const HOUSE_ALL = PROV.images.concat(PROV_B.images);
   const at = {}; // provenance id -> registry record
   Object.keys(ART.scenes).forEach((sid) => {
     const sc = ART.scenes[sid];
-    if (sid.startsWith('house_of_tomorrow/')) at['scene ' + sid] = sc;
+    if (!sid.startsWith('house_of_tomorrow/')) return; // game issue #32: other chapters' scene states (Grand Bellevue) are not House records
+    at['scene ' + sid] = sc;
     (sc.states || []).forEach((st) => { at['scene-state ' + sid + '#' + st.id] = st; });
   });
   const hv = ART.portraits['house:idle'];
@@ -149,7 +150,7 @@ const HOUSE_ALL = PROV.images.concat(PROV_B.images);
   check(g, 'album close-up is three semantic pages pairing 1 + 1 + 2 paragraphs',
     JSON.stringify(story.assets.focus['house_of_tomorrow/portrait_gallery/album'].pages.map((p) => p.paragraphs)) === '[1,1,2]');
   check(g, 'scene states: album_removed (replace), pedestal, 4 storage items, RETURNS (overlays)',
-    JSON.stringify(Object.keys(story.assets.sceneStates).sort().map((k) => [k, story.assets.sceneStates[k].map((s) => s.id + ':' + s.layer)])) === JSON.stringify([
+    JSON.stringify(Object.keys(story.assets.sceneStates).filter((k) => k.startsWith('house_of_tomorrow/')).sort().map((k) => [k, story.assets.sceneStates[k].map((s) => s.id + ':' + s.layer)])) === JSON.stringify([
       ['house_of_tomorrow/foyer', ['named_plant_pedestal:overlay']],
       ['house_of_tomorrow/portrait_gallery', ['album_removed:replace']],
       ['house_of_tomorrow/storage', ['stored_desk_plant:overlay', 'stored_red_stapler:overlay', 'stored_rubber_band_ball:overlay', 'stored_timing_clicker:overlay']],

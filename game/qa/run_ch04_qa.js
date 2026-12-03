@@ -15,6 +15,9 @@
 //   beats        conditional art appears when its authored words are typed: Lot 61, the water, the restroom burst
 //   fatal        each of the four Chapter 4 deaths opens its popup with its approved art and RETRY
 //   scale        the printer covers exactly the stage at 1920x1080 and 1280x720
+//   redesign     game issue #32 (docs/108): every redesigned moment on a real playthrough at 1920x1080: the scene
+//                image while the node types (the approved frame before the beat, the next from the beat, nothing
+//                else: no actor leak), the settled frame, and its pixels on screen = the native PNG at exact 4x NEAREST
 //   NODE_PATH=<playwright install> node game/qa/run_ch04_qa.js
 // Writes game/qa/ch04_qa_results.json and game/qa/ch04_screenshots/ (not committed).
 'use strict';
@@ -37,6 +40,41 @@ const results = [];
 function check(browser, scenario, name, ok, detail) {
   results.push({ browser, scenario, name, ok: !!ok });
   if (!ok) console.error('FAIL [' + browser + ' / ' + scenario + '] ' + name + (detail === undefined ? '' : ' ' + JSON.stringify(detail).slice(0, 700)));
+}
+// Pixels on screen vs the source PNG drawn at its class's integer scale (game/qa/run_ch01_art_qa.js): compared wherever
+// nothing is drawn above the art by design (the shell frame's own alpha and the development draft stamp are masked).
+async function pixels(page, region, layers) {
+  await page.waitForFunction(() => { const n = document.getElementById('itemNotice'); return !n || getComputedStyle(n).display === 'none'; }, null, { timeout: 20000 });
+  const box = await page.evaluate((id) => { const r = document.getElementById(id).getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; }, region);
+  const shot = await page.screenshot({ clip: { x: box.x, y: box.y, width: box.w, height: box.h } });
+  return page.evaluate(async ({ b64, layers, box }) => {
+    const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('load ' + src.slice(0, 60))); i.src = src; });
+    const s = await load('data:image/png;base64,' + b64);
+    const W = s.naturalWidth, H = s.naturalHeight;
+    const a = document.createElement('canvas'); a.width = W; a.height = H;
+    const ac = a.getContext('2d'); ac.drawImage(s, 0, 0);
+    const e = document.createElement('canvas'); e.width = W; e.height = H;
+    const ec = e.getContext('2d'); ec.imageSmoothingEnabled = false;
+    for (const l of layers) { const im = await load(l.url + '?px'); ec.drawImage(im, l.x, l.y, im.naturalWidth * l.scale, im.naturalHeight * l.scale); }
+    const st = document.getElementById('draftStamp');
+    const sr = st && st.style.display !== 'none' ? st.getBoundingClientRect() : null;
+    const shell = document.getElementById('shell'), shr = shell.getBoundingClientRect();
+    const m = document.createElement('canvas'); m.width = W; m.height = H;
+    const mc = m.getContext('2d');
+    mc.drawImage(await load(shell.currentSrc || shell.src), shr.x - box.x, shr.y - box.y, shr.width, shr.height);
+    const M = mc.getImageData(0, 0, W, H).data, A = ac.getImageData(0, 0, W, H).data, E = ec.getImageData(0, 0, W, H).data;
+    let n = 0, bad = 0;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        if (sr && box.x + x >= sr.left - 1 && box.x + x < sr.right + 1 && box.y + y >= sr.top - 1 && box.y + y < sr.bottom + 1) continue;
+        const i = (y * W + x) * 4;
+        if (M[i + 3] !== 0) continue;
+        n++;
+        if (Math.abs(A[i] - E[i]) > 3 || Math.abs(A[i + 1] - E[i + 1]) > 3 || Math.abs(A[i + 2] - E[i + 2]) > 3) bad++;
+      }
+    }
+    return { n, bad, W, H };
+  }, { b64: shot.toString('base64'), layers, box });
 }
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.json': 'application/json' };
 const server = http.createServer((req, res) => {
@@ -185,7 +223,7 @@ const server = http.createServer((req, res) => {
     }
 
     // beats ----------------------------------------------------------------------------------------------
-    for (const [id, surface, want, beat] of [['ch4-lot61', 'scene', 'lot61_open', 'Two porters'], ['ch4-bixby', 'region', 'water', 'Water creeps'], ['ch4-restroom-burst', 'scene', 'restroom_active_leak', 'A violent jet']]) {
+    for (const [id, surface, want, beat] of [['ch4-lot61', 'scene', 'lot61_open', 'Two porters'], ['ch4-bixby', 'region', 'water', 'Water creeps'], ['ch4-restroom-burst', 'scene', 'restroom_redesign_active_jet', 'A violent jet']]) {
       await load(page, id); await settle(page);
       await take(page, START[id].next);
       const samples = [];
@@ -218,6 +256,106 @@ const server = http.createServer((req, res) => {
         const c1 = await st(page);
         check(B, 'checkpoint', 'CHECKPOINT restores the Chapter 4 entry without the printer', c1.chapter === 'chapter-04' && c1.node === 'hotel_entry_dispatch' && c1.count === c0.count && !(await page.evaluate(() => !!document.getElementById('printTransition'))), { c0, c1 });
       }
+    }
+    await ctx.close();
+
+    // redesign (game issue #32, docs/108) -----------------------------------------------------------------
+    ({ ctx, page } = await page0({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 }));
+    const RD = 'art/scenes/grand_bellevue/states/';
+    const F = (s) => RD + s + '.png';
+    // [start, pre-steps (CONTINUE from a Chapter 3 ending, then hotel_entry_dispatch), target node, settled, pre-beat, beat]
+    const REDESIGN = [
+      ['ch3-locomotion_fail', 2, 'entry_locomotion_fail', F('loading_lane_redesign_20261201_crew')],
+      ['ch3-presenter_help_end-pass', 2, 'entry_presenter_help_end', F('service_alley_redesign_20261201_sofa')],
+      ['ch3-attendant_honest_end', 2, 'entry_attendant_honest_end', F('service_alley_redesign_20261201_delivery')],
+      ['ch3-backstage_exit-pass', 2, 'entry_backstage_exit', F('lobby_redesign_20261201_base')],
+      ['ch4-loading-dock', 0, 'hotel_service_arrival', F('loading_dock_redesign_20261201_cake')],
+      ['ch4-ballroom', 0, 'hotel_wedding_arrival', F('ballroom_redesign_20261201_organizer_florist')],
+      ['ch4-upper-salvage', 0, 'hotel_upper_salvage_arrival', F('upper_salvage_redesign_20261201_clerk')],
+      ['ch4-porter-chair', 0, 'hotel_collection_stairs', F('service_passage_redesign_20261201_porter_chair')],
+      ['ch4-corridor-walk', 0, 'hotel_stall_public_corridor_walk', F('public_corridor_redesign_20261201_base')],
+      ['ch4-valve-flood', 0, 'hotel_valve_flood', F('restroom_redesign_20261201_flooded_eddie')],
+      ['ch4-restroom-burst', 0, 'hotel_restroom_plumber', F('restroom_redesign_20261201_active_jet'), F('restroom_redesign_20261201_contained'), 'A violent jet of water erupts'],
+      ['ch4-stall-crane', 0, 'hotel_stall_lot_claimed', F('restroom_redesign_20261201_crane'), F('restroom_redesign_20261201_contained'), 'Something shifts overhead.'],
+      ['ch4-wheel-return', 0, 'hotel_wheel_return', F('restroom_redesign_20261201_contained'), F('restroom_redesign_20261201_active_jet'), 'One turn. A second.'],
+      ['ch4-key-cabinet', 0, 'hotel_key_master_cabinet', F('restroom_redesign_20261201_contained'), F('restroom_redesign_20261201_active_jet'), 'Inside is a single large red lever.'],
+      ['ch4-staff-boxes', 0, 'hotel_staff_lavatory_move_boxes', F('staff_lavatory_redesign_20261201_sold'), F('staff_lavatory_redesign_20261201_base'), 'She begins removing boxes.'],
+      ['ch4-staff-permit', 0, 'hotel_staff_lavatory_temporary_use_permit', F('staff_lavatory_redesign_20261201_permit'), F('staff_lavatory_redesign_20261201_sold'), 'She places her clipboard on the toilet seat.'],
+      // The game-owned lobby / Lot 61 / boiler states at their unchanged beats, now on the approved continuity frames
+      // (owner approval 2026-12-02, docs/108 section 12), and the four quiet aliases at their nodes.
+      ['ch4-auctioneer-arrival', 0, 'hotel_auctioneer_arrival', F('continuity_20261202_lobby_doors_removed'), F('lobby_redesign_20261201_base'), 'A workman carries away the first restroom door.'],
+      ['ch4-lot61', 0, 'hotel_lot61_pod_auction', F('continuity_20261202_lot61_open'), F('lobby_redesign_20261201_base'), 'Two porters wheel out a gleaming metal booth.'],
+      ['ch4-lot61-escaped', 0, 'hotel_lot61_pod_escaped', F('continuity_20261202_lot61_packed'), F('continuity_20261202_lot61_open'), 'Behind you, the booth folds inward'],
+      ['ch4-boiler-relieved', 0, 'hotel_boiler_pressure_relieved', F('continuity_20261202_boiler_relieved'), F('boiler_room_redesign_20261201_base'), 'He unlocks the passage.'],
+      ['ch4-boiler-hold', 0, 'hotel_boiler_dispute_hold', F('continuity_20261202_boiler_inspection_hold'), F('boiler_room_redesign_20261201_base'), 'He hangs a DO NOT OPERATE tag'],
+      ['ch4-boiler-access', 0, 'hotel_boiler_staff_access', F('continuity_20261202_boiler_staff_access'), F('boiler_room_redesign_20261201_base'), 'He opens the maintenance gate.'],
+      ['ch4-bixby', 0, 'hotel_commodore_bixby', F('refreshment_table_continuity_20261202_quiet')],
+      ['ch3-door_reverse_end', 2, 'entry_door_reverse_end', F('wedding_entry_continuity_20261202_quiet')],
+      ['ch4-bridal-corridor', 0, 'hotel_bridal_corridor_exit', F('bridal_corridor_continuity_20261202_quiet')],
+      ['ch4-freight-lift', 0, 'hotel_freight_wc_misunderstanding', F('freight_lift_continuity_20261202_quiet')]
+    ];
+    const scenePath = (page) => page.evaluate(() => { const G = window.CYOA_GAME, k = document.getElementById('scene').dataset.art; return { key: k, path: G.ART[k] ? G.ART[k].path : null, node: G.state.chapter + ':' + G.state.node }; });
+    for (const [id, pre, node, settled, before, beat] of REDESIGN) {
+      await load(page, id); await settle(page);
+      // A Chapter 3 ending: CONTINUE until the step stands on hotel_entry_dispatch (the printer between may take its own
+      // presentation steps; a fixed count overshot entry_door_reverse_end), then its one card below enters the route.
+      for (let i = 0; pre && i < pre + 2 && (await page.evaluate(() => window.CYOA_GAME.state.node)) !== 'hotel_entry_dispatch'; i++) { await take(page, { choice: await page.evaluate(() => window.CYOA_GAME.ui.cards[0].id) }); await settle(page); }
+      await take(page, START[id].next || { choice: await page.evaluate(() => window.CYOA_GAME.ui.cards[0].id) });
+      const samples = [];
+      for (let i = 0; i < 900; i++) {
+        const v = await page.evaluate(() => {
+          const G = window.CYOA_GAME, k = document.getElementById('scene').dataset.art;
+          return { node: G.state.chapter + ':' + G.state.node, path: G.ART[k] ? G.ART[k].path : null, typed: G.surfaces.mode() ? G.surfaces.revealedNew() : G.speechRevealedNew(), phase: document.body.dataset.phase };
+        });
+        samples.push(v);
+        if (v.phase === 'choosing' && v.node === 'chapter-04:' + node) {
+          // A passage longer than its panel pauses on a presentation-only CONTINUE (where depends on the browser's
+          // text metrics): take it and keep sampling until the node's own choices.
+          if (!(await page.evaluate(() => window.CYOA_GAME.ui.cards.length === 1 && window.CYOA_GAME.ui.cards[0].id === '__continue'))) break;
+          await take(page, { choice: '__continue' });
+        }
+        await page.waitForTimeout(40);
+      }
+      // Judged from the node's own first typed letter. The step first echoes the chosen card on the previous scene (typing),
+      // then cross-fades (transition) when the scene changes; only after that does the node's text start.
+      const atNode = (x) => x.node === 'chapter-04:' + node;
+      const fade = samples.findIndex((x) => atNode(x) && x.phase === 'transition');
+      const startAt = samples.findIndex((x, i) => atNode(x) && x.phase === 'typing' && i > fade);
+      const here = startAt === -1 ? [] : samples.slice(startAt).filter((x) => x.node === 'chapter-04:' + node);
+      const seenPaths = [...new Set(here.map((x) => x.path))];
+      check(B, 'redesign', id + ': arrives at ' + node + ' on a real playthrough', here.length > 0, samples.slice(-1));
+      if (!here.length) continue;
+      check(B, 'redesign', node + ': only ' + [before, settled].filter(Boolean).map((p) => path.basename(p)).join(' then ') + ' while it is presented (no other art, no actor leak)',
+        seenPaths.every((p) => p === settled || p === before) && here[here.length - 1].path === settled, seenPaths);
+      if (before) {
+        const shownAt = here.findIndex((x) => x.path === settled), beatAt = here.findIndex((x) => x.typed.replace(/\s+/g, '').indexOf(beat.replace(/\s+/g, '').slice(0, 12)) !== -1);
+        check(B, 'redesign', node + ': ' + path.basename(before) + ' until "' + beat + '" is typed, then ' + path.basename(settled),
+          here[0].path === before && shownAt !== -1 && beatAt !== -1 && shownAt >= beatAt && shownAt <= beatAt + 2, { first: here[0].path, shownAt, beatAt, n: here.length });
+      }
+      await settle(page);
+      const s1 = await scenePath(page);
+      const px = await pixels(page, 'scene', [{ url: '/' + settled, scale: 4, x: 0, y: 0 }]);
+      check(B, 'redesign', node + ': settled ' + path.basename(settled) + ' on screen = the native PNG at exact 4x NEAREST (' + px.n + ' px)', s1.path === settled && px.n > 900000 && px.bad === 0 && px.W >= 1255 && px.H >= 822, { s1, px });
+      await page.screenshot({ path: path.join(OUT, B + '-redesign-' + id + '.png') });
+    }
+    // Save / reload: a settled redesigned moment comes back with the same frame and no extra step.
+    {
+      await load(page, 'ch4-stall-crane'); await settle(page);
+      await take(page, START['ch4-stall-crane'].next); await settle(page);
+      while (await page.evaluate(() => window.CYOA_GAME.ui.cards.length === 1 && window.CYOA_GAME.ui.cards[0].id === '__continue')) { await take(page, { choice: '__continue' }); await settle(page); }
+      const a = await scenePath(page), sa = await st(page);
+      await imagesIdle(page);
+      await page.reload();
+      await page.waitForFunction(() => ['true', 'error'].includes(document.body.dataset.ready), null, { timeout: 60000 });
+      await settle(page);
+      // A reload replays the node's passage from the save cursor (the step), so the art is timed again: before the beat it
+      // is the contained frame, and a passage paged by a presentation-only CONTINUE must be read on to reach the beat.
+      const b0 = await scenePath(page), cards0 = await page.evaluate(() => window.CYOA_GAME.ui.cards.map((c) => c.id));
+      while (await page.evaluate(() => window.CYOA_GAME.ui.cards.length === 1 && window.CYOA_GAME.ui.cards[0].id === '__continue')) { await take(page, { choice: '__continue' }); await settle(page); }
+      const b = await scenePath(page), sb = await st(page);
+      const paged = cards0.length === 1 && cards0[0] === '__continue';
+      check(B, 'redesign', 'reload on hotel_stall_lot_claimed replays the passage at the same step and ends on the crane frame (contained before the beat if paged)', a.path === F('restroom_redesign_20261201_crane') && b.path === a.path && sb.steps === sa.steps && sb.node === sa.node
+        && (paged ? b0.path === F('restroom_redesign_20261201_contained') : b0.path === a.path), { a, b0, cards0, b, sa, sb });
     }
     await ctx.close();
 
