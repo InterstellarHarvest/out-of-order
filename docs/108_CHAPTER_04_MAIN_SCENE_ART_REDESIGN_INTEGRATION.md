@@ -7,6 +7,8 @@
 - the owner signoff `FINAL_MAIN_SCENE_ART_SIGNOFF_20261201.md` and the selection manifest `FINAL_MAIN_SCENE_ART_SELECTION_20261201.json`;
 - the exact PNG bytes from the storyboard's `assets/selected/` package.
 
+**Continuity intake (section 12):** re-pinned to storyboard `5f6c255ed9e7b56e6d3a03a9d404de03568b9a79`, the merge of storyboard PR #85. It adds six continuity frames and four quiet aliases and makes one wording change, under the owner approval receipt.
+
 **Not done, by instruction:**
 - no artwork generated, recoloured, resampled or edited;
 - no narrative change;
@@ -398,9 +400,49 @@ The importer's reachable-state walk proves each state is shown. The redesign sui
 
 ### Firefox M2 reception: a historical baseline, not weakened
 
-`run_qa.js` (M2 reception, `?story=reception`) fails the same Firefox choice-box checks on untouched game main `f8bb064` (234/242 there; 235/242 here). The failing checks are: thumb hidden while cards arrive, clicks on arriving cards ignored, three choices overflow, wheel scrolls, thumb tracks, End scrolls into view, the practical route and its send-off. The reception plays on the v1 flow, which neither intake touches. No check was removed, skipped or loosened. They are listed here so they are not mistaken for a regression.
+`run_qa.js` (M2 reception, `?story=reception`) has a historical Firefox baseline of choice-box failures that predates this work:
+
+| Build | Firefox M2 |
+|---|---|
+| untouched game main `f8bb064` (same day, this Mac) | 234/242 |
+| this PR at `b9f980f` (section 8) | 235/242 |
+| this PR at the continuity intake (below) | **242/242** |
+
+The checks that fail when it occurs are:
+- thumb hidden while cards arrive;
+- clicks on arriving cards ignored;
+- three choices overflow;
+- wheel scrolls;
+- thumb tracks;
+- End scrolls into view;
+- the practical route and its send-off.
+
+They are timing-sensitive scroll and arrival checks. They failed on main without this PR and passed in the final run below, so they are intermittent on Firefox, not caused or fixed by either intake. The reception plays on the v1 flow, which neither intake touches, and `run_qa.js` changed only by the receipt-pinned admission in section 11. No check was removed, skipped, retried or loosened. A future Firefox M2 failure of these checks alone is this baseline, not a regression from Chapter 4.
 
 ### QA for this intake
 
-QA_CONT
+Run: `node tools/ci/run-local-qa.js full` at `f3a39d3`, which is every step of `.github/workflows/qa.yml`. It ran on macOS with Node 20.20.2, in Chromium and Firefox, at the re-pinned build (storyboard `5f6c255`, content `9da6439f87df`). Result: **all 33 steps passed.** QA output files (results JSON, screenshots) are not committed.
+
+| Step | Result |
+|---|---|
+| Generated story up to date / story = projection of pinned revision / re-projection byte for byte / drift vs storyboard main | pass; `5f6c255ed9e7`, in sync |
+| Story sync self-test, glyph table | pass |
+| Routes v1 / v2, rules (engine, fixtures, mutants) | 49/49, 49/49, 178/178 |
+| Story import acceptance (`validate_story_import.js`) | 107/107 (art-status 3/3, pending-binding 13/13, saves 9/9) |
+| Chapter 1 / 2 / 3 art and routes | 261/261, 326/326, 157/157 routes, 453/453 |
+| **Chapter 4 redesign + continuity (`validate_ch04_redesign.js`)** | **529/529** (intake 93, legacy 11, registry 32, build 31, **continuity 49**, dispatch 215, routes 65, unchanged 9, saves 24) |
+| Death controls, presentation capabilities | 45/45, 33/33 |
+| Assets static / in the browser | 62/62, 100/100 |
+| CI artifact policy | 150/150 |
+| Story in the browser, House branch acceptance | 132/132, 154/154 |
+| Chapter 1 / 2 / 3 in the browser | 164/164, 224/224, 248/248 |
+| Biology Park routes in the browser, death presentation, death controls in the browser | 346/346, pass, 102/102 |
+| **Chapter 4 + Form 27B-6 in the browser (`run_ch04_qa.js`)** | **224/224**, Chromium + Firefox. Redesign group 182/182: 26 real-playthrough moments, including Lot 61, Lot 61 packed, the three boiler outcomes and the four aliases; beat timing; exact-4× masked pixel match against the native PNG; reload. |
+| Presentation capabilities in the game | 28/28 |
+| M2 reception (`run_qa.js`) | 528/528 (static 44, Chromium 242, Firefox 242; see the baseline above) |
+| Polish lab, layout lab | 143/143; pass (only the 8 known failures) |
+
+`sync.js verify` and `verify --online` both report story/ = canonical `5f6c255`.
+
+`sync.js publish` is not run, so the storyboard's game-integration report stays historical. As the handoff requires, it waits until an actual merged game build is verified (section 9). The branch's `sync.js report` output is attached to the PR.
 
