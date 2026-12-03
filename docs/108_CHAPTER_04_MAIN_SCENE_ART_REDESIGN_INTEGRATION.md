@@ -244,6 +244,8 @@ Every node in the receipt, in reading order of its beats. Lobby nodes are shown 
 
 ## 6. Unresolved visual continuity (for targeted review; nothing invented or removed)
 
+> **Update 2026-12-02 (section 12):** the owner approved continuity corrections for items 1–4. Items 1–3 are now resolved in this build and item 4's wording is changed. Items 5 and 6 stay open: no portrait changes and no new art were approved.
+
 1. **Lobby door removal and Lot 61 sit on the old lobby background.**
    - `lobby_doors_removed` shows from "A workman carries away the first restroom door." in `hotel_auctioneer_arrival`. From then on it covers every lobby node visited in that playthrough.
    - The three Lot 61 nodes show `lot61_open` / `lot61_packed` throughout.
@@ -339,4 +341,66 @@ Each change below follows from the re-pin or this integration and is written int
 | `run_qa.js` (M2 static guard) | The 6 canonically unbound redesign bases are admitted by exact path and the SHA-256 in the storyboard receipt | They are installed but shown by no state, so neither the build's art list nor an `art/` provenance file names them. They are admitted the way the other pinned art is admitted, with no folder wildcard. |
 | `run_ch04_qa.js` (reload) | After a reload, the check reads through a page-break CONTINUE before comparing frames | A reload replays the node's text from the save cursor, so the beat state times again. The crane beat sits on the second page. The check still requires the same step and node, the contained frame before the beat, and the crane after it. |
 | `run_ch04_qa.js` (redesign) | Judging starts at the node's own text, after the chosen card's echo and any cross-fade | Probe: the card echo types over the previous scene, then the scene fades. That is the engine's normal step, not an actor leak. |
+
+## 12. Owner continuity approval (2026-12-02): intake
+
+**Source:** storyboard PR #85 (`art/ch04-final-continuity-review-20261202`, head `86ea315`, QA run `review` passed), merged 2026-12-03 as storyboard main `5f6c255` (merge commit; tree identical to the PR head; the storyboard publish run on main succeeded). Pinned: `5f6c255ed9e7b56e6d3a03a9d404de03568b9a79`. The owner replied "approve" to the consolidated review `f321f69`. Receipt: `docs/chapter-04/art-regeneration/completion/continuity_20261202/OWNER_APPROVAL_RECEIPT.json`, copied byte for byte as [docs/108_ch04_continuity_owner_approval_receipt_20261202.json](108_ch04_continuity_owner_approval_receipt_20261202.json) (git blob `69eb3837`). Handoff: `OWNER_APPROVAL_AND_HANDOFF.md` in the same folder.
+
+Order followed, as the handoff requires: storyboard QA, then the storyboard merge (owner instruction to merge, 2026-12-02), then game intake. The intake was first verified against the PR head. It was then re-pinned to the merge with `sync.js pull --rev 5f6c255…`, and the two other pins that name the revision moved with it: the `source.revision` of the six new references and `STORYBOARD` in `validate_ch04_redesign.js`. The content hash was unchanged by the re-pin. All QA below is at the re-pinned build.
+
+### What changed
+
+| Item | Change |
+|---|---|
+| **6 continuity frames** | Six native edits of the approved masters: lobby doors removed, Lot 61 open, Lot 61 packed, boiler relieved, boiler inspection hold, boiler staff access. They are installed at `art/scenes/grand_bellevue/states/continuity_20261202_*.png`, byte-identical to the receipt (SHA-256, git blob, 314×206, opaque) and to the reviewed 1× sources. They are canonical states with `selection: null`, so the build never selects them by node. |
+| **Game-owned dispatch** | The seven existing lobby / Lot 61 / boiler states (Lot 61 open has two) now name six new references, `continuity_<id>`, each with `source.record` = its canonical state. Ids, nodes, `beat`, `after` and precedence are unchanged. With each new reference mapped back to the one it supersedes, that dispatch is byte-identical to game main `f8bb064` (`validate_ch04_redesign.js`, *unchanged*). Nothing is advanced: the pod packed, the door removal, the boiler relief, the hold and the gate all switch at the same words. |
+| **Earlier frames** | The six earlier references stay installed at their approved bytes and are unbound, with "superseded by the approved continuity …" naming the replacement. None can be shown any more. |
+| **4 quiet aliases** | `refreshment_table` and `wedding_entry` → quiet ballroom; `bridal_corridor` → quiet service passage; `freight_lift` → quiet upper salvage. Each is a byte reuse of an approved redesign frame at its own path. They are node-selected states at exactly the six approved nodes, and no game-owned state masks them. The four `reused` base records are unchanged, and their old bases are no longer shown at any node. |
+| **Wording** | `entry_attendant_honest_end`: "a man carrying an enormous flower arrangement" → "someone carrying an enormous flower arrangement". This is the only narrative change. With that phrase reverted, the whole narrative hashes to game main's. |
+| **Not changed** | Portraits, including the staff lavatory's `hotel_wedding_assistant` *apologetic* views; Focus A; INSPECT; deaths; every earlier chapter; scope (Prologue–4, Chapter 5 not consumed). No art was generated. |
+
+Content hash: `ad95a0aaea3d` → `9da6439f87df`.
+
+### Before / after (playable, exact 4×)
+
+Captured from real-playthrough review saves, the same save on both builds. *Before* is this PR's previous head `2c5a2c1`; *after* is this build. Each image is the scene aperture (1255×822 of the 1256×824 exact-4× frame). The masked pixel-exact proof against the native PNG is `run_ch04_qa.js`'s redesign group, in both browsers.
+
+| Moment | Node | Capture |
+|---|---|---|
+| Late lobby (door removal) | `hotel_auctioneer_arrival` | [01](108_continuity_captures/01_late_lobby_doors_removed_before_after.png) |
+| Lot 61 open | `hotel_lot61_pod_auction` | [02](108_continuity_captures/02_lot61_open_before_after.png) |
+| Lot 61 packed | `hotel_lot61_pod_escaped` | [03](108_continuity_captures/03_lot61_packed_before_after.png) |
+| Boiler relieved | `hotel_boiler_pressure_relieved` | [04](108_continuity_captures/04_boiler_relieved_before_after.png) |
+| Boiler inspection hold | `hotel_boiler_dispute_hold` | [05](108_continuity_captures/05_boiler_inspection_hold_before_after.png) |
+| Boiler staff access | `hotel_boiler_staff_access` | [06](108_continuity_captures/06_boiler_staff_access_before_after.png) |
+| Alias: refreshment table | `hotel_commodore_bixby` | [07](108_continuity_captures/07_alias_refreshment_table_before_after.png) |
+| Alias: wedding entry | `entry_door_reverse_end` | [08](108_continuity_captures/08_alias_wedding_entry_before_after.png) |
+| Alias: bridal corridor | `hotel_bridal_corridor_exit` | [09](108_continuity_captures/09_alias_bridal_corridor_before_after.png) |
+| Alias: freight lift | `hotel_freight_wc_misunderstanding` | [10](108_continuity_captures/10_alias_freight_lift_before_after.png) |
+| Staff lavatory, boxes (full stage, apologetic portrait) | `hotel_staff_lavatory_move_boxes` | [11](108_continuity_captures/11_staff_lavatory_boxes_after_stage.png) |
+| Staff lavatory, permit (full stage) | `hotel_staff_lavatory_temporary_use_permit` | [12](108_continuity_captures/12_staff_lavatory_permit_after_stage.png) |
+
+The staff lavatory is unchanged by this intake. Its before and after differ only in the build stamp, so only the after stage is kept. The scene shows the room without the attendant, and the portrait carries her in the apologetic pose. New art for it was deferred by the owner (REVIEW.md).
+
+### Timing preserved (the handoff's list)
+
+| State | Beat / rule (unchanged) | Shown frame |
+|---|---|---|
+| `lobby_doors_removed` | after `hotel_auctioneer_arrival` "A workman carries away the first restroom door.", at the 29 lobby nodes | continuity lobby, doors removed |
+| `lot61_open` | `hotel_lot61_pod_auction` from "Two porters wheel out a gleaming metal booth." | continuity Lot 61 open |
+| `lot61_open_demonstration` | whole node at `hotel_lot61_pod_declined`, `hotel_lot61_pod_escaped`, `fatal_lot61_folded` | continuity Lot 61 open |
+| `lot61_packed` | `hotel_lot61_pod_escaped` from "Behind you, the booth folds inward" | continuity Lot 61 packed |
+| `boiler_relieved` | from "He unlocks the passage." | continuity boiler relieved |
+| `boiler_inspection_hold` | from "He hangs a DO NOT OPERATE tag" | continuity inspection hold |
+| `boiler_staff_access` | from "He opens the maintenance gate." | continuity staff access |
+
+The importer's reachable-state walk proves each state is shown. The redesign suite proves each beat begins exactly one paragraph of its node. The browser suite proves the switch happens as each beat's words are typed, never before, in Chromium and Firefox.
+
+### Firefox M2 reception: a historical baseline, not weakened
+
+`run_qa.js` (M2 reception, `?story=reception`) fails the same Firefox choice-box checks on untouched game main `f8bb064` (234/242 there; 235/242 here). The failing checks are: thumb hidden while cards arrive, clicks on arriving cards ignored, three choices overflow, wheel scrolls, thumb tracks, End scrolls into view, the practical route and its send-off. The reception plays on the v1 flow, which neither intake touches. No check was removed, skipped or loosened. They are listed here so they are not mistaken for a regression.
+
+### QA for this intake
+
+QA_CONT
 

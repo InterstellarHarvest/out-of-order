@@ -9,13 +9,18 @@
 //   3. registry   the pinned projection registers exactly the receipt's 30 states (24 bound to its 109 nodes, 6 unbound
 //                 bases), status approved (never integrated before a game report), base records unchanged
 //   4. build      the built story binds the 24 states at the receipt's nodes; the 6 unbound bases are not in the build
+//   4b. continuity owner approval 2026-12-02 (storyboard PR #85, receipt docs/108_ch04_continuity_owner_approval_receipt_
+//                 20261202.json): 6 continuity frames shown through the same game-owned lobby / Lot 61 / boiler states
+//                 (earlier frames installed, unbound as superseded), 4 quiet aliases selected at their 6 nodes
 //   5. dispatch   every Chapter 4 node of the 16 redesigned scenes, at every beat phase: the effective scene image
 //                 (game-owned beat state, else canonical node state, else the base, as js/story-flow.js applyArt) is
-//                 the receipt's frame, except the designed beat timings and the preserved game-owned states listed
-//                 below; no old base image is ever shown; no actor frame leaks to a node outside its receipt nodes
+//                 the receipt's frame, except the designed beat timings and the 6 continuity frames of the preserved
+//                 game-owned states; no old base or earlier state image is ever shown; no actor frame leaks to a node
+//                 outside its receipt nodes; each reused scene shows its quiet alias at every node
 //   6. routes     real playthroughs (tools/review, real dice) reach every redesigned moment: settled and pre-beat art
-//   7. unchanged  narrative, items, cast, portraits, Focus A, INSPECT, deaths and the other surfaces' dispatch are
-//                 exactly game main f8bb064's; the playable scope is still Prologue + Chapters 1-4 (no Chapter 5)
+//   7. unchanged  narrative (but the one approved florist phrase), items, cast, portraits, Focus A, INSPECT, deaths and
+//                 the other surfaces' dispatch (but the continuity frames) are exactly game main f8bb064's; the
+//                 playable scope is still Prologue + Chapters 1-4 (no Chapter 5)
 //   8. saves      real saves written by game main f8bb064 migrate into this build and show the expected art
 // Writes game/qa/ch04_redesign_results.json. Exit code 1 on any failure.
 'use strict';
@@ -40,9 +45,14 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const hashOf = (o) => sha256(Buffer.from(JSON.stringify(o)));
 
 // Pins. Never edit to make a test pass.
-const STORYBOARD = '2c0ebc4b276398765db4226e50f575c4f4e6c2e4';
+const REDESIGN_STORYBOARD = '2c0ebc4b276398765db4226e50f575c4f4e6c2e4'; // storyboard PR #60 merge: the 30-frame receipt
 const RECEIPT_FILE = 'docs/108_ch04_storyboard_integration_receipt_20261201.json';
-const RECEIPT_BLOB = 'f65b791aa037d0b4a44192d4dbfa054efbe1a10c'; // its blob at STORYBOARD
+const RECEIPT_BLOB = 'f65b791aa037d0b4a44192d4dbfa054efbe1a10c'; // its blob at REDESIGN_STORYBOARD
+// Owner continuity approval 2026-12-02 (storyboard PR #85): 6 continuity frames + 4 quiet aliases + one wording change.
+const STORYBOARD = '5f6c255ed9e7b56e6d3a03a9d404de03568b9a79'; // the pinned projection: storyboard main, the PR #85 merge
+const CONT_RECEIPT_FILE = 'docs/108_ch04_continuity_owner_approval_receipt_20261202.json';
+const CONT_RECEIPT_BLOB = '69eb3837bf95426c0ee29e0bd583bd5c61316c5a'; // OWNER_APPROVAL_RECEIPT.json at STORYBOARD
+const FLORIST = { node: 'entry_attendant_honest_end', old: 'a man carrying an enormous flower arrangement', next: 'someone carrying an enormous flower arrangement' };
 // Game main f8bb064 (before this integration): the narrative and every surface this integration must not touch.
 const MAIN_NARRATIVE = '18c0a12456651d4c5362c7dc391feddc370310d6e906f8e172c67a780d0b9922';
 const MAIN_OTHER_ASSETS = 'a40fb6a91332e6039e1a4dfabb7cde7e658ee1ae9922b03382c2bec594571e15';
@@ -50,6 +60,7 @@ const MAIN_SCENE_STATES = '8238dd62564cfdc9f6d74d8be896ee3eef1197642779da1486d2b
 const MAIN_KEPT_ART_STATES = '85da8e02ca4e60ca4d669ef120f310edfef541e98c5970e91a791da9998392b6'; // all but the 3 reconciled scene keys
 
 const R = J(RECEIPT_FILE);
+const CR = J(CONT_RECEIPT_FILE);
 const C4 = 'chapter-04:';
 const REDESIGNED = [...new Set(R.frames.map((f) => f.scene))];
 const frameOf = (scene, st) => R.frames.find((f) => f.scene === 'grand_bellevue/' + scene && f.stateId === 'redesign_20261201_' + st);
@@ -65,17 +76,21 @@ const TIMED = [
   { node: 'hotel_staff_lavatory_move_boxes', beat: 'She begins removing boxes.', before: P('staff_lavatory', 'base'), from: P('staff_lavatory', 'sold') },
   { node: 'hotel_staff_lavatory_temporary_use_permit', beat: 'She places her clipboard on the toilet seat.', before: P('staff_lavatory', 'sold'), from: P('staff_lavatory', 'permit') }
 ];
-// Preserved game-owned states (game issue #32 step 4: not newly approved replacement assets; their authored behavior is
-// kept). They are drawn on the OLD backgrounds: an old-background discontinuity reported for targeted native-pixel review
-// (docs/108 section 6), never silently removed.
-const PRESERVED = {
-  'art/scenes/grand_bellevue/lobby/states/lobby_doors_removed.png': 'lobby door removal',
-  'art/scenes/grand_bellevue/lobby/states/lot61_open.png': 'Lot 61 booth open',
-  'art/scenes/grand_bellevue/lobby/states/lot61_packed.png': 'Lot 61 booth packed',
-  'art/scenes/grand_bellevue/boiler_room/states/boiler_relieved.png': 'boiler relieved',
-  'art/scenes/grand_bellevue/boiler_room/states/boiler_inspection_hold.png': 'boiler inspection hold',
-  'art/scenes/grand_bellevue/boiler_room/states/boiler_staff_access.png': 'boiler staff access'
+// The six game-owned lobby / Lot 61 / boiler states (game issue #32 step 4) keep their authored ids, nodes, beats and
+// after-rules. Since the owner continuity approval (docs/108 section 12) they show the approved continuity frames drawn
+// on the redesigned lobby and boiler room; the earlier frames on the OLD backgrounds stay installed, never shown.
+const PRESERVED = Object.fromEntries(CR.conditional.map((e) => [e.assetPath, 'approved continuity ' + e.id.replace(/_/g, ' ')]));
+const OLD_PRESERVED = {
+  lobby_doors_removed: 'art/scenes/grand_bellevue/lobby/states/lobby_doors_removed.png',
+  lot61_open: 'art/scenes/grand_bellevue/lobby/states/lot61_open.png',
+  lot61_packed: 'art/scenes/grand_bellevue/lobby/states/lot61_packed.png',
+  boiler_relieved: 'art/scenes/grand_bellevue/boiler_room/states/boiler_relieved.png',
+  boiler_inspection_hold: 'art/scenes/grand_bellevue/boiler_room/states/boiler_inspection_hold.png',
+  boiler_staff_access: 'art/scenes/grand_bellevue/boiler_room/states/boiler_staff_access.png'
 };
+const CONT = (id) => CR.conditional.find((e) => e.id === id).assetPath;
+const ALIAS = Object.fromEntries(CR.aliases.map((a) => [a.alias, a])); // reused scene id (no prefix) -> alias record
+const ALIAS_SCENES = CR.aliases.map((a) => 'grand_bellevue/' + a.alias);
 const SUPERSEDED = ['restroom_active_leak', 'restroom_contained', 'restroom_flood_onset', 'restroom_stall_lifting', 'staff_lavatory_cleared', 'staff_lavatory_permit', 'public_corridor_flood'];
 
 // A PNG decoder for 8-bit non-interlaced RGB, palette (PLTE + optional tRNS) and RGBA: the opacity contract needs pixels.
@@ -111,7 +126,7 @@ function decodePng(buf) {
 
 // 1. Intake ----------------------------------------------------------------------------------------
 const rb = fs.readFileSync(path.join(ROOT, RECEIPT_FILE));
-check('intake', 'the receipt is the storyboard file byte for byte (git blob ' + RECEIPT_BLOB.slice(0, 12) + ' at ' + STORYBOARD.slice(0, 7) + ')', gitBlob(rb) === RECEIPT_BLOB, gitBlob(rb));
+check('intake', 'the receipt is the storyboard file byte for byte (git blob ' + RECEIPT_BLOB.slice(0, 12) + ' at ' + REDESIGN_STORYBOARD.slice(0, 7) + ')', gitBlob(rb) === RECEIPT_BLOB, gitBlob(rb));
 check('intake', 'the receipt pins 30 frames (16 scenes), 109 authored nodes, 6 unbound', R.frames.length === 30 && REDESIGNED.length === 16
   && R.counts.selectedFrames === 30 && R.counts.authoredNodesMapped === 109 && R.counts.unboundFrames === 6
   && R.frames.reduce((n, f) => n + f.nodes.length, 0) === 109 && R.frames.filter((f) => !f.nodes.length).length === 6);
@@ -143,7 +158,7 @@ for (const id of SUPERSEDED) {
 const NEWREFS = COND.references.filter((r) => /_redesign_/.test(r.id));
 check('legacy', 'the game-owned beat states reference only approved redesign frames, at the receipt\'s bytes and storyboard source', NEWREFS.length === 4 && NEWREFS.every((r) => {
   const f = R.frames.find((x) => x.path === r.path);
-  return f && r.sha256 === f.sha256 && r.gitBlob === f.gitBlobSha && r.source.revision === STORYBOARD && r.source.path === 'assets/selected/' + f.path && r.source.record === f.key && r.surface === 'scene' && r.base === f.scene;
+  return f && r.sha256 === f.sha256 && r.gitBlob === f.gitBlobSha && r.source.revision === REDESIGN_STORYBOARD && r.source.path === 'assets/selected/' + f.path && r.source.record === f.key && r.surface === 'scene' && r.base === f.scene;
 }), NEWREFS.map((r) => r.id));
 // One file, two keys (game/qa/validate_assets.js EF-A1, re-timed-state exception): each beat reference is the very file of the
 // one canonical state its source names, in the same scene, and the build emits that state too (nothing installed twice).
@@ -161,7 +176,7 @@ check('legacy', 'the restroom and staff lavatory portrait backgrounds (close vie
 // 3. Registry (the pinned projection) --------------------------------------------------------------
 const LOCK = J('story/canon.lock.json');
 const ART = J('story/artwork.draft.json');
-check('registry', 'story/ is the projection of storyboard ' + STORYBOARD.slice(0, 7) + ' (PR #60 merge)', LOCK.revision === STORYBOARD);
+check('registry', 'story/ is the projection of storyboard ' + STORYBOARD.slice(0, 7) + ' (owner continuity approval, PR #85)', LOCK.revision === STORYBOARD);
 for (const f of R.frames) {
   const rec = ART.scenes[f.scene], st = rec && (rec.states || []).find((s) => s.id === f.stateId);
   const sel = st && st.selection;
@@ -180,6 +195,44 @@ for (const f of R.frames) {
   else check('build', f.key + ' (unbound base) is installed and verified but not in the build', !st && !build.art.some((a) => a.path === f.path));
 }
 check('build', 'the build reports the 24 bound frames as approved (not integrated)', R.frames.filter((f) => f.nodes.length).every((f) => build.art.some((a) => a.path === f.path && a.status === 'approved')));
+
+// 4b. Continuity (owner approval 2026-12-02, storyboard PR #85; docs/108 section 12) ------------------------------
+{
+  const g = 'continuity';
+  const rb = fs.readFileSync(path.join(ROOT, CONT_RECEIPT_FILE));
+  check(g, 'the approval receipt is the storyboard file byte for byte (git blob ' + CONT_RECEIPT_BLOB.slice(0, 12) + ' at ' + STORYBOARD.slice(0, 7) + '): owner response "approve", 6 continuity frames, 4 aliases, one wording change',
+    gitBlob(rb) === CONT_RECEIPT_BLOB && CR.approval.response === 'approve' && CR.conditional.length === 6 && CR.aliases.length === 4 && CR.aliases.reduce((n, a) => n + a.selection.at.length, 0) === 6);
+  for (const e of CR.conditional.concat(CR.aliases)) {
+    const f = path.join(ROOT, e.assetPath), b = fs.existsSync(f) ? fs.readFileSync(f) : null, d = b && decodePng(b);
+    check(g, e.assetPath + ': the approved bytes (sha256, git blob), 314x206, fully opaque', !!b && sha256(b) === e.sha256 && gitBlob(b) === e.gitBlob && d.w === 314 && d.h === 206 && same(d.alpha, [255]), d && { w: d.w, h: d.h, alpha: d.alpha });
+    if (e.sourceKey) {
+      const src = R.frames.find((x) => x.key === e.sourceKey);
+      check(g, e.alias + ': an exact byte reuse of the approved quiet frame ' + e.sourceKey + ' at its own path', !!src && src.sha256 === e.sha256 && src.path !== e.assetPath);
+    }
+    const scene = e.key.split('#')[0].replace(/^scenes:/, ''), id = e.key.split('#states:')[1];
+    const st = ((ART.scenes[scene] || {}).states || []).find((x) => x.id === id);
+    check(g, e.key + ': registered approved replace state at its path, selection ' + (e.selection ? 'the approved ' + e.selection.at.length + ' node(s)' : 'null (beat-only, game-owned dispatch)'),
+      !!st && st.status === 'approved' && st.layer === 'replace' && st.assetPath === e.assetPath && same(st.selection, e.selection) && (st.notes || '').indexOf(e.sha256) !== -1, st && st.selection);
+    const inBuild = (SS[scene] || []).find((x) => x.id === id);
+    if (e.selection) check(g, e.key + ': bound by the build at exactly its selected nodes', !!inBuild && inBuild.path === e.assetPath && same(inBuild.at, e.selection.at) && build.art.some((a) => a.path === e.assetPath && a.status === 'approved'));
+    else check(g, e.key + ': not node-selected by the build (shown only through the game-owned beat states)', !inBuild);
+  }
+  check(g, 'the four reused base records are unchanged (status reused, their earlier source files)', CR.aliases.every((a) => ART.scenes['grand_bellevue/' + a.alias].status === 'reused'));
+  const ids = CR.conditional.map((e) => e.id);
+  for (const e of CR.conditional) {
+    const nr = refById['continuity_' + e.id], old = refById[e.id];
+    check(g, 'continuity_' + e.id + ': a game-owned reference to the approved file, its source naming exactly ' + e.key + ' at ' + STORYBOARD.slice(0, 7),
+      !!nr && !nr.unbound && nr.path === e.assetPath && nr.sha256 === e.sha256 && nr.gitBlob === e.gitBlob && nr.surface === 'scene' && 'scenes:' + nr.base === e.key.split('#')[0]
+      && nr.source.revision === STORYBOARD && nr.source.path === 'assets/selected/' + e.assetPath && nr.source.record === e.key, nr);
+    const ob = old && fs.existsSync(path.join(ROOT, old.path)) ? fs.readFileSync(path.join(ROOT, old.path)) : null;
+    check(g, e.id + ': the earlier reference stays installed at its approved bytes, unbound as superseded by ' + e.key, !!ob && sha256(ob) === old.sha256 && old.path === OLD_PRESERVED[e.id]
+      && typeof old.unbound === 'string' && old.unbound.indexOf('superseded by the approved continuity ' + e.key + ' (game issue #32') === 0, old && old.unbound);
+  }
+  const usedBy = {};
+  Object.values(story.assets.artStates || {}).forEach((list) => list.forEach((st) => { (usedBy[st.ref] = usedBy[st.ref] || []).push(st.id); }));
+  check(g, 'the same 7 game-owned states show the continuity frames (lot61_open twice), and no state still shows an earlier frame', same(ids.map((id) => (usedBy['continuity_' + id] || []).sort()),
+    [['lobby_doors_removed'], ['lot61_open', 'lot61_open_demonstration'], ['lot61_packed'], ['boiler_relieved'], ['boiler_inspection_hold'], ['boiler_staff_access']]) && ids.every((id) => !usedBy[id]), usedBy);
+}
 
 // 5. Dispatch ---------------------------------------------------------------------------------------
 const CH = story.chapters['chapter-04'];
@@ -226,7 +279,7 @@ for (const nid of redesignedNodes) {
       let want = receiptFrame[nid];
       if (timed) want = beats.slice(0, k).includes(timed.beat) ? timed.from : timed.before;
       const ok = got === want || !!PRESERVED[got];
-      check('dispatch', nid + ' ' + phase + (variants.length > 1 ? (seen ? ' (doors already removed)' : ' (first visit)') : '') + ': ' + (PRESERVED[got] ? 'preserved game-owned ' + PRESERVED[got] : path.basename(want)), ok && !oldBases.has(got), { got, want });
+      check('dispatch', nid + ' ' + phase + (variants.length > 1 ? (seen ? ' (doors already removed)' : ' (first visit)') : '') + ': ' + (PRESERVED[got] ? PRESERVED[got] : path.basename(want)), ok && !oldBases.has(got), { got, want });
     }
   }
   if (timed) check('dispatch', nid + ': the beat timing is in force (' + path.basename(timed.before) + ' until "' + timed.beat + '", then ' + path.basename(timed.from) + ')',
@@ -237,13 +290,24 @@ for (const f of R.frames.filter((x) => x.nodes.length)) {
   const leaks = [...(shownAt[f.path] || [])].filter((n) => !allowed.has(n));
   check('dispatch', path.basename(f.path) + ': shown only at its receipt nodes and designed beat moments (no actor leak)', !leaks.length && (shownAt[f.path] || new Set()).size > 0, leaks);
 }
-check('dispatch', 'the preserved game-owned states are the only pre-redesign images any redesigned node can show (old-background discontinuity, docs/108 section 6)',
+check('dispatch', 'outside the 30-frame receipt, a redesigned node can show only the 6 approved continuity frames (no pre-redesign image at all)',
   Object.keys(shownAt).filter((p) => !R.frames.some((f) => f.path === p)).every((p) => !!PRESERVED[p]), Object.keys(shownAt).filter((p) => !R.frames.some((f) => f.path === p)));
+check('dispatch', 'every approved continuity frame is shown at a redesigned node, and none of the 6 earlier lobby / Lot 61 / boiler frames is', Object.keys(PRESERVED).every((p) => !!shownAt[p])
+  && Object.values(OLD_PRESERVED).every((p) => !shownAt[p]), Object.values(OLD_PRESERVED).filter((p) => shownAt[p]));
 check('dispatch', 'none of the 16 old base images is shown at any redesigned node', [...oldBases].every((p) => !shownAt[p]));
 const reusedOld = Object.entries(ART.scenes).filter(([id, r]) => /^grand_bellevue\//.test(id) && r.status === 'reused').map(([id, r]) => id + ' -> ' + r.assetPath);
-check('dispatch', 'the four reused scene records still show their approved sources unchanged (reported in docs/108 section 6, not redesigned)', same(reusedOld.sort(), [
+check('dispatch', 'the four reused scene records themselves are unchanged (their bases stay registered; the approved quiet aliases replace them at every node, below)', same(reusedOld.sort(), [
   'grand_bellevue/bridal_corridor -> art/scenes/grand_bellevue/service_passage.png', 'grand_bellevue/freight_lift -> art/scenes/grand_bellevue/upper_salvage.png',
   'grand_bellevue/refreshment_table -> art/scenes/grand_bellevue/ballroom.png', 'grand_bellevue/wedding_entry -> art/scenes/grand_bellevue/ballroom.png']), reusedOld);
+
+// Quiet aliases (owner continuity approval): each reused scene shows its approved quiet frame at every one of its nodes,
+// never the reused old base, and no game-owned state masks it.
+for (const a of CR.aliases) {
+  const sc = 'grand_bellevue/' + a.alias, nodes = Object.keys(CH.nodes).filter((nid) => sceneOf(nid) === sc);
+  check('dispatch', a.alias + ': its ' + nodes.length + ' node(s) are exactly the approved selection and show ' + path.basename(a.assetPath) + ' throughout, never ' + path.basename(story.assets.scenes[sc]),
+    same(nodes.map((n) => C4 + n).sort(), a.selection.at.slice().sort()) && nodes.every((nid) => effective(nid, beatsAt(nid), true) === a.assetPath && effective(nid, [], false) === a.assetPath)
+    && !artStateList['scene:' + sc], nodes.map((nid) => [nid, effective(nid, [], true)]));
+}
 
 // 6. Real routes ------------------------------------------------------------------------------------
 const box = {};
@@ -268,8 +332,17 @@ const ROUTES = [
   ['ch4-key-cabinet', 'hotel_key_master_cabinet', P('restroom', 'contained'), P('restroom', 'active_jet')],
   ['ch4-staff-boxes', 'hotel_staff_lavatory_move_boxes', P('staff_lavatory', 'sold'), P('staff_lavatory', 'base')],
   ['ch4-staff-permit', 'hotel_staff_lavatory_temporary_use_permit', P('staff_lavatory', 'permit'), P('staff_lavatory', 'sold')],
-  ['ch4-boiler-relieved', 'hotel_boiler_pressure_relieved', 'art/scenes/grand_bellevue/boiler_room/states/boiler_relieved.png', P('boiler_room', 'base')],
-  ['ch4-auctioneer-arrival', 'hotel_auctioneer_arrival', 'art/scenes/grand_bellevue/lobby/states/lobby_doors_removed.png', P('lobby', 'base')]
+  ['ch4-boiler-relieved', 'hotel_boiler_pressure_relieved', CONT('boiler_relieved'), P('boiler_room', 'base')],
+  ['ch4-auctioneer-arrival', 'hotel_auctioneer_arrival', CONT('lobby_doors_removed'), P('lobby', 'base')],
+  // Owner continuity approval 2026-12-02: the continuity frames at their unchanged beats, and the four quiet aliases.
+  ['ch4-lot61', 'hotel_lot61_pod_auction', CONT('lot61_open'), P('lobby', 'base')], // this playthrough never saw the door-removal beat
+  ['ch4-lot61-escaped', 'hotel_lot61_pod_escaped', CONT('lot61_packed'), CONT('lot61_open')],
+  ['ch4-boiler-hold', 'hotel_boiler_dispute_hold', CONT('boiler_inspection_hold'), P('boiler_room', 'base')],
+  ['ch4-boiler-access', 'hotel_boiler_staff_access', CONT('boiler_staff_access'), P('boiler_room', 'base')],
+  ['ch4-bixby', 'hotel_commodore_bixby', ALIAS.refreshment_table.assetPath],
+  ['ch3-door_reverse_end', 'entry_door_reverse_end', ALIAS.wedding_entry.assetPath],
+  ['ch4-bridal-corridor', 'hotel_bridal_corridor_exit', ALIAS.bridal_corridor.assetPath],
+  ['ch4-freight-lift', 'hotel_freight_wc_misunderstanding', ALIAS.freight_lift.assetPath]
 ];
 function routeArt(state, presented) {
   const v = Rules.view(story, state), cond = Rules.artAt(story, state, presented).scene;
@@ -298,14 +371,27 @@ for (const [id, node, settled, before] of ROUTES) {
 
 // 7. Unchanged --------------------------------------------------------------------------------------
 const S = story;
-check('unchanged', 'narrative, items, cast, initial state, files and marks are exactly game main f8bb064\'s (no narrative revision)',
-  hashOf({ chapters: S.chapters, items: S.items, cast: S.cast, initialState: S.initialState, files: S.files, marks: S.marks, start: S.start }) === MAIN_NARRATIVE);
+// The one approved narrative change (owner continuity approval): the florist wording. Revert exactly that phrase and the
+// whole narrative must be game main f8bb064's byte for byte.
+const fl = CH.nodes[FLORIST.node], reverted = JSON.parse(JSON.stringify(S.chapters));
+reverted['chapter-04'].nodes[FLORIST.node].text = fl.text.replace(FLORIST.next, FLORIST.old);
+check('unchanged', 'the approved wording is in force: ' + FLORIST.node + ' reads "' + FLORIST.next + '" once and no longer "' + FLORIST.old + '" (the receipt\'s narrative change)',
+  typeof fl.text === 'string' && fl.text.split(FLORIST.next).length === 2 && fl.text.indexOf(FLORIST.old) === -1 && same(CR.narrative, FLORIST));
+check('unchanged', 'with that one phrase reverted, narrative, items, cast, initial state, files and marks are exactly game main f8bb064\'s',
+  hashOf({ chapters: reverted, items: S.items, cast: S.cast, initialState: S.initialState, files: S.files, marks: S.marks, start: S.start }) === MAIN_NARRATIVE);
 check('unchanged', 'base scenes, portraits, Focus A, text-led scenes and INSPECT views are exactly game main f8bb064\'s',
   hashOf({ scenes: S.assets.scenes, portraits: S.assets.portraits, focus: S.assets.focus, textLedScenes: S.assets.textLedScenes, inspectViews: S.assets.inspectViews }) === MAIN_OTHER_ASSETS);
-const keptSS = {}; Object.keys(SS).filter((k) => !REDESIGNED.includes(k)).forEach((k) => { keptSS[k] = SS[k]; });
+const keptSS = {}; Object.keys(SS).filter((k) => !REDESIGNED.includes(k) && !ALIAS_SCENES.includes(k)).forEach((k) => { keptSS[k] = SS[k]; });
+check('unchanged', 'the only scene states on the four reused scenes are the approved quiet aliases at their selected nodes', CR.aliases.every((a) => same(SS['grand_bellevue/' + a.alias],
+  [{ id: 'continuity_20261202_quiet', layer: 'replace', path: a.assetPath, at: a.selection.at }])), ALIAS_SCENES.map((k) => SS[k]));
 check('unchanged', 'every other chapter\'s scene states are exactly game main f8bb064\'s', hashOf(keptSS) === MAIN_SCENE_STATES);
-const keptAS = {}; Object.keys(artStateList).filter((k) => !/^scene:grand_bellevue\/(restroom|staff_lavatory|public_corridor)$/.test(k)).forEach((k) => { keptAS[k] = artStateList[k]; });
-check('unchanged', 'game-owned dispatch outside the restroom / staff lavatory / corridor scenes (lobby, Lot 61, boiler, portrait backgrounds, Focus A) is exactly game main f8bb064\'s', hashOf(keptAS) === MAIN_KEPT_ART_STATES);
+// Lobby / Lot 61 / boiler: map each continuity reference back to the earlier reference it supersedes; every state is then
+// exactly game main's (ids, nodes, beats, after-rules: no timing advanced or moved).
+const backRef = Object.fromEntries(CR.conditional.map((e) => ['continuity_' + e.id, e.id]));
+const keptAS = {}; Object.keys(artStateList).filter((k) => !/^scene:grand_bellevue\/(restroom|staff_lavatory|public_corridor)$/.test(k)).forEach((k) => {
+  keptAS[k] = artStateList[k].map((st) => (backRef[st.ref] ? { ...st, ref: backRef[st.ref], path: OLD_PRESERVED[backRef[st.ref]] } : st));
+});
+check('unchanged', 'game-owned dispatch outside the restroom / staff lavatory / corridor scenes (lobby, Lot 61, boiler, portrait backgrounds, Focus A) is exactly game main f8bb064\'s, but for the continuity frames it shows', hashOf(keptAS) === MAIN_KEPT_ART_STATES);
 check('unchanged', 'the public corridor has no game-owned state left (the canonical flooded frame replaces the reference for the same node)', !artStateList['scene:grand_bellevue/public_corridor']);
 const CFG = J('tools/story-sync/config.json');
 check('unchanged', 'playable scope stays Prologue + Chapters 1-4: the sync allowlist, the lock and the build; Chapter 5 is pinned but not consumed',

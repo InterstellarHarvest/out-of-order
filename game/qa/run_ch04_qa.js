@@ -281,14 +281,25 @@ const server = http.createServer((req, res) => {
       ['ch4-key-cabinet', 0, 'hotel_key_master_cabinet', F('restroom_redesign_20261201_contained'), F('restroom_redesign_20261201_active_jet'), 'Inside is a single large red lever.'],
       ['ch4-staff-boxes', 0, 'hotel_staff_lavatory_move_boxes', F('staff_lavatory_redesign_20261201_sold'), F('staff_lavatory_redesign_20261201_base'), 'She begins removing boxes.'],
       ['ch4-staff-permit', 0, 'hotel_staff_lavatory_temporary_use_permit', F('staff_lavatory_redesign_20261201_permit'), F('staff_lavatory_redesign_20261201_sold'), 'She places her clipboard on the toilet seat.'],
-      // Preserved game-owned states on the old backgrounds (docs/108 section 6): reported, shown for review.
-      ['ch4-auctioneer-arrival', 0, 'hotel_auctioneer_arrival', 'art/scenes/grand_bellevue/lobby/states/lobby_doors_removed.png', F('lobby_redesign_20261201_base'), 'A workman carries away the first restroom door.'],
-      ['ch4-boiler-relieved', 0, 'hotel_boiler_pressure_relieved', 'art/scenes/grand_bellevue/boiler_room/states/boiler_relieved.png', F('boiler_room_redesign_20261201_base'), 'He unlocks the passage.']
+      // The game-owned lobby / Lot 61 / boiler states at their unchanged beats, now on the approved continuity frames
+      // (owner approval 2026-12-02, docs/108 section 12), and the four quiet aliases at their nodes.
+      ['ch4-auctioneer-arrival', 0, 'hotel_auctioneer_arrival', F('continuity_20261202_lobby_doors_removed'), F('lobby_redesign_20261201_base'), 'A workman carries away the first restroom door.'],
+      ['ch4-lot61', 0, 'hotel_lot61_pod_auction', F('continuity_20261202_lot61_open'), F('lobby_redesign_20261201_base'), 'Two porters wheel out a gleaming metal booth.'],
+      ['ch4-lot61-escaped', 0, 'hotel_lot61_pod_escaped', F('continuity_20261202_lot61_packed'), F('continuity_20261202_lot61_open'), 'Behind you, the booth folds inward'],
+      ['ch4-boiler-relieved', 0, 'hotel_boiler_pressure_relieved', F('continuity_20261202_boiler_relieved'), F('boiler_room_redesign_20261201_base'), 'He unlocks the passage.'],
+      ['ch4-boiler-hold', 0, 'hotel_boiler_dispute_hold', F('continuity_20261202_boiler_inspection_hold'), F('boiler_room_redesign_20261201_base'), 'He hangs a DO NOT OPERATE tag'],
+      ['ch4-boiler-access', 0, 'hotel_boiler_staff_access', F('continuity_20261202_boiler_staff_access'), F('boiler_room_redesign_20261201_base'), 'He opens the maintenance gate.'],
+      ['ch4-bixby', 0, 'hotel_commodore_bixby', F('refreshment_table_continuity_20261202_quiet')],
+      ['ch3-door_reverse_end', 2, 'entry_door_reverse_end', F('wedding_entry_continuity_20261202_quiet')],
+      ['ch4-bridal-corridor', 0, 'hotel_bridal_corridor_exit', F('bridal_corridor_continuity_20261202_quiet')],
+      ['ch4-freight-lift', 0, 'hotel_freight_wc_misunderstanding', F('freight_lift_continuity_20261202_quiet')]
     ];
     const scenePath = (page) => page.evaluate(() => { const G = window.CYOA_GAME, k = document.getElementById('scene').dataset.art; return { key: k, path: G.ART[k] ? G.ART[k].path : null, node: G.state.chapter + ':' + G.state.node }; });
     for (const [id, pre, node, settled, before, beat] of REDESIGN) {
       await load(page, id); await settle(page);
-      for (let i = 0; i < pre; i++) { await take(page, { choice: await page.evaluate(() => window.CYOA_GAME.ui.cards[0].id) }); await settle(page); }
+      // A Chapter 3 ending: CONTINUE until the step stands on hotel_entry_dispatch (the printer between may take its own
+      // presentation steps; a fixed count overshot entry_door_reverse_end), then its one card below enters the route.
+      for (let i = 0; pre && i < pre + 2 && (await page.evaluate(() => window.CYOA_GAME.state.node)) !== 'hotel_entry_dispatch'; i++) { await take(page, { choice: await page.evaluate(() => window.CYOA_GAME.ui.cards[0].id) }); await settle(page); }
       await take(page, START[id].next || { choice: await page.evaluate(() => window.CYOA_GAME.ui.cards[0].id) });
       const samples = [];
       for (let i = 0; i < 900; i++) {

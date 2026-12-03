@@ -7,18 +7,18 @@
     "channel": "preview",
     "story": "the-acceptable-error",
     "storySchema": "cyoa-story-v2",
-    "contentHash": "ad95a0aaea3d493ebe6240eeb49d71cdc6f67d107a817506d93bd0805a6ec5a5",
-    "version": 182016523,
+    "contentHash": "9da6439f87df58efddb8d77408852ca7c0dddf9720a9a57c606a4ec84a057000",
+    "version": 165307450,
     "sources": [
       {
         "path": "art/grand_bellevue.conditional-art.json",
-        "sha256": "393ff67c404a25ffd046f0b508ca3d762e5bb2fc6bbfb94948815f1a9f732c0f",
-        "gitBlob": "dae88a4f13b0dc295d20b31a06261fc23ded4768"
+        "sha256": "0e1f196b610d90db95546b75c5f1c3364b7c2c9ede9469b39a4a5372cc686846",
+        "gitBlob": "eaa23c8cd74f506454d85f562f24db04ebbbe044"
       },
       {
         "path": "story/artwork.draft.json",
-        "sha256": "0d51df92869063e32b2fc7f9c124f2d629ce5715673b5a652d16e92c65200948",
-        "gitBlob": "a1817ec20879f66d8536c924ecfe9de631137fb3"
+        "sha256": "72a0d7a88f646789865e35321e5ab16f8ed7563515ee298f425be54d7fb5f8e9",
+        "gitBlob": "7e022f16b57d15f309dba3061395ff37884ddaa3"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
@@ -37,8 +37,8 @@
       },
       {
         "path": "story/chapters/chapter-04.wip.json",
-        "sha256": "1585f3f60d16c311b71b0edd7075bc9e0f4162d079e76b191893b8a5b00c55d6",
-        "gitBlob": "cb3da104b718a938358e4f8ece736fd34790ba54"
+        "sha256": "fa66c6f916f462e7431eca257047c90af7a2bb92299f8d612d55f6fde995af4a",
+        "gitBlob": "526a450dc7632db434c9fa232c835194d7ac5f64"
       },
       {
         "path": "story/chapters/prologue-00.draft.json",
@@ -1020,50 +1020,50 @@
       },
       {
         "kind": "scene-reference",
-        "id": "boiler_inspection_hold",
-        "path": "art/scenes/grand_bellevue/boiler_room/states/boiler_inspection_hold.png",
+        "id": "continuity_boiler_inspection_hold",
+        "path": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_inspection_hold.png",
         "status": "approved",
-        "sha256": "93f7ab9c125077718aa345b9374ee3368caf2499010ee4862b6e189205c7d482",
+        "sha256": "48f6faaacea36efc4cbc75d51de118895b4818a9a5ead36cdf1f9186b5a3e7d9",
         "conditional": "art/grand_bellevue.conditional-art.json"
       },
       {
         "kind": "scene-reference",
-        "id": "boiler_relieved",
-        "path": "art/scenes/grand_bellevue/boiler_room/states/boiler_relieved.png",
+        "id": "continuity_boiler_relieved",
+        "path": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_relieved.png",
         "status": "approved",
-        "sha256": "8278a9dbb107cdf62e5883a386626fff9b30d7d933e08e10a81c30bb9703c051",
+        "sha256": "1ac0d1efaa1ce56e2447bfb7015a8cee70110b0d253e477f3bf9f8a6c3de06ab",
         "conditional": "art/grand_bellevue.conditional-art.json"
       },
       {
         "kind": "scene-reference",
-        "id": "boiler_staff_access",
-        "path": "art/scenes/grand_bellevue/boiler_room/states/boiler_staff_access.png",
+        "id": "continuity_boiler_staff_access",
+        "path": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_staff_access.png",
         "status": "approved",
-        "sha256": "b179c47d6cc0730ba7f88d8c5e8c159be46dca9c99539fce5da4186ddf8efbba",
+        "sha256": "bfd19066902d941d4664da778a2aefdc9035fda273d75f5d73ceab4a93895774",
         "conditional": "art/grand_bellevue.conditional-art.json"
       },
       {
         "kind": "scene-reference",
-        "id": "lobby_doors_removed",
-        "path": "art/scenes/grand_bellevue/lobby/states/lobby_doors_removed.png",
+        "id": "continuity_lobby_doors_removed",
+        "path": "art/scenes/grand_bellevue/states/continuity_20261202_lobby_doors_removed.png",
         "status": "approved",
-        "sha256": "e2aa3835dca0edf1e76b93df2a3cf628db8dc5ff8f56c1f5df8e6188ea7d218e",
+        "sha256": "d37822bbe31bf687f20b0c230f7f1a73f959fd23172f557008cca0b561a69f90",
         "conditional": "art/grand_bellevue.conditional-art.json"
       },
       {
         "kind": "scene-reference",
-        "id": "lot61_open",
-        "path": "art/scenes/grand_bellevue/lobby/states/lot61_open.png",
+        "id": "continuity_lot61_open",
+        "path": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_open.png",
         "status": "approved",
-        "sha256": "3913c8ad89c0245c31827f1933926ff0d1a00ec9da71f34dfa9818ff222c42b5",
+        "sha256": "a9f71f350eb0b7b0e8f135be8c11f9432eaf4c7f295a3164ec6a4ec158e856fd",
         "conditional": "art/grand_bellevue.conditional-art.json"
       },
       {
         "kind": "scene-reference",
-        "id": "lot61_packed",
-        "path": "art/scenes/grand_bellevue/lobby/states/lot61_packed.png",
+        "id": "continuity_lot61_packed",
+        "path": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_packed.png",
         "status": "approved",
-        "sha256": "f3c27be75a18007850f8eb9bff7ae71f031063aa44735f9bfbd24bf5d876b558",
+        "sha256": "c931e3e9e7c1960d18b340acb910b5bb13a2a9af43a4aa69ae11b5c64861c855",
         "conditional": "art/grand_bellevue.conditional-art.json"
       },
       {
@@ -1121,6 +1121,13 @@
       },
       {
         "kind": "scene-replace",
+        "id": "grand_bellevue/bridal_corridor#continuity_20261202_quiet",
+        "path": "art/scenes/grand_bellevue/states/bridal_corridor_continuity_20261202_quiet.png",
+        "status": "approved",
+        "sha256": "39691a57e5d12dc4b2e5980c06b55754e77bc25232280593d7a7706e72350b8b"
+      },
+      {
+        "kind": "scene-replace",
         "id": "grand_bellevue/bridal_dressing_room#redesign_20261201_base",
         "path": "art/scenes/grand_bellevue/states/bridal_dressing_room_redesign_20261201_base.png",
         "status": "approved",
@@ -1132,6 +1139,13 @@
         "path": "art/scenes/grand_bellevue/states/bridal_lavatory_redesign_20261201_base.png",
         "status": "approved",
         "sha256": "dd319695373e354bd2574c8a72c1980f15012508efadf35cab6f58a7c4a00e09"
+      },
+      {
+        "kind": "scene-replace",
+        "id": "grand_bellevue/freight_lift#continuity_20261202_quiet",
+        "path": "art/scenes/grand_bellevue/states/freight_lift_continuity_20261202_quiet.png",
+        "status": "approved",
+        "sha256": "8014af6a3cfe8fc916d716c11e65f2b20127f448ec9e5335e13cef5116e63830"
       },
       {
         "kind": "scene-replace",
@@ -1174,6 +1188,13 @@
         "path": "art/scenes/grand_bellevue/states/public_corridor_redesign_20261201_flooded.png",
         "status": "approved",
         "sha256": "f114c280c50b794fc922c03178332693bf297dbd1b0b1789ed59f89a0f2a99e5"
+      },
+      {
+        "kind": "scene-replace",
+        "id": "grand_bellevue/refreshment_table#continuity_20261202_quiet",
+        "path": "art/scenes/grand_bellevue/states/refreshment_table_continuity_20261202_quiet.png",
+        "status": "approved",
+        "sha256": "8a9319c2d4509a2839f57d04e2e706ccddfce9f49aaae515b26d0a7beb5effb6"
       },
       {
         "kind": "scene-replace",
@@ -1265,6 +1286,13 @@
         "path": "art/scenes/grand_bellevue/states/upper_salvage_redesign_20261201_clerk.png",
         "status": "approved",
         "sha256": "4764c97c41c858d82b61051ebc6f33e87d4e3a24b9b58a9a32d4d0bb7d590060"
+      },
+      {
+        "kind": "scene-replace",
+        "id": "grand_bellevue/wedding_entry#continuity_20261202_quiet",
+        "path": "art/scenes/grand_bellevue/states/wedding_entry_continuity_20261202_quiet.png",
+        "status": "approved",
+        "sha256": "8a9319c2d4509a2839f57d04e2e706ccddfce9f49aaae515b26d0a7beb5effb6"
       },
       {
         "kind": "scene-replace",
@@ -1881,7 +1909,7 @@
   var STORY = {
     "schema": "cyoa-story-v2",
     "id": "the-acceptable-error",
-    "version": 182016523,
+    "version": 165307450,
     "profile": "production",
     "save": true,
     "start": "prologue-00",
@@ -3005,6 +3033,16 @@
             ]
           }
         ],
+        "grand_bellevue/wedding_entry": [
+          {
+            "id": "continuity_20261202_quiet",
+            "layer": "replace",
+            "path": "art/scenes/grand_bellevue/states/wedding_entry_continuity_20261202_quiet.png",
+            "at": [
+              "chapter-04:entry_door_reverse_end"
+            ]
+          }
+        ],
         "grand_bellevue/lobby": [
           {
             "id": "redesign_20261201_base",
@@ -3136,6 +3174,18 @@
             ]
           }
         ],
+        "grand_bellevue/refreshment_table": [
+          {
+            "id": "continuity_20261202_quiet",
+            "layer": "replace",
+            "path": "art/scenes/grand_bellevue/states/refreshment_table_continuity_20261202_quiet.png",
+            "at": [
+              "chapter-04:hotel_commodore_bixby",
+              "chapter-04:hotel_bixby_emergency",
+              "chapter-04:hotel_bixby_trade"
+            ]
+          }
+        ],
         "grand_bellevue/service_passage": [
           {
             "id": "redesign_20261201_base",
@@ -3241,6 +3291,16 @@
             ]
           }
         ],
+        "grand_bellevue/bridal_corridor": [
+          {
+            "id": "continuity_20261202_quiet",
+            "layer": "replace",
+            "path": "art/scenes/grand_bellevue/states/bridal_corridor_continuity_20261202_quiet.png",
+            "at": [
+              "chapter-04:hotel_bridal_corridor_exit"
+            ]
+          }
+        ],
         "grand_bellevue/bridal_lavatory": [
           {
             "id": "redesign_20261201_base",
@@ -3285,6 +3345,16 @@
               "chapter-04:hotel_flooded_public_corridor"
             ]
           }
+        ],
+        "grand_bellevue/freight_lift": [
+          {
+            "id": "continuity_20261202_quiet",
+            "layer": "replace",
+            "path": "art/scenes/grand_bellevue/states/freight_lift_continuity_20261202_quiet.png",
+            "at": [
+              "chapter-04:hotel_freight_wc_misunderstanding"
+            ]
+          }
         ]
       },
       "textLedScenes": [
@@ -3296,8 +3366,8 @@
         "scene:grand_bellevue/lobby": [
           {
             "id": "lot61_packed",
-            "ref": "lot61_packed",
-            "path": "art/scenes/grand_bellevue/lobby/states/lot61_packed.png",
+            "ref": "continuity_lot61_packed",
+            "path": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_packed.png",
             "at": [
               "chapter-04:hotel_lot61_pod_escaped"
             ],
@@ -3305,8 +3375,8 @@
           },
           {
             "id": "lot61_open",
-            "ref": "lot61_open",
-            "path": "art/scenes/grand_bellevue/lobby/states/lot61_open.png",
+            "ref": "continuity_lot61_open",
+            "path": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_open.png",
             "at": [
               "chapter-04:hotel_lot61_pod_auction"
             ],
@@ -3314,8 +3384,8 @@
           },
           {
             "id": "lot61_open_demonstration",
-            "ref": "lot61_open",
-            "path": "art/scenes/grand_bellevue/lobby/states/lot61_open.png",
+            "ref": "continuity_lot61_open",
+            "path": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_open.png",
             "at": [
               "chapter-04:hotel_lot61_pod_declined",
               "chapter-04:hotel_lot61_pod_escaped",
@@ -3324,8 +3394,8 @@
           },
           {
             "id": "lobby_doors_removed",
-            "ref": "lobby_doors_removed",
-            "path": "art/scenes/grand_bellevue/lobby/states/lobby_doors_removed.png",
+            "ref": "continuity_lobby_doors_removed",
+            "path": "art/scenes/grand_bellevue/states/continuity_20261202_lobby_doors_removed.png",
             "at": [
               "chapter-04:entry_backstage_exit",
               "chapter-04:hotel_lobby_view",
@@ -3471,8 +3541,8 @@
         "scene:grand_bellevue/boiler_room": [
           {
             "id": "boiler_relieved",
-            "ref": "boiler_relieved",
-            "path": "art/scenes/grand_bellevue/boiler_room/states/boiler_relieved.png",
+            "ref": "continuity_boiler_relieved",
+            "path": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_relieved.png",
             "at": [
               "chapter-04:hotel_boiler_pressure_relieved"
             ],
@@ -3480,8 +3550,8 @@
           },
           {
             "id": "boiler_inspection_hold",
-            "ref": "boiler_inspection_hold",
-            "path": "art/scenes/grand_bellevue/boiler_room/states/boiler_inspection_hold.png",
+            "ref": "continuity_boiler_inspection_hold",
+            "path": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_inspection_hold.png",
             "at": [
               "chapter-04:hotel_boiler_dispute_hold"
             ],
@@ -3489,8 +3559,8 @@
           },
           {
             "id": "boiler_staff_access",
-            "ref": "boiler_staff_access",
-            "path": "art/scenes/grand_bellevue/boiler_room/states/boiler_staff_access.png",
+            "ref": "continuity_boiler_staff_access",
+            "path": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_staff_access.png",
             "at": [
               "chapter-04:hotel_boiler_staff_access"
             ],
@@ -9852,7 +9922,7 @@
           "entry_attendant_honest_end": {
             "mode": "narrative",
             "scene": "grand_bellevue/service_alley",
-            "text": "The Pavilion's service door closes behind you.\n\nThe attendant's parting words stay with you. You hope you find somewhere to go, too.\n\nAcross the service yard, a delivery truck reverses toward the Grand Bellevue Hotel. Its driver is arguing with a man carrying an enormous flower arrangement.\n\nThe hotel's delivery entrance stands open, held in place by a wooden crate. WEDDING CAKE - THIS SIDE UP.\n\nThe crate is lying on its side.\n\nBeyond the entrance, you notice a familiar symbol mounted above a narrow corridor. A restroom.\n\nPerhaps the attendant's good wishes have finally accomplished something. You slip inside.",
+            "text": "The Pavilion's service door closes behind you.\n\nThe attendant's parting words stay with you. You hope you find somewhere to go, too.\n\nAcross the service yard, a delivery truck reverses toward the Grand Bellevue Hotel. Its driver is arguing with someone carrying an enormous flower arrangement.\n\nThe hotel's delivery entrance stands open, held in place by a wooden crate. WEDDING CAKE - THIS SIDE UP.\n\nThe crate is lying on its side.\n\nBeyond the entrance, you notice a familiar symbol mounted above a narrow corridor. A restroom.\n\nPerhaps the attendant's good wishes have finally accomplished something. You slip inside.",
             "choices": [
               {
                 "id": "continue_from_attendant",

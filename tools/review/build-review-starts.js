@@ -104,7 +104,7 @@ const CH4 = [
   ['ch4-fatal-gown', 'fatal_bridal_made_to_measure', true, 'MADE TO MEASURE'],
   // Game issue #32: the approved 30-frame main-scene redesign, at the moments its node and beat states change.
   // 'check': a moment one real roll leads to; the save stands on that decision, from a seed whose roll goes there.
-  ['ch4-auctioneer-arrival', 'hotel_auctioneer_arrival', false, 'redesigned lobby, then the preserved door-removal beat'],
+  ['ch4-auctioneer-arrival', 'hotel_auctioneer_arrival', false, 'redesigned lobby, then the approved continuity door-removal beat'],
   ['ch4-stall-crane', 'hotel_stall_lot_claimed', false, 'restroom contained, then the crane from "Something shifts overhead."'],
   ['ch4-valve-flood', 'hotel_valve_flood', 'check', 'restroom flooded (Eddie on the towel basket)'],
   ['ch4-wheel-return', 'hotel_wheel_return', false, 'restroom active jet until "One turn. A second.", then contained'],
@@ -116,7 +116,13 @@ const CH4 = [
   ['ch4-ballroom', 'hotel_wedding_arrival', false, 'ballroom with the organizer and florist'],
   ['ch4-upper-salvage', 'hotel_upper_salvage_arrival', false, 'upper salvage with the clerk'],
   ['ch4-porter-chair', 'hotel_collection_stairs', false, 'service passage with the porters and the chair'],
-  ['ch4-boiler-relieved', 'hotel_boiler_pressure_relieved', 'check', 'redesigned boiler room, then the preserved relieved beat']
+  ['ch4-boiler-relieved', 'hotel_boiler_pressure_relieved', 'check', 'redesigned boiler room, then the approved continuity relieved beat'],
+  // Game issue #32, owner continuity approval 2026-12-02 (storyboard PR #85): the continuity frames and the quiet aliases.
+  ['ch4-lot61-escaped', 'hotel_lot61_pod_escaped', 'check', 'Lot 61 booth open, then packed from "Behind you, the booth folds inward"'],
+  ['ch4-boiler-hold', 'hotel_boiler_dispute_hold', false, 'redesigned boiler room, then the inspection hold from its tag beat'],
+  ['ch4-boiler-access', 'hotel_boiler_staff_access', false, 'redesigned boiler room, then staff access from "He opens the maintenance gate."'],
+  ['ch4-bridal-corridor', 'hotel_bridal_corridor_exit', false, 'bridal corridor: the quiet service passage alias'],
+  ['ch4-freight-lift', 'hotel_freight_wc_misunderstanding', false, 'freight lift: the quiet upper salvage alias']
 ];
 const ch4Starts = [];
 // Source playthroughs: the Chapter 3 routes above; each route's first few seeds, entered into Chapter 4.

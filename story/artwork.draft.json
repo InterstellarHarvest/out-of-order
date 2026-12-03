@@ -1220,6 +1220,45 @@
           "suggestedFilename": "art/scenes/grand_bellevue/states/lobby_redesign_20261201_base.png",
           "prompt": "Use the exact owner-approved PNG; no regeneration, resampling or recoloring.",
           "notes": "OWNER FINAL APPROVAL 2026-12-01. SHA-256 c30f9b549dc0ae3756291a1ce2c6f67c83398cb1514426cbf6997a3bb456323d. Exact selected source 1013cfb8ae661c0482003d4a69cd910f6a84ff37:docs/chapter-04/art-regeneration/pilot64/lobby_podium_contact_v01_1x.png. Approved storyboard replacement state; previous integrated base and game report remain unchanged. Node-level reference; game-owned beat timing must be reconciled before runtime publication."
+        },
+        {
+          "id": "continuity_20261202_lobby_doors_removed",
+          "title": "lobby doors removed — approved continuity",
+          "kind": "scene-state",
+          "status": "approved",
+          "dimensions": "314x206",
+          "layer": "replace",
+          "selection": null,
+          "assetPath": "art/scenes/grand_bellevue/states/continuity_20261202_lobby_doors_removed.png",
+          "suggestedFilename": "art/scenes/grand_bellevue/states/continuity_20261202_lobby_doors_removed.png",
+          "prompt": "Use the exact owner-approved PNG; no regeneration, resampling or recoloring.",
+          "notes": "OWNER APPROVAL 2026-12-02: consolidated review f321f69. SHA-256 d37822bbe31bf687f20b0c230f7f1a73f959fd23172f557008cca0b561a69f90. Exact source f321f69f24f4a698dc888af1aa712957aa7e0b7b:docs/chapter-04/art-regeneration/completion/continuity_20261202/lobby_doors_removed_1x.png. Beat/flag-only reference; selection null deliberately. Preserve game-owned authored conditional dispatch; historical source and base remain unchanged."
+        },
+        {
+          "id": "continuity_20261202_lot61_open",
+          "title": "lot61 open — approved continuity",
+          "kind": "scene-state",
+          "status": "approved",
+          "dimensions": "314x206",
+          "layer": "replace",
+          "selection": null,
+          "assetPath": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_open.png",
+          "suggestedFilename": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_open.png",
+          "prompt": "Use the exact owner-approved PNG; no regeneration, resampling or recoloring.",
+          "notes": "OWNER APPROVAL 2026-12-02: consolidated review f321f69. SHA-256 a9f71f350eb0b7b0e8f135be8c11f9432eaf4c7f295a3164ec6a4ec158e856fd. Exact source f321f69f24f4a698dc888af1aa712957aa7e0b7b:docs/chapter-04/art-regeneration/completion/continuity_20261202/lot61_open_1x.png. Beat/flag-only reference; selection null deliberately. Preserve game-owned authored conditional dispatch; historical source and base remain unchanged."
+        },
+        {
+          "id": "continuity_20261202_lot61_packed",
+          "title": "lot61 packed — approved continuity",
+          "kind": "scene-state",
+          "status": "approved",
+          "dimensions": "314x206",
+          "layer": "replace",
+          "selection": null,
+          "assetPath": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_packed.png",
+          "suggestedFilename": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_packed.png",
+          "prompt": "Use the exact owner-approved PNG; no regeneration, resampling or recoloring.",
+          "notes": "OWNER APPROVAL 2026-12-02: consolidated review f321f69. SHA-256 c931e3e9e7c1960d18b340acb910b5bb13a2a9af43a4aa69ae11b5c64861c855. Exact source f321f69f24f4a698dc888af1aa712957aa7e0b7b:docs/chapter-04/art-regeneration/completion/continuity_20261202/lot61_packed_1x.png. Beat/flag-only reference; selection null deliberately. Preserve game-owned authored conditional dispatch; historical source and base remain unchanged."
         }
       ]
     },
@@ -1830,6 +1869,45 @@
           "suggestedFilename": "art/scenes/grand_bellevue/states/boiler_room_redesign_20261201_base.png",
           "prompt": "Use the exact owner-approved PNG; no regeneration, resampling or recoloring.",
           "notes": "OWNER FINAL APPROVAL 2026-12-01. SHA-256 ba6faf8bb5b93fad0c24429a5d2730dd3483e3f427bc37baadef3bd22381796f. Exact selected source 1013cfb8ae661c0482003d4a69cd910f6a84ff37:docs/chapter-04/art-regeneration/pilot59/boiler_room_material_clusters_v06_48c_1x.png. Approved storyboard replacement state; previous integrated base and game report remain unchanged. Node-level reference; game-owned beat timing must be reconciled before runtime publication."
+        },
+        {
+          "id": "continuity_20261202_boiler_relieved",
+          "title": "boiler relieved — approved continuity",
+          "kind": "scene-state",
+          "status": "approved",
+          "dimensions": "314x206",
+          "layer": "replace",
+          "selection": null,
+          "assetPath": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_relieved.png",
+          "suggestedFilename": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_relieved.png",
+          "prompt": "Use the exact owner-approved PNG; no regeneration, resampling or recoloring.",
+          "notes": "OWNER APPROVAL 2026-12-02: consolidated review f321f69. SHA-256 1ac0d1efaa1ce56e2447bfb7015a8cee70110b0d253e477f3bf9f8a6c3de06ab. Exact source f321f69f24f4a698dc888af1aa712957aa7e0b7b:docs/chapter-04/art-regeneration/completion/continuity_20261202/boiler_relieved_1x.png. Beat/flag-only reference; selection null deliberately. Preserve game-owned authored conditional dispatch; historical source and base remain unchanged."
+        },
+        {
+          "id": "continuity_20261202_boiler_inspection_hold",
+          "title": "boiler inspection hold — approved continuity",
+          "kind": "scene-state",
+          "status": "approved",
+          "dimensions": "314x206",
+          "layer": "replace",
+          "selection": null,
+          "assetPath": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_inspection_hold.png",
+          "suggestedFilename": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_inspection_hold.png",
+          "prompt": "Use the exact owner-approved PNG; no regeneration, resampling or recoloring.",
+          "notes": "OWNER APPROVAL 2026-12-02: consolidated review f321f69. SHA-256 48f6faaacea36efc4cbc75d51de118895b4818a9a5ead36cdf1f9186b5a3e7d9. Exact source f321f69f24f4a698dc888af1aa712957aa7e0b7b:docs/chapter-04/art-regeneration/completion/continuity_20261202/boiler_inspection_hold_1x.png. Beat/flag-only reference; selection null deliberately. Preserve game-owned authored conditional dispatch; historical source and base remain unchanged."
+        },
+        {
+          "id": "continuity_20261202_boiler_staff_access",
+          "title": "boiler staff access — approved continuity",
+          "kind": "scene-state",
+          "status": "approved",
+          "dimensions": "314x206",
+          "layer": "replace",
+          "selection": null,
+          "assetPath": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_staff_access.png",
+          "suggestedFilename": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_staff_access.png",
+          "prompt": "Use the exact owner-approved PNG; no regeneration, resampling or recoloring.",
+          "notes": "OWNER APPROVAL 2026-12-02: consolidated review f321f69. SHA-256 bfd19066902d941d4664da778a2aefdc9035fda273d75f5d73ceab4a93895774. Exact source f321f69f24f4a698dc888af1aa712957aa7e0b7b:docs/chapter-04/art-regeneration/completion/continuity_20261202/boiler_staff_access_1x.png. Beat/flag-only reference; selection null deliberately. Preserve game-owned authored conditional dispatch; historical source and base remain unchanged."
         }
       ]
     },
@@ -2037,7 +2115,26 @@
       "assetPath": "art/scenes/grand_bellevue/ballroom.png",
       "suggestedFilename": "art/scenes/grand_bellevue/ballroom.png",
       "prompt": "REUSE ONLY (docs/137 C3, owner-approved 2026-11-24). Show the approved CH4-05 scene (scenes:grand_bellevue/ballroom) exactly as selected. No new art, no edit.",
-      "notes": "REUSED, docs/137 C3 and docs/152 section 2: the exact approved CH4-05 selection of scenes:grand_bellevue/ballroom, SHA-256 76a290b0f7419927440e0635638183b89a7844b03bc9cec065bc08827dec713c, unchanged. Registered as reused for Chapter 4 gameplay integration (game issue #27). Nodes: entry_door_reverse_end. assetPath stays null until the Gameplay PMO integration-status reconciliation; the game binds the source file (suggestedFilename) by its approved SHA-256."
+      "notes": "REUSED, docs/137 C3 and docs/152 section 2: the exact approved CH4-05 selection of scenes:grand_bellevue/ballroom, SHA-256 76a290b0f7419927440e0635638183b89a7844b03bc9cec065bc08827dec713c, unchanged. Registered as reused for Chapter 4 gameplay integration (game issue #27). Nodes: entry_door_reverse_end. assetPath stays null until the Gameplay PMO integration-status reconciliation; the game binds the source file (suggestedFilename) by its approved SHA-256.",
+      "states": [
+        {
+          "id": "continuity_20261202_quiet",
+          "title": "wedding entry — approved quiet ballroom",
+          "kind": "scene-state",
+          "status": "approved",
+          "dimensions": "314x206",
+          "layer": "replace",
+          "selection": {
+            "at": [
+              "chapter-04:entry_door_reverse_end"
+            ]
+          },
+          "assetPath": "art/scenes/grand_bellevue/states/wedding_entry_continuity_20261202_quiet.png",
+          "suggestedFilename": "art/scenes/grand_bellevue/states/wedding_entry_continuity_20261202_quiet.png",
+          "prompt": "Exact reuse of approved quiet scene; no new artwork.",
+          "notes": "OWNER APPROVAL 2026-12-02. Byte-identical reuse of scenes:grand_bellevue/ballroom#states:redesign_20261201_base; SHA-256 8a9319c2d4509a2839f57d04e2e706ccddfce9f49aaae515b26d0a7beb5effb6. Separate scene-state path keeps historical reused base and game integration report intact; no new pixels. "
+        }
+      ]
     },
     "grand_bellevue/refreshment_table": {
       "title": "REFRESHMENT TABLE (REUSES THE BALLROOM)",
@@ -2047,7 +2144,28 @@
       "assetPath": "art/scenes/grand_bellevue/ballroom.png",
       "suggestedFilename": "art/scenes/grand_bellevue/ballroom.png",
       "prompt": "REUSE ONLY (docs/137 C3, owner-approved 2026-11-24). Show the approved CH4-05 scene (scenes:grand_bellevue/ballroom) exactly as selected. No new art, no edit.",
-      "notes": "REUSED, docs/137 C3 and docs/152 section 2: the exact approved CH4-05 selection of scenes:grand_bellevue/ballroom, SHA-256 76a290b0f7419927440e0635638183b89a7844b03bc9cec065bc08827dec713c, unchanged. Registered as reused for Chapter 4 gameplay integration (game issue #27). Nodes: hotel_commodore_bixby, hotel_bixby_emergency, hotel_bixby_trade. assetPath stays null until the Gameplay PMO integration-status reconciliation; the game binds the source file (suggestedFilename) by its approved SHA-256."
+      "notes": "REUSED, docs/137 C3 and docs/152 section 2: the exact approved CH4-05 selection of scenes:grand_bellevue/ballroom, SHA-256 76a290b0f7419927440e0635638183b89a7844b03bc9cec065bc08827dec713c, unchanged. Registered as reused for Chapter 4 gameplay integration (game issue #27). Nodes: hotel_commodore_bixby, hotel_bixby_emergency, hotel_bixby_trade. assetPath stays null until the Gameplay PMO integration-status reconciliation; the game binds the source file (suggestedFilename) by its approved SHA-256.",
+      "states": [
+        {
+          "id": "continuity_20261202_quiet",
+          "title": "refreshment table — approved quiet ballroom",
+          "kind": "scene-state",
+          "status": "approved",
+          "dimensions": "314x206",
+          "layer": "replace",
+          "selection": {
+            "at": [
+              "chapter-04:hotel_commodore_bixby",
+              "chapter-04:hotel_bixby_emergency",
+              "chapter-04:hotel_bixby_trade"
+            ]
+          },
+          "assetPath": "art/scenes/grand_bellevue/states/refreshment_table_continuity_20261202_quiet.png",
+          "suggestedFilename": "art/scenes/grand_bellevue/states/refreshment_table_continuity_20261202_quiet.png",
+          "prompt": "Exact reuse of approved quiet scene; no new artwork.",
+          "notes": "OWNER APPROVAL 2026-12-02. Byte-identical reuse of scenes:grand_bellevue/ballroom#states:redesign_20261201_base; SHA-256 8a9319c2d4509a2839f57d04e2e706ccddfce9f49aaae515b26d0a7beb5effb6. Separate scene-state path keeps historical reused base and game integration report intact; no new pixels. "
+        }
+      ]
     },
     "grand_bellevue/bridal_corridor": {
       "title": "BRIDAL CORRIDOR (REUSES THE SERVICE PASSAGE)",
@@ -2057,7 +2175,26 @@
       "assetPath": "art/scenes/grand_bellevue/service_passage.png",
       "suggestedFilename": "art/scenes/grand_bellevue/service_passage.png",
       "prompt": "REUSE ONLY (docs/137 C3, owner-approved 2026-11-24). Show the approved CH4-B2-19 scene (scenes:grand_bellevue/service_passage) exactly as selected. No new art, no edit.",
-      "notes": "REUSED, docs/137 C3 and docs/152 section 2: the exact approved CH4-B2-19 selection of scenes:grand_bellevue/service_passage, SHA-256 a5d416c47786a070c3a6acfdba91e2f7756cea4418f39425fea23511608220f9, unchanged. Registered as reused for Chapter 4 gameplay integration (game issue #27). Nodes: hotel_bridal_corridor_exit. assetPath stays null until the Gameplay PMO integration-status reconciliation; the game binds the source file (suggestedFilename) by its approved SHA-256."
+      "notes": "REUSED, docs/137 C3 and docs/152 section 2: the exact approved CH4-B2-19 selection of scenes:grand_bellevue/service_passage, SHA-256 a5d416c47786a070c3a6acfdba91e2f7756cea4418f39425fea23511608220f9, unchanged. Registered as reused for Chapter 4 gameplay integration (game issue #27). Nodes: hotel_bridal_corridor_exit. assetPath stays null until the Gameplay PMO integration-status reconciliation; the game binds the source file (suggestedFilename) by its approved SHA-256.",
+      "states": [
+        {
+          "id": "continuity_20261202_quiet",
+          "title": "bridal corridor — approved quiet service passage",
+          "kind": "scene-state",
+          "status": "approved",
+          "dimensions": "314x206",
+          "layer": "replace",
+          "selection": {
+            "at": [
+              "chapter-04:hotel_bridal_corridor_exit"
+            ]
+          },
+          "assetPath": "art/scenes/grand_bellevue/states/bridal_corridor_continuity_20261202_quiet.png",
+          "suggestedFilename": "art/scenes/grand_bellevue/states/bridal_corridor_continuity_20261202_quiet.png",
+          "prompt": "Exact reuse of approved quiet scene; no new artwork.",
+          "notes": "OWNER APPROVAL 2026-12-02. Byte-identical reuse of scenes:grand_bellevue/service_passage#states:redesign_20261201_base; SHA-256 39691a57e5d12dc4b2e5980c06b55754e77bc25232280593d7a7706e72350b8b. Separate scene-state path keeps historical reused base and game integration report intact; no new pixels. "
+        }
+      ]
     },
     "grand_bellevue/freight_lift": {
       "title": "FREIGHT LIFT (REUSES UPPER SALVAGE)",
@@ -2067,7 +2204,26 @@
       "assetPath": "art/scenes/grand_bellevue/upper_salvage.png",
       "suggestedFilename": "art/scenes/grand_bellevue/upper_salvage.png",
       "prompt": "REUSE ONLY (docs/137 C3, owner-approved 2026-11-24). Show the approved CH4-NEW-03 scene (scenes:grand_bellevue/upper_salvage) exactly as selected. No new art, no edit.",
-      "notes": "REUSED, docs/137 C3 and docs/152 section 2: the exact approved CH4-NEW-03 selection of scenes:grand_bellevue/upper_salvage, SHA-256 1030e04f9b32d2c0fc4394e9f00a4a70ba162db1c9eeed4f2772068cf9ce3207, unchanged. Registered as reused for Chapter 4 gameplay integration (game issue #27). Nodes: hotel_freight_wc_misunderstanding. assetPath stays null until the Gameplay PMO integration-status reconciliation; the game binds the source file (suggestedFilename) by its approved SHA-256."
+      "notes": "REUSED, docs/137 C3 and docs/152 section 2: the exact approved CH4-NEW-03 selection of scenes:grand_bellevue/upper_salvage, SHA-256 1030e04f9b32d2c0fc4394e9f00a4a70ba162db1c9eeed4f2772068cf9ce3207, unchanged. Registered as reused for Chapter 4 gameplay integration (game issue #27). Nodes: hotel_freight_wc_misunderstanding. assetPath stays null until the Gameplay PMO integration-status reconciliation; the game binds the source file (suggestedFilename) by its approved SHA-256.",
+      "states": [
+        {
+          "id": "continuity_20261202_quiet",
+          "title": "freight lift — approved quiet upper salvage",
+          "kind": "scene-state",
+          "status": "approved",
+          "dimensions": "314x206",
+          "layer": "replace",
+          "selection": {
+            "at": [
+              "chapter-04:hotel_freight_wc_misunderstanding"
+            ]
+          },
+          "assetPath": "art/scenes/grand_bellevue/states/freight_lift_continuity_20261202_quiet.png",
+          "suggestedFilename": "art/scenes/grand_bellevue/states/freight_lift_continuity_20261202_quiet.png",
+          "prompt": "Exact reuse of approved quiet scene; no new artwork.",
+          "notes": "OWNER APPROVAL 2026-12-02. Byte-identical reuse of scenes:grand_bellevue/upper_salvage#states:redesign_20261201_base; SHA-256 8014af6a3cfe8fc916d716c11e65f2b20127f448ec9e5335e13cef5116e63830. Separate scene-state path keeps historical reused base and game integration report intact; no new pixels. Preserve original node timing; quiet plate represents mezzanine destination."
+        }
+      ]
     },
     "security_park/anti_loitering_walkway": {
       "title": "ANTI LOITERING WALKWAY",
