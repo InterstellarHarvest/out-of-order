@@ -7,11 +7,13 @@
 //   2. legacy     every file under art/ at game main f8bb064 is still byte-identical (the integration only adds);
 //                 every superseded game-owned reference stays installed, declared unbound, at its approved bytes
 //   3. registry   the pinned projection registers exactly the receipt's 30 states (24 bound to its 109 nodes, 6 unbound
-//                 bases), status approved (never integrated before a game report), base records unchanged
+//                 bases), base records unchanged. Status follows the published game report (storyboard PR #86, game main
+//                 d108834): the 24 bound states integrated, the 6 unbound bases approved (never integrated: no node shows them)
 //   4. build      the built story binds the 24 states at the receipt's nodes; the 6 unbound bases are not in the build
 //   4b. continuity owner approval 2026-12-02 (storyboard PR #85, receipt docs/108_ch04_continuity_owner_approval_receipt_
 //                 20261202.json): 6 continuity frames shown through the same game-owned lobby / Lot 61 / boiler states
-//                 (earlier frames installed, unbound as superseded), 4 quiet aliases selected at their 6 nodes
+//                 (earlier frames installed, unbound as superseded), 4 quiet aliases selected at their 6 nodes; after the
+//                 game report the 4 aliases are integrated and the 6 continuity frames stay approved (game-owned references)
 //   5. dispatch   every Chapter 4 node of the 16 redesigned scenes, at every beat phase: the effective scene image
 //                 (game-owned beat state, else canonical node state, else the base, as js/story-flow.js applyArt) is
 //                 the receipt's frame, except the designed beat timings and the 6 continuity frames of the preserved
@@ -49,9 +51,15 @@ const REDESIGN_STORYBOARD = '2c0ebc4b276398765db4226e50f575c4f4e6c2e4'; // story
 const RECEIPT_FILE = 'docs/108_ch04_storyboard_integration_receipt_20261201.json';
 const RECEIPT_BLOB = 'f65b791aa037d0b4a44192d4dbfa054efbe1a10c'; // its blob at REDESIGN_STORYBOARD
 // Owner continuity approval 2026-12-02 (storyboard PR #85): 6 continuity frames + 4 quiet aliases + one wording change.
-const STORYBOARD = '5f6c255ed9e7b56e6d3a03a9d404de03568b9a79'; // the pinned projection: storyboard main, the PR #85 merge
+const CONT_STORYBOARD = '5f6c255ed9e7b56e6d3a03a9d404de03568b9a79'; // the PR #85 merge: the approval and the continuity references' source
 const CONT_RECEIPT_FILE = 'docs/108_ch04_continuity_owner_approval_receipt_20261202.json';
-const CONT_RECEIPT_BLOB = '69eb3837bf95426c0ee29e0bd583bd5c61316c5a'; // OWNER_APPROVAL_RECEIPT.json at STORYBOARD
+const CONT_RECEIPT_BLOB = '69eb3837bf95426c0ee29e0bd583bd5c61316c5a'; // OWNER_APPROVAL_RECEIPT.json at CONT_STORYBOARD (and unchanged since)
+// Reconciliation (storyboard PR #86): game main d108834 (the PR #33 merge) published by sync.js publish; the merge is the pin.
+const STORYBOARD = '8beb057000abe11f890fa5843c1e08ed1259dbf8'; // the pinned projection: storyboard main, the PR #86 merge
+// The classification the published game report fixes: shown by node selection = integrated (24 redesign states + 4 quiet
+// aliases); never node-selected = approved (6 unbound bases + 6 continuity frames, the latter shown only as game-owned references).
+const INTEGRATED = 28, APPROVED = 12;
+const statusFor = (selected) => (selected ? 'integrated' : 'approved');
 const FLORIST = { node: 'entry_attendant_honest_end', old: 'a man carrying an enormous flower arrangement', next: 'someone carrying an enormous flower arrangement' };
 // Game main f8bb064 (before this integration): the narrative and every surface this integration must not touch.
 const MAIN_NARRATIVE = '18c0a12456651d4c5362c7dc391feddc370310d6e906f8e172c67a780d0b9922';
@@ -176,16 +184,16 @@ check('legacy', 'the restroom and staff lavatory portrait backgrounds (close vie
 // 3. Registry (the pinned projection) --------------------------------------------------------------
 const LOCK = J('story/canon.lock.json');
 const ART = J('story/artwork.draft.json');
-check('registry', 'story/ is the projection of storyboard ' + STORYBOARD.slice(0, 7) + ' (owner continuity approval, PR #85)', LOCK.revision === STORYBOARD);
+check('registry', 'story/ is the projection of storyboard ' + STORYBOARD.slice(0, 7) + ' (the PR #86 reconciliation of game main d108834)', LOCK.revision === STORYBOARD);
 for (const f of R.frames) {
   const rec = ART.scenes[f.scene], st = rec && (rec.states || []).find((s) => s.id === f.stateId);
   const sel = st && st.selection;
-  check('registry', f.key + ': approved replace state at its game path, notes naming the receipt SHA-256 first, selection = the receipt nodes' + (f.nodes.length ? '' : ' (unbound: null)'),
-    !!st && st.layer === 'replace' && st.status === 'approved' && st.assetPath === f.path && st.suggestedFilename === f.path
+  check('registry', f.key + ': ' + statusFor(f.nodes.length) + ' replace state at its game path, notes naming the receipt SHA-256 first, selection = the receipt nodes' + (f.nodes.length ? '' : ' (unbound: null)'),
+    !!st && st.layer === 'replace' && st.status === statusFor(f.nodes.length) && st.assetPath === f.path && st.suggestedFilename === f.path
     && (/SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(st.notes || '') || [])[1] === f.sha256
     && (f.nodes.length ? same(sel, { at: f.nodes.map((n) => C4 + n) }) : sel === null), st);
 }
-check('registry', 'the 16 base records are unchanged: integrated at their original game paths (their replacement waits for a game report)', REDESIGNED.every((s) => ART.scenes[s].status === 'integrated' && ART.scenes[s].assetPath === 'art/scenes/' + s + '.png'));
+check('registry', 'the 16 base records are unchanged: integrated at their original game paths (the published report keeps them)', REDESIGNED.every((s) => ART.scenes[s].status === 'integrated' && ART.scenes[s].assetPath === 'art/scenes/' + s + '.png'));
 
 // 4. Build ------------------------------------------------------------------------------------------
 const SS = story.assets.sceneStates || {};
@@ -194,13 +202,13 @@ for (const f of R.frames) {
   if (f.nodes.length) check('build', f.key + ' is bound at its ' + f.nodes.length + ' node(s)', !!st && st.layer === 'replace' && st.path === f.path && same(st.at, f.nodes.map((n) => C4 + n)) && !st.if && st.focus === undefined, st);
   else check('build', f.key + ' (unbound base) is installed and verified but not in the build', !st && !build.art.some((a) => a.path === f.path));
 }
-check('build', 'the build reports the 24 bound frames as approved (not integrated)', R.frames.filter((f) => f.nodes.length).every((f) => build.art.some((a) => a.path === f.path && a.status === 'approved')));
+check('build', 'the build reports the 24 bound frames as integrated (the published game report)', R.frames.filter((f) => f.nodes.length).every((f) => build.art.some((a) => a.path === f.path && a.status === 'integrated')));
 
 // 4b. Continuity (owner approval 2026-12-02, storyboard PR #85; docs/108 section 12) ------------------------------
 {
   const g = 'continuity';
   const rb = fs.readFileSync(path.join(ROOT, CONT_RECEIPT_FILE));
-  check(g, 'the approval receipt is the storyboard file byte for byte (git blob ' + CONT_RECEIPT_BLOB.slice(0, 12) + ' at ' + STORYBOARD.slice(0, 7) + '): owner response "approve", 6 continuity frames, 4 aliases, one wording change',
+  check(g, 'the approval receipt is the storyboard file byte for byte (git blob ' + CONT_RECEIPT_BLOB.slice(0, 12) + ' at ' + CONT_STORYBOARD.slice(0, 7) + '): owner response "approve", 6 continuity frames, 4 aliases, one wording change',
     gitBlob(rb) === CONT_RECEIPT_BLOB && CR.approval.response === 'approve' && CR.conditional.length === 6 && CR.aliases.length === 4 && CR.aliases.reduce((n, a) => n + a.selection.at.length, 0) === 6);
   for (const e of CR.conditional.concat(CR.aliases)) {
     const f = path.join(ROOT, e.assetPath), b = fs.existsSync(f) ? fs.readFileSync(f) : null, d = b && decodePng(b);
@@ -211,19 +219,27 @@ check('build', 'the build reports the 24 bound frames as approved (not integrate
     }
     const scene = e.key.split('#')[0].replace(/^scenes:/, ''), id = e.key.split('#states:')[1];
     const st = ((ART.scenes[scene] || {}).states || []).find((x) => x.id === id);
-    check(g, e.key + ': registered approved replace state at its path, selection ' + (e.selection ? 'the approved ' + e.selection.at.length + ' node(s)' : 'null (beat-only, game-owned dispatch)'),
-      !!st && st.status === 'approved' && st.layer === 'replace' && st.assetPath === e.assetPath && same(st.selection, e.selection) && (st.notes || '').indexOf(e.sha256) !== -1, st && st.selection);
+    check(g, e.key + ': registered ' + statusFor(e.selection) + ' replace state at its path, selection ' + (e.selection ? 'the approved ' + e.selection.at.length + ' node(s)' : 'null (beat-only, game-owned dispatch)'),
+      !!st && st.status === statusFor(e.selection) && st.layer === 'replace' && st.assetPath === e.assetPath && same(st.selection, e.selection) && (st.notes || '').indexOf(e.sha256) !== -1, st && st.selection);
     const inBuild = (SS[scene] || []).find((x) => x.id === id);
-    if (e.selection) check(g, e.key + ': bound by the build at exactly its selected nodes', !!inBuild && inBuild.path === e.assetPath && same(inBuild.at, e.selection.at) && build.art.some((a) => a.path === e.assetPath && a.status === 'approved'));
+    if (e.selection) check(g, e.key + ': bound by the build at exactly its selected nodes', !!inBuild && inBuild.path === e.assetPath && same(inBuild.at, e.selection.at) && build.art.some((a) => a.path === e.assetPath && a.status === 'integrated'));
     else check(g, e.key + ': not node-selected by the build (shown only through the game-owned beat states)', !inBuild);
+  }
+  {
+    const all = R.frames.map((f) => [f.key, !!f.nodes.length]).concat(CR.conditional.concat(CR.aliases).map((e) => [e.key, !!e.selection]));
+    const statusOf = (key) => { const sc = key.split('#')[0].replace(/^scenes:/, ''), id = key.split('#states:')[1]; const st = ((ART.scenes[sc] || {}).states || []).find((x) => x.id === id); return st && st.status; };
+    const got = all.map(([k, sel]) => [k, statusOf(k), statusFor(sel)]);
+    check(g, 'classification after the published game report: exactly ' + INTEGRATED + ' integrated (24 redesign + 4 aliases) and ' + APPROVED + ' approved (6 unbound bases + 6 continuity frames), nothing else',
+      all.length === INTEGRATED + APPROVED && got.filter((x) => x[1] === 'integrated').length === INTEGRATED && got.filter((x) => x[1] === 'approved').length === APPROVED && got.every((x) => x[1] === x[2]),
+      got.filter((x) => x[1] !== x[2]));
   }
   check(g, 'the four reused base records are unchanged (status reused, their earlier source files)', CR.aliases.every((a) => ART.scenes['grand_bellevue/' + a.alias].status === 'reused'));
   const ids = CR.conditional.map((e) => e.id);
   for (const e of CR.conditional) {
     const nr = refById['continuity_' + e.id], old = refById[e.id];
-    check(g, 'continuity_' + e.id + ': a game-owned reference to the approved file, its source naming exactly ' + e.key + ' at ' + STORYBOARD.slice(0, 7),
+    check(g, 'continuity_' + e.id + ': a game-owned reference to the approved file, its source naming exactly ' + e.key + ' at ' + CONT_STORYBOARD.slice(0, 7) + ' (approval provenance, kept)',
       !!nr && !nr.unbound && nr.path === e.assetPath && nr.sha256 === e.sha256 && nr.gitBlob === e.gitBlob && nr.surface === 'scene' && 'scenes:' + nr.base === e.key.split('#')[0]
-      && nr.source.revision === STORYBOARD && nr.source.path === 'assets/selected/' + e.assetPath && nr.source.record === e.key, nr);
+      && nr.source.revision === CONT_STORYBOARD && nr.source.path === 'assets/selected/' + e.assetPath && nr.source.record === e.key, nr);
     const ob = old && fs.existsSync(path.join(ROOT, old.path)) ? fs.readFileSync(path.join(ROOT, old.path)) : null;
     check(g, e.id + ': the earlier reference stays installed at its approved bytes, unbound as superseded by ' + e.key, !!ob && sha256(ob) === old.sha256 && old.path === OLD_PRESERVED[e.id]
       && typeof old.unbound === 'string' && old.unbound.indexOf('superseded by the approved continuity ' + e.key + ' (game issue #32') === 0, old && old.unbound);

@@ -15,7 +15,9 @@ const CH4_STATUS = 'integrated';
 // null, not emitted). They read `approved` until this build is published (sync.js publish), then `integrated`, never before.
 // + the owner continuity approval 2026-12-02 (storyboard PR #85, receipt docs/108_ch04_continuity_owner_approval_receipt_20261202.json):
 // the 4 quiet aliases are node-selected scene states too (24 + 4 = 28 shown); its 6 continuity frames are conditional references.
-const REDESIGN_STATUS = 'approved';
+// Published 2026-12-03: game main d108834 (the PR #33 merge) by sync.js publish, reconciled in storyboard PR #86 (merge 8beb057,
+// the pin): the 28 shown frames are `integrated`; the 6 unbound bases and the 6 continuity references stay `approved`.
+const REDESIGN_STATUS = 'integrated';
 const REDESIGN_SHOWN = 28;
 const redesignArt = (a) => /_redesign_20261201_|_continuity_20261202_quiet\.png$/.test(a.path) && !a.conditional;
 const ch4Art = (a) => /grand_bellevue|pavilion_temporary_staff_pass/.test(a.path) && !a.conditional && a.status !== 'reused' && !redesignArt(a); // the 4 C3 reuse keys stay reused
