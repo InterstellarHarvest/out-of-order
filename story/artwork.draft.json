@@ -1180,7 +1180,7 @@
           "id": "redesign_20261201_base",
           "title": "Lobby — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1299,7 +1299,7 @@
           "id": "redesign_20261201_contained",
           "title": "Restroom — contained — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1321,7 +1321,7 @@
           "id": "redesign_20261201_active_jet",
           "title": "Restroom — active jet — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1339,7 +1339,7 @@
           "id": "redesign_20261201_flooded_eddie",
           "title": "Restroom — flooded Eddie — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1356,7 +1356,7 @@
           "id": "redesign_20261201_crane",
           "title": "Restroom — crane — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1410,7 +1410,7 @@
           "id": "redesign_20261201_organizer_florist",
           "title": "Ballroom — organizer/florist — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1453,7 +1453,7 @@
           "id": "redesign_20261201_crew",
           "title": "Loading Lane — crew — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1495,7 +1495,7 @@
           "id": "redesign_20261201_sofa",
           "title": "Service Alley — sofa — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1512,7 +1512,7 @@
           "id": "redesign_20261201_delivery",
           "title": "Service Alley — delivery — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1564,7 +1564,7 @@
           "id": "redesign_20261201_cake",
           "title": "Loading Dock — cake — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1595,7 +1595,7 @@
           "id": "redesign_20261201_base",
           "title": "Service Stairs — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1634,7 +1634,7 @@
           "id": "redesign_20261201_base",
           "title": "Maintenance — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1671,7 +1671,7 @@
           "id": "redesign_20261201_base",
           "title": "Boiler Access — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1711,7 +1711,7 @@
           "id": "redesign_20261201_base",
           "title": "Service Passage — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1730,7 +1730,7 @@
           "id": "redesign_20261201_porter_chair",
           "title": "Service Passage — porter/chair — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1780,7 +1780,7 @@
           "id": "redesign_20261201_base",
           "title": "Staff Lavatory — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1797,7 +1797,7 @@
           "id": "redesign_20261201_sold",
           "title": "Staff Lavatory — SOLD — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1814,7 +1814,7 @@
           "id": "redesign_20261201_permit",
           "title": "Staff Lavatory — permit — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1853,7 +1853,7 @@
           "id": "redesign_20261201_base",
           "title": "Boiler Room — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1938,7 +1938,7 @@
           "id": "redesign_20261201_clerk",
           "title": "Upper Salvage — clerk — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1968,7 +1968,7 @@
           "id": "redesign_20261201_base",
           "title": "Public Corridor — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -1985,7 +1985,7 @@
           "id": "redesign_20261201_flooded",
           "title": "Public Corridor — flooded — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -2014,7 +2014,7 @@
           "id": "redesign_20261201_base",
           "title": "Bridal Dressing Room — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -2056,7 +2056,7 @@
           "id": "redesign_20261201_base",
           "title": "Bridal Lavatory — approved redesign",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -2121,7 +2121,7 @@
           "id": "continuity_20261202_quiet",
           "title": "wedding entry — approved quiet ballroom",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -2150,7 +2150,7 @@
           "id": "continuity_20261202_quiet",
           "title": "refreshment table — approved quiet ballroom",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -2181,7 +2181,7 @@
           "id": "continuity_20261202_quiet",
           "title": "bridal corridor — approved quiet service passage",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -2210,7 +2210,7 @@
           "id": "continuity_20261202_quiet",
           "title": "freight lift — approved quiet upper salvage",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {

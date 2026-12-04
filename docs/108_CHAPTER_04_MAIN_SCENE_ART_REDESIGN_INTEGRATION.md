@@ -1,6 +1,6 @@
 # 108 — Chapter 4 approved main-scene artwork redesign: game integration (game issue #32)
 
-**Date:** 2026-12-02. **Branch:** `agent/ch04-art-redesign-integration-20261202`, from game main `f8bb064`. **Status:** draft for playable review. Nothing is merged or deployed, and nothing is published to the storyboard (section 9).
+**Date:** 2026-12-02. **Branch:** `agent/ch04-art-redesign-integration-20261202`, from game main `f8bb064`. **Status (2026-12-03):** merged (game main `d108834`), published and reconciled (storyboard main `8beb057`); re-pinned in section 13.
 
 **Sources, pinned:** public storyboard `2c0ebc4b276398765db4226e50f575c4f4e6c2e4`, the merge of storyboard PR #60 (QA run 46797439658 passed):
 - the integration receipt `docs/chapter-04/art-regeneration/completion/STORYBOARD_INTEGRATION_RECEIPT_20261201.json`, copied byte for byte as [docs/108_ch04_storyboard_integration_receipt_20261201.json](108_ch04_storyboard_integration_receipt_20261201.json) (git blob `f65b791a`);
@@ -448,3 +448,47 @@ Run: `node tools/ci/run-local-qa.js full` at `f3a39d3`, which is every step of `
 
 `sync.js publish` is not run, so the storyboard's game-integration report stays historical. As the handoff requires, it waits until an actual merged game build is verified (section 9). The branch's `sync.js report` output is attached to the PR.
 
+
+## 13. Final synchronization: re-pin to the published reconciliation (2026-12-03)
+
+**Order followed (section 9):**
+1. Game PR #33 was normal-merged as main `d1088349fd69`, after PR CI run 47213968332 (content + Chromium/Firefox) and main push QA 47229853484.
+2. `sync.js publish` ran from that merged commit.
+3. `check-canon` passed.
+4. Storyboard PR #86 (head `eb89ffb`, CI 47235683500) was normal-merged as storyboard main `8beb057000abe11f890fa5843c1e08ed1259dbf8`; its tree is identical to the PR head.
+5. This branch re-pins to that merge with `sync.js pull --rev 8beb057…`.
+
+**What the re-pin changes:**
+- In the projection: only the 28 statuses (approved → integrated) and the revision headers. The rest of `story/` is byte-identical.
+- In the generated story: the 28 `build.art` statuses and the hash of `story/artwork.draft.json` under `sources`. The content hash is unchanged at `9da6439f87df`.
+
+**Identical to main `d108834`:**
+- no PNG or other `art/` file changed;
+- `game/js`, `game/css` and `index.html` are unchanged;
+- the `story` object (narrative, choices, items, cast, portraits) is identical;
+- `sceneStates` and the game-owned `artStates` are identical, so every conditional timing is the same;
+- `build.art` is identical apart from the 28 statuses.
+
+**Classification (the published report):**
+
+| Records | Status |
+|---|---|
+| 24 bound redesign states + 4 quiet aliases (node-selected) | **integrated** (28) |
+| 6 unbound redesign bases + 6 continuity frames (never node-selected; the continuity frames are shown only as game-owned references) | **approved** (12) |
+
+**QA pins moved:**
+- `validate_story_import.js`: `REDESIGN_STATUS` is now `integrated`.
+- `validate_ch04_redesign.js`:
+  - the pinned projection is `8beb057`;
+  - the approval receipt and the six continuity references keep their approval provenance `5f6c255` (`CONT_STORYBOARD`; nothing rewritten);
+  - each record's status follows its node selection;
+  - a new check fixes exactly 28 integrated and 12 approved. Negative control: an alias set to `approved` and a continuity frame set to `integrated` each fail.
+- Redesign suite: 530/530.
+
+**Full local QA at `b24e62e`** (`run-local-qa.js full`, Chromium + Firefox): 32 of 33 steps passed.
+- Story import: 107/107.
+- Chapter 4 redesign: 530/530.
+- Chapter 4 in the browser: 224/224.
+- M2 reception: 521/528, with Firefox 235/242. The failing checks are the section 12 baseline (choice-box arrival/scroll/thumb/End and the practical route). This run reproduces the baseline; the earlier intake run passed 242/242. No check was changed.
+
+`sync.js verify --online` and `status` report story/ = canonical `8beb057`, in sync with storyboard main.

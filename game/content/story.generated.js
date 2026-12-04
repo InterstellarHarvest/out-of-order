@@ -17,8 +17,8 @@
       },
       {
         "path": "story/artwork.draft.json",
-        "sha256": "72a0d7a88f646789865e35321e5ab16f8ed7563515ee298f425be54d7fb5f8e9",
-        "gitBlob": "7e022f16b57d15f309dba3061395ff37884ddaa3"
+        "sha256": "24042738ffa13a977cdb49665b34f05c0786358781435d6c91ec60bff613c35e",
+        "gitBlob": "ec1110f07c341e9264a6be4fa3a104eff52f6a8a"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
@@ -1102,196 +1102,196 @@
         "kind": "scene-replace",
         "id": "grand_bellevue/ballroom#redesign_20261201_organizer_florist",
         "path": "art/scenes/grand_bellevue/states/ballroom_redesign_20261201_organizer_florist.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "2c3e9df85a7c375abf93433f2daef15a645f4d7444450d45a82bc2195e376aaf"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/boiler_access#redesign_20261201_base",
         "path": "art/scenes/grand_bellevue/states/boiler_access_redesign_20261201_base.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "01bc60ee2176cde40de964d4e1054e738c90d2a1f4de987a57e7b92fd2e2e0b7"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/boiler_room#redesign_20261201_base",
         "path": "art/scenes/grand_bellevue/states/boiler_room_redesign_20261201_base.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "ba6faf8bb5b93fad0c24429a5d2730dd3483e3f427bc37baadef3bd22381796f"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/bridal_corridor#continuity_20261202_quiet",
         "path": "art/scenes/grand_bellevue/states/bridal_corridor_continuity_20261202_quiet.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "39691a57e5d12dc4b2e5980c06b55754e77bc25232280593d7a7706e72350b8b"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/bridal_dressing_room#redesign_20261201_base",
         "path": "art/scenes/grand_bellevue/states/bridal_dressing_room_redesign_20261201_base.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "6838b99be2afb3ae909cc041e796b649bf24cc158ad2f229ad62c170ea60ede4"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/bridal_lavatory#redesign_20261201_base",
         "path": "art/scenes/grand_bellevue/states/bridal_lavatory_redesign_20261201_base.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "dd319695373e354bd2574c8a72c1980f15012508efadf35cab6f58a7c4a00e09"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/freight_lift#continuity_20261202_quiet",
         "path": "art/scenes/grand_bellevue/states/freight_lift_continuity_20261202_quiet.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "8014af6a3cfe8fc916d716c11e65f2b20127f448ec9e5335e13cef5116e63830"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/loading_dock#redesign_20261201_cake",
         "path": "art/scenes/grand_bellevue/states/loading_dock_redesign_20261201_cake.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "cd4787b8e3597a9550a34af690e2f3a750cc8773351d17dd314493a643eca531"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/loading_lane#redesign_20261201_crew",
         "path": "art/scenes/grand_bellevue/states/loading_lane_redesign_20261201_crew.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "980b6e8d308095569c319787eba8d8ca221fc76049ce927e5d1dd4e3155d92fa"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/lobby#redesign_20261201_base",
         "path": "art/scenes/grand_bellevue/states/lobby_redesign_20261201_base.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "c30f9b549dc0ae3756291a1ce2c6f67c83398cb1514426cbf6997a3bb456323d"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/maintenance#redesign_20261201_base",
         "path": "art/scenes/grand_bellevue/states/maintenance_redesign_20261201_base.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "0296fb20dfe9fe266facfb6e8318043163cea1b9b840daf798485685353eba6d"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/public_corridor#redesign_20261201_base",
         "path": "art/scenes/grand_bellevue/states/public_corridor_redesign_20261201_base.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "b1b0d299fb1e82de6ba007e1747e07fac798b3058a665f0836dbcfe3a04a2ca9"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/public_corridor#redesign_20261201_flooded",
         "path": "art/scenes/grand_bellevue/states/public_corridor_redesign_20261201_flooded.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "f114c280c50b794fc922c03178332693bf297dbd1b0b1789ed59f89a0f2a99e5"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/refreshment_table#continuity_20261202_quiet",
         "path": "art/scenes/grand_bellevue/states/refreshment_table_continuity_20261202_quiet.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "8a9319c2d4509a2839f57d04e2e706ccddfce9f49aaae515b26d0a7beb5effb6"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/restroom#redesign_20261201_active_jet",
         "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_active_jet.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "86e56ab0b3eef95bbe2b6ca860f4cf0ff78ab69b9aeadc960d98df08a944287d"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/restroom#redesign_20261201_contained",
         "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_contained.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "841378293610080795a136362966d26ed4632a4ee8fca051dbb8e00b43bcb8c7"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/restroom#redesign_20261201_crane",
         "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_crane.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "5775df40ff44d8bb4f03dc956cb42697891cce317f1859ed769e2b5777e7c822"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/restroom#redesign_20261201_flooded_eddie",
         "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_flooded_eddie.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "cf8c55fb0b6e90c41b4f1b62c7df63cc96d856d8b4807dfcd3c0ff25e5d2ea76"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/service_alley#redesign_20261201_delivery",
         "path": "art/scenes/grand_bellevue/states/service_alley_redesign_20261201_delivery.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "04e08f415eed4a342d2bb9056f8e2044c276e69ed55f0e0f5bd16702b2ecd4f9"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/service_alley#redesign_20261201_sofa",
         "path": "art/scenes/grand_bellevue/states/service_alley_redesign_20261201_sofa.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "c83cb3a5cb1efd48b9cf170ebd7d0fd3c8e5bf37203463270149c546fa00e572"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/service_passage#redesign_20261201_base",
         "path": "art/scenes/grand_bellevue/states/service_passage_redesign_20261201_base.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "39691a57e5d12dc4b2e5980c06b55754e77bc25232280593d7a7706e72350b8b"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/service_passage#redesign_20261201_porter_chair",
         "path": "art/scenes/grand_bellevue/states/service_passage_redesign_20261201_porter_chair.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "67c77316984f366774c316010bbf89f87e2c8c2e950cfc8373ee26e65d1877c0"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/service_stairs#redesign_20261201_base",
         "path": "art/scenes/grand_bellevue/states/service_stairs_redesign_20261201_base.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "3e0801139d73534b0d07027e0057d392591b4c9994532014636439dae488ba79"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/staff_lavatory#redesign_20261201_base",
         "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_base.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "6205b609e561bade91a885bd8bad2275c230fd78f7de0c35d1575a1c6ddeb016"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/staff_lavatory#redesign_20261201_permit",
         "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_permit.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "0ca027deb47eea7b5c2da1c8ac73897d7d1cc1489376891fd50c78d19a2dc0d6"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/staff_lavatory#redesign_20261201_sold",
         "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_sold.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "abf24393c02ceec54eb952bd3097a4127c7b5b9f6a4844703f7901cd45912572"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/upper_salvage#redesign_20261201_clerk",
         "path": "art/scenes/grand_bellevue/states/upper_salvage_redesign_20261201_clerk.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "4764c97c41c858d82b61051ebc6f33e87d4e3a24b9b58a9a32d4d0bb7d590060"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/wedding_entry#continuity_20261202_quiet",
         "path": "art/scenes/grand_bellevue/states/wedding_entry_continuity_20261202_quiet.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "8a9319c2d4509a2839f57d04e2e706ccddfce9f49aaae515b26d0a7beb5effb6"
       },
       {
