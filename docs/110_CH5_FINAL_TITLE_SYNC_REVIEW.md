@@ -6,7 +6,7 @@ This replaces the provisional `Park Security` chapter title; `A Little Privacy` 
 
 ## Paired canonical source
 
-- Storyboard draft PR **#89**, `review/ch05-final-title-for-your-protection-20261205`, commit **`493a3f9f2953b0efa2cf92a1718d3b66dc6504ea`**.
+- Storyboard draft PR **#89**, `review/ch05-final-title-for-your-protection-20261205`, commit **`63f8a5a06cc7aaa41489f3f0145e7837bb40caeb`**.
 - Exact storyboard changes: `story/storyboard-manifest.json` (dropdown title), `story/chapters/chapter-05.draft.json` (chapter title and approval metadata), and historical approval document.
 - Base game `main`: `e6e33b5d4e9a69496cc6e0f9df1bc2a97d1ae500`; it pins storyboard `290721f4de57695a0f134e3aba63b3becfd98f8e`.
 - No node, choice, item, condition, artwork, scene, fatality or gameplay mechanics should change.
@@ -25,7 +25,7 @@ This branch intentionally stages title assertions before running source-first ge
 From the game repository worktree:
 
 ```sh
-node tools/story-sync/sync.js pull --rev 493a3f9f2953b0efa2cf92a1718d3b66dc6504ea
+node tools/story-sync/sync.js pull --rev 63f8a5a06cc7aaa41489f3f0145e7837bb40caeb
 node tools/story-sync/sync.js verify
 node tools/story-sync/sync.js verify --online
 node tools/story-import/import.js
