@@ -1249,8 +1249,9 @@
 
     // 5. Echo: spoken and action kinds, in dialogue mode; and (game issue #27, docs/140) an action whose
     // `say` is authored on a Focus A node, written on the Focus A surface (no one is addressed there).
-    if ((fromNode.mode === 'dialogue' && (r.kind === 'spoken' || r.kind === 'action'))
-      || (fromNode.mode === 'focus' && r.kind === 'action' && e.say !== undefined)) {
+    // A silent SHOW gesture with no say (Chapter 5, docs/109) has nothing to echo: its destination narrates the act.
+    if (((fromNode.mode === 'dialogue' && (r.kind === 'spoken' || r.kind === 'action'))
+      || (fromNode.mode === 'focus' && r.kind === 'action' && e.say !== undefined)) && (e.say || e.text) !== undefined) {
       var said = e.say || e.text;
       var es = surfaceOf(story, fromNode);
       tx.write('echo', es, toParas(said, echoCtx(r.kind)), { t: 'echo', role: echoCtx(r.kind).role, who: YOU, surface: es });
@@ -1993,7 +1994,11 @@
             if (typeof c.text !== 'string') err(x, 'needs card text');
             else {
               text(x + ' text', c.text);
-              if (!compat && /["[\]]/.test(c.text)) err(x, 'card text may not author quotes or brackets (marking is presentation)');
+              // Chapter 5 (docs/109): a spoken card may quote the spoken words inside its own text (SHOUT "SIT!".). It is
+              // drawn exactly as authored (stage.js adds no outer quotes), so the quotes must pair up around words, it
+              // may not be echoed (dialogue nodes), and brackets stay presentation-only everywhere.
+              var ownQuotes = c.kind === 'spoken' && n.mode !== 'dialogue' && !/[[\]]/.test(c.text) && /^[^"]*("[^"]+"[^"]*)+$/.test(c.text);
+              if (!compat && /["[\]]/.test(c.text) && !ownQuotes) err(x, 'card text may not author quotes or brackets (marking is presentation)');
             }
           }
           if (c.say !== undefined) {
@@ -2027,7 +2032,10 @@
             var kind = entryKind(verb, e);
             if (kind !== 'spoken' && kind !== 'action') err(x, 'kind must be spoken or action');
             if (n.mode === 'dialogue') {
-              if (e.say === undefined) err(x, 'needs say: the line echoed in the dialogue box');
+              // Chapter 5 (docs/109): a SHOW explicitly authored as an action (a silent gesture; a SHOW is spoken by default)
+              // may author no say. Nothing is echoed; its destination narrates the act itself (SHOW expo_examiner_badge ->
+              // ch5_pav_rep_badge: "You show the badge."). Every other dialogue entry still needs its line.
+              if (e.say === undefined) { if (!(verb === 'show' && e.kind === 'action')) err(x, 'needs say: the line echoed in the dialogue box'); }
               else textField(x + ' say', e.say);
             } else if (e.say !== undefined) {
               // game issue #27 (docs/140): an action's say on a Focus A node is echoed on the Focus A surface.
@@ -2250,7 +2258,11 @@
           else if (READ_CHECK[k] && typeof x === 'string') acc.checks[x] = true;
           else if (k === 'check' && obj(x) && typeof x.id === 'string') acc.checks[x.id] = true;
           if (succ && k === 'to' && typeof x === 'string' && story.chapters[chId].nodes[x]) succ[chId + ':' + x] = true;
-          if (succ && k === 'chapter' && typeof x === 'string' && story.chapters[x]) succ[x + ':' + story.chapters[x].start] = true;
+          // opts.liveBarrier (Chapter 5, docs/109): reads in a barrier chapter do not make anything live before it. The
+          // chapters before it are walked exactly as without it; each step into it continues from that walk's genuine state.
+          if (succ && k === 'chapter' && typeof x === 'string' && story.chapters[x]) {
+            if (!(o.liveBarrier && o.liveBarrier.indexOf(x) !== -1 && x !== chId)) succ[x + ':' + story.chapters[x].start] = true;
+          }
           scanReads(x, acc, chId, succ);
         });
       };
@@ -2453,7 +2465,11 @@
     var restartFrom = [];
     var endAt = {}; // reachable states standing on an authored ending (end: true), by node
     var backless = {};
+    var barrierExits = [];
     function follow(fromId, s) {
+      // QA only (opts.barrierStop, with liveBarrier): a step into a barrier chapter is a finished exit, not walked (the
+      // earlier chapters' own suites; the importer always walks the barrier chapter).
+      if (o.barrierStop && o.liveBarrier && o.liveBarrier.indexOf(s.chapter) !== -1) { barrierExits.push(fromId); return; }
       // Item coverage is noted for every reachable state before any merge (a liveKeys merge may keep a
       // representative that does not hold an item nothing ahead reads; the item was still held here).
       s.inventory.forEach(function (id) { seen['item ' + id + ' description[' + variantIndex2(items[id].description, s) + ']'] = true; });
@@ -2489,8 +2505,28 @@
         var nextCh = chapterIds.filter(function (c) { return queues[c] && queues[c].index < queues[c].list.length; })[0];
         if (!nextCh) return null;
         currentMap = nextCh;
+        if (o.barrierEntries) barrierEntries(nextCh);
         if (o.progress) o.progress({ chapterStart: nextCh, entries: queues[nextCh].list.length - queues[nextCh].index, states: stateCount, sample: queues[nextCh].list.slice(queues[nextCh].index).map(function (x) { return x.state; }), key: key }); // QA only
       }
+    }
+    // opts.barrierEntries (Chapter 5, docs/109): further entry states of a barrier chapter, each a named profile laid over
+    // the first genuine entry the walk carried in with the same matching value (flags set, the held items and their marks
+    // replaced). The storyboard's own Chapter 5 acceptance profiles: the barrier walk alone carries in only the genuine
+    // representatives of the earlier chapters' merged states. Each becomes a root of the walk (nothing leads to it).
+    function barrierEntries(ch) {
+      var q = queues[ch];
+      o.barrierEntries.filter(function (e) { return e.chapter === ch; }).forEach(function (e) {
+        var base = q.list.slice(q.index).map(function (x) { return x && x.state; }).filter(Boolean).filter(function (st) { return st.flags[e.match.flag] === e.match.value; })[0];
+        if (!base) { errors.push('barrier entry ' + e.name + ': no genuine entry into ' + ch + ' with ' + e.match.flag + ' = ' + e.match.value); return; }
+        var t = copyJson(base);
+        Object.keys(e.flags || {}).forEach(function (f) { t.flags[f] = e.flags[f]; });
+        t.inventory = (e.inventory || []).slice();
+        t.items = {};
+        Object.keys(e.items || {}).forEach(function (id) { t.items[id] = e.items[id].slice(); });
+        t.inventory.forEach(function (id) { seen['item ' + id + ' description[' + variantIndex2(items[id].description, t) + ']'] = true; });
+        var k = key(t), map = mapFor(ch);
+        if (map[k] === undefined) { map[k] = stateCount++; q.list.push({ id: map[k], state: t }); if (wantKeys && wantKeys[map[k]]) keyOfId[map[k]] = k; }
+      });
     }
     function walkStep(s, input) {
       return stepCore(story, s, input, { obs: seen, copy: copyJson }).state;
@@ -2547,8 +2583,12 @@
       });
       s.inventory.forEach(function (id) {
         seen['item ' + id + ' description[' + variantIndex2(items[id].description, s) + ']'] = true;
-        if (itemMarks(s, id).indexOf('inspected') === -1) follow(fromId, bare(walkStep(s, { item: id, verb: 'inspect' })));
-        if (items[id].read && itemMarks(s, id).indexOf('read') === -1) follow(fromId, bare(walkStep(s, { item: id, verb: 'read' })));
+        // routeMarks: a free INSPECT / READ whose only result is a mark nothing tests (an item with no inspect behaviour,
+        // or a READ that only marks itself; routeMark registers every other case) steps into a state with exactly this
+        // state's key: the walk would merge it here and never process it, and the step itself observes nothing. It is not
+        // stepped (Chapter 5, docs/109: most of the walk's time). validate_story.js proves the walks identical.
+        if (itemMarks(s, id).indexOf('inspected') === -1 && !(routeMark && !routeMark[id + ':inspected'] && !o._noFreeSkip)) follow(fromId, bare(walkStep(s, { item: id, verb: 'inspect' })));
+        if (items[id].read && itemMarks(s, id).indexOf('read') === -1 && !(routeMark && !routeMark[id + ':read'] && !o._noFreeSkip)) follow(fromId, bare(walkStep(s, { item: id, verb: 'read' })));
         ['show', 'use'].forEach(function (verb) {
           if (!openEntry(story, s, id, verb)) return;
           used.entries[where + ':' + verb + ':' + id] = true;
@@ -2581,6 +2621,7 @@
       });
     }
     chapterIds.forEach(function (chId) {
+      if (o.barrierStop && o.liveBarrier && o.liveBarrier.indexOf(chId) !== -1) return; // not walked (QA only)
       Object.keys(story.chapters[chId].nodes).forEach(function (id) {
         var n = story.chapters[chId].nodes[id];
         var w = chId + ':' + id;
@@ -2625,6 +2666,7 @@
     // fatal / retry outcome in the rules yet (owner lock [75] is a later, separate contract).
     var canFinish = {};
     Object.keys(endAt).forEach(function (w) { endAt[w].forEach(function (k) { canFinish[k] = true; }); });
+    barrierExits.forEach(function (k) { canFinish[k] = true; });
     // Equivalent backwards reachability, O(states + transitions) instead of rescanning
     // every edge until convergence. This changes validation cost, not route semantics.
     var predecessors = {};

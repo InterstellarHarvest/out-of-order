@@ -7,8 +7,8 @@
     "channel": "preview",
     "story": "the-acceptable-error",
     "storySchema": "cyoa-story-v2",
-    "contentHash": "9da6439f87df58efddb8d77408852ca7c0dddf9720a9a57c606a4ec84a057000",
-    "version": 165307450,
+    "contentHash": "a1b6b0d1e3cf326aaaa29e39ecfc92251aab7e0c8d3341e06af17dcde803f65e",
+    "version": 169569038,
     "sources": [
       {
         "path": "art/grand_bellevue.conditional-art.json",
@@ -16,9 +16,14 @@
         "gitBlob": "eaa23c8cd74f506454d85f562f24db04ebbbe044"
       },
       {
+        "path": "art/security_park.provenance.json",
+        "sha256": "3e9b7a486fb8c7573a12ad15fc3d261dd00ff99653aa3bb284c912a0fb726ff4",
+        "gitBlob": "0a166b24f1d6c1f4d9096a312b49993810ac0938"
+      },
+      {
         "path": "story/artwork.draft.json",
-        "sha256": "24042738ffa13a977cdb49665b34f05c0786358781435d6c91ec60bff613c35e",
-        "gitBlob": "ec1110f07c341e9264a6be4fa3a104eff52f6a8a"
+        "sha256": "a3d2453d6626abfd85339dc3e0b6cb894f1060396468803bfb5468b21d113d63",
+        "gitBlob": "d915c5ce85a50c72f655c7b7e0317b5a940b5569"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
@@ -37,8 +42,13 @@
       },
       {
         "path": "story/chapters/chapter-04.wip.json",
-        "sha256": "fa66c6f916f462e7431eca257047c90af7a2bb92299f8d612d55f6fde995af4a",
-        "gitBlob": "526a450dc7632db434c9fa232c835194d7ac5f64"
+        "sha256": "400542276140cfbc904038aeb7ac9b4843c4b98d1102a8d6a23adeb7cde9a33c",
+        "gitBlob": "be6f528ae88dd10138763b45c9e4f0fc21c80f9a"
+      },
+      {
+        "path": "story/chapters/chapter-05.draft.json",
+        "sha256": "5f3e18ec09f8c517307a9e236acdfd86e07f323d1c79e80fe2444a8f3aa292aa",
+        "gitBlob": "6ba7beab602403db3aceaa75f0186c4f85df9ad3"
       },
       {
         "path": "story/chapters/prologue-00.draft.json",
@@ -47,23 +57,23 @@
       },
       {
         "path": "story/death-presentations.export.json",
-        "sha256": "9e20d6038f17a351b2ab05f0acdee220e7a0b908d919dbcf3ad023dd65ef1147",
-        "gitBlob": "6391740f6bfc5669b9840fe939559d92bcb616fe"
+        "sha256": "c05926481166a1c84686a5a6aa62ed7d8d4e78db5c264872f234995e8ea14919",
+        "gitBlob": "fe24d173e1909b0292c014d59df5dfea2124427f"
       },
       {
         "path": "story/items.draft.json",
-        "sha256": "3b89041a1042190b5c3f94c694b1a43882e0908a0dc37548a3d5f3755b45618c",
-        "gitBlob": "d144645eb20e45988d9e9690d3d748472d28b65a"
+        "sha256": "aaee893175edc39fc33b461ed5c13ddb43c5472580185984e691d7cdf831aa8d",
+        "gitBlob": "187ea1c4a8dadb941fa81deeeaf1bbf155e2bcf7"
       },
       {
         "path": "story/runtime-settings.json",
-        "sha256": "72fc97f95d4bf9ec362161c3069be6e6337bbe7a123c478bf3e17b89c5271811",
-        "gitBlob": "6ad186f4fb491bba302d3422732c7e6c082ac421"
+        "sha256": "6ba6194a3d387b3c51a035a402174fc0f924bda32abe05d28771aaf93432d361",
+        "gitBlob": "c0e238c1d317c920ffcf24c87970bd09edbbe146"
       },
       {
         "path": "story/storyboard-manifest.json",
-        "sha256": "7ba4ce487fbfdba6abec085cdc691d3f55a567c70ed65e69730f4e9cd6b76f64",
-        "gitBlob": "2261bc06ad44420cff03251885d67ffbd86fc561"
+        "sha256": "c681971cecfa94645c206ddb6aab5ea41dba8ee25a002c31e465ea407990c19c",
+        "gitBlob": "9af5ae325ca9e0da4df10eec3f0d75ca60cd3341"
       }
     ],
     "chapters": [
@@ -90,6 +100,11 @@
       {
         "id": "chapter-04",
         "title": "Chapter 4 — Something Old, Something Sold",
+        "status": "draft"
+      },
+      {
+        "id": "chapter-05",
+        "title": "Chapter 5 — Park Security (provisional title)",
         "status": "draft"
       }
     ],
@@ -174,6 +189,102 @@
         "status": "approved",
         "sha256": "cc9d19c2413df5b017b72592e3d5c676a84ad0ad91c354093a0a9e0199233e7d",
         "conditional": "art/grand_bellevue.conditional-art.json"
+      },
+      {
+        "kind": "death-screen",
+        "id": "security_park/bycatch",
+        "path": "art/deaths/bycatch.png",
+        "status": "approved",
+        "binding": "art/security_park.provenance.json",
+        "sha256": "d25eb9c99fa08b70125181d1f654b15ed2b9a1e0132254a929fdd65663257ec5"
+      },
+      {
+        "kind": "death-screen",
+        "id": "security_park/clear_the_deck",
+        "path": "art/deaths/clear_the_deck.png",
+        "status": "approved",
+        "binding": "art/security_park.provenance.json",
+        "sha256": "3e799453cb90ec6396c236cd3e1d20681bc81ec4422549ffdf839104b28d604e"
+      },
+      {
+        "kind": "death-screen",
+        "id": "security_park/closed_to_the_public",
+        "path": "art/deaths/closed_to_the_public.png",
+        "status": "approved",
+        "binding": "art/security_park.provenance.json",
+        "sha256": "30dbe134ee59492ac409f36c3b7bada750d1929661413b20336c33d45bb10e66"
+      },
+      {
+        "kind": "death-screen",
+        "id": "security_park/dont_whiz",
+        "path": "art/deaths/dont_whiz.png",
+        "status": "approved",
+        "binding": "art/security_park.provenance.json",
+        "sha256": "524c82ebe97e9400481c1243fd710aa9d2d05242ba14220953d97f15da10f60e"
+      },
+      {
+        "kind": "death-screen",
+        "id": "security_park/nothing_to_hide",
+        "path": "art/deaths/nothing_to_hide.png",
+        "status": "approved",
+        "binding": "art/security_park.provenance.json",
+        "sha256": "9e9b7a2093d0dedfac1515ef38d8ea03df795a78f517ab3facae0592ac2bf57a"
+      },
+      {
+        "kind": "death-screen",
+        "id": "security_park/off_target",
+        "path": "art/deaths/off_target.png",
+        "status": "approved",
+        "binding": "art/security_park.provenance.json",
+        "sha256": "7c175ec2a737aa13f7955fe386e24bafbe710a2906c93405f4ccbe681e2ca307"
+      },
+      {
+        "kind": "death-screen",
+        "id": "security_park/padded_for_your_protection",
+        "path": "art/deaths/padded_for_your_protection.png",
+        "status": "approved",
+        "binding": "art/security_park.provenance.json",
+        "sha256": "fa75547d398d32bae8a66b7a930eee12f6c5b7a5a89805ea82b2f38facb658c8"
+      },
+      {
+        "kind": "death-screen",
+        "id": "security_park/perimeter_complete",
+        "path": "art/deaths/perimeter_complete.png",
+        "status": "approved",
+        "binding": "art/security_park.provenance.json",
+        "sha256": "52457110642418bc59a0e2bf64be80c25bc5e6724e82252c625745dfe684182d"
+      },
+      {
+        "kind": "death-screen",
+        "id": "security_park/please_remain_dispersed",
+        "path": "art/deaths/please_remain_dispersed.png",
+        "status": "approved",
+        "binding": "art/security_park.provenance.json",
+        "sha256": "d999a55afa2c1a7400912616f2e5cf24e5cba141670142408aeea099bf4f0f29"
+      },
+      {
+        "kind": "death-screen",
+        "id": "security_park/read_only",
+        "path": "art/deaths/read_only.png",
+        "status": "approved",
+        "binding": "art/security_park.provenance.json",
+        "sha256": "a42d48894ae9e51976e7269653da46d87d6b65628b1140901db08659f074b48c"
+      },
+      {
+        "kind": "death-screen",
+        "id": "security_park/squeaky_clean",
+        "path": "art/deaths/squeaky_clean.png",
+        "status": "approved",
+        "binding": "art/security_park.provenance.json",
+        "sha256": "b2403479cb2d3a273fecc37f75b3f4d745238d537aaf1cdaccd15057c7cb94e9"
+      },
+      {
+        "kind": "death-screen",
+        "id": "security_park/under_cover",
+        "path": "art/deaths/under_cover.png",
+        "status": "approved",
+        "binding": "art/security_park.provenance.json",
+        "sha256": "c439891aa9eece606d10763b4e5eae5089bc0f731e9d7c363c848170d4322088"
       },
       {
         "kind": "focus-reference",
@@ -327,10 +438,26 @@
       },
       {
         "kind": "item-inspect",
+        "id": "broken_property_bits",
+        "path": "art/items/security_park/broken_property_bits_inspect.png",
+        "status": "approved",
+        "sha256": "a0d39395d0cdb97c4e1cb31387b758e5301b5cfe2b2fd308663e1578053ac418",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "item-inspect",
         "id": "certified_seed_canister",
         "path": "art/items/certified_seed_canister_inspect.png",
         "status": "integrated",
         "sha256": "958cdf2442ed5412efc14f8c9f9f65c90f64f702e3de452be80e3a8e172ed9f7"
+      },
+      {
+        "kind": "item-inspect",
+        "id": "ch5_foam_release_cartridge",
+        "path": "art/items/security_park/ch5_foam_release_cartridge_inspect.png",
+        "status": "approved",
+        "sha256": "04a93f28ced339eb5f3d28500cbc51ea7dbf68cafc988884a6c4924d6d4f11fa",
+        "binding": "art/security_park.provenance.json"
       },
       {
         "kind": "item-inspect",
@@ -373,6 +500,30 @@
         "path": "art/items/grand_bellevue/lot_53_dispute_ticket_inspect.png",
         "status": "integrated",
         "sha256": "493004874154a0037559aa3eb4393eb60d73fac4977577699245eb9154393eed"
+      },
+      {
+        "kind": "item-inspect",
+        "id": "park_boathook",
+        "path": "art/items/security_park/park_boathook_inspect.png",
+        "status": "approved",
+        "sha256": "c7756d84fc744b102952f4cacbeec321fe276c44d08b649fba7e83baa579a2c2",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "item-inspect",
+        "id": "park_maintenance_cloth",
+        "path": "art/items/security_park/park_maintenance_cloth_inspect.png",
+        "status": "approved",
+        "sha256": "d9280b393c7d308158e4ef2c8bdd687548f4022ac5432ed99515a5f79f02b403",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "item-inspect",
+        "id": "park_teaspoon",
+        "path": "art/items/security_park/park_teaspoon_inspect.png",
+        "status": "approved",
+        "sha256": "19d9432132d203779007f55d17f939899666a39ca684159ba0c250bfd3aea432",
+        "binding": "art/security_park.provenance.json"
       },
       {
         "kind": "item-inspect",
@@ -460,10 +611,26 @@
       },
       {
         "kind": "item-slot",
+        "id": "broken_property_bits",
+        "path": "art/items/security_park/broken_property_bits_slot.png",
+        "status": "approved",
+        "sha256": "21fcac935f677de0936777d2ef4d66dd70d3b32ab2fb349b83255f6e7714e557",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "item-slot",
         "id": "certified_seed_canister",
         "path": "art/items/certified_seed_canister_slot.png",
         "status": "integrated",
         "sha256": "0256464ebb925f1b34fef0a4bc6df7af262289ab9eaa57cea0a7520ffea17998"
+      },
+      {
+        "kind": "item-slot",
+        "id": "ch5_foam_release_cartridge",
+        "path": "art/items/security_park/ch5_foam_release_cartridge_slot.png",
+        "status": "approved",
+        "sha256": "94ad796e4f2a758cc4fddce8c170368726f4a6cd809aad6e0667b2310886975b",
+        "binding": "art/security_park.provenance.json"
       },
       {
         "kind": "item-slot",
@@ -506,6 +673,30 @@
         "path": "art/items/grand_bellevue/lot_53_dispute_ticket_slot.png",
         "status": "integrated",
         "sha256": "21543ddb40788ee4f994601b37397caa3173a082b851e569cccf79484c9741cd"
+      },
+      {
+        "kind": "item-slot",
+        "id": "park_boathook",
+        "path": "art/items/security_park/park_boathook_slot.png",
+        "status": "approved",
+        "sha256": "e5ea0d7e038cf6b18bbda02b055d81a5f8061668af0af28ed5b3e1398fa765e9",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "item-slot",
+        "id": "park_maintenance_cloth",
+        "path": "art/items/security_park/park_maintenance_cloth_slot.png",
+        "status": "approved",
+        "sha256": "9423f32dfe9e5dd440b973511b5c4593937ac82ee54968d4586211bb438edfdd",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "item-slot",
+        "id": "park_teaspoon",
+        "path": "art/items/security_park/park_teaspoon_slot.png",
+        "status": "approved",
+        "sha256": "3eea5b31d3f518bb1cb8fcb9a8db1fc20fac0441fbb4cf7b0e71e01b91b3692a",
+        "binding": "art/security_park.provenance.json"
       },
       {
         "kind": "item-slot",
@@ -698,6 +889,22 @@
       },
       {
         "kind": "portrait-background",
+        "id": "security_park/keeper_hut",
+        "path": "art/scenes/security_park/keeper_hut_portrait_background.png",
+        "status": "approved",
+        "sha256": "a53a14805b9251bcf5a2833b30dcebd33d649640fc2124cc23b0706a9cd99332",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "portrait-background",
+        "id": "security_park/pavilion_stand",
+        "path": "art/scenes/security_park/pavilion_stand_portrait_background.png",
+        "status": "approved",
+        "sha256": "65416210a2f977b5d5e7c5de3191edc90f2d2446d72b5c812fe0806a56644b66",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "portrait-background",
         "id": "workplace/corridor",
         "path": "art/portraits/termination_drone/corridor_background.png",
         "status": "integrated",
@@ -877,6 +1084,22 @@
         "path": "art/portraits/grand_bellevue/hotel_wedding_organizer/urgent.png",
         "status": "integrated",
         "sha256": "ffb2444306854dc07373de096ff27e3328b8fe88bd0fe7e2e727a4b6f4127f76"
+      },
+      {
+        "kind": "portrait-pose",
+        "id": "park_keeper:default",
+        "path": "art/portraits/security_park/park_keeper.png",
+        "status": "approved",
+        "sha256": "26d6aec17f9b3c0b1e1421a9cbbc6f9164eb54789bb64392c20098f2fcb1f7e6",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "portrait-pose",
+        "id": "park_representative:default",
+        "path": "art/portraits/security_park/park_representative.png",
+        "status": "approved",
+        "sha256": "6d9db73f856229ffb5d226a141c5f3bbb139d1169f243da7694e190cc250f68a",
+        "binding": "art/security_park.provenance.json"
       },
       {
         "kind": "portrait-pose",
@@ -1300,6 +1523,14 @@
         "path": "art/scenes/house_of_tomorrow/states/portrait_gallery_album_removed.png",
         "status": "integrated",
         "sha256": "96c1b1ced5a3897b6caa51b98ad85b38030bce539ec25f21d38e628ebd362fdd"
+      },
+      {
+        "kind": "scene-replace",
+        "id": "security_park/boathouse_restroom#collapse_aftermath",
+        "path": "art/scenes/security_park/boathouse_restroom/states/collapse_aftermath.png",
+        "status": "approved",
+        "sha256": "745a52d583ef75208b21dd650501cb1661b9624cbe82d2bbffda53730bb66a06",
+        "binding": "art/security_park.provenance.json"
       },
       {
         "kind": "scene",
@@ -1863,6 +2094,454 @@
       },
       {
         "kind": "scene",
+        "id": "security_park/anti_loitering_walkway",
+        "path": "art/scenes/security_park/anti_loitering_walkway.png",
+        "status": "approved",
+        "sha256": "0f0242be6bd814cdf281353bc01a03fb58b2d472c8df6f9451baa36d724a29a4",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/behind_the_stands",
+        "path": "art/scenes/security_park/behind_the_stands.png",
+        "status": "approved",
+        "sha256": "1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/boathouse_collection_bay",
+        "path": "art/scenes/security_park/boathouse_collection_bay.png",
+        "status": "reused",
+        "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/boathouse_far_bank",
+        "path": "art/scenes/security_park/boathouse_far_bank.png",
+        "status": "approved",
+        "sha256": "cd5c666ebf882c56b6513915f496844649cca69c1ff96a986ff4e784ac00e422",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/boathouse_restroom",
+        "path": "art/scenes/security_park/boathouse_restroom.png",
+        "status": "approved",
+        "sha256": "eea023b05a612a5ae6aac468fcc62f255190b70efe4831e1cfa55655d1af4f6e",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/boathouse_storage",
+        "path": "art/scenes/security_park/boathouse_storage.png",
+        "status": "approved",
+        "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/boathouse_storage_cage",
+        "path": "art/scenes/security_park/boathouse_storage_cage.png",
+        "status": "reused",
+        "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/boundary_walk",
+        "path": "art/scenes/security_park/boundary_walk.png",
+        "status": "approved",
+        "sha256": "781c35023fc6605520001b931efdf7b5250849a9d2f817ff58c60667bd7cf089",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/brick_restroom_front",
+        "path": "art/scenes/security_park/brick_restroom_front.png",
+        "status": "approved",
+        "sha256": "107aaeb6c682369c20d15aec62322e6742b9deb693925598eb175197f963d9af",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/brick_restroom_interior",
+        "path": "art/scenes/security_park/brick_restroom_interior.png",
+        "status": "reused",
+        "sha256": "107aaeb6c682369c20d15aec62322e6742b9deb693925598eb175197f963d9af",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/brick_restroom_rear",
+        "path": "art/scenes/security_park/brick_restroom_rear.png",
+        "status": "approved",
+        "sha256": "1e4d3a2d90a049291b8278b6b09f6493bfe75e6b28874f5ee3440ebe6925e772",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/canal_towpath",
+        "path": "art/scenes/security_park/canal_towpath.png",
+        "status": "approved",
+        "sha256": "53e4f8f1d8fca026b55f31f506b4173f068253cd815f3f76933709e04c7cf9bc",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/control_cabinet",
+        "path": "art/scenes/security_park/control_cabinet.png",
+        "status": "reused",
+        "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/control_hut",
+        "path": "art/scenes/security_park/control_hut.png",
+        "status": "approved",
+        "sha256": "34dea570911acb55d181da6f841fdec2afcedb6727cdc55306efddd5ec8444c8",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/cordon_lawn",
+        "path": "art/scenes/security_park/cordon_lawn.png",
+        "status": "approved",
+        "sha256": "270c3e4857653c975d4299b5d6a21368a727f3970d7e87cdf990ccbf5f9a5d0f",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/demonstration_yard",
+        "path": "art/scenes/security_park/demonstration_yard.png",
+        "status": "approved",
+        "sha256": "b594af134107b9585303559e1e52041f7b84d06930ce51ef10723d40e51fcfc2",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/dispatch_gate",
+        "path": "art/scenes/security_park/dispatch_gate.png",
+        "status": "approved",
+        "sha256": "cce0dc412e92ea0d70c9f7aa1d3da4c894f40b176262b8754a5b04fb6c658e9e",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/dispatch_yard",
+        "path": "art/scenes/security_park/dispatch_yard.png",
+        "status": "approved",
+        "sha256": "72dabf292cbbc4c6fc51a305d1bb7e8611142dea16809bbb413a08e787b59aa1",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/drainage_channel",
+        "path": "art/scenes/security_park/drainage_channel.png",
+        "status": "reused",
+        "sha256": "8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/evacuation_apron",
+        "path": "art/scenes/security_park/evacuation_apron.png",
+        "status": "approved",
+        "sha256": "e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/exhibit_wall",
+        "path": "art/scenes/security_park/exhibit_wall.png",
+        "status": "reused",
+        "sha256": "f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/fence_mechanism",
+        "path": "art/scenes/security_park/fence_mechanism.png",
+        "status": "reused",
+        "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/fence_side_building",
+        "path": "art/scenes/security_park/fence_side_building.png",
+        "status": "approved",
+        "sha256": "8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/first_service_room",
+        "path": "art/scenes/security_park/first_service_room.png",
+        "status": "reused",
+        "sha256": "8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/foam_lawn",
+        "path": "art/scenes/security_park/foam_lawn.png",
+        "status": "approved",
+        "sha256": "f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/foam_rear_restroom",
+        "path": "art/scenes/security_park/foam_rear_restroom.png",
+        "status": "approved",
+        "sha256": "2fb02a4dba9bd005e48fa22111acadc302edf0dc3e4c41639ca7155596af103b",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/foam_walkway",
+        "path": "art/scenes/security_park/foam_walkway.png",
+        "status": "reused",
+        "sha256": "f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/incident_reception",
+        "path": "art/scenes/security_park/incident_reception.png",
+        "status": "approved",
+        "sha256": "474dd97793168bde9af56a1d9ffec95e0f8255b7ed93c980be72c6bee36af7d2",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/incinerator_bin",
+        "path": "art/scenes/security_park/incinerator_bin.png",
+        "status": "approved",
+        "sha256": "129f3bb2c3756a564057318c6437ca7a80b84a1d4a54f55178be436699156ddc",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/internal_gate",
+        "path": "art/scenes/security_park/internal_gate.png",
+        "status": "approved",
+        "sha256": "cff132b61d72c4d44a67796cd1ca492a5eba180cc982d660611879969f7d0db1",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/intrusion_underside",
+        "path": "art/scenes/security_park/intrusion_underside.png",
+        "status": "approved",
+        "sha256": "84ce0351184259b05396e45cf2db98b2fb02b66b0d186a0f7f727f0007507117",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/intrusion_yard",
+        "path": "art/scenes/security_park/intrusion_yard.png",
+        "status": "approved",
+        "sha256": "fa8dddceaed2e2218f8c85bdc6093d7f68d8ce917657a6cd0e3652a357aff79a",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/keeper_hut",
+        "path": "art/scenes/security_park/keeper_hut.png",
+        "status": "approved",
+        "sha256": "b67ac917ce80f5171f51254b9e99b191744a275541c33157df6f36f39cca50e5",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/keeper_pond",
+        "path": "art/scenes/security_park/keeper_pond.png",
+        "status": "approved",
+        "sha256": "4a112cac101ffb05dd6b6052f6c8e0abfe339588a86053ab31a021bd42efce17",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/lake_landing",
+        "path": "art/scenes/security_park/lake_landing.png",
+        "status": "approved",
+        "sha256": "0edea7b5a84c26d95f271662f9edf0a9803504a579c42c6b9531c57eb6c866bf",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/lake_security_boat",
+        "path": "art/scenes/security_park/lake_security_boat.png",
+        "status": "approved",
+        "sha256": "b25bfe778eb27ee7096d5e3fd13bfe83de46b3448cb4bbcc2f4e21b627a6325e",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/lake_shore_path",
+        "path": "art/scenes/security_park/lake_shore_path.png",
+        "status": "reused",
+        "sha256": "0edea7b5a84c26d95f271662f9edf0a9803504a579c42c6b9531c57eb6c866bf",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/landing_mat_gate",
+        "path": "art/scenes/security_park/landing_mat_gate.png",
+        "status": "reused",
+        "sha256": "e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/later_park_paths",
+        "path": "art/scenes/security_park/later_park_paths.png",
+        "status": "approved",
+        "sha256": "63759bb635a6b3b005046fb4fb403b3dc23b8321ab663dc6053b76f6e3ffe978",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/maintenance_walk",
+        "path": "art/scenes/security_park/maintenance_walk.png",
+        "status": "reused",
+        "sha256": "e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/park_edge",
+        "path": "art/scenes/security_park/park_edge.png",
+        "status": "approved",
+        "sha256": "284b0f5d561034467bf3e29fbfa4e61d1c0ff8a61db6a0a8306dc9db23aef207",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/park_map",
+        "path": "art/scenes/security_park/park_map.png",
+        "status": "approved",
+        "sha256": "53ed84a913c56580fae87cbf4e60587f14515e010decb60ebd71115b4506e341",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/pavilion_lawn",
+        "path": "art/scenes/security_park/pavilion_lawn.png",
+        "status": "approved",
+        "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/pavilion_stand",
+        "path": "art/scenes/security_park/pavilion_stand.png",
+        "status": "reused",
+        "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/planting_bed",
+        "path": "art/scenes/security_park/planting_bed.png",
+        "status": "reused",
+        "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/property_return_station",
+        "path": "art/scenes/security_park/property_return_station.png",
+        "status": "approved",
+        "sha256": "73ac0ae1a281555379b350a942bca6a3e57a14c1fd5f92afb05fdd1d271d4b0f",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/protector_assembly",
+        "path": "art/scenes/security_park/protector_assembly.png",
+        "status": "reused",
+        "sha256": "1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/quiet_garden",
+        "path": "art/scenes/security_park/quiet_garden.png",
+        "status": "approved",
+        "sha256": "58c1dcf74b75ae94bb4dcfedc30b450ab5430e731606c6064edb3d98159fe41e",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/restroom_service_passage",
+        "path": "art/scenes/security_park/restroom_service_passage.png",
+        "status": "reused",
+        "sha256": "1e4d3a2d90a049291b8278b6b09f6493bfe75e6b28874f5ee3440ebe6925e772",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/rising_fence",
+        "path": "art/scenes/security_park/rising_fence.png",
+        "status": "approved",
+        "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/runoff_channel_path",
+        "path": "art/scenes/security_park/runoff_channel_path.png",
+        "status": "approved",
+        "sha256": "362ad965b17565a9e47918dc7de0f58f37380334623940e41247ca387e6eec62",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/secluded_shrubs",
+        "path": "art/scenes/security_park/secluded_shrubs.png",
+        "status": "approved",
+        "sha256": "cb66f44d1d7d920b189d553539a6f0bad2727050cb15c94be2a6b9f04c242399",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/service_depot",
+        "path": "art/scenes/security_park/service_depot.png",
+        "status": "approved",
+        "sha256": "9f4ea39de2d89fb71463fc8201bea9d0f69f4eb4cf34a7995c60bfdc937e5d37",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/service_gate",
+        "path": "art/scenes/security_park/service_gate.png",
+        "status": "approved",
+        "sha256": "8778b49e4b2cb08b41cf18e01f522340d7308325bd9c30870113b9f94e7075c1",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/service_road_landing",
+        "path": "art/scenes/security_park/service_road_landing.png",
+        "status": "approved",
+        "sha256": "93108f6fc63142086568ef276c40930098977726f1eb26ba70cf307bf55ce0b1",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "security_park/stands_path",
+        "path": "art/scenes/security_park/stands_path.png",
+        "status": "reused",
+        "sha256": "1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2",
+        "binding": "art/security_park.provenance.json"
+      },
+      {
+        "kind": "scene",
         "id": "street/outside_workplace",
         "path": "art/scenes/exposition/continuity-v01/street-approach.png",
         "status": "integrated",
@@ -1891,14 +2570,14 @@
       }
     ],
     "stats": {
-      "chapters": 5,
-      "nodes": 318,
-      "choices": 537,
-      "reachableStates": 74914,
-      "endings": 20,
-      "endingStates": 47,
-      "endingsReached": 20,
-      "checks": 41,
+      "chapters": 6,
+      "nodes": 499,
+      "choices": 847,
+      "reachableStates": 152437,
+      "endings": 36,
+      "endingStates": 150,
+      "endingsReached": 36,
+      "checks": 65,
       "runsAlwaysShown": [
         "text of chapter-04:hotel_seashell_instructions run 2",
         "text of chapter-04:hotel_seashell_instructions run 4",
@@ -1909,7 +2588,7 @@
   var STORY = {
     "schema": "cyoa-story-v2",
     "id": "the-acceptable-error",
-    "version": 165307450,
+    "version": 169569038,
     "profile": "production",
     "save": true,
     "start": "prologue-00",
@@ -2005,6 +2684,151 @@
         "ch4_valve_wheel_recovered": false,
         "ch4_wedding_organizer_met": false,
         "ch4_wedding_ring_retrieved": false,
+        "ch5_actor_ally": false,
+        "ch5_actor_pinned": false,
+        "ch5_actor_staff_vouch": false,
+        "ch5_aisle_manual_ratchet_engaged": false,
+        "ch5_announcer_disowns_player": false,
+        "ch5_automatic_collection_ridden": false,
+        "ch5_behind_stands_via": false,
+        "ch5_bin_copy": false,
+        "ch5_bin_copy_retained": false,
+        "ch5_bin_feeding": false,
+        "ch5_bin_hat_unfolded": false,
+        "ch5_bin_inspected": false,
+        "ch5_bin_reading": false,
+        "ch5_bin_returned": false,
+        "ch5_bin_showing": false,
+        "ch5_bin_shown_lot_53_dispute_ticket": false,
+        "ch5_bin_shown_property_claim_ticket": false,
+        "ch5_bin_shown_termination_notice": false,
+        "ch5_bin_spoon_taken": false,
+        "ch5_boat_countermeasure_fired": false,
+        "ch5_boathook_taken": false,
+        "ch5_boathouse_cage_released": false,
+        "ch5_boathouse_far_landing_reached": false,
+        "ch5_boathouse_rear_exit": false,
+        "ch5_boathouse_route": false,
+        "ch5_boathouse_seal_engaged": false,
+        "ch5_boathouse_toilet_destroyed": false,
+        "ch5_boundary_continued": false,
+        "ch5_cabinet_locked": false,
+        "ch5_cleaning_instructions_read": false,
+        "ch5_cleaning_leaf_restart_seen": false,
+        "ch5_cleanliness_rejects_hand": false,
+        "ch5_crossing_method": false,
+        "ch5_demonstration_mode": false,
+        "ch5_display_damaged": false,
+        "ch5_display_displaced": false,
+        "ch5_dog_charge_diverted": false,
+        "ch5_dog_distracted": false,
+        "ch5_dog_has_rubber_ball": false,
+        "ch5_dog_lead_taken": false,
+        "ch5_dog_outcome": false,
+        "ch5_dog_sit_known": false,
+        "ch5_dog_yard_via": false,
+        "ch5_dog_yard_visited": false,
+        "ch5_examiner_technical_access": false,
+        "ch5_exit_approach": false,
+        "ch5_exit_route": false,
+        "ch5_foam_cartridge_spent": false,
+        "ch5_garden_horn_redirected": false,
+        "ch5_garden_route": false,
+        "ch5_gate_cover_open": false,
+        "ch5_gate_crossing": false,
+        "ch5_gate_passed": false,
+        "ch5_gate_post_examined": false,
+        "ch5_gate_seen": false,
+        "ch5_gate_service_bypass": false,
+        "ch5_hat_empty_hand_tested": false,
+        "ch5_hat_folded": false,
+        "ch5_hat_paper": false,
+        "ch5_hat_paper_available": false,
+        "ch5_intrusion_route": false,
+        "ch5_intrusion_side": false,
+        "ch5_keeper_cloth_taken": false,
+        "ch5_keeper_directions_received": false,
+        "ch5_keeper_hatch_answer_heard": false,
+        "ch5_keeper_met": false,
+        "ch5_keeper_via": false,
+        "ch5_lake_cloth_on_camera": false,
+        "ch5_lake_cloth_recovered": false,
+        "ch5_lake_crossing": false,
+        "ch5_lake_drenched": false,
+        "ch5_lake_via": false,
+        "ch5_later_cartridge_taken": false,
+        "ch5_later_coat_torn": false,
+        "ch5_later_depot_arrival": false,
+        "ch5_later_dispatch_connection_observed": false,
+        "ch5_later_fence": false,
+        "ch5_later_fence_enabled": false,
+        "ch5_later_fence_section_held": false,
+        "ch5_later_first_door": false,
+        "ch5_later_foam_discharge": false,
+        "ch5_later_foam_expanding": false,
+        "ch5_later_foam_triggered": false,
+        "ch5_later_hut_entry": false,
+        "ch5_later_local_shutdown": false,
+        "ch5_later_occupant_rescued": false,
+        "ch5_later_wet": false,
+        "ch5_launch_result": false,
+        "ch5_launch_setting": false,
+        "ch5_leaf_in_hand": false,
+        "ch5_long_way_taken": false,
+        "ch5_map_arrival": false,
+        "ch5_map_visited": false,
+        "ch5_marker_state": false,
+        "ch5_paper_fed_lot_53_dispute_ticket": false,
+        "ch5_paper_fed_property_claim_ticket": false,
+        "ch5_paper_fed_termination_notice": false,
+        "ch5_parcel_collected": false,
+        "ch5_parcel_result": false,
+        "ch5_pond_drenched": false,
+        "ch5_pond_origin": false,
+        "ch5_property_claim_resolved": false,
+        "ch5_property_record_claimable": false,
+        "ch5_protector_activated": false,
+        "ch5_protector_via": false,
+        "ch5_protector_visited": false,
+        "ch5_rear_hatch_examined": false,
+        "ch5_rear_service_access_found": false,
+        "ch5_rep_route_asked": false,
+        "ch5_rep_shutdown_refused": false,
+        "ch5_representative_splashed": false,
+        "ch5_restroom_cleaning_active": false,
+        "ch5_restroom_door_reached": false,
+        "ch5_restroom_maintenance_required": false,
+        "ch5_restroom_sensor_cover": false,
+        "ch5_restroom_sensor_obstructed_once": false,
+        "ch5_restroom_service_passage_used": false,
+        "ch5_restroom_shutter_slip_fatal": false,
+        "ch5_restroom_wash_resumed": false,
+        "ch5_return_desk_plant": false,
+        "ch5_return_red_stapler": false,
+        "ch5_return_rubber_band_ball": false,
+        "ch5_return_timing_clicker": false,
+        "ch5_robot_assistance_complete": false,
+        "ch5_robot_delivered_to_map": false,
+        "ch5_robot_escape": false,
+        "ch5_robot_guidance_on_foot": false,
+        "ch5_robot_outcome": false,
+        "ch5_robot_released": false,
+        "ch5_robot_stapler_used": false,
+        "ch5_sabotage_caught": false,
+        "ch5_security_detected_crossing": false,
+        "ch5_security_exposed": false,
+        "ch5_sensor_service_failover_known": false,
+        "ch5_service_hatch_released": false,
+        "ch5_shrub_cable_disconnected": false,
+        "ch5_shrub_joint_jammed": false,
+        "ch5_squirrels_inspected": false,
+        "ch5_staff_passage_from": false,
+        "ch5_station_ticket_unfolded": false,
+        "ch5_station_via": false,
+        "ch5_station_visited": false,
+        "ch5_stored_with_boat": false,
+        "ch5_walkway_belt_stopped": false,
+        "ch5_walkway_result": false,
         "chair_survived": false,
         "chapter3_entry_group": false,
         "courtesy_driver_activated": false,
@@ -2146,6 +2970,56 @@
       "house": {
         "name": "HOUSE OF TOMORROW",
         "portrait": "house"
+      },
+      "park_announcer": {
+        "name": "ANNOUNCER"
+      },
+      "park_clock_maintainer": {
+        "name": "OCCUPANT"
+      },
+      "park_demonstrator": {
+        "name": "DEMONSTRATOR"
+      },
+      "park_dispatch_worker": {
+        "name": "DISPATCH WORKER"
+      },
+      "park_handler": {
+        "name": "HANDLER"
+      },
+      "park_hired_actor": {
+        "name": "HIRED ACTOR"
+      },
+      "park_keeper": {
+        "name": "PARK KEEPER",
+        "portrait": "park_keeper"
+      },
+      "park_mechanic": {
+        "name": "MECHANIC"
+      },
+      "park_old_man": {
+        "name": "OLD MAN"
+      },
+      "park_protector": {
+        "name": "PUBLIC PROTECTOR"
+      },
+      "park_reader": {
+        "name": "PASS READER"
+      },
+      "park_recording": {
+        "name": "RECORDING"
+      },
+      "park_representative": {
+        "name": "REPRESENTATIVE",
+        "portrait": "park_representative"
+      },
+      "park_technician_1": {
+        "name": "TECHNICIAN"
+      },
+      "park_technician_2": {
+        "name": "SECOND TECHNICIAN"
+      },
+      "park_visitor": {
+        "name": "VISITOR"
       },
       "pavilion_attendant": {
         "name": "ATTENDANT",
@@ -2581,6 +3455,46 @@
             }
           }
         }
+      },
+      "park_maintenance_cloth": {
+        "name": "YELLOW MAINTENANCE CLOTH",
+        "slotArt": "art/items/security_park/park_maintenance_cloth_slot.png",
+        "inspectArt": "art/items/security_park/park_maintenance_cloth_inspect.png",
+        "description": "A YELLOW MAINTENANCE CLOTH FROM THE PARK KEEPER'S HUT. AN ORDINARY, ABSORBENT CLOTH."
+      },
+      "park_teaspoon": {
+        "name": "TEASPOON",
+        "slotArt": "art/items/security_park/park_teaspoon_slot.png",
+        "inspectArt": "art/items/security_park/park_teaspoon_inspect.png",
+        "description": "AN ORDINARY SMALL METAL TEASPOON FROM THE SECURITY BIN'S RECOVERED CONTRABAND TRAY."
+      },
+      "park_boathook": {
+        "name": "BOATHOOK",
+        "slotArt": "art/items/security_park/park_boathook_slot.png",
+        "inspectArt": "art/items/security_park/park_boathook_inspect.png",
+        "description": "A LONG WOODEN BOATHOOK FROM THE BOATHOUSE MANUAL CABINET. USEFUL FOR REACHING THINGS SLIGHTLY TOO FAR AWAY."
+      },
+      "broken_property_bits": {
+        "name": "PILE OF BROKEN BITS",
+        "slotArt": "art/items/security_park/broken_property_bits_slot.png",
+        "inspectArt": "art/items/security_park/broken_property_bits_inspect.png",
+        "description": "A HANDFUL OF BENT METAL, CRACKED PLASTIC AND UNRECOGNISABLE FRAGMENTS. NOTHING IS IN WORKING ORDER."
+      },
+      "ch5_foam_release_cartridge": {
+        "name": "FOAM-RELEASE CARTRIDGE",
+        "slotArt": "art/items/security_park/ch5_foam_release_cartridge_slot.png",
+        "inspectArt": "art/items/security_park/ch5_foam_release_cartridge_inspect.png",
+        "description": "A COMPACT POCKET APPLICATOR FROM THE PARK SERVICE DEPOT. ITS PICTOGRAM SHOWS A SPRAY TURNING SECURITY FOAM INTO A PUDDLE. ONE CHARGE. THE SEAL IS INTACT.",
+        "read": {
+          "effects": {
+            "mark": [
+              [
+                "ch5_foam_release_cartridge",
+                "read"
+              ]
+            ]
+          }
+        }
       }
     },
     "files": [],
@@ -2669,7 +3583,63 @@
         "grand_bellevue/bridal_lavatory": "art/scenes/grand_bellevue/bridal_lavatory.png",
         "grand_bellevue/upper_salvage": "art/scenes/grand_bellevue/upper_salvage.png",
         "grand_bellevue/public_corridor": "art/scenes/grand_bellevue/public_corridor.png",
-        "grand_bellevue/freight_lift": "art/scenes/grand_bellevue/upper_salvage.png"
+        "grand_bellevue/freight_lift": "art/scenes/grand_bellevue/upper_salvage.png",
+        "security_park/park_edge": "art/scenes/security_park/park_edge.png",
+        "security_park/secluded_shrubs": "art/scenes/security_park/secluded_shrubs.png",
+        "security_park/pavilion_lawn": "art/scenes/security_park/pavilion_lawn.png",
+        "security_park/pavilion_stand": "art/scenes/security_park/pavilion_stand.png",
+        "security_park/keeper_pond": "art/scenes/security_park/keeper_pond.png",
+        "security_park/control_cabinet": "art/scenes/security_park/control_cabinet.png",
+        "security_park/brick_restroom_front": "art/scenes/security_park/brick_restroom_front.png",
+        "security_park/brick_restroom_interior": "art/scenes/security_park/brick_restroom_interior.png",
+        "security_park/restroom_service_passage": "art/scenes/security_park/restroom_service_passage.png",
+        "security_park/brick_restroom_rear": "art/scenes/security_park/brick_restroom_rear.png",
+        "security_park/keeper_hut": "art/scenes/security_park/keeper_hut.png",
+        "security_park/behind_the_stands": "art/scenes/security_park/behind_the_stands.png",
+        "security_park/runoff_channel_path": "art/scenes/security_park/runoff_channel_path.png",
+        "security_park/demonstration_yard": "art/scenes/security_park/demonstration_yard.png",
+        "security_park/protector_assembly": "art/scenes/security_park/protector_assembly.png",
+        "security_park/stands_path": "art/scenes/security_park/stands_path.png",
+        "security_park/lake_landing": "art/scenes/security_park/lake_landing.png",
+        "security_park/lake_security_boat": "art/scenes/security_park/lake_security_boat.png",
+        "security_park/boathouse_far_bank": "art/scenes/security_park/boathouse_far_bank.png",
+        "security_park/boathouse_storage": "art/scenes/security_park/boathouse_storage.png",
+        "security_park/boathouse_storage_cage": "art/scenes/security_park/boathouse_storage_cage.png",
+        "security_park/boathouse_collection_bay": "art/scenes/security_park/boathouse_collection_bay.png",
+        "security_park/boathouse_restroom": "art/scenes/security_park/boathouse_restroom.png",
+        "security_park/lake_shore_path": "art/scenes/security_park/lake_shore_path.png",
+        "security_park/incinerator_bin": "art/scenes/security_park/incinerator_bin.png",
+        "security_park/internal_gate": "art/scenes/security_park/internal_gate.png",
+        "security_park/park_map": "art/scenes/security_park/park_map.png",
+        "security_park/property_return_station": "art/scenes/security_park/property_return_station.png",
+        "security_park/later_park_paths": "art/scenes/security_park/later_park_paths.png",
+        "security_park/rising_fence": "art/scenes/security_park/rising_fence.png",
+        "security_park/fence_mechanism": "art/scenes/security_park/fence_mechanism.png",
+        "security_park/drainage_channel": "art/scenes/security_park/drainage_channel.png",
+        "security_park/planting_bed": "art/scenes/security_park/planting_bed.png",
+        "security_park/fence_side_building": "art/scenes/security_park/fence_side_building.png",
+        "security_park/first_service_room": "art/scenes/security_park/first_service_room.png",
+        "security_park/foam_lawn": "art/scenes/security_park/foam_lawn.png",
+        "security_park/foam_walkway": "art/scenes/security_park/foam_walkway.png",
+        "security_park/exhibit_wall": "art/scenes/security_park/exhibit_wall.png",
+        "security_park/control_hut": "art/scenes/security_park/control_hut.png",
+        "security_park/foam_rear_restroom": "art/scenes/security_park/foam_rear_restroom.png",
+        "security_park/service_depot": "art/scenes/security_park/service_depot.png",
+        "security_park/service_gate": "art/scenes/security_park/service_gate.png",
+        "security_park/dispatch_yard": "art/scenes/security_park/dispatch_yard.png",
+        "security_park/dispatch_gate": "art/scenes/security_park/dispatch_gate.png",
+        "security_park/anti_loitering_walkway": "art/scenes/security_park/anti_loitering_walkway.png",
+        "security_park/intrusion_yard": "art/scenes/security_park/intrusion_yard.png",
+        "security_park/intrusion_underside": "art/scenes/security_park/intrusion_underside.png",
+        "security_park/cordon_lawn": "art/scenes/security_park/cordon_lawn.png",
+        "security_park/incident_reception": "art/scenes/security_park/incident_reception.png",
+        "security_park/quiet_garden": "art/scenes/security_park/quiet_garden.png",
+        "security_park/boundary_walk": "art/scenes/security_park/boundary_walk.png",
+        "security_park/canal_towpath": "art/scenes/security_park/canal_towpath.png",
+        "security_park/evacuation_apron": "art/scenes/security_park/evacuation_apron.png",
+        "security_park/service_road_landing": "art/scenes/security_park/service_road_landing.png",
+        "security_park/maintenance_walk": "art/scenes/security_park/maintenance_walk.png",
+        "security_park/landing_mat_gate": "art/scenes/security_park/landing_mat_gate.png"
       },
       "portraits": {
         "courtesy_conductor": {
@@ -2834,6 +3804,26 @@
             "house_of_tomorrow/portrait_gallery": "art/portraits/house/portrait_gallery_conversation.png"
           },
           "view": "house_of_tomorrow/dining"
+        },
+        "park_keeper": {
+          "backgrounds": {
+            "security_park/keeper_hut": "art/scenes/security_park/keeper_hut_portrait_background.png"
+          },
+          "poses": {
+            "default": "art/portraits/security_park/park_keeper.png"
+          },
+          "background": "security_park/keeper_hut",
+          "pose": "default"
+        },
+        "park_representative": {
+          "backgrounds": {
+            "security_park/pavilion_stand": "art/scenes/security_park/pavilion_stand_portrait_background.png"
+          },
+          "poses": {
+            "default": "art/portraits/security_park/park_representative.png"
+          },
+          "background": "security_park/pavilion_stand",
+          "pose": "default"
         },
         "pavilion_attendant": {
           "backgrounds": {
@@ -3353,6 +4343,16 @@
             "path": "art/scenes/grand_bellevue/states/freight_lift_continuity_20261202_quiet.png",
             "at": [
               "chapter-04:hotel_freight_wc_misunderstanding"
+            ]
+          }
+        ],
+        "security_park/boathouse_restroom": [
+          {
+            "id": "collapse_aftermath",
+            "layer": "replace",
+            "path": "art/scenes/security_park/boathouse_restroom/states/collapse_aftermath.png",
+            "at": [
+              "chapter-05:ch5_boathouse_collapse_aftermath"
             ]
           }
         ]
@@ -12854,10 +13854,10 @@
             ],
             "choices": [
               {
-                "id": "restart_after_service_park_exit",
-                "kind": "system",
-                "text": "BEGIN AGAIN",
-                "restart": true
+                "id": "continue_to_chapter_05_hotel_service_park_exit",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "chapter": "chapter-05"
               }
             ],
             "end": true
@@ -13895,10 +14895,10 @@
             "text": "You leave the bridal corridor and cross the hotel lobby without stopping for another argument. Outside, a small public park lies across the courtyard. Trees, grass, and promising shrubs. You head toward it.\n\nEND CHAPTER 4.",
             "choices": [
               {
-                "id": "restart_after_bridal_corridor_park_exit",
-                "kind": "system",
-                "text": "BEGIN AGAIN",
-                "restart": true
+                "id": "continue_to_chapter_05_hotel_bridal_corridor_park_exit",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "chapter": "chapter-05"
               }
             ],
             "end": true
@@ -14394,10 +15394,10 @@
             ],
             "choices": [
               {
-                "id": "restart_after_bridal_lavatory_park_exit",
-                "kind": "system",
-                "text": "BEGIN AGAIN",
-                "restart": true
+                "id": "continue_to_chapter_05_hotel_bridal_lavatory_park_exit",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "chapter": "chapter-05"
               }
             ],
             "end": true
@@ -15109,6 +16109,8235 @@
                 "to": "hotel_service_park_exit"
               }
             ]
+          }
+        }
+      },
+      "chapter-05": {
+        "title": "Park Security (provisional title)",
+        "start": "ch5_park_edge",
+        "scene": "security_park/park_edge",
+        "nodes": {
+          "ch5_park_edge": {
+            "mode": "narrative",
+            "scene": "security_park/park_edge",
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch4_exit_route",
+                    "service_loading_dock"
+                  ]
+                },
+                "text": "The pedestrian side gate clanks shut behind you. Beyond the wall, the Grand Bellevue is still leaving in crates.\n\nYou cross the courtyard. Beyond the path, a cluster of trees and dense shrubs screens a quiet patch of grass.\n\nNo queue. No attendant. No one in sight.\n\nFor once, the obvious solution looks obvious."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch4_exit_route",
+                    "bridal_corridor_departure"
+                  ]
+                },
+                "text": "You leave the Grand Bellevue's lobby and its arguments behind you.\n\nYou cross the courtyard. Beyond the path, a cluster of trees and dense shrubs screens a quiet patch of grass.\n\nNo queue. No attendant. No one in sight.\n\nFor once, the obvious solution looks obvious."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch4_exit_route",
+                    "bridal_lavatory_departure"
+                  ]
+                },
+                "text": "Without the wedding gown, the walk out of the hotel is considerably easier.\n\nYou cross the courtyard. Beyond the path, a cluster of trees and dense shrubs screens a quiet patch of grass.\n\nNo queue. No attendant. No one in sight.\n\nFor once, the obvious solution looks obvious."
+              },
+              {
+                "text": "You cross the courtyard. Beyond the path, a cluster of trees and dense shrubs screens a quiet patch of grass.\n\nNo queue. No attendant. No one in sight.\n\nFor once, the obvious solution looks obvious."
+              }
+            ],
+            "choices": [
+              {
+                "id": "approach_shrubs",
+                "kind": "action",
+                "text": "APPROACH THE SECLUDED SHRUBS.",
+                "to": "ch5_open_shrub_discovery"
+              }
+            ]
+          },
+          "ch5_open_shrub_discovery": {
+            "mode": "narrative",
+            "scene": "security_park/secluded_shrubs",
+            "text": "You step off the path and move behind the shrubs.\n\nSeveral squirrels lie beneath the branches. One rests on its back, paws curled. Another has its head tucked beneath its tail. The fur along its side is singed.\n\nNone of them moves.\n\nPerhaps they're artificial. After everything you've seen today, even the squirrels might be entitled to a break.\n\nA thick black wire emerges from the base of the shrub nearest you. It runs openly across the grass and disappears around a bend in the path.",
+            "choices": [
+              {
+                "id": "follow_wire",
+                "kind": "action",
+                "text": "FOLLOW THE WIRE.",
+                "to": "ch5_open_wire_follow"
+              },
+              {
+                "id": "inspect_squirrels",
+                "kind": "action",
+                "text": "TAKE A CLOSER LOOK AT THE SQUIRRELS.",
+                "if": {
+                  "notFlag": "ch5_squirrels_inspected"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_squirrels_inspected": true
+                  }
+                },
+                "to": "ch5_open_squirrels"
+              },
+              {
+                "id": "urinate_shrub",
+                "kind": "action",
+                "text": "URINATE ON THE SHRUB.",
+                "to": "ch5_open_fatal_well_grounded"
+              }
+            ]
+          },
+          "ch5_open_squirrels": {
+            "mode": "narrative",
+            "scene": "security_park/secluded_shrubs",
+            "text": [
+              "You crouch without touching anything.\n\nThere is no visible breathing. No twitch of a nose. The singed fur looks unpleasantly convincing.\n\nYou look for a seam, a winding key, anything that would make this less troubling.\n\nNothing obvious presents itself.",
+              {
+                "say": "YOU'RE NOT REAL, ARE YOU?",
+                "who": "you"
+              },
+              "The squirrels offer no clarification."
+            ],
+            "choices": [
+              {
+                "id": "follow_wire",
+                "kind": "action",
+                "text": "FOLLOW THE WIRE.",
+                "to": "ch5_open_wire_follow"
+              },
+              {
+                "id": "urinate_shrub",
+                "kind": "action",
+                "text": "URINATE ON THE SHRUB.",
+                "to": "ch5_open_fatal_well_grounded"
+              }
+            ]
+          },
+          "ch5_open_fatal_well_grounded": {
+            "mode": "narrative",
+            "scene": "security_park/secluded_shrubs",
+            "text": "You turn toward the shrub.\n\nFor one brief moment, it seems you might finally get some relief.\n\nA sharp crack splits the air.\n\nEvery branch lights up.\n\nYou don't get another moment.",
+            "choices": [
+              {
+                "id": "restart_well_grounded",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "ch5_open_wire_follow": {
+            "mode": "narrative",
+            "scene": "security_park/pavilion_lawn",
+            "text": "You follow the wire around the bend.\n\nThe trees open onto a broad lawn. People sit on benches beneath bright exhibition banners. A small brick restroom stands beside a temporary display pavilion.\n\nAbove the pavilion, you recognize the emblem of the Exposition of Everything.\n\nOUTDOOR TECHNOLOGY DEMONSTRATIONS.\n\nBelow it, a second banner reads:\n\nFOR YOUR PROTECTION.\n\nThe wire continues toward the pavilion.",
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_pav_arrival"
+              }
+            ]
+          },
+          "ch5_pav_arrival": {
+            "mode": "narrative",
+            "scene": "security_park/pavilion_lawn",
+            "text": "The wire disappears beneath a display stand at the edge of the lawn. A cable runs out of the back of the stand, between packing cases.\n\nIn front of the display, a man in a green blazer is smiling at the benches, waiting for someone to be interested.\n\nShrubs stand at intervals across the grass between the pavilion and the brick restroom. Every so often, one of them turns.\n\nAn old man in a hat walks across the lawn to the brick restroom and goes inside.",
+            "choices": [
+              {
+                "id": "ask_route",
+                "kind": "spoken",
+                "text": "HOW DO I GET TO THE RESTROOM WITHOUT BEING ELECTROCUTED?",
+                "to": "ch5_pav_rep_footprints"
+              },
+              {
+                "id": "follow_old_man",
+                "kind": "action",
+                "text": "FOLLOW THE OLD MAN'S PATH.",
+                "to": "ch5_pav_hat_gesture"
+              },
+              {
+                "id": "follow_cable",
+                "kind": "action",
+                "text": "FOLLOW THE CABLE BEHIND THE STAND.",
+                "to": "ch5_pav_cabinet"
+              }
+            ]
+          },
+          "ch5_pav_hat_gesture": {
+            "mode": "narrative",
+            "scene": "security_park/pavilion_lawn",
+            "effects": [
+              {
+                "set": {
+                  "ch5_hat_paper_available": false
+                }
+              },
+              {
+                "if": {
+                  "has": "termination_notice"
+                },
+                "set": {
+                  "ch5_hat_paper_available": true
+                }
+              },
+              {
+                "if": {
+                  "has": "property_claim_ticket"
+                },
+                "set": {
+                  "ch5_hat_paper_available": true
+                }
+              },
+              {
+                "if": {
+                  "has": "lot_53_dispute_ticket"
+                },
+                "set": {
+                  "ch5_hat_paper_available": true
+                }
+              }
+            ],
+            "text": [
+              "You step onto the grass and follow the old man's route towards the restroom.\n\nHalfway across, the nearest shrub rotates towards you.\n\nIt chirps.",
+              "You stand very still.\n\nThe old man points at your head, lifts his hat and holds it above his hair.\n\nYou pat your bare head.\n\nHe repeats the gesture, more emphatically.\n\nApparently this park expects you to arrive with a hat."
+            ],
+            "choices": [
+              {
+                "id": "fold_hat",
+                "kind": "action",
+                "text": "FOLD A DOCUMENT INTO A PAPER HAT.",
+                "if": {
+                  "untried": "ch5_hat_memory",
+                  "flag": "ch5_hat_paper_available"
+                },
+                "to": "ch5_pav_hat_paper"
+              },
+              {
+                "id": "empty_hand",
+                "kind": "action",
+                "text": "RAISE YOUR EMPTY HAND AS IF YOU'RE HOLDING A HAT.",
+                "if": {
+                  "notFlag": "ch5_hat_empty_hand_tested"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_hat_empty_hand_tested": true
+                  }
+                },
+                "to": "ch5_pav_hat_empty_hand"
+              },
+              {
+                "id": "back_away",
+                "kind": "action",
+                "text": "BACK AWAY TOWARD THE PAVILION.",
+                "to": "ch5_pav_hat_retreat"
+              }
+            ]
+          },
+          "ch5_pav_hat_options": {
+            "mode": "narrative",
+            "scene": "security_park/pavilion_lawn",
+            "effects": [
+              {
+                "set": {
+                  "ch5_hat_paper_available": false
+                }
+              },
+              {
+                "if": {
+                  "has": "termination_notice"
+                },
+                "set": {
+                  "ch5_hat_paper_available": true
+                }
+              },
+              {
+                "if": {
+                  "has": "property_claim_ticket"
+                },
+                "set": {
+                  "ch5_hat_paper_available": true
+                }
+              },
+              {
+                "if": {
+                  "has": "lot_53_dispute_ticket"
+                },
+                "set": {
+                  "ch5_hat_paper_available": true
+                }
+              }
+            ],
+            "text": "The shrub is still watching you.\n\nAt the window, the old man waits, his own hat raised.",
+            "choices": [
+              {
+                "id": "fold_hat",
+                "kind": "action",
+                "text": "FOLD A DOCUMENT INTO A PAPER HAT.",
+                "if": {
+                  "untried": "ch5_hat_memory",
+                  "flag": "ch5_hat_paper_available"
+                },
+                "to": "ch5_pav_hat_paper"
+              },
+              {
+                "id": "empty_hand",
+                "kind": "action",
+                "text": "RAISE YOUR EMPTY HAND AS IF YOU'RE HOLDING A HAT.",
+                "if": {
+                  "notFlag": "ch5_hat_empty_hand_tested"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_hat_empty_hand_tested": true
+                  }
+                },
+                "to": "ch5_pav_hat_empty_hand"
+              },
+              {
+                "id": "back_away",
+                "kind": "action",
+                "text": "BACK AWAY TOWARD THE PAVILION.",
+                "to": "ch5_pav_hat_retreat"
+              }
+            ]
+          },
+          "ch5_pav_hat_paper": {
+            "mode": "narrative",
+            "scene": "security_park/pavilion_lawn",
+            "text": "You check your pockets for a sheet of paper big enough to fold.",
+            "choices": [
+              {
+                "id": "paper_termination_notice",
+                "kind": "action",
+                "text": "FOLD YOUR TERMINATION NOTICE.",
+                "if": {
+                  "has": "termination_notice"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_hat_paper": "termination_notice"
+                  }
+                },
+                "to": "ch5_pav_hat_fold"
+              },
+              {
+                "id": "paper_property_claim_ticket",
+                "kind": "action",
+                "text": "FOLD YOUR PROPERTY CLAIM TICKET.",
+                "if": {
+                  "has": "property_claim_ticket"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_hat_paper": "property_claim_ticket"
+                  }
+                },
+                "to": "ch5_pav_hat_fold"
+              },
+              {
+                "id": "paper_lot_53_dispute_ticket",
+                "kind": "action",
+                "text": "FOLD YOUR LOT 53 DISPUTE TICKET.",
+                "if": {
+                  "has": "lot_53_dispute_ticket"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_hat_paper": "lot_53_dispute_ticket"
+                  }
+                },
+                "to": "ch5_pav_hat_fold"
+              },
+              {
+                "id": "put_away",
+                "kind": "action",
+                "text": "PUT YOUR PAPERWORK AWAY.",
+                "to": "ch5_pav_hat_options"
+              }
+            ]
+          },
+          "ch5_pav_hat_fold": {
+            "mode": "narrative",
+            "scene": "security_park/pavilion_lawn",
+            "text": "You take out the paper.\n\nYou remember making these as a child.\n\nA fold down the middle. Two corners towards the centre.\n\nAfter that, your hands wait for instructions.\n\nAcross the grass, the shrub chirps.",
+            "choices": [
+              {
+                "id": "remember_fold",
+                "kind": "action",
+                "text": "TRY TO REMEMBER HOW TO FOLD A PAPER HAT.",
+                "check": {
+                  "id": "ch5_hat_memory",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "effects": {
+                    "set": {
+                      "ch5_hat_folded": true
+                    }
+                  },
+                  "to": "ch5_pav_hat_success"
+                },
+                "fail": {
+                  "effects": {
+                    "set": {
+                      "ch5_hat_paper": false
+                    }
+                  },
+                  "to": "ch5_pav_hat_fail"
+                }
+              },
+              {
+                "id": "different_paper",
+                "kind": "action",
+                "text": "USE A DIFFERENT DOCUMENT.",
+                "effects": {
+                  "set": {
+                    "ch5_hat_paper": false
+                  }
+                },
+                "to": "ch5_pav_hat_paper"
+              }
+            ]
+          },
+          "ch5_pav_hat_success": {
+            "mode": "narrative",
+            "scene": "security_park/pavilion_lawn",
+            "text": [
+              "Your fingers find the next fold.\n\nYou open the paper into a small, recognisable hat.\n\nOne line of printing remains visible along its side.",
+              {
+                "desc": "TERMINATION.",
+                "if": {
+                  "flagIs": [
+                    "ch5_hat_paper",
+                    "termination_notice"
+                  ]
+                }
+              },
+              {
+                "desc": "COLLECTION ON DEPARTURE.",
+                "if": {
+                  "flagIs": [
+                    "ch5_hat_paper",
+                    "property_claim_ticket"
+                  ]
+                }
+              },
+              {
+                "desc": "HOLD FOR INSPECTION.",
+                "if": {
+                  "flagIs": [
+                    "ch5_hat_paper",
+                    "lot_53_dispute_ticket"
+                  ]
+                }
+              },
+              "You raise it above your head.\n\nThe chirping stops.\n\nThe shrub turns away.\n\nAt the restroom window, the old man lifts his own hat in approval.\n\nYou cross the grass without lowering yours.\n\nAt the door, you try the handle.\n\nOCCUPIED.\n\nYou knock."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_restroom_door",
+                "effects": {
+                  "set": {
+                    "ch5_crossing_method": "hat"
+                  }
+                }
+              }
+            ]
+          },
+          "ch5_pav_hat_fail": {
+            "mode": "narrative",
+            "scene": "security_park/pavilion_lawn",
+            "text": [
+              "You fold one corner, then unfold it.\n\nThe other corner looks no more familiar.\n\nFor a moment, you think you have made a boat.\n\nYou have not.\n\nYou smooth the paper flat.",
+              {
+                "say": "I USED TO KNOW THIS.",
+                "who": "you"
+              },
+              "The old man gives an apologetic shrug from the window.\n\nYou put the document away."
+            ],
+            "choices": [
+              {
+                "id": "empty_hand",
+                "kind": "action",
+                "text": "RAISE YOUR EMPTY HAND AS IF YOU'RE HOLDING A HAT.",
+                "if": {
+                  "notFlag": "ch5_hat_empty_hand_tested"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_hat_empty_hand_tested": true
+                  }
+                },
+                "to": "ch5_pav_hat_empty_hand"
+              },
+              {
+                "id": "back_away",
+                "kind": "action",
+                "text": "BACK AWAY TOWARD THE PAVILION.",
+                "to": "ch5_pav_hat_retreat"
+              }
+            ]
+          },
+          "ch5_pav_hat_empty_hand": {
+            "mode": "narrative",
+            "scene": "security_park/pavilion_lawn",
+            "text": [
+              "You raise your hand above your head, carefully leaving space for an imaginary hat.\n\nThe chirping continues.\n\nYou give a small, hopeful wave.\n\nA narrow red light travels across your palm.\n\nSomewhere in the shrub, something clicks.\n\nYou lower your hand and step back onto the path.",
+              {
+                "say": "RIGHT. ACTUAL HAT.",
+                "who": "you"
+              }
+            ],
+            "choices": [
+              {
+                "id": "fold_hat",
+                "kind": "action",
+                "text": "FOLD A DOCUMENT INTO A PAPER HAT.",
+                "if": {
+                  "untried": "ch5_hat_memory"
+                },
+                "to": "ch5_pav_hat_paper"
+              },
+              {
+                "id": "back_away",
+                "kind": "action",
+                "text": "BACK AWAY TOWARD THE PAVILION.",
+                "to": "ch5_pav_hat_retreat"
+              }
+            ]
+          },
+          "ch5_pav_hat_retreat": {
+            "mode": "narrative",
+            "scene": "security_park/pavilion_lawn",
+            "text": [
+              "You retrace your steps toward the pavilion. The chirping stops when your shoes reach the path.",
+              {
+                "say": "Enjoying the demonstration?",
+                "who": "park_representative"
+              },
+              {
+                "say": "NOT THAT PART.",
+                "who": "you"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ask_route",
+                "kind": "spoken",
+                "text": "HOW DO I GET TO THE RESTROOM WITHOUT BEING ELECTROCUTED?",
+                "to": "ch5_pav_rep_footprints"
+              },
+              {
+                "id": "follow_cable",
+                "kind": "action",
+                "text": "FOLLOW THE CABLE BEHIND THE STAND.",
+                "to": "ch5_pav_cabinet"
+              }
+            ]
+          },
+          "ch5_pav_rep_footprints": {
+            "mode": "dialogue",
+            "scene": "security_park/pavilion_stand",
+            "speaker": "park_representative",
+            "effects": {
+              "set": {
+                "ch5_rep_route_asked": true
+              }
+            },
+            "text": [
+              {
+                "desc": "You follow him back to the front of the display.",
+                "if": {
+                  "flag": "ch5_sabotage_caught"
+                }
+              },
+              {
+                "say": "HOW DO I GET TO THE RESTROOM WITHOUT BEING ELECTROCUTED?",
+                "who": "you"
+              },
+              "Electrocuted?",
+              {
+                "say": "THERE ARE DEAD SQUIRRELS UNDER THE SHRUBS BACK THERE.",
+                "who": "you"
+              },
+              "Then I'd recommend the designated pedestrian route.",
+              {
+                "desc": "He points across the lawn. A line of white painted footprints leads from the path towards the restroom. Halfway there, they disappear under a neat new hedge."
+              },
+              {
+                "desc": "You look from the footprints to the hedge."
+              },
+              {
+                "say": "THEN MOVE THE HEDGE.",
+                "who": "you"
+              },
+              "It's part of the security installation.",
+              {
+                "say": "THEN MOVE THE FOOTPRINTS.",
+                "who": "you"
+              },
+              "Those belong to the council.",
+              {
+                "desc": "He brushes a leaf off his sleeve."
+              },
+              "We provide the equipment. They provide the public."
+            ],
+            "choices": [
+              {
+                "id": "show_me",
+                "kind": "spoken",
+                "text": "THEN SHOW ME HOW TO GET THROUGH.",
+                "to": "ch5_pav_rep_escort_demo"
+              },
+              {
+                "id": "switch_off",
+                "kind": "spoken",
+                "text": "SWITCH IT OFF UNTIL I'M INSIDE.",
+                "if": {
+                  "notFlag": "ch5_rep_shutdown_refused"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_rep_shutdown_refused": true
+                  }
+                },
+                "to": "ch5_pav_rep_refusal"
+              },
+              {
+                "id": "distract",
+                "kind": "action",
+                "text": "HAVE HIM DISTRACT THE SHRUBS WHILE YOU CROSS.",
+                "to": "ch5_pav_rep_distraction"
+              },
+              {
+                "id": "show_badge",
+                "kind": "action",
+                "text": "SHOW YOUR TEMPORARY EXAMINER BADGE AND REQUEST A SAFETY INSPECTION.",
+                "if": {
+                  "has": "expo_examiner_badge"
+                },
+                "to": "ch5_pav_rep_badge"
+              },
+              {
+                "id": "go_cabinet",
+                "kind": "action",
+                "text": "GO BEHIND THE STAND AND FOLLOW THE CABLE.",
+                "if": {
+                  "notFlag": "ch5_cabinet_locked"
+                },
+                "to": "ch5_pav_cabinet"
+              }
+            ],
+            "show": {
+              "expo_examiner_badge": {
+                "kind": "action",
+                "to": "ch5_pav_rep_badge"
+              }
+            }
+          },
+          "ch5_pav_rep_hub": {
+            "mode": "dialogue",
+            "scene": "security_park/pavilion_stand",
+            "speaker": "park_representative",
+            "text": [
+              {
+                "desc": "The representative is back at the front of his display, smiling at the benches."
+              },
+              "Any other questions about the installation?"
+            ],
+            "choices": [
+              {
+                "id": "show_me",
+                "kind": "spoken",
+                "text": "THEN SHOW ME HOW TO GET THROUGH.",
+                "to": "ch5_pav_rep_escort_demo"
+              },
+              {
+                "id": "switch_off",
+                "kind": "spoken",
+                "text": "SWITCH IT OFF UNTIL I'M INSIDE.",
+                "if": {
+                  "notFlag": "ch5_rep_shutdown_refused"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_rep_shutdown_refused": true
+                  }
+                },
+                "to": "ch5_pav_rep_refusal"
+              },
+              {
+                "id": "distract",
+                "kind": "action",
+                "text": "HAVE HIM DISTRACT THE SHRUBS WHILE YOU CROSS.",
+                "to": "ch5_pav_rep_distraction"
+              },
+              {
+                "id": "show_badge",
+                "kind": "action",
+                "text": "SHOW YOUR TEMPORARY EXAMINER BADGE AND REQUEST A SAFETY INSPECTION.",
+                "if": {
+                  "has": "expo_examiner_badge"
+                },
+                "to": "ch5_pav_rep_badge"
+              },
+              {
+                "id": "go_cabinet",
+                "kind": "action",
+                "text": "GO BEHIND THE STAND AND FOLLOW THE CABLE.",
+                "if": {
+                  "notFlag": "ch5_cabinet_locked"
+                },
+                "to": "ch5_pav_cabinet"
+              }
+            ],
+            "show": {
+              "expo_examiner_badge": {
+                "kind": "action",
+                "to": "ch5_pav_rep_badge"
+              }
+            }
+          },
+          "ch5_pav_rep_refusal": {
+            "mode": "dialogue",
+            "scene": "security_park/pavilion_stand",
+            "speaker": "park_representative",
+            "text": [
+              "Switch it off? Why? Everything is operating normally.",
+              {
+                "say": "WHAT ABOUT THE SQUIRRELS?",
+                "who": "you"
+              },
+              "Animals aren't supposed to be in there.",
+              {
+                "desc": "He seems to consider the matter closed."
+              }
+            ],
+            "choices": [
+              {
+                "id": "show_me",
+                "kind": "spoken",
+                "text": "THEN SHOW ME HOW TO GET THROUGH.",
+                "to": "ch5_pav_rep_escort_demo"
+              },
+              {
+                "id": "distract",
+                "kind": "action",
+                "text": "HAVE HIM DISTRACT THE SHRUBS WHILE YOU CROSS.",
+                "to": "ch5_pav_rep_distraction"
+              },
+              {
+                "id": "show_badge",
+                "kind": "action",
+                "text": "SHOW YOUR TEMPORARY EXAMINER BADGE AND REQUEST A SAFETY INSPECTION.",
+                "if": {
+                  "has": "expo_examiner_badge"
+                },
+                "to": "ch5_pav_rep_badge"
+              },
+              {
+                "id": "go_cabinet",
+                "kind": "action",
+                "text": "GO BEHIND THE STAND AND FOLLOW THE CABLE.",
+                "if": {
+                  "notFlag": "ch5_cabinet_locked"
+                },
+                "to": "ch5_pav_cabinet"
+              }
+            ],
+            "show": {
+              "expo_examiner_badge": {
+                "kind": "action",
+                "to": "ch5_pav_rep_badge"
+              }
+            }
+          },
+          "ch5_pav_rep_escort_demo": {
+            "mode": "narrative",
+            "scene": "security_park/pavilion_lawn",
+            "text": [
+              {
+                "say": "Certainly.",
+                "who": "park_representative"
+              },
+              "He walks to the edge of the lawn.\n\nA shrub turns towards him.\n\nHe waits.\n\nThere are three dry clicks from inside the foliage.\n\nThe shrub turns away.\n\nHe crosses to the next white footprint and stops.",
+              {
+                "say": "You see? Perfectly straightforward.",
+                "who": "park_representative"
+              },
+              "Another shrub begins turning.\n\nHe waits for the same three clicks, takes two quick steps and reaches the path outside the restroom.\n\nHe calls back.",
+              {
+                "say": "Just repeat what I did.",
+                "who": "park_representative"
+              },
+              {
+                "say": "COULDN'T YOU PUT THAT ON A SIGN?",
+                "who": "you"
+              },
+              {
+                "say": "We're demonstrating unobtrusive security.",
+                "who": "park_representative"
+              }
+            ],
+            "choices": [
+              {
+                "id": "follow_timing",
+                "kind": "action",
+                "text": "FOLLOW HIS TIMING ACROSS THE LAWN.",
+                "check": {
+                  "id": "ch5_rep_timing",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "to": "ch5_pav_rep_timing_success"
+                },
+                "fail": {
+                  "to": "ch5_pav_rep_timing_fail"
+                }
+              },
+              {
+                "id": "follow_timing_clicker",
+                "kind": "action",
+                "text": "TIME THE SWEEP WITH YOUR APPLAUSE TIMING CLICKER.",
+                "if": {
+                  "has": "timing_clicker"
+                },
+                "check": {
+                  "id": "ch5_rep_timing_clicker",
+                  "sides": 6,
+                  "need": 4,
+                  "mods": [
+                    {
+                      "add": 1
+                    }
+                  ]
+                },
+                "pass": {
+                  "to": "ch5_pav_rep_timing_success"
+                },
+                "fail": {
+                  "to": "ch5_pav_rep_timing_fail"
+                }
+              },
+              {
+                "id": "decline_cabinet",
+                "kind": "action",
+                "text": "GO BEHIND THE DISPLAY TO THE CABINET INSTEAD.",
+                "if": {
+                  "notFlag": "ch5_cabinet_locked"
+                },
+                "to": "ch5_pav_cabinet"
+              }
+            ]
+          },
+          "ch5_pav_rep_timing_success": {
+            "mode": "narrative",
+            "scene": "security_park/pavilion_lawn",
+            "text": [
+              {
+                "desc": "You thumb the six-second dial and match the next sweep to its rhythm.",
+                "if": {
+                  "passed": "ch5_rep_timing_clicker"
+                }
+              },
+              "You step onto the first white footprint.\n\nA shrub turns towards you.\n\nThree dry clicks.\n\nIt turns away.\n\nYou cross to the next footprint, wait for the next three clicks, take two quick steps and reach the path outside the restroom.\n\nYou try the handle.\n\nLocked.\n\nOCCUPIED.\n\nYou knock."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_restroom_door",
+                "effects": {
+                  "set": {
+                    "ch5_crossing_method": "escort_timing"
+                  }
+                }
+              }
+            ]
+          },
+          "ch5_pav_rep_timing_fail": {
+            "mode": "narrative",
+            "scene": "security_park/keeper_pond",
+            "text": [
+              {
+                "desc": "You thumb the six-second dial and match the next sweep to its rhythm.",
+                "if": {
+                  "failed": "ch5_rep_timing_clicker"
+                }
+              },
+              "You step onto the first white footprint and wait for the three clicks.\n\nSomething else on the lawn does not wait.",
+              "One of the ornamental ducks swivels toward you.\n\nIts beak opens.",
+              {
+                "say": "PLEASE RETURN TO THE DESIGNATED FOOTPATH.",
+                "who": "park_recording"
+              },
+              {
+                "say": "I'M ON THE—",
+                "who": "you"
+              },
+              "A jet of water hits you squarely in the chest.\n\nYou stumble backwards, lose your footing and land in the shallow edge of the pond.\n\nThe duck closes its beak.",
+              {
+                "say": "FOOTPATH CLEARED.",
+                "who": "park_recording"
+              },
+              "You sit up among the reeds. Water runs from your sleeves.\n\nOn the far bank, a man in muddy overalls watches from outside a maintenance hut.",
+              {
+                "say": "Stay where you are. I'll fetch the board.",
+                "who": "park_keeper"
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_pond_keeper",
+                "effects": {
+                  "set": {
+                    "ch5_pond_drenched": true,
+                    "ch5_security_detected_crossing": true,
+                    "ch5_crossing_method": "pond_diversion",
+                    "ch5_pond_origin": "escort_timing"
+                  }
+                }
+              }
+            ]
+          },
+          "ch5_pav_rep_distraction": {
+            "mode": "narrative",
+            "scene": "security_park/pavilion_lawn",
+            "text": [
+              {
+                "say": "CAN YOU KEEP THEM LOOKING AT SOMETHING ELSE?",
+                "who": "you"
+              },
+              {
+                "say": "Certainly. Motion tracking is one of our strongest features.",
+                "who": "park_representative"
+              },
+              "He removes his green blazer and steps onto the grass.\n\nHe waves it above his head.\n\nBoth nearby shrubs turn towards him.",
+              {
+                "say": "Notice the smooth, natural movement!",
+                "who": "park_representative"
+              },
+              "He moves sideways.\n\nThe nearest ornamental duck turns too.\n\nYou cross behind the display while the cameras follow the jacket.\n\nYou reach the restroom path.\n\nBehind you, a sharp hiss interrupts the presentation.\n\nA jet of water knocks the blazer from his hands.",
+              {
+                "say": "Excellent range.",
+                "who": "park_representative"
+              },
+              "You keep going.\n\nYou try the restroom handle.\n\nLocked.\n\nOCCUPIED.\n\nYou knock."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_restroom_door",
+                "effects": {
+                  "set": {
+                    "ch5_crossing_method": "representative_distraction",
+                    "ch5_representative_splashed": true
+                  }
+                }
+              }
+            ]
+          },
+          "ch5_pav_rep_badge": {
+            "mode": "dialogue",
+            "scene": "security_park/pavilion_stand",
+            "speaker": "park_representative",
+            "text": [
+              {
+                "desc": "You show the badge."
+              },
+              {
+                "desc": "The representative straightens his blazer."
+              },
+              "Ah. An examiner.",
+              {
+                "say": "I NEED TO EXAMINE THE STAFF FACILITIES.",
+                "who": "you"
+              },
+              {
+                "desc": "He unhooks a short rope beside the stand."
+              },
+              "Technical access is behind the displays.",
+              {
+                "say": "DOES THAT AVOID THE SHRUBS?",
+                "who": "you"
+              },
+              "Of course. We need to get the equipment in somehow.",
+              {
+                "desc": "He points down an ordinary park path running behind the stands."
+              },
+              "Please mind the packing cases."
+            ],
+            "choices": [
+              {
+                "id": "take_technical_path",
+                "kind": "action",
+                "text": "TAKE THE PATH BEHIND THE STANDS.",
+                "to": "ch5_dog_yard",
+                "effects": {
+                  "set": {
+                    "ch5_examiner_technical_access": true,
+                    "ch5_dog_yard_via": "badge_access"
+                  }
+                }
+              }
+            ]
+          },
+          "ch5_pav_cabinet": {
+            "mode": "narrative",
+            "scene": "security_park/control_cabinet",
+            "text": [
+              {
+                "if": {
+                  "flag": "ch5_cleaning_instructions_read"
+                },
+                "text": "The cabinet stands open on its brick. PERIMETER. PEDESTRIAN AREAS. PUBLIC CONVENIENCES. The thick cable to the shrubs. The thinner one to the restroom. The red guard and its note: DO NOT USE THIS ONE AGAIN.\n\nOn the other side of the display, the representative is still talking."
+              },
+              {
+                "text": "You follow the cable behind the stand.\n\nIt runs between packing cases to a grey metal cabinet. Someone has propped its door open with a brick.\n\nInside, three switches are labelled PERIMETER, PEDESTRIAN AREAS and PUBLIC CONVENIENCES. A thick black cable leaves the cabinet towards the shrubs. A thinner one runs off towards the brick restroom.\n\nA fourth switch sits under a red guard marked DEMONSTRATION. A note is taped to the guard:\n\nDO NOT USE THIS ONE AGAIN.\n\nOn the other side of the display, the representative is still talking."
+              }
+            ],
+            "choices": [
+              {
+                "id": "examine_conveniences",
+                "kind": "action",
+                "text": "EXAMINE THE PUBLIC CONVENIENCES CONTROL.",
+                "if": {
+                  "notFlag": "ch5_cleaning_instructions_read"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_cleaning_instructions_read": true
+                  }
+                },
+                "to": "ch5_pav_cabinet_cleaning"
+              },
+              {
+                "id": "disconnect_cable",
+                "kind": "action",
+                "text": "TRY TO DISCONNECT THE CABLE RUNNING TO THE SHRUBS.",
+                "check": {
+                  "id": "ch5_shrub_cable",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "effects": {
+                    "set": {
+                      "ch5_shrub_cable_disconnected": true
+                    }
+                  },
+                  "to": "ch5_pav_cable_success"
+                },
+                "fail": {
+                  "effects": {
+                    "set": {
+                      "ch5_sabotage_caught": true,
+                      "ch5_cabinet_locked": true
+                    }
+                  },
+                  "to": "ch5_pav_cable_fail"
+                }
+              },
+              {
+                "id": "activate_demo",
+                "kind": "action",
+                "text": "LIFT THE RED GUARD AND ACTIVATE DEMONSTRATION.",
+                "effects": {
+                  "set": {
+                    "ch5_security_exposed": true,
+                    "ch5_demonstration_mode": true
+                  }
+                },
+                "to": "ch5_pav_demo_mode"
+              },
+              {
+                "id": "leave_to_rep_first",
+                "kind": "action",
+                "text": "LEAVE THE CABINET AND APPROACH THE REPRESENTATIVE.",
+                "if": {
+                  "notFlag": "ch5_rep_route_asked"
+                },
+                "to": "ch5_pav_rep_footprints"
+              },
+              {
+                "id": "leave_to_rep_again",
+                "kind": "action",
+                "text": "LEAVE THE CABINET AND APPROACH THE REPRESENTATIVE.",
+                "if": {
+                  "flag": "ch5_rep_route_asked"
+                },
+                "to": "ch5_pav_rep_hub"
+              }
+            ]
+          },
+          "ch5_pav_cabinet_cleaning": {
+            "mode": "narrative",
+            "scene": "security_park/control_cabinet",
+            "text": [
+              "The switch sits beside a little diagram of the brick restroom.\n\nAUTOMATIC HYGIENE CYCLE.\n\n1. VACATE BUILDING.\n2. SECURE DOOR.\n3. WASH INTERIOR.\n4. DRY THOROUGHLY.\n\nBeneath it, smaller lettering reads: CHECK FOR OCCUPANTS BEFORE MANUAL START.\n\nA gauge is marked CLEANING PRESSURE. Its needle rests well inside a red band.",
+              {
+                "say": "THAT SEEMS EXCESSIVE.",
+                "who": "you"
+              },
+              {
+                "say": "It's designed for heavy public use.",
+                "who": "park_representative"
+              },
+              "You look toward the restroom. The old man's hat is still visible through the little window.\n\nYou leave the cleaning switch alone for the moment."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_pav_cabinet"
+              }
+            ]
+          },
+          "ch5_pav_cable_success": {
+            "mode": "narrative",
+            "scene": "security_park/pavilion_lawn",
+            "text": [
+              "You crouch beside the cabinet and grip the thick cable's plug.\n\nIt resists.\n\nBeyond the display, the representative continues explaining how little maintenance the installation requires.\n\nYou brace one foot against the cabinet.",
+              "The plug comes free.\n\nAcross the lawn, two shrubs stop turning. Their leaves settle with a faint metallic rattle.\n\nYou straighten up and walk past them.\n\nNothing chirps.\n\nNothing follows you.\n\nYou keep walking.\n\nYou reach the brick restroom and try the handle.\n\nLocked.\n\nOCCUPIED.\n\nYou knock."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_restroom_door",
+                "effects": {
+                  "set": {
+                    "ch5_crossing_method": "cable"
+                  }
+                }
+              }
+            ]
+          },
+          "ch5_pav_cable_fail": {
+            "mode": "narrative",
+            "scene": "security_park/control_cabinet",
+            "text": [
+              "You crouch beside the cabinet and grip the thick cable's plug.\n\nIt resists.\n\nBeyond the display, the representative continues explaining how little maintenance the installation requires.\n\nYou brace one foot against the cabinet.",
+              "The plug shifts.\n\nA shadow falls across the cabinet.",
+              {
+                "say": "That connection isn't part of the interactive display.",
+                "who": "park_representative"
+              },
+              "You look up.",
+              {
+                "say": "IT'S THE ONLY PART I WANTED TO INTERACT WITH.",
+                "who": "you"
+              },
+              "He closes the cabinet and turns a key in its lock.",
+              {
+                "say": "Please enjoy the demonstration from the front.",
+                "who": "park_representative"
+              }
+            ],
+            "choices": [
+              {
+                "id": "to_front_first",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "if": {
+                  "notFlag": "ch5_rep_route_asked"
+                },
+                "to": "ch5_pav_rep_footprints"
+              },
+              {
+                "id": "to_front_again",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "if": {
+                  "flag": "ch5_rep_route_asked"
+                },
+                "to": "ch5_pav_rep_hub"
+              }
+            ]
+          },
+          "ch5_pav_demo_mode": {
+            "mode": "narrative",
+            "scene": "security_park/pavilion_lawn",
+            "text": [
+              "You lift the red guard and press the switch.\n\nA bright chime rings across the lawn.",
+              {
+                "say": "DEMONSTRATION MODE.",
+                "who": "park_recording"
+              },
+              "The shrubs unfold.\n\nPlastic leaves separate. Metal arms rise between them. A rose bush extends a spotlight. The crown of a small tree opens around a rotating camera.\n\nTwo ornamental ducks beside the pond lift on telescopic stalks.\n\nEvery concealed device presents itself to the public.\n\nFor a moment, nobody speaks.",
+              {
+                "say": "That one's been looking into my lunch.",
+                "who": "park_visitor"
+              },
+              {
+                "say": "A useful illustration of our comprehensive coverage!",
+                "who": "park_representative"
+              },
+              "A woman folds her sandwich wrapper. The camera follows her hands.\n\nShe stops.\n\nHe lowers his voice.",
+              {
+                "say": "Who pressed that?",
+                "who": "park_representative"
+              },
+              "The nearest shrub's rotating camera covers the stretch of grass between you and the restroom."
+            ],
+            "choices": [
+              {
+                "id": "commotion",
+                "kind": "action",
+                "text": "USE THE COMMOTION TO APPROACH THE RESTROOM.",
+                "check": {
+                  "id": "ch5_commotion_crossing",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "to": "ch5_pav_commotion_success"
+                },
+                "fail": {
+                  "to": "ch5_pav_commotion_fail"
+                }
+              },
+              {
+                "id": "stapler_jam",
+                "kind": "action",
+                "text": "WEDGE YOUR RED STAPLER INTO THE SHRUB'S EXPOSED ROTATING JOINT.",
+                "if": {
+                  "has": "red_stapler"
+                },
+                "effects": {
+                  "take": [
+                    "red_stapler"
+                  ],
+                  "set": {
+                    "ch5_shrub_joint_jammed": true
+                  }
+                },
+                "to": "ch5_pav_stapler_jam"
+              }
+            ]
+          },
+          "ch5_pav_commotion_success": {
+            "mode": "narrative",
+            "scene": "security_park/pavilion_lawn",
+            "text": [
+              "You step away from the cabinet.\n\nThe representative has gathered several visitors around the unfolded rose bush. He is explaining why a public park needs that many lenses.\n\nBeyond him, the path to the restroom is clear.\n\nYou move.",
+              "You pass behind the little crowd.\n\nThe representative raises his voice. Everyone turns toward him.\n\nYou keep walking.\n\nAt the restroom door, you try the handle.\n\nLocked.\n\nOCCUPIED.\n\nYou knock."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_restroom_door",
+                "effects": {
+                  "set": {
+                    "ch5_crossing_method": "commotion"
+                  }
+                }
+              }
+            ]
+          },
+          "ch5_pav_commotion_fail": {
+            "mode": "narrative",
+            "scene": "security_park/keeper_pond",
+            "text": [
+              "You step away from the cabinet.\n\nThe representative has gathered several visitors around the unfolded rose bush. He is explaining why a public park needs that many lenses.\n\nBeyond him, the path to the restroom is clear.\n\nYou move.",
+              "One of the ornamental ducks swivels toward you.\n\nIts beak opens.",
+              {
+                "say": "PLEASE RETURN TO THE DESIGNATED FOOTPATH.",
+                "who": "park_recording"
+              },
+              {
+                "say": "I'M ON THE—",
+                "who": "you"
+              },
+              "A jet of water hits you squarely in the chest.\n\nYou stumble backwards, lose your footing and land in the shallow edge of the pond.\n\nThe duck closes its beak.",
+              {
+                "say": "FOOTPATH CLEARED.",
+                "who": "park_recording"
+              },
+              "You sit up among the reeds. Water runs from your sleeves.\n\nOn the far bank, a man in muddy overalls watches from outside a maintenance hut.",
+              {
+                "say": "Stay where you are. I'll fetch the board.",
+                "who": "park_keeper"
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_pond_keeper",
+                "effects": {
+                  "set": {
+                    "ch5_pond_drenched": true,
+                    "ch5_security_detected_crossing": true,
+                    "ch5_crossing_method": "pond_diversion",
+                    "ch5_pond_origin": "commotion"
+                  }
+                }
+              }
+            ]
+          },
+          "ch5_pav_stapler_jam": {
+            "mode": "narrative",
+            "scene": "security_park/pavilion_lawn",
+            "text": [
+              "You wait until the nearest shrub turns away from the restroom path.\n\nWith its leaves folded back, the rotating joint is easy to reach.\n\nYou push the red stapler between the moving collar and its housing.\n\nThe motor strains.\n\nThe stapler gives a small metallic groan.\n\nThen the collar stops.\n\nThe camera remains pointed across an empty patch of grass.\n\nA little speaker announces: AREA CLEAR.\n\nYou try to pull the stapler out.\n\nIt doesn't move.\n\nFor the first time today, it has a permanent position.\n\nYou leave it there and cross behind the immobilised camera.\n\nAREA CLEAR, it repeats.\n\nAt the restroom door, you try the handle.\n\nLocked.\n\nOCCUPIED.\n\nYou knock."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_restroom_door",
+                "effects": {
+                  "set": {
+                    "ch5_crossing_method": "stapler"
+                  }
+                }
+              }
+            ]
+          },
+          "ch5_restroom_door": {
+            "mode": "narrative",
+            "scene": "security_park/brick_restroom_front",
+            "effects": {
+              "set": {
+                "ch5_restroom_door_reached": true,
+                "ch5_restroom_cleaning_active": true
+              }
+            },
+            "text": [
+              {
+                "if": {
+                  "flag": "ch5_cleaning_instructions_read"
+                },
+                "text": [
+                  {
+                    "say": "ONE MOMENT.",
+                    "who": "park_old_man"
+                  },
+                  "You wait.\n\nA toilet flushes.\n\nYou straighten up.\n\nThe door opens. The old man emerges, still adjusting his hat.",
+                  {
+                    "say": "FINALLY.",
+                    "who": "you"
+                  },
+                  {
+                    "say": "Lovely facilities. Much better than the old ones.",
+                    "who": "park_old_man"
+                  },
+                  {
+                    "say": "GOOD.",
+                    "who": "you"
+                  },
+                  {
+                    "say": "You could go straight into those.",
+                    "who": "park_old_man"
+                  },
+                  "He steps past you.\n\nBefore you reach the doorway, a yellow lamp lights.",
+                  {
+                    "say": "AUTOMATIC HYGIENE CYCLE.",
+                    "who": "park_recording"
+                  },
+                  "A metal shutter begins descending across the entrance.",
+                  {
+                    "say": "THERE'S NOBODY IN THERE!",
+                    "who": "you"
+                  },
+                  {
+                    "say": "CORRECT.",
+                    "who": "park_recording"
+                  },
+                  "Water hisses somewhere inside.",
+                  "You remember the cabinet's instruction plate: SECURE DOOR. WASH INTERIOR. DRY THOROUGHLY."
+                ]
+              },
+              {
+                "text": [
+                  {
+                    "say": "ONE MOMENT.",
+                    "who": "park_old_man"
+                  },
+                  "You wait.\n\nA toilet flushes.\n\nYou straighten up.\n\nThe door opens. The old man emerges, still adjusting his hat.",
+                  {
+                    "say": "FINALLY.",
+                    "who": "you"
+                  },
+                  {
+                    "say": "Lovely facilities. Much better than the old ones.",
+                    "who": "park_old_man"
+                  },
+                  {
+                    "say": "GOOD.",
+                    "who": "you"
+                  },
+                  {
+                    "say": "You could go straight into those.",
+                    "who": "park_old_man"
+                  },
+                  "He steps past you.\n\nBefore you reach the doorway, a yellow lamp lights.",
+                  {
+                    "say": "AUTOMATIC HYGIENE CYCLE.",
+                    "who": "park_recording"
+                  },
+                  "A metal shutter begins descending across the entrance.",
+                  {
+                    "say": "THERE'S NOBODY IN THERE!",
+                    "who": "you"
+                  },
+                  {
+                    "say": "CORRECT.",
+                    "who": "park_recording"
+                  },
+                  "Water hisses somewhere inside."
+                ]
+              }
+            ],
+            "choices": [
+              {
+                "id": "wait_cycle",
+                "kind": "action",
+                "text": "WAIT FOR THE CLEANING CYCLE TO FINISH.",
+                "to": "ch5_rest_wait"
+              },
+              {
+                "id": "slip_shutter",
+                "kind": "action",
+                "text": "SLIP UNDER THE SHUTTER BEFORE IT CLOSES.",
+                "to": "ch5_rest_fatal_squeaky_clean"
+              },
+              {
+                "id": "service_entrance",
+                "kind": "action",
+                "text": "LOOK FOR A SERVICE ENTRANCE AROUND THE BUILDING.",
+                "to": "ch5_rest_rear_service"
+              }
+            ]
+          },
+          "ch5_rest_fatal_squeaky_clean": {
+            "mode": "narrative",
+            "scene": "security_park/brick_restroom_interior",
+            "effects": {
+              "set": {
+                "ch5_restroom_shutter_slip_fatal": true
+              }
+            },
+            "text": [
+              "You duck beneath the descending shutter.\n\nIt closes behind you.\n\nFor a moment, you have the restroom entirely to yourself.\n\nThen the wash nozzles unfold.",
+              {
+                "say": "WAIT—",
+                "who": "you"
+              },
+              {
+                "say": "INTERIOR WASH COMMENCING.",
+                "who": "park_recording"
+              },
+              "The first jet knocks you off your feet.\n\nThe others leave you nowhere to fall.\n\nThe cleaning cycle continues."
+            ],
+            "choices": [
+              {
+                "id": "restart_squeaky_clean",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "ch5_rest_wait": {
+            "mode": "narrative",
+            "scene": "security_park/brick_restroom_front",
+            "effects": {
+              "set": {
+                "ch5_cleaning_leaf_restart_seen": true
+              }
+            },
+            "text": [
+              "You wait.\n\nWater roars behind the shutter. Then comes a blast of hot air.\n\nLeaves skitter across the path.\n\nThe yellow lamp turns green.",
+              {
+                "say": "HYGIENE CYCLE COMPLETE.",
+                "who": "park_recording"
+              },
+              "The shutter rises.\n\nOne dry leaf blows through the doorway.\n\nA small lens above the entrance swivels toward it.",
+              {
+                "say": "FOREIGN MATERIAL DETECTED.",
+                "who": "park_recording"
+              },
+              "The yellow lamp lights again.\n\nThe shutter drops.\n\nYou stare at the leaf, briefly visible beneath the descending metal.",
+              {
+                "say": "IT'S A PARK.",
+                "who": "you"
+              },
+              "The wash begins again."
+            ],
+            "choices": [
+              {
+                "id": "catch_leaf",
+                "kind": "action",
+                "text": "CATCH THE NEXT LEAF BEFORE IT BLOWS INSIDE.",
+                "to": "ch5_rest_catch_leaf"
+              },
+              {
+                "id": "examine_lens",
+                "kind": "action",
+                "text": "EXAMINE THE LENS ABOVE THE DOOR.",
+                "to": "ch5_rest_lens"
+              },
+              {
+                "id": "service_entrance",
+                "kind": "action",
+                "text": "LOOK FOR A SERVICE ENTRANCE AROUND THE BUILDING.",
+                "to": "ch5_rest_rear_service"
+              }
+            ]
+          },
+          "ch5_rest_catch_leaf": {
+            "mode": "narrative",
+            "scene": "security_park/brick_restroom_front",
+            "effects": {
+              "set": {
+                "ch5_cleanliness_rejects_hand": true,
+                "ch5_leaf_in_hand": true
+              }
+            },
+            "text": [
+              "You wait outside the shutter's path.\n\nThe dryer roars.\n\nThe yellow light turns green.\n\nAs the shutter rises, another leaf skitters towards the opening.\n\nYou catch it.",
+              {
+                "say": "THERE.",
+                "who": "you"
+              },
+              "The little camera swivels towards your hand.",
+              {
+                "say": "FOREIGN MATERIAL DETECTED.",
+                "who": "park_recording"
+              },
+              {
+                "say": "I CAUGHT IT.",
+                "who": "you"
+              },
+              {
+                "say": "CORRECT.",
+                "who": "park_recording"
+              },
+              "The shutter drops.\n\nYou step back, still holding the leaf."
+            ],
+            "choices": [
+              {
+                "id": "examine_lens",
+                "kind": "action",
+                "text": "EXAMINE THE LENS ABOVE THE DOOR.",
+                "to": "ch5_rest_lens"
+              },
+              {
+                "id": "service",
+                "kind": "action",
+                "text": "LOOK FOR A SERVICE ENTRANCE AROUND THE BUILDING.",
+                "if": {
+                  "notFlag": "ch5_keeper_met"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_leaf_in_hand": false
+                  }
+                },
+                "to": "ch5_rest_rear_service"
+              },
+              {
+                "id": "service_keeper_again",
+                "kind": "action",
+                "text": "GO BACK ROUND TO THE KEEPER'S HUT.",
+                "if": {
+                  "flag": "ch5_keeper_met"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_leaf_in_hand": false
+                  }
+                },
+                "to": "ch5_keep_return"
+              }
+            ]
+          },
+          "ch5_rest_lens": {
+            "mode": "narrative",
+            "scene": "security_park/brick_restroom_front",
+            "text": [
+              {
+                "if": {
+                  "flag": "ch5_sensor_service_failover_known"
+                },
+                "text": "You look up at the little housing again.\n\nFOREIGN-MATERIAL DETECTOR.\n\nLENS OBSTRUCTED -> CLEANING SUSPENDED.\n\nSERVICE ACCESS RELEASED."
+              },
+              {
+                "text": "You keep clear of the shutter and examine the little housing.\n\nFOREIGN-MATERIAL DETECTOR.\n\nA maintenance plate beneath it shows two diagrams:\n\nLENS OBSTRUCTED -> CLEANING SUSPENDED.\n\nSERVICE ACCESS RELEASED.\n\nAn arrow points around the side of the building."
+              }
+            ],
+            "choices": [
+              {
+                "id": "cover_leaf",
+                "kind": "action",
+                "text": "COVER THE LENS WITH THE LEAF.",
+                "if": {
+                  "flag": "ch5_leaf_in_hand"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_restroom_sensor_cover": "leaf",
+                    "ch5_sensor_service_failover_known": true
+                  }
+                },
+                "to": "ch5_rest_cover_sensor"
+              },
+              {
+                "id": "cover_cloth",
+                "kind": "action",
+                "text": "COVER THE LENS WITH THE YELLOW MAINTENANCE CLOTH.",
+                "if": {
+                  "has": "park_maintenance_cloth"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_restroom_sensor_cover": "cloth",
+                    "ch5_sensor_service_failover_known": true
+                  }
+                },
+                "to": "ch5_rest_cover_sensor"
+              },
+              {
+                "id": "cover_termination_notice",
+                "kind": "action",
+                "text": "COVER THE LENS WITH THE TERMINATION NOTICE.",
+                "if": {
+                  "has": "termination_notice"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_restroom_sensor_cover": "termination_notice",
+                    "ch5_sensor_service_failover_known": true
+                  }
+                },
+                "to": "ch5_rest_cover_sensor"
+              },
+              {
+                "id": "cover_property_claim_ticket",
+                "kind": "action",
+                "text": "COVER THE LENS WITH THE PROPERTY CLAIM TICKET.",
+                "if": {
+                  "has": "property_claim_ticket"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_restroom_sensor_cover": "property_claim_ticket",
+                    "ch5_sensor_service_failover_known": true
+                  }
+                },
+                "to": "ch5_rest_cover_sensor"
+              },
+              {
+                "id": "cover_lot_53_dispute_ticket",
+                "kind": "action",
+                "text": "COVER THE LENS WITH THE LOT 53 DISPUTE TICKET.",
+                "if": {
+                  "has": "lot_53_dispute_ticket"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_restroom_sensor_cover": "lot_53_dispute_ticket",
+                    "ch5_sensor_service_failover_known": true
+                  }
+                },
+                "to": "ch5_rest_cover_sensor"
+              },
+              {
+                "id": "cover_family_portrait_photo",
+                "kind": "action",
+                "text": "COVER THE LENS WITH THE FAMILY PORTRAIT.",
+                "if": {
+                  "has": "family_portrait_photo"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_restroom_sensor_cover": "family_portrait_photo",
+                    "ch5_sensor_service_failover_known": true
+                  }
+                },
+                "to": "ch5_rest_cover_sensor"
+              },
+              {
+                "id": "catch_leaf",
+                "kind": "action",
+                "text": "CATCH THE NEXT LEAF BEFORE IT BLOWS INSIDE.",
+                "if": {
+                  "flag": "ch5_cleaning_leaf_restart_seen",
+                  "notFlag": "ch5_cleanliness_rejects_hand"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_sensor_service_failover_known": true
+                  }
+                },
+                "to": "ch5_rest_catch_leaf"
+              },
+              {
+                "id": "service",
+                "kind": "action",
+                "text": "LOOK FOR A SERVICE ENTRANCE AROUND THE BUILDING.",
+                "if": {
+                  "notFlag": "ch5_keeper_met"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_leaf_in_hand": false,
+                    "ch5_sensor_service_failover_known": true
+                  }
+                },
+                "to": "ch5_rest_rear_service"
+              },
+              {
+                "id": "service_keeper_again",
+                "kind": "action",
+                "text": "GO BACK ROUND TO THE KEEPER'S HUT.",
+                "if": {
+                  "flag": "ch5_keeper_met"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_leaf_in_hand": false,
+                    "ch5_sensor_service_failover_known": true
+                  }
+                },
+                "to": "ch5_keep_return"
+              }
+            ]
+          },
+          "ch5_rest_cover_sensor": {
+            "mode": "narrative",
+            "scene": "security_park/brick_restroom_front",
+            "effects": {
+              "set": {
+                "ch5_restroom_sensor_obstructed_once": true,
+                "ch5_service_hatch_released": true,
+                "ch5_restroom_maintenance_required": true,
+                "ch5_restroom_wash_resumed": true
+              }
+            },
+            "text": [
+              "You cover the lens.",
+              {
+                "say": "SENSOR OBSTRUCTED.",
+                "who": "park_recording"
+              },
+              "The wash stops.",
+              {
+                "say": "MAINTENANCE REQUIRED.",
+                "who": "park_recording"
+              },
+              "A small hatch clicks open around the side of the building.\n\nThe main shutter remains closed.\n\nYou take your covering back.\n\nThe service hatch remains latched open, awaiting manual reset."
+            ],
+            "choices": [
+              {
+                "id": "through_hatch",
+                "kind": "action",
+                "text": "DUCK THROUGH THE SERVICE HATCH.",
+                "to": "ch5_rest_service_passage"
+              }
+            ]
+          },
+          "ch5_rest_service_passage": {
+            "mode": "narrative",
+            "scene": "security_park/restroom_service_passage",
+            "effects": {
+              "set": {
+                "ch5_leaf_in_hand": false,
+                "ch5_restroom_service_passage_used": true
+              }
+            },
+            "text": [
+              {
+                "if": {
+                  "flag": "ch5_restroom_wash_resumed"
+                },
+                "text": [
+                  "You duck through the service hatch into a narrow equipment passage.\n\nPipes run along one wall. The other is the back of the toilet cubicle.\n\nFrom this side, you can hear water striking the bowl.",
+                  "You cannot reach it.",
+                  {
+                    "say": "WE'RE BOTH HAVING A DIFFICULT DAY.",
+                    "who": "you"
+                  },
+                  "A door at the far end opens onto an ordinary path behind the exhibition stands.\n\nYou step outside."
+                ]
+              },
+              {
+                "text": [
+                  "You duck through the service hatch into a narrow equipment passage.\n\nPipes run along one wall. The other is the back of the toilet cubicle.\n\nFrom this side, the toilet is a few inches away, behind a solid partition.",
+                  "You cannot reach it.",
+                  {
+                    "say": "WE'RE BOTH HAVING A DIFFICULT DAY.",
+                    "who": "you"
+                  },
+                  "A door at the far end opens onto an ordinary path behind the exhibition stands.\n\nYou step outside."
+                ]
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_keep_behind_stands",
+                "effects": {
+                  "set": {
+                    "ch5_behind_stands_via": "service_hatch"
+                  }
+                }
+              }
+            ]
+          },
+          "ch5_rest_rear_service": {
+            "mode": "narrative",
+            "scene": "security_park/brick_restroom_rear",
+            "effects": {
+              "set": {
+                "ch5_rear_service_access_found": true,
+                "ch5_leaf_in_hand": false
+              }
+            },
+            "text": [
+              {
+                "if": {
+                  "flag": "ch5_cleaning_leaf_restart_seen"
+                },
+                "text": [
+                  "You walk around the brick building.\n\nThe noise is worse here. Water pounds through a pipe into a narrow drainage channel.\n\nSomewhere inside, the wash starts over.\n\nA small hatch is set low in the rear wall. Beside it, a notice reads SERVICE ACCESS — KEEP CLEAR.\n\nAcross the channel, a man in muddy overalls emerges from a maintenance hut carrying a plank."
+                ]
+              },
+              {
+                "text": [
+                  "You walk around the brick building.\n\nThe noise is worse here. Water pounds through a pipe into a narrow drainage channel.\n\nA small hatch is set low in the rear wall. Beside it, a notice reads SERVICE ACCESS — KEEP CLEAR.\n\nAcross the channel, a man in muddy overalls emerges from a maintenance hut carrying a plank."
+                ]
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_keep_rear_meeting"
+              }
+            ]
+          },
+          "ch5_keep_rear_meeting": {
+            "mode": "dialogue",
+            "scene": "security_park/brick_restroom_rear",
+            "speaker": "park_keeper",
+            "text": [
+              {
+                "say": "Looking for a way in?",
+                "who": "park_keeper"
+              },
+              {
+                "say": "A TOILET.",
+                "who": "you"
+              },
+              {
+                "desc": "He looks at the building."
+              },
+              {
+                "say": "Yes. That's what it used to be.",
+                "who": "park_keeper"
+              },
+              {
+                "say": "WHAT IS IT NOW?",
+                "who": "you"
+              },
+              {
+                "say": "Same toilet. More equipment.",
+                "who": "park_keeper"
+              },
+              {
+                "desc": "He lays the plank across the channel."
+              },
+              {
+                "say": "Come over here before it starts drying.",
+                "who": "park_keeper"
+              }
+            ],
+            "choices": [
+              {
+                "id": "cross_plank",
+                "kind": "action",
+                "text": "CROSS THE PLANK TO THE KEEPER.",
+                "effects": {
+                  "set": {
+                    "ch5_keeper_via": "rear_service"
+                  }
+                },
+                "to": "ch5_keep_conversation"
+              },
+              {
+                "id": "examine_hatch",
+                "kind": "action",
+                "text": "EXAMINE THE REAR SERVICE HATCH.",
+                "to": "ch5_rest_rear_hatch"
+              }
+            ]
+          },
+          "ch5_rest_rear_hatch": {
+            "mode": "narrative",
+            "scene": "security_park/brick_restroom_rear",
+            "effects": {
+              "set": {
+                "ch5_rear_hatch_examined": true
+              }
+            },
+            "text": [
+              {
+                "if": {
+                  "flag": "ch5_sensor_service_failover_known"
+                },
+                "text": [
+                  "You crouch beside the hatch.\n\nSERVICE ACCESS — KEEP CLEAR.\n\nIt is shut tight. There is no handle on this side.\n\nYou remember the plate above the front door: LENS OBSTRUCTED -> CLEANING SUSPENDED. SERVICE ACCESS RELEASED.\n\nAcross the channel, the keeper waits beside his plank."
+                ]
+              },
+              {
+                "text": [
+                  "You crouch beside the hatch.\n\nSERVICE ACCESS — KEEP CLEAR.\n\nIt is shut tight. There is no handle on this side.\n\nAcross the channel, the keeper waits beside his plank."
+                ]
+              }
+            ],
+            "choices": [
+              {
+                "id": "cross_plank",
+                "kind": "action",
+                "text": "CROSS THE PLANK TO THE KEEPER.",
+                "effects": {
+                  "set": {
+                    "ch5_keeper_via": "rear_service"
+                  }
+                },
+                "to": "ch5_keep_conversation"
+              }
+            ]
+          },
+          "ch5_pond_keeper": {
+            "mode": "narrative",
+            "scene": "security_park/keeper_pond",
+            "effects": {
+              "set": {
+                "ch5_keeper_via": "pond"
+              }
+            },
+            "text": "You stay where you are.\n\nThe keeper comes back with a long plank. He lays it from the firm ground at the pond's edge to the reeds beside you.\n\nYou climb along it, out of the mud. Water runs from your sleeves.\n\nOn the bank, the keeper sets the plank down beside his hut.",
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_keep_conversation"
+              }
+            ]
+          },
+          "ch5_keep_conversation": {
+            "mode": "dialogue",
+            "scene": "security_park/keeper_hut",
+            "speaker": "park_keeper",
+            "effects": {
+              "set": {
+                "ch5_keeper_met": true
+              }
+            },
+            "text": [
+              {
+                "desc": "You cross the plank over the drainage channel to the hut.",
+                "if": {
+                  "flagIs": [
+                    "ch5_keeper_via",
+                    "rear_service"
+                  ]
+                }
+              },
+              {
+                "desc": "The keeper looks over your shoulder at the restroom."
+              },
+              {
+                "say": "Still cleaning?",
+                "who": "park_keeper"
+              },
+              {
+                "say": "YES.",
+                "who": "you"
+              },
+              {
+                "say": "Thought so.",
+                "who": "park_keeper"
+              },
+              {
+                "desc": "He lifts a yellow cloth from a hook beside the hut."
+              },
+              {
+                "desc": "He offers you the cloth.",
+                "if": {
+                  "flag": "ch5_pond_drenched"
+                }
+              },
+              {
+                "say": "LOOK AT ME.",
+                "who": "you",
+                "if": {
+                  "flag": "ch5_pond_drenched"
+                }
+              },
+              {
+                "say": "It's mostly for your face.",
+                "who": "park_keeper",
+                "if": {
+                  "flag": "ch5_pond_drenched"
+                }
+              },
+              {
+                "desc": "He wipes spray from your sleeve, then offers you the cloth.",
+                "if": {
+                  "notFlag": "ch5_pond_drenched"
+                }
+              },
+              {
+                "say": "DOES IT ALWAYS DO THAT?",
+                "who": "you"
+              },
+              {
+                "say": "Only when there's something dirty nearby.",
+                "who": "park_keeper"
+              },
+              {
+                "desc": "He gestures at the pond, the trees and the earth beneath your feet."
+              },
+              {
+                "say": "WHO DECIDED TO PUT IT IN A PARK?",
+                "who": "you"
+              },
+              {
+                "say": "People who don't work in parks.",
+                "who": "park_keeper"
+              }
+            ],
+            "choices": [
+              {
+                "id": "take_cloth",
+                "kind": "action",
+                "text": "TAKE THE CLOTH AND RETURN TO THE RESTROOM.",
+                "effects": [
+                  {
+                    "if": {
+                      "lacks": "park_maintenance_cloth"
+                    },
+                    "give": [
+                      "park_maintenance_cloth"
+                    ]
+                  },
+                  {
+                    "set": {
+                      "ch5_keeper_cloth_taken": true
+                    }
+                  }
+                ],
+                "to": "ch5_rest_cloth_return"
+              },
+              {
+                "id": "ask_hatch",
+                "kind": "spoken",
+                "text": "DOES THAT REAR HATCH LEAD INSIDE?",
+                "to": "ch5_keep_hatch_answer"
+              },
+              {
+                "id": "ask_way_out",
+                "kind": "spoken",
+                "text": "IS THERE ANOTHER WAY OUT OF THIS PARK?",
+                "to": "ch5_keep_way_out"
+              }
+            ]
+          },
+          "ch5_keep_return": {
+            "mode": "dialogue",
+            "scene": "security_park/keeper_hut",
+            "speaker": "park_keeper",
+            "text": [
+              {
+                "desc": "You walk back round the brick building and cross the plank to the hut."
+              },
+              {
+                "desc": "The keeper looks up from his tools."
+              }
+            ],
+            "choices": [
+              {
+                "id": "ask_hatch",
+                "kind": "spoken",
+                "text": "DOES THAT REAR HATCH LEAD INSIDE?",
+                "to": "ch5_keep_hatch_answer"
+              },
+              {
+                "id": "ask_way_out",
+                "kind": "spoken",
+                "text": "IS THERE ANOTHER WAY OUT OF THIS PARK?",
+                "to": "ch5_keep_way_out"
+              }
+            ]
+          },
+          "ch5_keep_hatch_answer": {
+            "mode": "dialogue",
+            "scene": "security_park/keeper_hut",
+            "speaker": "park_keeper",
+            "effects": {
+              "set": {
+                "ch5_keeper_hatch_answer_heard": true
+              }
+            },
+            "text": [
+              {
+                "say": "Equipment hatch. Doesn't go into the toilet.",
+                "who": "park_keeper"
+              },
+              {
+                "say": "OF COURSE IT DOESN'T.",
+                "who": "you"
+              },
+              {
+                "say": "Path round the hedge gets you to the same place.",
+                "who": "park_keeper"
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_keep_behind_stands",
+                "effects": {
+                  "set": {
+                    "ch5_behind_stands_via": "hedge_path"
+                  }
+                }
+              }
+            ]
+          },
+          "ch5_keep_behind_stands": {
+            "mode": "narrative",
+            "scene": "security_park/behind_the_stands",
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_behind_stands_via",
+                    "hedge_path"
+                  ]
+                },
+                "text": [
+                  "You follow the path around the hedge to the back of the exhibition stands.\n\nTo your left, a demonstration yard opens between two stands. A mechanical dog waits beside its handler. A little farther on, there is a gap in the fence towards the next group of park buildings.\n\nTo your right, the path continues behind stacked packing cases. Two technicians are fitting a neck panel to a robot with arms and tank treads.\n\nOne holds the panel in place. The other turns it upside down.",
+                  {
+                    "say": "ONE OF YOU MUST KNOW WHERE THE TOILETS ARE.",
+                    "who": "you"
+                  }
+                ]
+              },
+              {
+                "text": [
+                  "To your left, a demonstration yard opens between two stands. A mechanical dog waits beside its handler. A little farther on, there is a gap in the fence towards the next group of park buildings.\n\nTo your right, the path continues behind stacked packing cases. Two technicians are fitting a neck panel to a robot with arms and tank treads.\n\nOne holds the panel in place. The other turns it upside down.",
+                  {
+                    "say": "ONE OF YOU MUST KNOW WHERE THE TOILETS ARE.",
+                    "who": "you"
+                  }
+                ]
+              }
+            ],
+            "choices": [
+              {
+                "id": "demonstration_yard",
+                "kind": "action",
+                "text": "HEAD THROUGH THE DEMONSTRATION YARD.",
+                "effects": {
+                  "set": {
+                    "ch5_dog_yard_via": "behind_stands"
+                  }
+                },
+                "to": "ch5_dog_yard"
+              },
+              {
+                "id": "behind_stands_path",
+                "kind": "action",
+                "text": "FOLLOW THE PATH BEHIND THE STANDS.",
+                "effects": {
+                  "set": {
+                    "ch5_protector_via": "behind_stands"
+                  }
+                },
+                "to": "ch5_protector_intro"
+              }
+            ]
+          },
+          "ch5_keep_way_out": {
+            "mode": "dialogue",
+            "scene": "security_park/keeper_hut",
+            "speaker": "park_keeper",
+            "effects": {
+              "set": {
+                "ch5_keeper_directions_received": true
+              }
+            },
+            "text": [
+              {
+                "desc": "The keeper points along the runoff channel."
+              },
+              {
+                "say": "Service lane. Beyond the exhibition plots.",
+                "who": "park_keeper"
+              },
+              {
+                "say": "HOW DO I GET THERE?",
+                "who": "you"
+              },
+              {
+                "say": "Follow the channel to the property-return cabinet. Keep going past it. The lane's behind the sheds.",
+                "who": "park_keeper"
+              },
+              {
+                "say": "DO I HAVE TO COLLECT ANYTHING?",
+                "who": "you"
+              },
+              {
+                "say": "Only if it's yours.",
+                "who": "park_keeper"
+              },
+              {
+                "desc": "He moves his tools aside so you can reach the path."
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_keep_runoff_path"
+              }
+            ]
+          },
+          "ch5_keep_runoff_path": {
+            "mode": "narrative",
+            "scene": "security_park/runoff_channel_path",
+            "text": "You follow the narrow path beside the runoff channel.\n\nIt passes behind the hedge and continues along the backs of the exhibition plots.\n\nThe channel disappears beneath a metal grille. The footpath carries on.\n\nAhead, a broad pipe runs overhead on concrete supports. It enters a cabinet beneath an awning.\n\nPROPERTY RETURN.\n\nYou approach the display.",
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_property_station",
+                "effects": {
+                  "set": {
+                    "ch5_station_via": "keeper"
+                  }
+                }
+              }
+            ]
+          },
+          "ch5_rest_cloth_return": {
+            "mode": "narrative",
+            "scene": "security_park/brick_restroom_front",
+            "text": [
+              {
+                "if": {
+                  "flag": "ch5_restroom_door_reached"
+                },
+                "text": "You walk back round to the front of the brick restroom.\n\nThe shutter is still down. Water roars behind it.\n\nAbove the entrance, the small lens watches the path."
+              },
+              {
+                "text": "You walk back round the brick building to its entrance, water still dripping from your clothes.\n\nA metal shutter is down across the entrance. Behind it, water roars. A yellow lamp glows above the door.\n\nAbove the entrance, a small lens watches the path."
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_rest_lens"
+              }
+            ]
+          },
+          "ch5_dog_yard": {
+            "mode": "narrative",
+            "scene": "security_park/demonstration_yard",
+            "effects": {
+              "set": {
+                "ch5_dog_yard_visited": true
+              }
+            },
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_dog_yard_via",
+                    "behind_stands"
+                  ]
+                },
+                "desc": "You head through the demonstration yard between the two stands."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_dog_yard_via",
+                    "badge_access"
+                  ]
+                },
+                "desc": "You follow the ordinary park path behind the displays, minding the packing cases. It brings you out into a yard behind the exhibition stands."
+              },
+              "Crates stand beside a roped demonstration enclosure. Three artificial dog heads rest on a padded bench.\n\nA fourth sits on a large mechanical body.\n\nIt has a cheerful retriever's face.\n\nThe body appears designed to bring down a motorcar.\n\nA handler in a spotless uniform studies an instruction booklet. Its cover shows a small lapdog."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_yard_handler"
+              }
+            ]
+          },
+          "ch5_yard_handler": {
+            "mode": "narrative",
+            "scene": "security_park/demonstration_yard",
+            "text": [
+              {
+                "say": "STAFF RESTROOM?",
+                "who": "you"
+              },
+              {
+                "say": "Through there. Hold this a moment.",
+                "who": "park_handler"
+              },
+              "He points between the stands, then offers you the lead.\n\nThe dog plants its metal feet. Somewhere inside its chest, a motor gathers speed.",
+              {
+                "say": "They sent the wrong handbook.",
+                "who": "park_handler"
+              },
+              {
+                "say": "IS IT DANGEROUS?",
+                "who": "you"
+              },
+              {
+                "say": "Not according to this.",
+                "who": "park_handler"
+              },
+              "He turns a page.",
+              {
+                "say": "It says he likes being brushed.",
+                "who": "park_handler"
+              }
+            ],
+            "choices": [
+              {
+                "id": "take_lead",
+                "kind": "action",
+                "text": "TAKE THE LEAD WHILE HE FINDS THE DIRECTIONS.",
+                "effects": {
+                  "set": {
+                    "ch5_dog_lead_taken": true
+                  }
+                },
+                "to": "ch5_yard_lead"
+              },
+              {
+                "id": "ask_dog_lead",
+                "kind": "action",
+                "text": "ASK WHETHER THE DOG CAN LEAD YOU TO THE RESTROOM.",
+                "to": "ch5_yard_dog_request"
+              },
+              {
+                "id": "decline_lead",
+                "kind": "action",
+                "text": "DECLINE THE LEAD AND TAKE THE PASSAGE HE INDICATED.",
+                "to": "ch5_yard_decline"
+              },
+              {
+                "id": "use_ball",
+                "kind": "action",
+                "text": "USE THE RUBBER-BAND BALL TO DISTRACT THE DOG.",
+                "if": {
+                  "has": "rubber_band_ball"
+                },
+                "effects": {
+                  "take": [
+                    "rubber_band_ball"
+                  ],
+                  "set": {
+                    "ch5_dog_has_rubber_ball": true,
+                    "ch5_dog_distracted": true,
+                    "ch5_dog_outcome": "ball_entry"
+                  }
+                },
+                "to": "ch5_yard_ball_entry"
+              }
+            ]
+          },
+          "ch5_yard_lead": {
+            "mode": "narrative",
+            "scene": "security_park/demonstration_yard",
+            "text": [
+              "You take the lead.\n\nThe handler opens the booklet flat on the bench.",
+              {
+                "say": "There should be a command list.",
+                "who": "park_handler"
+              },
+              "From beyond the enclosure, a voice booms through a loudspeaker.",
+              {
+                "say": "And now, a practical demonstration of theft prevention!",
+                "who": "park_announcer"
+              },
+              "A man in a black eye mask stands beside a display plinth, arms folded.",
+              {
+                "say": "Not until I've been paid for the last one.",
+                "who": "park_hired_actor"
+              },
+              {
+                "say": "Observe the criminal's reluctance to cooperate!",
+                "who": "park_announcer"
+              },
+              {
+                "say": "I'm not a criminal. I'm an actor.",
+                "who": "park_hired_actor"
+              },
+              {
+                "say": "Convincing, isn't he?",
+                "who": "park_announcer"
+              },
+              "The handler looks up.",
+              {
+                "say": "Don't say the next bit.",
+                "who": "park_handler"
+              },
+              {
+                "say": "STOP, THIEF!",
+                "who": "park_announcer"
+              },
+              "The lead snaps tight.\n\nYou leave the ground.\n\nFor three enormous strides, the dog carries you towards the man beside the plinth. Your shoes touch down just long enough to make matters worse.",
+              {
+                "say": "I'M ON MY BREAK!",
+                "who": "park_hired_actor"
+              }
+            ],
+            "choices": [
+              {
+                "id": "let_go",
+                "kind": "action",
+                "text": "LET GO OF THE LEAD.",
+                "effects": {
+                  "set": {
+                    "ch5_dog_outcome": "let_go",
+                    "ch5_actor_pinned": true
+                  }
+                },
+                "to": "ch5_yard_let_go"
+              },
+              {
+                "id": "resist",
+                "kind": "action",
+                "text": "DIG IN YOUR HEELS AND TRY TO STOP THE DOG.",
+                "check": {
+                  "id": "ch5_dog_resist",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "effects": {
+                    "set": {
+                      "ch5_dog_outcome": "resist_pass",
+                      "ch5_actor_ally": true,
+                      "ch5_actor_staff_vouch": true
+                    }
+                  },
+                  "to": "ch5_yard_resist_pass"
+                },
+                "fail": {
+                  "effects": {
+                    "set": {
+                      "ch5_dog_outcome": "resist_fail",
+                      "ch5_display_damaged": true,
+                      "ch5_announcer_disowns_player": true
+                    }
+                  },
+                  "to": "ch5_yard_resist_fail"
+                }
+              },
+              {
+                "id": "shout_sit",
+                "kind": "spoken",
+                "text": "SHOUT \"SIT!\".",
+                "effects": {
+                  "set": {
+                    "ch5_dog_outcome": "sit",
+                    "ch5_dog_sit_known": true,
+                    "ch5_display_displaced": true
+                  }
+                },
+                "to": "ch5_yard_sit"
+              },
+              {
+                "id": "use_ball_charge",
+                "kind": "action",
+                "text": "THROW THE RUBBER-BAND BALL INTO THE EMPTY ENCLOSURE AND RELEASE THE LEAD.",
+                "if": {
+                  "has": "rubber_band_ball"
+                },
+                "effects": {
+                  "take": [
+                    "rubber_band_ball"
+                  ],
+                  "set": {
+                    "ch5_dog_has_rubber_ball": true,
+                    "ch5_dog_distracted": true,
+                    "ch5_dog_charge_diverted": true,
+                    "ch5_dog_outcome": "ball_charge"
+                  }
+                },
+                "to": "ch5_yard_ball_charge"
+              }
+            ]
+          },
+          "ch5_yard_let_go": {
+            "mode": "narrative",
+            "scene": "security_park/demonstration_yard",
+            "text": [
+              "You let go.\n\nThe dog continues without you.\n\nYou land on the grass as it bowls the masked man backwards and pins him beneath one enormous paw.",
+              {
+                "say": "THIS IS STUNT WORK. THAT'S A DIFFERENT RATE.",
+                "who": "park_hired_actor"
+              },
+              "The announcer invites the audience to applaud.\n\nThe handler reaches the dog and grips its collar. The actor begins explaining his revised fee."
+            ],
+            "choices": [
+              {
+                "id": "take_staff_passage",
+                "kind": "action",
+                "text": "TAKE THE STAFF PASSAGE TOWARD THE RESTROOM.",
+                "effects": {
+                  "set": {
+                    "ch5_lake_via": "staff_passage",
+                    "ch5_staff_passage_from": "dog_yard"
+                  }
+                },
+                "to": "ch5_lake_landing"
+              },
+              {
+                "id": "follow_path_behind_stands",
+                "kind": "action",
+                "text": "FOLLOW THE PATH BEHIND THE STANDS.",
+                "effects": {
+                  "set": {
+                    "ch5_protector_via": "dog_yard"
+                  }
+                },
+                "to": "ch5_protector_intro"
+              }
+            ]
+          },
+          "ch5_yard_resist_pass": {
+            "mode": "narrative",
+            "scene": "security_park/demonstration_yard",
+            "text": [
+              "Your heels cut two furrows through the grass.\n\nThe lead strains.\n\nFor one extraordinary moment, you and the dog remain stationary.\n\nThe handler catches up and takes the lead.",
+              {
+                "say": "Thank you. They only booked me to run.",
+                "who": "park_hired_actor"
+              },
+              "He points between the stands.",
+              {
+                "say": "Staff facilities are through there. Tell anyone who asks you're with me.",
+                "who": "park_hired_actor"
+              }
+            ],
+            "choices": [
+              {
+                "id": "take_staff_passage",
+                "kind": "action",
+                "text": "TAKE THE STAFF PASSAGE TOWARD THE RESTROOM.",
+                "effects": {
+                  "set": {
+                    "ch5_lake_via": "staff_passage",
+                    "ch5_staff_passage_from": "dog_yard"
+                  }
+                },
+                "to": "ch5_lake_landing"
+              },
+              {
+                "id": "follow_path_behind_stands",
+                "kind": "action",
+                "text": "FOLLOW THE PATH BEHIND THE STANDS.",
+                "effects": {
+                  "set": {
+                    "ch5_protector_via": "dog_yard"
+                  }
+                },
+                "to": "ch5_protector_intro"
+              }
+            ]
+          },
+          "ch5_yard_resist_fail": {
+            "mode": "narrative",
+            "scene": "security_park/demonstration_yard",
+            "text": [
+              "Your heels skid across the grass.\n\nThen across a low display table.\n\nThe table folds.\n\nYou don't.\n\nYou arrive beside the plinth in a shower of brochures.\n\nThe dog reaches the actor. The handler reaches the dog.\n\nThe announcer looks at the wreckage, then at you.",
+              {
+                "say": "The gentleman holding the lead is not a member of our staff.",
+                "who": "park_announcer"
+              },
+              "You push yourself upright."
+            ],
+            "choices": [
+              {
+                "id": "take_staff_passage",
+                "kind": "action",
+                "text": "TAKE THE STAFF PASSAGE TOWARD THE RESTROOM.",
+                "effects": {
+                  "set": {
+                    "ch5_lake_via": "staff_passage",
+                    "ch5_staff_passage_from": "dog_yard"
+                  }
+                },
+                "to": "ch5_lake_landing"
+              },
+              {
+                "id": "follow_path_behind_stands",
+                "kind": "action",
+                "text": "FOLLOW THE PATH BEHIND THE STANDS.",
+                "effects": {
+                  "set": {
+                    "ch5_protector_via": "dog_yard"
+                  }
+                },
+                "to": "ch5_protector_intro"
+              }
+            ]
+          },
+          "ch5_yard_sit": {
+            "mode": "narrative",
+            "scene": "security_park/demonstration_yard",
+            "text": [
+              {
+                "say": "SIT!",
+                "who": "you"
+              },
+              "The dog's rear drops.\n\nIts feet continue sliding.\n\nThe plinth scrapes sideways.\n\nThe masked actor steps aside. The dog slides past him on its haunches and comes to rest against the display, still sitting.",
+              {
+                "say": "Does anybody still need me to run?",
+                "who": "park_hired_actor"
+              },
+              "Behind you, the handler recovers the lead from the seated dog."
+            ],
+            "choices": [
+              {
+                "id": "take_staff_passage",
+                "kind": "action",
+                "text": "TAKE THE STAFF PASSAGE TOWARD THE RESTROOM.",
+                "effects": {
+                  "set": {
+                    "ch5_lake_via": "staff_passage",
+                    "ch5_staff_passage_from": "dog_yard"
+                  }
+                },
+                "to": "ch5_lake_landing"
+              },
+              {
+                "id": "follow_path_behind_stands",
+                "kind": "action",
+                "text": "FOLLOW THE PATH BEHIND THE STANDS.",
+                "effects": {
+                  "set": {
+                    "ch5_protector_via": "dog_yard"
+                  }
+                },
+                "to": "ch5_protector_intro"
+              }
+            ]
+          },
+          "ch5_yard_ball_charge": {
+            "mode": "narrative",
+            "scene": "security_park/demonstration_yard",
+            "text": [
+              "You throw the ball back into the empty enclosure and let go of the lead.\n\nThe dog changes direction so abruptly that its feet tear four dark lines through the grass.\n\nYou stumble clear.\n\nIt catches the ball. Its jaws close.\n\nThe handler runs after it, handbook flapping.\n\nThe masked actor lowers his arms.",
+              {
+                "say": "Does that mean we're finished?",
+                "who": "park_hired_actor"
+              },
+              {
+                "say": "I AM.",
+                "who": "you"
+              }
+            ],
+            "choices": [
+              {
+                "id": "take_staff_passage",
+                "kind": "action",
+                "text": "TAKE THE STAFF PASSAGE TOWARD THE RESTROOM.",
+                "effects": {
+                  "set": {
+                    "ch5_lake_via": "staff_passage",
+                    "ch5_staff_passage_from": "dog_yard"
+                  }
+                },
+                "to": "ch5_lake_landing"
+              },
+              {
+                "id": "follow_path_behind_stands",
+                "kind": "action",
+                "text": "FOLLOW THE PATH BEHIND THE STANDS.",
+                "effects": {
+                  "set": {
+                    "ch5_protector_via": "dog_yard"
+                  }
+                },
+                "to": "ch5_protector_intro"
+              }
+            ]
+          },
+          "ch5_yard_ball_entry": {
+            "mode": "narrative",
+            "scene": "security_park/demonstration_yard",
+            "text": [
+              "You take out the rubber-band ball.\n\nThe dog's head turns.\n\nIts tail strikes the crate behind it with a heavy clang.\n\nYou throw the ball into the empty demonstration enclosure.\n\nThe dog launches after it.\n\nThe handler follows at considerably greater speed than he intended.",
+              {
+                "say": "That wasn't a command!",
+                "who": "park_handler"
+              },
+              "The dog catches the ball and sits.\n\nIts jaws remain firmly closed around it.",
+              {
+                "say": "At least it knows what to do with a ball.",
+                "who": "park_handler"
+              },
+              {
+                "say": "CAN I HAVE IT BACK?",
+                "who": "you"
+              },
+              "He consults the lapdog handbook.",
+              {
+                "say": "I'm still looking for release.",
+                "who": "park_handler"
+              },
+              "You leave him to it and take the passage between the stands."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "effects": {
+                  "set": {
+                    "ch5_lake_via": "staff_passage",
+                    "ch5_staff_passage_from": "dog_yard"
+                  }
+                },
+                "to": "ch5_lake_landing"
+              }
+            ]
+          },
+          "ch5_yard_dog_request": {
+            "mode": "narrative",
+            "scene": "security_park/demonstration_yard",
+            "effects": {
+              "set": {
+                "ch5_dog_outcome": "sign"
+              }
+            },
+            "text": [
+              {
+                "say": "CAN IT LEAD ME TO THE RESTROOM?",
+                "who": "you"
+              },
+              {
+                "say": "It ought to. FIND THE TOILET.",
+                "who": "park_handler"
+              },
+              "The dog's ears rise.\n\nIt trots between the stands.\n\nA brief metallic scrape follows.\n\nIt returns carrying a STAFF AMENITIES direction sign.",
+              {
+                "say": "THAT'S A SIGN.",
+                "who": "you"
+              },
+              {
+                "say": "Retrieval head.",
+                "who": "park_handler"
+              },
+              "He looks at the heads on the bench.",
+              {
+                "say": "Should have fitted guidance.",
+                "who": "park_handler"
+              },
+              "The dog drops the sign at your feet.\n\nThe arrow points back along the passage it came from.\n\nYou take the hint."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "effects": {
+                  "set": {
+                    "ch5_lake_via": "staff_passage",
+                    "ch5_staff_passage_from": "dog_yard"
+                  }
+                },
+                "to": "ch5_lake_landing"
+              }
+            ]
+          },
+          "ch5_yard_decline": {
+            "mode": "narrative",
+            "scene": "security_park/demonstration_yard",
+            "effects": {
+              "set": {
+                "ch5_dog_outcome": "declined"
+              }
+            },
+            "text": [
+              {
+                "say": "NO, THANK YOU.",
+                "who": "you"
+              },
+              "You pass the offered lead and take the path between the stands.\n\nBehind you, an amplified voice announces the theft-prevention demonstration.",
+              {
+                "say": "STOP, THIEF!",
+                "who": "park_announcer"
+              },
+              "Metal feet hammer across the grass.",
+              {
+                "say": "WAIT—",
+                "who": "park_handler"
+              },
+              "You keep walking."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "effects": {
+                  "set": {
+                    "ch5_lake_via": "staff_passage",
+                    "ch5_staff_passage_from": "dog_yard"
+                  }
+                },
+                "to": "ch5_lake_landing"
+              }
+            ]
+          },
+          "ch5_protector_intro": {
+            "mode": "narrative",
+            "scene": "security_park/protector_assembly",
+            "effects": {
+              "set": {
+                "ch5_protector_visited": true
+              }
+            },
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_protector_via",
+                    "dog_yard"
+                  ]
+                },
+                "desc": "You leave the demonstration yard and follow the park path behind the exhibition stands."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_protector_via",
+                    "behind_stands"
+                  ]
+                },
+                "desc": "You follow the park path behind the stacked packing cases. The technicians have given up on the neck panel. It hangs loose."
+              },
+              "Two technicians stand beside a person-sized mechanical attendant. Its upper body and two jointed arms sit above a broad base of tank treads. One technician holds a cable. The other studies a programming console balanced on a crate.\n\nPUBLIC PROTECTOR is painted across the robot's chest.",
+              {
+                "say": "Have you loaded the public-assistance instructions?",
+                "who": "park_technician_1"
+              },
+              {
+                "say": "Most of them.",
+                "who": "park_technician_2"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ask_toilets",
+                "kind": "spoken",
+                "text": "WHERE ARE THE STAFF TOILETS?",
+                "to": "ch5_robot_pickup"
+              }
+            ]
+          },
+          "ch5_robot_pickup": {
+            "mode": "narrative",
+            "scene": "security_park/protector_assembly",
+            "effects": {
+              "set": {
+                "ch5_protector_activated": true
+              }
+            },
+            "text": [
+              {
+                "say": "WHERE ARE THE STAFF TOILETS?",
+                "who": "you"
+              },
+              "The robot turns its head.",
+              {
+                "say": "ASSISTANCE REQUEST RECEIVED.",
+                "who": "park_protector"
+              },
+              "One arm sweeps behind your knees. The other catches your back.\n\nIt lifts you off the ground and starts rolling.",
+              {
+                "say": "I ONLY ASKED WHERE THEY WERE!",
+                "who": "you"
+              },
+              {
+                "say": "It wasn't ready!",
+                "who": "park_technician_1"
+              },
+              {
+                "say": "Well, it heard him.",
+                "who": "park_technician_2"
+              },
+              "You twist to look back.",
+              {
+                "say": "Don't struggle! We haven't adjusted the grip!",
+                "who": "park_technician_1"
+              },
+              "The robot carries you along the path on its tracks."
+            ],
+            "choices": [
+              {
+                "id": "accept_carry",
+                "kind": "action",
+                "text": "LET IT CARRY YOU TO THE TOILET.",
+                "to": "ch5_robot_carry"
+              },
+              {
+                "id": "put_me_down",
+                "kind": "spoken",
+                "text": "PUT ME DOWN. I'LL WALK.",
+                "to": "ch5_robot_put_down"
+              },
+              {
+                "id": "struggle",
+                "kind": "action",
+                "text": "STRUGGLE FREE OF ITS GRIP.",
+                "if": {
+                  "untried": "ch5_robot_struggle_stapler"
+                },
+                "check": {
+                  "id": "ch5_robot_struggle",
+                  "sides": 6,
+                  "need": 6
+                },
+                "pass": {
+                  "effects": {
+                    "set": {
+                      "ch5_robot_escape": true,
+                      "ch5_robot_outcome": "escaped"
+                    }
+                  },
+                  "to": "ch5_robot_escape"
+                },
+                "fail": {
+                  "to": "ch5_robot_read_only"
+                }
+              },
+              {
+                "id": "jam_stapler",
+                "kind": "action",
+                "text": "JAM THE STAPLER INTO ITS NECK CIRCUITS AND STRUGGLE FREE.",
+                "if": {
+                  "has": "red_stapler",
+                  "untried": "ch5_robot_struggle"
+                },
+                "check": {
+                  "id": "ch5_robot_struggle_stapler",
+                  "sides": 6,
+                  "need": 6,
+                  "mods": [
+                    {
+                      "add": 1
+                    }
+                  ]
+                },
+                "pass": {
+                  "effects": {
+                    "take": [
+                      "red_stapler"
+                    ],
+                    "set": {
+                      "ch5_robot_stapler_used": true,
+                      "ch5_robot_escape": true,
+                      "ch5_robot_outcome": "escaped"
+                    }
+                  },
+                  "to": "ch5_robot_escape"
+                },
+                "fail": {
+                  "effects": {
+                    "take": [
+                      "red_stapler"
+                    ],
+                    "set": {
+                      "ch5_robot_stapler_used": true
+                    }
+                  },
+                  "to": "ch5_robot_read_only"
+                }
+              }
+            ]
+          },
+          "ch5_robot_carry": {
+            "mode": "narrative",
+            "scene": "security_park/stands_path",
+            "text": [
+              "The robot carries you past the exhibition stands.\n\nYou glimpse a STAFF AMENITIES sign between two buildings.",
+              {
+                "say": "THERE. THAT WAY.",
+                "who": "you"
+              },
+              {
+                "say": "DESTINATION CONFIRMED.",
+                "who": "park_protector"
+              },
+              "It keeps rolling."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "effects": {
+                  "set": {
+                    "ch5_map_arrival": "carried",
+                    "ch5_robot_outcome": "carried",
+                    "ch5_robot_delivered_to_map": true,
+                    "ch5_robot_assistance_complete": true
+                  }
+                },
+                "to": "ch5_park_map"
+              }
+            ]
+          },
+          "ch5_robot_put_down": {
+            "mode": "narrative",
+            "scene": "security_park/stands_path",
+            "effects": {
+              "set": {
+                "ch5_robot_released": true
+              }
+            },
+            "text": [
+              {
+                "say": "PUT ME DOWN. I'LL WALK.",
+                "who": "you"
+              },
+              {
+                "say": "WALKING ASSISTANCE SELECTED.",
+                "who": "park_protector"
+              },
+              "It lowers your feet to the path and releases you.\n\nYou take a careful breath.\n\nThe robot turns and starts rolling.",
+              {
+                "say": "PLEASE FOLLOW.",
+                "who": "park_protector"
+              },
+              "Ahead, the path forks.\n\nThe robot takes the left branch.\n\nA small STAFF AMENITIES sign points right.\n\nFor once, nobody is holding you."
+            ],
+            "choices": [
+              {
+                "id": "follow_sign",
+                "kind": "action",
+                "text": "FOLLOW THE STAFF AMENITIES SIGN.",
+                "effects": {
+                  "set": {
+                    "ch5_lake_via": "staff_passage",
+                    "ch5_staff_passage_from": "protector",
+                    "ch5_robot_outcome": "sign"
+                  }
+                },
+                "to": "ch5_lake_landing"
+              },
+              {
+                "id": "follow_robot",
+                "kind": "action",
+                "text": "FOLLOW THE ROBOT.",
+                "effects": {
+                  "set": {
+                    "ch5_map_arrival": "on_foot",
+                    "ch5_robot_outcome": "on_foot",
+                    "ch5_robot_guidance_on_foot": true
+                  }
+                },
+                "to": "ch5_park_map"
+              }
+            ]
+          },
+          "ch5_robot_escape": {
+            "mode": "narrative",
+            "scene": "security_park/protector_assembly",
+            "text": [
+              {
+                "if": {
+                  "flag": "ch5_robot_stapler_used"
+                },
+                "desc": "You jam the stapler into the circuits beneath its loose neck cover.\n\nThe neck arcs. Its head jerks sideways, and for a moment its arms loosen."
+              },
+              "You wrench one arm loose.\n\nThe robot's grip shifts.\n\nYou drop onto the path, stagger upright and run into the passage between the stands.",
+              {
+                "if": {
+                  "flag": "ch5_robot_stapler_used"
+                },
+                "desc": "Behind you, the robot straightens its head, the stapler still lodged in its neck, and rolls on."
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "effects": {
+                  "set": {
+                    "ch5_lake_via": "staff_passage",
+                    "ch5_staff_passage_from": "protector"
+                  }
+                },
+                "to": "ch5_lake_landing"
+              }
+            ]
+          },
+          "ch5_robot_read_only": {
+            "mode": "narrative",
+            "scene": "security_park/protector_assembly",
+            "text": [
+              {
+                "if": {
+                  "flag": "ch5_robot_stapler_used"
+                },
+                "desc": "You jam the stapler into the circuits beneath its loose neck cover.\n\nSparks crackle. Its head twitches.\n\nIts arms do not loosen."
+              },
+              "You twist against its arms.\n\nThe robot tightens its hold to stop you falling.",
+              {
+                "say": "YOU'RE HURTING ME. LET GO.",
+                "who": "you"
+              },
+              "Beneath its loose neck cover, you glimpse a tiny recessed switch.",
+              {
+                "if": {
+                  "flag": "ch5_robot_stapler_used"
+                },
+                "desc": "Your stapler is wedged just beside it."
+              },
+              "READ ONLY.",
+              {
+                "say": "USER CORRECTION RECEIVED.",
+                "who": "park_protector"
+              },
+              "Its grip tightens again.\n\nYou stop moving.",
+              {
+                "say": "LEARNING DISABLED.",
+                "who": "park_protector"
+              },
+              "It continues rolling along the path."
+            ],
+            "choices": [
+              {
+                "id": "restart_read_only",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "ch5_lake_landing": {
+            "mode": "narrative",
+            "scene": "security_park/lake_landing",
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_lake_via",
+                    "map"
+                  ]
+                },
+                "text": [
+                  "You follow the map's blue line along a path between the exhibition stands.\n\nThe canvas walls give way to trees, then open water.\n\nAcross the lake stands a timber boathouse. Beside its door hangs a sign bearing a restroom pictogram.\n\nA small boat rests against the landing at your feet.\n\nNobody is here.\n\nA board beside the boat reads:\n\nPERSONAL WATER TRANSPORT — TRY ME.\n\nThe shore path curves away beneath the trees. Reaching the opposite bank on foot would take considerably longer.\n\nYou look at the boat.\n\nThen at the distant restroom."
+                ]
+              },
+              {
+                "text": [
+                  "You follow the path between the exhibition stands.\n\nThe canvas walls give way to trees, then open water.\n\nAcross the lake stands a timber boathouse. A sign beside its door reads STAFF AMENITIES. Beneath it is a restroom pictogram.\n\nA small boat rests against a landing at your feet.\n\nNobody is here.\n\nA board beside the boat reads PERSONAL WATER TRANSPORT — TRY ME.\n\nThe shore path curves away beneath the trees. Reaching the opposite bank on foot would take considerably longer.",
+                  {
+                    "say": "THAT WOULD BE TOO EASY.",
+                    "who": "you"
+                  },
+                  "You look at the boat again."
+                ]
+              }
+            ],
+            "choices": [
+              {
+                "id": "take_boat",
+                "kind": "action",
+                "text": "TAKE THE BOAT ACROSS THE LAKE.",
+                "to": "ch5_lake_boat_board"
+              },
+              {
+                "id": "walk_around",
+                "kind": "action",
+                "text": "LEAVE THE BOAT AND WALK AROUND THE LAKE.",
+                "to": "ch5_long_way"
+              }
+            ]
+          },
+          "ch5_lake_boat_board": {
+            "mode": "narrative",
+            "scene": "security_park/lake_security_boat",
+            "text": [
+              "You step aboard and untie the rope.\n\nA single wheel faces a padded seat. Across the lake, the boathouse seems reassuringly close.\n\nYou turn the wheel towards it.\n\nThe boat pulls away from the landing.\n\nOnce the shore is several yards behind you, a bird lands on the bow.\n\nA panel slides open beside the seat.\n\nPERIMETER DEFENCE DEMONSTRATOR.\n\nA small camera rises from the hull and swivels towards the bird.",
+              {
+                "say": "INTRUDER DETECTED.",
+                "who": "park_recording"
+              },
+              {
+                "say": "IT'S A BIRD.",
+                "who": "you"
+              },
+              "You wave at it.",
+              {
+                "say": "SHOO.",
+                "who": "you"
+              },
+              "The bird tucks one foot beneath its feathers and settles more comfortably."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_lake_boat_countermeasures"
+              }
+            ]
+          },
+          "ch5_lake_boat_countermeasures": {
+            "mode": "narrative",
+            "scene": "security_park/lake_security_boat",
+            "text": [
+              "The wheel turns beneath your hands.",
+              {
+                "say": "CONTAINMENT MANOEUVRE COMMENCING.",
+                "who": "park_recording"
+              },
+              "A second hatch opens. Inside sits a rack of round metal charges.",
+              {
+                "say": "PREPARING COUNTERMEASURES.",
+                "who": "park_recording"
+              },
+              "The bird begins cleaning its wing.\n\nAt the stern, a roll of heavy netting begins to unwind.\n\nA red lamp lights beside the wheel."
+            ],
+            "choices": [
+              {
+                "id": "steer",
+                "kind": "action",
+                "text": "TAKE CONTROL OF THE WHEEL AND STEER FOR THE BOATHOUSE.",
+                "check": {
+                  "id": "ch5_lake_steer",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "effects": {
+                    "set": {
+                      "ch5_lake_crossing": "manual",
+                      "ch5_boat_countermeasure_fired": true
+                    }
+                  },
+                  "to": "ch5_lake_steer_success"
+                },
+                "fail": {
+                  "to": "ch5_lake_fatal_clear_the_deck"
+                }
+              },
+              {
+                "id": "cover_camera",
+                "kind": "action",
+                "text": "USE THE YELLOW MAINTENANCE CLOTH TO COVER THE CAMERA.",
+                "if": {
+                  "has": "park_maintenance_cloth"
+                },
+                "effects": {
+                  "take": [
+                    "park_maintenance_cloth"
+                  ],
+                  "set": {
+                    "ch5_lake_crossing": "cloth",
+                    "ch5_lake_cloth_on_camera": true
+                  }
+                },
+                "to": "ch5_lake_cloth_crossing"
+              },
+              {
+                "id": "swim",
+                "kind": "action",
+                "text": "JUMP OVERBOARD AND SWIM FOR THE FAR BANK.",
+                "check": {
+                  "id": "ch5_lake_swim",
+                  "sides": 6,
+                  "need": 5
+                },
+                "pass": {
+                  "effects": {
+                    "set": {
+                      "ch5_lake_crossing": "swim",
+                      "ch5_lake_drenched": true
+                    }
+                  },
+                  "to": "ch5_lake_swim_success"
+                },
+                "fail": {
+                  "to": "ch5_lake_fatal_bycatch"
+                }
+              }
+            ]
+          },
+          "ch5_lake_steer_success": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_far_bank",
+            "text": [
+              "You grip the wheel with both hands and force it towards the boathouse.\n\nFor a moment, it fights you.\n\nThen the bow swings towards the far shore.",
+              {
+                "say": "PLEASE DO NOT INTERFERE WITH INTERCEPTION.",
+                "who": "park_recording"
+              },
+              "The bird watches the approaching landing.\n\nYou bring the boat alongside, scramble ashore and run up the bank.\n\nWithout your hands on the wheel, the boat turns back towards open water.\n\nBehind you, a sharp report echoes across the lake.\n\nThe bird flaps past and lands on the boathouse roof.\n\nYou reach the door on foot."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_boathouse_entry"
+              }
+            ]
+          },
+          "ch5_lake_cloth_crossing": {
+            "mode": "narrative",
+            "scene": "security_park/lake_security_boat",
+            "text": [
+              "You pull the yellow cloth over the camera.",
+              {
+                "say": "INTRUDER—",
+                "who": "park_recording"
+              },
+              "The camera turns beneath the fabric.",
+              {
+                "say": "VISUAL CONTACT LOST.",
+                "who": "park_recording"
+              },
+              "The wheel stops fighting you.\n\nYou steer towards the boathouse.\n\nThe bird stays exactly where it is.\n\nAt the landing, you step ashore."
+            ],
+            "choices": [
+              {
+                "id": "recover_cloth",
+                "kind": "action",
+                "text": "PULL THE CLOTH FREE.",
+                "to": "ch5_lake_cloth_dock",
+                "effects": [
+                  {
+                    "if": {
+                      "flag": "ch5_lake_cloth_on_camera"
+                    },
+                    "give": [
+                      "park_maintenance_cloth"
+                    ]
+                  },
+                  {
+                    "set": {
+                      "ch5_lake_cloth_on_camera": false,
+                      "ch5_lake_cloth_recovered": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "ch5_lake_cloth_dock": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_far_bank",
+            "text": [
+              "You pull the cloth free.",
+              {
+                "say": "INTRUDER DETECTED.",
+                "who": "park_recording"
+              },
+              "You leave it arguing with the bird and hurry up the bank."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_boathouse_entry"
+              }
+            ]
+          },
+          "ch5_lake_swim_success": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_far_bank",
+            "text": [
+              "You jump clear of the stern.\n\nThe net brushes your shoe.\n\nYou kick free and swim.\n\nBehind you, the boat announces that the perimeter is under control.\n\nYou don't look back.\n\nBy the time you reach the far bank, your arms ache and your clothes drag heavily through the water.\n\nYou haul yourself onto the landing below the boathouse.\n\nThe restroom sign hangs just above you."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_boathouse_entry"
+              }
+            ]
+          },
+          "ch5_lake_fatal_clear_the_deck": {
+            "mode": "narrative",
+            "scene": "security_park/lake_security_boat",
+            "text": [
+              "The wheel jerks against your hands.\n\nYou pull harder.\n\nIt turns back.",
+              {
+                "say": "INTRUDER REMAINS ABOARD.",
+                "who": "park_recording"
+              },
+              "A round metal charge rolls into the launching cradle.\n\nThe mechanism swivels towards the bow.\n\nTowards the bird.\n\nTowards the boat.",
+              {
+                "say": "DON'T—",
+                "who": "you"
+              },
+              "The charge drops onto the foredeck.\n\nThe bird finally leaves.\n\nYou don't."
+            ],
+            "choices": [
+              {
+                "id": "restart_clear_the_deck",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "ch5_lake_fatal_bycatch": {
+            "mode": "narrative",
+            "scene": "security_park/lake_security_boat",
+            "text": [
+              "You hit the water.\n\nFor a moment, you are clear of the boat.\n\nThen something tightens around your ankle.\n\nYou kick. The mesh closes around your other leg.\n\nA motor starts above you.\n\nThe net draws taut and pulls beneath the hull.\n\nYou reach towards the bright patch of sky.\n\nIt grows smaller.",
+              {
+                "say": "PERIMETER SECURED.",
+                "who": "park_recording"
+              }
+            ],
+            "choices": [
+              {
+                "id": "restart_bycatch",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "ch5_boathouse_entry": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_storage",
+            "text": [
+              "You push open the boathouse door.",
+              {
+                "if": {
+                  "flag": "ch5_lake_drenched"
+                },
+                "desc": "Lake water drips from your clothes onto the threshold."
+              },
+              "Inside, small boats rest in steel cradles. Others hang above them on lifting frames.\n\nA narrow timber aisle runs between the racks.\n\nAt the far end, a plain door bears the restroom symbol.\n\nNo desk. No attendant.\n\nYou step inside.\n\nA bell sounds.",
+              {
+                "say": "COLLECTION IN PROGRESS.",
+                "who": "park_recording"
+              },
+              "A boat rises from its cradle beside you.\n\nThe timber aisle begins folding upwards in sections.",
+              {
+                "say": "I'M NOT COLLECTING A BOAT.",
+                "who": "you"
+              },
+              {
+                "say": "ALL UNCOLLECTED PROPERTY WILL BE SECURED.",
+                "who": "park_recording"
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_boathouse_storage_active"
+              }
+            ]
+          },
+          "ch5_boathouse_storage_active": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_storage",
+            "text": [
+              "Steel cages descend around the boat racks.\n\nThe restroom door remains visible at the far end of the disappearing aisle.\n\nA yellow floor strip follows the left-hand wall beneath the lifting frames. Stencilled along it: YELLOW LINE INDICATES LOAD TRAVEL.\n\nBeside the entrance, a small cabinet reads MANUAL HANDLING EQUIPMENT.\n\nOn the nearest boat, a tag reads READY FOR COLLECTION."
+            ],
+            "choices": [
+              {
+                "id": "hurry_aisle",
+                "kind": "action",
+                "text": "HURRY ALONG THE AISLE BEFORE IT FOLDS AWAY.",
+                "check": {
+                  "id": "ch5_boathouse_aisle",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "effects": {
+                    "set": {
+                      "ch5_boathouse_route": "aisle",
+                      "ch5_boathouse_far_landing_reached": true
+                    }
+                  },
+                  "to": "ch5_boathouse_aisle_success"
+                },
+                "fail": {
+                  "effects": {
+                    "set": {
+                      "ch5_stored_with_boat": true,
+                      "ch5_boathouse_route": "storage_capture"
+                    }
+                  },
+                  "to": "ch5_boathouse_aisle_fail"
+                }
+              },
+              {
+                "id": "follow_strip",
+                "kind": "action",
+                "text": "FOLLOW THE YELLOW STRIP ALONG THE WALL.",
+                "check": {
+                  "id": "ch5_boathouse_load_strip",
+                  "sides": 6,
+                  "need": 5
+                },
+                "pass": {
+                  "effects": {
+                    "set": {
+                      "ch5_boathouse_route": "wall",
+                      "ch5_boathouse_far_landing_reached": true
+                    }
+                  },
+                  "to": "ch5_boathouse_strip_success"
+                },
+                "fail": {
+                  "to": "ch5_boathouse_fatal_under_cover"
+                }
+              },
+              {
+                "id": "open_cabinet",
+                "kind": "action",
+                "text": "OPEN THE MANUAL-HANDLING CABINET.",
+                "to": "ch5_boathouse_cabinet"
+              }
+            ]
+          },
+          "ch5_boathouse_aisle_success": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_storage",
+            "text": [
+              "You run.\n\nThe boards tilt beneath your shoes as each section begins to rise. You keep going.\n\nThe last section is already lifting away. You jump the gap.\n\nYou land on the solid timber landing at the far end of the boathouse.\n\nThe restroom door is in front of you."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_boathouse_far_landing"
+              }
+            ]
+          },
+          "ch5_boathouse_strip_success": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_storage",
+            "text": [
+              "You edge along the yellow line.\n\nAbove you, a cradle begins descending. You wait clear of the frame until it lifts again, then move on.\n\nA hull swings past overhead. You duck under the next frame while the gap is open.\n\nAt the end of the wall, you step up onto the solid far landing.\n\nThe restroom door is in front of you."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_boathouse_far_landing"
+              }
+            ]
+          },
+          "ch5_boathouse_fatal_under_cover": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_storage",
+            "text": [
+              "You edge along the yellow line.\n\nAbove you, a cradle begins descending.\n\nThere isn't room to turn.\n\nYou duck beneath the hull.\n\nThe mechanism keeps lowering.",
+              {
+                "say": "VESSEL SECURED.",
+                "who": "park_recording"
+              }
+            ],
+            "choices": [
+              {
+                "id": "restart_under_cover",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "ch5_boathouse_cabinet": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_storage",
+            "effects": {
+              "set": {
+                "ch5_boathouse_route": "manual",
+                "ch5_aisle_manual_ratchet_engaged": true
+              }
+            },
+            "text": [
+              "You open the cabinet.\n\nInside are a long boathook and a hand-operated winch.\n\nThe winch is bolted to the wall. Its label reads MANUAL AISLE ACCESS.\n\nA second plate reads ENGAGE RATCHET BEFORE CROSSING.",
+              {
+                "say": "SOMETHING WITH INSTRUCTIONS.",
+                "who": "you"
+              },
+              "You turn the handle.\n\nThe folding aisle begins lowering.\n\nYou wind until the boards lie flat, then engage the ratchet.\n\nA heavy pawl drops into place.\n\nThe automatic machinery continues moving around you.\n\nThe aisle stays put."
+            ],
+            "choices": [
+              {
+                "id": "take_boathook",
+                "kind": "action",
+                "text": "TAKE THE BOATHOOK.",
+                "once": true,
+                "if": {
+                  "notFlag": "ch5_boathook_taken",
+                  "lacks": "park_boathook"
+                },
+                "effects": {
+                  "give": [
+                    "park_boathook"
+                  ],
+                  "set": {
+                    "ch5_boathook_taken": true
+                  }
+                },
+                "to": "ch5_boathouse_cabinet_boathook"
+              },
+              {
+                "id": "cross_held_aisle",
+                "kind": "action",
+                "text": "CROSS THE HELD AISLE.",
+                "to": "ch5_boathouse_manual_crossing"
+              }
+            ]
+          },
+          "ch5_boathouse_cabinet_boathook": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_storage",
+            "text": [
+              "You lift the boathook out of the cabinet. It is long and light, with a blunt hook at the end."
+            ],
+            "choices": [
+              {
+                "id": "cross_held_aisle",
+                "kind": "action",
+                "text": "CROSS THE HELD AISLE.",
+                "to": "ch5_boathouse_manual_crossing"
+              }
+            ]
+          },
+          "ch5_boathouse_manual_crossing": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_storage",
+            "effects": {
+              "set": {
+                "ch5_boathouse_far_landing_reached": true
+              }
+            },
+            "text": [
+              "You cross the held aisle.\n\nBoats rise and lower in their cradles on either side. Cages settle around the racks.\n\nThe boards stay flat beneath your feet.\n\nYou step onto the solid landing at the far end.\n\nThe restroom door is in front of you."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_boathouse_far_landing"
+              }
+            ]
+          },
+          "ch5_boathouse_aisle_fail": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_storage",
+            "text": [
+              "A section rises before your foot reaches it.\n\nYou stumble sideways into the nearest boat.\n\nThe cradle lifts.\n\nA steel cage drops around the rack.",
+              {
+                "say": "UNCOLLECTED PROPERTY SECURED.",
+                "who": "park_recording"
+              },
+              "You sit up beneath the boat's canvas cover.\n\nBetween the bars, the READY FOR COLLECTION tag swings gently."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_boathouse_cage"
+              }
+            ]
+          },
+          "ch5_boathouse_cage": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_storage_cage",
+            "text": [
+              "You sit up inside the boat.\n\nThe cage surrounds its storage rack. Through the bars, you can see the path you were trying to cross.\n\nThe READY FOR COLLECTION tag hangs beside your face.\n\nYou turn it over.\n\nAUTOMATIC DISPATCH.\n\nBelow that, a little mechanical indicator changes from WAITING to PREPARING.\n\nThe cradle shudders.\n\nBehind the cradles, level with the rack, a narrow inspection ledge runs along the back wall.\n\nOn the outside of the cage, a release catch sits just beyond comfortable reach."
+            ],
+            "choices": [
+              {
+                "id": "reach_latch",
+                "kind": "action",
+                "text": "REACH THROUGH THE BARS AND TRY TO RELEASE THE CAGE.",
+                "check": {
+                  "id": "ch5_boathouse_cage_latch",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "effects": {
+                    "set": {
+                      "ch5_boathouse_cage_released": true,
+                      "ch5_boathouse_route": "cage_escape",
+                      "ch5_boathouse_far_landing_reached": true
+                    }
+                  },
+                  "to": "ch5_boathouse_cage_released"
+                },
+                "fail": {
+                  "effects": {
+                    "set": {
+                      "ch5_boathouse_seal_engaged": true
+                    }
+                  },
+                  "to": "ch5_boathouse_seal_engaged"
+                }
+              },
+              {
+                "id": "keep_still",
+                "kind": "action",
+                "text": "KEEP STILL AND LET THE COLLECTION ROUTINE RUN.",
+                "to": "ch5_boathouse_dispatch"
+              }
+            ]
+          },
+          "ch5_boathouse_cage_released": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_storage",
+            "text": [
+              "You stretch your arm between the bars.\n\nYour fingertips find the catch. You push.\n\nThe latch yields.\n\nThe cage rises away from the rack.\n\nYou climb out of the boat onto the narrow inspection ledge behind the cradles, well away from the yellow strip, and follow it to the far end of the boathouse.\n\nYou step down onto the solid landing.\n\nThe restroom door is in front of you."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_boathouse_far_landing"
+              }
+            ]
+          },
+          "ch5_boathouse_seal_engaged": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_storage_cage",
+            "text": [
+              "You stretch your arm between the bars.\n\nYour fingertips brush the catch.\n\nA short shutter slides down over it from outside.",
+              {
+                "say": "SECURITY SEAL ENGAGED.",
+                "who": "park_recording"
+              },
+              "You pull your hand back in.\n\nThe cradle shudders again."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_boathouse_dispatch"
+              }
+            ]
+          },
+          "ch5_boathouse_dispatch": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_collection_bay",
+            "effects": {
+              "set": {
+                "ch5_boathouse_route": "dispatched",
+                "ch5_automatic_collection_ridden": true
+              }
+            },
+            "text": [
+              "You settle into the boat.\n\nThe machinery begins moving around you.\n\nThe cage lifts away from the rack.\n\nThe cradle lowers the boat onto a wheeled carriage.\n\nA pair of loading doors opens behind the racks.\n\nThe carriage rolls through them.\n\nYou pass out of the boathouse into daylight.\n\nIt carries you along a short fenced loading track and stops in a marked collection bay.",
+              {
+                "say": "COLLECTION COMPLETED.",
+                "who": "park_recording"
+              },
+              "You climb out.\n\nAhead, a path continues between more security exhibits.\n\nBehind you, the empty carriage starts back towards the building."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_boathouse_dispatch_walk"
+              }
+            ]
+          },
+          "ch5_boathouse_dispatch_walk": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_collection_bay",
+            "text": [
+              "You step clear of the painted collection rectangle.\n\nBehind you, the loading carriage rumbles back along its fenced track.\n\nA footpath leads away between the security exhibits. Above it, a broad pipe follows a line of concrete supports.\n\nYou follow it to a cabinet beneath an awning.\n\nPROPERTY RETURN.\n\nFor once, you are standing on the collecting side."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_property_station",
+                "effects": {
+                  "set": {
+                    "ch5_station_via": "boat_dispatch"
+                  }
+                }
+              }
+            ]
+          },
+          "ch5_boathouse_far_landing": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_restroom",
+            "text": [
+              "The little restroom projects from the side of the boathouse, out over the lake.\n\nIts floor is a few timber boards laid across the supporting beams.\n\nYou open the door and stop on the main building's solid landing.\n\nInside is a toilet, bolted to those boards.",
+              {
+                "say": "AT LAST.",
+                "who": "you"
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_boathouse_toilet_collapse"
+              }
+            ]
+          },
+          "ch5_boathouse_toilet_collapse": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_restroom",
+            "text": [
+              "A motor starts in the storage bay immediately beside the cubicle.\n\nA cradle hauls one of the stored boats back into its berth.\n\nIt passes its painted stopping mark.\n\nThe pointed bow punches through the thin partition.\n\nIt strikes the cistern and shoves the toilet sideways.\n\nThe mounting bolts hold.\n\nThe floorboards don't."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_boathouse_collapse_aftermath"
+              }
+            ]
+          },
+          "ch5_boathouse_collapse_aftermath": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_restroom",
+            "effects": {
+              "set": {
+                "ch5_boathouse_toilet_destroyed": true,
+                "ch5_boathouse_rear_exit": true
+              }
+            },
+            "text": [
+              "Wood splinters around the bolts. A section of floor tears loose beneath the toilet.\n\nThe whole fixture drops through the opening.\n\nThere is a tremendous splash directly below you.\n\nThe cradle stops with the boat's bow protruding through the broken wall.\n\nYou look down from the doorway.\n\nLake water moves beneath the hole where the toilet stood.\n\nA final bubble rises.",
+              {
+                "say": "ALL PROPERTY SECURED.",
+                "who": "park_recording"
+              },
+              "Another lifting frame begins moving above the landing.\n\nYou take the rear service exit."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_boathouse_rear_walk"
+              }
+            ]
+          },
+          "ch5_boathouse_rear_walk": {
+            "mode": "narrative",
+            "scene": "security_park/boathouse_collection_bay",
+            "text": [
+              "You leave through the boathouse's rear service door.\n\nThe path leads away from the water, alongside a fenced loading track.\n\nIt brings you to a painted collection bay.\n\nA broad pipe runs above the onward path. You follow it between the exhibition plots until it enters a cabinet beneath an awning.\n\nPROPERTY RETURN.\n\nYou stop in front of the display."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_property_station",
+                "effects": {
+                  "set": {
+                    "ch5_station_via": "boathouse_rear"
+                  }
+                }
+              }
+            ]
+          },
+          "ch5_long_way": {
+            "mode": "narrative",
+            "scene": "security_park/lake_shore_path",
+            "effects": {
+              "set": {
+                "ch5_long_way_taken": true
+              }
+            },
+            "text": "You leave the boat and follow the shore path.\n\nThe path curves beneath the trees, then climbs away from the water. The boathouse disappears behind the reeds.\n\nAfter a while, the lake disappears behind you.",
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_bin_recess"
+              }
+            ]
+          },
+          "ch5_bin_recess": {
+            "mode": "narrative",
+            "scene": "security_park/incinerator_bin",
+            "text": "The path leaves the lake behind and passes between a screen of shrubs.\n\nA litter bin stands in a little recess beside the path.\n\nNo camera is visible. No speaker. Nobody is around.\n\nIts broad opening sits at a convenient height.\n\nAfter everything else in this park, it looks reassuringly ordinary.",
+            "choices": [
+              {
+                "id": "use_bin_as_toilet",
+                "kind": "action",
+                "text": "TRY TO USE THE BIN AS A TOILET.",
+                "to": "ch5_bin_fatal_nothing_to_hide"
+              },
+              {
+                "id": "examine_bin",
+                "kind": "action",
+                "text": "EXAMINE THE WASTE-DISPOSAL DEMONSTRATION.",
+                "to": "ch5_bin_inspect"
+              },
+              {
+                "id": "keep_following_path",
+                "kind": "action",
+                "text": "KEEP FOLLOWING THE PATH.",
+                "to": "ch5_gate_approach"
+              }
+            ]
+          },
+          "ch5_bin_fatal_nothing_to_hide": {
+            "mode": "narrative",
+            "scene": "security_park/incinerator_bin",
+            "text": [
+              "You step into the recess and reach for your belt.\n\nA panel slides open above the bin's rim.",
+              {
+                "say": "WHAT ARE YOU DOING?",
+                "who": "park_recording"
+              },
+              {
+                "say": "TRYING TO USE THE TOILET.",
+                "who": "you"
+              },
+              {
+                "say": "THIS IS A WASTE-DISPOSAL UNIT.",
+                "who": "park_recording"
+              },
+              {
+                "say": "CLOSE ENOUGH.",
+                "who": "you"
+              },
+              {
+                "say": "ALL DEPOSITS ARE RECORDED AND SCREENED FOR CONTRABAND.",
+                "who": "park_recording"
+              },
+              {
+                "say": "CAN'T I HAVE A LITTLE PRIVACY?",
+                "who": "you"
+              },
+              {
+                "say": "CONFIDENTIAL DISPOSAL REQUEST RECEIVED.",
+                "who": "park_recording"
+              },
+              "Something clicks behind the casing.",
+              {
+                "say": "THAT'S NOT—",
+                "who": "you"
+              },
+              "The incinerator shutter opens.\n\nA violent blast of heat erupts through the intake.\n\nAfter a short interval, the little recording lamp goes out.",
+              {
+                "say": "THANK YOU FOR YOUR DISCRETION.",
+                "who": "park_recording"
+              }
+            ],
+            "choices": [
+              {
+                "id": "restart_nothing_to_hide",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "ch5_bin_inspect": {
+            "mode": "narrative",
+            "scene": "security_park/incinerator_bin",
+            "effects": {
+              "set": {
+                "ch5_bin_inspected": true
+              }
+            },
+            "text": [
+              {
+                "desc": "You lean towards the little demonstration plaque.\n\nThree stages are illustrated:\n\nRECORD. ANALYSE. DESTROY.\n\nA cutaway drawing shows a camera above a compact furnace.\n\nAlongside it, a shallow tray is labelled RECOVERED CONTRABAND.\n\nIt contains a teaspoon.\n\nThe display above the tray reads:\n\nUNDECLARED EXCAVATION EQUIPMENT.\n\nThe spoon looks entirely ordinary.",
+                "if": {
+                  "notFlag": "ch5_bin_returned"
+                }
+              },
+              {
+                "desc": "You turn back to the bin.\n\nRECORD. ANALYSE. DESTROY.\n\nIts little recording lamp is lit.",
+                "if": {
+                  "flag": "ch5_bin_returned"
+                }
+              },
+              {
+                "desc": "The teaspoon still lies in the RECOVERED CONTRABAND tray.",
+                "if": {
+                  "flag": "ch5_bin_returned",
+                  "notFlag": "ch5_bin_spoon_taken"
+                }
+              },
+              {
+                "desc": "The RECOVERED CONTRABAND tray is empty.",
+                "if": {
+                  "flag": "ch5_bin_spoon_taken"
+                }
+              }
+            ],
+            "choices": [
+              {
+                "id": "take_teaspoon",
+                "kind": "action",
+                "text": "TAKE THE TEASPOON FROM THE TRAY.",
+                "if": {
+                  "notFlag": "ch5_bin_spoon_taken"
+                },
+                "to": "ch5_bin_spoon"
+              },
+              {
+                "id": "show_termination_notice",
+                "kind": "action",
+                "text": "SHOW THE TERMINATION NOTICE TO THE SCANNER.",
+                "if": {
+                  "has": "termination_notice",
+                  "notFlag": "ch5_bin_shown_termination_notice"
+                },
+                "effects": [
+                  {
+                    "set": {
+                      "ch5_bin_showing": "termination_notice",
+                      "ch5_bin_shown_termination_notice": true,
+                      "ch5_bin_hat_unfolded": false
+                    }
+                  },
+                  {
+                    "set": {
+                      "ch5_bin_reading": "notice_plain"
+                    }
+                  },
+                  {
+                    "if": {
+                      "item": [
+                        "termination_notice",
+                        "signed"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_reading": "notice_signed"
+                    }
+                  },
+                  {
+                    "if": {
+                      "item": [
+                        "termination_notice",
+                        "under_review"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_reading": "notice_review"
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "ch5_hat_folded",
+                      "flagIs": [
+                        "ch5_hat_paper",
+                        "termination_notice"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_hat_unfolded": true
+                    }
+                  }
+                ],
+                "to": "ch5_bin_show"
+              },
+              {
+                "id": "show_property_claim_ticket",
+                "kind": "action",
+                "text": "SHOW THE PROPERTY CLAIM TICKET TO THE SCANNER.",
+                "if": {
+                  "has": "property_claim_ticket",
+                  "notFlag": "ch5_bin_shown_property_claim_ticket"
+                },
+                "effects": [
+                  {
+                    "set": {
+                      "ch5_bin_showing": "property_claim_ticket",
+                      "ch5_bin_shown_property_claim_ticket": true,
+                      "ch5_bin_hat_unfolded": false
+                    }
+                  },
+                  {
+                    "set": {
+                      "ch5_bin_reading": "claim_three"
+                    }
+                  },
+                  {
+                    "if": {
+                      "flagIs": [
+                        "property_record",
+                        "stored_all"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_reading": "claim_all"
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "ch5_hat_folded",
+                      "flagIs": [
+                        "ch5_hat_paper",
+                        "property_claim_ticket"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_hat_unfolded": true
+                    }
+                  }
+                ],
+                "to": "ch5_bin_show"
+              },
+              {
+                "id": "show_lot_53_dispute_ticket",
+                "kind": "action",
+                "text": "SHOW THE LOT 53 DISPUTE TICKET TO THE SCANNER.",
+                "if": {
+                  "has": "lot_53_dispute_ticket",
+                  "notFlag": "ch5_bin_shown_lot_53_dispute_ticket"
+                },
+                "effects": [
+                  {
+                    "set": {
+                      "ch5_bin_showing": "lot_53_dispute_ticket",
+                      "ch5_bin_shown_lot_53_dispute_ticket": true,
+                      "ch5_bin_hat_unfolded": false
+                    }
+                  },
+                  {
+                    "set": {
+                      "ch5_bin_reading": "lot53"
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "ch5_hat_folded",
+                      "flagIs": [
+                        "ch5_hat_paper",
+                        "lot_53_dispute_ticket"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_hat_unfolded": true
+                    }
+                  }
+                ],
+                "to": "ch5_bin_show"
+              },
+              {
+                "id": "feed_termination_notice",
+                "kind": "action",
+                "text": "FEED THE TERMINATION NOTICE INTO THE DISPOSAL SLOT. PERMANENTLY DESTROYS THE SELECTED DOCUMENT.",
+                "if": {
+                  "has": "termination_notice"
+                },
+                "effects": [
+                  {
+                    "set": {
+                      "ch5_bin_feeding": "termination_notice",
+                      "ch5_paper_fed_termination_notice": true,
+                      "ch5_bin_hat_unfolded": false
+                    }
+                  },
+                  {
+                    "set": {
+                      "ch5_bin_copy": "notice_plain"
+                    }
+                  },
+                  {
+                    "if": {
+                      "item": [
+                        "termination_notice",
+                        "signed"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_copy": "notice_signed"
+                    }
+                  },
+                  {
+                    "if": {
+                      "item": [
+                        "termination_notice",
+                        "under_review"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_copy": "notice_review"
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "ch5_hat_folded",
+                      "flagIs": [
+                        "ch5_hat_paper",
+                        "termination_notice"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_hat_unfolded": true,
+                      "ch5_hat_folded": false,
+                      "ch5_hat_paper": false
+                    }
+                  },
+                  {
+                    "take": [
+                      "termination_notice"
+                    ]
+                  }
+                ],
+                "to": "ch5_bin_feed"
+              },
+              {
+                "id": "feed_property_claim_ticket",
+                "kind": "action",
+                "text": "FEED THE PROPERTY CLAIM TICKET INTO THE DISPOSAL SLOT. PERMANENTLY DESTROYS THE SELECTED DOCUMENT.",
+                "if": {
+                  "has": "property_claim_ticket"
+                },
+                "effects": [
+                  {
+                    "set": {
+                      "ch5_bin_feeding": "property_claim_ticket",
+                      "ch5_paper_fed_property_claim_ticket": true,
+                      "ch5_bin_hat_unfolded": false
+                    }
+                  },
+                  {
+                    "set": {
+                      "ch5_bin_copy": "claim_three"
+                    }
+                  },
+                  {
+                    "if": {
+                      "flagIs": [
+                        "property_record",
+                        "stored_all"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_copy": "claim_all"
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "ch5_hat_folded",
+                      "flagIs": [
+                        "ch5_hat_paper",
+                        "property_claim_ticket"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_hat_unfolded": true,
+                      "ch5_hat_folded": false,
+                      "ch5_hat_paper": false
+                    }
+                  },
+                  {
+                    "take": [
+                      "property_claim_ticket"
+                    ]
+                  }
+                ],
+                "to": "ch5_bin_feed"
+              },
+              {
+                "id": "feed_lot_53_dispute_ticket",
+                "kind": "action",
+                "text": "FEED THE LOT 53 DISPUTE TICKET INTO THE DISPOSAL SLOT. PERMANENTLY DESTROYS THE SELECTED DOCUMENT.",
+                "if": {
+                  "has": "lot_53_dispute_ticket"
+                },
+                "effects": [
+                  {
+                    "set": {
+                      "ch5_bin_feeding": "lot_53_dispute_ticket",
+                      "ch5_paper_fed_lot_53_dispute_ticket": true,
+                      "ch5_bin_hat_unfolded": false
+                    }
+                  },
+                  {
+                    "set": {
+                      "ch5_bin_copy": "lot53"
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "ch5_hat_folded",
+                      "flagIs": [
+                        "ch5_hat_paper",
+                        "lot_53_dispute_ticket"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_hat_unfolded": true,
+                      "ch5_hat_folded": false,
+                      "ch5_hat_paper": false
+                    }
+                  },
+                  {
+                    "take": [
+                      "lot_53_dispute_ticket"
+                    ]
+                  }
+                ],
+                "to": "ch5_bin_feed"
+              },
+              {
+                "id": "leave_bin",
+                "kind": "action",
+                "text": "LEAVE THE BIN AND CONTINUE TOWARDS THE GATE.",
+                "to": "ch5_gate_approach"
+              }
+            ]
+          },
+          "ch5_bin_spoon": {
+            "mode": "narrative",
+            "scene": "security_park/incinerator_bin",
+            "effects": [
+              {
+                "if": {
+                  "lacks": "park_teaspoon"
+                },
+                "give": [
+                  "park_teaspoon"
+                ]
+              },
+              {
+                "set": {
+                  "ch5_bin_spoon_taken": true
+                }
+              }
+            ],
+            "text": [
+              "You lift the teaspoon from the tray.\n\nA lens turns towards your hand.",
+              {
+                "say": "TRANSFER RECORDED.",
+                "who": "park_recording"
+              },
+              {
+                "say": "IT'S A SPOON.",
+                "who": "you"
+              },
+              {
+                "say": "YOUR STATEMENT HAS BEEN RETAINED.",
+                "who": "park_recording"
+              },
+              "You pocket it."
+            ],
+            "choices": [
+              {
+                "id": "show_termination_notice",
+                "kind": "action",
+                "text": "SHOW THE TERMINATION NOTICE TO THE SCANNER.",
+                "if": {
+                  "has": "termination_notice",
+                  "notFlag": "ch5_bin_shown_termination_notice"
+                },
+                "effects": [
+                  {
+                    "set": {
+                      "ch5_bin_showing": "termination_notice",
+                      "ch5_bin_shown_termination_notice": true,
+                      "ch5_bin_hat_unfolded": false
+                    }
+                  },
+                  {
+                    "set": {
+                      "ch5_bin_reading": "notice_plain"
+                    }
+                  },
+                  {
+                    "if": {
+                      "item": [
+                        "termination_notice",
+                        "signed"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_reading": "notice_signed"
+                    }
+                  },
+                  {
+                    "if": {
+                      "item": [
+                        "termination_notice",
+                        "under_review"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_reading": "notice_review"
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "ch5_hat_folded",
+                      "flagIs": [
+                        "ch5_hat_paper",
+                        "termination_notice"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_hat_unfolded": true
+                    }
+                  }
+                ],
+                "to": "ch5_bin_show"
+              },
+              {
+                "id": "show_property_claim_ticket",
+                "kind": "action",
+                "text": "SHOW THE PROPERTY CLAIM TICKET TO THE SCANNER.",
+                "if": {
+                  "has": "property_claim_ticket",
+                  "notFlag": "ch5_bin_shown_property_claim_ticket"
+                },
+                "effects": [
+                  {
+                    "set": {
+                      "ch5_bin_showing": "property_claim_ticket",
+                      "ch5_bin_shown_property_claim_ticket": true,
+                      "ch5_bin_hat_unfolded": false
+                    }
+                  },
+                  {
+                    "set": {
+                      "ch5_bin_reading": "claim_three"
+                    }
+                  },
+                  {
+                    "if": {
+                      "flagIs": [
+                        "property_record",
+                        "stored_all"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_reading": "claim_all"
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "ch5_hat_folded",
+                      "flagIs": [
+                        "ch5_hat_paper",
+                        "property_claim_ticket"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_hat_unfolded": true
+                    }
+                  }
+                ],
+                "to": "ch5_bin_show"
+              },
+              {
+                "id": "show_lot_53_dispute_ticket",
+                "kind": "action",
+                "text": "SHOW THE LOT 53 DISPUTE TICKET TO THE SCANNER.",
+                "if": {
+                  "has": "lot_53_dispute_ticket",
+                  "notFlag": "ch5_bin_shown_lot_53_dispute_ticket"
+                },
+                "effects": [
+                  {
+                    "set": {
+                      "ch5_bin_showing": "lot_53_dispute_ticket",
+                      "ch5_bin_shown_lot_53_dispute_ticket": true,
+                      "ch5_bin_hat_unfolded": false
+                    }
+                  },
+                  {
+                    "set": {
+                      "ch5_bin_reading": "lot53"
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "ch5_hat_folded",
+                      "flagIs": [
+                        "ch5_hat_paper",
+                        "lot_53_dispute_ticket"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_hat_unfolded": true
+                    }
+                  }
+                ],
+                "to": "ch5_bin_show"
+              },
+              {
+                "id": "feed_termination_notice",
+                "kind": "action",
+                "text": "FEED THE TERMINATION NOTICE INTO THE DISPOSAL SLOT. PERMANENTLY DESTROYS THE SELECTED DOCUMENT.",
+                "if": {
+                  "has": "termination_notice"
+                },
+                "effects": [
+                  {
+                    "set": {
+                      "ch5_bin_feeding": "termination_notice",
+                      "ch5_paper_fed_termination_notice": true,
+                      "ch5_bin_hat_unfolded": false
+                    }
+                  },
+                  {
+                    "set": {
+                      "ch5_bin_copy": "notice_plain"
+                    }
+                  },
+                  {
+                    "if": {
+                      "item": [
+                        "termination_notice",
+                        "signed"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_copy": "notice_signed"
+                    }
+                  },
+                  {
+                    "if": {
+                      "item": [
+                        "termination_notice",
+                        "under_review"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_copy": "notice_review"
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "ch5_hat_folded",
+                      "flagIs": [
+                        "ch5_hat_paper",
+                        "termination_notice"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_hat_unfolded": true,
+                      "ch5_hat_folded": false,
+                      "ch5_hat_paper": false
+                    }
+                  },
+                  {
+                    "take": [
+                      "termination_notice"
+                    ]
+                  }
+                ],
+                "to": "ch5_bin_feed"
+              },
+              {
+                "id": "feed_property_claim_ticket",
+                "kind": "action",
+                "text": "FEED THE PROPERTY CLAIM TICKET INTO THE DISPOSAL SLOT. PERMANENTLY DESTROYS THE SELECTED DOCUMENT.",
+                "if": {
+                  "has": "property_claim_ticket"
+                },
+                "effects": [
+                  {
+                    "set": {
+                      "ch5_bin_feeding": "property_claim_ticket",
+                      "ch5_paper_fed_property_claim_ticket": true,
+                      "ch5_bin_hat_unfolded": false
+                    }
+                  },
+                  {
+                    "set": {
+                      "ch5_bin_copy": "claim_three"
+                    }
+                  },
+                  {
+                    "if": {
+                      "flagIs": [
+                        "property_record",
+                        "stored_all"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_copy": "claim_all"
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "ch5_hat_folded",
+                      "flagIs": [
+                        "ch5_hat_paper",
+                        "property_claim_ticket"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_hat_unfolded": true,
+                      "ch5_hat_folded": false,
+                      "ch5_hat_paper": false
+                    }
+                  },
+                  {
+                    "take": [
+                      "property_claim_ticket"
+                    ]
+                  }
+                ],
+                "to": "ch5_bin_feed"
+              },
+              {
+                "id": "feed_lot_53_dispute_ticket",
+                "kind": "action",
+                "text": "FEED THE LOT 53 DISPUTE TICKET INTO THE DISPOSAL SLOT. PERMANENTLY DESTROYS THE SELECTED DOCUMENT.",
+                "if": {
+                  "has": "lot_53_dispute_ticket"
+                },
+                "effects": [
+                  {
+                    "set": {
+                      "ch5_bin_feeding": "lot_53_dispute_ticket",
+                      "ch5_paper_fed_lot_53_dispute_ticket": true,
+                      "ch5_bin_hat_unfolded": false
+                    }
+                  },
+                  {
+                    "set": {
+                      "ch5_bin_copy": "lot53"
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "ch5_hat_folded",
+                      "flagIs": [
+                        "ch5_hat_paper",
+                        "lot_53_dispute_ticket"
+                      ]
+                    },
+                    "set": {
+                      "ch5_bin_hat_unfolded": true,
+                      "ch5_hat_folded": false,
+                      "ch5_hat_paper": false
+                    }
+                  },
+                  {
+                    "take": [
+                      "lot_53_dispute_ticket"
+                    ]
+                  }
+                ],
+                "to": "ch5_bin_feed"
+              },
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_gate_approach"
+              }
+            ]
+          },
+          "ch5_bin_show": {
+            "mode": "narrative",
+            "scene": "security_park/incinerator_bin",
+            "effects": {
+              "set": {
+                "ch5_bin_returned": true
+              }
+            },
+            "text": [
+              {
+                "if": {
+                  "flag": "ch5_bin_hat_unfolded"
+                },
+                "desc": "You unfold the paper hat and smooth the sheet flat."
+              },
+              "You hold the document before the scanner.\n\nA thin light passes across it.\n\nThe bin's speaker reads it aloud.",
+              {
+                "say": "EMPLOYMENT TERMINATED. ACKNOWLEDGEMENT OF RECEIPT.",
+                "who": "park_recording",
+                "if": {
+                  "flagIs": [
+                    "ch5_bin_reading",
+                    "notice_signed"
+                  ]
+                }
+              },
+              {
+                "say": "EMPLOYMENT TERMINATED. REVIEW REQUESTED.",
+                "who": "park_recording",
+                "if": {
+                  "flagIs": [
+                    "ch5_bin_reading",
+                    "notice_review"
+                  ]
+                }
+              },
+              {
+                "say": "EMPLOYMENT TERMINATED.",
+                "who": "park_recording",
+                "if": {
+                  "flagIs": [
+                    "ch5_bin_reading",
+                    "notice_plain"
+                  ]
+                }
+              },
+              {
+                "say": "PERSONAL PROPERTY HELD. COLLECTION ON DEPARTURE.",
+                "who": "park_recording",
+                "if": {
+                  "flagIs": [
+                    "ch5_bin_showing",
+                    "property_claim_ticket"
+                  ]
+                }
+              },
+              {
+                "say": "LOT FIFTY-THREE. LACK OF PRIVACY. CUSTOMER PRESENT.",
+                "who": "park_recording",
+                "if": {
+                  "flagIs": [
+                    "ch5_bin_showing",
+                    "lot_53_dispute_ticket"
+                  ]
+                }
+              },
+              {
+                "say": "YOU DON'T NEED TO ANNOUNCE IT.",
+                "who": "you"
+              },
+              {
+                "say": "WRITTEN INFORMATION DETECTED. POSSIBLE CONTRABAND.",
+                "who": "park_recording"
+              },
+              {
+                "say": "I WAS JUST SHOWING YOU.",
+                "who": "you"
+              },
+              {
+                "say": "RECORDED AS VOLUNTARY DISCLOSURE.",
+                "who": "park_recording"
+              },
+              {
+                "if": {
+                  "flag": "ch5_bin_hat_unfolded"
+                },
+                "desc": "You fold it back into a hat."
+              },
+              "You put the document away."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_bin_inspect"
+              }
+            ]
+          },
+          "ch5_bin_feed": {
+            "mode": "narrative",
+            "scene": "security_park/incinerator_bin",
+            "effects": {
+              "set": {
+                "ch5_bin_returned": true,
+                "ch5_bin_copy_retained": true
+              }
+            },
+            "text": [
+              {
+                "if": {
+                  "flag": "ch5_bin_hat_unfolded"
+                },
+                "desc": "You unfold the paper hat and smooth the sheet flat."
+              },
+              "You slide the selected paper into the disposal slot.\n\nA roller catches it.\n\nThe scanner reads it before drawing it further inside.",
+              {
+                "say": "DOCUMENT CAPTURED.",
+                "who": "park_recording"
+              },
+              "A bright orange light fills the narrow opening.\n\nThe paper curls, blackens and disappears.",
+              {
+                "say": "CONFIDENTIAL MATERIAL DESTROYED.",
+                "who": "park_recording"
+              },
+              "The display lights up:\n\nVIEW RETAINED COPY?",
+              {
+                "say": "YOU KEPT A COPY?",
+                "who": "you"
+              },
+              {
+                "say": "OF COURSE. OTHERWISE WE WOULDN'T KNOW WHAT WE DESTROYED.",
+                "who": "park_recording"
+              }
+            ],
+            "choices": [
+              {
+                "id": "view_copy",
+                "kind": "action",
+                "text": "VIEW THE RETAINED COPY.",
+                "to": "ch5_bin_copy"
+              },
+              {
+                "id": "leave_bin_after_feed",
+                "kind": "action",
+                "text": "LEAVE THE BIN.",
+                "to": "ch5_gate_approach"
+              }
+            ]
+          },
+          "ch5_bin_copy": {
+            "mode": "narrative",
+            "scene": "security_park/incinerator_bin",
+            "text": [
+              "The display shows the document you have just destroyed.",
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_bin_copy",
+                    "notice_signed"
+                  ]
+                },
+                "desc": "YOUR PINK CARBON COPY OF A TERMINATION NOTICE. YOUR SIGNATURE IS LEGIBLE, EVEN THROUGH THE SMUDGE. THE FORM STATES THAT RECEIPT DOES NOT MEAN AGREEMENT."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_bin_copy",
+                    "notice_review"
+                  ]
+                },
+                "desc": "A PINK CARBON COPY MARKED REVIEW REQUESTED. IT CONFIRMS THAT AN OBJECTION WAS RECEIVED, NOT THAT YOUR JOB IS RESTORED."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_bin_copy",
+                    "notice_plain"
+                  ]
+                },
+                "desc": "A PINK TRIPLICATE TERMINATION FORM. THE PAPER IS THIN AND RATHER PROUD OF ITSELF."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_bin_copy",
+                    "claim_all"
+                  ]
+                },
+                "desc": "AN EXPOSITION OF EVERYTHING PROPERTY CLAIM TICKET. FOUR PERSONAL ARTICLES ARE LISTED AS HELD FOR YOUR CONVENIENCE. COLLECTION: ON DEPARTURE. THE DEPARTURE FIELD IS BLANK."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_bin_copy",
+                    "claim_three"
+                  ]
+                },
+                "desc": "AN EXPOSITION OF EVERYTHING PROPERTY CLAIM TICKET. THREE PERSONAL ARTICLES ARE LISTED AS HELD FOR YOUR CONVENIENCE. COLLECTION: ON DEPARTURE. THE DEPARTURE FIELD IS BLANK."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_bin_copy",
+                    "lot53"
+                  ]
+                },
+                "desc": "A RED CARBON-COPY TICKET FOR LOT 53. REASON: LACK OF PRIVACY — CUSTOMER PRESENT. THE CLERK HAS STAMPED IT HOLD FOR INSPECTION."
+              },
+              "Beneath it, a line of smaller text appears:\n\nAN ADDITIONAL COPY HAS BEEN RETAINED FOR BACKUP PURPOSES."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_bin_inspect"
+              }
+            ]
+          },
+          "ch5_gate_approach": {
+            "mode": "narrative",
+            "scene": "security_park/internal_gate",
+            "text": [
+              {
+                "if": {
+                  "notFlag": "ch5_gate_seen"
+                },
+                "desc": "You follow the path beyond the recess.\n\nAhead, a metal fence crosses the path. Its only opening contains an ordinary waist-high pedestrian gate.\n\nPEDESTRIAN PROTECTION DEMONSTRATION.\n\nYou approach the pedestrian gate.\n\nIt swings open.\n\nA green lamp lights on the post."
+              },
+              {
+                "say": "PLEASE ENTER.",
+                "who": "park_recording",
+                "if": {
+                  "notFlag": "ch5_gate_seen"
+                }
+              },
+              {
+                "if": {
+                  "notFlag": "ch5_gate_seen"
+                },
+                "desc": "You take a cautious step closer.\n\nA dry twig lies across the threshold. You nudge it forward with your shoe.\n\nThe gate snaps shut.\n\nThe twig breaks."
+              },
+              {
+                "say": "INTRUSION PREVENTED.",
+                "who": "park_recording",
+                "if": {
+                  "notFlag": "ch5_gate_seen"
+                }
+              },
+              {
+                "if": {
+                  "notFlag": "ch5_gate_seen"
+                },
+                "desc": "A moment later, it opens again."
+              },
+              {
+                "if": {
+                  "flag": "ch5_gate_seen"
+                },
+                "desc": "You stand before the pedestrian gate again.\n\nIt swings open."
+              },
+              {
+                "say": "PLEASE ENTER.",
+                "who": "park_recording"
+              },
+              "Three indicators glow on the post.\n\nWELCOME FUNCTION — ACTIVE.\nSECURITY FUNCTION — ACTIVE.\nANTI-CLIMB — ACTIVE.\n\nBelow them, a small control cover is held in place by a broad slotted screw."
+            ],
+            "choices": [
+              {
+                "id": "step_through",
+                "kind": "action",
+                "text": "STEP THROUGH AS THE GATE OPENS.",
+                "check": {
+                  "id": "ch5_gate_timing",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "effects": {
+                    "set": {
+                      "ch5_gate_crossing": "timed",
+                      "ch5_gate_passed": true
+                    }
+                  },
+                  "to": "ch5_gate_timed"
+                },
+                "fail": {
+                  "to": "ch5_gate_fatal_closed_to_the_public"
+                }
+              },
+              {
+                "id": "examine_post",
+                "kind": "action",
+                "text": "EXAMINE THE CONTROL POST.",
+                "if": {
+                  "notFlag": "ch5_gate_post_examined"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_gate_seen": true
+                  }
+                },
+                "to": "ch5_gate_post"
+              },
+              {
+                "id": "use_teaspoon_cover",
+                "kind": "action",
+                "text": "USE THE TEASPOON TO REMOVE THE CONTROL COVER.",
+                "if": {
+                  "flag": "ch5_gate_post_examined",
+                  "has": "park_teaspoon"
+                },
+                "to": "ch5_gate_cover"
+              },
+              {
+                "id": "climb_gate",
+                "kind": "action",
+                "text": "CLIMB OVER THE GATE INSTEAD.",
+                "check": {
+                  "id": "ch5_gate_climb",
+                  "sides": 6,
+                  "need": 5
+                },
+                "pass": {
+                  "effects": {
+                    "set": {
+                      "ch5_gate_crossing": "climbed",
+                      "ch5_gate_passed": true
+                    }
+                  },
+                  "to": "ch5_gate_climbed"
+                },
+                "fail": {
+                  "to": "ch5_gate_fatal_closed_to_the_public"
+                }
+              },
+              {
+                "id": "back_to_bin",
+                "kind": "action",
+                "text": "GO BACK TO THE BIN FOR THE TEASPOON.",
+                "if": {
+                  "flag": "ch5_gate_post_examined",
+                  "flagIs": [
+                    "ch5_bin_inspected",
+                    true
+                  ],
+                  "notFlag": "ch5_bin_spoon_taken"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_bin_returned": true
+                  }
+                },
+                "to": "ch5_bin_inspect"
+              }
+            ]
+          },
+          "ch5_gate_post": {
+            "mode": "narrative",
+            "scene": "security_park/internal_gate",
+            "effects": {
+              "set": {
+                "ch5_gate_post_examined": true
+              }
+            },
+            "text": "You crouch beside the post.\n\nThe cover's screw has a wide, shallow slot.\n\nA fingernail won't shift it.",
+            "choices": [
+              {
+                "id": "use_teaspoon_cover",
+                "kind": "action",
+                "text": "USE THE TEASPOON TO REMOVE THE CONTROL COVER.",
+                "if": {
+                  "has": "park_teaspoon"
+                },
+                "to": "ch5_gate_cover"
+              },
+              {
+                "id": "back_to_bin",
+                "kind": "action",
+                "text": "GO BACK TO THE BIN FOR THE TEASPOON.",
+                "if": {
+                  "flag": "ch5_bin_inspected",
+                  "notFlag": "ch5_bin_spoon_taken"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_bin_returned": true
+                  }
+                },
+                "to": "ch5_bin_inspect"
+              },
+              {
+                "id": "step_back",
+                "kind": "action",
+                "text": "STEP BACK FROM THE POST.",
+                "to": "ch5_gate_approach"
+              }
+            ],
+            "use": {
+              "park_teaspoon": {
+                "kind": "action",
+                "to": "ch5_gate_cover"
+              }
+            }
+          },
+          "ch5_gate_cover": {
+            "mode": "narrative",
+            "scene": "security_park/internal_gate",
+            "effects": {
+              "set": {
+                "ch5_gate_cover_open": true
+              }
+            },
+            "text": "You fit the spoon handle into the slot and turn.\n\nThe screw loosens.\n\nBehind the cover are two matching switches:\n\nWELCOME. SECURITY.\n\nBeneath them:\n\nSERVICE BYPASS — HOLD GATE OPEN.",
+            "choices": [
+              {
+                "id": "engage_bypass",
+                "kind": "action",
+                "text": "ENGAGE SERVICE BYPASS.",
+                "effects": {
+                  "set": {
+                    "ch5_gate_service_bypass": true,
+                    "ch5_gate_crossing": "service",
+                    "ch5_gate_passed": true
+                  }
+                },
+                "to": "ch5_gate_bypass"
+              }
+            ]
+          },
+          "ch5_gate_bypass": {
+            "mode": "narrative",
+            "scene": "security_park/internal_gate",
+            "text": [
+              "You move the selector.\n\nThe gate opens.\n\nA small amber lamp lights:\n\nSERVICE.\n\nYou step through.",
+              {
+                "say": "PLEASE ENTER.",
+                "who": "park_recording"
+              },
+              "This time, it stays open."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_property_station",
+                "effects": {
+                  "set": {
+                    "ch5_station_via": "internal_gate"
+                  }
+                }
+              }
+            ]
+          },
+          "ch5_gate_timed": {
+            "mode": "narrative",
+            "scene": "security_park/internal_gate",
+            "text": [
+              "You move as the gate opens.\n\nIt snaps shut just behind your heels.",
+              {
+                "say": "PLEASE ENTER.",
+                "who": "park_recording"
+              },
+              {
+                "say": "I HAVE.",
+                "who": "you"
+              },
+              {
+                "say": "INTRUSION PREVENTED.",
+                "who": "park_recording"
+              },
+              "You keep going."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_property_station",
+                "effects": {
+                  "set": {
+                    "ch5_station_via": "internal_gate"
+                  }
+                }
+              }
+            ]
+          },
+          "ch5_gate_climbed": {
+            "mode": "narrative",
+            "scene": "security_park/internal_gate",
+            "text": [
+              "You put one hand on the top rail.\n\nThe ANTI-CLIMB indicator flashes. The gate begins to move beneath your hand.\n\nYou swing your legs clear before the rail moves.\n\nYou land on the far side.",
+              {
+                "say": "CLIMBING PREVENTED.",
+                "who": "park_recording"
+              },
+              {
+                "say": "NOT QUITE.",
+                "who": "you"
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_property_station",
+                "effects": {
+                  "set": {
+                    "ch5_station_via": "internal_gate"
+                  }
+                }
+              }
+            ]
+          },
+          "ch5_gate_fatal_closed_to_the_public": {
+            "mode": "narrative",
+            "scene": "security_park/internal_gate",
+            "text": [
+              {
+                "if": {
+                  "failed": "ch5_gate_timing"
+                },
+                "desc": "You step through.\n\nThe gate begins closing before your second foot reaches the other side.\n\nYou try to turn sideways.\n\nIt completes its movement anyway."
+              },
+              {
+                "if": {
+                  "failed": "ch5_gate_climb"
+                },
+                "desc": "You put one hand on the top rail.\n\nThe ANTI-CLIMB indicator flashes. The gate begins to move beneath your hand.\n\nThe rail swings beneath your weight. You lose your footing and land across the opening as the gate shuts."
+              },
+              {
+                "say": "VISITOR ADMITTED.",
+                "who": "park_recording"
+              },
+              "A second indicator turns green.",
+              {
+                "say": "INTRUSION PREVENTED.",
+                "who": "park_recording"
+              },
+              "The gate opens again.",
+              {
+                "say": "PLEASE ENTER.",
+                "who": "park_recording"
+              }
+            ],
+            "choices": [
+              {
+                "id": "restart_closed_to_the_public",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "ch5_park_map": {
+            "mode": "narrative",
+            "scene": "security_park/park_map",
+            "effects": {
+              "set": {
+                "ch5_map_visited": true
+              }
+            },
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_map_arrival",
+                    "carried"
+                  ]
+                },
+                "desc": "Several turns later, it stops before a large park map.\n\nThe robot sets you down and points."
+              },
+              {
+                "say": "THERE.",
+                "who": "park_protector",
+                "if": {
+                  "flagIs": [
+                    "ch5_map_arrival",
+                    "carried"
+                  ]
+                }
+              },
+              {
+                "say": "YOU BROUGHT ME TO A MAP?",
+                "who": "you",
+                "if": {
+                  "flagIs": [
+                    "ch5_map_arrival",
+                    "carried"
+                  ]
+                }
+              },
+              {
+                "say": "LOCATION REQUEST FULFILLED.",
+                "who": "park_protector",
+                "if": {
+                  "flagIs": [
+                    "ch5_map_arrival",
+                    "carried"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_map_arrival",
+                    "carried"
+                  ]
+                },
+                "desc": "Its head turns towards another visitor.\n\nYou stand beneath the map, considerably farther from the sign you passed."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_map_arrival",
+                    "on_foot"
+                  ]
+                },
+                "desc": "You follow the robot along the left branch.\n\nSeveral turns later, it stops before a large park map and points."
+              },
+              {
+                "say": "THERE.",
+                "who": "park_protector",
+                "if": {
+                  "flagIs": [
+                    "ch5_map_arrival",
+                    "on_foot"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_map_arrival",
+                    "on_foot"
+                  ]
+                },
+                "desc": "Then it turns on its tracks and rolls away."
+              },
+              "A small blue toilet symbol stands beside a boathouse on the far side of the lake. A landing is marked on the nearer bank.\n\nA blue line runs from YOU ARE HERE between the exhibition stands to the landing.\n\nA thinner line follows a service track behind the exhibition plots to a small square marked PROPERTY RETURN."
+            ],
+            "choices": [
+              {
+                "id": "follow_lake_path",
+                "kind": "action",
+                "text": "FOLLOW THE PATH TOWARDS THE LAKE.",
+                "effects": {
+                  "set": {
+                    "ch5_lake_via": "map"
+                  }
+                },
+                "to": "ch5_lake_landing"
+              },
+              {
+                "id": "take_service_track",
+                "kind": "action",
+                "text": "TAKE THE SERVICE TRACK TOWARDS PROPERTY RETURN.",
+                "effects": {
+                  "set": {
+                    "ch5_station_via": "map"
+                  }
+                },
+                "to": "ch5_property_station"
+              }
+            ]
+          },
+          "ch5_property_station": {
+            "mode": "narrative",
+            "scene": "security_park/property_return_station",
+            "effects": [
+              {
+                "set": {
+                  "ch5_station_visited": true
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "property_record",
+                    "stored_all"
+                  ]
+                },
+                "set": {
+                  "ch5_property_record_claimable": true
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "property_record",
+                    "stored_three"
+                  ]
+                },
+                "set": {
+                  "ch5_property_record_claimable": true
+                }
+              }
+            ],
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_station_via",
+                    "map"
+                  ]
+                },
+                "desc": "You follow the service track behind the exhibition plots.\n\nA broad metal pipe runs overhead, supported on concrete posts. At each bend, heavy clamps hold its sections together.\n\nThe pipe enters a cabinet beneath a narrow awning.\n\nPROPERTY RETURN."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_station_via",
+                    "internal_gate"
+                  ]
+                },
+                "desc": "You follow the path away from the gate.\n\nIts instructions fade behind you.\n\nThe path bends around the backs of the exhibition plots. A broad metal pipe runs overhead on concrete supports.\n\nAt the next junction, it enters a cabinet beneath a narrow awning.\n\nPROPERTY RETURN.\n\nYou approach the display."
+              },
+              "Below the display is a broad receiving chamber.\n\nThe screen lights as you approach.",
+              {
+                "say": "PRESENT CLAIM TICKET.",
+                "who": "park_recording"
+              },
+              {
+                "if": {
+                  "has": "property_claim_ticket",
+                  "notFlag": "ch5_property_claim_resolved",
+                  "flagIs": [
+                    "property_record",
+                    "stored_all"
+                  ]
+                },
+                "desc": "You remember the ticket from the entrance."
+              },
+              {
+                "if": {
+                  "has": "property_claim_ticket",
+                  "notFlag": "ch5_property_claim_resolved",
+                  "flagIs": [
+                    "property_record",
+                    "stored_three"
+                  ]
+                },
+                "desc": "You remember the ticket from the entrance."
+              },
+              {
+                "if": {
+                  "has": "property_claim_ticket",
+                  "flag": "ch5_hat_folded",
+                  "flagIs": [
+                    "ch5_hat_paper",
+                    "property_claim_ticket"
+                  ]
+                },
+                "desc": "It is still folded into a paper hat."
+              },
+              {
+                "if": {
+                  "flag": "ch5_paper_fed_property_claim_ticket"
+                },
+                "desc": "You remember the ticket from the entrance. The ticket itself went into the security bin."
+              }
+            ],
+            "choices": [
+              {
+                "id": "redeem_claim",
+                "kind": "action",
+                "text": "REDEEM YOUR PROPERTY CLAIM TICKET.",
+                "if": {
+                  "has": "property_claim_ticket",
+                  "flag": "ch5_property_record_claimable",
+                  "notFlag": "ch5_property_claim_resolved"
+                },
+                "effects": [
+                  {
+                    "set": {
+                      "ch5_station_ticket_unfolded": false
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "ch5_hat_folded",
+                      "flagIs": [
+                        "ch5_hat_paper",
+                        "property_claim_ticket"
+                      ]
+                    },
+                    "set": {
+                      "ch5_station_ticket_unfolded": true,
+                      "ch5_hat_folded": false,
+                      "ch5_hat_paper": false
+                    }
+                  },
+                  {
+                    "take": [
+                      "property_claim_ticket"
+                    ],
+                    "set": {
+                      "ch5_property_claim_resolved": true
+                    }
+                  }
+                ],
+                "check": {
+                  "id": "ch5_property_parcel",
+                  "sides": 6,
+                  "need": 3
+                },
+                "pass": {
+                  "effects": {
+                    "set": {
+                      "ch5_parcel_result": "intact"
+                    }
+                  },
+                  "to": "ch5_station_intact"
+                },
+                "fail": {
+                  "effects": {
+                    "set": {
+                      "ch5_parcel_result": "broken"
+                    }
+                  },
+                  "to": "ch5_station_broken"
+                }
+              },
+              {
+                "id": "walk_past",
+                "kind": "action",
+                "text": "WALK PAST THE RETURN STATION.",
+                "to": "ch5_station_onward"
+              }
+            ]
+          },
+          "ch5_station_intact": {
+            "mode": "narrative",
+            "scene": "security_park/property_return_station",
+            "text": [
+              {
+                "if": {
+                  "flag": "ch5_station_ticket_unfolded"
+                },
+                "desc": "You unfold the paper hat and smooth the ticket flat."
+              },
+              "You feed the claim ticket into the slot.\n\nThe machine draws it in.\n\nA distant clunk travels along the overhead pipe.\n\nSomething comes towards you at considerable speed.\n\nThe receiving chamber gives a heavy bang.\n\nPROPERTY RETURN: COMPLETE.\n\nThe delivery hatch opens.",
+              "Your deposited belongings sit inside a broad carrier capsule.\n\nEach returned article still bears its numbered intake tag.\n\nYou check the contents carefully.\n\nEverything you actually left with them is here.",
+              {
+                "say": "PLEASE CONFIRM THAT YOUR PROPERTY HAS BEEN RETURNED.",
+                "who": "park_recording"
+              },
+              {
+                "say": "IT HAS.",
+                "who": "you"
+              },
+              {
+                "say": "CONFIRMATION RETURNED.",
+                "who": "park_recording"
+              }
+            ],
+            "choices": [
+              {
+                "id": "collect_belongings",
+                "kind": "action",
+                "text": "COLLECT YOUR RETURNED BELONGINGS.",
+                "effects": [
+                  {
+                    "if": {
+                      "notFlag": "ch5_parcel_collected"
+                    },
+                    "set": {
+                      "ch5_return_timing_clicker": true,
+                      "ch5_return_desk_plant": true,
+                      "ch5_return_red_stapler": true,
+                      "ch5_return_rubber_band_ball": true
+                    }
+                  },
+                  {
+                    "if": {
+                      "flagIs": [
+                        "retained_item",
+                        "timing_clicker"
+                      ]
+                    },
+                    "set": {
+                      "ch5_return_timing_clicker": false
+                    }
+                  },
+                  {
+                    "if": {
+                      "flagIs": [
+                        "retained_item",
+                        "desk_plant"
+                      ]
+                    },
+                    "set": {
+                      "ch5_return_desk_plant": false
+                    }
+                  },
+                  {
+                    "if": {
+                      "flagIs": [
+                        "retained_item",
+                        "red_stapler"
+                      ]
+                    },
+                    "set": {
+                      "ch5_return_red_stapler": false
+                    }
+                  },
+                  {
+                    "if": {
+                      "flagIs": [
+                        "retained_item",
+                        "rubber_band_ball"
+                      ]
+                    },
+                    "set": {
+                      "ch5_return_rubber_band_ball": false
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "ch5_return_timing_clicker"
+                    },
+                    "give": [
+                      "timing_clicker"
+                    ]
+                  },
+                  {
+                    "if": {
+                      "flag": "ch5_return_desk_plant"
+                    },
+                    "give": [
+                      "desk_plant"
+                    ]
+                  },
+                  {
+                    "if": {
+                      "flag": "ch5_return_red_stapler"
+                    },
+                    "give": [
+                      "red_stapler"
+                    ]
+                  },
+                  {
+                    "if": {
+                      "flag": "ch5_return_rubber_band_ball"
+                    },
+                    "give": [
+                      "rubber_band_ball"
+                    ]
+                  },
+                  {
+                    "set": {
+                      "ch5_parcel_collected": true,
+                      "ch5_return_timing_clicker": false,
+                      "ch5_return_desk_plant": false,
+                      "ch5_return_red_stapler": false,
+                      "ch5_return_rubber_band_ball": false
+                    }
+                  }
+                ],
+                "to": "ch5_station_onward"
+              }
+            ]
+          },
+          "ch5_station_broken": {
+            "mode": "narrative",
+            "scene": "security_park/property_return_station",
+            "text": [
+              {
+                "if": {
+                  "flag": "ch5_station_ticket_unfolded"
+                },
+                "desc": "You unfold the paper hat and smooth the ticket flat."
+              },
+              "You feed the claim ticket into the slot.\n\nThe machine draws it in.\n\nA distant clunk travels along the overhead pipe.\n\nSomething comes towards you at considerable speed.\n\nThe receiving chamber gives a heavy bang.\n\nPROPERTY RETURN: COMPLETE.\n\nThe delivery hatch opens.",
+              "Bent metal, cracked plastic and fragments of things you cannot identify fill the capsule.\n\nA numbered intake tag lies on top.\n\nIt is the best-preserved part.",
+              {
+                "say": "THESE WERE MY THINGS.",
+                "who": "you"
+              },
+              {
+                "say": "YOUR PROPERTY HAS BEEN RETURNED.",
+                "who": "park_recording"
+              },
+              "The machine waits for you to collect it."
+            ],
+            "choices": [
+              {
+                "id": "take_broken_bits",
+                "kind": "action",
+                "text": "TAKE THE PILE OF BROKEN BITS.",
+                "effects": [
+                  {
+                    "if": {
+                      "notFlag": "ch5_parcel_collected",
+                      "lacks": "broken_property_bits"
+                    },
+                    "give": [
+                      "broken_property_bits"
+                    ]
+                  },
+                  {
+                    "set": {
+                      "ch5_parcel_collected": true
+                    }
+                  }
+                ],
+                "to": "ch5_station_onward"
+              }
+            ]
+          },
+          "ch5_station_onward": {
+            "mode": "narrative",
+            "scene": "security_park/property_return_station",
+            "text": "You leave the awning.\n\nThe broad pipe turns back towards the Exposition buildings. The footpath continues between the security exhibits.\n\nYou follow the path.",
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "later_park_arrival"
+              }
+            ]
+          },
+          "later_park_arrival": {
+            "mode": "narrative",
+            "scene": "security_park/later_park_paths",
+            "effects": {
+              "set": {
+                "ch5_later_fence": "not_triggered",
+                "ch5_later_fence_enabled": true,
+                "ch5_later_foam_triggered": false,
+                "ch5_later_foam_discharge": "not_triggered",
+                "ch5_later_local_shutdown": false
+              }
+            },
+            "text": "The path carries you beyond the property-return station.\n\nA supply cable follows a narrow maintenance verge towards a low depot. A worn footpath crosses the grass towards a building with a drinking fountain outside. Farther across the lawn, you can see the refreshments kiosk and a second small brick building.",
+            "choices": [
+              {
+                "id": "take_later_path",
+                "kind": "action",
+                "text": "TAKE THE FOOTPATH TOWARDS THE DRINKING FOUNTAIN.",
+                "to": "fence_arrival"
+              },
+              {
+                "id": "cross_later_lawn",
+                "kind": "action",
+                "text": "CROSS THE LAWN TOWARDS THE REFRESHMENTS.",
+                "to": "foam_arrival"
+              },
+              {
+                "id": "follow_later_supply",
+                "kind": "action",
+                "text": "FOLLOW THE SUPPLY CABLE TOWARDS THE DEPOT.",
+                "to": "depot_early"
+              }
+            ]
+          },
+          "fence_arrival": {
+            "mode": "narrative",
+            "scene": "security_park/rising_fence",
+            "effects": {
+              "set": {
+                "ch5_later_fence": "active"
+              }
+            },
+            "text": [
+              "You follow a worn path across the grass. On the other side stands a small park building. You can make out a drinking fountain and two doors.\n\nA metal panel rises behind you.\n\nThen another.\n\nThey meet with a solid click.",
+              {
+                "say": "WELCOME TO THE EXPOSITION'S SELF-ESTABLISHING SECURITY PERIMETER.",
+                "who": "park_recording"
+              },
+              "Panels begin rising along both sides of the path. Ahead, a final section pushes through the turf, shedding dirt from its pointed top.",
+              {
+                "say": "INSTALLATION WITHOUT INTERRUPTION TO NORMAL PEDESTRIAN ACTIVITY.",
+                "who": "park_recording"
+              },
+              "You stop.\n\nInside the new enclosure, a second row begins to rise.\n\nOne section catches on a buried sprinkler pipe. It jerks upward, drops an inch, then tries again. Beneath it, a narrow service cover bangs open with every attempt.\n\nAhead, there is still a gap.\n\nAbove the fence, you can still see the two doors."
+            ],
+            "choices": [
+              {
+                "id": "run_gap",
+                "kind": "action",
+                "text": "RUN FOR THE REMAINING GAP.",
+                "to": "fence_run"
+              },
+              {
+                "id": "open_cover",
+                "kind": "action",
+                "text": "PULL OPEN THE SERVICE COVER BENEATH THE JAMMED SECTION.",
+                "to": "fence_release"
+              },
+              {
+                "id": "climb_fence",
+                "kind": "action",
+                "text": "CLIMB WHILE THE PANELS ARE STILL LOW.",
+                "check": {
+                  "id": "ch5_later_fence_climb",
+                  "sides": 6,
+                  "need": 3
+                },
+                "pass": {
+                  "to": "fence_climb_success"
+                },
+                "fail": {
+                  "to": "fatal_perimeter_complete"
+                }
+              }
+            ]
+          },
+          "fence_run": {
+            "mode": "narrative",
+            "scene": "security_park/rising_fence",
+            "text": [
+              "You run.\n\nThe final panel rises ahead of you, lifting a rectangle of turf on its pointed top.\n\nYou turn sideways and squeeze through.\n\nBehind you, the panel locks into place.",
+              {
+                "say": "PERIMETER ESTABLISHED IN RECORD TIME.",
+                "who": "park_recording"
+              },
+              "A small gate opens beside your knee.\n\nAn automated mower rolls through it, pauses to let you pass, and continues towards the grass.\n\nThe gate closes.\n\nYou look from it to the fence.\n\nThen you keep moving towards the park building."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "fence_building_approach"
+              }
+            ]
+          },
+          "fence_release": {
+            "mode": "narrative",
+            "scene": "security_park/fence_mechanism",
+            "text": [
+              "You crouch beside the service cover.\n\nEach time the panel tries to rise, the trapped sprinkler pipe bends a little further. Water spurts from a joint, pattering against the underside of the cover.\n\nYou pull it open.\n\nInside is a yellow lever beside a small diagram: pull the lever down, and the fence folds flat.\n\nYou pull.\n\nThe panel sinks into the ground. You release the lever.\n\nIt immediately starts rising again.",
+              {
+                "say": "MANUAL OVERRIDE ENDED. THANK YOU FOR YOUR ASSISTANCE.",
+                "who": "park_recording"
+              },
+              "Beyond the lowered section, a narrow concrete channel leads under the fence towards the park building. Water from the broken sprinkler is already running along it.\n\nThe lever has a return spring. Beside it is a fixed mounting hook."
+            ],
+            "choices": [
+              {
+                "id": "squeeze_past",
+                "kind": "action",
+                "text": "HOLD THE LEVER DOWN AND SQUEEZE THROUGH.",
+                "check": {
+                  "id": "ch5_later_fence_release",
+                  "sides": 6,
+                  "need": 3
+                },
+                "pass": {
+                  "to": "fence_squeeze_success"
+                },
+                "fail": {
+                  "to": "fatal_perimeter_complete"
+                }
+              },
+              {
+                "id": "rubber_band_ball",
+                "kind": "action",
+                "text": "USE A RUBBER BAND TO HOLD THE LEVER DOWN.",
+                "to": "fence_band",
+                "if": {
+                  "has": "rubber_band_ball"
+                }
+              },
+              {
+                "id": "crawl_channel",
+                "kind": "action",
+                "text": "CRAWL ALONG THE DRAINAGE CHANNEL.",
+                "to": "fence_drainage"
+              }
+            ]
+          },
+          "fence_squeeze_success": {
+            "mode": "narrative",
+            "scene": "security_park/rising_fence",
+            "effects": {
+              "set": {
+                "ch5_later_coat_torn": true
+              }
+            },
+            "text": [
+              "You pull the lever down until the panel disappears beneath the grass.\n\nKeeping one hand on it, you step across.\n\nYour fingers slip from the handle.\n\nThe machinery starts immediately.\n\nThe panel catches the back of your coat.\n\nYou wrench forward. A seam gives way, and you stumble onto the path outside.\n\nBehind you, a scrap of fabric rises neatly into position between two steel sections.",
+              {
+                "say": "PERIMETER INTEGRITY CONFIRMED.",
+                "who": "park_recording"
+              },
+              "You check yourself. Everything essential appears to have made it."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "fence_building_approach"
+              }
+            ]
+          },
+          "fence_band": {
+            "mode": "narrative",
+            "scene": "security_park/fence_mechanism",
+            "effects": {
+              "set": {
+                "ch5_later_fence_section_held": true
+              }
+            },
+            "text": [
+              "You unwind an outer band from the ball and stretch it between the lever and the mounting hook.\n\nThe panel settles beneath the grass.\n\nYou cautiously loosen your grip.\n\nIt stays down.\n\nYou step across.",
+              {
+                "say": "PERMANENT SECURITY. FLEXIBLE SOLUTIONS.",
+                "who": "park_recording"
+              },
+              "For once, you agree."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "fence_building_approach"
+              }
+            ]
+          },
+          "fence_drainage": {
+            "mode": "narrative",
+            "scene": "security_park/drainage_channel",
+            "effects": {
+              "set": {
+                "ch5_later_wet": true
+              }
+            },
+            "text": [
+              "You lower yourself into the channel. Cold sprinkler water runs into your sleeves.\n\nHalfway through, something brushes your ankle.\n\nIt is a leaf.\n\nYou continue with considerably more urgency than the leaf warrants.",
+              "You climb out beneath an outdoor tap. Your sleeves empty into the channel behind you.\n\nA pair of muddy boots stands beside the back door.\n\nAbove the tap hangs a sign.\n\nPLEASE KEEP WATER OFF THE GRASS.\n\nYou wring out one cuff over the paving.\n\nThe door beside the boots is ajar. Warm air carries the smell of machine oil.\n\nInside, a control board covers most of one wall. Beneath it stands a large black switch.\n\nPERIMETER MOTOR — RUN / STOP.\n\nYou step inside."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "fence_building_service_room"
+              }
+            ]
+          },
+          "fence_climb_success": {
+            "mode": "narrative",
+            "scene": "security_park/planting_bed",
+            "effects": {
+              "set": {
+                "ch5_later_coat_torn": true
+              }
+            },
+            "text": [
+              "You plant a shoe on a horizontal rail and pull yourself up.\n\nThe panel rises beneath you.\n\nFor one encouraging second, it does most of the climbing.\n\nThen the adjoining sections begin moving at different speeds.\n\nYou swing a leg over.\n\nYour coat catches on a joint. You pull hard, hear fabric tear, and drop into the planting bed outside.",
+              "A shrub beside your head clicks.\n\nYou roll away before it finishes turning.\n\nA narrow strip of paving runs between the plants and the park building. You follow it to the open service-room door.\n\nBehind you, the fence announces its completion.\n\nYou have already heard enough."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "fence_building_service_room"
+              }
+            ]
+          },
+          "fence_building_approach": {
+            "mode": "narrative",
+            "scene": "security_park/fence_side_building",
+            "text": [
+              "The drinking fountain produces a weak stream of warm water.\n\nYou leave it alone.\n\nOne door bears a toilet pictogram. Beside its handle, a little green window reads VACANT.\n\nYou press the handle.\n\nA bolt clicks inside the frame.",
+              {
+                "say": "FOR YOUR PROTECTION, PUBLIC FACILITIES WILL UNLOCK WHEN THE SURROUNDING AREA IS SECURE.",
+                "who": "park_recording"
+              },
+              "Through a narrow window beside the other door, you can see a control board. Rows of green lamps surround one blinking amber square.\n\nA tiny fence diagram identifies the unfinished section.\n\nSomewhere behind you, its motor tries again."
+            ],
+            "choices": [
+              {
+                "id": "enter_service_room",
+                "kind": "action",
+                "text": "ENTER THE SERVICE ROOM AND LOOK FOR A MANUAL DOOR RELEASE.",
+                "to": "fence_building_service_room"
+              },
+              {
+                "id": "pavilion_temporary_staff_pass",
+                "kind": "action",
+                "text": "PRESENT YOUR TEMPORARY STAFF PASS AT THE READER.",
+                "to": "fence_building_staff_reader",
+                "if": {
+                  "has": "pavilion_temporary_staff_pass"
+                }
+              },
+              {
+                "id": "follow_door_cable",
+                "kind": "action",
+                "text": "FOLLOW THE RESTROOM'S DOOR CABLE AROUND THE BUILDING.",
+                "to": "fence_building_cable"
+              }
+            ]
+          },
+          "fence_building_service_room": {
+            "mode": "narrative",
+            "scene": "security_park/first_service_room",
+            "effects": {
+              "set": {
+                "ch5_later_fence": "paused",
+                "ch5_later_first_door": "local_stop",
+                "ch5_later_fence_enabled": false
+              }
+            },
+            "text": [
+              "Warm air smells of machine oil and freshly cut grass. Through the back window, you can see a lawn mower repeatedly nudging the same fence panel.\n\nThe control board covers most of one wall.\n\nA green lamp lights as another section locks into place. The amber square keeps blinking.\n\nBeneath the board is a large black switch:\n\nPERIMETER MOTOR — RUN / STOP.\n\nYou turn it to STOP.\n\nThe fence motors outside fall silent.\n\nFrom the other side of the wall comes the welcome sound of a sliding bolt.\n\nYou hurry back to the restroom door and press the handle."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "fence_building_trapped_occupant"
+              }
+            ]
+          },
+          "fence_building_staff_reader": {
+            "mode": "narrative",
+            "scene": "security_park/fence_side_building",
+            "effects": {
+              "set": {
+                "ch5_later_first_door": "staff"
+              }
+            },
+            "text": [
+              "You hold the pass against the reader.\n\nA little roller pulls it halfway into the slot.",
+              {
+                "say": "HUMAN PRESENTATION.",
+                "who": "park_reader"
+              },
+              "Inside the building, something clicks.",
+              {
+                "say": "STAFF ACCESS GRANTED.",
+                "who": "park_reader"
+              },
+              "The reader returns your pass with a fresh crease across the word TEMPORARY.\n\nYou press the door handle."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "fence_building_trapped_occupant"
+              }
+            ]
+          },
+          "fence_building_cable": {
+            "mode": "narrative",
+            "scene": "security_park/fence_side_building",
+            "effects": {
+              "set": {
+                "ch5_later_first_door": "service_bypass"
+              }
+            },
+            "text": "The cable runs beneath the window and around the corner of the building.\n\nYou follow it to a small exterior box. Its cover hangs open.\n\nInside, two sockets sit beside a diagram of the door lock. One holds the cable from the fence. The other is marked SERVICE and has a short connecting plug clipped beside it.\n\nYou move the plug into the service socket.\n\nThe restroom bolt slides back.\n\nBehind you, the fence continues assembling itself.\n\nYou return to the door and push.",
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "fence_building_trapped_occupant"
+              }
+            ]
+          },
+          "fence_building_trapped_occupant": {
+            "mode": "narrative",
+            "scene": "security_park/fence_side_building",
+            "text": [
+              "The door opens half an inch.\n\nA chain catches.",
+              {
+                "say": "Occupied.",
+                "who": "park_clock_maintainer"
+              },
+              "You look at the green VACANT window.",
+              {
+                "say": "That thing's connected to the fence. I've been in here since they switched it on.",
+                "who": "park_clock_maintainer"
+              },
+              {
+                "say": "I NEED THE BATHROOM.",
+                "who": "you"
+              },
+              {
+                "say": "So did I. Now I need to get out.",
+                "who": "park_clock_maintainer"
+              },
+              "Through the gap, you can see a thick metal brace across the inside of the door. Its upper end has punched through a pipe. Water runs down the wall behind it.",
+              {
+                "say": "The fence came up through the floor. Don't switch it back on.",
+                "who": "park_clock_maintainer"
+              }
+            ],
+            "choices": [
+              {
+                "id": "lift_brace",
+                "kind": "action",
+                "text": "HELP LIFT THE BRACE SO THE OCCUPANT CAN OPEN THE DOOR.",
+                "to": "rescue_brace"
+              },
+              {
+                "id": "retract_fence",
+                "kind": "action",
+                "text": "RETURN TO THE CONTROLS AND FIND A WAY TO LOWER THE FENCE.",
+                "to": "rescue_retract"
+              },
+              {
+                "id": "ask_other_toilet",
+                "kind": "spoken",
+                "text": "IS THERE ANOTHER TOILET?",
+                "to": "other_toilet_directions"
+              }
+            ]
+          },
+          "rescue_brace": {
+            "mode": "narrative",
+            "scene": "security_park/fence_side_building",
+            "effects": {
+              "set": {
+                "ch5_later_occupant_rescued": true
+              }
+            },
+            "text": [
+              "You put your fingers through the gap beneath the brace.",
+              {
+                "say": "CAN YOU LIFT YOUR END?",
+                "who": "you"
+              },
+              {
+                "say": "I've been lifting my end.",
+                "who": "park_clock_maintainer"
+              },
+              {
+                "say": "LIFT IT WHEN I LIFT MINE.",
+                "who": "you"
+              },
+              "A pause.",
+              {
+                "say": "All right.",
+                "who": "park_clock_maintainer"
+              },
+              "You count to three.\n\nTogether, you raise the bar just enough for its lower end to scrape across the floor. The man kicks it sideways.\n\nThe door opens.\n\nHe steps out quickly, then reaches back to steady the brace against the wall. Water pours from the damaged pipe.\n\nYou look inside.\n\nThe fence post has split the toilet bowl down the middle.\n\nThe man follows your gaze.",
+              {
+                "say": "I was hoping that was just the seat.",
+                "who": "park_clock_maintainer"
+              },
+              "You let go of the bar.",
+              {
+                "say": "There's another building across the lawn. By the refreshments.",
+                "who": "park_clock_maintainer"
+              },
+              "He heads towards the service room to find something for the pipe. You take the path towards the lawn."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "foam_arrival"
+              }
+            ]
+          },
+          "rescue_retract": {
+            "mode": "narrative",
+            "scene": "security_park/first_service_room",
+            "effects": {
+              "set": {
+                "ch5_later_fence": "retracted",
+                "ch5_later_occupant_rescued": true,
+                "ch5_later_fence_enabled": false
+              }
+            },
+            "text": [
+              "Back in the service room, you find a handwheel beneath the control board. A hinged cover has been hiding it.\n\nMANUAL RETRACTION. TURN UNTIL GROUNDS ARE LEVEL.\n\nYou turn.\n\nOutside, the fence descends in short, reluctant jerks. From the restroom comes a scrape, a crash, and a man shouting for you to keep going.\n\nYou keep going.\n\nThe door opens. A man in an Exposition maintenance jacket steps out, holding his trousers above the spreading water.",
+              {
+                "say": "Appreciated.",
+                "who": "park_clock_maintainer"
+              },
+              "You look past him.\n\nA steel fence post has split the toilet bowl neatly down the middle.\n\nFor a moment, neither of you speaks.",
+              {
+                "say": "There's another one across the lawn. By the refreshments.",
+                "who": "park_clock_maintainer"
+              },
+              "He notices you looking at his jacket.",
+              {
+                "say": "I do the clocks.",
+                "who": "park_clock_maintainer"
+              },
+              "He heads towards the service room. You head towards the lawn."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "foam_arrival"
+              }
+            ]
+          },
+          "other_toilet_directions": {
+            "mode": "narrative",
+            "scene": "security_park/fence_side_building",
+            "text": [
+              {
+                "say": "Across the lawn. Little building beside the refreshments.",
+                "who": "park_clock_maintainer"
+              },
+              {
+                "say": "DOES IT WORK?",
+                "who": "you"
+              },
+              {
+                "say": "It did when I went in here.",
+                "who": "park_clock_maintainer"
+              },
+              {
+                "say": "HOW LONG AGO WAS THAT?",
+                "who": "you"
+              },
+              "His fingers tighten around the edge of the door.",
+              {
+                "say": "What time is it?",
+                "who": "park_clock_maintainer"
+              },
+              "You decide to keep moving."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "foam_arrival"
+              }
+            ]
+          },
+          "foam_arrival": {
+            "mode": "narrative",
+            "scene": "security_park/foam_lawn",
+            "effects": {
+              "set": {
+                "ch5_later_foam_triggered": true,
+                "ch5_later_foam_discharge": "running",
+                "ch5_later_foam_expanding": true
+              }
+            },
+            "text": [
+              "You can see the refreshments kiosk beyond the grass. Beside it stands a small brick building with a familiar pictogram above the door.\n\nYou take the direct route.",
+              {
+                "say": "PLEASE DISPERSE.",
+                "who": "park_recording"
+              },
+              "The voice comes from a short post beside the path.\n\nYou step aside.\n\nA nozzle beneath the speaker turns to follow you.",
+              {
+                "say": "PLEASE CONTINUE DISPERSING.",
+                "who": "park_recording"
+              },
+              "White foam spurts across the paving. It swells into a waist-high barrier, then spreads towards your shoes.\n\nA ribbon of foam slips through a drainage grate beside the path.\n\nYou retreat onto the grass.\n\nThe nozzle follows.\n\nA metal supply pipe runs from the post to a red valve beside a gardener's service stand. The stand has a little grated platform, currently above the foam.\n\nAlong the neighbouring exhibit wall, the mound is growing into a steep white slope. It is almost level with the top.",
+              {
+                "say": "THANK YOU. CROWD MOVEMENT HAS BEEN DETECTED.",
+                "who": "park_recording"
+              }
+            ],
+            "choices": [
+              {
+                "id": "close_foam_valve",
+                "kind": "action",
+                "text": "FOLLOW THE PIPE TO THE RED VALVE.",
+                "to": "foam_valve"
+              },
+              {
+                "id": "climb_stand",
+                "kind": "action",
+                "text": "CLIMB ONTO THE GARDENER'S STAND.",
+                "to": "foam_stand"
+              },
+              {
+                "id": "ride_foam",
+                "kind": "action",
+                "text": "USE THE GROWING FOAM TO GET OVER THE NEIGHBOURING WALL.",
+                "check": {
+                  "id": "ch5_later_foam_climb",
+                  "sides": 6,
+                  "need": 3
+                },
+                "pass": {
+                  "to": "foam_climb_success"
+                },
+                "fail": {
+                  "to": "fatal_please_remain_dispersed"
+                }
+              }
+            ]
+          },
+          "foam_valve": {
+            "mode": "narrative",
+            "scene": "security_park/foam_lawn",
+            "effects": {
+              "set": {
+                "ch5_later_foam_discharge": "stopped",
+                "ch5_later_hut_entry": "front"
+              }
+            },
+            "text": [
+              "You follow the pipe, lifting your feet clear of the spreading foam.\n\nThe valve is already disappearing beneath a white collar. You grip it with both hands and turn.\n\nThe nozzle coughs, spits one final lump, and stops.\n\nThe foam keeps growing.\n\nIt presses against the gardener's stand, lifting one leg from the ground. Behind it, a maintenance gate bows outward.\n\nThe latch snaps.\n\nYou squeeze through as the stand tips slowly into the opening.",
+              {
+                "say": "DISPERSAL COMPLETE. PLEASE VACATE THE DISPERSAL AREA.",
+                "who": "park_recording"
+              },
+              "Through the bars, you can still see the restroom building. The foam reaches its door handle.\n\nYou follow the service path towards a little control hut."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "control_hut"
+              }
+            ]
+          },
+          "foam_stand": {
+            "mode": "narrative",
+            "scene": "security_park/foam_walkway",
+            "effects": {
+              "set": {
+                "ch5_later_hut_entry": "window"
+              }
+            },
+            "text": [
+              "You plant one foot on the lower shelf and haul yourself onto the grated platform.\n\nFoam pushes through the holes beneath your shoes.",
+              {
+                "say": "ELEVATED ATTENDANCE DETECTED.",
+                "who": "park_recording"
+              },
+              "The nozzle tilts upwards.\n\nYou grab the maintenance walkway above you and pull.\n\nA fresh stream strikes the underside of the platform. White foam bulges through the grating, lifting the stand as you scramble onto the walkway.",
+              {
+                "say": "PLEASE RETURN TO GROUND LEVEL FOR YOUR SAFETY.",
+                "who": "park_recording"
+              },
+              "Below you, the stand disappears.\n\nThe walkway runs above the service path towards a little control hut. Its window is open. A desk fan turns inside, stirring a calendar.\n\nThere is nobody at the desk."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "control_hut"
+              }
+            ]
+          },
+          "foam_climb_success": {
+            "mode": "narrative",
+            "scene": "security_park/exhibit_wall",
+            "effects": {
+              "set": {
+                "ch5_later_hut_entry": "back"
+              }
+            },
+            "text": [
+              "The mound has almost reached the top of the neighbouring exhibit wall.\n\nYou press a shoe against its surface.\n\nA thin crust holds your weight. Beneath it, something shifts.\n\nYou step up.\n\nThe whole mound rises.\n\nFor a few seconds, it feels like climbing stairs while someone builds the staircase underneath you.\n\nThen your leading foot breaks through.",
+              "You throw yourself forward and catch the top of the wall.\n\nFoam closes around your ankle. Your shoe begins to pull away.\n\nYou kick, wrench your leg free, and tumble onto the other side.\n\nA small plaque stands beside a perfectly trimmed hedge.\n\nPLEASE DO NOT ENTER THE EXHIBIT.\n\nYou lie beside it until you can breathe properly.\n\nBeyond the hedge is the rear of the control hut. Its back door stands open, giving you a direct way inside."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "control_hut"
+              }
+            ]
+          },
+          "control_hut": {
+            "mode": "narrative",
+            "scene": "security_park/control_hut",
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_later_hut_entry",
+                    "front"
+                  ]
+                },
+                "desc": "From the service path, you enter through the front door."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_later_hut_entry",
+                    "window"
+                  ]
+                },
+                "desc": "From the walkway, you climb through the open window."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_later_hut_entry",
+                    "back"
+                  ]
+                },
+                "desc": "From the neighbouring exhibit, you come in through the back."
+              },
+              "A desk fan blows warm air across a stack of demonstration leaflets.\n\nBehind the desk, a man kneels over an open sample case. He is trying to fit a miniature tree into a compartment slightly too small for it.",
+              {
+                "say": "Mind the branches. They're live.",
+                "who": "park_demonstrator"
+              },
+              "You stop moving.",
+              {
+                "say": "ON THE MODEL AS WELL?",
+                "who": "you"
+              },
+              {
+                "say": "Same product. Smaller perimeter.",
+                "who": "park_demonstrator"
+              },
+              "He gets the lid shut with his knee.",
+              {
+                "say": "I NEED THE BATHROOM.",
+                "who": "you"
+              },
+              {
+                "say": "Brick building by the refreshments.",
+                "who": "park_demonstrator"
+              },
+              {
+                "say": "THE FOAM IS COVERING IT.",
+                "who": "you"
+              },
+              "He looks through the window.\n\nFor the first time, his expression changes.",
+              {
+                "say": "That'll be difficult to get off the brickwork.",
+                "who": "park_demonstrator"
+              },
+              "He reaches for a telephone, hears something, and puts it down again.\n\nOn the wall behind him hangs a large site plan. A narrow path runs behind the restroom building, reached through a staff gate beside the hut.\n\nYou point.",
+              {
+                "say": "CAN I GET IN THAT WAY?",
+                "who": "you"
+              },
+              {
+                "say": "Yes. Rear entrance. You'll need the gate open.",
+                "who": "park_demonstrator"
+              },
+              "He moves a leaflet aside, revealing a brass key.\n\nThen he notices the amber lamps on his control board.",
+              {
+                "say": "Before anyone goes back out there, I need to get the demonstration under control.",
+                "who": "park_demonstrator"
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_later_foam_discharge",
+                    "stopped"
+                  ]
+                },
+                "desc": "He notices the isolated foam-supply indicator and nods. One system is already stopped."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_later_foam_discharge",
+                    "running"
+                  ]
+                },
+                "desc": "Another white bulge rises past the window."
+              },
+              "He pulls the remaining leaflets off a large red switch."
+            ],
+            "choices": [
+              {
+                "id": "help_shutdown",
+                "kind": "action",
+                "text": "HELP HIM SHUT DOWN THE DEMONSTRATION.",
+                "to": "shutdown_help"
+              },
+              {
+                "id": "acting_director_badge",
+                "kind": "action",
+                "text": "SHOW YOUR ACTING DIRECTOR OF VEGETATION CREDENTIAL AND ORDER A SHUTDOWN.",
+                "to": "shutdown_director",
+                "if": {
+                  "has": "acting_director_badge"
+                }
+              },
+              {
+                "id": "pavilion_temporary_staff_pass",
+                "kind": "action",
+                "text": "USE YOUR TEMPORARY STAFF PASS TO TAKE THE GATE KEY.",
+                "to": "shutdown_staff",
+                "if": {
+                  "has": "pavilion_temporary_staff_pass"
+                }
+              }
+            ]
+          },
+          "shutdown_help": {
+            "mode": "narrative",
+            "scene": "security_park/control_hut",
+            "text": [
+              {
+                "say": "WHAT DO YOU NEED ME TO DO?",
+                "who": "you"
+              },
+              {
+                "say": "Watch the grounds. The board says everything's working.",
+                "who": "park_demonstrator"
+              },
+              "Outside, the foam continues swelling.\n\nYou take a position at the open window.\n\nHe turns a selector.",
+              {
+                "say": "Fence?",
+                "who": "park_demonstrator"
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_later_fence",
+                    "active"
+                  ]
+                },
+                "desc": "The rising panels stop."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_later_fence",
+                    "paused"
+                  ]
+                },
+                "desc": "The fence panels remain still."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_later_fence",
+                    "retracted"
+                  ]
+                },
+                "desc": "The fence remains below ground."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_later_fence",
+                    "not_triggered"
+                  ]
+                },
+                "desc": "The fence panels remain flush with the grass."
+              },
+              {
+                "say": "STOPPED.",
+                "who": "you"
+              },
+              {
+                "say": "Dispersal?",
+                "who": "park_demonstrator"
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_later_foam_discharge",
+                    "running"
+                  ]
+                },
+                "desc": "The nozzle droops and releases one final white lump."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_later_foam_discharge",
+                    "stopped"
+                  ]
+                },
+                "desc": "The nozzle remains still."
+              },
+              {
+                "say": "STOPPED.",
+                "who": "you"
+              },
+              {
+                "say": "Vegetation?",
+                "who": "park_demonstrator"
+              },
+              "Along the path, several shrubs sag. A branch unfolds from one, revealing a small glass lens before it goes dark.\n\nThe largest tree continues swaying.",
+              {
+                "say": "THAT ONE'S STILL MOVING.",
+                "who": "you"
+              },
+              "He comes to the window.",
+              {
+                "say": "That one's a tree.",
+                "who": "park_demonstrator"
+              },
+              "You wait.\n\nHe looks again.",
+              {
+                "say": "Yes. That's a tree.",
+                "who": "park_demonstrator"
+              },
+              "He pulls the main switch and hangs a red maintenance tag over it.\n\nThen he takes the brass key and opens the staff gate.",
+              {
+                "say": "Rear entrance to the toilets. Left at the wall.",
+                "who": "park_demonstrator"
+              },
+              "You are already through."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "foam_rear_restroom",
+                "effects": {
+                  "set": {
+                    "ch5_later_local_shutdown": true,
+                    "ch5_later_foam_discharge": "stopped",
+                    "ch5_later_fence_enabled": false
+                  }
+                }
+              }
+            ]
+          },
+          "shutdown_director": {
+            "mode": "narrative",
+            "scene": "security_park/control_hut",
+            "text": [
+              "You place the card on his desk.\n\nHe reads it, then looks at the little tree case.",
+              {
+                "say": "Does that include artificial vegetation?",
+                "who": "park_demonstrator"
+              },
+              {
+                "say": "THE APPOINTMENT WAS MADE BY A GARDENING MACHINE.",
+                "who": "you"
+              },
+              "He considers this.",
+              {
+                "say": "Then you're probably the right person.",
+                "who": "park_demonstrator"
+              },
+              "You point to the red switch.",
+              {
+                "say": "SHUT IT ALL DOWN.",
+                "who": "you"
+              },
+              "He turns a selector from AUTOMATIC to LOCAL, lifts the switch cover, and pulls.\n\nThe motors outside fall silent. The nozzle droops. Somewhere nearby, a shrub gives a long electrical whine and falls silent.\n\nThe foam already on the lawn continues swelling.",
+              {
+                "say": "That'll finish expanding. Keep clear of it.",
+                "who": "park_demonstrator"
+              },
+              "He takes the brass key and opens the staff gate for you.",
+              {
+                "say": "Anything else, Director?",
+                "who": "park_demonstrator"
+              },
+              {
+                "say": "THE BATHROOM.",
+                "who": "you"
+              },
+              {
+                "say": "Right. Yes.",
+                "who": "park_demonstrator"
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "foam_rear_restroom",
+                "effects": {
+                  "set": {
+                    "ch5_later_local_shutdown": true,
+                    "ch5_later_foam_discharge": "stopped",
+                    "ch5_later_fence_enabled": false
+                  }
+                }
+              }
+            ]
+          },
+          "shutdown_staff": {
+            "mode": "narrative",
+            "scene": "security_park/control_hut",
+            "text": [
+              "You show him the Temporary Staff Pass.\n\nHe glances at the department.",
+              {
+                "say": "Human Presentation. You people usually want everything running.",
+                "who": "park_demonstrator"
+              },
+              "You point through the window.\n\nHe hands you the key.",
+              {
+                "say": "Gate, left turn, rear door. I'll deal with this.",
+                "who": "park_demonstrator"
+              },
+              "As you step outside, you hear him lift the switch cover.\n\nThe machinery falls silent. The nozzle sags towards the ground.\n\nYou unlock the staff gate and hang the key on a hook just inside, where he told you to leave it.\n\nThe path behind the building is narrow but clear.\n\nFor several uninterrupted seconds, you simply walk towards a bathroom."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "foam_rear_restroom",
+                "effects": {
+                  "set": {
+                    "ch5_later_local_shutdown": true,
+                    "ch5_later_foam_discharge": "stopped",
+                    "ch5_later_fence_enabled": false
+                  }
+                }
+              }
+            ]
+          },
+          "foam_rear_restroom": {
+            "mode": "narrative",
+            "scene": "security_park/foam_rear_restroom",
+            "text": [
+              "The rear door opens.\n\nInside are a washbasin, a coat hook, and an actual toilet.\n\nYou stand very still.\n\nThen a white bubble rises through the bowl.\n\nIt grows, trembles, and spills over the rim.\n\nMore foam pushes through the floor drain. A little grate lifts on its screws.\n\nYou back into the doorway.\n\nThe demonstrator appears at the end of the path.",
+              {
+                "say": "Did it get into the drains?",
+                "who": "park_demonstrator"
+              },
+              "You look at him.\n\nHe starts running towards you.",
+              {
+                "say": "Don't close the door.",
+                "who": "park_demonstrator"
+              },
+              "You step outside just as the grate comes free. It lands against the washbasin with a sharp metallic clang.\n\nBehind you, the toilet disappears beneath the foam.\n\nThe demonstrator catches up, breathing hard.",
+              {
+                "say": "Service depot. We need the stripping compound.",
+                "who": "park_demonstrator"
+              },
+              "He points along the path, towards a low maintenance building beyond the trees.\n\nFor the first time since you entered the park, someone else appears to be in a hurry."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "depot_late"
+              }
+            ]
+          },
+          "depot_early": {
+            "mode": "narrative",
+            "scene": "security_park/service_depot",
+            "effects": {
+              "set": {
+                "ch5_later_depot_arrival": "early"
+              }
+            },
+            "text": [
+              "The cable enters the depot through a hole above the door.\n\nInside, a woman in work overalls has one boot planted on a detached mower head.",
+              {
+                "say": "Public entrance is round the other side.",
+                "who": "park_mechanic"
+              },
+              {
+                "say": "I'M LOOKING FOR A WAY OUT.",
+                "who": "you"
+              },
+              "She points towards the service lane.",
+              {
+                "say": "Much easier.",
+                "who": "park_mechanic"
+              },
+              "When you glance back at the wired shrubs, she takes a foam-release cartridge from the cupboard and offers it to you.",
+              {
+                "say": "One charge. You might want it.",
+                "who": "park_mechanic"
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "depot_offer"
+              }
+            ]
+          },
+          "depot_late": {
+            "mode": "narrative",
+            "scene": "security_park/service_depot",
+            "effects": {
+              "set": {
+                "ch5_later_depot_arrival": "late"
+              }
+            },
+            "text": [
+              "You follow him past a row of replacement shrubs hanging from an overhead rail.\n\nTheir roots end in electrical plugs.\n\nBeneath one, a shallow tray holds three scorched squirrels.\n\nYou give the shrub a wide berth.\n\nThe demonstrator shoulders through the depot door.",
+              {
+                "say": "Foam release. Where is it?",
+                "who": "park_demonstrator"
+              },
+              "A woman in work overalls looks up from a dismantled lawn mower.",
+              {
+                "say": "Where you left it.",
+                "who": "park_mechanic"
+              },
+              "He opens a cupboard and drags out a drum on a little trolley.\n\nYou point back towards the restroom.",
+              {
+                "say": "HOW SOON CAN I USE IT?",
+                "who": "you"
+              },
+              "She looks through the doorway at the white mound rising above the distant roof.",
+              {
+                "say": "Tomorrow.",
+                "who": "park_mechanic"
+              },
+              "You stare at her.",
+              {
+                "say": "Afternoon.",
+                "who": "park_mechanic"
+              },
+              "The demonstrator wheels the drum away.\n\nThe woman reaches into the cupboard and sets a small cartridge on the bench. A broad pictogram shows a spray turning a solid white barrier into a puddle.",
+              {
+                "say": "Pocket applicator. Take it if you're going through the grounds. One charge.",
+                "who": "park_mechanic"
+              },
+              "Beside her, the lawn mower's detached cutting head turns towards your shoes.\n\nShe puts a boot on it.",
+              {
+                "say": "Stay.",
+                "who": "park_mechanic"
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "depot_offer"
+              }
+            ]
+          },
+          "depot_offer": {
+            "mode": "narrative",
+            "scene": "security_park/service_depot",
+            "text": "The pocket applicator rests on the bench.\n\nBeyond the depot, a service lane leads towards a pedestrian gate. A yellow line runs through a wide doorway into the dispatch yard.",
+            "choices": [
+              {
+                "id": "take_cartridge",
+                "kind": "action",
+                "text": "TAKE THE FOAM-RELEASE CARTRIDGE.",
+                "to": "take_cartridge",
+                "if": {
+                  "lacks": "ch5_foam_release_cartridge",
+                  "notFlag": "ch5_later_cartridge_taken"
+                }
+              },
+              {
+                "id": "leave_cartridge",
+                "kind": "action",
+                "text": "LEAVE THE CARTRIDGE AND CONTINUE.",
+                "to": "depot_departure"
+              }
+            ]
+          },
+          "take_cartridge": {
+            "mode": "narrative",
+            "scene": "security_park/service_depot",
+            "effects": {
+              "give": [
+                "ch5_foam_release_cartridge"
+              ],
+              "set": {
+                "ch5_later_cartridge_taken": true
+              }
+            },
+            "text": [
+              "You pocket the foam-release cartridge.",
+              {
+                "say": "One charge. Point it at the foam.",
+                "who": "park_mechanic"
+              },
+              "You look at the dismantled mower beneath her boot.",
+              {
+                "say": "ANYTHING ELSE?",
+                "who": "you"
+              },
+              {
+                "say": "Don't let that follow you.",
+                "who": "park_mechanic"
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "depot_departure"
+              }
+            ]
+          },
+          "depot_departure": {
+            "mode": "narrative",
+            "scene": "security_park/service_depot",
+            "text": "The service lane is open. Inside the dispatch yard, workers move boxed shrubs between storage racks.",
+            "choices": [
+              {
+                "id": "service_lane",
+                "kind": "action",
+                "text": "FOLLOW THE SERVICE LANE.",
+                "to": "service_gate_exit"
+              },
+              {
+                "id": "ask_shrub_destination",
+                "kind": "spoken",
+                "text": "WHERE ARE THOSE BEING INSTALLED?",
+                "to": "dispatch_question"
+              },
+              {
+                "id": "continue_grounds",
+                "kind": "action",
+                "text": "CONTINUE THROUGH THE SECURITY GROUNDS.",
+                "to": "ch5_walkway_arrival"
+              }
+            ]
+          },
+          "service_gate_exit": {
+            "mode": "narrative",
+            "scene": "security_park/service_gate",
+            "effects": {
+              "set": {
+                "ch5_exit_route": "service_pedestrian_gate"
+              }
+            },
+            "text": [
+              "You leave.\n\nThe service lane passes behind the depot, between stacks of paving slabs and several uprooted trees. Their cables have been coiled neatly around their trunks.\n\nAt the end stands an ordinary pedestrian gate.\n\nYou lift the latch.\n\nIt opens.\n\nYou look back.\n\nNothing rises out of the ground. No speaker addresses you. The gate remains a gate.\n\nYou go through before anyone improves it.",
+              "Beyond the park, a public footway leads towards the neighbouring buildings. You still urgently need a bathroom.",
+              {
+                "if": {
+                  "has": "ch5_foam_release_cartridge"
+                },
+                "desc": "At least you now have something that dissolves one of the things preventing you from reaching one."
+              },
+              "END CHAPTER 5."
+            ],
+            "choices": [
+              {
+                "id": "restart_after_service_pedestrian_gate",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "dispatch_question": {
+            "mode": "narrative",
+            "scene": "security_park/dispatch_yard",
+            "text": [
+              {
+                "say": "Along the Exposition boundary. Replacing the old ones.",
+                "who": "park_mechanic"
+              },
+              {
+                "say": "I THOUGHT THEY WERE PROTOTYPES.",
+                "who": "you"
+              },
+              "She wipes her hands on a rag.",
+              {
+                "say": "That's what the new signs say.",
+                "who": "park_mechanic"
+              },
+              "She points you towards the dispatch area.",
+              {
+                "say": "Follow the yellow line. Loading gate comes out beyond the park.",
+                "who": "park_mechanic"
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "dispatch_yard"
+              }
+            ]
+          },
+          "dispatch_yard": {
+            "mode": "narrative",
+            "scene": "security_park/dispatch_yard",
+            "effects": {
+              "set": {
+                "ch5_later_dispatch_connection_observed": true
+              }
+            },
+            "text": [
+              "You pass through a wide doorway into a roofed yard.\n\nShrubs stand in wooden shipping frames. A worker checks their branches with a voltage probe before another man wraps them in brown paper.\n\nThe yellow line runs between the frames.\n\nOne crate has been turned sideways. Beneath its fresh delivery label, you can see an older metal plate screwed into the wood.\n\nOFFICE OF UNVERIFIED CONDITIONS.\n\nThe return address.",
+              {
+                "if": {
+                  "item": [
+                    "expo_examiner_badge",
+                    "read"
+                  ]
+                },
+                "desc": "You recognise the office named on your Temporary Examiner Badge."
+              },
+              "You glance into the crate. Its padded compartments hold several empty plant pots, each fitted with a metal socket.\n\nA worker pushes a trolley between you and the crate.",
+              {
+                "say": "Mind your feet.",
+                "who": "park_dispatch_worker"
+              },
+              "You step aside."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "dispatch_gate_exit"
+              }
+            ]
+          },
+          "dispatch_gate_exit": {
+            "mode": "narrative",
+            "scene": "security_park/dispatch_gate",
+            "effects": {
+              "set": {
+                "ch5_exit_route": "dispatch_gate"
+              }
+            },
+            "text": "The loading gate rolls open. Beyond it is the public footway outside the park.\n\nYou follow the trolley through.\n\nBehind you, someone calls for another replacement shrub.\n\nEND CHAPTER 5.",
+            "choices": [
+              {
+                "id": "restart_after_dispatch_gate",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "fatal_perimeter_complete": {
+            "mode": "narrative",
+            "scene": "security_park/rising_fence",
+            "text": [
+              "Your coat catches between two sections.\n\nYou try to lift yourself clear, but there is nowhere left to put your feet.\n\nThe machinery keeps rising.",
+              {
+                "say": "PLEASE STAND CLEAR DURING INSTALLATION.",
+                "who": "park_recording"
+              }
+            ],
+            "choices": [
+              {
+                "id": "restart_perimeter_complete",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "fatal_please_remain_dispersed": {
+            "mode": "narrative",
+            "scene": "security_park/exhibit_wall",
+            "text": [
+              "Your leading foot breaks through the crust.\n\nYour other foot follows.\n\nYou reach for the wall. Your fingers scrape the stone, then lose it as the mound swells beneath your arms.\n\nThe crust closes around your shoulders.",
+              {
+                "say": "THANK YOU FOR YOUR COOPERATION.",
+                "who": "park_recording"
+              }
+            ],
+            "choices": [
+              {
+                "id": "restart_please_remain_dispersed",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "ch5_walkway_arrival": {
+            "mode": "narrative",
+            "scene": "security_park/anti_loitering_walkway",
+            "text": [
+              "You follow the maintenance path beyond the depot.\n\nThe exhibition plots open onto a broad paved walkway. At its far end, the path continues between the trees.\n\nA sign spans the entrance.\n\nPLEASE KEEP MOVING.\n\nYou step onto the paving.\n\nIt moves beneath your shoes.\n\nFor a moment, you assume this is helpful.\n\nThen the far end begins getting farther away.",
+              {
+                "say": "PLEASE KEEP MOVING.",
+                "who": "park_recording"
+              },
+              "You walk faster.\n\nThe machinery settles into a steady hum. The walkway runs towards the entrance while you try to reach the other end.",
+              {
+                "say": "LOITERING DETECTED.",
+                "who": "park_recording"
+              },
+              {
+                "say": "I'M WALKING.",
+                "who": "you"
+              },
+              {
+                "say": "LOITERING WHILE WALKING DETECTED.",
+                "who": "park_recording"
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_walkway_belt"
+              }
+            ]
+          },
+          "ch5_grounds_walkway_belt": {
+            "mode": "narrative",
+            "scene": "security_park/anti_loitering_walkway",
+            "text": [
+              "Beside the belt, a narrow service channel separates you from a fixed rail. A red emergency pull-loop hangs at shoulder height, just beyond your outstretched hand.\n\nBehind you, a low metal hood opens over the end of the belt. Beyond its padded guide bars, a separate chute slopes away into the next exhibition area.",
+              {
+                "say": "AUTOMATIC LOITERER REMOVAL IS AVAILABLE FOR YOUR CONVENIENCE.",
+                "who": "park_recording"
+              }
+            ],
+            "choices": [
+              {
+                "id": "run_far_end",
+                "kind": "action",
+                "text": "RUN FOR THE FAR END.",
+                "check": {
+                  "id": "ch5_walkway_sprint",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "effects": {
+                    "set": {
+                      "ch5_walkway_result": "sprinted"
+                    }
+                  },
+                  "to": "ch5_grounds_sprint_success"
+                },
+                "fail": {
+                  "effects": {
+                    "set": {
+                      "ch5_walkway_result": "sprint_failed"
+                    }
+                  },
+                  "to": "ch5_grounds_removal_chute"
+                }
+              },
+              {
+                "id": "boathook_loop",
+                "kind": "action",
+                "text": "USE THE BOATHOOK TO PULL THE EMERGENCY LOOP.",
+                "if": {
+                  "has": "park_boathook"
+                },
+                "effects": {
+                  "set": {
+                    "ch5_walkway_result": "boathook_stop",
+                    "ch5_walkway_belt_stopped": true
+                  }
+                },
+                "to": "ch5_grounds_boathook_stop"
+              },
+              {
+                "id": "ride_chute",
+                "kind": "action",
+                "text": "LET THE BELT CARRY YOU INTO THE REMOVAL CHUTE.",
+                "effects": {
+                  "set": {
+                    "ch5_walkway_result": "chute"
+                  }
+                },
+                "to": "ch5_grounds_removal_chute"
+              }
+            ]
+          },
+          "ch5_grounds_sprint_success": {
+            "mode": "narrative",
+            "scene": "security_park/anti_loitering_walkway",
+            "text": [
+              "You lean forward and run.\n\nFor three strides, the scenery barely moves.\n\nThen the far end begins coming towards you.",
+              {
+                "say": "RUNNING DETECTED.",
+                "who": "park_recording"
+              },
+              "You catch the fixed rail at the end and haul yourself onto ordinary paving.",
+              {
+                "say": "RUNNING IS NOT PERMITTED.",
+                "who": "park_recording"
+              },
+              "You keep walking until the voice can no longer tell the difference."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_observation"
+              }
+            ]
+          },
+          "ch5_grounds_boathook_stop": {
+            "mode": "narrative",
+            "scene": "security_park/anti_loitering_walkway",
+            "text": [
+              "You brace the pole against your hip and reach across the service channel.\n\nThe hook catches the red loop.\n\nYou pull.\n\nThe cable snaps taut. The machinery winds down, and the paving coasts to a stop beneath you.",
+              {
+                "say": "PEDESTRIAN FLOW INTERRUPTED.",
+                "who": "park_recording"
+              },
+              "You unhook the pole and walk to the far end.",
+              {
+                "say": "PLEASE REPORT ANY OBSTRUCTION.",
+                "who": "park_recording"
+              },
+              {
+                "say": "I HAVE A FEW.",
+                "who": "you"
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_observation"
+              }
+            ]
+          },
+          "ch5_grounds_removal_chute": {
+            "mode": "narrative",
+            "scene": "security_park/anti_loitering_walkway",
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_walkway_result",
+                    "chute"
+                  ]
+                },
+                "desc": "You stop fighting the belt."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_walkway_result",
+                    "sprint_failed"
+                  ]
+                },
+                "desc": "Your shoes lose ground. You catch your balance as the belt carries you back towards the open hood."
+              },
+              "The padded guides turn you sideways. The floor tips into a short chute.\n\nYou slide around one bend and through a rubber flap.",
+              {
+                "say": "LOITERER REMOVED.",
+                "who": "park_recording"
+              },
+              "You land in a crouch beneath a timber demonstration platform.\n\nAbove you, a bell rings.\n\nSomething hits something else very hard.\n\nDust falls between the boards.",
+              {
+                "say": "THIS IS AN IMPROVEMENT IN A VERY SPECIFIC SENSE.",
+                "who": "you"
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_underside"
+              }
+            ]
+          },
+          "ch5_grounds_observation": {
+            "mode": "narrative",
+            "scene": "security_park/intrusion_yard",
+            "text": [
+              "The path reaches a low railing overlooking a narrow demonstration lane.\n\nA wooden burglar stands on a little wheeled platform. Its painted mask has slipped sideways.\n\nThe platform rolls across a white line.\n\nA bell rings.\n\nA padded mechanical arm swings out and knocks the figure into a catching net.\n\nThe platform rolls back empty.\n\nA sign above the lane reads:\n\nINTRUSION RESPONSE.\n\nBeyond the equipment, the path continues through the security grounds."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_lane_reset"
+              }
+            ]
+          },
+          "ch5_grounds_lane_reset": {
+            "mode": "narrative",
+            "scene": "security_park/intrusion_yard",
+            "text": [
+              "The catching net tilts towards the track.\n\nThe wooden burglar slides back onto its platform. A fresh crack runs across its chest.\n\nThe padded arm withdraws into its housing.",
+              {
+                "say": "IMPACT WITHIN ACCEPTABLE LIMITS.",
+                "who": "park_recording"
+              },
+              "A white line crosses the direct path through the demonstration lane. A longer path follows the outside of the railing."
+            ],
+            "choices": [
+              {
+                "id": "cross_lane",
+                "kind": "action",
+                "text": "CROSS THE LANE WHILE THE ARM RESETS.",
+                "check": {
+                  "id": "ch5_intrusion_lane",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "effects": {
+                    "set": {
+                      "ch5_intrusion_route": "lane_crossed",
+                      "ch5_intrusion_side": "control"
+                    }
+                  },
+                  "to": "ch5_grounds_lane_cleared"
+                },
+                "fail": {
+                  "effects": {
+                    "set": {
+                      "ch5_intrusion_route": "lane_failed"
+                    }
+                  },
+                  "to": "ch5_grounds_fatal_padded"
+                }
+              },
+              {
+                "id": "outer_railing",
+                "kind": "action",
+                "text": "FOLLOW THE PATH OUTSIDE THE RAILING.",
+                "effects": {
+                  "set": {
+                    "ch5_intrusion_route": "outer_railing",
+                    "ch5_intrusion_side": "outer"
+                  }
+                },
+                "to": "ch5_grounds_cordon_arrival"
+              }
+            ]
+          },
+          "ch5_grounds_lane_cleared": {
+            "mode": "narrative",
+            "scene": "security_park/intrusion_yard",
+            "text": [
+              "You move as the arm begins withdrawing.\n\nYou cross the white line before the bell rings.\n\nOn the far side, a path runs beside the controls."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_cordon_arrival"
+              }
+            ]
+          },
+          "ch5_grounds_fatal_padded": {
+            "mode": "narrative",
+            "scene": "security_park/intrusion_yard",
+            "text": [
+              "You move as the arm begins withdrawing.\n\nHalfway across, the bell rings.\n\nThe padding reaches you before the end of the path does.",
+              {
+                "say": "IMPACT WITHIN ACCEPTABLE LIMITS.",
+                "who": "park_recording"
+              }
+            ],
+            "choices": [
+              {
+                "id": "restart_padded_for_your_protection",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "ch5_grounds_underside": {
+            "mode": "narrative",
+            "scene": "security_park/intrusion_underside",
+            "text": [
+              "Through the gaps above, you see the wooden figure's feet roll past.\n\nThe bell rings again.\n\nTHUMP.\n\nThe feet disappear.\n\nBeside you is a low maintenance hatch. White security foam seals its edge.\n\nAn open service gap continues beneath the platform in the other direction."
+            ],
+            "choices": [
+              {
+                "id": "dissolve_hatch_seal",
+                "kind": "action",
+                "text": "USE THE FOAM-RELEASE CARTRIDGE ON THE HATCH SEAL.",
+                "if": {
+                  "has": "ch5_foam_release_cartridge"
+                },
+                "to": "ch5_grounds_hatch_release"
+              },
+              {
+                "id": "open_service_gap",
+                "kind": "action",
+                "text": "FOLLOW THE OPEN SERVICE GAP.",
+                "effects": {
+                  "set": {
+                    "ch5_intrusion_route": "service_gap",
+                    "ch5_intrusion_side": "outer"
+                  }
+                },
+                "to": "ch5_grounds_service_gap"
+              }
+            ]
+          },
+          "ch5_grounds_hatch_release": {
+            "mode": "narrative",
+            "scene": "security_park/intrusion_underside",
+            "effects": {
+              "take": [
+                "ch5_foam_release_cartridge"
+              ],
+              "set": {
+                "ch5_foam_cartridge_spent": true,
+                "ch5_intrusion_route": "hatch_cartridge",
+                "ch5_intrusion_side": "control"
+              }
+            },
+            "text": [
+              "You aim the applicator at the white seal and squeeze.\n\nThe foam collapses into a thin, slippery puddle.\n\nThe cartridge gives one last hiss.\n\nYou pull the hatch open.\n\nBeyond it, a short passage runs beneath the striking arm's housing. A service stair rises at the far end.\n\nYou climb out beside the controls, beyond the white line.",
+              {
+                "say": "KEEP CLEAR OF THE DEMONSTRATION AREA.",
+                "who": "park_recording"
+              },
+              {
+                "say": "WORKING ON IT.",
+                "who": "you"
+              }
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_cordon_arrival"
+              }
+            ]
+          },
+          "ch5_grounds_service_gap": {
+            "mode": "narrative",
+            "scene": "security_park/intrusion_underside",
+            "text": [
+              "You crouch and follow the open gap beneath the platform.\n\nOverhead, the bell rings again. Something thumps into the net.\n\nAt the far end, you squeeze out beside the railing, onto the outer service path."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_cordon_arrival"
+              }
+            ]
+          },
+          "ch5_grounds_cordon_arrival": {
+            "mode": "narrative",
+            "scene": "security_park/cordon_lawn",
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_intrusion_side",
+                    "control"
+                  ]
+                },
+                "desc": "You follow the path behind the striking arm's housing.\n\nIts motor keeps working on the other side of the casing."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_intrusion_side",
+                    "outer"
+                  ]
+                },
+                "desc": "You follow the railing around the outside of the test yard.\n\nThe impacts grow quieter behind you."
+              },
+              "The path carries you beyond the test yard and out between two hedges.\n\nAhead is a little lawn with a stone statue, a drinking fountain and an ordinary gravel path.\n\nA squat yellow machine waits beside the path. It has four wheels, a flashing beacon and an enormous reel of caution tape."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_cordon_marker"
+              }
+            ]
+          },
+          "ch5_grounds_cordon_marker": {
+            "mode": "narrative",
+            "scene": "security_park/cordon_lawn",
+            "text": [
+              "As you pass, its camera turns.",
+              {
+                "say": "LOCAL EXCLUSION ZONE REQUIRED.",
+                "who": "park_recording"
+              },
+              "The machine drives a circle around you, laying yellow tape across the grass.",
+              {
+                "say": "PLEASE REMAIN OUTSIDE THE MARKED AREA.",
+                "who": "park_recording"
+              },
+              "You step over the tape.\n\nThe machine follows and starts another circle.",
+              {
+                "say": "YOU ARE INSIDE THE MARKED AREA.",
+                "who": "park_recording"
+              },
+              {
+                "say": "YOU JUST MARKED IT AROUND ME.",
+                "who": "you"
+              },
+              {
+                "say": "THANK YOU FOR CONFIRMING YOUR LOCATION.",
+                "who": "park_recording"
+              },
+              "Three security floodlights along the lawn's edge swivel towards you.\n\nThe reel turns faster."
+            ],
+            "choices": [
+              {
+                "id": "lead_around_statue",
+                "kind": "action",
+                "text": "LEAD THE MACHINE AROUND THE STATUE.",
+                "to": "ch5_grounds_statue"
+              },
+              {
+                "id": "tip_cart",
+                "kind": "action",
+                "text": "GRAB ITS HANDLE AND TIP IT ONTO ITS SIDE.",
+                "check": {
+                  "id": "ch5_marker_tip",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "effects": {
+                    "set": {
+                      "ch5_marker_state": "tipped"
+                    }
+                  },
+                  "to": "ch5_grounds_tip_success"
+                },
+                "fail": {
+                  "effects": {
+                    "set": {
+                      "ch5_marker_state": "following"
+                    }
+                  },
+                  "to": "ch5_grounds_tip_stumble"
+                }
+              },
+              {
+                "id": "walk_with_cordon",
+                "kind": "action",
+                "text": "STAY INSIDE THE MOVING CORDON AND KEEP WALKING.",
+                "effects": {
+                  "set": {
+                    "ch5_marker_state": "following"
+                  }
+                },
+                "to": "ch5_grounds_cordon_walk"
+              }
+            ]
+          },
+          "ch5_grounds_statue": {
+            "mode": "narrative",
+            "scene": "security_park/cordon_lawn",
+            "effects": {
+              "set": {
+                "ch5_marker_state": "statue"
+              }
+            },
+            "text": [
+              "You walk around the statue.\n\nThe machine follows, feeding tape around the plinth.\n\nYou make another circuit.\n\nThen you catch the loose ribbon beneath a projecting corner with your shoe and step behind the stone figure.\n\nThe machine tries to follow.\n\nIts reel pulls tight. The little cart bumps against the plinth and spins its wheels.\n\nThe camera tilts up towards the statue.",
+              {
+                "say": "SUBJECT REFUSES TO LEAVE.",
+                "who": "park_recording"
+              },
+              "The floodlights settle on the stone figure.\n\nYou take the gravel path away from the lawn.\n\nBehind you, the machine repeats its instructions more loudly."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_gravel_path"
+              }
+            ]
+          },
+          "ch5_grounds_tip_success": {
+            "mode": "narrative",
+            "scene": "security_park/cordon_lawn",
+            "text": [
+              "You catch the push handle and heave sideways.\n\nThe reel is heavier than the rest of the machine.\n\nThe cart rolls onto its side.\n\nIts wheels spin in the air.\n\nTape feeds beneath one wheel and winds around the axle.",
+              {
+                "say": "BOUNDARY SECURED.",
+                "who": "park_recording"
+              },
+              "You step out of the circle.\n\nThe machine continues securing itself."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_gravel_path"
+              }
+            ]
+          },
+          "ch5_grounds_tip_stumble": {
+            "mode": "narrative",
+            "scene": "security_park/cordon_lawn",
+            "text": [
+              "You catch the push handle and heave sideways.\n\nThe reel is heavier than the rest of the machine.\n\nThe machine rolls forward as you lift.\n\nYou lose your footing and land on one knee inside the yellow circle.",
+              {
+                "say": "THANK YOU FOR RETURNING TO THE MARKED AREA.",
+                "who": "park_recording"
+              },
+              {
+                "say": "THAT WASN'T MY PLAN.",
+                "who": "you"
+              },
+              "You get up. The cart resumes circling."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_cordon_walk"
+              }
+            ]
+          },
+          "ch5_grounds_cordon_walk": {
+            "mode": "narrative",
+            "scene": "security_park/cordon_lawn",
+            "text": [
+              "You take a careful step forward.\n\nThe machine follows and lays another loop of tape.\n\nYou take another step.",
+              {
+                "say": "EXCLUSION ZONE RELOCATING.",
+                "who": "park_recording"
+              },
+              "You keep walking.\n\nAhead, a barrier spans a narrow access lane.\n\nRESTRICTED — ACTIVE INCIDENTS ONLY.\n\nThe camera above it turns towards the cart's flashing beacon.",
+              {
+                "say": "ACTIVE INCIDENT. PRIORITY ACCESS.",
+                "who": "park_recording"
+              },
+              "The barrier rises.\n\nYou walk beneath it with your little machine still circling.",
+              {
+                "say": "PLEASE REMAIN OUTSIDE THE MARKED AREA.",
+                "who": "park_recording"
+              },
+              {
+                "say": "YOU'LL HAVE TO TAKE THAT UP WITH THE INCIDENT.",
+                "who": "you"
+              },
+              "The lane carries you deeper into the outdoor response-testing grounds."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_incident_reception"
+              }
+            ]
+          },
+          "ch5_grounds_gravel_path": {
+            "mode": "narrative",
+            "scene": "security_park/incident_reception",
+            "text": [
+              "You follow the gravel path along the edge of the response yard.\n\nRows of metal containment hoods stand beside a painted receiving bay.\n\nA speaker repeats:",
+              {
+                "say": "PLACE INCIDENT HERE.",
+                "who": "park_recording"
+              },
+              "You keep walking."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_quiet_garden"
+              }
+            ]
+          },
+          "ch5_grounds_incident_reception": {
+            "mode": "narrative",
+            "scene": "security_park/incident_reception",
+            "effects": {
+              "set": {
+                "ch5_marker_state": "contained"
+              }
+            },
+            "text": [
+              "The access lane leads to a yellow rectangle painted on the paving.\n\nYour little machine rolls into it during its next circuit.\n\nClamps close around its wheels.\n\nA metal hood folds over the cart.\n\nFrom inside comes a muffled voice.",
+              {
+                "say": "PLEASE REMAIN OUTSIDE THE MARKED AREA.",
+                "who": "park_recording"
+              },
+              {
+                "say": "INCIDENT CONTAINED.",
+                "who": "park_recording"
+              },
+              {
+                "say": "GOOD.",
+                "who": "you"
+              },
+              {
+                "say": "UNATTENDED EQUIPMENT DETECTED.",
+                "who": "park_recording"
+              },
+              "A second, larger hood begins lowering over the first.\n\nYou leave them to it."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_quiet_garden"
+              }
+            ]
+          },
+          "ch5_grounds_quiet_garden": {
+            "mode": "narrative",
+            "scene": "security_park/quiet_garden",
+            "text": [
+              "The path opens onto a little lawn edged with flowering shrubs.\n\nThree tall listening horns stand among the flowers. Each has a small loudspeaker mounted beneath it.\n\nQUIET GARDEN.\n\nBelow that:\n\nACOUSTIC SECURITY DEMONSTRATION.\n\nGravel crunches beneath your shoe.\n\nThe nearest horn turns.",
+              {
+                "say": "QUIET PLEASE.",
+                "who": "park_recording"
+              },
+              "A second horn swings towards the speaker.",
+              {
+                "say": "NOISE DETECTED.",
+                "who": "park_recording"
+              },
+              "The third turns towards that one.",
+              {
+                "say": "PLEASE KEEP YOUR VOICE DOWN.",
+                "who": "park_recording"
+              },
+              "The first speaker clicks again.",
+              {
+                "say": "AUDIBLE WARNING IN PROGRESS.",
+                "who": "park_recording"
+              },
+              "You stop moving.\n\nThey continue."
+            ],
+            "choices": [
+              {
+                "id": "cross_lawn",
+                "kind": "action",
+                "text": "CROSS THE LAWN WHILE THE HORNS ARE FOLLOWING THE WARNINGS.",
+                "effects": {
+                  "set": {
+                    "ch5_garden_route": "crossed"
+                  }
+                },
+                "to": "ch5_grounds_garden_cross"
+              },
+              {
+                "id": "redirect_horn",
+                "kind": "action",
+                "text": "TURN THE NEAREST LISTENING HORN TOWARDS ITS OWN LOUDSPEAKER.",
+                "effects": {
+                  "set": {
+                    "ch5_garden_route": "redirected",
+                    "ch5_garden_horn_redirected": true
+                  }
+                },
+                "to": "ch5_grounds_garden_redirect"
+              },
+              {
+                "id": "hedge_path",
+                "kind": "action",
+                "text": "FOLLOW THE NARROW PATH AROUND THE LAWN.",
+                "effects": {
+                  "set": {
+                    "ch5_garden_route": "hedge"
+                  }
+                },
+                "to": "ch5_grounds_hedge_path"
+              }
+            ]
+          },
+          "ch5_grounds_garden_cross": {
+            "mode": "narrative",
+            "scene": "security_park/quiet_garden",
+            "text": [
+              "You step onto the grass.\n\nThe nearest horn remains pointed at the second speaker.",
+              {
+                "say": "FAILURE TO OBSERVE QUIET CONDITIONS.",
+                "who": "park_recording"
+              },
+              "Another speaker answers.",
+              {
+                "say": "PLEASE DO NOT INTERRUPT AN AUDIBLE WARNING.",
+                "who": "park_recording"
+              },
+              "You walk between the posts.\n\nTheir horns turn towards whichever speaker is currently loudest.\n\nYou reach the path beyond the lawn.\n\nBehind you, one of them begins explaining the importance of silence."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_evacuation_apron"
+              }
+            ]
+          },
+          "ch5_grounds_garden_redirect": {
+            "mode": "narrative",
+            "scene": "security_park/quiet_garden",
+            "text": [
+              "You take hold of the adjustment handle on the nearest post.\n\nThe horn tilts down until its mouth is inches from its own loudspeaker.",
+              {
+                "say": "QUIET PLEASE.",
+                "who": "park_recording"
+              },
+              "The horn listens.",
+              {
+                "say": "PLEASE STOP SHOUTING.",
+                "who": "park_recording"
+              },
+              "The other two horns swivel towards it.",
+              {
+                "say": "REPEATED NOISE VIOLATION.",
+                "who": "park_recording"
+              },
+              {
+                "say": "AN AUDIBLE WARNING IS ALREADY IN PROGRESS.",
+                "who": "park_recording"
+              },
+              "You leave them talking over one another and take the path across the lawn."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_evacuation_apron"
+              }
+            ]
+          },
+          "ch5_grounds_hedge_path": {
+            "mode": "narrative",
+            "scene": "security_park/quiet_garden",
+            "text": [
+              "You follow the narrow path behind the flowering hedge.\n\nThe warnings become muffled.\n\nAbove the leaves, the three horns continue turning towards one another.",
+              {
+                "say": "PLEASE KEEP YOUR VOICE DOWN.",
+                "who": "park_recording"
+              },
+              "You keep walking.\n\nThe path brings you onto a boundary walk behind the next row of exhibition plots."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_boundary_stair"
+              }
+            ]
+          },
+          "ch5_grounds_boundary_stair": {
+            "mode": "narrative",
+            "scene": "security_park/boundary_walk",
+            "text": [
+              "The boundary walk follows the park wall beneath overhanging branches.\n\nAt a bend, an iron stair descends through a gap in the wall.\n\nBelow it, a narrow towpath runs beside a canal.\n\nA battered sign stands at the top of the steps.\n\nPARK SECURITY DEMONSTRATION ENDS HERE.\n\nBeneath it, someone has added:\n\nORDINARY HAZARDS RESUME."
+            ],
+            "choices": [
+              {
+                "id": "leave_by_towpath",
+                "kind": "action",
+                "text": "LEAVE THE PARK BY THE TOWPATH.",
+                "to": "ch5_grounds_towpath_exit"
+              },
+              {
+                "id": "continue_along_wall",
+                "kind": "action",
+                "text": "CONTINUE ALONG THE WALL.",
+                "effects": {
+                  "set": {
+                    "ch5_boundary_continued": true
+                  }
+                },
+                "to": "ch5_grounds_evacuation_apron"
+              }
+            ]
+          },
+          "ch5_grounds_towpath_exit": {
+            "mode": "narrative",
+            "scene": "security_park/canal_towpath",
+            "effects": {
+              "set": {
+                "ch5_exit_route": "canal_towpath"
+              }
+            },
+            "text": [
+              "You look down at the empty towpath.\n\nThen you take the stairs.\n\nBehind you, a distant loudspeaker requests silence.\n\nYou keep walking towards the buildings beyond the park.\n\nEND CHAPTER 5."
+            ],
+            "choices": [
+              {
+                "id": "restart_after_canal_towpath",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "ch5_grounds_evacuation_apron": {
+            "mode": "narrative",
+            "scene": "security_park/evacuation_apron",
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_garden_route",
+                    "hedge"
+                  ]
+                },
+                "desc": "You follow the wall until the boundary path bends away from it, towards an open demonstration apron."
+              },
+              {
+                "if": {
+                  "notFlag": "ch5_boundary_continued"
+                },
+                "desc": "The path beyond the lawn reaches an open demonstration apron."
+              },
+              "An upholstered park bench stands on a heavy steel frame. Two enormous leaf springs curve beneath it.\n\nBeyond the boundary hedge, a striped landing mat lies on an empty patch of ground.\n\nA sandbag rests on the mat.\n\nA large sign stands beside the bench.\n\nEMERGENCY EVACUATION.\n\nBelow it:\n\nPLEASE BE SEATED.\n\nA red release lever projects from the side of the frame.\n\nBeside the springs is an adjustment plate and a narrow maintenance path leading past the apparatus.",
+              {
+                "say": "SWIFT, ORDERLY REMOVAL FROM THE AREA.",
+                "who": "park_recording"
+              },
+              {
+                "say": "I'M BEGINNING TO SEE THE APPEAL.",
+                "who": "you"
+              }
+            ],
+            "choices": [
+              {
+                "id": "launch_direct",
+                "kind": "action",
+                "text": "SIT DOWN AND PULL THE RELEASE LEVER.",
+                "check": {
+                  "id": "ch5_evacuation_launch",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "effects": {
+                    "set": {
+                      "ch5_launch_setting": "test_load",
+                      "ch5_launch_result": "landed",
+                      "ch5_exit_approach": "launched"
+                    }
+                  },
+                  "to": "ch5_grounds_launch_landing"
+                },
+                "fail": {
+                  "effects": {
+                    "set": {
+                      "ch5_launch_setting": "test_load",
+                      "ch5_launch_result": "off_target"
+                    }
+                  },
+                  "to": "ch5_grounds_fatal_off_target"
+                }
+              },
+              {
+                "id": "examine_adjuster",
+                "kind": "action",
+                "text": "EXAMINE THE RELEASE AND SPRING ADJUSTER.",
+                "to": "ch5_grounds_spring_adjuster"
+              },
+              {
+                "id": "maintenance_path",
+                "kind": "action",
+                "text": "FOLLOW THE MAINTENANCE PATH BESIDE THE FRAME.",
+                "to": "ch5_grounds_maintenance_path"
+              }
+            ]
+          },
+          "ch5_grounds_spring_adjuster": {
+            "mode": "narrative",
+            "scene": "security_park/evacuation_apron",
+            "text": [
+              "You crouch beside the frame.\n\nThe spring stop is set against a mark labelled TEST LOAD.\n\nA shorter travel slot is stamped PASSENGER.\n\nBeside it, a diagram shows the seat rising through a smaller arc.\n\nYou look over the hedge at the sandbag.",
+              {
+                "say": "YOU COULD HAVE LEFT A NOTE.",
+                "who": "you"
+              },
+              "The note is directly beneath your hand.\n\nSET FOR PASSENGER BEFORE USE."
+            ],
+            "choices": [
+              {
+                "id": "launch_passenger",
+                "kind": "action",
+                "text": "SET THE STOP TO PASSENGER AND LAUNCH.",
+                "check": {
+                  "id": "ch5_evacuation_launch_passenger",
+                  "sides": 6,
+                  "need": 4,
+                  "mods": [
+                    {
+                      "add": 1
+                    }
+                  ]
+                },
+                "pass": {
+                  "effects": {
+                    "set": {
+                      "ch5_launch_setting": "passenger",
+                      "ch5_launch_result": "landed",
+                      "ch5_exit_approach": "launched"
+                    }
+                  },
+                  "to": "ch5_grounds_launch_landing"
+                },
+                "fail": {
+                  "effects": {
+                    "set": {
+                      "ch5_launch_setting": "passenger",
+                      "ch5_launch_result": "off_target"
+                    }
+                  },
+                  "to": "ch5_grounds_fatal_off_target"
+                }
+              },
+              {
+                "id": "maintenance_instead",
+                "kind": "action",
+                "text": "TAKE THE MAINTENANCE PATH INSTEAD.",
+                "to": "ch5_grounds_maintenance_path"
+              }
+            ]
+          },
+          "ch5_grounds_launch_landing": {
+            "mode": "narrative",
+            "scene": "security_park/service_road_landing",
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_launch_setting",
+                    "passenger"
+                  ]
+                },
+                "desc": "You slide the spring stop out of TEST LOAD and into the slot marked PASSENGER."
+              },
+              "You sit on the bench.\n\nIt settles beneath you with a heavy metallic click.\n\nYou pull the red lever.\n\nThe seat kicks upward.\n\nFor a moment, the park is beneath your shoes.",
+              "You clear the hedge and land on the striped mat beside the sandbag.\n\nFor a while, you lie there together.\n\nThe sandbag appears to have had an easier journey."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_service_road"
+              }
+            ]
+          },
+          "ch5_grounds_fatal_off_target": {
+            "mode": "narrative",
+            "scene": "security_park/service_road_landing",
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_launch_setting",
+                    "passenger"
+                  ]
+                },
+                "desc": "You slide the spring stop out of TEST LOAD and into the slot marked PASSENGER."
+              },
+              "You sit on the bench.\n\nIt settles beneath you with a heavy metallic click.\n\nYou pull the red lever.\n\nThe seat kicks upward.\n\nFor a moment, the park is beneath your shoes.",
+              "One spring releases before the other.\n\nYou clear the hedge sideways.\n\nThe mat passes to your left.\n\nYou hit the concrete.",
+              {
+                "say": "EVACUATION COMPLETE.",
+                "who": "park_recording"
+              }
+            ],
+            "choices": [
+              {
+                "id": "restart_off_target",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "ch5_grounds_maintenance_path": {
+            "mode": "narrative",
+            "scene": "security_park/maintenance_walk",
+            "text": [
+              "You pass behind the launch frame, keeping clear of the springs.\n\nThe maintenance path continues along the inside of the park boundary.\n\nAhead, narrow gaps between the next exhibition plots open onto another outdoor service walk.\n\nYou keep your feet on the ground."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "to": "ch5_grounds_landing_gate"
+              }
+            ]
+          },
+          "ch5_grounds_landing_gate": {
+            "mode": "narrative",
+            "scene": "security_park/landing_mat_gate",
+            "text": [
+              "The service walk follows the boundary hedge behind the launch frame.\n\nAt the next bend, a little gate stands beneath a sign.\n\nLANDING MAT ACCESS.\n\nKEEP CLEAR DURING LAUNCH.\n\nThrough the bars, you can see the striped mat and its sandbag.\n\nBeyond them is the service road outside the park."
+            ],
+            "choices": [
+              {
+                "id": "leave_by_service_walk",
+                "kind": "action",
+                "text": "LEAVE THE PARK BY THE SERVICE WALK.",
+                "effects": {
+                  "set": {
+                    "ch5_exit_approach": "walked"
+                  }
+                },
+                "to": "ch5_grounds_service_road"
+              }
+            ]
+          },
+          "ch5_grounds_service_road": {
+            "mode": "narrative",
+            "scene": "security_park/service_road_landing",
+            "effects": {
+              "set": {
+                "ch5_exit_route": "service_road"
+              }
+            },
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_exit_approach",
+                    "launched"
+                  ]
+                },
+                "desc": "You sit up.\n\nThe park fence is behind you. An ordinary service road runs past the landing area.\n\nFrom beyond the hedge comes the recorded voice."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_exit_approach",
+                    "launched"
+                  ]
+                },
+                "say": "PLEASE BE SEATED.",
+                "who": "park_recording"
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_exit_approach",
+                    "launched"
+                  ]
+                },
+                "desc": "You get up and walk away."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_exit_approach",
+                    "walked"
+                  ]
+                },
+                "desc": "You lift the latch and step through.\n\nAn ordinary path carries you around the hedge and onto the landing apron.\n\nA pressure plate clicks beneath your shoe."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_exit_approach",
+                    "walked"
+                  ]
+                },
+                "say": "SUCCESSFUL EVACUATION RECORDED.",
+                "who": "park_recording"
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_exit_approach",
+                    "walked"
+                  ]
+                },
+                "desc": "You look back towards the spring-loaded bench."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_exit_approach",
+                    "walked"
+                  ]
+                },
+                "say": "VERY EFFICIENT.",
+                "who": "you"
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_exit_approach",
+                    "walked"
+                  ]
+                },
+                "desc": "You follow the service road towards the buildings beyond the park."
+              },
+              "END CHAPTER 5."
+            ],
+            "choices": [
+              {
+                "id": "restart_after_service_road",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
           }
         }
       }

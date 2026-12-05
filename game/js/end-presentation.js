@@ -42,7 +42,9 @@
   var G = window.CYOA_GAME;
   var CONFIG = window.CYOA_END_PRESENTATIONS || { entries: [] };
   var CANON = window.CYOA_DEATH_PRESENTATIONS || { entries: [] };
-  var FALLBACK = CONFIG.glyphFallback || {};
+  // The popup's own dash fallbacks, plus the game's shared typographic fallbacks (js/glyph-fallback.js, game issue #27):
+  // Chapter 5's first popup title is DON’T WHIZ ON THE ELECTRIC FENCE! (docs/109). Any other missing glyph is still an error.
+  var FALLBACK = Object.assign({}, window.CYOA_GLYPH_FALLBACK || {}, CONFIG.glyphFallback || {});
   var skipped = []; // opted-in entries that cannot be shown, and why (QA, review)
   // Each opted-in config entry with its canonical copy and art (canonical '*' = every canonical
   // entry). Nothing story-authored is kept here. art null = not selected yet: the popup still opens,

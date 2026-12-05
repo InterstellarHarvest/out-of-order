@@ -71,7 +71,10 @@
   // ADAPTED: canonical titles. Owner rulings 2026-11-26: a trailing [..] note is a storyboard annotation,
   // not title text; a character the face cannot draw is omitted (the comma), never invented.
   function printable(title) {
-    var t = String(title).replace(/\s*\[[^\]]*\]\s*$/, '').toUpperCase();
+    // Owner ruling 2026-11-26: a trailing [ ... ] development note is not printed ("The Last Good Day [working title]").
+    // Chapter 5 (docs/109; PROVISIONAL, for Nate's confirmation): its trailing ( ... ) note likewise ("Park Security
+    // (provisional title)"): the face has no parentheses, so the note would otherwise print as part of the title.
+    var t = String(title).replace(/\s*\[[^\]]*\]\s*$/, '').replace(/\s*\((?:provisional|working) title\)\s*$/i, '').toUpperCase();
     return Array.from(t).filter(function (ch) { return ch === ' ' || !!glyphs[ch]; }).join('').replace(/ {2,}/g, ' ').trim();
   }
   // ADAPTED: the lab's layout switch (title.length > 30) as the measurement it stood for.

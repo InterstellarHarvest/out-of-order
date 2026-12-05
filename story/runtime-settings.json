@@ -92,8 +92,59 @@
     },
     "autofit_system": {
       "name": "AUTOFIT"
+    },
+    "park_representative": {
+      "name": "REPRESENTATIVE"
+    },
+    "park_keeper": {
+      "name": "PARK KEEPER"
+    },
+    "park_recording": {
+      "name": "RECORDING"
+    },
+    "park_visitor": {
+      "name": "VISITOR"
+    },
+    "park_old_man": {
+      "name": "OLD MAN"
+    },
+    "park_handler": {
+      "name": "HANDLER"
+    },
+    "park_announcer": {
+      "name": "ANNOUNCER"
+    },
+    "park_hired_actor": {
+      "name": "HIRED ACTOR"
+    },
+    "park_technician_1": {
+      "name": "TECHNICIAN"
+    },
+    "park_technician_2": {
+      "name": "SECOND TECHNICIAN"
+    },
+    "park_protector": {
+      "name": "PUBLIC PROTECTOR"
+    },
+    "park_reader": {
+      "name": "PASS READER"
+    },
+    "park_clock_maintainer": {
+      "name": "OCCUPANT"
+    },
+    "park_demonstrator": {
+      "name": "DEMONSTRATOR"
+    },
+    "park_mechanic": {
+      "name": "MECHANIC"
+    },
+    "park_dispatch_worker": {
+      "name": "DISPATCH WORKER"
     }
   },
+  "pendingArtBindings": [
+    "art/security_park.provenance.json"
+  ],
   "conditionalArt": [
     "art/grand_bellevue.conditional-art.json"
   ]
