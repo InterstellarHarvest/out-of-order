@@ -2228,9 +2228,9 @@
     "security_park/anti_loitering_walkway": {
       "title": "ANTI LOITERING WALKWAY",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/anti_loitering_walkway.png",
       "suggestedFilename": "art/scenes/security_park/anti_loitering_walkway.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Broad paved moving walkway between exhibition plots, PLEASE KEEP MOVING sign spanning entrance, path continuing between trees at far end. Same walkway: narrow service channel, fixed rail with red emergency pull-loop at shoulder height just out of reach; low metal hood open at belt end with padded guide bars and chute. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@879fc57b82bec69a729fb159a442bd689c2c924a:docs/chapter-05/art-review/B18/anti_loitering_walkway_design_v02_314x206.png; SHA-256 0f0242be6bd814cdf281353bc01a03fb58b2d472c8df6f9451baa36d724a29a4; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_walkway_arrival, ch5_grounds_walkway_belt, ch5_grounds_sprint_success, ch5_grounds_boathook_stop, ch5_grounds_removal_chute."
@@ -2238,9 +2238,9 @@
     "security_park/behind_the_stands": {
       "title": "BEHIND THE STANDS",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/behind_the_stands.png",
       "suggestedFilename": "art/scenes/security_park/behind_the_stands.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Path behind exhibition stands: demonstration yard with mechanical dog and handler to the left, fence gap beyond; packing cases to the right, two technicians fitting a neck panel to a tank-tread robot with arms (holding it upside down). Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@cef69c1037ff38adc5d19758a816ef6dc7b51306:docs/chapter-05/art-review/B04/behind_stands_clean_v02_314x206.png; SHA-256 1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_keep_behind_stands."
@@ -2250,7 +2250,7 @@
       "kind": "scene",
       "status": "reused",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/boathouse_collection_bay.png",
       "suggestedFilename": "art/scenes/security_park/boathouse_collection_bay.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Wheeled carriage carrying the boat out of rear loading doors along a short fenced track to a painted collection bay; path between security exhibits with overhead pneumatic pipe. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@069378dc8c56644652bf24fe15dd88676ce488e2:docs/chapter-05/art-review/B07/boathouse_storage_design_v03_314x206.png; SHA-256 f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa; 314x206 opaque. Intentional byte-identical reuse of scenes:security_park/boathouse_storage (approved static reuse plan; B30). Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_boathouse_dispatch, ch5_boathouse_dispatch_walk, ch5_boathouse_rear_walk. Shared master: draw as a state/angle of security_park/boathouse_storage unless the art PMO decides otherwise."
@@ -2258,9 +2258,9 @@
     "security_park/boathouse_far_bank": {
       "title": "BOATHOUSE FAR BANK",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/boathouse_far_bank.png",
       "suggestedFilename": "art/scenes/security_park/boathouse_far_bank.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Far-bank landing below the boathouse door; state variants: boat turning back to open water (manual), boat beside landing with camera re-exposed (cloth), player hauling out wet (swim). Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@83fc15c85b0c7ff23d52f933bcc3d850ac22f40d:docs/chapter-05/art-review/B06/boathouse_far_bank_design_v03_314x206.png; SHA-256 cd5c666ebf882c56b6513915f496844649cca69c1ff96a986ff4e784ac00e422; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_lake_steer_success, ch5_lake_cloth_dock, ch5_lake_swim_success."
@@ -2268,9 +2268,9 @@
     "security_park/boathouse_restroom": {
       "title": "OVER-WATER BOATHOUSE CUBICLE",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/boathouse_restroom.png",
       "suggestedFilename": "art/scenes/security_park/boathouse_restroom.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Over-water boathouse cubicle seen from the main building's solid landing: thin timber floorboards over beams, toilet bolted to them, partition shared with final storage berth. Same doorway after collapse: stored boat's pointed bow through broken partition, torn floorboards, hole over lake water where toilet stood, final bubble; no protagonist face, no nudity. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@069378dc8c56644652bf24fe15dd88676ce488e2:docs/chapter-05/art-review/B07/boathouse_restroom_design_v03_314x206.png; SHA-256 eea023b05a612a5ae6aac468fcc62f255190b70efe4831e1cfa55655d1af4f6e; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_boathouse_far_landing, ch5_boathouse_toilet_collapse.",
@@ -2279,7 +2279,7 @@
           "id": "collapse_aftermath",
           "title": "OVER-WATER RESTROOM — AFTER THE STORED BOAT STRIKES",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -2287,7 +2287,7 @@
               "chapter-05:ch5_boathouse_collapse_aftermath"
             ]
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/security_park/boathouse_restroom/states/collapse_aftermath.png",
           "suggestedFilename": "art/scenes/security_park/boathouse_restroom/states/collapse_aftermath.png",
           "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@069378dc8c56644652bf24fe15dd88676ce488e2:docs/chapter-05/art-review/B07/boathouse_restroom_aftermath_design_v02_314x206.png; SHA-256 745a52d583ef75208b21dd650501cb1661b9624cbe82d2bbffda53730bb66a06; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: Owner-approved B07 aftermath V02: damaged partition, stored boat bow across the empty opening, splintered floorboards and lake below. B31 storyboard timing: show the opaque replacement only on chapter-05:ch5_boathouse_collapse_aftermath after the impact; intact scene remains on ch5_boathouse_far_landing and ch5_boathouse_toilet_collapse. This is not a death vignette. Preview-only selected artwork; runtime assetPath stays null until separately verified game integration."
         }
@@ -2296,9 +2296,9 @@
     "security_park/boathouse_storage": {
       "title": "BOATHOUSE STORAGE",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/boathouse_storage.png",
       "suggestedFilename": "art/scenes/security_park/boathouse_storage.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Unattended boathouse storage bay: boats in steel cradles and on lifting frames, narrow timber aisle folding upward, cages descending around racks, restroom door at far end, yellow load-travel strip along left wall, MANUAL HANDLING EQUIPMENT cabinet, READY FOR COLLECTION tag. Same bay with aisle wound flat and ratchet pawl engaged; open cabinet with wall winch and (until taken) a long boathook. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@069378dc8c56644652bf24fe15dd88676ce488e2:docs/chapter-05/art-review/B07/boathouse_storage_design_v03_314x206.png; SHA-256 f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_boathouse_entry, ch5_boathouse_storage_active, ch5_boathouse_aisle_success, ch5_boathouse_strip_success, ch5_boathouse_fatal_under_cover, ch5_boathouse_cabinet, ch5_boathouse_cabinet_boathook, ch5_boathouse_manual_crossing, ch5_boathouse_aisle_fail, ch5_boathouse_cage_released."
@@ -2308,7 +2308,7 @@
       "kind": "scene",
       "status": "reused",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/boathouse_storage_cage.png",
       "suggestedFilename": "art/scenes/security_park/boathouse_storage_cage.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Inside a caged boat on its raised rack: canvas cover, tag AUTOMATIC DISPATCH with WAITING/PREPARING indicator, release catch outside bars, narrow inspection ledge behind cradles. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@069378dc8c56644652bf24fe15dd88676ce488e2:docs/chapter-05/art-review/B07/boathouse_storage_design_v03_314x206.png; SHA-256 f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa; 314x206 opaque. Intentional byte-identical reuse of scenes:security_park/boathouse_storage (approved static reuse plan; B30). Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_boathouse_cage, ch5_boathouse_seal_engaged. Shared master: draw as a state/angle of security_park/boathouse_storage unless the art PMO decides otherwise."
@@ -2316,9 +2316,9 @@
     "security_park/boundary_walk": {
       "title": "BOUNDARY WALK",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/boundary_walk.png",
       "suggestedFilename": "art/scenes/security_park/boundary_walk.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Park wall under overhanging branches; iron stair down through a gap to a narrow canal towpath; battered sign PARK SECURITY DEMONSTRATION ENDS HERE with added ORDINARY HAZARDS RESUME. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@ee4e667ad67c5493ac2bb10e40075f1198fc196a:docs/chapter-05/art-review/B21/boundary_walk_design_v04_314x206.png; SHA-256 781c35023fc6605520001b931efdf7b5250849a9d2f817ff58c60667bd7cf089; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_grounds_boundary_stair."
@@ -2326,9 +2326,9 @@
     "security_park/brick_restroom_front": {
       "title": "ORIGINAL BRICK RESTROOM — FRONT (AUTOMATIC CLEANING)",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/brick_restroom_front.png",
       "suggestedFilename": "art/scenes/security_park/brick_restroom_front.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Original small brick municipal restroom on the park lawn: door with little window, yellow/green lamp above entrance, small swivelling lens in a housing with a maintenance plate, descending metal shutter; old man in a hat emerging (state: shutter down, lamp yellow). Same front: shutter dropping, player's hand holding a dry leaf, lens turned towards it. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@77225254e7f8e32ad96251560f3ee558a80b08b7:docs/chapter-05/art-review/B02/brick_restroom_front_clean_v03_314x206.png; SHA-256 107aaeb6c682369c20d15aec62322e6742b9deb693925598eb175197f963d9af; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_restroom_door, ch5_rest_wait, ch5_rest_catch_leaf, ch5_rest_lens, ch5_rest_cover_sensor, ch5_rest_cloth_return."
@@ -2338,7 +2338,7 @@
       "kind": "scene",
       "status": "reused",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/brick_restroom_interior.png",
       "suggestedFilename": "art/scenes/security_park/brick_restroom_interior.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Compose from the approved narrative of the listed source nodes. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@77225254e7f8e32ad96251560f3ee558a80b08b7:docs/chapter-05/art-review/B02/brick_restroom_front_clean_v03_314x206.png; SHA-256 107aaeb6c682369c20d15aec62322e6742b9deb693925598eb175197f963d9af; 314x206 opaque. Intentional byte-identical reuse of scenes:security_park/brick_restroom_front (approved static reuse plan; B30). Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_rest_fatal_squeaky_clean. Shared master: draw as a state/angle of security_park/brick_restroom_front unless the art PMO decides otherwise."
@@ -2346,9 +2346,9 @@
     "security_park/brick_restroom_rear": {
       "title": "ORIGINAL BRICK RESTROOM — REAR",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/brick_restroom_rear.png",
       "suggestedFilename": "art/scenes/security_park/brick_restroom_rear.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Rear of the brick building: pipe pounding water into a narrow drainage channel, low hatch with SERVICE ACCESS — KEEP CLEAR notice, maintenance hut across the channel, man in muddy overalls with a plank. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@10e1313618d72572ea1a734d328a6846da1d71f1:docs/chapter-05/art-review/B03/restroom_rear_clean_v02_314x206.png; SHA-256 1e4d3a2d90a049291b8278b6b09f6493bfe75e6b28874f5ee3440ebe6925e772; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_rest_rear_service, ch5_keep_rear_meeting, ch5_rest_rear_hatch."
@@ -2356,9 +2356,9 @@
     "security_park/canal_towpath": {
       "title": "CANAL TOWPATH",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/canal_towpath.png",
       "suggestedFilename": "art/scenes/security_park/canal_towpath.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Empty canal towpath below the park wall stairs, buildings beyond. No boat, bridge or NPC. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@8713121b18406882835377c7f91f2a63c8555eac:docs/chapter-05/art-review/B29/canal_towpath_b29_color_v01_314x206.png; SHA-256 53e4f8f1d8fca026b55f31f506b4173f068253cd815f3f76933709e04c7cf9bc; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_grounds_towpath_exit."
@@ -2368,7 +2368,7 @@
       "kind": "scene",
       "status": "reused",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/control_cabinet.png",
       "suggestedFilename": "art/scenes/security_park/control_cabinet.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Behind the stand among packing cases: grey metal cabinet propped open with a brick; switches PERIMETER / PEDESTRIAN AREAS / PUBLIC CONVENIENCES; thick black cable to the shrubs, thinner cable to the restroom; red guard DEMONSTRATION with taped note DO NOT USE THIS ONE AGAIN; cleaning diagram and CLEANING PRESSURE gauge in the red. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@77225254e7f8e32ad96251560f3ee558a80b08b7:docs/chapter-05/art-review/B02/pavilion_lawn_clean_v03_314x206.png; SHA-256 f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0; 314x206 opaque. Intentional byte-identical reuse of scenes:security_park/pavilion_lawn (approved static reuse plan; B30). Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_pav_cabinet, ch5_pav_cabinet_cleaning, ch5_pav_cable_fail. Shared master: draw as a state/angle of security_park/pavilion_lawn unless the art PMO decides otherwise."
@@ -2376,9 +2376,9 @@
     "security_park/control_hut": {
       "title": "CONTROL HUT",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/control_hut.png",
       "suggestedFilename": "art/scenes/security_park/control_hut.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Compose from the approved narrative of the listed source nodes. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@2a8e30c03b6adcd3a611116148fc60aaebf407bd:docs/chapter-05/art-review/B15/control_hut_design_v03_314x206.png; SHA-256 34dea570911acb55d181da6f841fdec2afcedb6727cdc55306efddd5ec8444c8; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: control_hut, shutdown_help, shutdown_director, shutdown_staff. Carried forward from the later-section placeholder security_park/control_hut."
@@ -2386,9 +2386,9 @@
     "security_park/cordon_lawn": {
       "title": "CORDON LAWN",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/cordon_lawn.png",
       "suggestedFilename": "art/scenes/security_park/cordon_lawn.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Little lawn between hedges: stone statue on plinth, drinking fountain, gravel path, squat yellow four-wheeled marker cart with flashing beacon and huge caution-tape reel. Loops of yellow tape on the grass around the player position, three floodlights swivelled in; cart has visible push handle. Tape wound around the plinth, cart snagged against it spinning wheels, camera and floodlights on the statue. Cart on its side, wheels in the air, tape wound round its axle. Narrow access lane with raised barrier RESTRICTED — ACTIVE INCIDENTS ONLY, camera above, cart circling with beacon. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@675f3b98586c2b2aca839ab17ac8462ba1fce36e:docs/chapter-05/art-review/B19/cordon_lawn_design_v04_314x206.png; SHA-256 270c3e4857653c975d4299b5d6a21368a727f3970d7e87cdf990ccbf5f9a5d0f; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_grounds_cordon_arrival, ch5_grounds_cordon_marker, ch5_grounds_statue, ch5_grounds_tip_success, ch5_grounds_tip_stumble, ch5_grounds_cordon_walk."
@@ -2396,9 +2396,9 @@
     "security_park/demonstration_yard": {
       "title": "DEMONSTRATION YARD",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/demonstration_yard.png",
       "suggestedFilename": "art/scenes/security_park/demonstration_yard.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Yard behind exhibition stands: crates, roped demonstration enclosure, padded bench with three spare dog heads, heavy car-stopping mechanical dog body wearing a cheerful retriever head, handler in spotless uniform reading a lapdog-covered handbook; display plinth and low brochure table beyond. Same yard: player lifted off the ground on the taut lead as the dog charges toward a masked actor (black eye mask) beside the plinth; announcer loudspeaker. Folded display table, shower of brochures, player beside the plinth; announcer looking on. Dog sitting in the empty enclosure, rubber-band ball clamped in its jaws; handler consulting the handbook. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@cef69c1037ff38adc5d19758a816ef6dc7b51306:docs/chapter-05/art-review/B04/demonstration_yard_clean_scaled_v03_314x206.png; SHA-256 b594af134107b9585303559e1e52041f7b84d06930ce51ef10723d40e51fcfc2; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_dog_yard, ch5_yard_handler, ch5_yard_lead, ch5_yard_let_go, ch5_yard_resist_pass, ch5_yard_resist_fail, ch5_yard_sit, ch5_yard_ball_charge, ch5_yard_ball_entry, ch5_yard_dog_request, ch5_yard_decline."
@@ -2406,9 +2406,9 @@
     "security_park/dispatch_gate": {
       "title": "DISPATCH GATE",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/dispatch_gate.png",
       "suggestedFilename": "art/scenes/security_park/dispatch_gate.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Compose from the approved narrative of the listed source nodes. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@8713121b18406882835377c7f91f2a63c8555eac:docs/chapter-05/art-review/B29/dispatch_gate_b29_color_v01_314x206.png; SHA-256 cce0dc412e92ea0d70c9f7aa1d3da4c894f40b176262b8754a5b04fb6c658e9e; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: dispatch_gate_exit. Carried forward from the later-section placeholder security_park/dispatch_gate."
@@ -2416,9 +2416,9 @@
     "security_park/dispatch_yard": {
       "title": "DISPATCH YARD",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/dispatch_yard.png",
       "suggestedFilename": "art/scenes/security_park/dispatch_yard.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Compose from the approved narrative of the listed source nodes. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@d474185b900c41384bd2cad8bee19fe83d0fe0d2:docs/chapter-05/art-review/B16/dispatch_yard_design_v04_314x206.png; SHA-256 72dabf292cbbc4c6fc51a305d1bb7e8611142dea16809bbb413a08e787b59aa1; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: dispatch_question, dispatch_yard. Carried forward from the later-section placeholder security_park/dispatch_yard."
@@ -2428,7 +2428,7 @@
       "kind": "scene",
       "status": "reused",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/drainage_channel.png",
       "suggestedFilename": "art/scenes/security_park/drainage_channel.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Compose from the approved narrative of the listed source nodes. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@2a8e30c03b6adcd3a611116148fc60aaebf407bd:docs/chapter-05/art-review/B15/fence_side_building_design_v02_314x206.png; SHA-256 8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049; 314x206 opaque. Intentional byte-identical reuse of scenes:security_park/fence_side_building (approved static reuse plan; B30). Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: fence_drainage. Carried forward from the later-section placeholder security_park/drainage_channel."
@@ -2436,9 +2436,9 @@
     "security_park/evacuation_apron": {
       "title": "EVACUATION APRON",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/evacuation_apron.png",
       "suggestedFilename": "art/scenes/security_park/evacuation_apron.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Open apron: upholstered park bench on heavy steel frame with two enormous leaf springs, red release lever, adjustment plate, EMERGENCY EVACUATION / PLEASE BE SEATED sign, maintenance path; striped landing mat with sandbag beyond boundary hedge. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@0e512bd3fe1890d8784122309223d239bdda82db:docs/chapter-05/art-review/B22/evacuation_apron_design_v07_314x206.png; SHA-256 e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_grounds_evacuation_apron, ch5_grounds_spring_adjuster."
@@ -2448,7 +2448,7 @@
       "kind": "scene",
       "status": "reused",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/exhibit_wall.png",
       "suggestedFilename": "art/scenes/security_park/exhibit_wall.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Compose from the approved narrative of the listed source nodes. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@78759b2612d69ec156008163db91f0504cbbf484:docs/chapter-05/art-review/B10/foam_lawn_design_v02_314x206.png; SHA-256 f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8; 314x206 opaque. Intentional byte-identical reuse of scenes:security_park/foam_lawn (approved static reuse plan; B30). Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: foam_climb_success, fatal_please_remain_dispersed. Carried forward from the later-section placeholder security_park/exhibit_wall."
@@ -2458,7 +2458,7 @@
       "kind": "scene",
       "status": "reused",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/fence_mechanism.png",
       "suggestedFilename": "art/scenes/security_park/fence_mechanism.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Compose from the approved narrative of the listed source nodes. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@78759b2612d69ec156008163db91f0504cbbf484:docs/chapter-05/art-review/B10/rising_fence_design_v01_314x206.png; SHA-256 5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3; 314x206 opaque. Intentional byte-identical reuse of scenes:security_park/rising_fence (approved static reuse plan; B30). Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: fence_release, fence_band. Shared master: draw as a state/angle of security_park/rising_fence unless the art PMO decides otherwise. Carried forward from the later-section placeholder security_park/fence_mechanism."
@@ -2466,9 +2466,9 @@
     "security_park/fence_side_building": {
       "title": "FENCE-SIDE BUILDING (TRAPPED-WORKER TOILET)",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/fence_side_building.png",
       "suggestedFilename": "art/scenes/security_park/fence_side_building.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Compose from the approved narrative of the listed source nodes. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@2a8e30c03b6adcd3a611116148fc60aaebf407bd:docs/chapter-05/art-review/B15/fence_side_building_design_v02_314x206.png; SHA-256 8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: fence_building_approach, fence_building_staff_reader, fence_building_cable, fence_building_trapped_occupant, rescue_brace, other_toilet_directions. Carried forward from the later-section placeholder security_park/first_restroom."
@@ -2478,7 +2478,7 @@
       "kind": "scene",
       "status": "reused",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/first_service_room.png",
       "suggestedFilename": "art/scenes/security_park/first_service_room.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Compose from the approved narrative of the listed source nodes. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@2a8e30c03b6adcd3a611116148fc60aaebf407bd:docs/chapter-05/art-review/B15/fence_side_building_design_v02_314x206.png; SHA-256 8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049; 314x206 opaque. Intentional byte-identical reuse of scenes:security_park/fence_side_building (approved static reuse plan; B30). Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: fence_building_service_room, rescue_retract. Shared master: draw as a state/angle of security_park/fence_side_building unless the art PMO decides otherwise. Carried forward from the later-section placeholder security_park/first_service_room."
@@ -2486,9 +2486,9 @@
     "security_park/foam_lawn": {
       "title": "FOAM LAWN",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/foam_lawn.png",
       "suggestedFilename": "art/scenes/security_park/foam_lawn.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Compose from the approved narrative of the listed source nodes. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@78759b2612d69ec156008163db91f0504cbbf484:docs/chapter-05/art-review/B10/foam_lawn_design_v02_314x206.png; SHA-256 f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: foam_arrival, foam_valve. Carried forward from the later-section placeholder security_park/foam_lawn."
@@ -2496,9 +2496,9 @@
     "security_park/foam_rear_restroom": {
       "title": "REFRESHMENTS-SIDE REAR FOAM TOILET",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/foam_rear_restroom.png",
       "suggestedFilename": "art/scenes/security_park/foam_rear_restroom.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Compose from the approved narrative of the listed source nodes. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@d474185b900c41384bd2cad8bee19fe83d0fe0d2:docs/chapter-05/art-review/B16/foam_rear_restroom_design_v06_314x206.png; SHA-256 2fb02a4dba9bd005e48fa22111acadc302edf0dc3e4c41639ca7155596af103b; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: foam_rear_restroom. Carried forward from the later-section placeholder security_park/second_restroom."
@@ -2508,7 +2508,7 @@
       "kind": "scene",
       "status": "reused",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/foam_walkway.png",
       "suggestedFilename": "art/scenes/security_park/foam_walkway.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Compose from the approved narrative of the listed source nodes. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@78759b2612d69ec156008163db91f0504cbbf484:docs/chapter-05/art-review/B10/foam_lawn_design_v02_314x206.png; SHA-256 f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8; 314x206 opaque. Intentional byte-identical reuse of scenes:security_park/foam_lawn (approved static reuse plan; B30). Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: foam_stand. Carried forward from the later-section placeholder security_park/foam_walkway."
@@ -2516,9 +2516,9 @@
     "security_park/incident_reception": {
       "title": "INCIDENT RECEPTION",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/incident_reception.png",
       "suggestedFilename": "art/scenes/security_park/incident_reception.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Gravel path at edge of response yard: rows of metal containment hoods beside a painted receiving bay with speaker. Yellow painted rectangle, clamps on cart wheels, metal hood over cart, second larger hood lowering over the first; player on ordinary paving outside. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@191bf10497d690a62e43a7c6f5d4cb7e357f5348:docs/chapter-05/art-review/B20/incident_reception_design_v01_314x206.png; SHA-256 474dd97793168bde9af56a1d9ffec95e0f8255b7ed93c980be72c6bee36af7d2; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_grounds_gravel_path, ch5_grounds_incident_reception."
@@ -2526,9 +2526,9 @@
     "security_park/incinerator_bin": {
       "title": "INCINERATOR BIN",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/incinerator_bin.png",
       "suggestedFilename": "art/scenes/security_park/incinerator_bin.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Ordinary municipal litter bin in a little recess behind a screen of shrubs beside the path; broad opening at convenient height; no visible camera or speaker; nobody around. Same bin: narrow disposal slot glowing bright orange; display VIEW RETAINED COPY? Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@05eecfaf58ccd3b3a515fea5829792866d609924:docs/chapter-05/art-review/B08/bin_recess_design_v03_314x206.png; SHA-256 129f3bb2c3756a564057318c6437ca7a80b84a1d4a54f55178be436699156ddc; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_bin_recess, ch5_bin_fatal_nothing_to_hide, ch5_bin_inspect, ch5_bin_spoon, ch5_bin_show, ch5_bin_feed, ch5_bin_copy."
@@ -2536,9 +2536,9 @@
     "security_park/internal_gate": {
       "title": "INTERNAL GATE",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/internal_gate.png",
       "suggestedFilename": "art/scenes/security_park/internal_gate.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Metal fence across the path with an ordinary waist-high pedestrian gate; sign PEDESTRIAN PROTECTION DEMONSTRATION; post with green lamp, indicators WELCOME FUNCTION / SECURITY FUNCTION / ANTI-CLIMB — ACTIVE, small control cover with broad slotted screw; snapped twig on threshold. Same gate held open; cover off showing WELCOME / SECURITY switches and SERVICE BYPASS selector; small amber SERVICE lamp. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@05eecfaf58ccd3b3a515fea5829792866d609924:docs/chapter-05/art-review/B08/internal_gate_design_v03_314x206.png; SHA-256 cff132b61d72c4d44a67796cd1ca492a5eba180cc982d660611879969f7d0db1; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_gate_approach, ch5_gate_post, ch5_gate_cover, ch5_gate_bypass, ch5_gate_timed, ch5_gate_climbed, ch5_gate_fatal_closed_to_the_public."
@@ -2546,9 +2546,9 @@
     "security_park/intrusion_underside": {
       "title": "INTRUSION UNDERSIDE",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/intrusion_underside.png",
       "suggestedFilename": "art/scenes/security_park/intrusion_underside.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Beneath timber demonstration platform: light through board gaps, wooden feet rolling past, low maintenance hatch sealed with white security foam, open service gap the other way. Hatch open, foam collapsed to a slippery puddle, short passage beneath arm housing to a service stair. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@8713121b18406882835377c7f91f2a63c8555eac:docs/chapter-05/art-review/B29/intrusion_underside_b29_color_v01_314x206.png; SHA-256 84ce0351184259b05396e45cf2db98b2fb02b66b0d186a0f7f727f0007507117; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_grounds_underside, ch5_grounds_hatch_release, ch5_grounds_service_gap. Shared master: draw as a state/angle of security_park/intrusion_yard unless the art PMO decides otherwise."
@@ -2556,9 +2556,9 @@
     "security_park/intrusion_yard": {
       "title": "INTRUSION YARD",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/intrusion_yard.png",
       "suggestedFilename": "art/scenes/security_park/intrusion_yard.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Low railing over narrow demonstration lane: wooden burglar (mask slipped) on wheeled platform, white line, padded mechanical arm, catching net, INTRUSION RESPONSE sign. Net tilted back to the track, burglar back on platform with fresh chest crack, arm withdrawn; white line across direct path, longer path outside railing. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@879fc57b82bec69a729fb159a442bd689c2c924a:docs/chapter-05/art-review/B18/intrusion_yard_design_v01_314x206.png; SHA-256 fa8dddceaed2e2218f8c85bdc6093d7f68d8ce917657a6cd0e3652a357aff79a; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_grounds_observation, ch5_grounds_lane_reset, ch5_grounds_lane_cleared, ch5_grounds_fatal_padded."
@@ -2566,18 +2566,18 @@
     "security_park/keeper_hut": {
       "title": "KEEPER HUT",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/keeper_hut.png",
       "suggestedFilename": "art/scenes/security_park/keeper_hut.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Maintenance hut with yellow cloth on a hook beside it; keeper portrait (ordinary worker, muddy overalls), restroom visible behind. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@0595b763492467bb11123f72bc8becbe1e5782c5:docs/chapter-05/art-review/B14/keeper_hut_design_v04_314x206.png; SHA-256 b67ac917ce80f5171f51254b9e99b191744a275541c33157df6f36f39cca50e5; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_keep_conversation, ch5_keep_return, ch5_keep_hatch_answer, ch5_keep_way_out.",
       "portraitBackground": {
         "title": "PARK KEEPER — CONVERSATION BACKGROUND",
         "kind": "portrait-background",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "564x278",
-        "assetPath": null,
+        "assetPath": "art/scenes/security_park/keeper_hut_portrait_background.png",
         "suggestedFilename": "art/scenes/security_park/keeper_hut_portrait_background.png",
         "prompt": "Opaque 564×278 closer view of security_park/keeper_hut behind the park keeper foreground; same place, palette and light as the 314×206 scene.",
         "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@3928ec0662fbe3406f4260f6f8255b8601ae4a7a:docs/chapter-05/art-review/B13/park_keeper_portrait_background_v01_564x278.png; SHA-256 a53a14805b9251bcf5a2833b30dcebd33d649640fc2124cc23b0706a9cd99332; 564x278 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated."
@@ -2586,9 +2586,9 @@
     "security_park/keeper_pond": {
       "title": "KEEPER POND",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/keeper_pond.png",
       "suggestedFilename": "art/scenes/security_park/keeper_pond.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Shallow pond edge among reeds: player (face not required) soaked, ornamental duck with beak closing, keeper in muddy overalls outside a maintenance hut on the far bank. Shared by commotion and timing failures; may share B's keeper-pond master. Small shallow keeper pond edge with reeds and ornamental duck nozzles, plank laid from firm ground; separate from the lake. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@10e1313618d72572ea1a734d328a6846da1d71f1:docs/chapter-05/art-review/B03/keeper_pond_clean_v02_314x206.png; SHA-256 4a112cac101ffb05dd6b6052f6c8e0abfe339588a86053ab31a021bd42efce17; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_pav_rep_timing_fail, ch5_pav_commotion_fail, ch5_pond_keeper."
@@ -2596,9 +2596,9 @@
     "security_park/lake_landing": {
       "title": "LAKE LANDING",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/lake_landing.png",
       "suggestedFilename": "art/scenes/security_park/lake_landing.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Near-bank timber landing, one small unattended powered leisure boat with single wheel, TRY ME board (pictogram, no small text), trees, open lake, timber boathouse with restroom pictogram on far bank; no people, no bridge, no second boat. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@423ace3ca071d8fcb0a41f5397bd01c57585a856:docs/chapter-05/art-review/B05/lake_landing_clean_design_v02_314x206.png; SHA-256 0edea7b5a84c26d95f271662f9edf0a9803504a579c42c6b9531c57eb6c866bf; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_lake_landing."
@@ -2606,9 +2606,9 @@
     "security_park/lake_security_boat": {
       "title": "LAKE SECURITY BOAT",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/lake_security_boat.png",
       "suggestedFilename": "art/scenes/security_park/lake_security_boat.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Aboard the small boat mid-lake: stubborn bird on the bow, camera risen from hull, open panel, rack of round metal charges, netting unwinding at stern, red lamp by wheel. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@83fc15c85b0c7ff23d52f933bcc3d850ac22f40d:docs/chapter-05/art-review/B06/boat_onboard_design_v03_314x206.png; SHA-256 b25bfe778eb27ee7096d5e3fd13bfe83de46b3448cb4bbcc2f4e21b627a6325e; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_lake_boat_board, ch5_lake_boat_countermeasures, ch5_lake_cloth_crossing, ch5_lake_fatal_clear_the_deck, ch5_lake_fatal_bycatch. Shared master: draw as a state/angle of security_park/lake_landing unless the art PMO decides otherwise."
@@ -2618,7 +2618,7 @@
       "kind": "scene",
       "status": "reused",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/lake_shore_path.png",
       "suggestedFilename": "art/scenes/security_park/lake_shore_path.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Shore path climbing away from the lake under trees; boathouse disappearing behind reeds; no people, no bridge. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@423ace3ca071d8fcb0a41f5397bd01c57585a856:docs/chapter-05/art-review/B05/lake_landing_clean_design_v02_314x206.png; SHA-256 0edea7b5a84c26d95f271662f9edf0a9803504a579c42c6b9531c57eb6c866bf; 314x206 opaque. Intentional byte-identical reuse of scenes:security_park/lake_landing (approved static reuse plan; B30). Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_long_way."
@@ -2628,7 +2628,7 @@
       "kind": "scene",
       "status": "reused",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/landing_mat_gate.png",
       "suggestedFilename": "art/scenes/security_park/landing_mat_gate.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Little gate in boundary hedge with LANDING MAT ACCESS / KEEP CLEAR DURING LAUNCH sign; through bars the striped mat, sandbag and service road. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@0e512bd3fe1890d8784122309223d239bdda82db:docs/chapter-05/art-review/B22/evacuation_apron_design_v07_314x206.png; SHA-256 e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675; 314x206 opaque. Intentional byte-identical reuse of scenes:security_park/evacuation_apron (approved static reuse plan; B30). Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_grounds_landing_gate. Shared master: draw as a state/angle of security_park/maintenance_walk unless the art PMO decides otherwise."
@@ -2636,9 +2636,9 @@
     "security_park/later_park_paths": {
       "title": "LATER PARK PATHS",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/later_park_paths.png",
       "suggestedFilename": "art/scenes/security_park/later_park_paths.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Compose from the approved narrative of the listed source nodes. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@30a99cf7c6f2148174de2b94a768d023d5c5d1ac:docs/chapter-05/art-review/B09/later_park_paths_design_v02_314x206.png; SHA-256 63759bb635a6b3b005046fb4fb403b3dc23b8321ab663dc6053b76f6e3ffe978; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: later_park_arrival. Carried forward from the later-section placeholder security_park/later_park_paths."
@@ -2648,7 +2648,7 @@
       "kind": "scene",
       "status": "reused",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/maintenance_walk.png",
       "suggestedFilename": "art/scenes/security_park/maintenance_walk.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Maintenance path behind the launch frame along the inside of the park boundary, gaps between exhibition plots. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@0e512bd3fe1890d8784122309223d239bdda82db:docs/chapter-05/art-review/B22/evacuation_apron_design_v07_314x206.png; SHA-256 e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675; 314x206 opaque. Intentional byte-identical reuse of scenes:security_park/evacuation_apron (approved static reuse plan; B30). Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_grounds_maintenance_path."
@@ -2656,9 +2656,9 @@
     "security_park/park_edge": {
       "title": "PARK EDGE",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/park_edge.png",
       "suggestedFilename": "art/scenes/security_park/park_edge.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Courtyard edge of an ordinary public park: path, cluster of trees and dense shrubs screening a quiet patch of grass; nobody in sight; no Expo signage. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@9adfcbfb0ab651cfe4701509e233a1b8de420441:docs/chapter-05/art-review/B01/park_edge_native_material_review_v06_314x206.png; SHA-256 284b0f5d561034467bf3e29fbfa4e61d1c0ff8a61db6a0a8306dc9db23aef207; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_park_edge."
@@ -2666,9 +2666,9 @@
     "security_park/park_map": {
       "title": "PARK MAP",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/park_map.png",
       "suggestedFilename": "art/scenes/security_park/park_map.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Large enamel park map on a path; PUBLIC TOILETS legend with small blue symbol; blue toilet symbol beside a boathouse on the FAR side of the lake, landing on the near bank; blue line from YOU ARE HERE; service track to PROPERTY RETURN. (Carried variant: tracked Public Protector, it/its, adult height, arms over treads, pointing.) Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@423ace3ca071d8fcb0a41f5397bd01c57585a856:docs/chapter-05/art-review/B05/park_map_clean_design_v01_314x206.png; SHA-256 53ed84a913c56580fae87cbf4e60587f14515e010decb60ebd71115b4506e341; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_park_map."
@@ -2676,9 +2676,9 @@
     "security_park/pavilion_lawn": {
       "title": "PAVILION LAWN",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/pavilion_lawn.png",
       "suggestedFilename": "art/scenes/security_park/pavilion_lawn.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Broad lawn with benches under bright exhibition banners; small brick restroom beside a temporary display pavilion; Exposition emblem, banners OUTDOOR TECHNOLOGY DEMONSTRATIONS / FOR YOUR PROTECTION; shrubs dotted across the grass; ornamental ducks by a pond; white painted footprints disappearing under a new hedge. One master for all lawn crossings. Player from behind holding a small folded paper hat above head (printed line visible), shrub turned away, old man lifting his hat at the restroom window. Same lawn in DEMONSTRATION MODE: shrubs unfolded (plastic leaves parted, metal arms, rose bush spotlight, small tree crown opened around a rotating camera), two ornamental ducks raised on telescopic stalks, visitors staring, representative by the rose bush. Close state: red Swangline stapler wedged in the exposed rotating collar of a shrub camera pointed at empty grass. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@77225254e7f8e32ad96251560f3ee558a80b08b7:docs/chapter-05/art-review/B02/pavilion_lawn_clean_v03_314x206.png; SHA-256 f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_open_wire_follow, ch5_pav_arrival, ch5_pav_hat_gesture, ch5_pav_hat_options, ch5_pav_hat_paper, ch5_pav_hat_fold, ch5_pav_hat_success, ch5_pav_hat_fail, ch5_pav_hat_empty_hand, ch5_pav_hat_retreat, ch5_pav_rep_escort_demo, ch5_pav_rep_timing_success, ch5_pav_rep_distraction, ch5_pav_cable_success, ch5_pav_demo_mode, ch5_pav_commotion_success, ch5_pav_stapler_jam."
@@ -2688,16 +2688,16 @@
       "kind": "scene",
       "status": "reused",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/pavilion_stand.png",
       "suggestedFilename": "art/scenes/security_park/pavilion_stand.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Front of the display stand: pleasant representative in a green blazer, short rope beside the stand, lawn and footprints/hedge behind. Representative needs a portrait (dialogue nodes). Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@77225254e7f8e32ad96251560f3ee558a80b08b7:docs/chapter-05/art-review/B02/pavilion_lawn_clean_v03_314x206.png; SHA-256 f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0; 314x206 opaque. Intentional byte-identical reuse of scenes:security_park/pavilion_lawn (approved static reuse plan; B30). Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_pav_rep_footprints, ch5_pav_rep_hub, ch5_pav_rep_refusal, ch5_pav_rep_badge. Shared master: draw as a state/angle of security_park/pavilion_lawn unless the art PMO decides otherwise.",
       "portraitBackground": {
         "title": "PARK SECURITY REPRESENTATIVE — CONVERSATION BACKGROUND",
         "kind": "portrait-background",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "564x278",
-        "assetPath": null,
+        "assetPath": "art/scenes/security_park/pavilion_stand_portrait_background.png",
         "suggestedFilename": "art/scenes/security_park/pavilion_stand_portrait_background.png",
         "prompt": "Opaque 564×278 closer view of security_park/pavilion_stand behind the park security representative foreground; same place, palette and light as the 314×206 scene.",
         "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@29d15e20e3da99b8032950c9e16a846c28aee85b:docs/chapter-05/art-review/B12/park_representative_portrait_background_v01_564x278.png; SHA-256 65416210a2f977b5d5e7c5de3191edc90f2d2446d72b5c812fe0806a56644b66; 564x278 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated."
@@ -2708,7 +2708,7 @@
       "kind": "scene",
       "status": "reused",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/planting_bed.png",
       "suggestedFilename": "art/scenes/security_park/planting_bed.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Compose from the approved narrative of the listed source nodes. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@78759b2612d69ec156008163db91f0504cbbf484:docs/chapter-05/art-review/B10/rising_fence_design_v01_314x206.png; SHA-256 5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3; 314x206 opaque. Intentional byte-identical reuse of scenes:security_park/rising_fence (approved static reuse plan; B30). Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: fence_climb_success. Carried forward from the later-section placeholder security_park/planting_bed."
@@ -2716,9 +2716,9 @@
     "security_park/property_return_station": {
       "title": "PROPERTY RETURN STATION",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/property_return_station.png",
       "suggestedFilename": "art/scenes/security_park/property_return_station.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Unattended pneumatic-tube return cabinet beneath a narrow awning; broad metal pipe overhead on concrete posts with heavy clamps at bends; broad receiving chamber; screen PRESENT CLAIM TICKET; ticket slot. Delivery hatch open: broad carrier capsule holding the deposited articles, each with a numbered intake tag. Delivery hatch open: capsule full of bent metal, cracked plastic, unidentifiable fragments, an intake tag on top. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@30a99cf7c6f2148174de2b94a768d023d5c5d1ac:docs/chapter-05/art-review/B09/property_return_design_v02_314x206.png; SHA-256 73ac0ae1a281555379b350a942bca6a3e57a14c1fd5f92afb05fdd1d271d4b0f; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_property_station, ch5_station_intact, ch5_station_broken, ch5_station_onward."
@@ -2728,7 +2728,7 @@
       "kind": "scene",
       "status": "reused",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/protector_assembly.png",
       "suggestedFilename": "art/scenes/security_park/protector_assembly.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Ordinary park path behind the stands, packing cases; two bumbling technicians (cable, programming console on a crate) beside the Public Protector: genderless, ordinary adult-height retro-futuristic enamel upper body, two articulated arms over a broad tank-tread chassis, loose neck panel. No giant scale, legs, gantry. Protector cradling the adult player (arm behind knees, arm at back) and rolling along the path on its treads; technicians reacting. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@cef69c1037ff38adc5d19758a816ef6dc7b51306:docs/chapter-05/art-review/B04/behind_stands_clean_v02_314x206.png; SHA-256 1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2; 314x206 opaque. Intentional byte-identical reuse of scenes:security_park/behind_the_stands (approved static reuse plan; B30). Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_protector_intro, ch5_robot_pickup, ch5_robot_escape, ch5_robot_read_only. Shared master: draw as a state/angle of security_park/behind_the_stands unless the art PMO decides otherwise."
@@ -2736,9 +2736,9 @@
     "security_park/quiet_garden": {
       "title": "QUIET GARDEN",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/quiet_garden.png",
       "suggestedFilename": "art/scenes/security_park/quiet_garden.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Little lawn edged with flowering shrubs, three tall listening horns on stalks each with a small loudspeaker beneath, QUIET GARDEN / ACOUSTIC SECURITY DEMONSTRATION sign. Nearest horn tilted down on its adjustment handle, mouth inches from its own loudspeaker; other two turned towards it. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@191bf10497d690a62e43a7c6f5d4cb7e357f5348:docs/chapter-05/art-review/B20/quiet_garden_design_v01_314x206.png; SHA-256 58c1dcf74b75ae94bb4dcfedc30b450ab5430e731606c6064edb3d98159fe41e; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_grounds_quiet_garden, ch5_grounds_garden_cross, ch5_grounds_garden_redirect, ch5_grounds_hedge_path."
@@ -2748,7 +2748,7 @@
       "kind": "scene",
       "status": "reused",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/restroom_service_passage.png",
       "suggestedFilename": "art/scenes/security_park/restroom_service_passage.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Narrow equipment passage: pipes along one wall, back of the toilet cubicle partition on the other, door at far end. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@10e1313618d72572ea1a734d328a6846da1d71f1:docs/chapter-05/art-review/B03/restroom_rear_clean_v02_314x206.png; SHA-256 1e4d3a2d90a049291b8278b6b09f6493bfe75e6b28874f5ee3440ebe6925e772; 314x206 opaque. Intentional byte-identical reuse of scenes:security_park/brick_restroom_rear (approved static reuse plan; B30). Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_rest_service_passage. Shared master: draw as a state/angle of security_park/brick_restroom_rear unless the art PMO decides otherwise."
@@ -2756,9 +2756,9 @@
     "security_park/rising_fence": {
       "title": "RISING FENCE",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/rising_fence.png",
       "suggestedFilename": "art/scenes/security_park/rising_fence.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Compose from the approved narrative of the listed source nodes. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@78759b2612d69ec156008163db91f0504cbbf484:docs/chapter-05/art-review/B10/rising_fence_design_v01_314x206.png; SHA-256 5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: fence_arrival, fence_run, fence_squeeze_success, fatal_perimeter_complete. Carried forward from the later-section placeholder security_park/rising_fence."
@@ -2766,9 +2766,9 @@
     "security_park/runoff_channel_path": {
       "title": "RUNOFF CHANNEL PATH",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/runoff_channel_path.png",
       "suggestedFilename": "art/scenes/security_park/runoff_channel_path.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Narrow path beside the runoff channel along the backs of exhibition plots; channel under a metal grille; overhead pipe on concrete supports entering a PROPERTY RETURN cabinet under an awning. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@0595b763492467bb11123f72bc8becbe1e5782c5:docs/chapter-05/art-review/B14/runoff_channel_path_design_v04_314x206.png; SHA-256 362ad965b17565a9e47918dc7de0f58f37380334623940e41247ca387e6eec62; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_keep_runoff_path."
@@ -2776,9 +2776,9 @@
     "security_park/secluded_shrubs": {
       "title": "SECLUDED SHRUBS",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/secluded_shrubs.png",
       "suggestedFilename": "art/scenes/security_park/secluded_shrubs.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Behind the shrubs: several apparently dead squirrels (one on its back paws curled, one head tucked, singed fur), thick black wire from the base of the nearest shrub across the grass to a bend in the path. Squirrel inspection may reuse this master or a close-up state. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@9adfcbfb0ab651cfe4701509e233a1b8de420441:docs/chapter-05/art-review/B01/secluded_shrubs_native_material_review_v06_314x206.png; SHA-256 cb66f44d1d7d920b189d553539a6f0bad2727050cb15c94be2a6b9f04c242399; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_open_shrub_discovery, ch5_open_squirrels, ch5_open_fatal_well_grounded."
@@ -2786,9 +2786,9 @@
     "security_park/service_depot": {
       "title": "SERVICE DEPOT",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/service_depot.png",
       "suggestedFilename": "art/scenes/security_park/service_depot.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Compose from the approved narrative of the listed source nodes. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@78759b2612d69ec156008163db91f0504cbbf484:docs/chapter-05/art-review/B10/service_depot_design_v02_314x206.png; SHA-256 9f4ea39de2d89fb71463fc8201bea9d0f69f4eb4cf34a7995c60bfdc937e5d37; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: depot_early, depot_late, depot_offer, take_cartridge, depot_departure. Carried forward from the later-section placeholder security_park/service_depot."
@@ -2796,9 +2796,9 @@
     "security_park/service_gate": {
       "title": "SERVICE GATE",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/service_gate.png",
       "suggestedFilename": "art/scenes/security_park/service_gate.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Compose from the approved narrative of the listed source nodes. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@5e170ae372b8d7241a607aaee54fb199818f39fe:docs/chapter-05/art-review/B17/service_gate_design_v02_314x206.png; SHA-256 8778b49e4b2cb08b41cf18e01f522340d7308325bd9c30870113b9f94e7075c1; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: service_gate_exit. Carried forward from the later-section placeholder security_park/service_gate."
@@ -2806,9 +2806,9 @@
     "security_park/service_road_landing": {
       "title": "SERVICE ROAD LANDING",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/service_road_landing.png",
       "suggestedFilename": "art/scenes/security_park/service_road_landing.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Exterior landing area: striped mat and sandbag, pressure plate on landing apron, park fence/hedge behind, ordinary service road running past. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@0e512bd3fe1890d8784122309223d239bdda82db:docs/chapter-05/art-review/B22/service_road_landing_design_v02_314x206.png; SHA-256 93108f6fc63142086568ef276c40930098977726f1eb26ba70cf307bf55ce0b1; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_grounds_launch_landing, ch5_grounds_fatal_off_target, ch5_grounds_service_road."
@@ -2818,7 +2818,7 @@
       "kind": "scene",
       "status": "reused",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/security_park/stands_path.png",
       "suggestedFilename": "art/scenes/security_park/stands_path.png",
       "prompt": "Pixel art background authored directly at EXACT 314×206 logical pixels, opaque RGB, with an exact 4× nearest-neighbour 1256×824 review preview. Match the approved Chapter 2/Chapter 4 pixel craftsmanship: clean connected clusters, restrained palette, no noisy dithering, blurred gradients, faux tiny text, UI frame or baked dialogue. Outdoor municipal park turned 1960s security exposition (Brazil-like bureaucratic futurism, not steampunk). Readable 1–3 word signage only. Protagonist, if shown, is an ordinary clothed office worker with the face concealed. No delivery truck, band, patrol balloon, footbridge, lakeside workers, second boat or indoor surveillance pavilion. SCENE: Path fork behind the stands: robot rolling down the left branch, small STAFF AMENITIES sign pointing right, player standing free. Read every source node in story/chapters/chapter-05.draft.json before composing; state differences are scene states of this master, not new scenes.",
       "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@cef69c1037ff38adc5d19758a816ef6dc7b51306:docs/chapter-05/art-review/B04/behind_stands_clean_v02_314x206.png; SHA-256 1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2; 314x206 opaque. Intentional byte-identical reuse of scenes:security_park/behind_the_stands (approved static reuse plan; B30). Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated, not selected, not production-approved (docs/chapter-05/CH5_FULL_ASSEMBLY_AND_ARTWORK_HANDOFF_71.md). Source nodes: ch5_robot_carry, ch5_robot_put_down. Shared master: draw as a state/angle of security_park/behind_the_stands unless the art PMO decides otherwise."
@@ -3465,9 +3465,9 @@
     "park_representative:default": {
       "title": "PARK SECURITY REPRESENTATIVE",
       "kind": "portrait",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/portraits/security_park/park_representative.png",
       "suggestedFilename": "art/portraits/security_park/park_representative.png",
       "foregroundFormat": "transparent-rgba-png",
       "portraitBackgroundScene": "security_park/pavilion_stand",
@@ -3477,9 +3477,9 @@
     "park_keeper:default": {
       "title": "PARK KEEPER",
       "kind": "portrait",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/portraits/security_park/park_keeper.png",
       "suggestedFilename": "art/portraits/security_park/park_keeper.png",
       "foregroundFormat": "transparent-rgba-png",
       "portraitBackgroundScene": "security_park/keeper_hut",
@@ -4262,9 +4262,9 @@
       "slot": {
         "title": "YELLOW MAINTENANCE CLOTH — INVENTORY SLOT",
         "kind": "item-slot",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "96x96",
-        "assetPath": null,
+        "assetPath": "art/items/security_park/park_maintenance_cloth_slot.png",
         "suggestedFilename": "art/items/security_park/park_maintenance_cloth_slot.png",
         "prompt": "EXACT 96×96 transparent RGBA item icon, hard 0/255 alpha, no frame or invented text: a folded yellow maintenance cloth, slightly grubby, plain hem. Recognisable at 1× in the inventory strip.",
         "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@9efaa7e51519c109f0357001e11f507b8f6492c9:docs/chapter-05/art-review/B24/park_maintenance_cloth_slot_design_v01_96x96.png; SHA-256 9423f32dfe9e5dd440b973511b5c4593937ac82ee54968d4586211bb438edfdd; 96x96 transparent. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated."
@@ -4272,9 +4272,9 @@
       "inspect": {
         "title": "YELLOW MAINTENANCE CLOTH — INSPECT",
         "kind": "item-inspect",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "565x451",
-        "assetPath": null,
+        "assetPath": "art/items/security_park/park_maintenance_cloth_inspect.png",
         "suggestedFilename": "art/items/security_park/park_maintenance_cloth_inspect.png",
         "prompt": "EXACT 565×451 opaque RGB inspection view of the same object as the slot: a folded yellow maintenance cloth, slightly grubby, plain hem.",
         "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@9efaa7e51519c109f0357001e11f507b8f6492c9:docs/chapter-05/art-review/B24/park_maintenance_cloth_inspect_design_v01_565x451.png; SHA-256 d9280b393c7d308158e4ef2c8bdd687548f4022ac5432ed99515a5f79f02b403; 565x451 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated."
@@ -4284,9 +4284,9 @@
       "slot": {
         "title": "TEASPOON — INVENTORY SLOT",
         "kind": "item-slot",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "96x96",
-        "assetPath": null,
+        "assetPath": "art/items/security_park/park_teaspoon_slot.png",
         "suggestedFilename": "art/items/security_park/park_teaspoon_slot.png",
         "prompt": "EXACT 96×96 transparent RGBA item icon, hard 0/255 alpha, no frame or invented text: an ordinary small metal teaspoon. Recognisable at 1× in the inventory strip.",
         "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@9efaa7e51519c109f0357001e11f507b8f6492c9:docs/chapter-05/art-review/B24/park_teaspoon_slot_design_v01_96x96.png; SHA-256 3eea5b31d3f518bb1cb8fcb9a8db1fc20fac0441fbb4cf7b0e71e01b91b3692a; 96x96 transparent. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated."
@@ -4294,9 +4294,9 @@
       "inspect": {
         "title": "TEASPOON — INSPECT",
         "kind": "item-inspect",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "565x451",
-        "assetPath": null,
+        "assetPath": "art/items/security_park/park_teaspoon_inspect.png",
         "suggestedFilename": "art/items/security_park/park_teaspoon_inspect.png",
         "prompt": "EXACT 565×451 opaque RGB inspection view of the same object as the slot: an ordinary small metal teaspoon.",
         "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@9efaa7e51519c109f0357001e11f507b8f6492c9:docs/chapter-05/art-review/B24/park_teaspoon_inspect_design_v01_565x451.png; SHA-256 19d9432132d203779007f55d17f939899666a39ca684159ba0c250bfd3aea432; 565x451 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated."
@@ -4306,9 +4306,9 @@
       "slot": {
         "title": "BOATHOOK — INVENTORY SLOT",
         "kind": "item-slot",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "96x96",
-        "assetPath": null,
+        "assetPath": "art/items/security_park/park_boathook_slot.png",
         "suggestedFilename": "art/items/security_park/park_boathook_slot.png",
         "prompt": "EXACT 96×96 transparent RGBA item icon, hard 0/255 alpha, no frame or invented text: a long wooden boathook with a plain metal hook and point (slot view may show it diagonally). Recognisable at 1× in the inventory strip.",
         "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@9efaa7e51519c109f0357001e11f507b8f6492c9:docs/chapter-05/art-review/B24/park_boathook_slot_design_v01_96x96.png; SHA-256 e5ea0d7e038cf6b18bbda02b055d81a5f8061668af0af28ed5b3e1398fa765e9; 96x96 transparent. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated."
@@ -4316,9 +4316,9 @@
       "inspect": {
         "title": "BOATHOOK — INSPECT",
         "kind": "item-inspect",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "565x451",
-        "assetPath": null,
+        "assetPath": "art/items/security_park/park_boathook_inspect.png",
         "suggestedFilename": "art/items/security_park/park_boathook_inspect.png",
         "prompt": "EXACT 565×451 opaque RGB inspection view of the same object as the slot: a long wooden boathook with a plain metal hook and point (slot view may show it diagonally).",
         "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@9efaa7e51519c109f0357001e11f507b8f6492c9:docs/chapter-05/art-review/B24/park_boathook_inspect_design_v01_565x451.png; SHA-256 c7756d84fc744b102952f4cacbeec321fe276c44d08b649fba7e83baa579a2c2; 565x451 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated."
@@ -4328,9 +4328,9 @@
       "slot": {
         "title": "PILE OF BROKEN BITS — INVENTORY SLOT",
         "kind": "item-slot",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "96x96",
-        "assetPath": null,
+        "assetPath": "art/items/security_park/broken_property_bits_slot.png",
         "suggestedFilename": "art/items/security_park/broken_property_bits_slot.png",
         "prompt": "EXACT 96×96 transparent RGBA item icon, hard 0/255 alpha, no frame or invented text: a small heap of bent metal, cracked plastic, broken gear pieces, springs and pot fragments; nothing intact, no recognisable working part, no plant, seeds or rubber-band-ball core. Recognisable at 1× in the inventory strip.",
         "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@9efaa7e51519c109f0357001e11f507b8f6492c9:docs/chapter-05/art-review/B24/broken_property_bits_slot_design_v01_96x96.png; SHA-256 21fcac935f677de0936777d2ef4d66dd70d3b32ab2fb349b83255f6e7714e557; 96x96 transparent. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated."
@@ -4338,9 +4338,9 @@
       "inspect": {
         "title": "PILE OF BROKEN BITS — INSPECT",
         "kind": "item-inspect",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "565x451",
-        "assetPath": null,
+        "assetPath": "art/items/security_park/broken_property_bits_inspect.png",
         "suggestedFilename": "art/items/security_park/broken_property_bits_inspect.png",
         "prompt": "EXACT 565×451 opaque RGB inspection view of the same object as the slot: a small heap of bent metal, cracked plastic, broken gear pieces, springs and pot fragments; nothing intact, no recognisable working part, no plant, seeds or rubber-band-ball core.",
         "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@9efaa7e51519c109f0357001e11f507b8f6492c9:docs/chapter-05/art-review/B24/broken_property_bits_inspect_design_v01_565x451.png; SHA-256 a0d39395d0cdb97c4e1cb31387b758e5301b5cfe2b2fd308663e1578053ac418; 565x451 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated."
@@ -4350,9 +4350,9 @@
       "slot": {
         "title": "FOAM-RELEASE CARTRIDGE — SLOT",
         "kind": "item-slot",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "96x96",
-        "assetPath": null,
+        "assetPath": "art/items/security_park/ch5_foam_release_cartridge_slot.png",
         "prompt": "Compact one-charge pocket applicator with simple foam-to-puddle pictogram. Transparent background. Future design must match its inspection version.",
         "suggestedFilename": "art/items/security_park/ch5_foam_release_cartridge_slot.png",
         "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@9efaa7e51519c109f0357001e11f507b8f6492c9:docs/chapter-05/art-review/B24/ch5_foam_release_cartridge_slot_design_v01_96x96.png; SHA-256 94ad796e4f2a758cc4fddce8c170368726f4a6cd809aad6e0667b2310886975b; 96x96 transparent. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated. One charge; spent on the lower intrusion hatch (review 59); no empty-applicator item."
@@ -4360,9 +4360,9 @@
       "inspect": {
         "title": "FOAM-RELEASE CARTRIDGE — INSPECT",
         "kind": "item-inspect",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "565x451",
-        "assetPath": null,
+        "assetPath": "art/items/security_park/ch5_foam_release_cartridge_inspect.png",
         "prompt": "Same one-charge cartridge as the slot view; intact seal, readable simple pictogram, opaque RGB inspection composition. No invented additional charges or functions.",
         "suggestedFilename": "art/items/security_park/ch5_foam_release_cartridge_inspect.png",
         "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@9efaa7e51519c109f0357001e11f507b8f6492c9:docs/chapter-05/art-review/B24/ch5_foam_release_cartridge_inspect_design_v01_565x451.png; SHA-256 04a93f28ced339eb5f3d28500cbc51ea7dbf68cafc988884a6c4924d6d4f11fa; 565x451 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated. One charge; spent on the lower intrusion hatch (review 59); no empty-applicator item."
@@ -4807,122 +4807,218 @@
     "security_park/dont_whiz": {
       "title": "DON’T WHIZ ON THE ELECTRIC FENCE!",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/dont_whiz.png",
       "suggestedFilename": "art/deaths/dont_whiz.png",
       "prompt": "Use the actual approved high-resolution board-game box concept as composition inspiration. The whole freestanding orange-red vintage game box, cream side stripe, yellow background; our electric-shrub incident is printed on the cover. No arms or gloves holding the box. Protagonist fully clothed from behind, face concealed. Reinterpret deliberately at 314×206 opaque RGB; exact 4× nearest-neighbor review. Do not merely resize or pixelate the approved reference. Follow docs/chapter-05/CH5_ELECTRIC_SHRUB_ARTWORK_ADDENDUM.md and preserve legible cover title including WHIZ. Reference Library libfile_e60eb921b1fc8191ba9d84ccea090b2b.",
-      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@965d06f020dc406a6f506b9b02587bc60c49ada9:docs/chapter-05/art-review/B00/dont_whiz_approved_314x206_RGB.png; SHA-256 524c82ebe97e9400481c1243fd710aa9d2d05242ba14220953d97f15da10f60e; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_open_fatal_well_grounded (deathPopup.artRef = endingArt = security_park/dont_whiz). Narrative art direction: Certain death (review 01; title ruling: DON'T WHIZ ON THE ELECTRIC FENCE! supersedes WELL GROUNDED; stable internal id well_grounded kept per that ruling). Popup body from review 01. ART (CH5_ELECTRIC_SHRUB_ARTWORK_ADDENDUM): the death image is the approved freestanding board-game BOX itself (primary reference libfile_e60eb921b1fc8191ba9d84ccea090b2b; secondary packaging ref libfile_831d3dee6ae4819188c4b3616e34c4c3), shallow three-quarter overhead, warm yellow background, orange-red lid, cream left stripe, yellow age badge, blue starburst; cover shows the fully clothed office-worker protagonist FROM BEHIND, partly concealed by the electrified shrub, reaching toward a branch as exposed wiring sparks at the cuff, small singed squirrel silhouettes and wiring at the base; Exposition building / rising fence / small foam mound secondary. Cover wording: OUT OF ORDER · DON'T WHIZ ON THE ELECTRIC FENCE! · FOR AGES 8 TO DEATH · PLEASE USE THE PUBLIC FACILITIES (WHIZ bold yellow, ELECTRIC jagged with lightning, rest blue). NO hands/arms holding the box, protagonist face never visible, no urination/anatomy, no truck. 314x206 opaque RGB native, exact 4x nearest-neighbour 1256x824 preview. The earlier smoking-shoe aftermath description is not the brief."
+      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@965d06f020dc406a6f506b9b02587bc60c49ada9:docs/chapter-05/art-review/B00/dont_whiz_approved_314x206_RGB.png; SHA-256 524c82ebe97e9400481c1243fd710aa9d2d05242ba14220953d97f15da10f60e; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_open_fatal_well_grounded (deathPopup.artRef = endingArt = security_park/dont_whiz). Narrative art direction: Certain death (review 01; title ruling: DON'T WHIZ ON THE ELECTRIC FENCE! supersedes WELL GROUNDED; stable internal id well_grounded kept per that ruling). Popup body from review 01. ART (CH5_ELECTRIC_SHRUB_ARTWORK_ADDENDUM): the death image is the approved freestanding board-game BOX itself (primary reference libfile_e60eb921b1fc8191ba9d84ccea090b2b; secondary packaging ref libfile_831d3dee6ae4819188c4b3616e34c4c3), shallow three-quarter overhead, warm yellow background, orange-red lid, cream left stripe, yellow age badge, blue starburst; cover shows the fully clothed office-worker protagonist FROM BEHIND, partly concealed by the electrified shrub, reaching toward a branch as exposed wiring sparks at the cuff, small singed squirrel silhouettes and wiring at the base; Exposition building / rising fence / small foam mound secondary. Cover wording: OUT OF ORDER · DON'T WHIZ ON THE ELECTRIC FENCE! · FOR AGES 8 TO DEATH · PLEASE USE THE PUBLIC FACILITIES (WHIZ bold yellow, ELECTRIC jagged with lightning, rest blue). NO hands/arms holding the box, protagonist face never visible, no urination/anatomy, no truck. 314x206 opaque RGB native, exact 4x nearest-neighbour 1256x824 preview. The earlier smoking-shoe aftermath description is not the brief.",
+      "selectedSource": {
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/dont_whiz.png",
+        "gitBlob": "acbb212bcc2185ad5060b56a32ea3ca0de1d18c9",
+        "sha256": "524c82ebe97e9400481c1243fd710aa9d2d05242ba14220953d97f15da10f60e",
+        "dimensions": "314x206"
+      }
     },
     "security_park/squeaky_clean": {
       "title": "SQUEAKY CLEAN",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/squeaky_clean.png",
       "suggestedFilename": "art/deaths/squeaky_clean.png",
       "prompt": "EXACT 314×206 native pixel-art AFTERMATH illustration for the death popup, shown at exact 2× nearest-neighbour inside the A1 popup; title, body, button and frame are engine UI and never baked in. No face, gore or exposed anatomy. SQUEAKY CLEAN: spotless restroom interior after the wash, mist, water to the floor drain, one sodden abandoned shoe; no person/face/body/gore/text.",
-      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35:docs/chapter-05/art-review/B25/squeaky_clean_vignette_design_v01_314x206.png; SHA-256 b2403479cb2d3a273fecc37f75b3f4d745238d537aaf1cdaccd15057c7cb94e9; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_rest_fatal_squeaky_clean (deathPopup.artRef = endingArt = security_park/squeaky_clean). Narrative art direction: Owner-approved fatal lead-in, title and popup body (reviews 10-11). Certain death, no check. Ending-register subtitle only (not a UI heading): 'Occupant included.' Art direction (approved concept, unproduced): the same brick restroom interior after the wash — spotless tiled walls and porcelain toilet, faint lingering mist, damp floor with shallow water running to the floor drain, one sodden abandoned shoe near the drain as the only trace; no person, face, body, gore, text or UI. Review 10's proposed stable asset id was park/security_restroom_cleaning_aftermath. Fixtures/wash nozzles must match the approved normal restroom layout."
+      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35:docs/chapter-05/art-review/B25/squeaky_clean_vignette_design_v01_314x206.png; SHA-256 b2403479cb2d3a273fecc37f75b3f4d745238d537aaf1cdaccd15057c7cb94e9; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_rest_fatal_squeaky_clean (deathPopup.artRef = endingArt = security_park/squeaky_clean). Narrative art direction: Owner-approved fatal lead-in, title and popup body (reviews 10-11). Certain death, no check. Ending-register subtitle only (not a UI heading): 'Occupant included.' Art direction (approved concept, unproduced): the same brick restroom interior after the wash — spotless tiled walls and porcelain toilet, faint lingering mist, damp floor with shallow water running to the floor drain, one sodden abandoned shoe near the drain as the only trace; no person, face, body, gore, text or UI. Review 10's proposed stable asset id was park/security_restroom_cleaning_aftermath. Fixtures/wash nozzles must match the approved normal restroom layout.",
+      "selectedSource": {
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/squeaky_clean.png",
+        "gitBlob": "c5be114d2cf5337a2e9511faf60008b5cb1a887d",
+        "sha256": "b2403479cb2d3a273fecc37f75b3f4d745238d537aaf1cdaccd15057c7cb94e9",
+        "dimensions": "314x206"
+      }
     },
     "security_park/read_only": {
       "title": "READ ONLY",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/read_only.png",
       "suggestedFilename": "art/deaths/read_only.png",
       "prompt": "EXACT 314×206 native pixel-art AFTERMATH illustration for the death popup, shown at exact 2× nearest-neighbour inside the A1 popup; title, body, button and frame are engine UI and never baked in. No face, gore or exposed anatomy. READ ONLY: tracked robot rolling on along the path holding the limp clothed protagonist, face fully obscured, no gore; optional legible inset of tiny recessed READ ONLY switch under the loose neck cover.",
-      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35:docs/chapter-05/art-review/B25/read_only_vignette_design_v01_314x206.png; SHA-256 a42d48894ae9e51976e7269653da46d87d6b65628b1140901db08659f074b48c; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_robot_read_only (deathPopup.artRef = endingArt = security_park/read_only). Narrative art direction: Shared fatal for base struggle and stapler variant (reviews 20-23, audit 69). Approved review 21 sequence with review 23 final line ('It continues rolling along the path'). Former internal id fatal_ch5_in_safe_hands / title IN SAFE HANDS superseded. Art direction: ordinary-adult-height genderless tracked robot (two arms over tank treads, retro-futuristic enamel) continuing along the park path holding the limp clothed protagonist; protagonist's face fully obscured; no gore; tiny recessed READ ONLY switch under the loose neck cover may appear as an inset only if legible at production scale; stapler variant may show the lodged stapler. No franchise names, red eyes or catchphrases. No art generated."
+      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35:docs/chapter-05/art-review/B25/read_only_vignette_design_v01_314x206.png; SHA-256 a42d48894ae9e51976e7269653da46d87d6b65628b1140901db08659f074b48c; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_robot_read_only (deathPopup.artRef = endingArt = security_park/read_only). Narrative art direction: Shared fatal for base struggle and stapler variant (reviews 20-23, audit 69). Approved review 21 sequence with review 23 final line ('It continues rolling along the path'). Former internal id fatal_ch5_in_safe_hands / title IN SAFE HANDS superseded. Art direction: ordinary-adult-height genderless tracked robot (two arms over tank treads, retro-futuristic enamel) continuing along the park path holding the limp clothed protagonist; protagonist's face fully obscured; no gore; tiny recessed READ ONLY switch under the loose neck cover may appear as an inset only if legible at production scale; stapler variant may show the lodged stapler. No franchise names, red eyes or catchphrases. No art generated.",
+      "selectedSource": {
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/read_only.png",
+        "gitBlob": "ba46b3601b15bb1bc49920f51b653e27084bdb66",
+        "sha256": "a42d48894ae9e51976e7269653da46d87d6b65628b1140901db08659f074b48c",
+        "dimensions": "314x206"
+      }
     },
     "security_park/clear_the_deck": {
       "title": "CLEAR THE DECK",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/clear_the_deck.png",
       "suggestedFilename": "art/deaths/clear_the_deck.png",
       "prompt": "EXACT 314×206 native pixel-art AFTERMATH illustration for the death popup, shown at exact 2× nearest-neighbour inside the A1 popup; title, body, button and frame are engine UI and never baked in. No face, gore or exposed anatomy. CLEAR THE DECK: damaged boat low in the lake, blasted foredeck, bird safe on boathouse roof; no people/face/gore.",
-      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35:docs/chapter-05/art-review/B25/clear_the_deck_vignette_design_v04_314x206.png; SHA-256 3e799453cb90ec6396c236cd3e1d20681bc81ec4422549ffdf839104b28d604e; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_lake_fatal_clear_the_deck (deathPopup.artRef = endingArt = security_park/clear_the_deck). Narrative art direction: Failed steering raw 1-3 only (27-29). Art: damaged small demonstration boat sitting low in the lake, blasted foredeck/broken bow, bird safely on distant landing or boathouse roof, intact timber boathouse beyond; no people, no player face/body, no gore, no text/UI. 314x206 opaque RGB death art."
+      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35:docs/chapter-05/art-review/B25/clear_the_deck_vignette_design_v04_314x206.png; SHA-256 3e799453cb90ec6396c236cd3e1d20681bc81ec4422549ffdf839104b28d604e; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_lake_fatal_clear_the_deck (deathPopup.artRef = endingArt = security_park/clear_the_deck). Narrative art direction: Failed steering raw 1-3 only (27-29). Art: damaged small demonstration boat sitting low in the lake, blasted foredeck/broken bow, bird safely on distant landing or boathouse roof, intact timber boathouse beyond; no people, no player face/body, no gore, no text/UI. 314x206 opaque RGB death art.",
+      "selectedSource": {
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/clear_the_deck.png",
+        "gitBlob": "799396dd0e7497d7c87aac0fba60b7291ca2941d",
+        "sha256": "3e799453cb90ec6396c236cd3e1d20681bc81ec4422549ffdf839104b28d604e",
+        "dimensions": "314x206"
+      }
     },
     "security_park/bycatch": {
       "title": "BYCATCH",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/bycatch.png",
       "suggestedFilename": "art/deaths/bycatch.png",
       "prompt": "EXACT 314×206 native pixel-art AFTERMATH illustration for the death popup, shown at exact 2× nearest-neighbour inside the A1 popup; title, body, button and frame are engine UI and never baked in. No face, gore or exposed anatomy. BYCATCH: boat stern, taut partly submerged capture net, one shoe on mesh edge, quiet lake and boathouse; no face/body/gore.",
-      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35:docs/chapter-05/art-review/B25/bycatch_vignette_design_v04_314x206.png; SHA-256 d25eb9c99fa08b70125181d1f654b15ed2b9a1e0132254a929fdd65663257ec5; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_lake_fatal_bycatch (deathPopup.artRef = endingArt = security_park/bycatch). Narrative art direction: Failed swim raw 1-4 only (27-29). One stable presentation regardless of earlier wetness. Art: security boat stern with partly submerged taut capture net below the hull, a single abandoned shoe caught on the mesh edge, still municipal park lake and far-shore boathouse; no face/body/gore/text/UI."
+      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35:docs/chapter-05/art-review/B25/bycatch_vignette_design_v04_314x206.png; SHA-256 d25eb9c99fa08b70125181d1f654b15ed2b9a1e0132254a929fdd65663257ec5; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_lake_fatal_bycatch (deathPopup.artRef = endingArt = security_park/bycatch). Narrative art direction: Failed swim raw 1-4 only (27-29). One stable presentation regardless of earlier wetness. Art: security boat stern with partly submerged taut capture net below the hull, a single abandoned shoe caught on the mesh edge, still municipal park lake and far-shore boathouse; no face/body/gore/text/UI.",
+      "selectedSource": {
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/bycatch.png",
+        "gitBlob": "f6da83206380eb5c9419034bed264b0a8f95b5a4",
+        "sha256": "d25eb9c99fa08b70125181d1f654b15ed2b9a1e0132254a929fdd65663257ec5",
+        "dimensions": "314x206"
+      }
     },
     "security_park/under_cover": {
       "title": "UNDER COVER",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/under_cover.png",
       "suggestedFilename": "art/deaths/under_cover.png",
       "prompt": "EXACT 314×206 native pixel-art AFTERMATH illustration for the death popup, shown at exact 2× nearest-neighbour inside the A1 popup; title, body, button and frame are engine UI and never baked in. No face, gore or exposed anatomy. UNDER COVER: boat fully lowered in storage cradle with clothing/shoe edge trapped beneath; no face/body/gore.",
-      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35:docs/chapter-05/art-review/B25/under_cover_vignette_design_v01_314x206.png; SHA-256 c439891aa9eece606d10763b4e5eae5089bc0f731e9d7c363c848170d4322088; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_boathouse_fatal_under_cover (deathPopup.artRef = endingArt = security_park/under_cover). Narrative art direction: Failed load-travel strip raw 1-4 only (39-40). Art: small boat fully lowered in its storage cradle, the protagonist's abandoned clothing/shoe edge trapped underneath; no face/body/gore/text/UI."
+      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35:docs/chapter-05/art-review/B25/under_cover_vignette_design_v01_314x206.png; SHA-256 c439891aa9eece606d10763b4e5eae5089bc0f731e9d7c363c848170d4322088; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_boathouse_fatal_under_cover (deathPopup.artRef = endingArt = security_park/under_cover). Narrative art direction: Failed load-travel strip raw 1-4 only (39-40). Art: small boat fully lowered in its storage cradle, the protagonist's abandoned clothing/shoe edge trapped underneath; no face/body/gore/text/UI.",
+      "selectedSource": {
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/under_cover.png",
+        "gitBlob": "9913bb9a4945f9a30fa226c46df57efc51dcf034",
+        "sha256": "c439891aa9eece606d10763b4e5eae5089bc0f731e9d7c363c848170d4322088",
+        "dimensions": "314x206"
+      }
     },
     "security_park/nothing_to_hide": {
       "title": "NOTHING TO HIDE",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/nothing_to_hide.png",
       "suggestedFilename": "art/deaths/nothing_to_hide.png",
       "prompt": "EXACT 314×206 native pixel-art AFTERMATH illustration for the death popup, shown at exact 2× nearest-neighbour inside the A1 popup; title, body, button and frame are engine UI and never baked in. No face, gore or exposed anatomy. NOTHING TO HIDE: pile of ash next to the ordinary bin, small wisp of smoke rising, a pair of shoes in the ash; no body/face.",
-      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@05eecfaf58ccd3b3a515fea5829792866d609924:docs/chapter-05/art-review/B08/nothing_to_hide_vignette_design_v03_314x206.png; SHA-256 9e9b7a2093d0dedfac1515ef38d8ea03df795a78f517ab3facae0592ac2bf57a; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_bin_fatal_nothing_to_hide (deathPopup.artRef = endingArt = security_park/nothing_to_hide). Narrative art direction: Certain (no d6). Bin activates as the player reaches for the belt — no relief, no naked-player art. Fictional confidential-disposal thermal-cycle malfunction; urine is not fuel. Owner art ruling (33): a pile of ash NEXT TO the ordinary bin, a small wisp of smoke rising, a PAIR of shoes in the ash pile. No body, face, single-shoe variant or giant plume. Not generated."
+      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@05eecfaf58ccd3b3a515fea5829792866d609924:docs/chapter-05/art-review/B08/nothing_to_hide_vignette_design_v03_314x206.png; SHA-256 9e9b7a2093d0dedfac1515ef38d8ea03df795a78f517ab3facae0592ac2bf57a; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_bin_fatal_nothing_to_hide (deathPopup.artRef = endingArt = security_park/nothing_to_hide). Narrative art direction: Certain (no d6). Bin activates as the player reaches for the belt — no relief, no naked-player art. Fictional confidential-disposal thermal-cycle malfunction; urine is not fuel. Owner art ruling (33): a pile of ash NEXT TO the ordinary bin, a small wisp of smoke rising, a PAIR of shoes in the ash pile. No body, face, single-shoe variant or giant plume. Not generated.",
+      "selectedSource": {
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/nothing_to_hide.png",
+        "gitBlob": "d213088311b2f539c7847a0181b0170db0332a85",
+        "sha256": "9e9b7a2093d0dedfac1515ef38d8ea03df795a78f517ab3facae0592ac2bf57a",
+        "dimensions": "314x206"
+      }
     },
     "security_park/closed_to_the_public": {
       "title": "CLOSED TO THE PUBLIC",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/closed_to_the_public.png",
       "suggestedFilename": "art/deaths/closed_to_the_public.png",
       "prompt": "EXACT 314×206 native pixel-art AFTERMATH illustration for the death popup, shown at exact 2× nearest-neighbour inside the A1 popup; title, body, button and frame are engine UI and never baked in. No face, gore or exposed anatomy. CLOSED TO THE PUBLIC: ordinary gate invitingly open again, disordered abandoned clothing caught at base/post, immaculate green indicators; no person/face/gore (exact visual pending).",
-      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@30a99cf7c6f2148174de2b94a768d023d5c5d1ac:docs/chapter-05/art-review/B09/closed_to_public_vignette_design_v02_314x206.png; SHA-256 30dbe134ee59492ac409f36c3b7bada750d1929661413b20336c33d45bb10e66; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_gate_fatal_closed_to_the_public (deathPopup.artRef = endingArt = security_park/closed_to_the_public). Narrative art direction: ONE shared fatal presentation for failed gate timing (ch5_gate_timing raw 1–3) and failed climb (ch5_gate_climb raw 1–4); route-specific lead-in by failed check, then the common closure. No extra roll or late rescue; no spikes/electrocution. Art (36 proposal, one requirement for both routes): the ordinary gate invitingly open again, disordered abandoned clothing caught at its base/post, immaculate green indicators; no visible person, face, body detail, nudity or gore. Exact visual pending the artwork phase; not generated."
+      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@30a99cf7c6f2148174de2b94a768d023d5c5d1ac:docs/chapter-05/art-review/B09/closed_to_public_vignette_design_v02_314x206.png; SHA-256 30dbe134ee59492ac409f36c3b7bada750d1929661413b20336c33d45bb10e66; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_gate_fatal_closed_to_the_public (deathPopup.artRef = endingArt = security_park/closed_to_the_public). Narrative art direction: ONE shared fatal presentation for failed gate timing (ch5_gate_timing raw 1–3) and failed climb (ch5_gate_climb raw 1–4); route-specific lead-in by failed check, then the common closure. No extra roll or late rescue; no spikes/electrocution. Art (36 proposal, one requirement for both routes): the ordinary gate invitingly open again, disordered abandoned clothing caught at its base/post, immaculate green indicators; no visible person, face, body detail, nudity or gore. Exact visual pending the artwork phase; not generated.",
+      "selectedSource": {
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/closed_to_the_public.png",
+        "gitBlob": "4812b2385d1960a26511ced1baa54b414f0bb93c",
+        "sha256": "30dbe134ee59492ac409f36c3b7bada750d1929661413b20336c33d45bb10e66",
+        "dimensions": "314x206"
+      }
     },
     "security_park/perimeter_complete": {
       "title": "PERIMETER COMPLETE",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/perimeter_complete.png",
       "suggestedFilename": "art/deaths/perimeter_complete.png",
       "prompt": "Completed fence, torn coat fabric caught at a joint, one dropped shoe in grass. No visible face. One illustration shared by both checked fence failures. Deliberate 314×206 pixel artwork; exact 4× review. Popup title, buttons and frame remain UI, not baked into illustration.",
-      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@4d35e567d84e32a2c9e9de79e158f393dcedfafd:docs/chapter-05/art-review/B11/perimeter_complete_design_v03_314x206.png; SHA-256 52457110642418bc59a0e2bf64be80c25bc5e6724e82252c625745dfe684182d; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node fatal_perimeter_complete (deathPopup.artRef = endingArt = security_park/perimeter_complete). Narrative art direction: One shared fatal presentation for the two checked fence actions. Completed fence, caught coat fabric, dropped shoe; face concealed. Raw 1–2 fail, 3–6 survive."
+      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@4d35e567d84e32a2c9e9de79e158f393dcedfafd:docs/chapter-05/art-review/B11/perimeter_complete_design_v03_314x206.png; SHA-256 52457110642418bc59a0e2bf64be80c25bc5e6724e82252c625745dfe684182d; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node fatal_perimeter_complete (deathPopup.artRef = endingArt = security_park/perimeter_complete). Narrative art direction: One shared fatal presentation for the two checked fence actions. Completed fence, caught coat fabric, dropped shoe; face concealed. Raw 1–2 fail, 3–6 survive.",
+      "selectedSource": {
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/perimeter_complete.png",
+        "gitBlob": "3961fa9b29b55fb2d891ec41a4bf925042174952",
+        "sha256": "52457110642418bc59a0e2bf64be80c25bc5e6724e82252c625745dfe684182d",
+        "dimensions": "314x206"
+      }
     },
     "security_park/please_remain_dispersed": {
       "title": "PLEASE REMAIN DISPERSED",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/please_remain_dispersed.png",
       "suggestedFilename": "art/deaths/please_remain_dispersed.png",
       "prompt": "Hardened white security-foam mound against exhibit wall. One coat sleeve and hand protrude near the top; protagonist face entirely concealed. Deliberate 314×206 opaque RGB pixel artwork; exact 4× nearest-neighbor review. Popup title, buttons and frame remain UI.",
-      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@4d35e567d84e32a2c9e9de79e158f393dcedfafd:docs/chapter-05/art-review/B11/please_remain_dispersed_design_v01_314x206.png; SHA-256 d999a55afa2c1a7400912616f2e5cf24e5cba141670142408aeea099bf4f0f29; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node fatal_please_remain_dispersed (deathPopup.artRef = endingArt = security_park/please_remain_dispersed). Narrative art direction: Hardened white mound at exhibit wall, one coat sleeve and hand protruding, face concealed. Raw 1–2 fail, 3–6 survive."
+      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@4d35e567d84e32a2c9e9de79e158f393dcedfafd:docs/chapter-05/art-review/B11/please_remain_dispersed_design_v01_314x206.png; SHA-256 d999a55afa2c1a7400912616f2e5cf24e5cba141670142408aeea099bf4f0f29; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node fatal_please_remain_dispersed (deathPopup.artRef = endingArt = security_park/please_remain_dispersed). Narrative art direction: Hardened white mound at exhibit wall, one coat sleeve and hand protruding, face concealed. Raw 1–2 fail, 3–6 survive.",
+      "selectedSource": {
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/please_remain_dispersed.png",
+        "gitBlob": "b73bdf871adde8b1a69076d8c7b233bdf18c4a12",
+        "sha256": "d999a55afa2c1a7400912616f2e5cf24e5cba141670142408aeea099bf4f0f29",
+        "dimensions": "314x206"
+      }
     },
     "security_park/padded_for_your_protection": {
       "title": "PADDED FOR YOUR PROTECTION",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/padded_for_your_protection.png",
       "suggestedFilename": "art/deaths/padded_for_your_protection.png",
       "prompt": "EXACT 314×206 native pixel-art AFTERMATH illustration for the death popup, shown at exact 2× nearest-neighbour inside the A1 popup; title, body, button and frame are engine UI and never baked in. No face, gore or exposed anatomy. PADDED FOR YOUR PROTECTION: padded arm and catching-net assembly after impact, a shoe and caught coat fabric implying the victim; body/face concealed, no gore.",
-      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35:docs/chapter-05/art-review/B25/padded_for_your_protection_vignette_design_v01_314x206.png; SHA-256 fa75547d398d32bae8a66b7a930eee12f6c5b7a5a89805ea82b2f38facb658c8; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_grounds_fatal_padded (deathPopup.artRef = endingArt = security_park/padded_for_your_protection). Narrative art direction: Review 59 fatal beat and popup, approved 60. Art: the padded arm and catching-net assembly after impact, a shoe and caught coat fabric implying the victim; body/face concealed, no gore. Raw1-3 on the upper lane crossing only."
+      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35:docs/chapter-05/art-review/B25/padded_for_your_protection_vignette_design_v01_314x206.png; SHA-256 fa75547d398d32bae8a66b7a930eee12f6c5b7a5a89805ea82b2f38facb658c8; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_grounds_fatal_padded (deathPopup.artRef = endingArt = security_park/padded_for_your_protection). Narrative art direction: Review 59 fatal beat and popup, approved 60. Art: the padded arm and catching-net assembly after impact, a shoe and caught coat fabric implying the victim; body/face concealed, no gore. Raw1-3 on the upper lane crossing only.",
+      "selectedSource": {
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/padded_for_your_protection.png",
+        "gitBlob": "fd4dc18cd6a51ed357a170ffe3076f1b4877e1f9",
+        "sha256": "fa75547d398d32bae8a66b7a930eee12f6c5b7a5a89805ea82b2f38facb658c8",
+        "dimensions": "314x206"
+      }
     },
     "security_park/off_target": {
       "title": "OFF TARGET",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/off_target.png",
       "suggestedFilename": "art/deaths/off_target.png",
       "prompt": "EXACT 314×206 native pixel-art AFTERMATH illustration for the death popup, shown at exact 2× nearest-neighbour inside the A1 popup; title, body, button and frame are engine UI and never baked in. No face, gore or exposed anatomy. OFF TARGET: undisturbed striped mat with test sandbag, dropped shoe on adjoining concrete, victim concealed behind landing-area edge; no face/anatomy/gore; bench stays in park.",
-      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@2a82fef43b0cb3eab2f36d85e8912a118fb3bd7e:docs/chapter-05/art-review/B23/off_target_vignette_design_v01_314x206.png; SHA-256 7c175ec2a737aa13f7955fe386e24bafbe710a2906c93405f4ccbe681e2ca307; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_grounds_fatal_off_target (deathPopup.artRef = endingArt = security_park/off_target). Narrative art direction: Review 67 fatal beat and popup, approved 68; shared by base (raw1-3) and PASSENGER (raw1-2) launches. Art: the undisturbed striped mat with its test sandbag, a dropped shoe on the adjoining concrete, the victim concealed behind the landing-area edge; no visible face, anatomy detail or gore. The bench stays inside the park; no flying bench."
+      "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@2a82fef43b0cb3eab2f36d85e8912a118fb3bd7e:docs/chapter-05/art-review/B23/off_target_vignette_design_v01_314x206.png; SHA-256 7c175ec2a737aa13f7955fe386e24bafbe710a2906c93405f4ccbe681e2ca307; 314x206 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 DEATH ARTWORK DEMAND — not generated or selected. Fatal node ch5_grounds_fatal_off_target (deathPopup.artRef = endingArt = security_park/off_target). Narrative art direction: Review 67 fatal beat and popup, approved 68; shared by base (raw1-3) and PASSENGER (raw1-2) launches. Art: the undisturbed striped mat with its test sandbag, a dropped shoe on the adjoining concrete, the victim concealed behind the landing-area edge; no visible face, anatomy detail or gore. The bench stays inside the park; no flying bench.",
+      "selectedSource": {
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/off_target.png",
+        "gitBlob": "f34c9e8b49c0919c2d737b804c179fcd3d563595",
+        "sha256": "7c175ec2a737aa13f7955fe386e24bafbe710a2906c93405f4ccbe681e2ca307",
+        "dimensions": "314x206"
+      }
     }
   }
 }

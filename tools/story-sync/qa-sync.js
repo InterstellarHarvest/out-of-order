@@ -108,13 +108,13 @@ try {
   // Since docs/102 all six consumed deaths have integrated art (Rest Assured + the five Chapter 2 deaths).
   // Game issue #27: + the four Chapter 4 deaths. Since the reconciliation (docs/107 section 11) their art comes from the
   // canonical selectedPath/selectedSource like every other death, with no pending binding.
-  // Chapter 5 (docs/109): its twelve deaths, approved and pending integration, reach the runtime through the game's pending
-  // binding (art/security_park.provenance.json) at art/deaths/, exactly as the Chapter 4 deaths did before their reconciliation.
+  // Chapter 5 (docs/109): its twelve deaths were bound pending integration; since the reconciliation (docs/109 section 10)
+  // their integrated art also comes from the canonical path at art/deaths/, with no pending binding.
   const CH5_DEATHS = ['ch5_open_fatal_well_grounded', 'ch5_rest_fatal_squeaky_clean', 'ch5_robot_read_only', 'ch5_lake_fatal_clear_the_deck', 'ch5_lake_fatal_bycatch', 'ch5_boathouse_fatal_under_cover',
     'ch5_bin_fatal_nothing_to_hide', 'ch5_gate_fatal_closed_to_the_public', 'fatal_perimeter_complete', 'fatal_please_remain_dispersed', 'ch5_grounds_fatal_padded', 'ch5_grounds_fatal_off_target'].map((n) => 'chapter-05:' + n);
   assert.ok(!rt.entries.some((e) => /^chapter-0[36]:/.test(e.id)) && rt.entries.filter((e) => e.art).map((e) => e.id).join() === ['chapter-01:exit_chair_fatal,chapter-02:fatal_sorter,chapter-02:fatal_hopper,chapter-02:fatal_transformation,chapter-02:fatal_planting,chapter-02:fatal_roots,chapter-04:fatal_stall_final_occupancy,chapter-04:fatal_boiler_pressed_and_steamed,chapter-04:fatal_lot61_folded,chapter-04:fatal_bridal_made_to_measure'].concat(CH5_DEATHS).join()
     && rt.entries.filter((e) => /^chapter-04:/.test(e.id)).every((e) => !e.art.binding && /^art\/deaths\/[a-z_]+\.png$/.test(e.art.path) && /^[0-9a-f]{64}$/.test(e.art.sha256) && e.subtitle === undefined)
-    && rt.entries.filter((e) => /^chapter-05:/.test(e.id)).every((e) => e.art.binding === 'pending-integration' && e.artStatus === 'approved' && /^art\/deaths\/[a-z_]+\.png$/.test(e.art.path) && /^[0-9a-f]{64}$/.test(e.art.sha256) && e.art.scale === 2 && e.subtitle === undefined), JSON.stringify(rt.entries.map((e) => [e.id, !!e.art])));
+    && rt.entries.filter((e) => /^chapter-05:/.test(e.id)).every((e) => !e.art.binding && e.artStatus === 'integrated' && /^art\/deaths\/[a-z_]+\.png$/.test(e.art.path) && /^[0-9a-f]{64}$/.test(e.art.sha256) && e.art.scale === 2 && e.subtitle === undefined), JSON.stringify(rt.entries.map((e) => [e.id, !!e.art])));
   ok('death export: consumed chapters only (Chapter 6 stub excluded; Chapter 3 has no fatal ending), byte-identical to the real projection; runtime module pinned to the revision; only selected or bound approved art handed over');
   const gfile = path.join(GAME, 'game/content/death-presentations.generated.js'), gorig = fs.readFileSync(gfile);
   fs.writeFileSync(gfile, gorig.toString().replace('PERMANENTLY SATISFIED.', 'PERMANENTLY SATISFIED!'));

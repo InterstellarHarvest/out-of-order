@@ -16,14 +16,9 @@
         "gitBlob": "eaa23c8cd74f506454d85f562f24db04ebbbe044"
       },
       {
-        "path": "art/security_park.provenance.json",
-        "sha256": "3e9b7a486fb8c7573a12ad15fc3d261dd00ff99653aa3bb284c912a0fb726ff4",
-        "gitBlob": "0a166b24f1d6c1f4d9096a312b49993810ac0938"
-      },
-      {
         "path": "story/artwork.draft.json",
-        "sha256": "a3d2453d6626abfd85339dc3e0b6cb894f1060396468803bfb5468b21d113d63",
-        "gitBlob": "d915c5ce85a50c72f655c7b7e0317b5a940b5569"
+        "sha256": "93e996fb9a5745ccdd21bb78b400b200ef6be169e88c80ae1fe60cef36d4f12b",
+        "gitBlob": "77d3f536ced1560f62d60a21dc59340a8905a2ef"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
@@ -57,8 +52,8 @@
       },
       {
         "path": "story/death-presentations.export.json",
-        "sha256": "c05926481166a1c84686a5a6aa62ed7d8d4e78db5c264872f234995e8ea14919",
-        "gitBlob": "fe24d173e1909b0292c014d59df5dfea2124427f"
+        "sha256": "3af054eda7cef28fece0b0b5cecb1060952b4cf307f7f755dcfeda58e853bd15",
+        "gitBlob": "8419fd7ef61708455b143fcc1c5946406907b74a"
       },
       {
         "path": "story/items.draft.json",
@@ -67,8 +62,8 @@
       },
       {
         "path": "story/runtime-settings.json",
-        "sha256": "6ba6194a3d387b3c51a035a402174fc0f924bda32abe05d28771aaf93432d361",
-        "gitBlob": "c0e238c1d317c920ffcf24c87970bd09edbbe146"
+        "sha256": "8bdec3141cb2d7861a01798f336b8b738db4ec03c2400ed8a8db30c260149675",
+        "gitBlob": "f5fecda39f07c3f397d8da64b9828d480e95adfe"
       },
       {
         "path": "story/storyboard-manifest.json",
@@ -189,102 +184,6 @@
         "status": "approved",
         "sha256": "cc9d19c2413df5b017b72592e3d5c676a84ad0ad91c354093a0a9e0199233e7d",
         "conditional": "art/grand_bellevue.conditional-art.json"
-      },
-      {
-        "kind": "death-screen",
-        "id": "security_park/bycatch",
-        "path": "art/deaths/bycatch.png",
-        "status": "approved",
-        "binding": "art/security_park.provenance.json",
-        "sha256": "d25eb9c99fa08b70125181d1f654b15ed2b9a1e0132254a929fdd65663257ec5"
-      },
-      {
-        "kind": "death-screen",
-        "id": "security_park/clear_the_deck",
-        "path": "art/deaths/clear_the_deck.png",
-        "status": "approved",
-        "binding": "art/security_park.provenance.json",
-        "sha256": "3e799453cb90ec6396c236cd3e1d20681bc81ec4422549ffdf839104b28d604e"
-      },
-      {
-        "kind": "death-screen",
-        "id": "security_park/closed_to_the_public",
-        "path": "art/deaths/closed_to_the_public.png",
-        "status": "approved",
-        "binding": "art/security_park.provenance.json",
-        "sha256": "30dbe134ee59492ac409f36c3b7bada750d1929661413b20336c33d45bb10e66"
-      },
-      {
-        "kind": "death-screen",
-        "id": "security_park/dont_whiz",
-        "path": "art/deaths/dont_whiz.png",
-        "status": "approved",
-        "binding": "art/security_park.provenance.json",
-        "sha256": "524c82ebe97e9400481c1243fd710aa9d2d05242ba14220953d97f15da10f60e"
-      },
-      {
-        "kind": "death-screen",
-        "id": "security_park/nothing_to_hide",
-        "path": "art/deaths/nothing_to_hide.png",
-        "status": "approved",
-        "binding": "art/security_park.provenance.json",
-        "sha256": "9e9b7a2093d0dedfac1515ef38d8ea03df795a78f517ab3facae0592ac2bf57a"
-      },
-      {
-        "kind": "death-screen",
-        "id": "security_park/off_target",
-        "path": "art/deaths/off_target.png",
-        "status": "approved",
-        "binding": "art/security_park.provenance.json",
-        "sha256": "7c175ec2a737aa13f7955fe386e24bafbe710a2906c93405f4ccbe681e2ca307"
-      },
-      {
-        "kind": "death-screen",
-        "id": "security_park/padded_for_your_protection",
-        "path": "art/deaths/padded_for_your_protection.png",
-        "status": "approved",
-        "binding": "art/security_park.provenance.json",
-        "sha256": "fa75547d398d32bae8a66b7a930eee12f6c5b7a5a89805ea82b2f38facb658c8"
-      },
-      {
-        "kind": "death-screen",
-        "id": "security_park/perimeter_complete",
-        "path": "art/deaths/perimeter_complete.png",
-        "status": "approved",
-        "binding": "art/security_park.provenance.json",
-        "sha256": "52457110642418bc59a0e2bf64be80c25bc5e6724e82252c625745dfe684182d"
-      },
-      {
-        "kind": "death-screen",
-        "id": "security_park/please_remain_dispersed",
-        "path": "art/deaths/please_remain_dispersed.png",
-        "status": "approved",
-        "binding": "art/security_park.provenance.json",
-        "sha256": "d999a55afa2c1a7400912616f2e5cf24e5cba141670142408aeea099bf4f0f29"
-      },
-      {
-        "kind": "death-screen",
-        "id": "security_park/read_only",
-        "path": "art/deaths/read_only.png",
-        "status": "approved",
-        "binding": "art/security_park.provenance.json",
-        "sha256": "a42d48894ae9e51976e7269653da46d87d6b65628b1140901db08659f074b48c"
-      },
-      {
-        "kind": "death-screen",
-        "id": "security_park/squeaky_clean",
-        "path": "art/deaths/squeaky_clean.png",
-        "status": "approved",
-        "binding": "art/security_park.provenance.json",
-        "sha256": "b2403479cb2d3a273fecc37f75b3f4d745238d537aaf1cdaccd15057c7cb94e9"
-      },
-      {
-        "kind": "death-screen",
-        "id": "security_park/under_cover",
-        "path": "art/deaths/under_cover.png",
-        "status": "approved",
-        "binding": "art/security_park.provenance.json",
-        "sha256": "c439891aa9eece606d10763b4e5eae5089bc0f731e9d7c363c848170d4322088"
       },
       {
         "kind": "focus-reference",
@@ -440,9 +339,8 @@
         "kind": "item-inspect",
         "id": "broken_property_bits",
         "path": "art/items/security_park/broken_property_bits_inspect.png",
-        "status": "approved",
-        "sha256": "a0d39395d0cdb97c4e1cb31387b758e5301b5cfe2b2fd308663e1578053ac418",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "a0d39395d0cdb97c4e1cb31387b758e5301b5cfe2b2fd308663e1578053ac418"
       },
       {
         "kind": "item-inspect",
@@ -455,9 +353,8 @@
         "kind": "item-inspect",
         "id": "ch5_foam_release_cartridge",
         "path": "art/items/security_park/ch5_foam_release_cartridge_inspect.png",
-        "status": "approved",
-        "sha256": "04a93f28ced339eb5f3d28500cbc51ea7dbf68cafc988884a6c4924d6d4f11fa",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "04a93f28ced339eb5f3d28500cbc51ea7dbf68cafc988884a6c4924d6d4f11fa"
       },
       {
         "kind": "item-inspect",
@@ -505,25 +402,22 @@
         "kind": "item-inspect",
         "id": "park_boathook",
         "path": "art/items/security_park/park_boathook_inspect.png",
-        "status": "approved",
-        "sha256": "c7756d84fc744b102952f4cacbeec321fe276c44d08b649fba7e83baa579a2c2",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "c7756d84fc744b102952f4cacbeec321fe276c44d08b649fba7e83baa579a2c2"
       },
       {
         "kind": "item-inspect",
         "id": "park_maintenance_cloth",
         "path": "art/items/security_park/park_maintenance_cloth_inspect.png",
-        "status": "approved",
-        "sha256": "d9280b393c7d308158e4ef2c8bdd687548f4022ac5432ed99515a5f79f02b403",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "d9280b393c7d308158e4ef2c8bdd687548f4022ac5432ed99515a5f79f02b403"
       },
       {
         "kind": "item-inspect",
         "id": "park_teaspoon",
         "path": "art/items/security_park/park_teaspoon_inspect.png",
-        "status": "approved",
-        "sha256": "19d9432132d203779007f55d17f939899666a39ca684159ba0c250bfd3aea432",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "19d9432132d203779007f55d17f939899666a39ca684159ba0c250bfd3aea432"
       },
       {
         "kind": "item-inspect",
@@ -613,9 +507,8 @@
         "kind": "item-slot",
         "id": "broken_property_bits",
         "path": "art/items/security_park/broken_property_bits_slot.png",
-        "status": "approved",
-        "sha256": "21fcac935f677de0936777d2ef4d66dd70d3b32ab2fb349b83255f6e7714e557",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "21fcac935f677de0936777d2ef4d66dd70d3b32ab2fb349b83255f6e7714e557"
       },
       {
         "kind": "item-slot",
@@ -628,9 +521,8 @@
         "kind": "item-slot",
         "id": "ch5_foam_release_cartridge",
         "path": "art/items/security_park/ch5_foam_release_cartridge_slot.png",
-        "status": "approved",
-        "sha256": "94ad796e4f2a758cc4fddce8c170368726f4a6cd809aad6e0667b2310886975b",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "94ad796e4f2a758cc4fddce8c170368726f4a6cd809aad6e0667b2310886975b"
       },
       {
         "kind": "item-slot",
@@ -678,25 +570,22 @@
         "kind": "item-slot",
         "id": "park_boathook",
         "path": "art/items/security_park/park_boathook_slot.png",
-        "status": "approved",
-        "sha256": "e5ea0d7e038cf6b18bbda02b055d81a5f8061668af0af28ed5b3e1398fa765e9",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "e5ea0d7e038cf6b18bbda02b055d81a5f8061668af0af28ed5b3e1398fa765e9"
       },
       {
         "kind": "item-slot",
         "id": "park_maintenance_cloth",
         "path": "art/items/security_park/park_maintenance_cloth_slot.png",
-        "status": "approved",
-        "sha256": "9423f32dfe9e5dd440b973511b5c4593937ac82ee54968d4586211bb438edfdd",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "9423f32dfe9e5dd440b973511b5c4593937ac82ee54968d4586211bb438edfdd"
       },
       {
         "kind": "item-slot",
         "id": "park_teaspoon",
         "path": "art/items/security_park/park_teaspoon_slot.png",
-        "status": "approved",
-        "sha256": "3eea5b31d3f518bb1cb8fcb9a8db1fc20fac0441fbb4cf7b0e71e01b91b3692a",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "3eea5b31d3f518bb1cb8fcb9a8db1fc20fac0441fbb4cf7b0e71e01b91b3692a"
       },
       {
         "kind": "item-slot",
@@ -891,17 +780,15 @@
         "kind": "portrait-background",
         "id": "security_park/keeper_hut",
         "path": "art/scenes/security_park/keeper_hut_portrait_background.png",
-        "status": "approved",
-        "sha256": "a53a14805b9251bcf5a2833b30dcebd33d649640fc2124cc23b0706a9cd99332",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "a53a14805b9251bcf5a2833b30dcebd33d649640fc2124cc23b0706a9cd99332"
       },
       {
         "kind": "portrait-background",
         "id": "security_park/pavilion_stand",
         "path": "art/scenes/security_park/pavilion_stand_portrait_background.png",
-        "status": "approved",
-        "sha256": "65416210a2f977b5d5e7c5de3191edc90f2d2446d72b5c812fe0806a56644b66",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "65416210a2f977b5d5e7c5de3191edc90f2d2446d72b5c812fe0806a56644b66"
       },
       {
         "kind": "portrait-background",
@@ -1089,17 +976,15 @@
         "kind": "portrait-pose",
         "id": "park_keeper:default",
         "path": "art/portraits/security_park/park_keeper.png",
-        "status": "approved",
-        "sha256": "26d6aec17f9b3c0b1e1421a9cbbc6f9164eb54789bb64392c20098f2fcb1f7e6",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "26d6aec17f9b3c0b1e1421a9cbbc6f9164eb54789bb64392c20098f2fcb1f7e6"
       },
       {
         "kind": "portrait-pose",
         "id": "park_representative:default",
         "path": "art/portraits/security_park/park_representative.png",
-        "status": "approved",
-        "sha256": "6d9db73f856229ffb5d226a141c5f3bbb139d1169f243da7694e190cc250f68a",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "6d9db73f856229ffb5d226a141c5f3bbb139d1169f243da7694e190cc250f68a"
       },
       {
         "kind": "portrait-pose",
@@ -1528,9 +1413,8 @@
         "kind": "scene-replace",
         "id": "security_park/boathouse_restroom#collapse_aftermath",
         "path": "art/scenes/security_park/boathouse_restroom/states/collapse_aftermath.png",
-        "status": "approved",
-        "sha256": "745a52d583ef75208b21dd650501cb1661b9624cbe82d2bbffda53730bb66a06",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "745a52d583ef75208b21dd650501cb1661b9624cbe82d2bbffda53730bb66a06"
       },
       {
         "kind": "scene",
@@ -2096,449 +1980,393 @@
         "kind": "scene",
         "id": "security_park/anti_loitering_walkway",
         "path": "art/scenes/security_park/anti_loitering_walkway.png",
-        "status": "approved",
-        "sha256": "0f0242be6bd814cdf281353bc01a03fb58b2d472c8df6f9451baa36d724a29a4",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "0f0242be6bd814cdf281353bc01a03fb58b2d472c8df6f9451baa36d724a29a4"
       },
       {
         "kind": "scene",
         "id": "security_park/behind_the_stands",
         "path": "art/scenes/security_park/behind_the_stands.png",
-        "status": "approved",
-        "sha256": "1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2"
       },
       {
         "kind": "scene",
         "id": "security_park/boathouse_collection_bay",
         "path": "art/scenes/security_park/boathouse_collection_bay.png",
         "status": "reused",
-        "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa",
-        "binding": "art/security_park.provenance.json"
+        "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa"
       },
       {
         "kind": "scene",
         "id": "security_park/boathouse_far_bank",
         "path": "art/scenes/security_park/boathouse_far_bank.png",
-        "status": "approved",
-        "sha256": "cd5c666ebf882c56b6513915f496844649cca69c1ff96a986ff4e784ac00e422",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "cd5c666ebf882c56b6513915f496844649cca69c1ff96a986ff4e784ac00e422"
       },
       {
         "kind": "scene",
         "id": "security_park/boathouse_restroom",
         "path": "art/scenes/security_park/boathouse_restroom.png",
-        "status": "approved",
-        "sha256": "eea023b05a612a5ae6aac468fcc62f255190b70efe4831e1cfa55655d1af4f6e",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "eea023b05a612a5ae6aac468fcc62f255190b70efe4831e1cfa55655d1af4f6e"
       },
       {
         "kind": "scene",
         "id": "security_park/boathouse_storage",
         "path": "art/scenes/security_park/boathouse_storage.png",
-        "status": "approved",
-        "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa"
       },
       {
         "kind": "scene",
         "id": "security_park/boathouse_storage_cage",
         "path": "art/scenes/security_park/boathouse_storage_cage.png",
         "status": "reused",
-        "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa",
-        "binding": "art/security_park.provenance.json"
+        "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa"
       },
       {
         "kind": "scene",
         "id": "security_park/boundary_walk",
         "path": "art/scenes/security_park/boundary_walk.png",
-        "status": "approved",
-        "sha256": "781c35023fc6605520001b931efdf7b5250849a9d2f817ff58c60667bd7cf089",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "781c35023fc6605520001b931efdf7b5250849a9d2f817ff58c60667bd7cf089"
       },
       {
         "kind": "scene",
         "id": "security_park/brick_restroom_front",
         "path": "art/scenes/security_park/brick_restroom_front.png",
-        "status": "approved",
-        "sha256": "107aaeb6c682369c20d15aec62322e6742b9deb693925598eb175197f963d9af",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "107aaeb6c682369c20d15aec62322e6742b9deb693925598eb175197f963d9af"
       },
       {
         "kind": "scene",
         "id": "security_park/brick_restroom_interior",
         "path": "art/scenes/security_park/brick_restroom_interior.png",
         "status": "reused",
-        "sha256": "107aaeb6c682369c20d15aec62322e6742b9deb693925598eb175197f963d9af",
-        "binding": "art/security_park.provenance.json"
+        "sha256": "107aaeb6c682369c20d15aec62322e6742b9deb693925598eb175197f963d9af"
       },
       {
         "kind": "scene",
         "id": "security_park/brick_restroom_rear",
         "path": "art/scenes/security_park/brick_restroom_rear.png",
-        "status": "approved",
-        "sha256": "1e4d3a2d90a049291b8278b6b09f6493bfe75e6b28874f5ee3440ebe6925e772",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "1e4d3a2d90a049291b8278b6b09f6493bfe75e6b28874f5ee3440ebe6925e772"
       },
       {
         "kind": "scene",
         "id": "security_park/canal_towpath",
         "path": "art/scenes/security_park/canal_towpath.png",
-        "status": "approved",
-        "sha256": "53e4f8f1d8fca026b55f31f506b4173f068253cd815f3f76933709e04c7cf9bc",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "53e4f8f1d8fca026b55f31f506b4173f068253cd815f3f76933709e04c7cf9bc"
       },
       {
         "kind": "scene",
         "id": "security_park/control_cabinet",
         "path": "art/scenes/security_park/control_cabinet.png",
         "status": "reused",
-        "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0",
-        "binding": "art/security_park.provenance.json"
+        "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0"
       },
       {
         "kind": "scene",
         "id": "security_park/control_hut",
         "path": "art/scenes/security_park/control_hut.png",
-        "status": "approved",
-        "sha256": "34dea570911acb55d181da6f841fdec2afcedb6727cdc55306efddd5ec8444c8",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "34dea570911acb55d181da6f841fdec2afcedb6727cdc55306efddd5ec8444c8"
       },
       {
         "kind": "scene",
         "id": "security_park/cordon_lawn",
         "path": "art/scenes/security_park/cordon_lawn.png",
-        "status": "approved",
-        "sha256": "270c3e4857653c975d4299b5d6a21368a727f3970d7e87cdf990ccbf5f9a5d0f",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "270c3e4857653c975d4299b5d6a21368a727f3970d7e87cdf990ccbf5f9a5d0f"
       },
       {
         "kind": "scene",
         "id": "security_park/demonstration_yard",
         "path": "art/scenes/security_park/demonstration_yard.png",
-        "status": "approved",
-        "sha256": "b594af134107b9585303559e1e52041f7b84d06930ce51ef10723d40e51fcfc2",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "b594af134107b9585303559e1e52041f7b84d06930ce51ef10723d40e51fcfc2"
       },
       {
         "kind": "scene",
         "id": "security_park/dispatch_gate",
         "path": "art/scenes/security_park/dispatch_gate.png",
-        "status": "approved",
-        "sha256": "cce0dc412e92ea0d70c9f7aa1d3da4c894f40b176262b8754a5b04fb6c658e9e",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "cce0dc412e92ea0d70c9f7aa1d3da4c894f40b176262b8754a5b04fb6c658e9e"
       },
       {
         "kind": "scene",
         "id": "security_park/dispatch_yard",
         "path": "art/scenes/security_park/dispatch_yard.png",
-        "status": "approved",
-        "sha256": "72dabf292cbbc4c6fc51a305d1bb7e8611142dea16809bbb413a08e787b59aa1",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "72dabf292cbbc4c6fc51a305d1bb7e8611142dea16809bbb413a08e787b59aa1"
       },
       {
         "kind": "scene",
         "id": "security_park/drainage_channel",
         "path": "art/scenes/security_park/drainage_channel.png",
         "status": "reused",
-        "sha256": "8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049",
-        "binding": "art/security_park.provenance.json"
+        "sha256": "8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049"
       },
       {
         "kind": "scene",
         "id": "security_park/evacuation_apron",
         "path": "art/scenes/security_park/evacuation_apron.png",
-        "status": "approved",
-        "sha256": "e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675"
       },
       {
         "kind": "scene",
         "id": "security_park/exhibit_wall",
         "path": "art/scenes/security_park/exhibit_wall.png",
         "status": "reused",
-        "sha256": "f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8",
-        "binding": "art/security_park.provenance.json"
+        "sha256": "f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8"
       },
       {
         "kind": "scene",
         "id": "security_park/fence_mechanism",
         "path": "art/scenes/security_park/fence_mechanism.png",
         "status": "reused",
-        "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3",
-        "binding": "art/security_park.provenance.json"
+        "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3"
       },
       {
         "kind": "scene",
         "id": "security_park/fence_side_building",
         "path": "art/scenes/security_park/fence_side_building.png",
-        "status": "approved",
-        "sha256": "8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049"
       },
       {
         "kind": "scene",
         "id": "security_park/first_service_room",
         "path": "art/scenes/security_park/first_service_room.png",
         "status": "reused",
-        "sha256": "8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049",
-        "binding": "art/security_park.provenance.json"
+        "sha256": "8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049"
       },
       {
         "kind": "scene",
         "id": "security_park/foam_lawn",
         "path": "art/scenes/security_park/foam_lawn.png",
-        "status": "approved",
-        "sha256": "f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8"
       },
       {
         "kind": "scene",
         "id": "security_park/foam_rear_restroom",
         "path": "art/scenes/security_park/foam_rear_restroom.png",
-        "status": "approved",
-        "sha256": "2fb02a4dba9bd005e48fa22111acadc302edf0dc3e4c41639ca7155596af103b",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "2fb02a4dba9bd005e48fa22111acadc302edf0dc3e4c41639ca7155596af103b"
       },
       {
         "kind": "scene",
         "id": "security_park/foam_walkway",
         "path": "art/scenes/security_park/foam_walkway.png",
         "status": "reused",
-        "sha256": "f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8",
-        "binding": "art/security_park.provenance.json"
+        "sha256": "f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8"
       },
       {
         "kind": "scene",
         "id": "security_park/incident_reception",
         "path": "art/scenes/security_park/incident_reception.png",
-        "status": "approved",
-        "sha256": "474dd97793168bde9af56a1d9ffec95e0f8255b7ed93c980be72c6bee36af7d2",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "474dd97793168bde9af56a1d9ffec95e0f8255b7ed93c980be72c6bee36af7d2"
       },
       {
         "kind": "scene",
         "id": "security_park/incinerator_bin",
         "path": "art/scenes/security_park/incinerator_bin.png",
-        "status": "approved",
-        "sha256": "129f3bb2c3756a564057318c6437ca7a80b84a1d4a54f55178be436699156ddc",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "129f3bb2c3756a564057318c6437ca7a80b84a1d4a54f55178be436699156ddc"
       },
       {
         "kind": "scene",
         "id": "security_park/internal_gate",
         "path": "art/scenes/security_park/internal_gate.png",
-        "status": "approved",
-        "sha256": "cff132b61d72c4d44a67796cd1ca492a5eba180cc982d660611879969f7d0db1",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "cff132b61d72c4d44a67796cd1ca492a5eba180cc982d660611879969f7d0db1"
       },
       {
         "kind": "scene",
         "id": "security_park/intrusion_underside",
         "path": "art/scenes/security_park/intrusion_underside.png",
-        "status": "approved",
-        "sha256": "84ce0351184259b05396e45cf2db98b2fb02b66b0d186a0f7f727f0007507117",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "84ce0351184259b05396e45cf2db98b2fb02b66b0d186a0f7f727f0007507117"
       },
       {
         "kind": "scene",
         "id": "security_park/intrusion_yard",
         "path": "art/scenes/security_park/intrusion_yard.png",
-        "status": "approved",
-        "sha256": "fa8dddceaed2e2218f8c85bdc6093d7f68d8ce917657a6cd0e3652a357aff79a",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "fa8dddceaed2e2218f8c85bdc6093d7f68d8ce917657a6cd0e3652a357aff79a"
       },
       {
         "kind": "scene",
         "id": "security_park/keeper_hut",
         "path": "art/scenes/security_park/keeper_hut.png",
-        "status": "approved",
-        "sha256": "b67ac917ce80f5171f51254b9e99b191744a275541c33157df6f36f39cca50e5",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "b67ac917ce80f5171f51254b9e99b191744a275541c33157df6f36f39cca50e5"
       },
       {
         "kind": "scene",
         "id": "security_park/keeper_pond",
         "path": "art/scenes/security_park/keeper_pond.png",
-        "status": "approved",
-        "sha256": "4a112cac101ffb05dd6b6052f6c8e0abfe339588a86053ab31a021bd42efce17",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "4a112cac101ffb05dd6b6052f6c8e0abfe339588a86053ab31a021bd42efce17"
       },
       {
         "kind": "scene",
         "id": "security_park/lake_landing",
         "path": "art/scenes/security_park/lake_landing.png",
-        "status": "approved",
-        "sha256": "0edea7b5a84c26d95f271662f9edf0a9803504a579c42c6b9531c57eb6c866bf",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "0edea7b5a84c26d95f271662f9edf0a9803504a579c42c6b9531c57eb6c866bf"
       },
       {
         "kind": "scene",
         "id": "security_park/lake_security_boat",
         "path": "art/scenes/security_park/lake_security_boat.png",
-        "status": "approved",
-        "sha256": "b25bfe778eb27ee7096d5e3fd13bfe83de46b3448cb4bbcc2f4e21b627a6325e",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "b25bfe778eb27ee7096d5e3fd13bfe83de46b3448cb4bbcc2f4e21b627a6325e"
       },
       {
         "kind": "scene",
         "id": "security_park/lake_shore_path",
         "path": "art/scenes/security_park/lake_shore_path.png",
         "status": "reused",
-        "sha256": "0edea7b5a84c26d95f271662f9edf0a9803504a579c42c6b9531c57eb6c866bf",
-        "binding": "art/security_park.provenance.json"
+        "sha256": "0edea7b5a84c26d95f271662f9edf0a9803504a579c42c6b9531c57eb6c866bf"
       },
       {
         "kind": "scene",
         "id": "security_park/landing_mat_gate",
         "path": "art/scenes/security_park/landing_mat_gate.png",
         "status": "reused",
-        "sha256": "e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675",
-        "binding": "art/security_park.provenance.json"
+        "sha256": "e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675"
       },
       {
         "kind": "scene",
         "id": "security_park/later_park_paths",
         "path": "art/scenes/security_park/later_park_paths.png",
-        "status": "approved",
-        "sha256": "63759bb635a6b3b005046fb4fb403b3dc23b8321ab663dc6053b76f6e3ffe978",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "63759bb635a6b3b005046fb4fb403b3dc23b8321ab663dc6053b76f6e3ffe978"
       },
       {
         "kind": "scene",
         "id": "security_park/maintenance_walk",
         "path": "art/scenes/security_park/maintenance_walk.png",
         "status": "reused",
-        "sha256": "e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675",
-        "binding": "art/security_park.provenance.json"
+        "sha256": "e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675"
       },
       {
         "kind": "scene",
         "id": "security_park/park_edge",
         "path": "art/scenes/security_park/park_edge.png",
-        "status": "approved",
-        "sha256": "284b0f5d561034467bf3e29fbfa4e61d1c0ff8a61db6a0a8306dc9db23aef207",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "284b0f5d561034467bf3e29fbfa4e61d1c0ff8a61db6a0a8306dc9db23aef207"
       },
       {
         "kind": "scene",
         "id": "security_park/park_map",
         "path": "art/scenes/security_park/park_map.png",
-        "status": "approved",
-        "sha256": "53ed84a913c56580fae87cbf4e60587f14515e010decb60ebd71115b4506e341",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "53ed84a913c56580fae87cbf4e60587f14515e010decb60ebd71115b4506e341"
       },
       {
         "kind": "scene",
         "id": "security_park/pavilion_lawn",
         "path": "art/scenes/security_park/pavilion_lawn.png",
-        "status": "approved",
-        "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0"
       },
       {
         "kind": "scene",
         "id": "security_park/pavilion_stand",
         "path": "art/scenes/security_park/pavilion_stand.png",
         "status": "reused",
-        "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0",
-        "binding": "art/security_park.provenance.json"
+        "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0"
       },
       {
         "kind": "scene",
         "id": "security_park/planting_bed",
         "path": "art/scenes/security_park/planting_bed.png",
         "status": "reused",
-        "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3",
-        "binding": "art/security_park.provenance.json"
+        "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3"
       },
       {
         "kind": "scene",
         "id": "security_park/property_return_station",
         "path": "art/scenes/security_park/property_return_station.png",
-        "status": "approved",
-        "sha256": "73ac0ae1a281555379b350a942bca6a3e57a14c1fd5f92afb05fdd1d271d4b0f",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "73ac0ae1a281555379b350a942bca6a3e57a14c1fd5f92afb05fdd1d271d4b0f"
       },
       {
         "kind": "scene",
         "id": "security_park/protector_assembly",
         "path": "art/scenes/security_park/protector_assembly.png",
         "status": "reused",
-        "sha256": "1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2",
-        "binding": "art/security_park.provenance.json"
+        "sha256": "1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2"
       },
       {
         "kind": "scene",
         "id": "security_park/quiet_garden",
         "path": "art/scenes/security_park/quiet_garden.png",
-        "status": "approved",
-        "sha256": "58c1dcf74b75ae94bb4dcfedc30b450ab5430e731606c6064edb3d98159fe41e",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "58c1dcf74b75ae94bb4dcfedc30b450ab5430e731606c6064edb3d98159fe41e"
       },
       {
         "kind": "scene",
         "id": "security_park/restroom_service_passage",
         "path": "art/scenes/security_park/restroom_service_passage.png",
         "status": "reused",
-        "sha256": "1e4d3a2d90a049291b8278b6b09f6493bfe75e6b28874f5ee3440ebe6925e772",
-        "binding": "art/security_park.provenance.json"
+        "sha256": "1e4d3a2d90a049291b8278b6b09f6493bfe75e6b28874f5ee3440ebe6925e772"
       },
       {
         "kind": "scene",
         "id": "security_park/rising_fence",
         "path": "art/scenes/security_park/rising_fence.png",
-        "status": "approved",
-        "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3"
       },
       {
         "kind": "scene",
         "id": "security_park/runoff_channel_path",
         "path": "art/scenes/security_park/runoff_channel_path.png",
-        "status": "approved",
-        "sha256": "362ad965b17565a9e47918dc7de0f58f37380334623940e41247ca387e6eec62",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "362ad965b17565a9e47918dc7de0f58f37380334623940e41247ca387e6eec62"
       },
       {
         "kind": "scene",
         "id": "security_park/secluded_shrubs",
         "path": "art/scenes/security_park/secluded_shrubs.png",
-        "status": "approved",
-        "sha256": "cb66f44d1d7d920b189d553539a6f0bad2727050cb15c94be2a6b9f04c242399",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "cb66f44d1d7d920b189d553539a6f0bad2727050cb15c94be2a6b9f04c242399"
       },
       {
         "kind": "scene",
         "id": "security_park/service_depot",
         "path": "art/scenes/security_park/service_depot.png",
-        "status": "approved",
-        "sha256": "9f4ea39de2d89fb71463fc8201bea9d0f69f4eb4cf34a7995c60bfdc937e5d37",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "9f4ea39de2d89fb71463fc8201bea9d0f69f4eb4cf34a7995c60bfdc937e5d37"
       },
       {
         "kind": "scene",
         "id": "security_park/service_gate",
         "path": "art/scenes/security_park/service_gate.png",
-        "status": "approved",
-        "sha256": "8778b49e4b2cb08b41cf18e01f522340d7308325bd9c30870113b9f94e7075c1",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "8778b49e4b2cb08b41cf18e01f522340d7308325bd9c30870113b9f94e7075c1"
       },
       {
         "kind": "scene",
         "id": "security_park/service_road_landing",
         "path": "art/scenes/security_park/service_road_landing.png",
-        "status": "approved",
-        "sha256": "93108f6fc63142086568ef276c40930098977726f1eb26ba70cf307bf55ce0b1",
-        "binding": "art/security_park.provenance.json"
+        "status": "integrated",
+        "sha256": "93108f6fc63142086568ef276c40930098977726f1eb26ba70cf307bf55ce0b1"
       },
       {
         "kind": "scene",
         "id": "security_park/stands_path",
         "path": "art/scenes/security_park/stands_path.png",
         "status": "reused",
-        "sha256": "1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2",
-        "binding": "art/security_park.provenance.json"
+        "sha256": "1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2"
       },
       {
         "kind": "scene",

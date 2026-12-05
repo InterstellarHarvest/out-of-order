@@ -167,10 +167,10 @@ const PASS_PROV = J('art/items/pavilion/pavilion_temporary_staff_pass.provenance
 const CH4_PROV = J('art/grand_bellevue.provenance.json');
 // Status of the reconciled Chapter 4 / Staff Pass records: approved at their paths (step A), integrated once published.
 const CH4_REG_STATUS = 'integrated';
-// Chapter 5 (docs/109): its own approved art is bound pending integration (art/security_park.provenance.json, the only binding);
+// Chapter 5 (docs/109 section 10) is reconciled too: story/runtime-settings.json lists no pending binding at all, and
 // none of the Pavilion, Staff Pass or Chapter 4 images is bound again.
-check('registry', 'story/runtime-settings.json binds only Chapter 5 pending integration; the Pavilion, Staff Pass and Chapter 4 provenance files record the reconciliation',
-  JSON.stringify(SETTINGS.pendingArtBindings) === JSON.stringify(['art/security_park.provenance.json']) && [PROV, PASS_PROV, CH4_PROV].every((p) => /^RECONCILED/.test(p.binding || '')), SETTINGS.pendingArtBindings);
+check('registry', 'story/runtime-settings.json lists no pending binding; the Pavilion, Staff Pass and Chapter 4 provenance files record the reconciliation',
+  !('pendingArtBindings' in SETTINGS) && [PROV, PASS_PROV, CH4_PROV].every((p) => /^RECONCILED/.test(p.binding || '')), SETTINGS.pendingArtBindings);
 const firstSha = (rec) => { const m = /SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(rec.notes || '')); return m && m[1]; };
 const builtArt = new Map(build.art.map((a) => [a.path, a]));
 for (const [key, want] of Object.entries(APPROVED)) {

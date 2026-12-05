@@ -142,9 +142,6 @@
       "name": "DISPATCH WORKER"
     }
   },
-  "pendingArtBindings": [
-    "art/security_park.provenance.json"
-  ],
   "conditionalArt": [
     "art/grand_bellevue.conditional-art.json"
   ]

@@ -20,12 +20,15 @@ const CH4_STATUS = 'integrated';
 const REDESIGN_STATUS = 'integrated';
 const REDESIGN_SHOWN = 28;
 const redesignArt = (a) => /_redesign_20261201_|_continuity_20261202_quiet\.png$/.test(a.path) && !a.conditional;
-// Chapter 5 (docs/109): its 71 story images and its 12 death screens (art/deaths/), all bound pending integration.
-const ch5Art = (a) => !a.conditional && (/security_park/.test(a.path) || a.binding === 'art/security_park.provenance.json');
+// Chapter 5 story art (docs/109). Since its reconciliation (section 10) nothing is bound; its death screens reach the popup through
+// the death runtime and are not in build.art (Chapters 1, 2 and 4 precedent).
+const ch5Art = (a) => !a.conditional && /security_park/.test(a.path);
 const ch4Art = (a) => /grand_bellevue|pavilion_temporary_staff_pass/.test(a.path) && !a.conditional && a.status !== 'reused' && !redesignArt(a); // the 4 C3 reuse keys stay reused
 const os = require('os');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
+const CH5_PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/security_park.provenance.json'), 'utf8')).images;
+const ch5Status = (a) => { const r = CH5_PROV.find((x) => x.path === a.path); return r && (r.reuse ? 'reused' : 'integrated'); };
 const { build: buildOnce, verify } = require(path.join(ROOT, 'tools/story-import/import.js'));
 const Rules = require(path.join(ROOT, 'game/js/rules.js'));
 const STORY = path.join(ROOT, 'story');
@@ -130,10 +133,11 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   // section 3) was dropped at the integration-status reconciliation: no art/*.provenance.json is a build source.
   // Game issue #27: + chapter-04, the death export (its art ids bind death screens) and the game-owned conditional-art
   // dispatch. The Chapter 4 and Staff Pass pending bindings were build sources until their reconciliation (docs/107 section 11).
-  // docs/109: + chapter-05 and its pending binding (art/security_park.provenance.json) = 13; no other binding.
-  check(g, 'the build records content hash, version, schema and every source file hash (conditional art is a build source; the only pending binding is Chapter 5\'s)', b.ok && /^[0-9a-f]{64}$/.test(b.meta.contentHash) && b.meta.version > 0
-    && b.meta.storySchema === 'cyoa-story-v2' && b.meta.sources.length === 13
-    && JSON.stringify(b.meta.sources.filter((s) => /^art\//.test(s.path)).map((s) => s.path)) === JSON.stringify(['art/grand_bellevue.conditional-art.json', 'art/security_park.provenance.json'])
+  // docs/109: + chapter-05 = 12. Its pending binding (art/security_park.provenance.json) was a source until the reconciliation
+  // (docs/109 section 10); no pending binding remains.
+  check(g, 'the build records content hash, version, schema and every source file hash (conditional art is a build source; no pending binding)', b.ok && /^[0-9a-f]{64}$/.test(b.meta.contentHash) && b.meta.version > 0
+    && b.meta.storySchema === 'cyoa-story-v2' && b.meta.sources.length === 12
+    && JSON.stringify(b.meta.sources.filter((s) => /^art\//.test(s.path)).map((s) => s.path)) === JSON.stringify(['art/grand_bellevue.conditional-art.json'])
     && b.meta.sources.every((s) => /^[0-9a-f]{64}$/.test(s.sha256) && /^[0-9a-f]{40}$/.test(s.gitBlob)));
   check(g, 'storyboard box positions (storyboard-layout.json) are never read', b.ok && !b.meta.sources.some((s) => /layout/.test(s.path)));
   // docs/92 adds the 28 bound Chapter 1 House images (the 29th, the default chair, is unbound).
@@ -146,7 +150,7 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   // docs/104: + the 29 Pavilion images (14 scenes, 8 conversation backgrounds, 7 poses), `integrated` since the
   // integration-status reconciliation (section 11: game build abaf917 published by sync.js publish).
   const pavilionArt = (a) => /pavilion_reboot\//.test(a.path);
-  check(g, 'every art file is recorded with its artwork status and sha256 (28 integrated Prologue + 30 integrated House + 45 integrated Biology Park + 29 integrated Pavilion images, 61 Chapter 4 + Staff Pass images ' + CH4_STATUS + ' at their production paths, ' + REDESIGN_SHOWN + ' shown Chapter 4 redesign + quiet alias frames ' + REDESIGN_STATUS + ', 23 conditional references, 9 reused; Chapter 5: 83 records (71 story images + 12 death screens) bound pending integration, 66 approved + 17 reused)', b.ok
+  check(g, 'every art file is recorded with its artwork status and sha256 (28 integrated Prologue + 30 integrated House + 45 integrated Biology Park + 29 integrated Pavilion images, 61 Chapter 4 + Staff Pass images ' + CH4_STATUS + ' at their production paths, ' + REDESIGN_SHOWN + ' shown Chapter 4 redesign + quiet alias frames ' + REDESIGN_STATUS + ', 23 conditional references, 9 reused; Chapter 5: 71 story images reconciled with no binding, 54 integrated + 17 reused; its 12 death screens via the death runtime)', b.ok
     && b.meta.art.filter((a) => a.status === 'integrated' && !houseArt(a) && !parkArt(a) && !pavilionArt(a) && !ch4Art(a) && !redesignArt(a)).length === 28 && b.meta.art.filter((a) => a.status === 'integrated' && houseArt(a)).length === 30
     && b.meta.art.filter((a) => a.status === 'integrated' && parkArt(a)).length === 45
     && b.meta.art.filter((a) => a.status === 'integrated' && pavilionArt(a)).length === 29 && b.meta.art.filter(pavilionArt).length === 29
@@ -159,10 +163,10 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
     // superseded by the redesign, now installed but unbound, plus the 4 that re-time a canonical redesign state at a beat).
     && b.meta.art.filter(redesignArt).length === REDESIGN_SHOWN && b.meta.art.filter(redesignArt).every((a) => a.status === REDESIGN_STATUS && !a.binding)
     && b.meta.art.filter((a) => a.conditional).length === 23
-    // docs/109: Chapter 5's 71 story images (56 scenes, 1 scene state, 2 poses, 2 conversation backgrounds, 5 slots, 5 inspections)
-    // and its 12 death screens, all bound pending integration and only they; 17 of them reused.
-    && b.meta.art.filter(ch5Art).length === 83 && b.meta.art.filter((a) => ch5Art(a) && a.kind === 'death-screen').length === 12 && b.meta.art.filter(ch5Art).every((a) => a.binding === 'art/security_park.provenance.json' && ['approved', 'reused'].includes(a.status))
-    && b.meta.art.filter(ch5Art).filter((a) => a.status === 'reused').length === 17 && b.meta.art.filter((a) => a.binding).every(ch5Art)
+    // docs/109 section 10: Chapter 5's 71 story images (56 scenes, 1 scene state, 2 poses, 2 conversation backgrounds, 5 slots,
+    // 5 inspections), reconciled: no binding, 54 integrated and 17 reused; its 12 death screens are not in build.art; nothing is bound.
+    && b.meta.art.filter(ch5Art).length === 71 && !b.meta.art.some((a) => a.kind === 'death-screen') && b.meta.art.filter(ch5Art).every((a) => !a.binding && a.status === ch5Status(a))
+    && b.meta.art.filter(ch5Art).filter((a) => a.status === 'reused').length === 17 && !b.meta.art.some((a) => a.binding)
     && b.meta.art.filter((a) => a.status === 'reused' && !ch5Art(a)).length === 9 && b.meta.art.every((a) => a.sha256));
 })();
 
@@ -293,8 +297,8 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   // with one Chapter 2 scene's production path removed: the approved channel must refuse it as missing art.
   // Game issue #27: Chapter 4 is consumed as a draft, its art bound pending integration: an approved build refuses
   // exactly those (draft status, pending bindings), never missing artwork for the four earlier chapters.
-  // docs/109: Chapter 5 is consumed as a draft too, its art bound pending integration: it blocks the same way.
-  check(g, 'with the first four chapters marked approved, no required artwork is missing; only Chapters 4 and 5 (draft; Chapter 5 bound pending integration) block',
+  // docs/109: Chapter 5 is consumed as a draft too: it blocks the same way (draft status; its pending binding is gone since section 10).
+  check(g, 'with the first four chapters marked approved, no required artwork is missing; only Chapters 4 and 5 (draft) block',
     !has(noArt.report.errors, /missing required artwork/) && !has(noArt.report.errors, /chapter-0[0-3] is marked "draft"|prologue-00 is marked "draft"/)
     && has(noArt.report.errors, /chapter-04 is marked "draft"/) && has(noArt.report.errors, /chapter-05 is marked "draft"/) && noArt.report.errors.every((e) => /chapter-0[45] is marked "draft"|bound pending integration/.test(e)), noArt.report.errors);
   t.edit('artwork.draft.json', (j) => { j.scenes['biology_park/formal_entrance'].assetPath = null; });
@@ -540,13 +544,12 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   const redesignOk = receipt.length === 34 && b.meta.art.filter(redesignArt).length === REDESIGN_SHOWN
     && b.meta.art.filter(redesignArt).every((a) => a.status === REDESIGN_STATUS && !a.binding && receipt.some((r) => r.path === a.path && r.sha256 === a.sha256));
   const ch4Ok = b.meta.art.filter(ch4Art).every((a) => a.status === CH4_STATUS && !a.binding && ch4Prov.some((r) => r.path === a.path && r.sha256 === a.sha256));
-  const apprOk = ch4Ok && appr.every((a) => (CH4_STATUS === 'approved' && ch4Art(a)) || (REDESIGN_STATUS === 'approved' && redesignArt(a)) || ch5Art(a) || (a.conditional && cond.some((r) => r.path === a.path && r.sha256 === a.sha256)));
+  const apprOk = ch4Ok && appr.every((a) => (CH4_STATUS === 'approved' && ch4Art(a)) || (REDESIGN_STATUS === 'approved' && redesignArt(a)) || (a.conditional && cond.some((r) => r.path === a.path && r.sha256 === a.sha256)));
   const pavOk = pav.length === 29 && pav.every((r) => gen.some((a) => a.path === r.path && a.sha256 === r.sha256 && !a.binding));
-  // docs/109: Chapter 5's 66 approved records (54 story images + 12 death screens; and 17 reused) are bound pending integration at their provenance bytes.
-  const ch5Prov = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/security_park.provenance.json'), 'utf8')).images;
-  const ch5Ok = b.meta.art.filter(ch5Art).length === 83 && b.meta.art.filter(ch5Art).every((a) => a.binding === 'art/security_park.provenance.json' && ch5Prov.some((r) => r.path === a.path && r.sha256 === a.sha256));
+  // docs/109 section 10: Chapter 5's 71 story images (54 integrated + 17 reused) at their provenance bytes, with no binding.
+  const ch5Ok = b.meta.art.filter(ch5Art).length === 71 && b.meta.art.filter(ch5Art).every((a) => !a.binding && a.status === ch5Status(a) && CH5_PROV.some((r) => r.path === a.path && r.sha256 === a.sha256));
   check(g, 'the build records every story image with its artwork status and sha256 (28 integrated Prologue + 30 integrated House + 45 integrated Biology Park + 29 integrated Pavilion images matching their provenance; 61 Chapter 4 + Staff Pass images ' + CH4_STATUS + ' at their pinned bytes with no binding; ' + REDESIGN_SHOWN + ' Chapter 4 redesign + quiet alias frames ' + REDESIGN_STATUS + ' at their receipt bytes; otherwise approved only as a conditional reference; none generated)', gen.length === 132 + (CH4_STATUS === 'integrated' ? 61 : 0) + (REDESIGN_STATUS === 'integrated' ? REDESIGN_SHOWN : 0)
-    && appr.length === 23 + 66 + (CH4_STATUS === 'approved' ? 61 : 0) + (REDESIGN_STATUS === 'approved' ? REDESIGN_SHOWN : 0) && apprOk && ch5Ok && redesignOk && prov.length === 30 && houseOk && parkOk && pavOk
+    && appr.length === 23 + (CH4_STATUS === 'approved' ? 61 : 0) + (REDESIGN_STATUS === 'approved' ? REDESIGN_SHOWN : 0) && apprOk && ch5Ok && redesignOk && prov.length === 30 && houseOk && parkOk && pavOk
     && b.meta.art.every((a) => /^[0-9a-f]{64}$/.test(a.sha256) && typeof a.status === 'string') && !b.meta.art.some((a) => a.status === 'generated'),
     b.meta.art.map((a) => a.status));
   const t = copySource(STORY).edit('artwork.draft.json', (j) => {
@@ -603,9 +606,9 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
 
   const real = build();
   const pav = real.meta.art.filter((a) => PAV.some((r) => r.path === a.path));
-  // Game issue #27 then docs/109: the real build binds only Chapter 5's art (its own provenance file); Chapter 4 is reconciled.
+  // Game issue #27 then docs/109 section 10: Chapter 4 and Chapter 5 are reconciled; the real build binds nothing.
   check(g, 'the real build binds no Pavilion image: the 29 Pavilion images bind through their canonical assetPath, each at its approved SHA-256 (Paper Emergency v04)',
-    real.ok && !real.meta.art.some((a) => a.binding && PAV.some((r) => r.path === a.path)) && real.meta.art.filter((a) => a.binding).every((a) => a.binding === 'art/security_park.provenance.json')
+    real.ok && !real.meta.art.some((a) => a.binding && PAV.some((r) => r.path === a.path)) && !real.meta.art.some((a) => a.binding)
     && pav.length === 29 && PAV.every((r) => pav.some((a) => a.path === r.path && a.sha256 === r.sha256 && recordOf(JSON.parse(fs.readFileSync(path.join(STORY, 'artwork.draft.json'), 'utf8')), r.key).assetPath === r.path))
     && pav.some((a) => a.path === 'art/scenes/pavilion_reboot/paper_emergency.png' && a.sha256 === V04), pav.length);
   refused('re-adding the binding to the reconciled registry is refused: every bound record already has a canonical assetPath',
