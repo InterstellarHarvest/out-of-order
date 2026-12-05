@@ -351,16 +351,23 @@
       "narrativeBeat": "The park's new security installation records one successfully neutralized intrusion. The landscaping remains undamaged.",
       "artwork": {
         "id": "security_park/dont_whiz",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": null,
-        "generatedPath": null,
+        "selectedPath": "art/deaths/dont_whiz.png",
+        "generatedPath": "art/deaths/dont_whiz.png",
         "proposedPath": "art/deaths/dont_whiz.png",
-        "selectedSource": null
+        "selectedSource": {
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/dont_whiz.png",
+          "gitBlob": "acbb212bcc2185ad5060b56a32ea3ca0de1d18c9",
+          "sha256": "524c82ebe97e9400481c1243fd710aa9d2d05242ba14220953d97f15da10f60e",
+          "dimensions": "314x206"
+        }
       },
       "popupStatus": "owner-approved",
       "readyForGameplay": true
@@ -377,16 +384,23 @@
       "narrativeBeat": "The facilities pass their hygiene inspection. No trace of the previous occupant remains.",
       "artwork": {
         "id": "security_park/squeaky_clean",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": null,
-        "generatedPath": null,
+        "selectedPath": "art/deaths/squeaky_clean.png",
+        "generatedPath": "art/deaths/squeaky_clean.png",
         "proposedPath": "art/deaths/squeaky_clean.png",
-        "selectedSource": null
+        "selectedSource": {
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/squeaky_clean.png",
+          "gitBlob": "c5be114d2cf5337a2e9511faf60008b5cb1a887d",
+          "sha256": "b2403479cb2d3a273fecc37f75b3f4d745238d537aaf1cdaccd15057c7cb94e9",
+          "dimensions": "314x206"
+        }
       },
       "popupStatus": "owner-approved",
       "readyForGameplay": true
@@ -403,16 +417,23 @@
       "narrativeBeat": "Your feedback has been received. Unfortunately, the Public Protector is unable to learn from this experience.",
       "artwork": {
         "id": "security_park/read_only",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": null,
-        "generatedPath": null,
+        "selectedPath": "art/deaths/read_only.png",
+        "generatedPath": "art/deaths/read_only.png",
         "proposedPath": "art/deaths/read_only.png",
-        "selectedSource": null
+        "selectedSource": {
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/read_only.png",
+          "gitBlob": "ba46b3601b15bb1bc49920f51b653e27084bdb66",
+          "sha256": "a42d48894ae9e51976e7269653da46d87d6b65628b1140901db08659f074b48c",
+          "dimensions": "314x206"
+        }
       },
       "popupStatus": "owner-approved",
       "readyForGameplay": true
@@ -429,16 +450,23 @@
       "narrativeBeat": "The intruder has been successfully repelled. The demonstration craft is no longer accepting passengers.",
       "artwork": {
         "id": "security_park/clear_the_deck",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": null,
-        "generatedPath": null,
+        "selectedPath": "art/deaths/clear_the_deck.png",
+        "generatedPath": "art/deaths/clear_the_deck.png",
         "proposedPath": "art/deaths/clear_the_deck.png",
-        "selectedSource": null
+        "selectedSource": {
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/clear_the_deck.png",
+          "gitBlob": "799396dd0e7497d7c87aac0fba60b7291ca2941d",
+          "sha256": "3e799453cb90ec6396c236cd3e1d20681bc81ec4422549ffdf839104b28d604e",
+          "dimensions": "314x206"
+        }
       },
       "popupStatus": "owner-approved",
       "readyForGameplay": true
@@ -455,16 +483,23 @@
       "narrativeBeat": "The swimmer-retention system has recovered one unauthorised occupant. Recovery does not include resuscitation.",
       "artwork": {
         "id": "security_park/bycatch",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": null,
-        "generatedPath": null,
+        "selectedPath": "art/deaths/bycatch.png",
+        "generatedPath": "art/deaths/bycatch.png",
         "proposedPath": "art/deaths/bycatch.png",
-        "selectedSource": null
+        "selectedSource": {
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/bycatch.png",
+          "gitBlob": "f6da83206380eb5c9419034bed264b0a8f95b5a4",
+          "sha256": "d25eb9c99fa08b70125181d1f654b15ed2b9a1e0132254a929fdd65663257ec5",
+          "dimensions": "314x206"
+        }
       },
       "popupStatus": "owner-approved",
       "readyForGameplay": true
@@ -481,16 +516,23 @@
       "narrativeBeat": "The hull remains undamaged. The storage system reports no missing equipment.",
       "artwork": {
         "id": "security_park/under_cover",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": null,
-        "generatedPath": null,
+        "selectedPath": "art/deaths/under_cover.png",
+        "generatedPath": "art/deaths/under_cover.png",
         "proposedPath": "art/deaths/under_cover.png",
-        "selectedSource": null
+        "selectedSource": {
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/under_cover.png",
+          "gitBlob": "9913bb9a4945f9a30fa226c46df57efc51dcf034",
+          "sha256": "c439891aa9eece606d10763b4e5eae5089bc0f731e9d7c363c848170d4322088",
+          "dimensions": "314x206"
+        }
       },
       "popupStatus": "owner-approved",
       "readyForGameplay": true
@@ -507,16 +549,23 @@
       "narrativeBeat": "Your request has been processed in strict confidence. A complete recording remains available for inspection.",
       "artwork": {
         "id": "security_park/nothing_to_hide",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": null,
-        "generatedPath": null,
+        "selectedPath": "art/deaths/nothing_to_hide.png",
+        "generatedPath": "art/deaths/nothing_to_hide.png",
         "proposedPath": "art/deaths/nothing_to_hide.png",
-        "selectedSource": null
+        "selectedSource": {
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/nothing_to_hide.png",
+          "gitBlob": "d213088311b2f539c7847a0181b0170db0332a85",
+          "sha256": "9e9b7a2093d0dedfac1515ef38d8ea03df795a78f517ab3facae0592ac2bf57a",
+          "dimensions": "314x206"
+        }
       },
       "popupStatus": "owner-approved",
       "readyForGameplay": true
@@ -533,16 +582,23 @@
       "narrativeBeat": "The welcoming function reports one visitor admitted. The security function reports one intrusion prevented. Both tests have passed.",
       "artwork": {
         "id": "security_park/closed_to_the_public",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": null,
-        "generatedPath": null,
+        "selectedPath": "art/deaths/closed_to_the_public.png",
+        "generatedPath": "art/deaths/closed_to_the_public.png",
         "proposedPath": "art/deaths/closed_to_the_public.png",
-        "selectedSource": null
+        "selectedSource": {
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/closed_to_the_public.png",
+          "gitBlob": "4812b2385d1960a26511ced1baa54b414f0bb93c",
+          "sha256": "30dbe134ee59492ac409f36c3b7bada750d1929661413b20336c33d45bb10e66",
+          "dimensions": "314x206"
+        }
       },
       "popupStatus": "owner-approved",
       "readyForGameplay": true
@@ -559,16 +615,23 @@
       "narrativeBeat": "INSTALLATION COMPLETE. NO PERSONNEL REQUIRED.",
       "artwork": {
         "id": "security_park/perimeter_complete",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": null,
-        "generatedPath": null,
+        "selectedPath": "art/deaths/perimeter_complete.png",
+        "generatedPath": "art/deaths/perimeter_complete.png",
         "proposedPath": "art/deaths/perimeter_complete.png",
-        "selectedSource": null
+        "selectedSource": {
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/perimeter_complete.png",
+          "gitBlob": "3961fa9b29b55fb2d891ec41a4bf925042174952",
+          "sha256": "52457110642418bc59a0e2bf64be80c25bc5e6724e82252c625745dfe684182d",
+          "dimensions": "314x206"
+        }
       },
       "popupStatus": "owner-approved",
       "readyForGameplay": true
@@ -585,16 +648,23 @@
       "narrativeBeat": "The crust closes around your shoulders. THANK YOU FOR YOUR COOPERATION.",
       "artwork": {
         "id": "security_park/please_remain_dispersed",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": null,
-        "generatedPath": null,
+        "selectedPath": "art/deaths/please_remain_dispersed.png",
+        "generatedPath": "art/deaths/please_remain_dispersed.png",
         "proposedPath": "art/deaths/please_remain_dispersed.png",
-        "selectedSource": null
+        "selectedSource": {
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/please_remain_dispersed.png",
+          "gitBlob": "b73bdf871adde8b1a69076d8c7b233bdf18c4a12",
+          "sha256": "d999a55afa2c1a7400912616f2e5cf24e5cba141670142408aeea099bf4f0f29",
+          "dimensions": "314x206"
+        }
       },
       "popupStatus": "owner-approved",
       "readyForGameplay": true
@@ -611,16 +681,23 @@
       "narrativeBeat": "The padding prevents damage to the demonstration equipment.",
       "artwork": {
         "id": "security_park/padded_for_your_protection",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": null,
-        "generatedPath": null,
+        "selectedPath": "art/deaths/padded_for_your_protection.png",
+        "generatedPath": "art/deaths/padded_for_your_protection.png",
         "proposedPath": "art/deaths/padded_for_your_protection.png",
-        "selectedSource": null
+        "selectedSource": {
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/padded_for_your_protection.png",
+          "gitBlob": "fd4dc18cd6a51ed357a170ffe3076f1b4877e1f9",
+          "sha256": "fa75547d398d32bae8a66b7a930eee12f6c5b7a5a89805ea82b2f38facb658c8",
+          "dimensions": "314x206"
+        }
       },
       "popupStatus": "owner-approved",
       "readyForGameplay": true
@@ -637,16 +714,23 @@
       "narrativeBeat": "The evacuation succeeds. The landing is outside the equipment's remit.",
       "artwork": {
         "id": "security_park/off_target",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": null,
-        "generatedPath": null,
+        "selectedPath": "art/deaths/off_target.png",
+        "generatedPath": "art/deaths/off_target.png",
         "proposedPath": "art/deaths/off_target.png",
-        "selectedSource": null
+        "selectedSource": {
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/off_target.png",
+          "gitBlob": "f34c9e8b49c0919c2d737b804c179fcd3d563595",
+          "sha256": "7c175ec2a737aa13f7955fe386e24bafbe710a2906c93405f4ccbe681e2ca307",
+          "dimensions": "314x206"
+        }
       },
       "popupStatus": "owner-approved",
       "readyForGameplay": true

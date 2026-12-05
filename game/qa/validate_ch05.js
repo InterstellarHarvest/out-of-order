@@ -44,6 +44,9 @@ const REGISTERED = '2f1627aa82b7650b685b9c94625e467e78fe48b7'; // storyboard int
 const SHA_SET = '89e7692b830a0609dc0e6aeeff6e1b96febe5835f3d1d070a9e9c2194a61b6d5'; // sha256 of the 66 sorted distinct SHA-256 values
 const PROFILES_SHA = '2fd7cdcfbfea2b6d0fa33a6879753dcad2304dd12809ddc4dea5509e81a238cb'; // storyboard qa-fixtures/ch5-acceptance.json at the pin
 const MAIN = '832c6af760100b37f61143cf6592036252de8df1';
+// Reconciled (docs/109 section 10): the storyboard gave each record its production assetPath (step A) and game main
+// 1e6d5d2 was published as integrating them; reuses stay reused. The pending binding is gone.
+const STATUS = (i) => (i.reuse ? 'reused' : 'integrated');
 const KINDS = { scene: 56, 'scene-replace': 1, 'portrait-pose': 2, 'portrait-background': 2, 'item-slot': 5, 'item-inspect': 5, 'death-screen': 12 };
 const SIZE = { scene: [314, 206], 'scene-replace': [314, 206], 'death-screen': [314, 206], 'portrait-pose': [564, 278], 'portrait-background': [564, 278], 'item-slot': [96, 96], 'item-inspect': [565, 451] };
 const CH5_ITEMS = ['park_maintenance_cloth', 'park_teaspoon', 'park_boathook', 'broken_property_bits', 'ch5_foam_release_cartridge'];
@@ -69,14 +72,14 @@ function png(buf) { return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), d
 // 1. Intake -----------------------------------------------------------------------------------------------------
 {
   const g = 'intake', imgs = PROV.images;
-  check(g, 'the provenance file binds 83 records pending integration', PROV.schema === 'cyoa-art-provenance-v1' && imgs.length === 83 && /^PENDING INTEGRATION/.test(PROV.binding));
+  check(g, 'the provenance file records 83 records, reconciled (it began as their pending binding)', PROV.schema === 'cyoa-art-provenance-v1' && imgs.length === 83 && /^RECONCILED \(game docs\/109 section 10, 2026-12-05\)/.test(PROV.binding) && /Earlier, PENDING INTEGRATION/.test(PROV.binding));
   const byKind = {}; imgs.forEach((i) => { byKind[i.kind] = (byKind[i.kind] || 0) + 1; });
   check(g, 'by kind: 56 scenes, 1 scene state, 2 portraits, 2 conversation backgrounds, 5 slots, 5 inspections, 12 deaths', same(Object.keys(KINDS).sort().map((k) => [k, byKind[k]]), Object.keys(KINDS).sort().map((k) => [k, KINDS[k]])), byKind);
   const shas = [...new Set(imgs.map((i) => i.sha256))].sort();
   check(g, '66 distinct images, exactly the pinned set', shas.length === 66 && sha256(Buffer.from(shas.join('\n'))) === SHA_SET);
   check(g, 'every image was copied from the pinned registration and has an immutable review source commit', imgs.every((i) => i.registered.revision === REGISTERED && /^[0-9a-f]{40}$/.test(i.source.commit) && /^docs\/chapter-05\/art-review\//.test(i.source.path) && i.source.gitBlob === i.gitBlob));
   const reuses = imgs.filter((i) => i.reuse);
-  check(g, '17 intentional reuses, each exactly its anchor\'s bytes, anchors approved', reuses.length === 17 && reuses.every((i) => { const a = imgs.find((x) => x.key === i.reuse); return a && !a.reuse && a.sha256 === i.sha256 && record(a.key).status === 'approved' && record(i.key).status === 'reused'; }));
+  check(g, '17 intentional reuses, each exactly its anchor\'s bytes, anchors integrated, reuses still reused', reuses.length === 17 && reuses.every((i) => { const a = imgs.find((x) => x.key === i.reuse); return a && !a.reuse && a.sha256 === i.sha256 && record(a.key).status === 'integrated' && record(i.key).status === 'reused'; }));
   check(g, 'the 17 reuses are scenes; distinct anchors 39 + 1 state + 26 others = 66', reuses.every((i) => i.kind === 'scene') && new Set(imgs.filter((i) => i.kind === 'scene' && !i.reuse).map((i) => i.sha256)).size === 39);
   for (const i of imgs) {
     const f = path.join(ROOT, i.path), ok = fs.existsSync(f), buf = ok ? fs.readFileSync(f) : Buffer.alloc(0), p = ok ? png(buf) : {}, rec = record(i.key);
@@ -85,7 +88,7 @@ function png(buf) { return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), d
     check(g, i.key + ': installed byte for byte at its suggested path, native ' + (SIZE[i.kind] || []).join('x') + (opaque ? ' opaque' : ' RGBA'),
       ok && sha256(buf) === i.sha256 && gitBlob(buf) === i.gitBlob && buf.length === i.bytes && p.w === SIZE[i.kind][0] && p.h === SIZE[i.kind][1] && p.depth === 8
       && (opaque ? (p.type === 2 || (p.type === 3 && !p.trns)) : p.type === 6)
-      && rec && ['approved', 'reused'].includes(rec.status) && rec.assetPath === null && rec.suggestedFilename === i.path && named === i.sha256, { path: i.path, rec: rec && rec.status });
+      && rec && rec.status === STATUS(i) && rec.assetPath === i.path && rec.suggestedFilename === i.path && named === i.sha256, { path: i.path, rec: rec && rec.status });
   }
 }
 
@@ -95,7 +98,7 @@ function png(buf) { return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), d
   const all = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05'];
   check(g, 'scope: Prologue + Chapters 1-5 in the allowlist, the lock and the build; nothing unconsumed, no Chapter 6', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
   check(g, 'the build lists Chapter 5 with its provisional title, unchanged', (build.chapters.find((c) => c.id === 'chapter-05') || {}).title === 'Chapter 5 — Park Security (provisional title)' && CH5.title === 'Park Security (provisional title)');
-  check(g, 'Chapter 5 is the only pending binding', same(SET.pendingArtBindings, ['art/security_park.provenance.json']));
+  check(g, 'no pending binding remains (Chapter 5 reconciled; the key is gone, as after Chapter 4)', !('pendingArtBindings' in SET));
   check(g, 'the five Chapter 5 items are consumed (none left unconsumed)', CH5_ITEMS.every((i) => story.items[i]) && CH5_ITEMS.every((i) => !LOCK.notConsumed.items.includes(i)));
   check(g, 'the acceptance-profile copy is the storyboard fixture at the pin byte for byte (8 profiles)', sha256(fs.readFileSync(path.join(ROOT, 'tools/story-import/ch05-acceptance-profiles.json'))) === PROFILES_SHA
     && J('tools/story-import/ch05-acceptance-profiles.json').profiles.length === 8);
@@ -107,7 +110,7 @@ function png(buf) { return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), d
   const g = 'build', byPath = new Map(build.art.map((a) => [a.path, a]));
   for (const i of PROV.images.filter((x) => x.kind !== 'death-screen')) {
     const b = byPath.get(i.path);
-    check(g, i.key + ' is built from its path through the pending binding at the approved bytes', b && b.binding === 'art/security_park.provenance.json' && b.sha256 === i.sha256);
+    check(g, i.key + ' is built from its canonical path (no binding) at the approved bytes, ' + STATUS(i), b && b.binding === undefined && b.sha256 === i.sha256 && b.status === STATUS(i));
   }
   const ss = (story.assets.sceneStates || {})['security_park/boathouse_restroom'];
   check(g, 'B31: the collapse aftermath replaces the intact cubicle only at ch5_boathouse_collapse_aftermath', same(ss, [{ id: 'collapse_aftermath', layer: 'replace', path: 'art/scenes/security_park/boathouse_restroom/states/collapse_aftermath.png', at: ['chapter-05:ch5_boathouse_collapse_aftermath'] }]), ss);
@@ -116,9 +119,10 @@ function png(buf) { return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), d
   check(g, 'the two speakers have their portraits over their own conversation backgrounds', story.assets.portraits.park_keeper && story.assets.portraits.park_representative
     && Object.keys(story.assets.portraits.park_keeper.backgrounds).join() === 'security_park/keeper_hut' && Object.keys(story.assets.portraits.park_representative.backgrounds).join() === 'security_park/pavilion_stand');
   const DEATHS = require('../content/death-presentations.generated.js').entries.filter((e) => /^chapter-05:/.test(e.id));
-  check(g, 'the death runtime has the twelve Chapter 5 popups, owner-approved, art bound at art/deaths/ at 314x206 x2', DEATHS.length === 12 && DEATHS.every((e) => {
+  check(g, 'the death screens left build.art (the death runtime shows them, as for Chapters 1, 2 and 4)', PROV.images.filter((x) => x.kind === 'death-screen').every((i) => !byPath.has(i.path)));
+  check(g, 'the death runtime has the twelve Chapter 5 popups, owner-approved, integrated art at its canonical art/deaths/ path at 314x206 x2', DEATHS.length === 12 && DEATHS.every((e) => {
     const n = e.id.split(':')[1], i = PROV.images.find((x) => x.key === 'deathScreens:' + e.artId);
-    return N[n] && N[n].end && e.popupStatus === 'owner-approved' && e.readyForGameplay && i && e.art.path === i.path && e.art.sha256 === i.sha256 && same(e.art.size, [314, 206]) && e.art.scale === 2 && e.art.binding === 'pending-integration';
+    return N[n] && N[n].end && e.popupStatus === 'owner-approved' && e.readyForGameplay && i && e.art.path === i.path && e.art.sha256 === i.sha256 && same(e.art.size, [314, 206]) && e.art.scale === 2 && e.art.binding === undefined && e.artStatus === 'integrated';
   }));
 }
 
