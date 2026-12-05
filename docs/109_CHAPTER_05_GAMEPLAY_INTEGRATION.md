@@ -6,7 +6,8 @@
 **Branches:**
 - Game `agent/ch05-gameplay-integration-20261204`, from `main` `832c6af760100b37f61143cf6592036252de8df1`.
 - Storyboard `integration/ch05-gameplay-20261204`, from `main` `8beb057000abe11f890fa5843c1e08ed1259dbf8`. This follows the Chapter 4 precedent (storyboard docs/154, PR #46); its record is storyboard docs/155.
-- The game pins the storyboard branch head (`story/canon.lock.json`). At merge it is re-pinned to the storyboard merge commit (section 9).
+- The game pins the storyboard branch head `ed029eb28d38ffc72ea4f1f50a2f3473aefd7e5f` (storyboard draft PR #87). At merge it is re-pinned to the storyboard merge commit (section 9).
+- Content hash `a1b6b0d1e3cf` (main `9da6439f87df`).
 
 **Sources:** the approved Chapter 5 release, storyboard PR #84 (merge `0f9fe0e`): `story/chapters/chapter-05.draft.json` (start `ch5_park_edge`), the B27/B30 selections, B31 boathouse timing and the B32 final visual audit (83 art records, 66 distinct PNGs, 17 intentional reuses).
 
@@ -28,6 +29,7 @@ Each was asked mid-task when it could not be decided from the approved sources; 
 | `f1665fa` | `ch5_bin_inspect`: its four `{if, text}` entries become `{desc, if}` runs, words and conditions identical (Chapter 5's own convention; as variants only the first could ever show). |
 | `e36ab5e` | Ruling 2: the six cards and two runs removed; `qa-ch5-unreachable-removal.mjs` (storyboard CI) rebuilds the pre-removal chapter byte for byte from the recorded removals, proves each removed element structurally unreachable, and proves nothing else changed. |
 | `c8654d0` | Ruling 5: the `ch5_rest_lens` flag move, recorded and proved by the same check. |
+| `ed029eb` | storyboard docs/155. |
 
 ## 3. Engine and importer
 
@@ -39,6 +41,8 @@ Each was asked mid-task when it could not be decided from the approved sources; 
 | The printer does not print a trailing "(provisional title)" note, as it does not print "[working title]" (ruling of 2026-11-26): the row reads PARK SECURITY. | `game/js/chapter-transition.js` |
 | `liveBarrier` + `barrierEntries` (ruling 1). | `rules.js`, `tools/story-import/import.js` |
 | `barrierStop` (QA only): the Chapter 1 art mutants walk Prologue–Chapter 4 exactly as before. | `rules.js`, `validate_ch01_art.js` |
+| **Fix found by the browser suite:** the death popup used only its own dash fallback, not the shared typographic one. Chapter 5's first popup title, `DON’T WHIZ ON THE ELECTRIC FENCE!`, threw "No glyph for ’" and the popup never opened (RETRY / CHECKPOINT unreachable). It now also uses `js/glyph-fallback.js`; validate_ch05 checks every popup's copy (all chapters) is drawable. | `game/js/end-presentation.js` |
+| **Walk speed-up (exact):** a free INSPECT / READ whose only result is a mark nothing tests is not stepped: it would step into a state with exactly the current key, which the walk merges and never processes. Identical errors, observations, usage and state counts on game main's story (74,914 states, 27.7 s → 10.3 s) and on every validate_story fixture and mutant (new harness check). The six-chapter import: about 90 s → 38 s. | `rules.js`, `validate_story.js` |
 
 ## 4. Art
 
@@ -62,16 +66,54 @@ The 83 records are installed byte for byte from the registered storyboard select
 
 ## 7. QA
 
-_Filled in from the final local run (section 7 of this document is completed at the review gate)._
+Run: `node tools/ci/run-local-qa.js full` (every step of `.github/workflows/qa.yml`, Chromium + Firefox, macOS, Node 20.20.2) at `e25d385`. No paid CI was used. 30 of 33 steps passed. The three failures were QA pins this integration had not yet moved; each fix is test-only, and each suite was rerun on its own afterwards:
+
+| Step | Result |
+|---|---|
+| Generated story up to date / projection of `ed029eb` / re-projection online / drift / sync self-test / glyph table | pass (content `a1b6b0d1e3cf`) |
+| Routes v1 / v2, rules (engine, fixtures, mutants; carry-free equivalence + free-action skip harness) | 49/49, 49/49, 181/181 |
+| Story import acceptance | pass, 1,042 s (54 distinct builds; main took 573 s; the content job stays under its 45-minute limit) |
+| Chapter 1 / 2 / 3 art and routes, Chapter 4 redesign | 261/261, 326/326, 157/157, 453/453, 533/533 |
+| **Chapter 5 (`validate_ch05.js`, new)** | **269/269** (intake 89, registry 6, build 76, narrative 8, bridge 17, engine 5, deaths 27, walk 3, saves 38) |
+| Death controls, presentation capabilities, assets, CI artifact policy | 45/45, 33/33, 62/62, 158/158 |
+| Assets in the browser, House branch, Chapter 1 art, death controls | 100/100, 154/154, 164/164, 102/102 |
+| Chapter 2 art, Biology Park routes, Chapter 3 | 224/224, 346/346, 248/248 |
+| Chapter 4 + Form 27B-6 | 224/224 |
+| **Chapter 5 in the game (`run_ch05_qa.js`, new)** | **130/130**, Chromium + Firefox |
+| Presentation capabilities in the game, polish lab, layout lab | 28/28, 143/143, pass (only the 8 known failures) |
+| Imported story in the browser | 128/132 in the run → **136/136** after the pin move: a Chapter 4 park exit now offers one CONTINUE into Chapter 5 (it asserted BEGIN AGAIN "until Chapter 5 exists"); the BEGIN AGAIN restart is checked on a Chapter 5 surviving ending instead (real playthrough) |
+| Rest Assured death presentation | 125/126 → **126/126**: canonical entries 10 → 22 |
+| M2 reception (`run_qa.js`) | 520/528 → **528/528**: its static guard now admits `art/security_park.provenance.json` (as for Chapter 4). In the full run Firefox was 235/242, the known historical baseline (untouched main scored 235/242 the same day, docs/108 section 12); in the rerun 242/242 |
+
+**Baseline (untouched main `832c6af`, the same day, same Mac):** 32/33; the only failure was the M2 Firefox baseline (235/242).
+
+Storyboard: every storyboard-review step passes locally (docs/155 section 5).
+
+**Hash receipt:** `docs/109_ch05_art_hash_receipt.tsv`: all 83 installed files re-hashed: SHA-256, git blob and size equal the provenance and the storyboard preview at `ed029eb` (66 distinct images).
+
+**Captures** (`docs/109_captures/`, from `run_ch05_qa.js`): the printer at the Chapter 4 → 5 boundary (01), the service-gate opening (02), the B31 aftermath (06), the first death popup with its 2× vignette and fallback apostrophe (07), the restroom plate (`->` as `--`) with the restored first-look text (09), the fence switch (`RUN / STOP` as `RUN - STOP`) (10), the `SHOUT "SIT!".` card (11), the scrolled inventory (13).
 
 ## 8. Reviewing
 
 1. Serve the repository root: `python3 -m http.server`.
 2. Open `/tools/review/index.html` (development only).
-3. Each button loads a real playthrough standing one decision before: each Chapter 4 park exit (press CONTINUE for the printer and the opening), Chapter 5 moments, each of the twelve deaths (from a playthrough where that roll is fatal), and the four surviving endings (both service-road approaches).
+3. Each button loads a real playthrough standing one decision before (81 starts; real rules, real dice, nothing invented):
+   - each of the three Chapter 4 park exits: press CONTINUE for the Form 27B-6 printer and that route's Chapter 5 opening;
+   - 24 Chapter 5 moments: the squirrels, the paper-hat crossing, the representative (SHOW the badge from the inventory for the silent gesture), demonstration mode, the restroom sensor plate (`->`), the keeper and the cloth, the mechanical dog (`SHOUT "SIT!".`), the Public Protector, the park map, the lake boat, the boathook, the boathouse impact then CONTINUE for the B31 aftermath, the teaspoon, the bin on return, the property station, the fence switch (`RUN / STOP`), the foam control hut, the cartridge, the dispatch yard, the walkway boathook stop, the cordon, the quiet garden, the evacuation apron, and seven or more items carried (inventory scrolling);
+   - each of the twelve deaths, from a playthrough whose real roll is fatal there;
+   - the four surviving endings (the service road both launched and walked).
 4. Regenerate the starts after any content change: `node tools/review/build-review-starts.js`.
 
-## 9. Merge and reconciliation (after Nate's approval)
+## 9. Open items for Nate (no action taken)
+
+- **Display names** for the 16 Chapter 5 voices (role names, chosen as for Chapter 4's 21): REPRESENTATIVE, PARK KEEPER, RECORDING, VISITOR, OLD MAN, HANDLER, ANNOUNCER, HIRED ACTOR, TECHNICIAN, SECOND TECHNICIAN, PUBLIC PROTECTOR, PASS READER, OCCUPANT (`park_clock_maintainer`; the text never says "clock"), DEMONSTRATOR, MECHANIC, DISPATCH WORKER.
+- **Printer row:** PARK SECURITY, with the "(provisional title)" note not printed (as "[working title]" was not); the in-game draft stamp keeps the full provisional title.
+- **Silent SHOW:** the three contextual SHOWs of the examiner badge echo nothing (the badge node narrates "You show the badge."); the separate approved card `show_badge` keeps its own echo.
+- **Reuses** are installed at their own paths (17 files duplicate their anchors' bytes), because their canonical `suggestedFilename` names their own path.
+- **Fence glyphs:** with the em-dash fallback, the fence signage reads `PERIMETER MOTOR - RUN - STOP.`
+- **Not done by instruction:** locked REQUIRES / NOT IN INVENTORY cards (game issue #29); the final chapter title; any new art; Chapter 6.
+
+## 10. Merge and reconciliation (after Nate's approval)
 
 1. Merge storyboard PR (normal merge).
 2. Re-pin the game to that merge commit (`sync.js pull --rev <sha>`; content hash unchanged), run the content QA.

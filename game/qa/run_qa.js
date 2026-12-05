@@ -94,7 +94,9 @@ const STORY_UI_ART = { ['art/ui/shell/' + NARRATIVE_OVERLAY.image]: NARRATIVE_OV
 // references (`references`) and the Form 27B-6 printer art + menu painting the same way.
 const PROVENANCE = ['art/house_of_tomorrow.provenance.json', 'art/house_of_tomorrow.batch_b.provenance.json', 'art/biology_park.provenance.json', 'art/deaths/rest_assured_voluntary.provenance.json',
   'art/pavilion_reboot.provenance.json', 'art/grand_bellevue.provenance.json', 'art/items/pavilion/pavilion_temporary_staff_pass.provenance.json',
-  'art/grand_bellevue.conditional-art.json', 'art/ui/chapter_transition/provenance.json'];
+  'art/grand_bellevue.conditional-art.json', 'art/ui/chapter_transition/provenance.json',
+  // Chapter 5 (docs/109): its 83 approved records (66 distinct PNGs), bound pending integration, pinned the same way.
+  'art/security_park.provenance.json'];
 const REDESIGN_RECEIPT = 'docs/108_ch04_storyboard_integration_receipt_20261201.json';
 const STORY_UI_DATA = ['art/ui/shell/narrative-overlay.manifest.js'].concat(PROVENANCE);
 const PANEL_ART = 'art/ui/overlays/notes_files_panel.png'; // NOTES v1 (lab option only since Round 2)
