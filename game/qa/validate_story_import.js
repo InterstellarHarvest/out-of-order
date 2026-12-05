@@ -112,8 +112,8 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   const g = 'baseline';
   const b = build();
   check(g, 'story/ (prologue-00 + chapter-01 drafts) builds as a preview with no errors', b.ok, b.report.errors);
-  // Game issue #27: + Chapter 4, Something Old, Something Sold (120 nodes). docs/109: + Chapter 5, Park Security (181 nodes).
-  check(g, 'six chapters: 29 Prologue, 36 House, 99 Biology Park, 34 Pavilion, 120 Grand Bellevue and 181 Park Security nodes (docs/104, docs/107, docs/109), with no unfinished draft-stop nodes', b.ok
+  // Game issue #27: + Chapter 4, Something Old, Something Sold (120 nodes). docs/109: + Chapter 5, For Your Protection (181 nodes).
+  check(g, 'six chapters: 29 Prologue, 36 House, 99 Biology Park, 34 Pavilion, 120 Grand Bellevue and 181 For Your Protection nodes (docs/104, docs/107, docs/109), with no unfinished draft-stop nodes', b.ok
     && b.report.stats.chapters === 6 && b.report.stats.nodes === 499 && Object.keys(b.story.chapters['chapter-05'].nodes).length === 181 && Object.keys(b.story.chapters['prologue-00'].nodes).length === 29
     && Object.keys(b.story.chapters['chapter-01'].nodes).length === 36 && Object.keys(b.story.chapters['chapter-02'].nodes).length === 99
     && Object.keys(b.story.chapters['chapter-03'].nodes).length === 34 && Object.keys(b.story.chapters['chapter-04'].nodes).length === 120
@@ -312,7 +312,7 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
       { id: 'chapter-02', title: 'Chapter 2 — Biology Park', status: 'draft' },
       { id: 'chapter-03', title: "Chapter 3 — The People's Pavilion", status: 'draft' },
       { id: 'chapter-04', title: 'Chapter 4 — Something Old, Something Sold', status: 'draft' },
-      { id: 'chapter-05', title: 'Chapter 5 — Park Security (provisional title)', status: 'draft' }
+      { id: 'chapter-05', title: 'Chapter 5 — For Your Protection', status: 'draft' }
     ]) && b.meta.channel === 'preview', b.meta.chapters);
 })();
 
@@ -663,7 +663,7 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
     { id: 'chapter-02', title: 'Chapter 2 — Biology Park', file: 'chapters/chapter-02.draft.json', status: 'draft' },
     { id: 'chapter-03', title: "Chapter 3 — The People's Pavilion", file: 'chapters/chapter-03.reboot-candidate.json', status: 'draft' },
     { id: 'chapter-04', title: 'Chapter 4 — Something Old, Something Sold', file: 'chapters/chapter-04.wip.json', status: 'draft' },
-    { id: 'chapter-05', title: 'Chapter 5 — Park Security (provisional title)', file: 'chapters/chapter-05.draft.json', status: 'draft' }]), manifest.chapters);
+    { id: 'chapter-05', title: 'Chapter 5 — For Your Protection', file: 'chapters/chapter-05.draft.json', status: 'draft' }]), manifest.chapters);
   const pro = src(PROLOGUE);
   const ch1 = src(CHAPTER1);
   check(g, 'no Chapter 1 node lives in the Prologue JSON (and none of the Prologue\'s in Chapter 1)', Object.keys(ch1.nodes).every((id) => !pro.nodes[id])
