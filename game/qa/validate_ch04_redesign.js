@@ -55,7 +55,8 @@ const CONT_STORYBOARD = '5f6c255ed9e7b56e6d3a03a9d404de03568b9a79'; // the PR #8
 const CONT_RECEIPT_FILE = 'docs/108_ch04_continuity_owner_approval_receipt_20261202.json';
 const CONT_RECEIPT_BLOB = '69eb3837bf95426c0ee29e0bd583bd5c61316c5a'; // OWNER_APPROVAL_RECEIPT.json at CONT_STORYBOARD (and unchanged since)
 // Reconciliation (storyboard PR #86): game main d108834 (the PR #33 merge) published by sync.js publish; the merge is the pin.
-const STORYBOARD = '8beb057000abe11f890fa5843c1e08ed1259dbf8'; // the pinned projection: storyboard main, the PR #86 merge
+const STORYBOARD = '8beb057000abe11f890fa5843c1e08ed1259dbf8'; // storyboard main, the PR #86 merge (the Chapter 4 reconciliation)
+const CH5_STORYBOARD = 'ed029eb28d38ffc72ea4f1f50a2f3473aefd7e5f'; // the pinned projection: storyboard integration/ch05-gameplay-20261204 (docs/109; moves at re-pin)
 // The classification the published game report fixes: shown by node selection = integrated (24 redesign states + 4 quiet
 // aliases); never node-selected = approved (6 unbound bases + 6 continuity frames, the latter shown only as game-owned references).
 const INTEGRATED = 28, APPROVED = 12;
@@ -184,7 +185,9 @@ check('legacy', 'the restroom and staff lavatory portrait backgrounds (close vie
 // 3. Registry (the pinned projection) --------------------------------------------------------------
 const LOCK = J('story/canon.lock.json');
 const ART = J('story/artwork.draft.json');
-check('registry', 'story/ is the projection of storyboard ' + STORYBOARD.slice(0, 7) + ' (the PR #86 reconciliation of game main d108834)', LOCK.revision === STORYBOARD);
+// Chapter 5 integration (docs/109): story/ is pinned to the storyboard integration branch (based on STORYBOARD, the PR #86
+// reconciliation of game main d108834); the Chapter 4 records' statuses and paths are checked below.
+check('registry', 'story/ is the projection of the Chapter 5 integration storyboard ' + CH5_STORYBOARD.slice(0, 7) + ' (based on ' + STORYBOARD.slice(0, 7) + ', the PR #86 reconciliation of game main d108834)', LOCK.revision === CH5_STORYBOARD);
 for (const f of R.frames) {
   const rec = ART.scenes[f.scene], st = rec && (rec.states || []).find((s) => s.id === f.stateId);
   const sel = st && st.selection;
@@ -386,7 +389,26 @@ for (const [id, node, settled, before] of ROUTES) {
 }
 
 // 7. Unchanged --------------------------------------------------------------------------------------
-const S = story;
+// Chapter 5 integration (docs/109): the build's Prologue-Chapter 4 scope. Set aside exactly Chapter 5 and what only it
+// adds (its five items, its sixteen cast members, its ch5_ flags, its security_park scenes, scene states and park_
+// portraits), and put back the three park exits' BEGIN AGAIN cards that the Chapter 4 -> 5 hand-off replaced (docs/155).
+// Everything else must still be game main f8bb064's byte for byte, by the pins below.
+const CH5_ITEMS = ['park_maintenance_cloth', 'park_teaspoon', 'park_boathook', 'broken_property_bits', 'ch5_foam_release_cartridge'];
+const HANDOFF = { hotel_service_park_exit: 'restart_after_service_park_exit', hotel_bridal_corridor_park_exit: 'restart_after_bridal_corridor_park_exit', hotel_bridal_lavatory_park_exit: 'restart_after_bridal_lavatory_park_exit' };
+const S = (function (st) {
+  const m = JSON.parse(JSON.stringify(st)), drop = (o, re) => Object.keys(o || {}).forEach((k) => { if (re.test(k)) delete o[k]; });
+  delete m.chapters['chapter-05'];
+  Object.entries(HANDOFF).forEach(([node, id]) => {
+    const n = m.chapters['chapter-04'].nodes[node];
+    check('unchanged', node + ' hands off with exactly one CONTINUE into Chapter 5 (its approved BEGIN AGAIN replaced, docs/155)', same(n.choices, [{ id: 'continue_to_chapter_05_' + node, kind: 'continue', text: 'CONTINUE', chapter: 'chapter-05' }]), n.choices);
+    n.choices = [{ id: id, kind: 'system', text: 'BEGIN AGAIN', restart: true }];
+  });
+  CH5_ITEMS.forEach((id) => delete m.items[id]);
+  drop(m.cast, /^park_/);
+  drop(m.initialState.flags, /^ch5_/);
+  drop(m.assets.scenes, /^security_park\//); drop(m.assets.portraits, /^park_/); drop(m.assets.sceneStates, /^security_park\//);
+  return m;
+})(story);
 // The one approved narrative change (owner continuity approval): the florist wording. Revert exactly that phrase and the
 // whole narrative must be game main f8bb064's byte for byte.
 const fl = CH.nodes[FLORIST.node], reverted = JSON.parse(JSON.stringify(S.chapters));
@@ -397,7 +419,7 @@ check('unchanged', 'with that one phrase reverted, narrative, items, cast, initi
   hashOf({ chapters: reverted, items: S.items, cast: S.cast, initialState: S.initialState, files: S.files, marks: S.marks, start: S.start }) === MAIN_NARRATIVE);
 check('unchanged', 'base scenes, portraits, Focus A, text-led scenes and INSPECT views are exactly game main f8bb064\'s',
   hashOf({ scenes: S.assets.scenes, portraits: S.assets.portraits, focus: S.assets.focus, textLedScenes: S.assets.textLedScenes, inspectViews: S.assets.inspectViews }) === MAIN_OTHER_ASSETS);
-const keptSS = {}; Object.keys(SS).filter((k) => !REDESIGNED.includes(k) && !ALIAS_SCENES.includes(k)).forEach((k) => { keptSS[k] = SS[k]; });
+const keptSS = {}; Object.keys(SS).filter((k) => !REDESIGNED.includes(k) && !ALIAS_SCENES.includes(k) && !/^security_park\//.test(k)).forEach((k) => { keptSS[k] = SS[k]; }); // Chapter 5's own (docs/109) set aside
 check('unchanged', 'the only scene states on the four reused scenes are the approved quiet aliases at their selected nodes', CR.aliases.every((a) => same(SS['grand_bellevue/' + a.alias],
   [{ id: 'continuity_20261202_quiet', layer: 'replace', path: a.assetPath, at: a.selection.at }])), ALIAS_SCENES.map((k) => SS[k]));
 check('unchanged', 'every other chapter\'s scene states are exactly game main f8bb064\'s', hashOf(keptSS) === MAIN_SCENE_STATES);
@@ -410,11 +432,12 @@ const keptAS = {}; Object.keys(artStateList).filter((k) => !/^scene:grand_bellev
 check('unchanged', 'game-owned dispatch outside the restroom / staff lavatory / corridor scenes (lobby, Lot 61, boiler, portrait backgrounds, Focus A) is exactly game main f8bb064\'s, but for the continuity frames it shows', hashOf(keptAS) === MAIN_KEPT_ART_STATES);
 check('unchanged', 'the public corridor has no game-owned state left (the canonical flooded frame replaces the reference for the same node)', !artStateList['scene:grand_bellevue/public_corridor']);
 const CFG = J('tools/story-sync/config.json');
-check('unchanged', 'playable scope stays Prologue + Chapters 1-4: the sync allowlist, the lock and the build; Chapter 5 is pinned but not consumed',
-  same(CFG.chapters, ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04']) && same(LOCK.chapters, CFG.chapters) && same(build.chapters.map((c) => c.id), CFG.chapters)
-  && same(LOCK.notConsumed.chapters, ['chapter-05']) && !story.chapters['chapter-05'] && !fs.readdirSync(path.join(ROOT, 'story/chapters')).some((f) => /chapter-05/.test(f)));
+// Chapter 5 is consumed since docs/109 (Nate's authorization, 2026-12-04); nothing beyond it.
+check('unchanged', 'playable scope is Prologue + Chapters 1-5: the sync allowlist, the lock and the build; nothing beyond Chapter 5',
+  same(CFG.chapters, ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05']) && same(LOCK.chapters, CFG.chapters) && same(build.chapters.map((c) => c.id), CFG.chapters)
+  && same(LOCK.notConsumed.chapters, []) && !!story.chapters['chapter-05'] && !Object.keys(story.chapters).some((c) => /chapter-0[6-9]/.test(c)));
 const DEATHS = require('../content/death-presentations.generated.js');
-check('unchanged', 'the death popups are the four Chapter 4 fatal vignettes (and earlier chapters\'), none of Chapter 5', DEATHS.entries.filter((e) => /^chapter-04:/.test(e.id)).length === 4 && !DEATHS.entries.some((e) => /^chapter-05:/.test(e.id)));
+check('unchanged', 'the death popups are the four Chapter 4 fatal vignettes (and earlier chapters\') and the twelve of Chapter 5', DEATHS.entries.filter((e) => /^chapter-04:/.test(e.id)).length === 4 && DEATHS.entries.filter((e) => /^chapter-05:/.test(e.id)).length === 12);
 
 // 8. Saves ------------------------------------------------------------------------------------------
 const FIX = 'game/qa/fixtures/ch04_save_compat/';

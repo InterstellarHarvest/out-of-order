@@ -409,5 +409,45 @@
         }
       }
     }
+  },
+  "park_maintenance_cloth": {
+    "name": "YELLOW MAINTENANCE CLOTH",
+    "description": "A YELLOW MAINTENANCE CLOTH FROM THE PARK KEEPER'S HUT. AN ORDINARY, ABSORBENT CLOTH.",
+    "slotArt": null,
+    "inspectArt": null
+  },
+  "park_teaspoon": {
+    "name": "TEASPOON",
+    "description": "AN ORDINARY SMALL METAL TEASPOON FROM THE SECURITY BIN'S RECOVERED CONTRABAND TRAY.",
+    "slotArt": null,
+    "inspectArt": null
+  },
+  "park_boathook": {
+    "name": "BOATHOOK",
+    "description": "A LONG WOODEN BOATHOOK FROM THE BOATHOUSE MANUAL CABINET. USEFUL FOR REACHING THINGS SLIGHTLY TOO FAR AWAY.",
+    "slotArt": null,
+    "inspectArt": null
+  },
+  "broken_property_bits": {
+    "name": "PILE OF BROKEN BITS",
+    "description": "A HANDFUL OF BENT METAL, CRACKED PLASTIC AND UNRECOGNISABLE FRAGMENTS. NOTHING IS IN WORKING ORDER.",
+    "slotArt": null,
+    "inspectArt": null
+  },
+  "ch5_foam_release_cartridge": {
+    "name": "FOAM-RELEASE CARTRIDGE",
+    "slotArt": null,
+    "inspectArt": null,
+    "description": "A COMPACT POCKET APPLICATOR FROM THE PARK SERVICE DEPOT. ITS PICTOGRAM SHOWS A SPRAY TURNING SECURITY FOAM INTO A PUDDLE. ONE CHARGE. THE SEAL IS INTACT.",
+    "read": {
+      "effects": {
+        "mark": [
+          [
+            "ch5_foam_release_cartridge",
+            "read"
+          ]
+        ]
+      }
+    }
   }
 }

@@ -1,0 +1,155 @@
+{
+ "about": "Real saves written by game main 832c6af (tools/review/review-starts.generated.js there, real playthroughs, real dice). validate_ch05.js migrates each into the Chapter 5 build (docs/109).",
+ "main": "832c6af760100b37f61143cf6592036252de8df1",
+ "version": 165307450,
+ "saves": {
+  "prologue-00-end": {
+   "file": "prologue-00-end.json",
+   "node": "prologue-00:reception_hallway"
+  },
+  "chapter-01-end": {
+   "file": "chapter-01-end.json",
+   "node": "chapter-01:exit_named_plant"
+  },
+  "chapter-02-end": {
+   "file": "chapter-02-end.json",
+   "node": "chapter-02:end_customs"
+  },
+  "ch3-presenter_help_end-pass": {
+   "file": "ch3-presenter_help_end-pass.json",
+   "node": "chapter-03:presenter_help_end"
+  },
+  "ch3-backstage_exit-pass": {
+   "file": "ch3-backstage_exit-pass.json",
+   "node": "chapter-03:backstage_exit"
+  },
+  "ch3-backstage_exit": {
+   "file": "ch3-backstage_exit.json",
+   "node": "chapter-03:backstage_exit"
+  },
+  "ch3-locomotion_fail": {
+   "file": "ch3-locomotion_fail.json",
+   "node": "chapter-03:locomotion_fail"
+  },
+  "ch3-paper_problem_end": {
+   "file": "ch3-paper_problem_end.json",
+   "node": "chapter-03:paper_problem_end"
+  },
+  "ch3-attendant_honest_end": {
+   "file": "ch3-attendant_honest_end.json",
+   "node": "chapter-03:attendant_honest_end"
+  },
+  "ch3-door_dash_fail": {
+   "file": "ch3-door_dash_fail.json",
+   "node": "chapter-03:door_dash_fail"
+  },
+  "ch3-door_reverse_end": {
+   "file": "ch3-door_reverse_end.json",
+   "node": "chapter-03:door_reverse_end"
+  },
+  "ch4-bridal-door": {
+   "file": "ch4-bridal-door.json",
+   "node": "chapter-04:hotel_bridal_room"
+  },
+  "ch4-bixby": {
+   "file": "ch4-bixby.json",
+   "node": "chapter-04:hotel_wheel_buyer_lead"
+  },
+  "ch4-lot61": {
+   "file": "ch4-lot61.json",
+   "node": "chapter-04:hotel_ring_inspect_inscription"
+  },
+  "ch4-restroom-burst": {
+   "file": "ch4-restroom-burst.json",
+   "node": "chapter-04:hotel_restroom_entry"
+  },
+  "ch4-fatal-stall": {
+   "file": "ch4-fatal-stall.json",
+   "node": "chapter-04:hotel_stall_lot_claimed"
+  },
+  "ch4-fatal-boiler": {
+   "file": "ch4-fatal-boiler.json",
+   "node": "chapter-04:hotel_boiler_pressure_intro"
+  },
+  "ch4-fatal-lot61": {
+   "file": "ch4-fatal-lot61.json",
+   "node": "chapter-04:hotel_lot61_pod_auction"
+  },
+  "ch4-fatal-gown": {
+   "file": "ch4-fatal-gown.json",
+   "node": "chapter-04:hotel_bridal_gown_try"
+  },
+  "ch4-auctioneer-arrival": {
+   "file": "ch4-auctioneer-arrival.json",
+   "node": "chapter-04:entry_backstage_exit"
+  },
+  "ch4-stall-crane": {
+   "file": "ch4-stall-crane.json",
+   "node": "chapter-04:hotel_isolator_restrooms"
+  },
+  "ch4-valve-flood": {
+   "file": "ch4-valve-flood.json",
+   "node": "chapter-04:hotel_restroom_plumber"
+  },
+  "ch4-wheel-return": {
+   "file": "ch4-wheel-return.json",
+   "node": "chapter-04:hotel_bixby_emergency"
+  },
+  "ch4-key-cabinet": {
+   "file": "ch4-key-cabinet.json",
+   "node": "chapter-04:hotel_restroom_plumber"
+  },
+  "ch4-staff-boxes": {
+   "file": "ch4-staff-boxes.json",
+   "node": "chapter-04:hotel_staff_lavatory_storage"
+  },
+  "ch4-staff-permit": {
+   "file": "ch4-staff-permit.json",
+   "node": "chapter-04:hotel_staff_lavatory_move_boxes"
+  },
+  "ch4-corridor-walk": {
+   "file": "ch4-corridor-walk.json",
+   "node": "chapter-04:hotel_stall_lot_claimed"
+  },
+  "ch4-loading-dock": {
+   "file": "ch4-loading-dock.json",
+   "node": "chapter-04:entry_presenter_help_end"
+  },
+  "ch4-ballroom": {
+   "file": "ch4-ballroom.json",
+   "node": "chapter-04:entry_door_reverse_end"
+  },
+  "ch4-upper-salvage": {
+   "file": "ch4-upper-salvage.json",
+   "node": "chapter-04:hotel_stall_crane_success"
+  },
+  "ch4-porter-chair": {
+   "file": "ch4-porter-chair.json",
+   "node": "chapter-04:hotel_stall_public_corridor_walk"
+  },
+  "ch4-boiler-relieved": {
+   "file": "ch4-boiler-relieved.json",
+   "node": "chapter-04:hotel_boiler_pressure_intro"
+  },
+  "ch4-lot61-escaped": {
+   "file": "ch4-lot61-escaped.json",
+   "node": "chapter-04:hotel_lot61_pod_auction"
+  },
+  "ch4-boiler-hold": {
+   "file": "ch4-boiler-hold.json",
+   "node": "chapter-04:hotel_boiler_pressure_intro"
+  },
+  "ch4-boiler-access": {
+   "file": "ch4-boiler-access.json",
+   "node": "chapter-04:hotel_boiler_pressure_intro"
+  },
+  "ch4-bridal-corridor": {
+   "file": "ch4-bridal-corridor.json",
+   "node": "chapter-04:hotel_bridal_room"
+  },
+  "ch4-freight-lift": {
+   "file": "ch4-freight-lift.json",
+   "node": "chapter-04:hotel_service_foreman"
+  }
+ }
+}

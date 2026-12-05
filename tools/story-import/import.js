@@ -114,6 +114,14 @@ function drawable() {
   return { locked: withFallback(lockedMap), text: withFallback(Object.fromEntries(textChars.map((ch) => [ch, true]))) };
 }
 
+// Chapter 5's further walk entries (docs/109): the storyboard's acceptance profiles, when the build has Chapter 5.
+function ch05Entries(story) {
+  if (!story.chapters['chapter-05']) return [];
+  const acc = JSON.parse(fs.readFileSync(path.join(__dirname, 'ch05-acceptance-profiles.json'), 'utf8'));
+  return acc.profiles.map((p) => ({ name: p.name, chapter: 'chapter-05', match: { flag: 'ch4_exit_route', value: p.flags.ch4_exit_route },
+    flags: p.flags, inventory: p.inv, items: p.marks || {} }));
+}
+
 // The whole build, in memory: { ok, text, report }.
 function build(opts) {
   const o = Object.assign({ from: DEFAULT_FROM, mode: 'preview' }, opts || {});
@@ -148,7 +156,11 @@ function build(opts) {
   const faces = Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/layout-lab/data/fonts.json'))));
   const charset = drawable();
   if (!c.errors.length) {
-    const v = Rules.validateStory(story, charset, { routeMarks: true, liveKeys: true, chapterSplit: true });
+    // Chapter 5 (docs/109): Prologue-Chapter 4 are walked exactly as before (Chapter 5's reads do not reach back past the
+    // barrier), and Chapter 5 is walked exhaustively from every genuine state that walk carries into it plus the
+    // storyboard's eight owner-approved Chapter 5 acceptance profiles (ch05-acceptance-profiles.json, a byte copy of the
+    // public tools/storyboard/qa-fixtures/ch5-acceptance.json), each laid over a genuine entry of its Chapter 4 exit.
+    const v = Rules.validateStory(story, charset, { routeMarks: true, liveKeys: true, chapterSplit: true, liveBarrier: ['chapter-05'], barrierEntries: ch05Entries(story) });
     // The schema requires every variant list to end with an unconditional fallback. When the
     // conditions above it already cover every reachable case, that fallback can never show: report
     // it, but do not block on it (every other never-shown variant is still an error).

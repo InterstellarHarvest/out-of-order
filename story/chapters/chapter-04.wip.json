@@ -3082,10 +3082,10 @@
       ],
       "choices": [
         {
-          "id": "restart_after_service_park_exit",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "continue_to_chapter_05_hotel_service_park_exit",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "chapter": "chapter-05"
         }
       ]
     },
@@ -4123,10 +4123,10 @@
       "text": "You leave the bridal corridor and cross the hotel lobby without stopping for another argument. Outside, a small public park lies across the courtyard. Trees, grass, and promising shrubs. You head toward it.\n\nEND CHAPTER 4.",
       "choices": [
         {
-          "id": "restart_after_bridal_corridor_park_exit",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "continue_to_chapter_05_hotel_bridal_corridor_park_exit",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "chapter": "chapter-05"
         }
       ],
       "effects": {
@@ -4633,10 +4633,10 @@
       ],
       "choices": [
         {
-          "id": "restart_after_bridal_lavatory_park_exit",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "continue_to_chapter_05_hotel_bridal_lavatory_park_exit",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "chapter": "chapter-05"
         }
       ]
     },

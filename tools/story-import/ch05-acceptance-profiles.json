@@ -1,0 +1,1386 @@
+{
+ "about": "Acceptance baseline from docs/chapter-05/WHOLE_NARRATIVE_COVERAGE_AND_EXIT_AUDIT_69.md (tables: nonfatal entries, fatal register, hidden-d6 register, inventory closure) and handoff 70. Check ids map each audited family to its authored check(s); a second id is the explicit +1 commitment variant of the same family, never a second roll.",
+ "exits": [
+  "service_pedestrian_gate",
+  "dispatch_gate",
+  "canal_towpath",
+  "service_road"
+ ],
+ "deaths": [
+  {
+   "title": "DON’T WHIZ ON THE ELECTRIC FENCE!",
+   "certain": true
+  },
+  {
+   "title": "SQUEAKY CLEAN",
+   "certain": true
+  },
+  {
+   "title": "READ ONLY",
+   "certain": false
+  },
+  {
+   "title": "CLEAR THE DECK",
+   "certain": false
+  },
+  {
+   "title": "BYCATCH",
+   "certain": false
+  },
+  {
+   "title": "NOTHING TO HIDE",
+   "certain": true
+  },
+  {
+   "title": "CLOSED TO THE PUBLIC",
+   "certain": false
+  },
+  {
+   "title": "UNDER COVER",
+   "certain": false
+  },
+  {
+   "title": "PERIMETER COMPLETE",
+   "certain": false
+  },
+  {
+   "title": "PLEASE REMAIN DISPERSED",
+   "certain": false
+  },
+  {
+   "title": "PADDED FOR YOUR PROTECTION",
+   "certain": false
+  },
+  {
+   "title": "OFF TARGET",
+   "certain": false
+  }
+ ],
+ "families": [
+  {
+   "family": "Hat memory",
+   "need": 4,
+   "failDeath": null,
+   "authority": "55-56",
+   "variants": [
+    {
+     "id": "ch5_hat_memory",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Disconnect shrub cable",
+   "need": 4,
+   "failDeath": null,
+   "authority": "05-06",
+   "variants": [
+    {
+     "id": "ch5_shrub_cable",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Cross in commotion",
+   "need": 4,
+   "failDeath": null,
+   "authority": "08-09",
+   "variants": [
+    {
+     "id": "ch5_commotion_crossing",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Follow representative timing",
+   "need": 4,
+   "failDeath": null,
+   "authority": "45-46",
+   "variants": [
+    {
+     "id": "ch5_rep_timing",
+     "bonus": 0
+    },
+    {
+     "id": "ch5_rep_timing_clicker",
+     "bonus": 1
+    }
+   ]
+  },
+  {
+   "family": "Resist mechanical dog",
+   "need": 4,
+   "failDeath": null,
+   "authority": "16-18",
+   "variants": [
+    {
+     "id": "ch5_dog_resist",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Struggle out of Public Protector",
+   "need": 6,
+   "failDeath": "READ ONLY",
+   "authority": "20-23",
+   "variants": [
+    {
+     "id": "ch5_robot_struggle",
+     "bonus": 0
+    },
+    {
+     "id": "ch5_robot_struggle_stapler",
+     "bonus": 1
+    }
+   ]
+  },
+  {
+   "family": "Steer security boat",
+   "need": 4,
+   "failDeath": "CLEAR THE DECK",
+   "authority": "27-29",
+   "variants": [
+    {
+     "id": "ch5_lake_steer",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Swim clear of capture net",
+   "need": 5,
+   "failDeath": "BYCATCH",
+   "authority": "27-29",
+   "variants": [
+    {
+     "id": "ch5_lake_swim",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Time internal gate",
+   "need": 4,
+   "failDeath": "CLOSED TO THE PUBLIC",
+   "authority": "36-37",
+   "variants": [
+    {
+     "id": "ch5_gate_timing",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Climb internal gate",
+   "need": 5,
+   "failDeath": "CLOSED TO THE PUBLIC",
+   "authority": "36-37",
+   "variants": [
+    {
+     "id": "ch5_gate_climb",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Run folding boathouse aisle",
+   "need": 4,
+   "failDeath": null,
+   "authority": "39-40",
+   "variants": [
+    {
+     "id": "ch5_boathouse_aisle",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Follow yellow load-travel strip",
+   "need": 5,
+   "failDeath": "UNDER COVER",
+   "authority": "39-40",
+   "variants": [
+    {
+     "id": "ch5_boathouse_load_strip",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Reach captured-boat latch",
+   "need": 4,
+   "failDeath": null,
+   "authority": "40-41",
+   "variants": [
+    {
+     "id": "ch5_boathouse_cage_latch",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Property parcel intact",
+   "need": 3,
+   "failDeath": null,
+   "authority": "44-45, 53-54",
+   "variants": [
+    {
+     "id": "ch5_property_parcel",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Squeeze over spring-return fence section",
+   "need": 3,
+   "failDeath": "PERIMETER COMPLETE",
+   "authority": "51",
+   "variants": [
+    {
+     "id": "ch5_later_fence_release",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Climb rising fence",
+   "need": 3,
+   "failDeath": "PERIMETER COMPLETE",
+   "authority": "51",
+   "variants": [
+    {
+     "id": "ch5_later_fence_climb",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Climb expanding foam",
+   "need": 3,
+   "failDeath": "PLEASE REMAIN DISPERSED",
+   "authority": "51",
+   "variants": [
+    {
+     "id": "ch5_later_foam_climb",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Sprint backwards walkway",
+   "need": 4,
+   "failDeath": null,
+   "authority": "57-58",
+   "variants": [
+    {
+     "id": "ch5_walkway_sprint",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Cross intrusion-response lane",
+   "need": 4,
+   "failDeath": "PADDED FOR YOUR PROTECTION",
+   "authority": "59-60",
+   "variants": [
+    {
+     "id": "ch5_intrusion_lane",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Tip marker cart",
+   "need": 4,
+   "failDeath": null,
+   "authority": "63-64",
+   "variants": [
+    {
+     "id": "ch5_marker_tip",
+     "bonus": 0
+    }
+   ]
+  },
+  {
+   "family": "Evacuation launch",
+   "need": 4,
+   "failDeath": "OFF TARGET",
+   "authority": "67-68",
+   "variants": [
+    {
+     "id": "ch5_evacuation_launch",
+     "bonus": 0
+    },
+    {
+     "id": "ch5_evacuation_launch_passenger",
+     "bonus": 1
+    }
+   ]
+  }
+ ],
+ "launchFamily": "Evacuation launch",
+ "newItems": [
+  "park_maintenance_cloth",
+  "park_teaspoon",
+  "park_boathook",
+  "broken_property_bits",
+  "ch5_foam_release_cartridge"
+ ],
+ "ch5Gains": [
+  "park_maintenance_cloth",
+  "park_teaspoon",
+  "park_boathook",
+  "broken_property_bits",
+  "ch5_foam_release_cartridge"
+ ],
+ "parcelItems": [
+  "timing_clicker",
+  "desk_plant",
+  "red_stapler",
+  "rubber_band_ball"
+ ],
+ "consumable": [
+  "red_stapler",
+  "rubber_band_ball",
+  "property_claim_ticket",
+  "termination_notice",
+  "lot_53_dispute_ticket"
+ ],
+ "takeIfHeld": [],
+ "profiles": [
+  {
+   "name": "itemless",
+   "inv": [],
+   "flags": {
+    "ch4_exit_route": "service_loading_dock",
+    "property_record": "nothing_declared"
+   }
+  },
+  {
+   "name": "stored_all_full_kit",
+   "inv": [
+    "property_claim_ticket",
+    "termination_notice",
+    "lot_53_dispute_ticket",
+    "expo_examiner_badge",
+    "pavilion_temporary_staff_pass",
+    "acting_director_badge",
+    "family_portrait_photo",
+    "wc_key",
+    "wedding_ring_lot31"
+   ],
+   "marks": {
+    "termination_notice": [
+     "signed"
+    ]
+   },
+   "flags": {
+    "ch4_exit_route": "bridal_corridor_departure",
+    "property_record": "stored_all",
+    "spore_infected": true,
+    "ch4_bridal_registration_fee_pending": true
+   },
+   "deposited": [
+    "timing_clicker",
+    "desk_plant",
+    "red_stapler",
+    "rubber_band_ball"
+   ]
+  },
+  {
+   "name": "stored_three_kept_timing_clicker",
+   "inv": [
+    "property_claim_ticket",
+    "timing_clicker",
+    "termination_notice"
+   ],
+   "flags": {
+    "ch4_exit_route": "bridal_lavatory_departure",
+    "property_record": "stored_three",
+    "retained_item": "timing_clicker"
+   },
+   "deposited": [
+    "desk_plant",
+    "red_stapler",
+    "rubber_band_ball"
+   ]
+  },
+  {
+   "name": "stored_three_kept_desk_plant",
+   "inv": [
+    "property_claim_ticket",
+    "desk_plant",
+    "termination_notice"
+   ],
+   "flags": {
+    "ch4_exit_route": "bridal_lavatory_departure",
+    "property_record": "stored_three",
+    "retained_item": "desk_plant"
+   },
+   "deposited": [
+    "timing_clicker",
+    "red_stapler",
+    "rubber_band_ball"
+   ]
+  },
+  {
+   "name": "stored_three_kept_red_stapler",
+   "inv": [
+    "property_claim_ticket",
+    "red_stapler",
+    "termination_notice"
+   ],
+   "flags": {
+    "ch4_exit_route": "bridal_lavatory_departure",
+    "property_record": "stored_three",
+    "retained_item": "red_stapler"
+   },
+   "deposited": [
+    "timing_clicker",
+    "desk_plant",
+    "rubber_band_ball"
+   ]
+  },
+  {
+   "name": "stored_three_kept_rubber_band_ball",
+   "inv": [
+    "property_claim_ticket",
+    "rubber_band_ball",
+    "termination_notice"
+   ],
+   "flags": {
+    "ch4_exit_route": "bridal_lavatory_departure",
+    "property_record": "stored_three",
+    "retained_item": "rubber_band_ball"
+   },
+   "deposited": [
+    "timing_clicker",
+    "desk_plant",
+    "red_stapler"
+   ]
+  },
+  {
+   "name": "stored_three_stapler_consumed_earlier",
+   "inv": [
+    "property_claim_ticket",
+    "lot_53_dispute_ticket"
+   ],
+   "flags": {
+    "ch4_exit_route": "service_loading_dock",
+    "property_record": "stored_three",
+    "retained_item": "red_stapler"
+   },
+   "deposited": [
+    "timing_clicker",
+    "desk_plant",
+    "rubber_band_ball"
+   ],
+   "priorGone": [
+    "red_stapler"
+   ]
+  },
+  {
+   "name": "donated_notice_only",
+   "inv": [
+    "termination_notice"
+   ],
+   "marks": {
+    "termination_notice": [
+     "under_review"
+    ]
+   },
+   "flags": {
+    "ch4_exit_route": "service_loading_dock",
+    "property_record": "voluntary_donation",
+    "thorn_infected": true
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "name": "itemless safe route: distraction, keeper directions, skip station, depot service gate",
+   "profile": "itemless",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_way_out",
+    "continue",
+    "continue",
+    "walk_past",
+    "continue",
+    "follow_later_supply",
+    "continue",
+    "leave_cartridge",
+    "service_lane"
+   ],
+   "expect": {
+    "node": "service_gate_exit",
+    "flags": {
+     "ch5_exit_route": "service_pedestrian_gate",
+     "ch5_crossing_method": "representative_distraction"
+    },
+    "noChecks": true,
+    "invCount": 0
+   }
+  },
+  {
+   "name": "itemless post-depot: chute, open gap, statue, garden crossing, maintenance walk, explicit departure",
+   "profile": "itemless",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_way_out",
+    "continue",
+    "continue",
+    "walk_past",
+    "continue",
+    "follow_later_supply",
+    "continue",
+    "leave_cartridge",
+    "continue_grounds",
+    "continue",
+    "ride_chute",
+    "continue",
+    "open_service_gap",
+    "continue",
+    "continue",
+    "lead_around_statue",
+    "continue",
+    "continue",
+    "cross_lawn",
+    "continue",
+    "maintenance_path",
+    "continue",
+    "leave_by_service_walk"
+   ],
+   "expect": {
+    "node": "ch5_grounds_service_road",
+    "flags": {
+     "ch5_exit_route": "service_road",
+     "ch5_exit_approach": "walked"
+    },
+    "noChecks": true,
+    "checksAbsent": [
+     "ch5_evacuation_launch",
+     "ch5_evacuation_launch_passenger"
+    ]
+   }
+  },
+  {
+   "name": "stored_all intact parcel: four originals returned, ticket consumed, >6 held items kept",
+   "profile": "stored_all_full_kit",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_way_out",
+    "continue",
+    "continue",
+    [
+     "redeem_claim",
+     true
+    ],
+    "collect_belongings"
+   ],
+   "expect": {
+    "flags": {
+     "ch5_parcel_result": "intact",
+     "ch5_parcel_collected": true,
+     "ch5_property_claim_resolved": true
+    },
+    "has": [
+     "timing_clicker",
+     "desk_plant",
+     "red_stapler",
+     "rubber_band_ball",
+     "termination_notice",
+     "lot_53_dispute_ticket",
+     "expo_examiner_badge",
+     "pavilion_temporary_staff_pass",
+     "acting_director_badge",
+     "family_portrait_photo",
+     "wc_key",
+     "wedding_ring_lot31"
+    ],
+    "lacks": [
+     "property_claim_ticket",
+     "broken_property_bits"
+    ],
+    "invCount": 12,
+    "closed": [
+     [
+      "ch5_property_station",
+      "redeem_claim"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "stored_all damaged parcel: one broken-bits item only, existing belongings intact",
+   "profile": "stored_all_full_kit",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_way_out",
+    "continue",
+    "continue",
+    [
+     "redeem_claim",
+     false
+    ],
+    "take_broken_bits"
+   ],
+   "expect": {
+    "flags": {
+     "ch5_parcel_result": "broken",
+     "ch5_parcel_collected": true
+    },
+    "has": [
+     "broken_property_bits",
+     "termination_notice",
+     "wedding_ring_lot31"
+    ],
+    "lacks": [
+     "timing_clicker",
+     "desk_plant",
+     "red_stapler",
+     "rubber_band_ball",
+     "property_claim_ticket"
+    ],
+    "invCount": 9,
+    "closed": [
+     [
+      "ch5_property_station",
+      "redeem_claim"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "stored_three intact, retained timing_clicker: deposited three returned, retained item not duplicated",
+   "profile": "stored_three_kept_timing_clicker",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_way_out",
+    "continue",
+    "continue",
+    [
+     "redeem_claim",
+     true
+    ],
+    "collect_belongings"
+   ],
+   "expect": {
+    "has": [
+     "timing_clicker",
+     "desk_plant",
+     "red_stapler",
+     "rubber_band_ball",
+     "termination_notice"
+    ],
+    "lacks": [
+     "property_claim_ticket"
+    ],
+    "invCount": 5
+   }
+  },
+  {
+   "name": "stored_three intact, retained desk_plant: deposited three returned, retained item not duplicated",
+   "profile": "stored_three_kept_desk_plant",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_way_out",
+    "continue",
+    "continue",
+    [
+     "redeem_claim",
+     true
+    ],
+    "collect_belongings"
+   ],
+   "expect": {
+    "has": [
+     "timing_clicker",
+     "desk_plant",
+     "red_stapler",
+     "rubber_band_ball",
+     "termination_notice"
+    ],
+    "lacks": [
+     "property_claim_ticket"
+    ],
+    "invCount": 5
+   }
+  },
+  {
+   "name": "stored_three intact, retained red_stapler: deposited three returned, retained item not duplicated",
+   "profile": "stored_three_kept_red_stapler",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_way_out",
+    "continue",
+    "continue",
+    [
+     "redeem_claim",
+     true
+    ],
+    "collect_belongings"
+   ],
+   "expect": {
+    "has": [
+     "timing_clicker",
+     "desk_plant",
+     "red_stapler",
+     "rubber_band_ball",
+     "termination_notice"
+    ],
+    "lacks": [
+     "property_claim_ticket"
+    ],
+    "invCount": 5
+   }
+  },
+  {
+   "name": "stored_three intact, retained rubber_band_ball: deposited three returned, retained item not duplicated",
+   "profile": "stored_three_kept_rubber_band_ball",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_way_out",
+    "continue",
+    "continue",
+    [
+     "redeem_claim",
+     true
+    ],
+    "collect_belongings"
+   ],
+   "expect": {
+    "has": [
+     "timing_clicker",
+     "desk_plant",
+     "red_stapler",
+     "rubber_band_ball",
+     "termination_notice"
+    ],
+    "lacks": [
+     "property_claim_ticket"
+    ],
+    "invCount": 5
+   }
+  },
+  {
+   "name": "stored_three, retained stapler consumed in an earlier chapter: never reappears",
+   "profile": "stored_three_stapler_consumed_earlier",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_way_out",
+    "continue",
+    "continue",
+    [
+     "redeem_claim",
+     true
+    ],
+    "collect_belongings"
+   ],
+   "expect": {
+    "has": [
+     "timing_clicker",
+     "desk_plant",
+     "rubber_band_ball",
+     "lot_53_dispute_ticket"
+    ],
+    "lacks": [
+     "red_stapler",
+     "property_claim_ticket"
+    ],
+    "invCount": 4
+   }
+  },
+  {
+   "name": "donation record: no redemption possible, walking past is the only way on",
+   "profile": "donated_notice_only",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_way_out",
+    "continue",
+    "continue"
+   ],
+   "expect": {
+    "node": "ch5_property_station",
+    "closed": [
+     [
+      "ch5_property_station",
+      "redeem_claim"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "fed claim ticket: destroyed for good, never redeemable (screen copy is not a ticket)",
+   "profile": "stored_all_full_kit",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_hatch",
+    "continue",
+    "behind_stands_path",
+    "ask_toilets",
+    "accept_carry",
+    "continue",
+    "follow_lake_path",
+    "walk_around",
+    "continue",
+    "examine_bin",
+    "feed_property_claim_ticket",
+    "leave_bin_after_feed",
+    [
+     "step_through",
+     true
+    ],
+    "continue"
+   ],
+   "expect": {
+    "node": "ch5_property_station",
+    "flags": {
+     "ch5_paper_fed_property_claim_ticket": true
+    },
+    "lacks": [
+     "property_claim_ticket"
+    ],
+    "closed": [
+     [
+      "ch5_property_station",
+      "redeem_claim"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "teaspoon: explicit pickup opens the gate cover, no gate roll, spoon retained",
+   "profile": "itemless",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_hatch",
+    "continue",
+    "behind_stands_path",
+    "ask_toilets",
+    "accept_carry",
+    "continue",
+    "follow_lake_path",
+    "walk_around",
+    "continue",
+    "examine_bin",
+    "take_teaspoon",
+    "continue",
+    "examine_post",
+    "use_teaspoon_cover",
+    "engage_bypass",
+    "continue"
+   ],
+   "expect": {
+    "node": "ch5_property_station",
+    "has": [
+     "park_teaspoon"
+    ],
+    "checksAbsent": [
+     "ch5_gate_timing",
+     "ch5_gate_climb"
+    ],
+    "noChecks": true,
+    "flags": {
+     "ch5_station_via": "internal_gate"
+    }
+   }
+  },
+  {
+   "name": "robot stapler variant: one roll, +1, stapler consumed once",
+   "profile": "stored_three_kept_red_stapler",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_hatch",
+    "continue",
+    "behind_stands_path",
+    "ask_toilets",
+    [
+     "jam_stapler",
+     true
+    ]
+   ],
+   "expect": {
+    "node": "ch5_robot_escape",
+    "lacks": [
+     "red_stapler"
+    ],
+    "checksAbsent": [
+     "ch5_robot_struggle"
+    ]
+   }
+  },
+  {
+   "name": "dog ball diversion: guaranteed, ball gone permanently",
+   "profile": "stored_three_kept_rubber_band_ball",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_hatch",
+    "continue",
+    "demonstration_yard",
+    "continue",
+    "use_ball"
+   ],
+   "expect": {
+    "node": "ch5_yard_ball_entry",
+    "lacks": [
+     "rubber_band_ball"
+    ],
+    "noChecks": true
+   }
+  },
+  {
+   "name": "cloth: explicit keeper taking, placed on the boat camera, explicitly recovered once",
+   "profile": "itemless",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "take_cloth",
+    "continue",
+    "service_keeper_again",
+    "ask_hatch",
+    "continue",
+    "behind_stands_path",
+    "ask_toilets",
+    "accept_carry",
+    "continue",
+    "follow_lake_path",
+    "take_boat",
+    "continue",
+    "cover_camera",
+    "recover_cloth"
+   ],
+   "expect": {
+    "node": "ch5_lake_cloth_dock",
+    "has": [
+     "park_maintenance_cloth"
+    ],
+    "invCount": 1,
+    "noChecks": true
+   }
+  },
+  {
+   "name": "keeper directions alone grant no cloth",
+   "profile": "itemless",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_way_out",
+    "continue",
+    "continue"
+   ],
+   "expect": {
+    "lacks": [
+     "park_maintenance_cloth"
+    ]
+   }
+  },
+  {
+   "name": "cartridge: taken once at the depot, spent on the lower hatch",
+   "profile": "itemless",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_way_out",
+    "continue",
+    "continue",
+    "walk_past",
+    "continue",
+    "follow_later_supply",
+    "continue",
+    "take_cartridge",
+    "continue",
+    "continue_grounds",
+    "continue",
+    "ride_chute",
+    "continue",
+    "dissolve_hatch_seal"
+   ],
+   "expect": {
+    "node": "ch5_grounds_hatch_release",
+    "lacks": [
+     "ch5_foam_release_cartridge"
+    ],
+    "invCount": 0
+   }
+  },
+  {
+   "name": "cartridge: safe open gap never spends it; carried to the walked service-road ending",
+   "profile": "itemless",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_way_out",
+    "continue",
+    "continue",
+    "walk_past",
+    "continue",
+    "follow_later_supply",
+    "continue",
+    "take_cartridge",
+    "continue",
+    "continue_grounds",
+    "continue",
+    "ride_chute",
+    "continue",
+    "open_service_gap",
+    "continue",
+    "continue",
+    "lead_around_statue",
+    "continue",
+    "continue",
+    "cross_lawn",
+    "continue",
+    "maintenance_path",
+    "continue",
+    "leave_by_service_walk"
+   ],
+   "expect": {
+    "node": "ch5_grounds_service_road",
+    "has": [
+     "ch5_foam_release_cartridge"
+    ],
+    "flags": {
+     "ch5_exit_approach": "walked"
+    }
+   }
+  },
+  {
+   "name": "no boathook without the explicit cabinet pickup",
+   "profile": "itemless",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_way_out",
+    "continue",
+    "continue",
+    "walk_past",
+    "continue",
+    "follow_later_supply",
+    "continue",
+    "leave_cartridge",
+    "continue_grounds",
+    "continue"
+   ],
+   "expect": {
+    "node": "ch5_grounds_walkway_belt",
+    "closed": [
+     [
+      "ch5_grounds_walkway_belt",
+      "boathook_loop"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "direct launch success: service road with launched provenance",
+   "profile": "itemless",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_way_out",
+    "continue",
+    "continue",
+    "walk_past",
+    "continue",
+    "follow_later_supply",
+    "continue",
+    "leave_cartridge",
+    "continue_grounds",
+    "continue",
+    "ride_chute",
+    "continue",
+    "open_service_gap",
+    "continue",
+    "continue",
+    "lead_around_statue",
+    "continue",
+    "continue",
+    "cross_lawn",
+    "continue",
+    [
+     "launch_direct",
+     true
+    ],
+    "continue"
+   ],
+   "expect": {
+    "node": "ch5_grounds_service_road",
+    "flags": {
+     "ch5_exit_route": "service_road",
+     "ch5_exit_approach": "launched"
+    }
+   }
+  },
+  {
+   "name": "PASSENGER adjustment: single +1 launch roll; base card can no longer be taken",
+   "profile": "itemless",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_way_out",
+    "continue",
+    "continue",
+    "walk_past",
+    "continue",
+    "follow_later_supply",
+    "continue",
+    "leave_cartridge",
+    "continue_grounds",
+    "continue",
+    "ride_chute",
+    "continue",
+    "open_service_gap",
+    "continue",
+    "continue",
+    "lead_around_statue",
+    "continue",
+    "continue",
+    "cross_lawn",
+    "continue",
+    "examine_adjuster",
+    [
+     "launch_passenger",
+     false
+    ]
+   ],
+   "expect": {
+    "node": "ch5_grounds_fatal_off_target",
+    "checksAbsent": [
+     "ch5_evacuation_launch"
+    ]
+   }
+  },
+  {
+   "name": "no eligible paper: the fold-a-hat card is visibly locked, empty hand and retreat remain",
+   "profile": "itemless",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "follow_old_man"
+   ],
+   "expect": {
+    "node": "ch5_pav_hat_gesture",
+    "closed": [
+     [
+      "ch5_pav_hat_gesture",
+      "fold_hat"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "teaspoon first, then FEED still available at the bin (review 35)",
+   "profile": "donated_notice_only",
+   "script": [
+    "approach_shrubs",
+    "follow_wire",
+    "continue",
+    "ask_route",
+    "distract",
+    "continue",
+    "service_entrance",
+    "continue",
+    "cross_plank",
+    "ask_hatch",
+    "continue",
+    "behind_stands_path",
+    "ask_toilets",
+    "accept_carry",
+    "continue",
+    "follow_lake_path",
+    "walk_around",
+    "continue",
+    "examine_bin",
+    "take_teaspoon",
+    "feed_termination_notice"
+   ],
+   "expect": {
+    "node": "ch5_bin_feed",
+    "has": [
+     "park_teaspoon"
+    ],
+    "lacks": [
+     "termination_notice"
+    ],
+    "flags": {
+     "ch5_paper_fed_termination_notice": true
+    }
+   }
+  }
+ ],
+ "placedAndRecovered": [
+  {
+   "item": "park_maintenance_cloth",
+   "placedAt": "ch5_lake_boat_countermeasures cover_camera",
+   "recoveredAt": "ch5_lake_cloth_crossing recover_cloth",
+   "authority": "reviews 27-28; audit 69 (lake camera cover, explicitly recovered at dock)"
+  }
+ ]
+}
