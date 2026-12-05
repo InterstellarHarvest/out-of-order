@@ -29,6 +29,12 @@
       "title": "Chapter 4 — Something Old, Something Sold",
       "file": "chapters/chapter-04.wip.json",
       "status": "draft"
+    },
+    {
+      "id": "chapter-05",
+      "title": "Chapter 5 — Park Security (provisional title)",
+      "file": "chapters/chapter-05.draft.json",
+      "status": "draft"
     }
   ],
   "items": "items.draft.json",

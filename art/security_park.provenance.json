@@ -1,0 +1,1935 @@
+{
+  "schema": "cyoa-art-provenance-v1",
+  "handoff": "Out of Order Chapter 5 gameplay integration (Nate, 2026-12-04; game docs/109). The approved Chapter 5 release: public CYOA-storyboard PR #84 (merge 0f9fe0e), B27/B30 selection, B31 boathouse timing, B32 final visual audit; 83 art records, 66 distinct PNGs, 17 intentional scene aliases. Registered selections read at storyboard 2f1627aa82b7650b685b9c94625e467e78fe48b7 (the integration branch integration/ch05-gameplay-20261204, docs/155).",
+  "binding": "PENDING INTEGRATION (docs/104 section 3; game docs/107, docs/109): every record stays approved (or reused) with assetPath null on the storyboard; story/runtime-settings.json pendingArtBindings lists this file, and the importer binds each record to its own suggestedFilename only while the first SHA-256 its canonical notes name equals sha256. Death screens bind the same way through tools/story-sync/sync.js. Each of the 17 reused scene records has its own suggestedFilename, so it is installed at its own path with exactly its anchor's bytes (reuse names the anchor).",
+  "sourceRepo": "InterstellarHarvest/CYOA-storyboard",
+  "copied": "byte-for-byte from the git blob of each registered selection (git show <revision>:<registered path>); no decode, re-encode, resize, sharpening or metadata change. Each equals the canonical artwork-preview sha256, the first SHA-256 in its approval notes, and the git blob at its immutable review source commit.",
+  "images": [
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:security_park/bycatch",
+      "path": "art/deaths/bycatch.png",
+      "sha256": "d25eb9c99fa08b70125181d1f654b15ed2b9a1e0132254a929fdd65663257ec5",
+      "gitBlob": "f6da83206380eb5c9419034bed264b0a8f95b5a4",
+      "bytes": 43990,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b25-six-missing-fatalities-review-20261129",
+        "commit": "58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35",
+        "path": "docs/chapter-05/art-review/B25/bycatch_vignette_design_v04_314x206.png",
+        "gitBlob": "f6da83206380eb5c9419034bed264b0a8f95b5a4"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/deathScreens/security_park/bycatch.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:security_park/clear_the_deck",
+      "path": "art/deaths/clear_the_deck.png",
+      "sha256": "3e799453cb90ec6396c236cd3e1d20681bc81ec4422549ffdf839104b28d604e",
+      "gitBlob": "799396dd0e7497d7c87aac0fba60b7291ca2941d",
+      "bytes": 49496,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b25-six-missing-fatalities-review-20261129",
+        "commit": "58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35",
+        "path": "docs/chapter-05/art-review/B25/clear_the_deck_vignette_design_v04_314x206.png",
+        "gitBlob": "799396dd0e7497d7c87aac0fba60b7291ca2941d"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/deathScreens/security_park/clear_the_deck.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:security_park/closed_to_the_public",
+      "path": "art/deaths/closed_to_the_public.png",
+      "sha256": "30dbe134ee59492ac409f36c3b7bada750d1929661413b20336c33d45bb10e66",
+      "gitBlob": "4812b2385d1960a26511ced1baa54b414f0bb93c",
+      "bytes": 43325,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b09-return-and-gate-death-review-20261129",
+        "commit": "30a99cf7c6f2148174de2b94a768d023d5c5d1ac",
+        "path": "docs/chapter-05/art-review/B09/closed_to_public_vignette_design_v02_314x206.png",
+        "gitBlob": "4812b2385d1960a26511ced1baa54b414f0bb93c"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/deathScreens/security_park/closed_to_the_public.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:security_park/dont_whiz",
+      "path": "art/deaths/dont_whiz.png",
+      "sha256": "524c82ebe97e9400481c1243fd710aa9d2d05242ba14220953d97f15da10f60e",
+      "gitBlob": "acbb212bcc2185ad5060b56a32ea3ca0de1d18c9",
+      "bytes": 103415,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b00-approved-fatality-review-20261128",
+        "commit": "965d06f020dc406a6f506b9b02587bc60c49ada9",
+        "path": "docs/chapter-05/art-review/B00/dont_whiz_approved_314x206_RGB.png",
+        "gitBlob": "acbb212bcc2185ad5060b56a32ea3ca0de1d18c9"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/deathScreens/security_park/dont_whiz.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:security_park/nothing_to_hide",
+      "path": "art/deaths/nothing_to_hide.png",
+      "sha256": "9e9b7a2093d0dedfac1515ef38d8ea03df795a78f517ab3facae0592ac2bf57a",
+      "gitBlob": "d213088311b2f539c7847a0181b0170db0332a85",
+      "bytes": 25950,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b08-bin-gate-review-20261129",
+        "commit": "05eecfaf58ccd3b3a515fea5829792866d609924",
+        "path": "docs/chapter-05/art-review/B08/nothing_to_hide_vignette_design_v03_314x206.png",
+        "gitBlob": "d213088311b2f539c7847a0181b0170db0332a85"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/deathScreens/security_park/nothing_to_hide.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:security_park/off_target",
+      "path": "art/deaths/off_target.png",
+      "sha256": "7c175ec2a737aa13f7955fe386e24bafbe710a2906c93405f4ccbe681e2ca307",
+      "gitBlob": "f34c9e8b49c0919c2d737b804c179fcd3d563595",
+      "bytes": 33102,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b23-off-target-fatality-review-20261129",
+        "commit": "2a82fef43b0cb3eab2f36d85e8912a118fb3bd7e",
+        "path": "docs/chapter-05/art-review/B23/off_target_vignette_design_v01_314x206.png",
+        "gitBlob": "f34c9e8b49c0919c2d737b804c179fcd3d563595"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/deathScreens/security_park/off_target.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:security_park/padded_for_your_protection",
+      "path": "art/deaths/padded_for_your_protection.png",
+      "sha256": "fa75547d398d32bae8a66b7a930eee12f6c5b7a5a89805ea82b2f38facb658c8",
+      "gitBlob": "fd4dc18cd6a51ed357a170ffe3076f1b4877e1f9",
+      "bytes": 53065,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b25-six-missing-fatalities-review-20261129",
+        "commit": "58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35",
+        "path": "docs/chapter-05/art-review/B25/padded_for_your_protection_vignette_design_v01_314x206.png",
+        "gitBlob": "fd4dc18cd6a51ed357a170ffe3076f1b4877e1f9"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/deathScreens/security_park/padded_for_your_protection.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:security_park/perimeter_complete",
+      "path": "art/deaths/perimeter_complete.png",
+      "sha256": "52457110642418bc59a0e2bf64be80c25bc5e6724e82252c625745dfe684182d",
+      "gitBlob": "3961fa9b29b55fb2d891ec41a4bf925042174952",
+      "bytes": 36796,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b11-fence-foam-fatalities-review-20261129",
+        "commit": "4d35e567d84e32a2c9e9de79e158f393dcedfafd",
+        "path": "docs/chapter-05/art-review/B11/perimeter_complete_design_v03_314x206.png",
+        "gitBlob": "3961fa9b29b55fb2d891ec41a4bf925042174952"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/deathScreens/security_park/perimeter_complete.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:security_park/please_remain_dispersed",
+      "path": "art/deaths/please_remain_dispersed.png",
+      "sha256": "d999a55afa2c1a7400912616f2e5cf24e5cba141670142408aeea099bf4f0f29",
+      "gitBlob": "b73bdf871adde8b1a69076d8c7b233bdf18c4a12",
+      "bytes": 55938,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b11-fence-foam-fatalities-review-20261129",
+        "commit": "4d35e567d84e32a2c9e9de79e158f393dcedfafd",
+        "path": "docs/chapter-05/art-review/B11/please_remain_dispersed_design_v01_314x206.png",
+        "gitBlob": "b73bdf871adde8b1a69076d8c7b233bdf18c4a12"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/deathScreens/security_park/please_remain_dispersed.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:security_park/read_only",
+      "path": "art/deaths/read_only.png",
+      "sha256": "a42d48894ae9e51976e7269653da46d87d6b65628b1140901db08659f074b48c",
+      "gitBlob": "ba46b3601b15bb1bc49920f51b653e27084bdb66",
+      "bytes": 50109,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b25-six-missing-fatalities-review-20261129",
+        "commit": "58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35",
+        "path": "docs/chapter-05/art-review/B25/read_only_vignette_design_v01_314x206.png",
+        "gitBlob": "ba46b3601b15bb1bc49920f51b653e27084bdb66"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/deathScreens/security_park/read_only.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:security_park/squeaky_clean",
+      "path": "art/deaths/squeaky_clean.png",
+      "sha256": "b2403479cb2d3a273fecc37f75b3f4d745238d537aaf1cdaccd15057c7cb94e9",
+      "gitBlob": "c5be114d2cf5337a2e9511faf60008b5cb1a887d",
+      "bytes": 38007,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b25-six-missing-fatalities-review-20261129",
+        "commit": "58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35",
+        "path": "docs/chapter-05/art-review/B25/squeaky_clean_vignette_design_v01_314x206.png",
+        "gitBlob": "c5be114d2cf5337a2e9511faf60008b5cb1a887d"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/deathScreens/security_park/squeaky_clean.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:security_park/under_cover",
+      "path": "art/deaths/under_cover.png",
+      "sha256": "c439891aa9eece606d10763b4e5eae5089bc0f731e9d7c363c848170d4322088",
+      "gitBlob": "9913bb9a4945f9a30fa226c46df57efc51dcf034",
+      "bytes": 32426,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b25-six-missing-fatalities-review-20261129",
+        "commit": "58b9bd6c07e8593cbcd1e883bdf797fb7c71cb35",
+        "path": "docs/chapter-05/art-review/B25/under_cover_vignette_design_v01_314x206.png",
+        "gitBlob": "9913bb9a4945f9a30fa226c46df57efc51dcf034"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/deathScreens/security_park/under_cover.png"
+      }
+    },
+    {
+      "kind": "item-inspect",
+      "key": "items:broken_property_bits#inspect",
+      "path": "art/items/security_park/broken_property_bits_inspect.png",
+      "sha256": "a0d39395d0cdb97c4e1cb31387b758e5301b5cfe2b2fd308663e1578053ac418",
+      "gitBlob": "dfc79749400a1c6bef15b0c98c6d809aa20e6d77",
+      "bytes": 162991,
+      "width": 565,
+      "height": 451,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b24-inventory-items-review-20261129",
+        "commit": "9efaa7e51519c109f0357001e11f507b8f6492c9",
+        "path": "docs/chapter-05/art-review/B24/broken_property_bits_inspect_design_v01_565x451.png",
+        "gitBlob": "dfc79749400a1c6bef15b0c98c6d809aa20e6d77"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/items/broken_property_bits/inspect.png"
+      }
+    },
+    {
+      "kind": "item-slot",
+      "key": "items:broken_property_bits#slot",
+      "path": "art/items/security_park/broken_property_bits_slot.png",
+      "sha256": "21fcac935f677de0936777d2ef4d66dd70d3b32ab2fb349b83255f6e7714e557",
+      "gitBlob": "5fb06baf0b4246e50face8a9f656c69db2e040e8",
+      "bytes": 4718,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b24-inventory-items-review-20261129",
+        "commit": "9efaa7e51519c109f0357001e11f507b8f6492c9",
+        "path": "docs/chapter-05/art-review/B24/broken_property_bits_slot_design_v01_96x96.png",
+        "gitBlob": "5fb06baf0b4246e50face8a9f656c69db2e040e8"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/items/broken_property_bits/slot.png"
+      }
+    },
+    {
+      "kind": "item-inspect",
+      "key": "items:ch5_foam_release_cartridge#inspect",
+      "path": "art/items/security_park/ch5_foam_release_cartridge_inspect.png",
+      "sha256": "04a93f28ced339eb5f3d28500cbc51ea7dbf68cafc988884a6c4924d6d4f11fa",
+      "gitBlob": "9688d97603805ab4016028e37ce489c190725a32",
+      "bytes": 153213,
+      "width": 565,
+      "height": 451,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b24-inventory-items-review-20261129",
+        "commit": "9efaa7e51519c109f0357001e11f507b8f6492c9",
+        "path": "docs/chapter-05/art-review/B24/ch5_foam_release_cartridge_inspect_design_v01_565x451.png",
+        "gitBlob": "9688d97603805ab4016028e37ce489c190725a32"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/items/ch5_foam_release_cartridge/inspect.png"
+      }
+    },
+    {
+      "kind": "item-slot",
+      "key": "items:ch5_foam_release_cartridge#slot",
+      "path": "art/items/security_park/ch5_foam_release_cartridge_slot.png",
+      "sha256": "94ad796e4f2a758cc4fddce8c170368726f4a6cd809aad6e0667b2310886975b",
+      "gitBlob": "9f145399f46fb18ea657eb24d7440765ac68c020",
+      "bytes": 3312,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b24-inventory-items-review-20261129",
+        "commit": "9efaa7e51519c109f0357001e11f507b8f6492c9",
+        "path": "docs/chapter-05/art-review/B24/ch5_foam_release_cartridge_slot_design_v01_96x96.png",
+        "gitBlob": "9f145399f46fb18ea657eb24d7440765ac68c020"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/items/ch5_foam_release_cartridge/slot.png"
+      }
+    },
+    {
+      "kind": "item-inspect",
+      "key": "items:park_boathook#inspect",
+      "path": "art/items/security_park/park_boathook_inspect.png",
+      "sha256": "c7756d84fc744b102952f4cacbeec321fe276c44d08b649fba7e83baa579a2c2",
+      "gitBlob": "5576f0a71d456811dc8e0f354193d178b6d0986d",
+      "bytes": 171988,
+      "width": 565,
+      "height": 451,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b24-inventory-items-review-20261129",
+        "commit": "9efaa7e51519c109f0357001e11f507b8f6492c9",
+        "path": "docs/chapter-05/art-review/B24/park_boathook_inspect_design_v01_565x451.png",
+        "gitBlob": "5576f0a71d456811dc8e0f354193d178b6d0986d"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/items/park_boathook/inspect.png"
+      }
+    },
+    {
+      "kind": "item-slot",
+      "key": "items:park_boathook#slot",
+      "path": "art/items/security_park/park_boathook_slot.png",
+      "sha256": "e5ea0d7e038cf6b18bbda02b055d81a5f8061668af0af28ed5b3e1398fa765e9",
+      "gitBlob": "665dfccae85053772274aa2744c97fb10a3bda6e",
+      "bytes": 2702,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b24-inventory-items-review-20261129",
+        "commit": "9efaa7e51519c109f0357001e11f507b8f6492c9",
+        "path": "docs/chapter-05/art-review/B24/park_boathook_slot_design_v01_96x96.png",
+        "gitBlob": "665dfccae85053772274aa2744c97fb10a3bda6e"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/items/park_boathook/slot.png"
+      }
+    },
+    {
+      "kind": "item-inspect",
+      "key": "items:park_maintenance_cloth#inspect",
+      "path": "art/items/security_park/park_maintenance_cloth_inspect.png",
+      "sha256": "d9280b393c7d308158e4ef2c8bdd687548f4022ac5432ed99515a5f79f02b403",
+      "gitBlob": "1ceb6538235b177c0ccc30c0ef5d69693ba127de",
+      "bytes": 159184,
+      "width": 565,
+      "height": 451,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b24-inventory-items-review-20261129",
+        "commit": "9efaa7e51519c109f0357001e11f507b8f6492c9",
+        "path": "docs/chapter-05/art-review/B24/park_maintenance_cloth_inspect_design_v01_565x451.png",
+        "gitBlob": "1ceb6538235b177c0ccc30c0ef5d69693ba127de"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/items/park_maintenance_cloth/inspect.png"
+      }
+    },
+    {
+      "kind": "item-slot",
+      "key": "items:park_maintenance_cloth#slot",
+      "path": "art/items/security_park/park_maintenance_cloth_slot.png",
+      "sha256": "9423f32dfe9e5dd440b973511b5c4593937ac82ee54968d4586211bb438edfdd",
+      "gitBlob": "193456295d3d1765602c7c3599a6929476728283",
+      "bytes": 4312,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b24-inventory-items-review-20261129",
+        "commit": "9efaa7e51519c109f0357001e11f507b8f6492c9",
+        "path": "docs/chapter-05/art-review/B24/park_maintenance_cloth_slot_design_v01_96x96.png",
+        "gitBlob": "193456295d3d1765602c7c3599a6929476728283"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/items/park_maintenance_cloth/slot.png"
+      }
+    },
+    {
+      "kind": "item-inspect",
+      "key": "items:park_teaspoon#inspect",
+      "path": "art/items/security_park/park_teaspoon_inspect.png",
+      "sha256": "19d9432132d203779007f55d17f939899666a39ca684159ba0c250bfd3aea432",
+      "gitBlob": "39b8a6b95b748bda2a563223802bdd3e49f4347a",
+      "bytes": 172921,
+      "width": 565,
+      "height": 451,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b24-inventory-items-review-20261129",
+        "commit": "9efaa7e51519c109f0357001e11f507b8f6492c9",
+        "path": "docs/chapter-05/art-review/B24/park_teaspoon_inspect_design_v01_565x451.png",
+        "gitBlob": "39b8a6b95b748bda2a563223802bdd3e49f4347a"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/items/park_teaspoon/inspect.png"
+      }
+    },
+    {
+      "kind": "item-slot",
+      "key": "items:park_teaspoon#slot",
+      "path": "art/items/security_park/park_teaspoon_slot.png",
+      "sha256": "3eea5b31d3f518bb1cb8fcb9a8db1fc20fac0441fbb4cf7b0e71e01b91b3692a",
+      "gitBlob": "46d7dbc41b33d29fb131d494602e32f310858d88",
+      "bytes": 2641,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b24-inventory-items-review-20261129",
+        "commit": "9efaa7e51519c109f0357001e11f507b8f6492c9",
+        "path": "docs/chapter-05/art-review/B24/park_teaspoon_slot_design_v01_96x96.png",
+        "gitBlob": "46d7dbc41b33d29fb131d494602e32f310858d88"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/items/park_teaspoon/slot.png"
+      }
+    },
+    {
+      "kind": "portrait-pose",
+      "key": "portraits:park_keeper:default",
+      "path": "art/portraits/security_park/park_keeper.png",
+      "sha256": "26d6aec17f9b3c0b1e1421a9cbbc6f9164eb54789bb64392c20098f2fcb1f7e6",
+      "gitBlob": "6f038fd854b8ed501f89306c1debe0f6814a10b0",
+      "bytes": 88072,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b13-park-keeper-portrait-review-20261129",
+        "commit": "3928ec0662fbe3406f4260f6f8255b8601ae4a7a",
+        "path": "docs/chapter-05/art-review/B13/park_keeper_portrait_foreground_v02_564x278.png",
+        "gitBlob": "6f038fd854b8ed501f89306c1debe0f6814a10b0"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/portraits/park_keeper/default.png"
+      }
+    },
+    {
+      "kind": "portrait-pose",
+      "key": "portraits:park_representative:default",
+      "path": "art/portraits/security_park/park_representative.png",
+      "sha256": "6d9db73f856229ffb5d226a141c5f3bbb139d1169f243da7694e190cc250f68a",
+      "gitBlob": "f354201259b40277f2749d3dcf9113b9fe35f8e1",
+      "bytes": 47376,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b12-park-representative-portrait-review-20261129",
+        "commit": "29d15e20e3da99b8032950c9e16a846c28aee85b",
+        "path": "docs/chapter-05/art-review/B12/park_representative_portrait_foreground_v02_564x278.png",
+        "gitBlob": "f354201259b40277f2749d3dcf9113b9fe35f8e1"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/portraits/park_representative/default.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/anti_loitering_walkway",
+      "path": "art/scenes/security_park/anti_loitering_walkway.png",
+      "sha256": "0f0242be6bd814cdf281353bc01a03fb58b2d472c8df6f9451baa36d724a29a4",
+      "gitBlob": "1e71e42778c559804457a969f42dbcc0ffa0ba1e",
+      "bytes": 34283,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b18-moving-walkway-intrusion-yard-review-20261129",
+        "commit": "879fc57b82bec69a729fb159a442bd689c2c924a",
+        "path": "docs/chapter-05/art-review/B18/anti_loitering_walkway_design_v02_314x206.png",
+        "gitBlob": "1e71e42778c559804457a969f42dbcc0ffa0ba1e"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/anti_loitering_walkway.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/behind_the_stands",
+      "path": "art/scenes/security_park/behind_the_stands.png",
+      "sha256": "1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2",
+      "gitBlob": "3c9c2c79c00bf53395efe7c54864a3cf701be84d",
+      "bytes": 21627,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b04-protector-dog-review-20261128",
+        "commit": "cef69c1037ff38adc5d19758a816ef6dc7b51306",
+        "path": "docs/chapter-05/art-review/B04/behind_stands_clean_v02_314x206.png",
+        "gitBlob": "3c9c2c79c00bf53395efe7c54864a3cf701be84d"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/behind_the_stands.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/boathouse_collection_bay",
+      "path": "art/scenes/security_park/boathouse_collection_bay.png",
+      "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa",
+      "gitBlob": "bc5f262b2b289c0ce51da39ff1024e919d7b17c0",
+      "bytes": 58561,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "reuse": "scenes:security_park/boathouse_storage",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b07-boathouse-interiors-review-20261129",
+        "commit": "069378dc8c56644652bf24fe15dd88676ce488e2",
+        "path": "docs/chapter-05/art-review/B07/boathouse_storage_design_v03_314x206.png",
+        "gitBlob": "bc5f262b2b289c0ce51da39ff1024e919d7b17c0"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/boathouse_collection_bay.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/boathouse_far_bank",
+      "path": "art/scenes/security_park/boathouse_far_bank.png",
+      "sha256": "cd5c666ebf882c56b6513915f496844649cca69c1ff96a986ff4e784ac00e422",
+      "gitBlob": "2e7842c27452650676e4d82b1e51dd5a729ab9f3",
+      "bytes": 63754,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b06-boat-boathouse-review-20261129",
+        "commit": "83fc15c85b0c7ff23d52f933bcc3d850ac22f40d",
+        "path": "docs/chapter-05/art-review/B06/boathouse_far_bank_design_v03_314x206.png",
+        "gitBlob": "2e7842c27452650676e4d82b1e51dd5a729ab9f3"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/boathouse_far_bank.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/boathouse_restroom",
+      "path": "art/scenes/security_park/boathouse_restroom.png",
+      "sha256": "eea023b05a612a5ae6aac468fcc62f255190b70efe4831e1cfa55655d1af4f6e",
+      "gitBlob": "02165c9a462804d5b57e66662b224d8b6b60355c",
+      "bytes": 42044,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b07-boathouse-interiors-review-20261129",
+        "commit": "069378dc8c56644652bf24fe15dd88676ce488e2",
+        "path": "docs/chapter-05/art-review/B07/boathouse_restroom_design_v03_314x206.png",
+        "gitBlob": "02165c9a462804d5b57e66662b224d8b6b60355c"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/boathouse_restroom.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:security_park/boathouse_restroom#states:collapse_aftermath",
+      "path": "art/scenes/security_park/boathouse_restroom/states/collapse_aftermath.png",
+      "sha256": "745a52d583ef75208b21dd650501cb1661b9624cbe82d2bbffda53730bb66a06",
+      "gitBlob": "ac78e0b4faa147c6ed2aaba8b173b8cf9628611d",
+      "bytes": 41240,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b07-boathouse-interiors-review-20261129",
+        "commit": "069378dc8c56644652bf24fe15dd88676ce488e2",
+        "path": "docs/chapter-05/art-review/B07/boathouse_restroom_aftermath_design_v02_314x206.png",
+        "gitBlob": "ac78e0b4faa147c6ed2aaba8b173b8cf9628611d"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/boathouse_restroom/states/collapse_aftermath.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/boathouse_storage",
+      "path": "art/scenes/security_park/boathouse_storage.png",
+      "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa",
+      "gitBlob": "bc5f262b2b289c0ce51da39ff1024e919d7b17c0",
+      "bytes": 58561,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b07-boathouse-interiors-review-20261129",
+        "commit": "069378dc8c56644652bf24fe15dd88676ce488e2",
+        "path": "docs/chapter-05/art-review/B07/boathouse_storage_design_v03_314x206.png",
+        "gitBlob": "bc5f262b2b289c0ce51da39ff1024e919d7b17c0"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/boathouse_storage.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/boathouse_storage_cage",
+      "path": "art/scenes/security_park/boathouse_storage_cage.png",
+      "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa",
+      "gitBlob": "bc5f262b2b289c0ce51da39ff1024e919d7b17c0",
+      "bytes": 58561,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "reuse": "scenes:security_park/boathouse_storage",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b07-boathouse-interiors-review-20261129",
+        "commit": "069378dc8c56644652bf24fe15dd88676ce488e2",
+        "path": "docs/chapter-05/art-review/B07/boathouse_storage_design_v03_314x206.png",
+        "gitBlob": "bc5f262b2b289c0ce51da39ff1024e919d7b17c0"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/boathouse_storage_cage.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/boundary_walk",
+      "path": "art/scenes/security_park/boundary_walk.png",
+      "sha256": "781c35023fc6605520001b931efdf7b5250849a9d2f817ff58c60667bd7cf089",
+      "gitBlob": "7659def2d9613edf388837d425bb0c4a48edc731",
+      "bytes": 34382,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b21-boundary-walk-canal-towpath-review-20261129",
+        "commit": "ee4e667ad67c5493ac2bb10e40075f1198fc196a",
+        "path": "docs/chapter-05/art-review/B21/boundary_walk_design_v04_314x206.png",
+        "gitBlob": "7659def2d9613edf388837d425bb0c4a48edc731"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/boundary_walk.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/brick_restroom_front",
+      "path": "art/scenes/security_park/brick_restroom_front.png",
+      "sha256": "107aaeb6c682369c20d15aec62322e6742b9deb693925598eb175197f963d9af",
+      "gitBlob": "5271e82fcf37b8e5b50eca4013b5d6b324410dab",
+      "bytes": 19263,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b02-pavilion-restroom-review-20261128",
+        "commit": "77225254e7f8e32ad96251560f3ee558a80b08b7",
+        "path": "docs/chapter-05/art-review/B02/brick_restroom_front_clean_v03_314x206.png",
+        "gitBlob": "5271e82fcf37b8e5b50eca4013b5d6b324410dab"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/brick_restroom_front.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/brick_restroom_interior",
+      "path": "art/scenes/security_park/brick_restroom_interior.png",
+      "sha256": "107aaeb6c682369c20d15aec62322e6742b9deb693925598eb175197f963d9af",
+      "gitBlob": "5271e82fcf37b8e5b50eca4013b5d6b324410dab",
+      "bytes": 19263,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "reuse": "scenes:security_park/brick_restroom_front",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b02-pavilion-restroom-review-20261128",
+        "commit": "77225254e7f8e32ad96251560f3ee558a80b08b7",
+        "path": "docs/chapter-05/art-review/B02/brick_restroom_front_clean_v03_314x206.png",
+        "gitBlob": "5271e82fcf37b8e5b50eca4013b5d6b324410dab"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/brick_restroom_interior.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/brick_restroom_rear",
+      "path": "art/scenes/security_park/brick_restroom_rear.png",
+      "sha256": "1e4d3a2d90a049291b8278b6b09f6493bfe75e6b28874f5ee3440ebe6925e772",
+      "gitBlob": "ab1e1085259d877a55389c7ff7bed929239e3450",
+      "bytes": 19428,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b03-rear-pond-review-20261128",
+        "commit": "10e1313618d72572ea1a734d328a6846da1d71f1",
+        "path": "docs/chapter-05/art-review/B03/restroom_rear_clean_v02_314x206.png",
+        "gitBlob": "ab1e1085259d877a55389c7ff7bed929239e3450"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/brick_restroom_rear.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/canal_towpath",
+      "path": "art/scenes/security_park/canal_towpath.png",
+      "sha256": "53e4f8f1d8fca026b55f31f506b4173f068253cd815f3f76933709e04c7cf9bc",
+      "gitBlob": "fcb75d274566b53053b781ae3b34de41ff1346ea",
+      "bytes": 28587,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b29-three-exit-palette-calibration-20261130",
+        "commit": "8713121b18406882835377c7f91f2a63c8555eac",
+        "path": "docs/chapter-05/art-review/B29/canal_towpath_b29_color_v01_314x206.png",
+        "gitBlob": "fcb75d274566b53053b781ae3b34de41ff1346ea"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/canal_towpath.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/control_cabinet",
+      "path": "art/scenes/security_park/control_cabinet.png",
+      "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0",
+      "gitBlob": "d0516e2baa1f636f01bd156bc776f064943d41ab",
+      "bytes": 22480,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "reuse": "scenes:security_park/pavilion_lawn",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b02-pavilion-restroom-review-20261128",
+        "commit": "77225254e7f8e32ad96251560f3ee558a80b08b7",
+        "path": "docs/chapter-05/art-review/B02/pavilion_lawn_clean_v03_314x206.png",
+        "gitBlob": "d0516e2baa1f636f01bd156bc776f064943d41ab"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/control_cabinet.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/control_hut",
+      "path": "art/scenes/security_park/control_hut.png",
+      "sha256": "34dea570911acb55d181da6f841fdec2afcedb6727cdc55306efddd5ec8444c8",
+      "gitBlob": "176a6d8ecd9a25170d384b6364c234e8ad1435a6",
+      "bytes": 54993,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b15-fence-side-and-control-hut-review-20261129",
+        "commit": "2a8e30c03b6adcd3a611116148fc60aaebf407bd",
+        "path": "docs/chapter-05/art-review/B15/control_hut_design_v03_314x206.png",
+        "gitBlob": "176a6d8ecd9a25170d384b6364c234e8ad1435a6"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/control_hut.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/cordon_lawn",
+      "path": "art/scenes/security_park/cordon_lawn.png",
+      "sha256": "270c3e4857653c975d4299b5d6a21368a727f3970d7e87cdf990ccbf5f9a5d0f",
+      "gitBlob": "75edea1a21b7d2b0bf168ea70fd19f13345277f6",
+      "bytes": 31439,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b19-intrusion-underside-cordon-lawn-review-20261129",
+        "commit": "675f3b98586c2b2aca839ab17ac8462ba1fce36e",
+        "path": "docs/chapter-05/art-review/B19/cordon_lawn_design_v04_314x206.png",
+        "gitBlob": "75edea1a21b7d2b0bf168ea70fd19f13345277f6"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/cordon_lawn.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/demonstration_yard",
+      "path": "art/scenes/security_park/demonstration_yard.png",
+      "sha256": "b594af134107b9585303559e1e52041f7b84d06930ce51ef10723d40e51fcfc2",
+      "gitBlob": "5f502a7a69ba4eac04776d83dc05cfbe585e5692",
+      "bytes": 20953,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b04-protector-dog-review-20261128",
+        "commit": "cef69c1037ff38adc5d19758a816ef6dc7b51306",
+        "path": "docs/chapter-05/art-review/B04/demonstration_yard_clean_scaled_v03_314x206.png",
+        "gitBlob": "5f502a7a69ba4eac04776d83dc05cfbe585e5692"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/demonstration_yard.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/dispatch_gate",
+      "path": "art/scenes/security_park/dispatch_gate.png",
+      "sha256": "cce0dc412e92ea0d70c9f7aa1d3da4c894f40b176262b8754a5b04fb6c658e9e",
+      "gitBlob": "95f091204fd949517c39c1250cc0f528ff7e2090",
+      "bytes": 21697,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b29-three-exit-palette-calibration-20261130",
+        "commit": "8713121b18406882835377c7f91f2a63c8555eac",
+        "path": "docs/chapter-05/art-review/B29/dispatch_gate_b29_color_v01_314x206.png",
+        "gitBlob": "95f091204fd949517c39c1250cc0f528ff7e2090"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/dispatch_gate.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/dispatch_yard",
+      "path": "art/scenes/security_park/dispatch_yard.png",
+      "sha256": "72dabf292cbbc4c6fc51a305d1bb7e8611142dea16809bbb413a08e787b59aa1",
+      "gitBlob": "5b59ab8a1fe3bc8f388a6f7b8255b937aa0a86dc",
+      "bytes": 22222,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b16-foam-restroom-dispatch-yard-review-20261129",
+        "commit": "d474185b900c41384bd2cad8bee19fe83d0fe0d2",
+        "path": "docs/chapter-05/art-review/B16/dispatch_yard_design_v04_314x206.png",
+        "gitBlob": "5b59ab8a1fe3bc8f388a6f7b8255b937aa0a86dc"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/dispatch_yard.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/drainage_channel",
+      "path": "art/scenes/security_park/drainage_channel.png",
+      "sha256": "8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049",
+      "gitBlob": "53b1c677f395a70cc22af61398e696c389114149",
+      "bytes": 56867,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "reuse": "scenes:security_park/fence_side_building",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b15-fence-side-and-control-hut-review-20261129",
+        "commit": "2a8e30c03b6adcd3a611116148fc60aaebf407bd",
+        "path": "docs/chapter-05/art-review/B15/fence_side_building_design_v02_314x206.png",
+        "gitBlob": "53b1c677f395a70cc22af61398e696c389114149"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/drainage_channel.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/evacuation_apron",
+      "path": "art/scenes/security_park/evacuation_apron.png",
+      "sha256": "e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675",
+      "gitBlob": "8cf26c611525258b17ad6a938e8f031a70f2e083",
+      "bytes": 33042,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b22-evacuation-apron-service-road-review-20261129",
+        "commit": "0e512bd3fe1890d8784122309223d239bdda82db",
+        "path": "docs/chapter-05/art-review/B22/evacuation_apron_design_v07_314x206.png",
+        "gitBlob": "8cf26c611525258b17ad6a938e8f031a70f2e083"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/evacuation_apron.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/exhibit_wall",
+      "path": "art/scenes/security_park/exhibit_wall.png",
+      "sha256": "f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8",
+      "gitBlob": "5c49b254b71af752d29278ce1efd0606ab2ca042",
+      "bytes": 58229,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "reuse": "scenes:security_park/foam_lawn",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b10-three-routes-review-20261129",
+        "commit": "78759b2612d69ec156008163db91f0504cbbf484",
+        "path": "docs/chapter-05/art-review/B10/foam_lawn_design_v02_314x206.png",
+        "gitBlob": "5c49b254b71af752d29278ce1efd0606ab2ca042"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/exhibit_wall.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/fence_mechanism",
+      "path": "art/scenes/security_park/fence_mechanism.png",
+      "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3",
+      "gitBlob": "760786a8af6f9002e8524e4dd3cc05df81c5878e",
+      "bytes": 83949,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "reuse": "scenes:security_park/rising_fence",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b10-three-routes-review-20261129",
+        "commit": "78759b2612d69ec156008163db91f0504cbbf484",
+        "path": "docs/chapter-05/art-review/B10/rising_fence_design_v01_314x206.png",
+        "gitBlob": "760786a8af6f9002e8524e4dd3cc05df81c5878e"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/fence_mechanism.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/fence_side_building",
+      "path": "art/scenes/security_park/fence_side_building.png",
+      "sha256": "8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049",
+      "gitBlob": "53b1c677f395a70cc22af61398e696c389114149",
+      "bytes": 56867,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b15-fence-side-and-control-hut-review-20261129",
+        "commit": "2a8e30c03b6adcd3a611116148fc60aaebf407bd",
+        "path": "docs/chapter-05/art-review/B15/fence_side_building_design_v02_314x206.png",
+        "gitBlob": "53b1c677f395a70cc22af61398e696c389114149"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/fence_side_building.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/first_service_room",
+      "path": "art/scenes/security_park/first_service_room.png",
+      "sha256": "8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049",
+      "gitBlob": "53b1c677f395a70cc22af61398e696c389114149",
+      "bytes": 56867,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "reuse": "scenes:security_park/fence_side_building",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b15-fence-side-and-control-hut-review-20261129",
+        "commit": "2a8e30c03b6adcd3a611116148fc60aaebf407bd",
+        "path": "docs/chapter-05/art-review/B15/fence_side_building_design_v02_314x206.png",
+        "gitBlob": "53b1c677f395a70cc22af61398e696c389114149"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/first_service_room.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/foam_lawn",
+      "path": "art/scenes/security_park/foam_lawn.png",
+      "sha256": "f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8",
+      "gitBlob": "5c49b254b71af752d29278ce1efd0606ab2ca042",
+      "bytes": 58229,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b10-three-routes-review-20261129",
+        "commit": "78759b2612d69ec156008163db91f0504cbbf484",
+        "path": "docs/chapter-05/art-review/B10/foam_lawn_design_v02_314x206.png",
+        "gitBlob": "5c49b254b71af752d29278ce1efd0606ab2ca042"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/foam_lawn.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/foam_rear_restroom",
+      "path": "art/scenes/security_park/foam_rear_restroom.png",
+      "sha256": "2fb02a4dba9bd005e48fa22111acadc302edf0dc3e4c41639ca7155596af103b",
+      "gitBlob": "910ddf86c779d456c79b64af53b7d8dda865b330",
+      "bytes": 20438,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b16-foam-restroom-dispatch-yard-review-20261129",
+        "commit": "d474185b900c41384bd2cad8bee19fe83d0fe0d2",
+        "path": "docs/chapter-05/art-review/B16/foam_rear_restroom_design_v06_314x206.png",
+        "gitBlob": "910ddf86c779d456c79b64af53b7d8dda865b330"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/foam_rear_restroom.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/foam_walkway",
+      "path": "art/scenes/security_park/foam_walkway.png",
+      "sha256": "f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8",
+      "gitBlob": "5c49b254b71af752d29278ce1efd0606ab2ca042",
+      "bytes": 58229,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "reuse": "scenes:security_park/foam_lawn",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b10-three-routes-review-20261129",
+        "commit": "78759b2612d69ec156008163db91f0504cbbf484",
+        "path": "docs/chapter-05/art-review/B10/foam_lawn_design_v02_314x206.png",
+        "gitBlob": "5c49b254b71af752d29278ce1efd0606ab2ca042"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/foam_walkway.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/incident_reception",
+      "path": "art/scenes/security_park/incident_reception.png",
+      "sha256": "474dd97793168bde9af56a1d9ffec95e0f8255b7ed93c980be72c6bee36af7d2",
+      "gitBlob": "a5b921eaa2a335b324fe7e8120385fda49633033",
+      "bytes": 32989,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b20-incident-reception-quiet-garden-review-20261129",
+        "commit": "191bf10497d690a62e43a7c6f5d4cb7e357f5348",
+        "path": "docs/chapter-05/art-review/B20/incident_reception_design_v01_314x206.png",
+        "gitBlob": "a5b921eaa2a335b324fe7e8120385fda49633033"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/incident_reception.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/incinerator_bin",
+      "path": "art/scenes/security_park/incinerator_bin.png",
+      "sha256": "129f3bb2c3756a564057318c6437ca7a80b84a1d4a54f55178be436699156ddc",
+      "gitBlob": "4c6ac52a383dbcd90997fb6cc661820be4a8afa2",
+      "bytes": 39801,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b08-bin-gate-review-20261129",
+        "commit": "05eecfaf58ccd3b3a515fea5829792866d609924",
+        "path": "docs/chapter-05/art-review/B08/bin_recess_design_v03_314x206.png",
+        "gitBlob": "4c6ac52a383dbcd90997fb6cc661820be4a8afa2"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/incinerator_bin.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/internal_gate",
+      "path": "art/scenes/security_park/internal_gate.png",
+      "sha256": "cff132b61d72c4d44a67796cd1ca492a5eba180cc982d660611879969f7d0db1",
+      "gitBlob": "206cb5d60beb309f53b6da2f75f12f89f80fa4ff",
+      "bytes": 42158,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b08-bin-gate-review-20261129",
+        "commit": "05eecfaf58ccd3b3a515fea5829792866d609924",
+        "path": "docs/chapter-05/art-review/B08/internal_gate_design_v03_314x206.png",
+        "gitBlob": "206cb5d60beb309f53b6da2f75f12f89f80fa4ff"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/internal_gate.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/intrusion_underside",
+      "path": "art/scenes/security_park/intrusion_underside.png",
+      "sha256": "84ce0351184259b05396e45cf2db98b2fb02b66b0d186a0f7f727f0007507117",
+      "gitBlob": "8c81a40cdd23b87aec7e3e315912d55df9d60e29",
+      "bytes": 19408,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b29-three-exit-palette-calibration-20261130",
+        "commit": "8713121b18406882835377c7f91f2a63c8555eac",
+        "path": "docs/chapter-05/art-review/B29/intrusion_underside_b29_color_v01_314x206.png",
+        "gitBlob": "8c81a40cdd23b87aec7e3e315912d55df9d60e29"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/intrusion_underside.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/intrusion_yard",
+      "path": "art/scenes/security_park/intrusion_yard.png",
+      "sha256": "fa8dddceaed2e2218f8c85bdc6093d7f68d8ce917657a6cd0e3652a357aff79a",
+      "gitBlob": "0889b6f944dcc821353a56fb869a582a4030041a",
+      "bytes": 41806,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b18-moving-walkway-intrusion-yard-review-20261129",
+        "commit": "879fc57b82bec69a729fb159a442bd689c2c924a",
+        "path": "docs/chapter-05/art-review/B18/intrusion_yard_design_v01_314x206.png",
+        "gitBlob": "0889b6f944dcc821353a56fb869a582a4030041a"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/intrusion_yard.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/keeper_hut",
+      "path": "art/scenes/security_park/keeper_hut.png",
+      "sha256": "b67ac917ce80f5171f51254b9e99b191744a275541c33157df6f36f39cca50e5",
+      "gitBlob": "472e42af9108fda615d9912c4c3208509240b3c5",
+      "bytes": 70273,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b14-next-main-scenes-review-20261129",
+        "commit": "0595b763492467bb11123f72bc8becbe1e5782c5",
+        "path": "docs/chapter-05/art-review/B14/keeper_hut_design_v04_314x206.png",
+        "gitBlob": "472e42af9108fda615d9912c4c3208509240b3c5"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/keeper_hut.png"
+      }
+    },
+    {
+      "kind": "portrait-background",
+      "key": "scenes:security_park/keeper_hut#portraitBackground",
+      "path": "art/scenes/security_park/keeper_hut_portrait_background.png",
+      "sha256": "a53a14805b9251bcf5a2833b30dcebd33d649640fc2124cc23b0706a9cd99332",
+      "gitBlob": "32b900ab6cedd2509c074b1711a15720554edcbe",
+      "bytes": 287901,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b13-park-keeper-portrait-review-20261129",
+        "commit": "3928ec0662fbe3406f4260f6f8255b8601ae4a7a",
+        "path": "docs/chapter-05/art-review/B13/park_keeper_portrait_background_v01_564x278.png",
+        "gitBlob": "32b900ab6cedd2509c074b1711a15720554edcbe"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/keeper_hut/portraitBackground.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/keeper_pond",
+      "path": "art/scenes/security_park/keeper_pond.png",
+      "sha256": "4a112cac101ffb05dd6b6052f6c8e0abfe339588a86053ab31a021bd42efce17",
+      "gitBlob": "349b86373260af4465941b8824da1fe8686aca7b",
+      "bytes": 23187,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b03-rear-pond-review-20261128",
+        "commit": "10e1313618d72572ea1a734d328a6846da1d71f1",
+        "path": "docs/chapter-05/art-review/B03/keeper_pond_clean_v02_314x206.png",
+        "gitBlob": "349b86373260af4465941b8824da1fe8686aca7b"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/keeper_pond.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/lake_landing",
+      "path": "art/scenes/security_park/lake_landing.png",
+      "sha256": "0edea7b5a84c26d95f271662f9edf0a9803504a579c42c6b9531c57eb6c866bf",
+      "gitBlob": "4986ac30e56818dd48750d235a674b99257265f3",
+      "bytes": 64379,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b05-map-lake-review-20261129",
+        "commit": "423ace3ca071d8fcb0a41f5397bd01c57585a856",
+        "path": "docs/chapter-05/art-review/B05/lake_landing_clean_design_v02_314x206.png",
+        "gitBlob": "4986ac30e56818dd48750d235a674b99257265f3"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/lake_landing.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/lake_security_boat",
+      "path": "art/scenes/security_park/lake_security_boat.png",
+      "sha256": "b25bfe778eb27ee7096d5e3fd13bfe83de46b3448cb4bbcc2f4e21b627a6325e",
+      "gitBlob": "1a601963e2e9f44d7c6a52384ee3b1385aa4f9e0",
+      "bytes": 50085,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b06-boat-boathouse-review-20261129",
+        "commit": "83fc15c85b0c7ff23d52f933bcc3d850ac22f40d",
+        "path": "docs/chapter-05/art-review/B06/boat_onboard_design_v03_314x206.png",
+        "gitBlob": "1a601963e2e9f44d7c6a52384ee3b1385aa4f9e0"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/lake_security_boat.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/lake_shore_path",
+      "path": "art/scenes/security_park/lake_shore_path.png",
+      "sha256": "0edea7b5a84c26d95f271662f9edf0a9803504a579c42c6b9531c57eb6c866bf",
+      "gitBlob": "4986ac30e56818dd48750d235a674b99257265f3",
+      "bytes": 64379,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "reuse": "scenes:security_park/lake_landing",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b05-map-lake-review-20261129",
+        "commit": "423ace3ca071d8fcb0a41f5397bd01c57585a856",
+        "path": "docs/chapter-05/art-review/B05/lake_landing_clean_design_v02_314x206.png",
+        "gitBlob": "4986ac30e56818dd48750d235a674b99257265f3"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/lake_shore_path.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/landing_mat_gate",
+      "path": "art/scenes/security_park/landing_mat_gate.png",
+      "sha256": "e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675",
+      "gitBlob": "8cf26c611525258b17ad6a938e8f031a70f2e083",
+      "bytes": 33042,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "reuse": "scenes:security_park/evacuation_apron",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b22-evacuation-apron-service-road-review-20261129",
+        "commit": "0e512bd3fe1890d8784122309223d239bdda82db",
+        "path": "docs/chapter-05/art-review/B22/evacuation_apron_design_v07_314x206.png",
+        "gitBlob": "8cf26c611525258b17ad6a938e8f031a70f2e083"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/landing_mat_gate.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/later_park_paths",
+      "path": "art/scenes/security_park/later_park_paths.png",
+      "sha256": "63759bb635a6b3b005046fb4fb403b3dc23b8321ab663dc6053b76f6e3ffe978",
+      "gitBlob": "14579ca64ce10adaee7d5c5661f22db1cdf5b477",
+      "bytes": 64887,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b09-return-and-gate-death-review-20261129",
+        "commit": "30a99cf7c6f2148174de2b94a768d023d5c5d1ac",
+        "path": "docs/chapter-05/art-review/B09/later_park_paths_design_v02_314x206.png",
+        "gitBlob": "14579ca64ce10adaee7d5c5661f22db1cdf5b477"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/later_park_paths.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/maintenance_walk",
+      "path": "art/scenes/security_park/maintenance_walk.png",
+      "sha256": "e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675",
+      "gitBlob": "8cf26c611525258b17ad6a938e8f031a70f2e083",
+      "bytes": 33042,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "reuse": "scenes:security_park/evacuation_apron",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b22-evacuation-apron-service-road-review-20261129",
+        "commit": "0e512bd3fe1890d8784122309223d239bdda82db",
+        "path": "docs/chapter-05/art-review/B22/evacuation_apron_design_v07_314x206.png",
+        "gitBlob": "8cf26c611525258b17ad6a938e8f031a70f2e083"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/maintenance_walk.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/park_edge",
+      "path": "art/scenes/security_park/park_edge.png",
+      "sha256": "284b0f5d561034467bf3e29fbfa4e61d1c0ff8a61db6a0a8306dc9db23aef207",
+      "gitBlob": "0b24c6503652396f814e58113116de29b7e3546a",
+      "bytes": 107997,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b01-opening-scenes-review-20261128",
+        "commit": "9adfcbfb0ab651cfe4701509e233a1b8de420441",
+        "path": "docs/chapter-05/art-review/B01/park_edge_native_material_review_v06_314x206.png",
+        "gitBlob": "0b24c6503652396f814e58113116de29b7e3546a"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/park_edge.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/park_map",
+      "path": "art/scenes/security_park/park_map.png",
+      "sha256": "53ed84a913c56580fae87cbf4e60587f14515e010decb60ebd71115b4506e341",
+      "gitBlob": "3710437780db8d4b710be45320437a6f81cfc65b",
+      "bytes": 64202,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b05-map-lake-review-20261129",
+        "commit": "423ace3ca071d8fcb0a41f5397bd01c57585a856",
+        "path": "docs/chapter-05/art-review/B05/park_map_clean_design_v01_314x206.png",
+        "gitBlob": "3710437780db8d4b710be45320437a6f81cfc65b"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/park_map.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/pavilion_lawn",
+      "path": "art/scenes/security_park/pavilion_lawn.png",
+      "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0",
+      "gitBlob": "d0516e2baa1f636f01bd156bc776f064943d41ab",
+      "bytes": 22480,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b02-pavilion-restroom-review-20261128",
+        "commit": "77225254e7f8e32ad96251560f3ee558a80b08b7",
+        "path": "docs/chapter-05/art-review/B02/pavilion_lawn_clean_v03_314x206.png",
+        "gitBlob": "d0516e2baa1f636f01bd156bc776f064943d41ab"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/pavilion_lawn.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/pavilion_stand",
+      "path": "art/scenes/security_park/pavilion_stand.png",
+      "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0",
+      "gitBlob": "d0516e2baa1f636f01bd156bc776f064943d41ab",
+      "bytes": 22480,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "reuse": "scenes:security_park/pavilion_lawn",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b02-pavilion-restroom-review-20261128",
+        "commit": "77225254e7f8e32ad96251560f3ee558a80b08b7",
+        "path": "docs/chapter-05/art-review/B02/pavilion_lawn_clean_v03_314x206.png",
+        "gitBlob": "d0516e2baa1f636f01bd156bc776f064943d41ab"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/pavilion_stand.png"
+      }
+    },
+    {
+      "kind": "portrait-background",
+      "key": "scenes:security_park/pavilion_stand#portraitBackground",
+      "path": "art/scenes/security_park/pavilion_stand_portrait_background.png",
+      "sha256": "65416210a2f977b5d5e7c5de3191edc90f2d2446d72b5c812fe0806a56644b66",
+      "gitBlob": "7d86764f3405710bfa17553078f4edb96ad8d239",
+      "bytes": 222749,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b12-park-representative-portrait-review-20261129",
+        "commit": "29d15e20e3da99b8032950c9e16a846c28aee85b",
+        "path": "docs/chapter-05/art-review/B12/park_representative_portrait_background_v01_564x278.png",
+        "gitBlob": "7d86764f3405710bfa17553078f4edb96ad8d239"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/pavilion_stand/portraitBackground.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/planting_bed",
+      "path": "art/scenes/security_park/planting_bed.png",
+      "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3",
+      "gitBlob": "760786a8af6f9002e8524e4dd3cc05df81c5878e",
+      "bytes": 83949,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "reuse": "scenes:security_park/rising_fence",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b10-three-routes-review-20261129",
+        "commit": "78759b2612d69ec156008163db91f0504cbbf484",
+        "path": "docs/chapter-05/art-review/B10/rising_fence_design_v01_314x206.png",
+        "gitBlob": "760786a8af6f9002e8524e4dd3cc05df81c5878e"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/planting_bed.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/property_return_station",
+      "path": "art/scenes/security_park/property_return_station.png",
+      "sha256": "73ac0ae1a281555379b350a942bca6a3e57a14c1fd5f92afb05fdd1d271d4b0f",
+      "gitBlob": "58d5f80ac78873e333b47f30f01865e45d496249",
+      "bytes": 56256,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b09-return-and-gate-death-review-20261129",
+        "commit": "30a99cf7c6f2148174de2b94a768d023d5c5d1ac",
+        "path": "docs/chapter-05/art-review/B09/property_return_design_v02_314x206.png",
+        "gitBlob": "58d5f80ac78873e333b47f30f01865e45d496249"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/property_return_station.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/protector_assembly",
+      "path": "art/scenes/security_park/protector_assembly.png",
+      "sha256": "1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2",
+      "gitBlob": "3c9c2c79c00bf53395efe7c54864a3cf701be84d",
+      "bytes": 21627,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "reuse": "scenes:security_park/behind_the_stands",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b04-protector-dog-review-20261128",
+        "commit": "cef69c1037ff38adc5d19758a816ef6dc7b51306",
+        "path": "docs/chapter-05/art-review/B04/behind_stands_clean_v02_314x206.png",
+        "gitBlob": "3c9c2c79c00bf53395efe7c54864a3cf701be84d"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/protector_assembly.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/quiet_garden",
+      "path": "art/scenes/security_park/quiet_garden.png",
+      "sha256": "58c1dcf74b75ae94bb4dcfedc30b450ab5430e731606c6064edb3d98159fe41e",
+      "gitBlob": "dcc97e1c36b4b525926305b577bcf0819edaf904",
+      "bytes": 35932,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b20-incident-reception-quiet-garden-review-20261129",
+        "commit": "191bf10497d690a62e43a7c6f5d4cb7e357f5348",
+        "path": "docs/chapter-05/art-review/B20/quiet_garden_design_v01_314x206.png",
+        "gitBlob": "dcc97e1c36b4b525926305b577bcf0819edaf904"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/quiet_garden.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/restroom_service_passage",
+      "path": "art/scenes/security_park/restroom_service_passage.png",
+      "sha256": "1e4d3a2d90a049291b8278b6b09f6493bfe75e6b28874f5ee3440ebe6925e772",
+      "gitBlob": "ab1e1085259d877a55389c7ff7bed929239e3450",
+      "bytes": 19428,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "reuse": "scenes:security_park/brick_restroom_rear",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b03-rear-pond-review-20261128",
+        "commit": "10e1313618d72572ea1a734d328a6846da1d71f1",
+        "path": "docs/chapter-05/art-review/B03/restroom_rear_clean_v02_314x206.png",
+        "gitBlob": "ab1e1085259d877a55389c7ff7bed929239e3450"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/restroom_service_passage.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/rising_fence",
+      "path": "art/scenes/security_park/rising_fence.png",
+      "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3",
+      "gitBlob": "760786a8af6f9002e8524e4dd3cc05df81c5878e",
+      "bytes": 83949,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b10-three-routes-review-20261129",
+        "commit": "78759b2612d69ec156008163db91f0504cbbf484",
+        "path": "docs/chapter-05/art-review/B10/rising_fence_design_v01_314x206.png",
+        "gitBlob": "760786a8af6f9002e8524e4dd3cc05df81c5878e"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/rising_fence.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/runoff_channel_path",
+      "path": "art/scenes/security_park/runoff_channel_path.png",
+      "sha256": "362ad965b17565a9e47918dc7de0f58f37380334623940e41247ca387e6eec62",
+      "gitBlob": "67a2839a49e9737dbbe73779427c2d4b62c39e12",
+      "bytes": 63311,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b14-next-main-scenes-review-20261129",
+        "commit": "0595b763492467bb11123f72bc8becbe1e5782c5",
+        "path": "docs/chapter-05/art-review/B14/runoff_channel_path_design_v04_314x206.png",
+        "gitBlob": "67a2839a49e9737dbbe73779427c2d4b62c39e12"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/runoff_channel_path.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/secluded_shrubs",
+      "path": "art/scenes/security_park/secluded_shrubs.png",
+      "sha256": "cb66f44d1d7d920b189d553539a6f0bad2727050cb15c94be2a6b9f04c242399",
+      "gitBlob": "af19cec66ee6ca872df085116884761c6b722e18",
+      "bytes": 120222,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b01-opening-scenes-review-20261128",
+        "commit": "9adfcbfb0ab651cfe4701509e233a1b8de420441",
+        "path": "docs/chapter-05/art-review/B01/secluded_shrubs_native_material_review_v06_314x206.png",
+        "gitBlob": "af19cec66ee6ca872df085116884761c6b722e18"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/secluded_shrubs.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/service_depot",
+      "path": "art/scenes/security_park/service_depot.png",
+      "sha256": "9f4ea39de2d89fb71463fc8201bea9d0f69f4eb4cf34a7995c60bfdc937e5d37",
+      "gitBlob": "6682c0a052058716e921aac5f8dc29d0e5c264eb",
+      "bytes": 31595,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b10-three-routes-review-20261129",
+        "commit": "78759b2612d69ec156008163db91f0504cbbf484",
+        "path": "docs/chapter-05/art-review/B10/service_depot_design_v02_314x206.png",
+        "gitBlob": "6682c0a052058716e921aac5f8dc29d0e5c264eb"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/service_depot.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/service_gate",
+      "path": "art/scenes/security_park/service_gate.png",
+      "sha256": "8778b49e4b2cb08b41cf18e01f522340d7308325bd9c30870113b9f94e7075c1",
+      "gitBlob": "1eab2f1d00d41854cd5e256a3d50ca05857d451d",
+      "bytes": 33617,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b17-two-exit-gates-review-20261129",
+        "commit": "5e170ae372b8d7241a607aaee54fb199818f39fe",
+        "path": "docs/chapter-05/art-review/B17/service_gate_design_v02_314x206.png",
+        "gitBlob": "1eab2f1d00d41854cd5e256a3d50ca05857d451d"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/service_gate.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/service_road_landing",
+      "path": "art/scenes/security_park/service_road_landing.png",
+      "sha256": "93108f6fc63142086568ef276c40930098977726f1eb26ba70cf307bf55ce0b1",
+      "gitBlob": "7035df283510ba26d5cc42db9d096e1f85196289",
+      "bytes": 25215,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b22-evacuation-apron-service-road-review-20261129",
+        "commit": "0e512bd3fe1890d8784122309223d239bdda82db",
+        "path": "docs/chapter-05/art-review/B22/service_road_landing_design_v02_314x206.png",
+        "gitBlob": "7035df283510ba26d5cc42db9d096e1f85196289"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/service_road_landing.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:security_park/stands_path",
+      "path": "art/scenes/security_park/stands_path.png",
+      "sha256": "1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2",
+      "gitBlob": "3c9c2c79c00bf53395efe7c54864a3cf701be84d",
+      "bytes": 21627,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "reuse": "scenes:security_park/behind_the_stands",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch05-b04-protector-dog-review-20261128",
+        "commit": "cef69c1037ff38adc5d19758a816ef6dc7b51306",
+        "path": "docs/chapter-05/art-review/B04/behind_stands_clean_v02_314x206.png",
+        "gitBlob": "3c9c2c79c00bf53395efe7c54864a3cf701be84d"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "2f1627aa82b7650b685b9c94625e467e78fe48b7",
+        "path": "assets/selected/pending-integration/scenes/security_park/stands_path.png"
+      }
+    }
+  ]
+}

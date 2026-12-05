@@ -718,7 +718,8 @@
       // Marking is presentation (docs/70, docs/72 section 3.5): a spoken card shows its words in
       // quotation marks, an action card is in the action ink; the words themselves are unchanged
       // (aria-label and the dialogue-box echo carry no quotes). The reception's cards have no kind.
-      var shown = choice.kind === 'spoken' ? '"' + choice.text + '"' : choice.text;
+      // A spoken card that already quotes its spoken words (Chapter 5: SHOUT "SIT!".; docs/109) is drawn as authored.
+      var shown = choice.kind === 'spoken' && choice.text.indexOf('"') === -1 ? '"' + choice.text + '"' : choice.text;
       var wrapped = T.wrap(shown, c.text.maxWidth, 'choices');
       var lines = clamp(wrapped.length, 1, 4);
       var card = {

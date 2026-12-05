@@ -405,6 +405,9 @@ function seedFor(story, script, check, ok) {
   mutant('SHOW in a B node', (c) => { N(c, 'fx_one', 'corridor').show = { fx_card: { result: 'YOU HOLD IT UP.', to: 'lift' } }; });
   mutant('say on a choice in a B node (it would never be echoed)', (c) => { N(c, 'fx_one', 'wake').choices[0].say = 'I LOOK.'; });
   mutant('USE in a dialogue node without the line it echoes', (c) => { N(c, 'fx_one', 'counter').use = { fx_card: { to: 'counter_code' } }; });
+  // Chapter 5 (docs/109): only a SHOW authored as a silent action gesture may omit its line; a spoken SHOW may not.
+  mutant('a spoken SHOW in a dialogue node without the line it echoes', (c) => { N(c, 'fx_one', 'counter').show = { fx_card: { kind: 'spoken', to: 'counter_code' } }; });
+  mutant('a USE authored as an action in a dialogue node without the line it echoes', (c) => { N(c, 'fx_one', 'counter').use = { fx_card: { kind: 'action', to: 'counter_code' } }; });
   mutant('a conditional last variant', (c) => { N(c, 'fx_one', 'lift').text[1].if = { flag: 'askedCode' }; });
   mutant('a text mixing runs and variants', (c) => { N(c, 'fx_one', 'lift').text.push('ALSO THIS.'); });
   mutant('an unregistered scene id', (c) => { N(c, 'fx_one', 'corridor').scene = 'fixture/room_z'; });

@@ -338,6 +338,318 @@
       },
       "popupStatus": "owner-approved",
       "readyForGameplay": true
+    },
+    {
+      "id": "chapter-05:ch5_open_fatal_well_grounded",
+      "when": {
+        "end": "chapter-05:ch5_open_fatal_well_grounded"
+      },
+      "title": "DON’T WHIZ ON THE ELECTRIC FENCE!",
+      "body": [
+        "The park's new security installation records one successfully neutralized intrusion. The landscaping remains undamaged."
+      ],
+      "narrativeBeat": "The park's new security installation records one successfully neutralized intrusion. The landscaping remains undamaged.",
+      "artwork": {
+        "id": "security_park/dont_whiz",
+        "status": "approved",
+        "dimensions": [
+          314,
+          206
+        ],
+        "scale": 2,
+        "selectedPath": null,
+        "generatedPath": null,
+        "proposedPath": "art/deaths/dont_whiz.png",
+        "selectedSource": null
+      },
+      "popupStatus": "owner-approved",
+      "readyForGameplay": true
+    },
+    {
+      "id": "chapter-05:ch5_rest_fatal_squeaky_clean",
+      "when": {
+        "end": "chapter-05:ch5_rest_fatal_squeaky_clean"
+      },
+      "title": "SQUEAKY CLEAN",
+      "body": [
+        "The facilities pass their hygiene inspection. No trace of the previous occupant remains."
+      ],
+      "narrativeBeat": "The facilities pass their hygiene inspection. No trace of the previous occupant remains.",
+      "artwork": {
+        "id": "security_park/squeaky_clean",
+        "status": "approved",
+        "dimensions": [
+          314,
+          206
+        ],
+        "scale": 2,
+        "selectedPath": null,
+        "generatedPath": null,
+        "proposedPath": "art/deaths/squeaky_clean.png",
+        "selectedSource": null
+      },
+      "popupStatus": "owner-approved",
+      "readyForGameplay": true
+    },
+    {
+      "id": "chapter-05:ch5_robot_read_only",
+      "when": {
+        "end": "chapter-05:ch5_robot_read_only"
+      },
+      "title": "READ ONLY",
+      "body": [
+        "Your feedback has been received. Unfortunately, the Public Protector is unable to learn from this experience."
+      ],
+      "narrativeBeat": "Your feedback has been received. Unfortunately, the Public Protector is unable to learn from this experience.",
+      "artwork": {
+        "id": "security_park/read_only",
+        "status": "approved",
+        "dimensions": [
+          314,
+          206
+        ],
+        "scale": 2,
+        "selectedPath": null,
+        "generatedPath": null,
+        "proposedPath": "art/deaths/read_only.png",
+        "selectedSource": null
+      },
+      "popupStatus": "owner-approved",
+      "readyForGameplay": true
+    },
+    {
+      "id": "chapter-05:ch5_lake_fatal_clear_the_deck",
+      "when": {
+        "end": "chapter-05:ch5_lake_fatal_clear_the_deck"
+      },
+      "title": "CLEAR THE DECK",
+      "body": [
+        "The intruder has been successfully repelled. The demonstration craft is no longer accepting passengers."
+      ],
+      "narrativeBeat": "The intruder has been successfully repelled. The demonstration craft is no longer accepting passengers.",
+      "artwork": {
+        "id": "security_park/clear_the_deck",
+        "status": "approved",
+        "dimensions": [
+          314,
+          206
+        ],
+        "scale": 2,
+        "selectedPath": null,
+        "generatedPath": null,
+        "proposedPath": "art/deaths/clear_the_deck.png",
+        "selectedSource": null
+      },
+      "popupStatus": "owner-approved",
+      "readyForGameplay": true
+    },
+    {
+      "id": "chapter-05:ch5_lake_fatal_bycatch",
+      "when": {
+        "end": "chapter-05:ch5_lake_fatal_bycatch"
+      },
+      "title": "BYCATCH",
+      "body": [
+        "The swimmer-retention system has recovered one unauthorised occupant. Recovery does not include resuscitation."
+      ],
+      "narrativeBeat": "The swimmer-retention system has recovered one unauthorised occupant. Recovery does not include resuscitation.",
+      "artwork": {
+        "id": "security_park/bycatch",
+        "status": "approved",
+        "dimensions": [
+          314,
+          206
+        ],
+        "scale": 2,
+        "selectedPath": null,
+        "generatedPath": null,
+        "proposedPath": "art/deaths/bycatch.png",
+        "selectedSource": null
+      },
+      "popupStatus": "owner-approved",
+      "readyForGameplay": true
+    },
+    {
+      "id": "chapter-05:ch5_boathouse_fatal_under_cover",
+      "when": {
+        "end": "chapter-05:ch5_boathouse_fatal_under_cover"
+      },
+      "title": "UNDER COVER",
+      "body": [
+        "The hull remains undamaged. The storage system reports no missing equipment."
+      ],
+      "narrativeBeat": "The hull remains undamaged. The storage system reports no missing equipment.",
+      "artwork": {
+        "id": "security_park/under_cover",
+        "status": "approved",
+        "dimensions": [
+          314,
+          206
+        ],
+        "scale": 2,
+        "selectedPath": null,
+        "generatedPath": null,
+        "proposedPath": "art/deaths/under_cover.png",
+        "selectedSource": null
+      },
+      "popupStatus": "owner-approved",
+      "readyForGameplay": true
+    },
+    {
+      "id": "chapter-05:ch5_bin_fatal_nothing_to_hide",
+      "when": {
+        "end": "chapter-05:ch5_bin_fatal_nothing_to_hide"
+      },
+      "title": "NOTHING TO HIDE",
+      "body": [
+        "Your request has been processed in strict confidence. A complete recording remains available for inspection."
+      ],
+      "narrativeBeat": "Your request has been processed in strict confidence. A complete recording remains available for inspection.",
+      "artwork": {
+        "id": "security_park/nothing_to_hide",
+        "status": "approved",
+        "dimensions": [
+          314,
+          206
+        ],
+        "scale": 2,
+        "selectedPath": null,
+        "generatedPath": null,
+        "proposedPath": "art/deaths/nothing_to_hide.png",
+        "selectedSource": null
+      },
+      "popupStatus": "owner-approved",
+      "readyForGameplay": true
+    },
+    {
+      "id": "chapter-05:ch5_gate_fatal_closed_to_the_public",
+      "when": {
+        "end": "chapter-05:ch5_gate_fatal_closed_to_the_public"
+      },
+      "title": "CLOSED TO THE PUBLIC",
+      "body": [
+        "The welcoming function reports one visitor admitted. The security function reports one intrusion prevented. Both tests have passed."
+      ],
+      "narrativeBeat": "The welcoming function reports one visitor admitted. The security function reports one intrusion prevented. Both tests have passed.",
+      "artwork": {
+        "id": "security_park/closed_to_the_public",
+        "status": "approved",
+        "dimensions": [
+          314,
+          206
+        ],
+        "scale": 2,
+        "selectedPath": null,
+        "generatedPath": null,
+        "proposedPath": "art/deaths/closed_to_the_public.png",
+        "selectedSource": null
+      },
+      "popupStatus": "owner-approved",
+      "readyForGameplay": true
+    },
+    {
+      "id": "chapter-05:fatal_perimeter_complete",
+      "when": {
+        "end": "chapter-05:fatal_perimeter_complete"
+      },
+      "title": "PERIMETER COMPLETE",
+      "body": [
+        "INSTALLATION COMPLETE. NO PERSONNEL REQUIRED."
+      ],
+      "narrativeBeat": "INSTALLATION COMPLETE. NO PERSONNEL REQUIRED.",
+      "artwork": {
+        "id": "security_park/perimeter_complete",
+        "status": "approved",
+        "dimensions": [
+          314,
+          206
+        ],
+        "scale": 2,
+        "selectedPath": null,
+        "generatedPath": null,
+        "proposedPath": "art/deaths/perimeter_complete.png",
+        "selectedSource": null
+      },
+      "popupStatus": "owner-approved",
+      "readyForGameplay": true
+    },
+    {
+      "id": "chapter-05:fatal_please_remain_dispersed",
+      "when": {
+        "end": "chapter-05:fatal_please_remain_dispersed"
+      },
+      "title": "PLEASE REMAIN DISPERSED",
+      "body": [
+        "The crust closes around your shoulders. THANK YOU FOR YOUR COOPERATION."
+      ],
+      "narrativeBeat": "The crust closes around your shoulders. THANK YOU FOR YOUR COOPERATION.",
+      "artwork": {
+        "id": "security_park/please_remain_dispersed",
+        "status": "approved",
+        "dimensions": [
+          314,
+          206
+        ],
+        "scale": 2,
+        "selectedPath": null,
+        "generatedPath": null,
+        "proposedPath": "art/deaths/please_remain_dispersed.png",
+        "selectedSource": null
+      },
+      "popupStatus": "owner-approved",
+      "readyForGameplay": true
+    },
+    {
+      "id": "chapter-05:ch5_grounds_fatal_padded",
+      "when": {
+        "end": "chapter-05:ch5_grounds_fatal_padded"
+      },
+      "title": "PADDED FOR YOUR PROTECTION",
+      "body": [
+        "The padding prevents damage to the demonstration equipment."
+      ],
+      "narrativeBeat": "The padding prevents damage to the demonstration equipment.",
+      "artwork": {
+        "id": "security_park/padded_for_your_protection",
+        "status": "approved",
+        "dimensions": [
+          314,
+          206
+        ],
+        "scale": 2,
+        "selectedPath": null,
+        "generatedPath": null,
+        "proposedPath": "art/deaths/padded_for_your_protection.png",
+        "selectedSource": null
+      },
+      "popupStatus": "owner-approved",
+      "readyForGameplay": true
+    },
+    {
+      "id": "chapter-05:ch5_grounds_fatal_off_target",
+      "when": {
+        "end": "chapter-05:ch5_grounds_fatal_off_target"
+      },
+      "title": "OFF TARGET",
+      "body": [
+        "The evacuation succeeds. The landing is outside the equipment's remit."
+      ],
+      "narrativeBeat": "The evacuation succeeds. The landing is outside the equipment's remit.",
+      "artwork": {
+        "id": "security_park/off_target",
+        "status": "approved",
+        "dimensions": [
+          314,
+          206
+        ],
+        "scale": 2,
+        "selectedPath": null,
+        "generatedPath": null,
+        "proposedPath": "art/deaths/off_target.png",
+        "selectedSource": null
+      },
+      "popupStatus": "owner-approved",
+      "readyForGameplay": true
     }
   ]
 }
