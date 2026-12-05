@@ -2,7 +2,8 @@
 // DEVELOPMENT / REVIEW ONLY (game issue #27). Not part of the game and never loaded by it.
 //
 // Builds tools/review/review-starts.generated.js: genuine saves at chapter boundaries, for reviewing the
-// Chapter 3 -> 4 hand-off, Chapter 4 and the Form 27B-6 transitions without replaying the whole game.
+// Chapter 3 -> 4 and Chapter 4 -> 5 hand-offs, Chapters 4 and 5 and the Form 27B-6 transitions without replaying the whole
+// game (Chapter 5: docs/109).
 // Every save is a real playthrough made by the real rules from Rules.begin, with real dice (the QA route
 // catalogue, game/qa/ch03_routes.js, finds fixed seeds whose rolls take each route): no invented
 // inventory, flags or rolls. Each save stands on a chapter's last node, its CONTINUE not yet taken, so
@@ -172,6 +173,213 @@ for (const [id, target, fatal, note] of CH4) {
     save: Rules.serialize(story, found.state, { presented: found.state.transcript.length, points: { checkpoint: { chapter: 'chapter-04', state: found.entry, cursor: { presented: found.entry.presentFrom } }, retry: null } }) });
 }
 starts.push(...ch4Starts);
+
+// Chapter 5 (docs/109): the three Chapter 4 park exits, standing before their CONTINUE (the Form 27B-6 printer and
+// Chapter 5's route-specific opening play when it is pressed), then Chapter 5 moments, every fatal ending and every
+// surviving ending. Same method as Chapter 4: real paths found with the real rules from real Chapter 3 endings, real
+// dice; a fatal (or rolled) moment stands on the deciding input, from a playthrough seed whose real roll goes there.
+// The rules state that decides what can happen next: `taken` matters only for `once` choices and entries.
+const ONCE = new Set();
+Object.entries(story.chapters).forEach(([ch, c]) => Object.entries(c.nodes).forEach(([id, n]) => {
+  (n.choices || []).forEach((x) => { if (x.once) ONCE.add(ch + ':' + id + ':' + x.id); });
+  ['show', 'use'].forEach((vb) => Object.entries(n[vb] || {}).forEach(([it, e]) => { if (e.once) ONCE.add(ch + ':' + id + ':' + it + ':' + vb); }));
+}));
+// Search key: per node, only what something ahead can read (flags, held items, item marks, check outcomes), as the
+// validator's liveKeys walk; plus the flags the targets below test. The path found is replayed with the real rules.
+const KEEP = ['ch5_exit_approach', 'ch5_bin_returned'];
+const liveAhead = (() => {
+  const ch = story.chapters['chapter-05'].nodes, reads = {}, succ = {};
+  const scan = (v, acc) => { if (Array.isArray(v)) return v.forEach((x) => scan(x, acc)); if (!v || typeof v !== 'object') return;
+    for (const [k, x] of Object.entries(v)) {
+      if ((k === 'flag' || k === 'notFlag') && typeof x === 'string') acc.f.add(x); else if (k === 'flagIs' && Array.isArray(x)) acc.f.add(x[0]);
+      else if ((k === 'has' || k === 'lacks') && typeof x === 'string') acc.i.add(x); else if ((k === 'item' || k === 'itemNot') && Array.isArray(x)) acc.i.add(x[0]);
+      else if (['passed', 'failed', 'untried'].includes(k) && typeof x === 'string') acc.c.add(x); else if (k === 'check' && x && x.id) acc.c.add(x.id);
+      else if ((k === 'show' || k === 'use') && x && typeof x === 'object' && !Array.isArray(x)) Object.keys(x).forEach((i) => acc.i.add(i));
+      scan(x, acc);
+    } };
+  for (const [id, n] of Object.entries(ch)) {
+    reads[id] = { f: new Set(), i: new Set(), c: new Set() }; scan(n, reads[id]);
+    succ[id] = new Set(); JSON.stringify(n).replace(/"to":"([a-z0-9_]+)"/g, (_, t) => { if (ch[t]) succ[id].add(t); });
+  }
+  const live = {};
+  for (const id of Object.keys(ch)) {
+    const seen = new Set([id]), q = [id], acc = { f: new Set(KEEP), i: new Set(), c: new Set() };
+    while (q.length) { const x = q.pop(); ['f', 'i', 'c'].forEach((k) => reads[x][k].forEach((v) => acc[k].add(v))); succ[x].forEach((t) => { if (!seen.has(t)) { seen.add(t); q.push(t); } }); }
+    live[id] = acc;
+  }
+  return live;
+})();
+const fullKey = (s) => {
+  const L = s.chapter === 'chapter-05' && liveAhead[s.node];
+  if (!L) return JSON.stringify([s.chapter, s.node, s.returnTo, s.flags, s.inventory.slice().sort(), s.items, Object.keys(s.checks).sort().map((k) => [k, s.checks[k].ok]),
+    s.taken.map((t) => t.at + ':' + (t.c || t.item + ':' + t.verb)).filter((k) => ONCE.has(k)).sort()]);
+  return JSON.stringify([s.node, s.returnTo, [...L.f].sort().map((f) => s.flags[f]), s.inventory.filter((i) => L.i.has(i)).sort(), [...L.i].sort().map((i) => s.items[i] || null),
+    Object.keys(s.checks).filter((k) => L.c.has(k)).sort().map((k) => [k, s.checks[k].ok]), s.taken.map((t) => t.at + ':' + (t.c || t.item + ':' + t.verb)).filter((k) => ONCE.has(k)).sort()]);
+};
+// Breadth-first search inside one chapter, keyed on the whole rules state (flags matter in Chapter 5).
+function searchIn(chapter, start, stop, limit) {
+  const seen = new Set(), q = [{ s: Object.assign({}, start, { transcript: [], presentFrom: 0 }), path: [] }];
+  let qi = 0;
+  while (qi < q.length && seen.size < (limit || 400000)) {
+    const { s, path: p } = q[qi]; q[qi++] = null;
+    const hit = stop(s);
+    if (hit) return { path: p, hit };
+    const v = Rules.view(story, s);
+    if (v.end || s.chapter !== chapter) continue;
+    const inputs = v.cards.map((c) => ({ choice: c.id })).concat(...v.items.map((it) => ['show', 'use'].filter((vb) => it[vb]).map((vb) => ({ item: it.id, verb: vb }))));
+    for (const input of inputs) {
+      let t;
+      try { t = Rules.step(story, s, input).state; } catch (e) { continue; }
+      t.transcript = []; t.presentFrom = 0;
+      const k = fullKey(t);
+      if (!seen.has(k)) { seen.add(k); q.push({ s: t, path: p.concat([input]) }); }
+    }
+  }
+  return null;
+}
+const replay = (s, path) => { path.forEach((inp) => { s = Rules.step(story, s, inp).state; }); return s; };
+// Candidate playthroughs: Chapter 3 route seeds (more than Chapter 4 needed: Chapter 5 adds rolls along the way).
+const manyCache = {};
+function seedsOfMany(name, want) {
+  if (manyCache[name]) return manyCache[name];
+  const route = C.ROUTES.find((r) => r.name === name), entry = C.ENTRIES[route.entry], out = [];
+  for (let seed = 1; seed <= 40000 && out.length < want; seed++) {
+    const c2 = C.chapter2End(story, entry, seed);
+    if (!c2) continue;
+    let end;
+    try { end = C.R.stepAll(story, C.enterChapter3(story, c2.end), route.steps); } catch (e) { continue; }
+    if (end.node !== route.end) continue;
+    out.push({ seed, end: route.end, entry: Rules.step(story, end, { choice: Rules.view(story, end).cards[0].id }).state });
+  }
+  return (manyCache[name] = out);
+}
+const CH4_EXITS = [
+  ['ch4-exit-service', 'hotel_service_park_exit', 'service_loading_dock', 'key_stapler'],
+  ['ch4-exit-bridal-corridor', 'hotel_bridal_corridor_park_exit', 'bridal_corridor_departure', 'presenter_release'],
+  ['ch4-exit-bridal-lavatory', 'hotel_bridal_lavatory_park_exit', 'bridal_lavatory_departure', 'presenter_begin']
+];
+const ch5Pool = []; // { seed, from, exitId, ch4entry, ch4path, exitState, ch5entry }
+const ch5Starts = [];
+for (const [id, exitNode, route, routeName] of CH4_EXITS) {
+  const order = [routeName].concat(PICK.map((x) => x[0]).filter((x) => x !== routeName));
+  let made = false;
+  for (const name of order) {
+    const seeds = seedsOfMany(name, 48);
+    if (!seeds.length) continue;
+    const r = search(seeds[0].entry, (s) => s.node === exitNode);
+    if (!r) continue;
+    for (const cand of seeds) {
+      let ex;
+      try { ex = replay(cand.entry, r.path); } catch (e) { continue; }
+      if (ex.node !== exitNode || ex.flags.ch4_exit_route !== route) continue;
+      const ch5entry = Rules.step(story, ex, { choice: Rules.view(story, ex).cards[0].id }).state;
+      if (ch5entry.chapter !== 'chapter-05') throw new Error(exitNode + ' does not enter Chapter 5');
+      ch5Pool.push({ seed: cand.seed, from: cand.end, exitId: id, exitNode, ch4entry: cand.entry, ch4path: r.path, exitState: ex, ch5entry });
+      if (!made) {
+        made = true;
+        const items = ex.inventory.map((i) => story.items[i].name).join(', ');
+        ch5Starts.push({ id, group: 'Chapter 4 ending -> Chapter 5 (Form 27B-6, route-specific opening)', label: 'CH4 ENDING ' + exitNode.toUpperCase().replace(/_/g, ' '),
+          note: 'ch4_exit_route ' + route + ' · press CONTINUE: the printer, then Chapter 5 opens with this route\'s arrival paragraph · via CH3 ' + cand.end.toUpperCase().replace(/_/g, ' ') + ' · carries: ' + (items || 'nothing'),
+          seed: cand.seed, node: 'chapter-04:' + exitNode,
+          save: Rules.serialize(story, ex, { presented: ex.transcript.length, points: { checkpoint: { chapter: 'chapter-04', state: cand.entry, cursor: { presented: cand.entry.presentFrom } }, retry: null } }) });
+      }
+    }
+    if (made) break;
+  }
+  if (!made) throw new Error('no review playthrough reaches ' + exitNode);
+}
+// Chapter 5 targets: [id, label, stop(state) or node id, mode, note]. mode: false = the moment (stand on the input
+// before it), 'fatal' = a fatal ending (stand on the deciding input; a check's fatal roll comes from the seed).
+const at = (node, extra) => Object.assign((s) => s.chapter === 'chapter-05' && s.node === node && (!extra || extra(s)), { node });
+const CH5 = [
+  ['ch5-squirrels', at('ch5_open_squirrels'), false, 'the wired shrubs and the squirrels'],
+  ['ch5-paper-hat', at('ch5_pav_hat_success'), false, 'paper-hat crossing: the printed line of the folded paper'],
+  ['ch5-rep-badge', at('ch5_pav_rep_badge'), false, 'SHOW the Temporary Examiner Badge to the representative (no echo; the node narrates it)'],
+  ['ch5-demo-mode', at('ch5_pav_demo_mode'), false, 'demonstration mode: every concealed device presents itself'],
+  ['ch5-restroom-lens', at('ch5_rest_lens'), false, 'restroom sensor plate (LENS OBSTRUCTED -> CLEANING SUSPENDED: glyph fallback)'],
+  ['ch5-keeper-cloth', at('ch5_keep_conversation'), false, 'park keeper portrait and background; the maintenance cloth is offered'],
+  ['ch5-dog-yard', at('ch5_yard_lead'), false, 'mechanical dog: the SHOUT "SIT!". spoken card, drawn as authored'],
+  ['ch5-protector', at('ch5_robot_pickup'), false, 'the Public Protector'],
+  ['ch5-park-map', at('ch5_park_map'), false, 'the park map'],
+  ['ch5-lake-boat', at('ch5_lake_boat_countermeasures'), false, 'the security boat\'s countermeasures'],
+  ['ch5-boathook', at('ch5_boathouse_cabinet_boathook'), false, 'boathouse cabinet: the boathook is acquired'],
+  ['ch5-boathouse-collapse', at('ch5_boathouse_toilet_collapse'), false, 'B31: intact cubicle through the impact; CONTINUE shows the collapse aftermath'],
+  ['ch5-bin-teaspoon', at('ch5_bin_spoon'), false, 'incinerator bin: the teaspoon is acquired'],
+  ['ch5-bin-return', at('ch5_bin_inspect', (s) => s.flags.ch5_bin_returned === true), false, 'bin on return: "You turn back to the bin." plus the tray line (conditional runs)'],
+  ['ch5-property-station', at('ch5_station_broken'), false, 'property-return station: broken property bits'],
+  ['ch5-fence-switch', at('fence_building_service_room'), false, 'fence-side service room (RUN / STOP: glyph fallback)'],
+  ['ch5-foam-hut', at('control_hut'), false, 'foam lawn control hut'],
+  ['ch5-cartridge', at('take_cartridge'), false, 'service depot: the foam-release cartridge is acquired'],
+  ['ch5-dispatch-yard', at('dispatch_yard'), false, 'dispatch yard (the badge you read names the office)'],
+  ['ch5-walkway-boathook', at('ch5_grounds_boathook_stop'), false, 'anti-loitering walkway: the boathook stops the belt'],
+  ['ch5-cordon', at('ch5_grounds_cordon_marker'), false, 'marker-cart cordon'],
+  ['ch5-quiet-garden', at('ch5_grounds_quiet_garden'), false, 'quiet garden'],
+  ['ch5-evacuation-apron', at('ch5_grounds_evacuation_apron'), false, 'evacuation apron'],
+  ['ch5-inventory-seven', (s) => s.chapter === 'chapter-05' && s.inventory.length >= 7, false, 'seven or more items carried: the six visible slots scroll'],
+  ['ch5-fatal-dont-whiz', at('ch5_open_fatal_well_grounded'), 'fatal', 'DON\'T WHIZ ON THE ELECTRIC FENCE!'],
+  ['ch5-fatal-squeaky-clean', at('ch5_rest_fatal_squeaky_clean'), 'fatal', 'SQUEAKY CLEAN'],
+  ['ch5-fatal-read-only', at('ch5_robot_read_only'), 'fatal', 'READ ONLY'],
+  ['ch5-fatal-clear-the-deck', at('ch5_lake_fatal_clear_the_deck'), 'fatal', 'CLEAR THE DECK'],
+  ['ch5-fatal-bycatch', at('ch5_lake_fatal_bycatch'), 'fatal', 'BYCATCH'],
+  ['ch5-fatal-under-cover', at('ch5_boathouse_fatal_under_cover'), 'fatal', 'UNDER COVER'],
+  ['ch5-fatal-nothing-to-hide', at('ch5_bin_fatal_nothing_to_hide'), 'fatal', 'NOTHING TO HIDE'],
+  ['ch5-fatal-closed', at('ch5_gate_fatal_closed_to_the_public'), 'fatal', 'CLOSED TO THE PUBLIC'],
+  ['ch5-fatal-perimeter', at('fatal_perimeter_complete'), 'fatal', 'PERIMETER COMPLETE'],
+  ['ch5-fatal-dispersed', at('fatal_please_remain_dispersed'), 'fatal', 'PLEASE REMAIN DISPERSED'],
+  ['ch5-fatal-padded', at('ch5_grounds_fatal_padded'), 'fatal', 'PADDED FOR YOUR PROTECTION'],
+  ['ch5-fatal-off-target', at('ch5_grounds_fatal_off_target'), 'fatal', 'OFF TARGET'],
+  ['ch5-exit-service-gate', at('service_gate_exit'), false, 'surviving ending: service pedestrian gate'],
+  ['ch5-exit-dispatch-gate', at('dispatch_gate_exit'), false, 'surviving ending: dispatch gate'],
+  ['ch5-exit-towpath', at('ch5_grounds_towpath_exit'), false, 'surviving ending: canal towpath'],
+  ['ch5-exit-road-launched', at('ch5_grounds_service_road', (s) => s.flags.ch5_exit_approach === 'launched'), false, 'surviving ending: service road (launched)'],
+  ['ch5-exit-road-walked', at('ch5_grounds_service_road', (s) => s.flags.ch5_exit_approach === 'walked'), false, 'surviving ending: service road (walked)']
+];
+// The input at a state whose outcome can be `stop` (a checked choice or entry with pass / fail there, or a plain one).
+function decidingInputs(s) {
+  const v = Rules.view(story, s);
+  return v.cards.map((c) => ({ choice: c.id })).concat(...v.items.map((it) => ['show', 'use'].filter((vb) => it[vb]).map((vb) => ({ item: it.id, verb: vb }))));
+}
+const pools = {};
+for (const p of ch5Pool) (pools[p.exitId] = pools[p.exitId] || []).push(p);
+for (const [id, stop, mode, note] of CH5) {
+  let found = null;
+  for (const exitId of Object.keys(pools)) {
+    const pool = pools[exitId];
+    for (const base of pool.slice(0, 8)) {
+      // A path to a state one input before the target, on this playthrough's dice.
+      const r = searchIn('chapter-05', base.ch5entry, (s) => {
+        for (const inp of decidingInputs(s)) {
+          let t; try { t = Rules.step(story, s, inp).state; } catch (e) { continue; }
+          if (stop(t)) return inp;
+          // A check whose other outcome reaches the target: try it on other seeds below.
+          const n = story.chapters[s.chapter].nodes[s.node], e = inp.choice ? n.choices.find((c) => c.id === inp.choice) : n[inp.verb] && n[inp.verb][inp.item];
+          if (e && e.check && stop.node && [e.pass, e.fail].some((o) => o && o.to === stop.node)) return { inp, other: true };
+        }
+        return null;
+      }, 150000);
+      if (!r) continue;
+      const hitInput = r.hit.other ? r.hit.inp : r.hit;
+      for (const cand of r.hit.other ? pool : [base]) {
+        let s;
+        try { s = replay(cand.ch5entry, r.path); } catch (e) { continue; }
+        let t; try { t = Rules.step(story, s, hitInput).state; } catch (e) { continue; }
+        if (stop(t)) { found = { cand, state: s, input: hitInput }; break; }
+      }
+      if (found) break;
+    }
+    if (found) break;
+  }
+  if (!found) throw new Error('no review playthrough reaches Chapter 5 moment ' + id);
+  process.stderr.write('  ch5 ' + id + ' <- ' + found.state.node + '\n');
+  const fatal = mode === 'fatal';
+  const label = fatal ? 'CH5 FATAL ' + note : 'CH5 ' + id.replace(/^ch5-/, '').toUpperCase().replace(/-/g, ' ');
+  ch5Starts.push({ id, group: fatal ? 'Chapter 5 fatal endings (real playthroughs)' : /^ch5-exit/.test(id) ? 'Chapter 5 surviving endings (real playthroughs)' : 'Chapter 5 moments (real playthroughs)', label,
+    note: 'stands on ' + found.state.node + '; ' + (found.input.choice || found.input.verb + ' ' + found.input.item).toUpperCase() + (fatal ? ' is fatal on this playthrough' : ' leads to it') + ' (' + note + ') · via CH4 ' + found.cand.exitNode.toUpperCase().replace(/_/g, ' '),
+    next: found.input, seed: found.cand.seed, node: 'chapter-05:' + found.state.node,
+    // The restore point real play records on entering Chapter 5 (docs/96).
+    save: Rules.serialize(story, found.state, { presented: found.state.transcript.length, points: { checkpoint: { chapter: 'chapter-05', state: found.cand.ch5entry, cursor: { presented: found.cand.ch5entry.presentFrom } }, retry: null } }) });
+}
+starts.push(...ch5Starts);
 const out = '// GENERATED by tools/review/build-review-starts.js for content ' + story.version + '. DEVELOPMENT / REVIEW ONLY.\n'
   + 'window.REVIEW_STARTS = ' + JSON.stringify({ story: story.id, version: story.version, starts: earlier.concat(starts) }, null, 1) + ';\n';
 fs.writeFileSync(path.join(__dirname, 'review-starts.generated.js'), out);

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Self-test for tools/story-sync/sync.js (docs/97). Offline and dependency-free: it builds a
 // throwaway "public storyboard" git repository from this game's own story/ files (plus an unconsumed
-// Chapter 5 stub, storyboard-only annotations and a Chapter-5-only item; Chapter 3 is consumed since
+// Chapter 6 stub (Chapter 5 is consumed since docs/109), storyboard-only annotations and a Chapter-6-only item; Chapter 3 is consumed since
 // docs/104 and Chapter 4 since game issue #27; later a narrative-only chapter, the published narrative-only
-// Chapter 4 fixture qa-fixtures/chapter-04.wip.json published as an unconsumed Chapter 5), and a minimal
+// Chapter 4 fixture qa-fixtures/chapter-04.wip.json published as an unconsumed Chapter 6), and a minimal
 // copy of the game tools, then
 // proves the projection, the pinning, and every refusal. The real story/ is never touched.
 'use strict';
@@ -36,16 +36,16 @@ try {
   for (const f of ['storyboard-manifest.json', 'items.draft.json', 'artwork.draft.json', 'storyboard-layout.json']) fs.cpSync(path.join(ROOT, 'story', f), path.join(PUB, 'story', f));
   fs.cpSync(path.join(ROOT, 'story/chapters'), path.join(PUB, 'story/chapters'), { recursive: true });
   const m = J(PUB, 'story/storyboard-manifest.json');
-  m.chapters.push({ id: 'chapter-05', title: 'Chapter 5 — QA stub', file: 'chapters/chapter-05.draft.json', status: 'draft' });
+  m.chapters.push({ id: 'chapter-06', title: 'Chapter 6 — QA stub', file: 'chapters/chapter-06.draft.json', status: 'draft' });
   W(PUB, 'story/storyboard-manifest.json', m);
-  W(PUB, 'story/chapters/chapter-05.draft.json', { title: 'QA stub', start: 'a', scene: 'pavilion/x', nodes: { a: { mode: 'narrative', text: 'Uses qa_pavilion_item.', choices: [], end: true, notes: 'n',
+  W(PUB, 'story/chapters/chapter-06.draft.json', { title: 'QA stub', start: 'a', scene: 'pavilion/x', nodes: { a: { mode: 'narrative', text: 'Uses qa_pavilion_item.', choices: [], end: true, notes: 'n',
     deathPopup: { title: 'QA STUB.', subtitle: 'STUB', description: 'Stub death.', status: 'proposed', artRef: 'pavilion/a_model_citizen' }, endingArt: 'pavilion/a_model_citizen' } } });
   const items = J(PUB, 'story/items.draft.json');
-  items.qa_pavilion_item = { name: 'QA PAVILION ITEM', description: 'Only Chapter 5 mentions it.', slotArt: null, inspectArt: null };
+  items.qa_pavilion_item = { name: 'QA PAVILION ITEM', description: 'Only Chapter 6 mentions it.', slotArt: null, inspectArt: null };
   W(PUB, 'story/items.draft.json', items);
   const ch2 = J(PUB, 'story/chapters/chapter-02.draft.json');
   const endId = Object.keys(ch2.nodes).find((id) => ch2.nodes[id].end);
-  ch2.nodes[endId].storyboardNextChapter = 'chapter-05';
+  ch2.nodes[endId].storyboardNextChapter = 'chapter-06';
   ch2.nodes[endId].notes = 'STORYBOARD-ONLY handoff';
   W(PUB, 'story/chapters/chapter-02.draft.json', ch2);
   // Death popups (docs/98): put the storyboard-only deathPopup / endingArt back on the consumed
@@ -83,11 +83,11 @@ try {
   assert.equal(r.code, 0, r.out); ok('pull pinned revision');
   const lock = J(GAME, 'story/canon.lock.json');
   assert.equal(lock.revision, A);
-  assert.deepEqual(lock.chapters, ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04']); ok('Chapters 3 and 4 consumed (config.json, docs/104, game issue #27)');
-  assert.deepEqual(lock.notConsumed.chapters, ['chapter-05']); ok('unauthorized chapter (Chapter 5 stub) not consumed');
-  assert.ok(lock.notConsumed.items.includes('qa_pavilion_item')); ok('Chapter-5-only item not consumed');
-  assert.ok(!fs.existsSync(path.join(GAME, 'story/chapters/chapter-05.draft.json')));
-  assert.equal(J(GAME, 'story/storyboard-manifest.json').chapters.some((c) => c.id === 'chapter-05'), false);
+  assert.deepEqual(lock.chapters, ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05']); ok('Chapters 3, 4 and 5 consumed (config.json, docs/104, game issue #27, docs/109)');
+  assert.deepEqual(lock.notConsumed.chapters, ['chapter-06']); ok('unauthorized chapter (Chapter 6 stub) not consumed');
+  assert.ok(lock.notConsumed.items.includes('qa_pavilion_item')); ok('Chapter-6-only item not consumed');
+  assert.ok(!fs.existsSync(path.join(GAME, 'story/chapters/chapter-06.draft.json')));
+  assert.equal(J(GAME, 'story/storyboard-manifest.json').chapters.some((c) => c.id === 'chapter-06'), false);
   const gameEnd = J(GAME, 'story/chapters/chapter-02.draft.json').nodes[endId];
   assert.equal(gameEnd.storyboardNextChapter, undefined); assert.equal(gameEnd.notes, undefined);
   assert.equal(JSON.stringify(gameEnd), JSON.stringify(J(ROOT, 'story/chapters/chapter-02.draft.json').nodes[endId])); ok('storyboard-only hand-off stripped; ending behaviour unchanged');
@@ -102,15 +102,20 @@ try {
 
   // 2b. Death popups: projected for consumed chapters, compiled for the runtime (docs/98).
   assert.equal(fs.readFileSync(path.join(GAME, 'story/death-presentations.export.json'), 'utf8'), fs.readFileSync(path.join(ROOT, 'story/death-presentations.export.json'), 'utf8'));
-  assert.ok(lock.notConsumed.deathPresentations.includes('chapter-05:a'));
+  assert.ok(lock.notConsumed.deathPresentations.includes('chapter-06:a'));
   const rt = require(path.join(GAME, 'game/content/death-presentations.generated.js'));
   assert.equal(rt.storyboard.revision, A);
   // Since docs/102 all six consumed deaths have integrated art (Rest Assured + the five Chapter 2 deaths).
   // Game issue #27: + the four Chapter 4 deaths. Since the reconciliation (docs/107 section 11) their art comes from the
   // canonical selectedPath/selectedSource like every other death, with no pending binding.
-  assert.ok(!rt.entries.some((e) => /^chapter-0[35]:/.test(e.id)) && rt.entries.filter((e) => e.art).map((e) => e.id).join() === 'chapter-01:exit_chair_fatal,chapter-02:fatal_sorter,chapter-02:fatal_hopper,chapter-02:fatal_transformation,chapter-02:fatal_planting,chapter-02:fatal_roots,chapter-04:fatal_stall_final_occupancy,chapter-04:fatal_boiler_pressed_and_steamed,chapter-04:fatal_lot61_folded,chapter-04:fatal_bridal_made_to_measure'
-    && rt.entries.filter((e) => /^chapter-04:/.test(e.id)).every((e) => !e.art.binding && /^art\/deaths\/[a-z_]+\.png$/.test(e.art.path) && /^[0-9a-f]{64}$/.test(e.art.sha256) && e.subtitle === undefined), JSON.stringify(rt.entries.map((e) => [e.id, !!e.art])));
-  ok('death export: consumed chapters only (Chapter 5 stub excluded; Chapter 3 has no fatal ending), byte-identical to the real projection; runtime module pinned to the revision; only selected or bound approved art handed over');
+  // Chapter 5 (docs/109): its twelve deaths, approved and pending integration, reach the runtime through the game's pending
+  // binding (art/security_park.provenance.json) at art/deaths/, exactly as the Chapter 4 deaths did before their reconciliation.
+  const CH5_DEATHS = ['ch5_open_fatal_well_grounded', 'ch5_rest_fatal_squeaky_clean', 'ch5_robot_read_only', 'ch5_lake_fatal_clear_the_deck', 'ch5_lake_fatal_bycatch', 'ch5_boathouse_fatal_under_cover',
+    'ch5_bin_fatal_nothing_to_hide', 'ch5_gate_fatal_closed_to_the_public', 'fatal_perimeter_complete', 'fatal_please_remain_dispersed', 'ch5_grounds_fatal_padded', 'ch5_grounds_fatal_off_target'].map((n) => 'chapter-05:' + n);
+  assert.ok(!rt.entries.some((e) => /^chapter-0[36]:/.test(e.id)) && rt.entries.filter((e) => e.art).map((e) => e.id).join() === ['chapter-01:exit_chair_fatal,chapter-02:fatal_sorter,chapter-02:fatal_hopper,chapter-02:fatal_transformation,chapter-02:fatal_planting,chapter-02:fatal_roots,chapter-04:fatal_stall_final_occupancy,chapter-04:fatal_boiler_pressed_and_steamed,chapter-04:fatal_lot61_folded,chapter-04:fatal_bridal_made_to_measure'].concat(CH5_DEATHS).join()
+    && rt.entries.filter((e) => /^chapter-04:/.test(e.id)).every((e) => !e.art.binding && /^art\/deaths\/[a-z_]+\.png$/.test(e.art.path) && /^[0-9a-f]{64}$/.test(e.art.sha256) && e.subtitle === undefined)
+    && rt.entries.filter((e) => /^chapter-05:/.test(e.id)).every((e) => e.art.binding === 'pending-integration' && e.artStatus === 'approved' && /^art\/deaths\/[a-z_]+\.png$/.test(e.art.path) && /^[0-9a-f]{64}$/.test(e.art.sha256) && e.art.scale === 2 && e.subtitle === undefined), JSON.stringify(rt.entries.map((e) => [e.id, !!e.art])));
+  ok('death export: consumed chapters only (Chapter 6 stub excluded; Chapter 3 has no fatal ending), byte-identical to the real projection; runtime module pinned to the revision; only selected or bound approved art handed over');
   const gfile = path.join(GAME, 'game/content/death-presentations.generated.js'), gorig = fs.readFileSync(gfile);
   fs.writeFileSync(gfile, gorig.toString().replace('PERMANENTLY SATISFIED.', 'PERMANENTLY SATISFIED!'));
   r = sync('verify'); assert.equal(r.code, 1); assert.match(r.out, /death-presentations\.generated\.js was edited by hand or is stale/); ok('verify catches a hand-edited runtime popup module');
@@ -124,9 +129,9 @@ try {
   r = sync('pull', '--rev', A, '--from-git', PUB, '--force'); assert.equal(r.code, 0, r.out); assert.ok(fs.readFileSync(f1).equals(orig)); ok('--force restores canon');
 
   // 4. A stray chapter copied in by hand is rejected.
-  fs.writeFileSync(path.join(GAME, 'story/chapters/chapter-05.draft.json'), '{}\n');
+  fs.writeFileSync(path.join(GAME, 'story/chapters/chapter-06.draft.json'), '{}\n');
   r = sync('verify'); assert.equal(r.code, 1); assert.match(r.out, /not part of the canonical projection/); ok('stray local canon rejected');
-  fs.rmSync(path.join(GAME, 'story/chapters/chapter-05.draft.json'));
+  fs.rmSync(path.join(GAME, 'story/chapters/chapter-06.draft.json'));
 
   // 5. Branch names are not pins.
   r = sync('pull', '--rev', 'main', '--from-git', PUB); assert.equal(r.code, 2); ok('pull requires a full commit SHA');
@@ -137,7 +142,7 @@ try {
   const B = commit('B');
   r = sync('status', '--rev', B, '--from-git', PUB); assert.equal(r.code, 0, r.out);
   assert.match(r.out, new RegExp('~ story/chapters/chapter-01.draft.json node ' + c1p.start));
-  assert.match(r.out, /published but not consumed by this game.*chapter-05/); ok('status reports node + art drift and unconsumed chapters');
+  assert.match(r.out, /published but not consumed by this game.*chapter-06/); ok('status reports node + art drift and unconsumed chapters');
   r = sync('status', '--rev', B, '--from-git', PUB, '--fail-on-drift'); assert.equal(r.code, 1); ok('status --fail-on-drift');
   r = sync('verify', '--from-git', PUB); assert.equal(r.code, 0, r.out); ok('pinned build still verifies while public moves on');
   r = sync('pull', '--rev', B, '--from-git', PUB); assert.equal(r.code, 0, r.out);
@@ -207,22 +212,22 @@ try {
   assert.equal(require('crypto').createHash('sha1').update('blob ' + ch4Raw.length + '\0').update(ch4Raw).digest('hex'), 'a0e1ad47a6cf1b3cff01197c3456ec842331d00b', 'fixture is the published Chapter 4 blob');
   const ch4Deaths = Object.entries(ch4.nodes).filter(([, n]) => n.deathPopup).map(([id]) => id).sort();
   assert.ok(ch4.development.notForGameplay === true && Object.keys(ch4.nodes).length === 120 && ch4Deaths.join() === 'fatal_boiler_pressed_and_steamed,fatal_bridal_made_to_measure,fatal_lot61_folded,fatal_stall_final_occupancy');
-  const m4 = JSON.parse(JSON.stringify(m)); m4.chapters = m4.chapters.filter((c) => c.id !== 'chapter-05');
-  m4.chapters.push({ id: 'chapter-05', title: 'Chapter 5 — narrative-only fixture', file: 'chapters/chapter-05.wip.json', status: 'narrative approved · artwork pending · not in game' });
+  const m4 = JSON.parse(JSON.stringify(m)); m4.chapters = m4.chapters.filter((c) => c.id !== 'chapter-06');
+  m4.chapters.push({ id: 'chapter-06', title: 'Chapter 6 — narrative-only fixture', file: 'chapters/chapter-06.wip.json', status: 'narrative approved · artwork pending · not in game' });
   W(PUB, 'story/storyboard-manifest.json', m4);
-  fs.rmSync(path.join(PUB, 'story/chapters/chapter-05.draft.json'));
-  fs.copyFileSync(CH4_FIXTURE, path.join(PUB, 'story/chapters/chapter-05.wip.json'));
+  fs.rmSync(path.join(PUB, 'story/chapters/chapter-06.draft.json'));
+  fs.copyFileSync(CH4_FIXTURE, path.join(PUB, 'story/chapters/chapter-06.wip.json'));
   const k4 = J(PUB, 'story/sync-contract.json'); k4.storyboardOnlyFields.chapter = ['development']; k4.requiredChapters = m4.chapters.map((c) => c.id); W(PUB, 'story/sync-contract.json', k4);
   // What the public exporter publishes for this manifest: exactly the consumed deaths (the narrative-only chapter's skipped).
   fs.writeFileSync(path.join(PUB, 'story/death-presentations.export.json'), fs.readFileSync(path.join(ROOT, 'story/death-presentations.export.json')));
   const G4 = commit('G4 narrative-only chapter');
   r = sync('pull', '--rev', G4, '--from-git', PUB, '--force'); assert.equal(r.code, 0, r.out);
   const lock4 = J(GAME, 'story/canon.lock.json');
-  assert.deepEqual(lock4.notConsumed.chapters, ['chapter-05']); assert.deepEqual(lock4.notConsumed.deathPresentations, []);
-  assert.ok(!fs.existsSync(path.join(GAME, 'story/chapters/chapter-05.wip.json')));
+  assert.deepEqual(lock4.notConsumed.chapters, ['chapter-06']); assert.deepEqual(lock4.notConsumed.deathPresentations, []);
+  assert.ok(!fs.existsSync(path.join(GAME, 'story/chapters/chapter-06.wip.json')));
   assert.equal(fs.readFileSync(path.join(GAME, 'story/death-presentations.export.json'), 'utf8'), fs.readFileSync(path.join(ROOT, 'story/death-presentations.export.json'), 'utf8'));
   ok('narrative-only chapter (notForGameplay): the death export re-derives without its four fatal briefs; the chapter is published but not consumed');
-  r = sync('status', '--rev', G4, '--from-git', PUB); assert.ok(!/cannot be re-derived/.test(r.out), r.out); assert.match(r.out, /published but not consumed by this game.*chapter-05/);
+  r = sync('status', '--rev', G4, '--from-git', PUB); assert.ok(!/cannot be re-derived/.test(r.out), r.out); assert.match(r.out, /published but not consumed by this game.*chapter-06/);
   ok('status against the narrative-only chapter reports it unconsumed, with no re-derivation error');
   // Mutant: the pre-port sync.js (no notForGameplay skip) cannot pull any revision carrying the real Chapter 4.
   const syncFile = path.join(GAME, 'tools/story-sync/sync.js'), syncGood = fs.readFileSync(syncFile, 'utf8');
@@ -235,8 +240,8 @@ try {
   ok('mutant: without the notForGameplay skip a narrative-only chapter refuses the pull (the defect this port fixes)');
   // Consuming a narrative-only chapter is refused, whatever config.json says.
   const cfgFile = path.join(GAME, 'tools/story-sync/config.json'), cfgGood = fs.readFileSync(cfgFile, 'utf8'), cfg = JSON.parse(cfgGood);
-  cfg.chapters.push('chapter-05'); fs.writeFileSync(cfgFile, JSON.stringify(cfg, null, 2) + '\n');
-  r = sync('pull', '--rev', G4, '--from-git', PUB, '--force'); assert.equal(r.code, 1); assert.match(r.out, /chapter-05 is published as narrative only \(development\.notForGameplay\) and cannot be consumed/);
+  cfg.chapters.push('chapter-06'); fs.writeFileSync(cfgFile, JSON.stringify(cfg, null, 2) + '\n');
+  r = sync('pull', '--rev', G4, '--from-git', PUB, '--force'); assert.equal(r.code, 1); assert.match(r.out, /chapter-06 is published as narrative only \(development\.notForGameplay\) and cannot be consumed/);
   fs.writeFileSync(cfgFile, cfgGood);
   ok('a narrative-only chapter cannot be consumed even if config.json lists it');
 

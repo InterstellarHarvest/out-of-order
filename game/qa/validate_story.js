@@ -37,7 +37,7 @@ const text = (entries) => entries.map((e) => e.runs.map((r) => r.text).join(' ')
 // reception, both fixtures, every mutant) is also walked with liveKeys, with and without
 // routeMarks, and must report the same verdict, the same errors (state keys aside) and observe
 // exactly the same nodes, variants, outcomes, items, choices and entries as the full-key walk.
-const liveEq = { compared: 0, diffs: [] };
+const liveEq = { compared: 0, freeSkip: 0, diffs: [] };
 const rawValidate = Rules.validateStory;
 const normErr = (e) => e.replace(/ with state \[.*$/, ' with state <key>').replace(/from state \[.*$/, 'from state <key>');
 const errSet = (r) => [...new Set(r.errors.map(normErr))].sort();
@@ -63,6 +63,14 @@ Rules.validateStory = function (story, cs, opts) {
     if (!same(errSet(split), errSet(live))) d.push('split errors');
     if (!same(so.seen, lo.seen) || !same(so.used, lo.used)) d.push('split observations');
     if (live.stats && split.stats && live.stats.reachableStates !== split.stats.reachableStates) d.push('split states');
+    // Chapter 5 (docs/109): the walk does not step a free INSPECT / READ whose only result is a mark nothing tests (it would
+    // merge back into the same state). The same walk with every free action stepped gives the same verdict, errors,
+    // observations and states.
+    const no = {};
+    const stepped = rawValidate(story, cs, Object.assign({}, opts, { routeMarks, liveKeys: true, chapterSplit: true, observe: no, _noFreeSkip: true }));
+    liveEq.freeSkip++;
+    if (stepped.ok !== split.ok || !same(errSet(stepped), errSet(split)) || !same(no.seen, so.seen) || !same(no.used, so.used)
+      || (split.stats && stepped.stats && (split.stats.reachableStates !== stepped.stats.reachableStates || split.stats.endingStates !== stepped.stats.endingStates))) d.push('free-action skip');
     if (d.length) liveEq.diffs.push({ routeMarks, d, full: errSet(full).slice(0, 2), live: errSet(live).slice(0, 2), split: errSet(split).slice(0, 3), chapters: Object.keys(story.chapters) });
   });
   return r;
@@ -1010,6 +1018,7 @@ function seedFor(story, script, check, ok) {
   const G = 'validator';
   check(G, 'liveKeys: every validated story (reception, fixtures, every mutant; with and without routeMarks) gives the same verdict, errors and observations as the full-key walk',
     liveEq.compared >= 40 && liveEq.diffs.length === 0, { compared: liveEq.compared, diffs: liveEq.diffs.slice(0, 3) });
+  check(G, 'the free INSPECT / READ skip (docs/109): every validated story walks identically with every free action stepped', liveEq.freeSkip >= 40 && !liveEq.diffs.some((x) => x.d.includes('free-action skip')), { n: liveEq.freeSkip });
   const sample = [];
   [fixture(), Rules.clone(ENDINGS)].forEach((st) => {
     let s = Rules.begin(st, { seed: 'copy' }).state;

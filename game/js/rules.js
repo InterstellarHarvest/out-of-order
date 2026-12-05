@@ -2465,7 +2465,11 @@
     var restartFrom = [];
     var endAt = {}; // reachable states standing on an authored ending (end: true), by node
     var backless = {};
+    var barrierExits = [];
     function follow(fromId, s) {
+      // QA only (opts.barrierStop, with liveBarrier): a step into a barrier chapter is a finished exit, not walked (the
+      // earlier chapters' own suites; the importer always walks the barrier chapter).
+      if (o.barrierStop && o.liveBarrier && o.liveBarrier.indexOf(s.chapter) !== -1) { barrierExits.push(fromId); return; }
       // Item coverage is noted for every reachable state before any merge (a liveKeys merge may keep a
       // representative that does not hold an item nothing ahead reads; the item was still held here).
       s.inventory.forEach(function (id) { seen['item ' + id + ' description[' + variantIndex2(items[id].description, s) + ']'] = true; });
@@ -2579,8 +2583,12 @@
       });
       s.inventory.forEach(function (id) {
         seen['item ' + id + ' description[' + variantIndex2(items[id].description, s) + ']'] = true;
-        if (itemMarks(s, id).indexOf('inspected') === -1) follow(fromId, bare(walkStep(s, { item: id, verb: 'inspect' })));
-        if (items[id].read && itemMarks(s, id).indexOf('read') === -1) follow(fromId, bare(walkStep(s, { item: id, verb: 'read' })));
+        // routeMarks: a free INSPECT / READ whose only result is a mark nothing tests (an item with no inspect behaviour,
+        // or a READ that only marks itself; routeMark registers every other case) steps into a state with exactly this
+        // state's key: the walk would merge it here and never process it, and the step itself observes nothing. It is not
+        // stepped (Chapter 5, docs/109: most of the walk's time). validate_story.js proves the walks identical.
+        if (itemMarks(s, id).indexOf('inspected') === -1 && !(routeMark && !routeMark[id + ':inspected'] && !o._noFreeSkip)) follow(fromId, bare(walkStep(s, { item: id, verb: 'inspect' })));
+        if (items[id].read && itemMarks(s, id).indexOf('read') === -1 && !(routeMark && !routeMark[id + ':read'] && !o._noFreeSkip)) follow(fromId, bare(walkStep(s, { item: id, verb: 'read' })));
         ['show', 'use'].forEach(function (verb) {
           if (!openEntry(story, s, id, verb)) return;
           used.entries[where + ':' + verb + ':' + id] = true;
@@ -2613,6 +2621,7 @@
       });
     }
     chapterIds.forEach(function (chId) {
+      if (o.barrierStop && o.liveBarrier && o.liveBarrier.indexOf(chId) !== -1) return; // not walked (QA only)
       Object.keys(story.chapters[chId].nodes).forEach(function (id) {
         var n = story.chapters[chId].nodes[id];
         var w = chId + ':' + id;
@@ -2657,6 +2666,7 @@
     // fatal / retry outcome in the rules yet (owner lock [75] is a later, separate contract).
     var canFinish = {};
     Object.keys(endAt).forEach(function (w) { endAt[w].forEach(function (k) { canFinish[k] = true; }); });
+    barrierExits.forEach(function (k) { canFinish[k] = true; });
     // Equivalent backwards reachability, O(states + transitions) instead of rescanning
     // every edge until convergence. This changes validation cost, not route semantics.
     var predecessors = {};

@@ -280,7 +280,9 @@ const restoreSame = (s) => {
 {
   const g = 'engine';
   // Mutants: the validator refuses broken art states, so a typo can never ship silently.
-  const mut = (fn) => { const s = JSON.parse(JSON.stringify(story)); fn(s); return Rules.validateStory(s, null, { routeMarks: true, liveKeys: true }); };
+  // Chapter 5 (docs/109): the importer's barrier; the mutants concern Chapter 1, so a step into Chapter 5 is a finished
+  // exit (barrierStop, QA only): Prologue-Chapter 4 are walked exactly as before Chapter 5 was consumed.
+  const mut = (fn) => { const s = JSON.parse(JSON.stringify(story)); fn(s); return Rules.validateStory(s, null, { routeMarks: true, liveKeys: true, liveBarrier: ['chapter-05'], barrierStop: true }); };
   const has = (v, re) => !v.ok && v.errors.some((e) => re.test(e));
   check(g, 'mutant: two storage overlays that can show together are refused', has(mut((s) => { s.assets.sceneStates['house_of_tomorrow/storage'][1].if = { flag: 'house_stored_any' }; }), /select at once; at most one overlay/));
   check(g, 'mutant: a state that never shows is refused', has(mut((s) => { s.assets.sceneStates['house_of_tomorrow/utility_exit'][0].if = { flag: 'equipment_registered', notFlag: 'equipment_registered' }; }), /scene state never shown: house_of_tomorrow\/utility_exit#returns_display/));
