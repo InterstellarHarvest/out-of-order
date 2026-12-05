@@ -56,7 +56,7 @@ const CONT_RECEIPT_FILE = 'docs/108_ch04_continuity_owner_approval_receipt_20261
 const CONT_RECEIPT_BLOB = '69eb3837bf95426c0ee29e0bd583bd5c61316c5a'; // OWNER_APPROVAL_RECEIPT.json at CONT_STORYBOARD (and unchanged since)
 // Reconciliation (storyboard PR #86): game main d108834 (the PR #33 merge) published by sync.js publish; the merge is the pin.
 const STORYBOARD = '8beb057000abe11f890fa5843c1e08ed1259dbf8'; // storyboard main, the PR #86 merge (the Chapter 4 reconciliation)
-const CH5_STORYBOARD = 'ed029eb28d38ffc72ea4f1f50a2f3473aefd7e5f'; // the pinned projection: storyboard integration/ch05-gameplay-20261204 (docs/109; moves at re-pin)
+const CH5_STORYBOARD = '65649e11f9a2384ca9caed7ac3c31fc4cf2f5ee8'; // the pinned projection: storyboard main 65649e1, the merge of #87 (docs/109 section 10; moves at re-pin)
 // The classification the published game report fixes: shown by node selection = integrated (24 redesign states + 4 quiet
 // aliases); never node-selected = approved (6 unbound bases + 6 continuity frames, the latter shown only as game-owned references).
 const INTEGRATED = 28, APPROVED = 12;
