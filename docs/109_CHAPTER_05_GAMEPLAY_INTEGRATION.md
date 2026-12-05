@@ -122,3 +122,26 @@ Nate's Gameplay PMO approved all five presentation decisions left open at the re
 2. Re-pin the game to that merge commit (`sync.js pull --rev <sha>`; content hash unchanged), run the content QA.
 3. Merge the game PR (normal merge).
 4. Reconciliation as for Chapter 4 (docs/107 section 11): storyboard step A (`assetPath` = `suggestedFilename` for the 83 records), death export regenerated, then `sync.js publish` from the merged game commit → `integrated` / `reused`; re-pin the game, drop the pending binding.
+
+## 11. Merge and integration-status reconciliation (2026-12-05)
+
+**Authorization:** Nate's Gameplay PMO, 2026-12-05: merge, re-pin, reconcile, verify. No public game deployment. Normal merges only; nothing squashed, rebased, force-pushed or deleted. On Nate's instruction the merges relied on the local QA rather than waiting for GitHub PR CI (the docs/108 #33/#34 practice was not followed).
+
+### 11.1 Merges
+- **Storyboard #87** → storyboard `main` `65649e11f9a2384ca9caed7ac3c31fc4cf2f5ee8`, a normal merge locked to the approved head `ed029eb`, with the same tree. Pages run 47565267238: success; the live site matched `main` byte for byte.
+- **Game #35** was re-pinned to `65649e1` (`4b60b2f`; revision stamps only; content `a1b6b0d1e3cf` unchanged; local content QA 20/20 steps) and merged as game `main` **`1e6d5d207ce74c43c2e8e8fb4bf24dd0d12fb78d`**, locked to `4b60b2f`, with the same tree. Main push QA run 47567677802: content success; browsers skipped by policy on a push. The PR's own CI never completed: the run on `8b12cb4` was cancelled when the re-pin was pushed, and the `4b60b2f` run was skipped because the PR was still a draft at push time.
+
+### 11.2 Storyboard reconciliation (#88, branch `integration/ch05-art-reconciliation-20261205`; storyboard docs/155 section 6)
+Step A (`assetPath` = `suggestedFilename` for the 83 records; previews out of `pending-integration/`), the death export, `selectedSource` for the twelve popups, then **`sync.js publish` from merged game `main` `1e6d5d2`**: 66 records `integrated`, the 17 intentional reuses stay `reused`. Every one of the 83 is shown in play: 56 node-selected scenes (the walk reaches every node), the B31 state, 2 poses and 2 conversation backgrounds, 5 item slots and 5 views, and the 12 popups. QA pins: approved with no path, or integrated with proof from `game-integration.json`. Merged as storyboard `main` **`290721f4de57695a0f134e3aba63b3becfd98f8e`** (normal merge, same tree as `77cba44`). The PR CI's first run timed out in `qa-ch5-browser` waiting for the page to load (60 s, before any assertion; 28/28 locally on the same commit); a rerun of the failed job passed. Pages run 47568969127: success; the live site serves the moved previews at the approved SHA-256, and the old `pending-integration` copies are gone.
+
+### 11.3 Game re-pin (this branch, `agent/ch05-art-reconciliation-20261205`)
+- Re-pin storyboard `main` `290721f`. `pendingArtBindings` is removed (none remain), and `art/security_park.provenance.json` records RECONCILED.
+- Content `a1b6b0d1e3cf` is unchanged, and the `story` object is identical to `main`. The only build changes:
+  - the 71 story-art entries lose `binding` (same paths, same bytes);
+  - 54 of them change `approved` → `integrated`; the 17 reuses stay `reused`;
+  - the 12 death screens leave `build.art` and reach the popup through the death runtime from their canonical path, as in Chapters 1, 2 and 4.
+- QA pins move to the reconciled state; nothing was loosened:
+  - `validate_ch05`: 270 checks.
+  - `validate_story_import`: 12 sources; nothing bound. The Chapter 5 images are excluded from the Prologue count and added to the integrated total.
+  - `validate_ch03`, `qa-sync`, `validate_ch04_redesign`.
+- Verified locally: content QA (every step; story import rerun after its two count pins), Chapter 5 in the browser 130/130, death controls 102/102, end presentation 126/126, `sync.js verify --online` and `status` (in sync with storyboard `main`).
