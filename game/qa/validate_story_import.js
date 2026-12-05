@@ -20,7 +20,8 @@ const CH4_STATUS = 'integrated';
 const REDESIGN_STATUS = 'integrated';
 const REDESIGN_SHOWN = 28;
 const redesignArt = (a) => /_redesign_20261201_|_continuity_20261202_quiet\.png$/.test(a.path) && !a.conditional;
-const ch5Art = (a) => /security_park/.test(a.path) && !a.conditional; // Chapter 5 (docs/109): bound pending integration
+// Chapter 5 (docs/109): its 71 story images and its 12 death screens (art/deaths/), all bound pending integration.
+const ch5Art = (a) => !a.conditional && (/security_park/.test(a.path) || a.binding === 'art/security_park.provenance.json');
 const ch4Art = (a) => /grand_bellevue|pavilion_temporary_staff_pass/.test(a.path) && !a.conditional && a.status !== 'reused' && !redesignArt(a); // the 4 C3 reuse keys stay reused
 const os = require('os');
 const path = require('path');
@@ -145,7 +146,7 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   // docs/104: + the 29 Pavilion images (14 scenes, 8 conversation backgrounds, 7 poses), `integrated` since the
   // integration-status reconciliation (section 11: game build abaf917 published by sync.js publish).
   const pavilionArt = (a) => /pavilion_reboot\//.test(a.path);
-  check(g, 'every art file is recorded with its artwork status and sha256 (28 integrated Prologue + 30 integrated House + 45 integrated Biology Park + 29 integrated Pavilion images, 61 Chapter 4 + Staff Pass images ' + CH4_STATUS + ' at their production paths, ' + REDESIGN_SHOWN + ' shown Chapter 4 redesign + quiet alias frames ' + REDESIGN_STATUS + ', 23 conditional references, 9 reused; Chapter 5: 71 story images bound pending integration, 54 approved + 17 reused)', b.ok
+  check(g, 'every art file is recorded with its artwork status and sha256 (28 integrated Prologue + 30 integrated House + 45 integrated Biology Park + 29 integrated Pavilion images, 61 Chapter 4 + Staff Pass images ' + CH4_STATUS + ' at their production paths, ' + REDESIGN_SHOWN + ' shown Chapter 4 redesign + quiet alias frames ' + REDESIGN_STATUS + ', 23 conditional references, 9 reused; Chapter 5: 83 records (71 story images + 12 death screens) bound pending integration, 66 approved + 17 reused)', b.ok
     && b.meta.art.filter((a) => a.status === 'integrated' && !houseArt(a) && !parkArt(a) && !pavilionArt(a) && !ch4Art(a) && !redesignArt(a)).length === 28 && b.meta.art.filter((a) => a.status === 'integrated' && houseArt(a)).length === 30
     && b.meta.art.filter((a) => a.status === 'integrated' && parkArt(a)).length === 45
     && b.meta.art.filter((a) => a.status === 'integrated' && pavilionArt(a)).length === 29 && b.meta.art.filter(pavilionArt).length === 29
@@ -158,9 +159,9 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
     // superseded by the redesign, now installed but unbound, plus the 4 that re-time a canonical redesign state at a beat).
     && b.meta.art.filter(redesignArt).length === REDESIGN_SHOWN && b.meta.art.filter(redesignArt).every((a) => a.status === REDESIGN_STATUS && !a.binding)
     && b.meta.art.filter((a) => a.conditional).length === 23
-    // docs/109: Chapter 5's 71 story images (56 scenes, 1 scene state, 2 poses, 2 conversation backgrounds, 5 slots, 5 inspections;
-    // its 12 death images reach the popup through the death runtime), all bound pending integration and only they; 17 of them reused.
-    && b.meta.art.filter(ch5Art).length === 71 && b.meta.art.filter(ch5Art).every((a) => a.binding === 'art/security_park.provenance.json' && ['approved', 'reused'].includes(a.status))
+    // docs/109: Chapter 5's 71 story images (56 scenes, 1 scene state, 2 poses, 2 conversation backgrounds, 5 slots, 5 inspections)
+    // and its 12 death screens, all bound pending integration and only they; 17 of them reused.
+    && b.meta.art.filter(ch5Art).length === 83 && b.meta.art.filter((a) => ch5Art(a) && a.kind === 'death-screen').length === 12 && b.meta.art.filter(ch5Art).every((a) => a.binding === 'art/security_park.provenance.json' && ['approved', 'reused'].includes(a.status))
     && b.meta.art.filter(ch5Art).filter((a) => a.status === 'reused').length === 17 && b.meta.art.filter((a) => a.binding).every(ch5Art)
     && b.meta.art.filter((a) => a.status === 'reused' && !ch5Art(a)).length === 9 && b.meta.art.every((a) => a.sha256));
 })();
@@ -541,11 +542,11 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   const ch4Ok = b.meta.art.filter(ch4Art).every((a) => a.status === CH4_STATUS && !a.binding && ch4Prov.some((r) => r.path === a.path && r.sha256 === a.sha256));
   const apprOk = ch4Ok && appr.every((a) => (CH4_STATUS === 'approved' && ch4Art(a)) || (REDESIGN_STATUS === 'approved' && redesignArt(a)) || ch5Art(a) || (a.conditional && cond.some((r) => r.path === a.path && r.sha256 === a.sha256)));
   const pavOk = pav.length === 29 && pav.every((r) => gen.some((a) => a.path === r.path && a.sha256 === r.sha256 && !a.binding));
-  // docs/109: Chapter 5's 54 approved story images (and 17 reused) are bound pending integration at their provenance bytes.
+  // docs/109: Chapter 5's 66 approved records (54 story images + 12 death screens; and 17 reused) are bound pending integration at their provenance bytes.
   const ch5Prov = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/security_park.provenance.json'), 'utf8')).images;
-  const ch5Ok = b.meta.art.filter(ch5Art).length === 71 && b.meta.art.filter(ch5Art).every((a) => a.binding === 'art/security_park.provenance.json' && ch5Prov.some((r) => r.path === a.path && r.sha256 === a.sha256));
+  const ch5Ok = b.meta.art.filter(ch5Art).length === 83 && b.meta.art.filter(ch5Art).every((a) => a.binding === 'art/security_park.provenance.json' && ch5Prov.some((r) => r.path === a.path && r.sha256 === a.sha256));
   check(g, 'the build records every story image with its artwork status and sha256 (28 integrated Prologue + 30 integrated House + 45 integrated Biology Park + 29 integrated Pavilion images matching their provenance; 61 Chapter 4 + Staff Pass images ' + CH4_STATUS + ' at their pinned bytes with no binding; ' + REDESIGN_SHOWN + ' Chapter 4 redesign + quiet alias frames ' + REDESIGN_STATUS + ' at their receipt bytes; otherwise approved only as a conditional reference; none generated)', gen.length === 132 + (CH4_STATUS === 'integrated' ? 61 : 0) + (REDESIGN_STATUS === 'integrated' ? REDESIGN_SHOWN : 0)
-    && appr.length === 23 + 54 + (CH4_STATUS === 'approved' ? 61 : 0) + (REDESIGN_STATUS === 'approved' ? REDESIGN_SHOWN : 0) && apprOk && ch5Ok && redesignOk && prov.length === 30 && houseOk && parkOk && pavOk
+    && appr.length === 23 + 66 + (CH4_STATUS === 'approved' ? 61 : 0) + (REDESIGN_STATUS === 'approved' ? REDESIGN_SHOWN : 0) && apprOk && ch5Ok && redesignOk && prov.length === 30 && houseOk && parkOk && pavOk
     && b.meta.art.every((a) => /^[0-9a-f]{64}$/.test(a.sha256) && typeof a.status === 'string') && !b.meta.art.some((a) => a.status === 'generated'),
     b.meta.art.map((a) => a.status));
   const t = copySource(STORY).edit('artwork.draft.json', (j) => {
