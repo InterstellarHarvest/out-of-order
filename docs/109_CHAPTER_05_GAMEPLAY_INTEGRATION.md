@@ -6,7 +6,7 @@
 **Branches:**
 - Game `agent/ch05-gameplay-integration-20261204`, from `main` `832c6af760100b37f61143cf6592036252de8df1`.
 - Storyboard `integration/ch05-gameplay-20261204`, from `main` `8beb057000abe11f890fa5843c1e08ed1259dbf8`. This follows the Chapter 4 precedent (storyboard docs/154, PR #46); its record is storyboard docs/155.
-- The game pins the storyboard branch head `ed029eb28d38ffc72ea4f1f50a2f3473aefd7e5f` (storyboard draft PR #87). At merge it is re-pinned to the storyboard merge commit (section 9).
+- The game pins the storyboard branch head `ed029eb28d38ffc72ea4f1f50a2f3473aefd7e5f` (storyboard draft PR #87). At merge it is re-pinned to the storyboard merge commit (section 10).
 - Content hash `a1b6b0d1e3cf` (main `9da6439f87df`).
 
 **Sources:** the approved Chapter 5 release, storyboard PR #84 (merge `0f9fe0e`): `story/chapters/chapter-05.draft.json` (start `ch5_park_edge`), the B27/B30 selections, B31 boathouse timing and the B32 final visual audit (83 art records, 66 distinct PNGs, 17 intentional reuses).
@@ -50,7 +50,7 @@ The 83 records are installed byte for byte from the registered storyboard select
 
 **B31:** the collapse aftermath is a canonical node-selected state at `ch5_boathouse_collapse_aftermath` only; the far landing and the impact node show the intact cubicle; the impact's CONTINUE leads to the aftermath node. No game-owned beat state is needed.
 
-**Status:** every record stays `approved` (or `reused`) with `assetPath` null until the post-merge reconciliation (section 9).
+**Status:** every record stays `approved` (or `reused`) with `assetPath` null until the post-merge reconciliation (section 10).
 
 ## 5. What the Chapter 5 walk proves, and what it does not (ruling 1)
 
@@ -104,14 +104,17 @@ Storyboard: every storyboard-review step passes locally (docs/155 section 5).
    - the four surviving endings (the service road both launched and walked).
 4. Regenerate the starts after any content change: `node tools/review/build-review-starts.js`.
 
-## 9. Open items for Nate (no action taken)
+## 9. Presentation decisions: Nate's rulings (2026-12-05)
 
-- **Display names** for the 16 Chapter 5 voices (role names, chosen as for Chapter 4's 21): REPRESENTATIVE, PARK KEEPER, RECORDING, VISITOR, OLD MAN, HANDLER, ANNOUNCER, HIRED ACTOR, TECHNICIAN, SECOND TECHNICIAN, PUBLIC PROTECTOR, PASS READER, OCCUPANT (`park_clock_maintainer`; the text never says "clock"), DEMONSTRATOR, MECHANIC, DISPATCH WORKER.
-- **Printer row:** PARK SECURITY, with the "(provisional title)" note not printed (as "[working title]" was not); the in-game draft stamp keeps the full provisional title.
-- **Silent SHOW:** the three contextual SHOWs of the examiner badge echo nothing (the badge node narrates "You show the badge."); the separate approved card `show_badge` keeps its own echo.
-- **Reuses** are installed at their own paths (17 files duplicate their anchors' bytes), because their canonical `suggestedFilename` names their own path.
-- **Fence glyphs:** with the em-dash fallback, the fence signage reads `PERIMETER MOTOR - RUN - STOP.`
-- **Not done by instruction:** locked REQUIRES / NOT IN INVENTORY cards (game issue #29); the final chapter title; any new art; Chapter 6.
+Nate's Gameplay PMO approved all five presentation decisions left open at the review gate. Each is recorded as implemented; none changes the approved narrative or artwork, and no code or content changed for them.
+
+1. **Display names approved** exactly as listed, for the 16 Chapter 5 voices (role names, chosen as for Chapter 4's 21): REPRESENTATIVE, PARK KEEPER, RECORDING, VISITOR, OLD MAN, HANDLER, ANNOUNCER, HIRED ACTOR, TECHNICIAN, SECOND TECHNICIAN, PUBLIC PROTECTOR, PASS READER, OCCUPANT (`park_clock_maintainer`; the text never says "clock"), DEMONSTRATOR, MECHANIC, DISPATCH WORKER.
+2. **Printer row kept:** Form 27B-6 prints PARK SECURITY, with the "(provisional title)" annotation omitted (as "[working title]" was); the in-game draft stamp keeps the full provisional title.
+3. **Silent SHOW kept:** the three contextual SHOWs of the examiner badge echo nothing, because the destination narrates the act ("You show the badge."). No dialogue is added. The separate approved card `show_badge` keeps its own echo.
+4. **Reuses kept:** the 17 byte-identical scene reuses stay installed at their canonical individual paths (their own `suggestedFilename`), duplicating their anchors' bytes.
+5. **Fence glyphs kept:** with the approved `-` fallback (ruling 3, section 1), the fence signage reads `PERIMETER MOTOR - RUN - STOP.`
+
+**Not done by instruction:** locked REQUIRES / NOT IN INVENTORY cards (game issue #29); the final chapter title; any new art; Chapter 6.
 
 ## 10. Merge and reconciliation (after Nate's approval)
 
