@@ -72,8 +72,9 @@
   // not title text; a character the face cannot draw is omitted (the comma), never invented.
   function printable(title) {
     // Owner ruling 2026-11-26: a trailing [ ... ] development note is not printed ("The Last Good Day [working title]").
-    // Chapter 5 (docs/109; PROVISIONAL, for Nate's confirmation): its trailing ( ... ) note likewise ("Park Security
-    // (provisional title)"): the face has no parentheses, so the note would otherwise print as part of the title.
+    // Legacy provisional-title annotations are omitted when a chapter has one; Chapter 5 now uses the
+    // owner-approved final title "For Your Protection" (2026-12-05), read automatically from canonical metadata.
+    // The existing measured bitmap layout wraps its longer printer row across two lines.
     var t = String(title).replace(/\s*\[[^\]]*\]\s*$/, '').replace(/\s*\((?:provisional|working) title\)\s*$/i, '').toUpperCase();
     return Array.from(t).filter(function (ch) { return ch === ' ' || !!glyphs[ch]; }).join('').replace(/ {2,}/g, ' ').trim();
   }
