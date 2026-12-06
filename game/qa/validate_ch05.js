@@ -97,7 +97,7 @@ function png(buf) { return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), d
   const g = 'registry', CFG = J('tools/story-sync/config.json'), SET = J('story/runtime-settings.json');
   const all = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05'];
   check(g, 'scope: Prologue + Chapters 1-5 in the allowlist, the lock and the build; nothing unconsumed, no Chapter 6', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
-  check(g, 'the build lists Chapter 5 with its provisional title, unchanged', (build.chapters.find((c) => c.id === 'chapter-05') || {}).title === 'Chapter 5 — Park Security (provisional title)' && CH5.title === 'Park Security (provisional title)');
+  check(g, 'Chapter 5 uses Nate-approved final title, without a provisional note', (build.chapters.find((c) => c.id === 'chapter-05') || {}).title === 'Chapter 5 — For Your Protection' && CH5.title === 'For Your Protection');
   check(g, 'no pending binding remains (Chapter 5 reconciled; the key is gone, as after Chapter 4)', !('pendingArtBindings' in SET));
   check(g, 'the five Chapter 5 items are consumed (none left unconsumed)', CH5_ITEMS.every((i) => story.items[i]) && CH5_ITEMS.every((i) => !LOCK.notConsumed.items.includes(i)));
   check(g, 'the acceptance-profile copy is the storyboard fixture at the pin byte for byte (8 profiles)', sha256(fs.readFileSync(path.join(ROOT, 'tools/story-import/ch05-acceptance-profiles.json'))) === PROFILES_SHA
