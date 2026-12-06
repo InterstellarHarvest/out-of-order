@@ -229,6 +229,10 @@ jobs:
         id: ch04
         if: (success() || failure()) && steps.pw.outcome == 'success'
         run: node game/qa/run_ch04_qa.js
+      - name: Form 27B-6 artwork preloading (game issue #31; slowed, cut-off and held paper downloads, no-cache, reload, skip while loading and once shown, new game on the menu painting, two boundaries in one page, reduced motion)
+        id: printer_preload
+        if: (success() || failure()) && steps.pw.outcome == 'success'
+        run: node game/qa/run_printer_preload_qa.js
       - name: Chapter 5 in the game (Chapter 4 -> 5 printer from all three park exits and the route opening, no replay on reload / RETRY / CHECKPOINT, every review moment's scene at exact 4x, B31 aftermath timing, twelve death popups at 2x, inventory scrolling, SHOUT "SIT!". card, glyph fallback, silent SHOW; docs/109)
         id: ch05
         if: (success() || failure()) && steps.pw.outcome == 'success'
@@ -282,6 +286,7 @@ jobs:
             game/qa/ch03_qa_results.json
             game/qa/ch04_qa_results.json
             game/qa/ch05_qa_results.json
+            game/qa/printer_preload_qa_results.json
             game/qa/presentation_qa_results.json
             game/qa/qa_results.json
             tools/m2-reception-polish-lab/qa/qa_results.json
@@ -319,6 +324,7 @@ jobs:
             game/qa/ch03_screenshots/*.png
             game/qa/ch04_screenshots/*.png
             game/qa/ch05_screenshots/*.png
+            game/qa/printer_preload_screenshots/*.png
             game/qa/presentation_screenshots/*.png
             tools/m2-reception-polish-lab/qa/screenshots/*.png
             tools/layout-lab/qa/screenshots/*.png
