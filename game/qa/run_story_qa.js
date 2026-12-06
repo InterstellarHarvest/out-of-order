@@ -341,7 +341,7 @@ async function suite(name, base) {
   // The autosave spans chapters: a reload resumes in Chapter 1 with the Prologue's state.
   await page.close();
   let errors2;
-  ({ page, errors: errors2 } = await open(context, url));
+  ({ page, errors: errors2 } = await open(context, url + '?nomenu'));
   await settle(page, false);
   s = await info(page);
   const reloaded = await page.evaluate(() => JSON.parse(JSON.stringify(window.CYOA_GAME.state)));
@@ -443,7 +443,7 @@ async function suite(name, base) {
     require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'tools/review/review-starts.generated.js'), 'utf8'), { window: rbox });
     const start = rbox.REVIEW_STARTS.starts.find((x) => x.id === 'ch5-exit-service-gate');
     await page.evaluate((sv) => localStorage.setItem('cyoa-save:the-acceptable-error', sv), start.save);
-    await page.goto(url);
+    await page.goto(url + '?nomenu');
     await page.waitForFunction(() => document.body.dataset.ready, null, { timeout: 30000 });
     await settle(page, true);
     await take(page, start.next.choice);
@@ -542,11 +542,11 @@ async function suite(name, base) {
   ({ page, errors } = await open(context, url + '?nosave', FIX));
   await page.evaluate((sv) => localStorage.setItem('cyoa-save:import-fixture', sv), saveAt(FIX, ['examine_panel', 'take_card', 'stop_examining']));
   await page.close();
-  ({ page, errors } = await open(context, url, FIX_TEXT));
+  ({ page, errors } = await open(context, url + '?nomenu', FIX_TEXT));
   s = await info(page);
   check(b, 'saves: a text-only revision of the fixture carries the save over', s.save === 'migrated' && s.inv.join() === 'fx_card', s);
   await page.close();
-  ({ page, errors } = await open(context, url, FIX_GONE));
+  ({ page, errors } = await open(context, url + '?nomenu', FIX_GONE));
   s = await info(page);
   check(b, 'saves: a revision that removed what the save refers to is refused with a reason, and the game starts fresh', s.save === 'refused' && /removed nodes or choices/.test(s.saveReason)
     && s.node === 'fx-one:hall' && s.inv.length === 0, s);
