@@ -92,3 +92,13 @@ Game branch `review/ch05-final-title-sync-20261205`, pinned to storyboard PR #89
   - M2 reception 528/528: Firefox 242/242, so the documented 235/242 baseline did not reproduce in this run;
   - layout lab: only the 8 known failures.
 - **Content QA after the re-pin to `e9a1468`:** 20/20 steps (story import, Chapter 5 270/270, sync verify and online re-projection at `e9a1468`). The browser suites are unaffected: the story file and review starts are byte-identical.
+
+## Merge (Nate's Gameplay PMO approval, 2026-12-05)
+
+- **Storyboard PR #89** was normal-merged as **`6ed9d516d0c4491c4ea2f4ce85df42ba62a8d564`**. Its parents are main `290721f` and the approved head `e9a1468`; its tree is identical to that head; the branch is kept.
+- **This branch is re-pinned** to `6ed9d516d0c4491c4ea2f4ce85df42ba62a8d564` with `sync.js pull --rev`:
+  - only the lock revision and the death export's revision stamp change, plus the `validate_ch04_redesign` pin;
+  - the content stays **`d29c2668e460`**, and the story file and review starts are unchanged;
+  - `status` reports in sync and byte-identical, and `verify --online` passes;
+  - all 81 saves made under the old version still migrate unchanged.
+- The UI polish workstreams (#29, #31, #37) are not part of this merge.
