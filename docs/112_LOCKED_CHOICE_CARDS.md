@@ -1,6 +1,6 @@
 # Locked choice cards (game issue #29)
 
-Final UI polish, Workstream C (Nate's authorization, 2026-12-05). Branch `agent/locked-cards-29-20261205`, from main `e6e33b5`. Draft PR only. **The look awaits Nate's visual approval** (review page with native and exact 4× captures, Chromium and Firefox).
+Final UI polish, Workstream C (Nate's authorization, 2026-12-05). Branch `agent/locked-cards-29-20261205`, from main `e6e33b5`. Draft PR only. **The look awaits Nate's visual approval** (native and exact 4× captures, Chromium and Firefox, on the GitHub review branch linked from PR #40).
 
 ## The rule (Rules.view `locked`)
 
@@ -22,13 +22,17 @@ No authored `missingReason` exists in the current story. The reason is derived f
 - **Dimming:** CSS `grayscale(1) brightness(0.78)` at 0.72 opacity. There is no hover, press or focus feedback and no outline (physical-interaction rule).
 - **Accessibility:** each card is a `<button aria-disabled="true" tabindex="-1">` labelled "<words>. Unavailable: <reason>." It has no click handler, Tab and the arrows skip it, and screen readers read it in the choice group.
 
-Decisions for Nate:
+## Recorded decisions (owner follow-up on PR #40, 2026-12-06)
 
-1. The look.
-2. After the open cards, or interleaved in authored order.
-3. The `-` fallback for the dash.
-4. Scope: some eligible cards name items the player may never have seen.
-5. A carried item's SHOW/USE stays an inventory action, not a card.
+The owner told the team to proceed with the Gameplay PMO's recommended design on this draft branch. The implementation above already follows each decision; nothing in the rules or canon changed:
+
+1. **Placement:** unavailable cards come **after** the usable choices, so existing indices and keyboard order do not change.
+2. **Dash:** the established em dash → plain hyphen glyph fallback stays. No new font art.
+3. **Scope:** only genuinely item-missing or self-exhausted cards at the current node, and only where every other condition holds. Story-state, flag, mark, `lacks` and cross-card `untried` alternatives stay hidden, and no unrelated future route is revealed.
+4. **Carried items:** a carried item's SHOW / USE remains an inventory / context action, never a duplicate card.
+5. **Controls:** locked cards are accessible, inert disabled controls with explicit reasons, adding no transitions.
+
+**Still open: Nate's visual approval** of the dimmed art, line spacing and readability, at native 1× and nearest-neighbour 4×. Until then the dimmed look is a proposal. The captures (Lot 31, the groom's ring, an exhausted attempt, Chapter 5 examples; Chromium and Firefox) are on the GitHub review branch linked from PR #40.
 
 ## QA
 
