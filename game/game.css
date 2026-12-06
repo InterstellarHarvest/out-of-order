@@ -121,3 +121,14 @@ body { background: #000; overflow: hidden; display: flex; align-items: center; j
 #stage .print-transition .printer img { position: absolute; width: 100%; height: auto; left: 0; top: 50%; transform: translateY(-50%); image-rendering: pixelated; }
 #stage .print-transition .printer.flipped img { transform: translateY(-50%) scaleY(-1); }
 .print-transition .printer-front-overlay { position: absolute; z-index: 7; inset: 0; clip-path: inset(100% 0 0); pointer-events: none; }
+
+/* Main menu (game issue #37): the approved v06 kiosk on one 1672x941 layer, covering the stage as the printer's menu
+   backdrop does; under the printer (z-index 1000). Focus and hover use the plates' own approved light, no outline. */
+#stage .main-menu { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; z-index: 900; background: #000; }
+.main-menu .menu-canvas { position: absolute; left: 0; top: 0; width: 1672px; height: 941px; transform-origin: 0 0; }
+.main-menu .menu-layer { position: absolute; left: 0; top: 0; width: 1672px; height: 941px; image-rendering: pixelated; pointer-events: none; user-select: none; }
+.main-menu .menu-plate { position: absolute; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; outline: none; }
+.main-menu .menu-plate[aria-disabled=true] { cursor: default; }
+.main-menu .menu-plate img { display: block; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; user-select: none; }
+.main-menu .menu-readout { position: absolute; padding: 12px 10px; pointer-events: none; }
+.main-menu .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
