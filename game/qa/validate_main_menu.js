@@ -101,8 +101,18 @@ const man = JSON.parse(fs.readFileSync(path.join(DIR, 'manifest.json'), 'utf8'))
   const lines = (t) => M.wrap(t).length;
   const status = Object.keys(M.text).map((k) => [k, lines(M.text[k])]);
   const pages = M.credits.map((p) => 2 + p.slice(1).reduce((n, para, k) => n + (k ? 1 : 0) + lines(para), 0));
-  check(g, 'every status fits the screen (' + M.screen.lines + ' lines), every credits page fits above its footer, the no-record status keeps its blank line', status.every((s) => s[1] <= M.screen.lines) && pages.every((n) => n <= M.screen.lines - 1)
-    && JSON.stringify(M.wrap(M.text.none).slice(0, 3)) === JSON.stringify(['NO VISITOR RECORD', 'ON FILE.', '']), { status, pages, none: M.wrap(M.text.none) });
+  // The approved spacing (owner 2026-12-06; PMO visual review on #41): one blank line after the opening statement of
+  // the three status messages; the replacement confirmation stays compact.
+  const SCREENS = {
+    ok: ['VISITOR RECORD ON', 'FILE.', '', 'CONTINUE YOUR VISIT,', 'OR BEGIN A NEW ONE.'],
+    none: ['NO VISITOR RECORD', 'ON FILE.', '', 'PRESS NEW GAME', 'TO BEGIN YOUR VISIT.'],
+    refused: ['YOUR VISITOR RECORD', 'COULD NOT BE READ.', '', 'IT HAS BEEN SET', 'ASIDE.', 'PRESS NEW GAME.'],
+    confirm: ['A NEW VISIT', 'REPLACES', 'THE RECORD ON FILE.', 'NEW GAME: CONFIRM.', 'CONTINUE: KEEP IT.']
+  };
+  const wrapped = {};
+  Object.keys(M.text).forEach((k) => { wrapped[k] = M.wrap(M.text[k]); });
+  check(g, 'every status fits the screen (' + M.screen.lines + ' lines), every credits page fits above its footer; ok / none / refused have one blank line after the opening statement, the confirmation none', status.every((s) => s[1] <= M.screen.lines) && pages.every((n) => n <= M.screen.lines - 1)
+    && JSON.stringify(wrapped) === JSON.stringify(SCREENS), { status, pages, wrapped });
   // Credits: verified attribution only. Each typeface page's copyright line is its committed OFL licence's own.
   const ofl = { 'JERSEY 15': 'jersey15', 'PRESS START 2P': 'pressstart2p', TINY5: 'tiny5' };
   const credit = M.credits.slice(1).map((p) => {

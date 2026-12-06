@@ -44,9 +44,11 @@
   };
   // The kiosk's status lines: the owner's working approved wording (PR #41, 2026-12-06). Each is a real state.
   var TEXT = {
-    ok: 'VISITOR RECORD ON FILE.\nCONTINUE YOUR VISIT,\nOR BEGIN A NEW ONE.',
-    none: 'NO VISITOR RECORD ON FILE.\n\nPRESS NEW GAME\nTO BEGIN YOUR VISIT.', // a blank line after the state (owner, 2026-12-06)
-    refused: 'YOUR VISITOR RECORD\nCOULD NOT BE READ.\nIT HAS BEEN SET ASIDE.\nPRESS NEW GAME.',
+    // ok / none / refused: one blank line after the opening statement (owner 2026-12-06; PMO visual review on #41).
+    // The replacement confirmation stays compact.
+    ok: 'VISITOR RECORD ON FILE.\n\nCONTINUE YOUR VISIT,\nOR BEGIN A NEW ONE.',
+    none: 'NO VISITOR RECORD ON FILE.\n\nPRESS NEW GAME\nTO BEGIN YOUR VISIT.',
+    refused: 'YOUR VISITOR RECORD\nCOULD NOT BE READ.\n\nIT HAS BEEN SET ASIDE.\nPRESS NEW GAME.',
     confirm: 'A NEW VISIT REPLACES\nTHE RECORD ON FILE.\nNEW GAME: CONFIRM.\nCONTINUE: KEEP IT.'
   };
   // CREDITS: verified attribution only. The three typefaces the game draws with, from their committed SIL OFL 1.1

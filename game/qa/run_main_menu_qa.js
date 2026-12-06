@@ -160,7 +160,9 @@ const server = http.createServer((req, res) => {
       await settled(page);
       const m = await menu(page);
       check(B, 'continue', 'a valid save: CONTINUE enabled and focused; the kiosk says a record is on file', m.save === 'ok' && m.cont.disabled === 'false' && m.focus === 'continue'
-        && m.text === 'VISITOR RECORD ON FILE.\nCONTINUE YOUR VISIT,\nOR BEGIN A NEW ONE.', m);
+        && m.text === 'VISITOR RECORD ON FILE.\n\nCONTINUE YOUR VISIT,\nOR BEGIN A NEW ONE.', m);
+      const okLines = await page.evaluate(() => document.querySelector('#mainMenu .menu-readout').dataset.lines);
+      check(B, 'continue', 'the on-file status is drawn with one blank line after its opening statement', okLines === 'VISITOR RECORD ON|FILE.||CONTINUE YOUR VISIT,|OR BEGIN A NEW ONE.', { okLines });
       await page.keyboard.press('Enter');
       await page.waitForFunction(() => document.body.dataset.ready === 'true', null, { timeout: 30000 });
       await choosing(page);
@@ -206,7 +208,9 @@ const server = http.createServer((req, res) => {
       await open(page, bad);
       await settled(page);
       const m = await menu(page);
-      check(B, 'refused', 'an unreadable save: CONTINUE disabled and the kiosk says it could not be read', m.save === 'refused' && m.cont.disabled === 'true' && m.text.startsWith('YOUR VISITOR RECORD\nCOULD NOT BE READ'), m);
+      check(B, 'refused', 'an unreadable save: CONTINUE disabled and the kiosk says it could not be read', m.save === 'refused' && m.cont.disabled === 'true' && m.text === 'YOUR VISITOR RECORD\nCOULD NOT BE READ.\n\nIT HAS BEEN SET ASIDE.\nPRESS NEW GAME.', m);
+      const badLines = await page.evaluate(() => document.querySelector('#mainMenu .menu-readout').dataset.lines);
+      check(B, 'refused', 'the could-not-be-read status is drawn with one blank line after its opening statement and fits the screen', badLines === 'YOUR VISITOR RECORD|COULD NOT BE READ.||IT HAS BEEN SET|ASIDE.|PRESS NEW GAME.', { badLines });
       await page.keyboard.press('Enter'); // NEW GAME is focused; no confirmation for a save that cannot be continued
       await page.waitForFunction(() => !!document.getElementById('printTransition'), null, { timeout: 20000 });
       await page.keyboard.press('Escape');

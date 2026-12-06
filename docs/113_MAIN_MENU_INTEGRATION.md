@@ -21,7 +21,7 @@ Owner follow-up on PR #41 (2026-12-06, "let's do it"): the Gameplay PMO's recomm
 - **The kiosk:** `game/js/main-menu.js` draws the painting and sprites on one 1672×941 layer that covers the stage exactly as the printer's menu backdrop does (`center / cover`), so Menu → Prologue is seamless. The menu closes once the printer covers it, or at once when no printer runs.
 - **The lamp** flickers on and settles lit, using `lampPulses` read as [ms, fluorescent-off opacity, fluorescent-on opacity]. The PMO accepted this provisionally; it needs Nate's visual review.
 - **CONTINUE and NEW GAME** are separate plates whose lettering comes online in turn: CONTINUE at 1.05 s, NEW GAME at 2.12 s. Each steps through the `buttonCircuitOffsets` alternating lit / unlit and settles lit (also accepted provisionally). The plates become usable when the kiosk starts typing (3.35 s).
-- **The kiosk screen** is the manifest's 428×506 readout canvas, drawn in the approved v06 screen letterforms (`sprites/bitmap-letterforms.png`: 44 characters, two alternate frames, three inks). It was previously drawn in the game's dialogue face, which left that approved sprite unused. The status is typed at 50 ms per character, in the upper part of the L-shaped glass. The four status texts are the owner's working approved wording. At the owner's request (2026-12-06), the no-record status has a blank line after its first sentence.
+- **The kiosk screen** is the manifest's 428×506 readout canvas, drawn in the approved v06 screen letterforms (`sprites/bitmap-letterforms.png`: 44 characters, two alternate frames, three inks). It was previously drawn in the game's dialogue face, which left that approved sprite unused. The status is typed at 50 ms per character, in the upper part of the L-shaped glass. The four status texts are the owner's working approved wording. At the owner's request and the PMO's visual review (2026-12-06), the three status messages (on file, no record, could not be read) have one blank line after their opening statement; the NEW GAME replacement confirmation stays compact.
 - **SETTINGS** comes on in the narrow lower display once a status is typed, flickering at `settingsFlickerAfterTyping` (read like the circuits: alternating lit / unlit from the first cue, settling lit). Pressing it shows two real switches on the kiosk screen (`game/js/settings.js`), saved at once in `localStorage` under `cyoa-settings`, apart from the saved game:
   - **Chapter printer: ON / OFF** (default on). Off is what the development switch `?noprinter` does: no Form 27B-6 at Menu → Prologue or at any boundary. `?noprinter` still works.
   - **Motion: FOLLOW SYSTEM / REDUCED** (default: follow the system). Reduced applies wherever the game already follows reduced motion: the menu (shown settled) and the chapter printer, which reads the setting afresh for each run.
@@ -37,9 +37,8 @@ Owner follow-up on PR #41 (2026-12-06, "let's do it"): the Gameplay PMO's recomm
 
 ## Still open for Nate
 
-1. **Visual review** of the finished kiosk at native size and exact 4×: the screen letterforms, the timing interpretations, the settings and credits pages (review captures linked from PR #41).
-2. **A game credit.** The repository records no author or studio name for the game itself, so the credits name only the typefaces. If Nate wants a line such as a byline, he needs to supply its wording.
-3. **The other two status messages** ("on file", "could not be read"): they could take the same blank line after their first sentence as the no-record message, if wanted.
+1. **The owner merge gate.** The Gameplay PMO's visual review (2026-12-06, on PR #41) accepted the kiosk's alignment, the plate and lamp timing, the v06 letterforms, SETTINGS, CREDITS and death-popup EXIT. It asked for one copy-spacing change (done: the blank line in all three status messages), and it held that the fractional-pixel plate-edge differences do not call for regenerating the assets.
+2. **No game credit.** Per that review, the credits name only the verified OFL typefaces; no creator credit is invented.
 
 ## QA
 
