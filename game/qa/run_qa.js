@@ -98,6 +98,14 @@ const PROVENANCE = ['art/house_of_tomorrow.provenance.json', 'art/house_of_tomor
   // Chapter 5 (docs/109): its 83 approved records (66 distinct PNGs), bound pending integration, pinned the same way.
   'art/security_park.provenance.json'];
 const REDESIGN_RECEIPT = 'docs/108_ch04_storyboard_integration_receipt_20261201.json';
+// Game issue #37 (docs/113): the 19 approved v06 main-menu sprites are pinned by the menu manifest's own SHA-256s; the
+// manifest, its README and the design lock (taken byte-exact from the menu intake) are pinned by exact hash here.
+const MENU_MANIFEST = 'art/ui/main_menu/manifest.json';
+const MENU_DATA = {
+  'art/ui/main_menu/manifest.json': '21d6e03984eab3049065a33805f1244d1b67dc4c6ea1a7eed27d6f3ee6f7f580',
+  'art/ui/main_menu/README.md': 'a679623d1b7c08344e7f4a4697cdef94b89aee9c4e3e037b6955127fdd87ebdb',
+  'design/main_menu_out_of_order.lock.json': '42e20d7901f1546a30e8740caebafc80cd28ffa3a8ed742dceb609d3925aacca'
+};
 const STORY_UI_DATA = ['art/ui/shell/narrative-overlay.manifest.js'].concat(PROVENANCE);
 const PANEL_ART = 'art/ui/overlays/notes_files_panel.png'; // NOTES v1 (lab option only since Round 2)
 const FILES_PANEL = 'art/ui/overlays/files_panel.png';
@@ -248,6 +256,8 @@ function staticChecks() {
   // Game issue #32 (docs/108): the 30 approved Chapter 4 redesign frames are pinned by the storyboard integration receipt,
   // including the 6 canonically unbound bases the build installs but does not show.
   JSON.parse(fs.readFileSync(path.join(ROOT, REDESIGN_RECEIPT), 'utf8')).frames.forEach((r) => { provenanceArt[r.path] = r.sha256; });
+  JSON.parse(fs.readFileSync(path.join(ROOT, MENU_MANIFEST), 'utf8')).files.forEach((r) => { provenanceArt['art/ui/main_menu/' + r.path] = r.sha256; });
+  Object.keys(MENU_DATA).forEach((f) => { provenanceArt[f] = MENU_DATA[f]; });
   const pinnedByProvenance = (f) => f in provenanceArt && fs.existsSync(path.join(ROOT, f)) && sha256(fs.readFileSync(path.join(ROOT, f))) === provenanceArt[f];
   const unexpected = added.filter((f) => !(f in OWNER_ART) && !(f in PRODUCTION_ART) && !(f in storyArt) && !(f in STORY_UI_ART) && STORY_UI_DATA.indexOf(f) === -1 && !pinnedByProvenance(f));
   check(b, 'nothing was added to art/, design/ or the lab except the owner\'s pinned art, the approved reception art, the imported story\'s registered art and the hash-pinned House provenance art', unexpected.length === 0, unexpected);
