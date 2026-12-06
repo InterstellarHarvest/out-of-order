@@ -106,7 +106,7 @@ const server = http.createServer((req, res) => {
       await imagesIdle(page);
       await page.goto(BASE + SEED);
       await page.evaluate(([k, v]) => { localStorage.clear(); if (v) localStorage.setItem(k, v); }, [KEY, START[id].save]);
-      await page.goto(BASE + '/game/index.html');
+      await page.goto(BASE + '/game/index.html?nomenu');
       await page.waitForFunction(() => ['true', 'error'].includes(document.body.dataset.ready), null, { timeout: 60000 });
     };
     const settle = (page) => page.waitForFunction(() => document.body.dataset.phase === 'choosing' && !document.getElementById('printTransition'), null, { timeout: 120000 });

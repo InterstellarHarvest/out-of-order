@@ -147,7 +147,7 @@ async function run(browserName,base){
       // navigation to abort. Then use the actual game renderer and flow.
       await page.goto(base+'/story/storyboard-manifest.json');
       await page.evaluate(raw=>localStorage.setItem('cyoa-save:the-acceptable-error',raw),spec.save);
-      await page.goto(base+'/game/index.html');
+      await page.goto(base+'/game/index.html?nomenu');
       await page.waitForFunction(()=>document.body.dataset.ready==='true',null,{timeout:30000});
       await settle(page);
       const entered=await page.evaluate(()=>JSON.parse(JSON.stringify(window.CYOA_GAME.state)));

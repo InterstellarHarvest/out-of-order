@@ -141,13 +141,16 @@
     return Rules.migrate(story, raw).ok ? 'ok' : 'refused';
   };
   // opts.newGame (the menu's confirmed NEW GAME): a fresh start; a save on file is not destroyed but kept aside under
-  // '<key>:replaced' (one copy, the latest), as a refused save is kept under '<key>:refused'.
+  // '<key>:replaced' (one copy, the latest), or '<key>:refused' if this content could not load it (as loadSave does).
   function loadSave(opts) {
     var q = location.search;
     var ls = storage();
     document.body.dataset.save = 'new';
     if (opts && opts.newGame && story.save && ls && !/[?&]nosave\b/.test(q)) {
-      try { var had = ls.getItem(storageKey); if (had) { ls.setItem(storageKey + ':replaced', had); ls.removeItem(storageKey); } } catch (e) { /* ignore */ }
+      try {
+        var had = ls.getItem(storageKey);
+        if (had) { ls.setItem(storageKey + (Rules.migrate(story, had).ok ? ':replaced' : ':refused'), had); ls.removeItem(storageKey); }
+      } catch (e) { /* ignore */ }
       saving = true;
       return null;
     }

@@ -14,7 +14,7 @@
 // SETTINGS (the narrow lower display) and CREDITS (the red light) are not shown or wired: what they offer has not been
 // decided (docs/111). No sound.
 //
-// open({ save }) -> Promise<{ action: 'continue' | 'new' }>. save: 'none' | 'ok' | 'refused' (from a read-only probe).
+// open({ save }) -> Promise<{ action: 'continue' | 'new' }>; body data-ready is 'menu' once it shows. save: 'none' | 'ok' | 'refused' (from a read-only probe).
 // CONTINUE resolves only for a loadable save; NEW GAME over a save asks once on the kiosk screen (NEW GAME again to
 // confirm; CONTINUE or Escape keeps the save). close() removes the layer (after the printer has covered it).
 (function () {
@@ -103,6 +103,7 @@
       b.addEventListener('pointerup', function () { p.down = false; paintPlate(p); });
       b.addEventListener('click', function () { if (p.enabled) press(key); });
       buttons[key] = p;
+      paintPlate(p); // blank, not focusable, until its circuit lights it
       return p;
     }
     // A plate shows its circuit state while starting; once lit, pressed / hover (focus) / lit; CONTINUE without a
@@ -190,6 +191,7 @@
 
     root.dataset.phase = 'starting';
     root.dataset.save = save;
+    document.body.dataset.ready = 'menu'; // the menu is on the stage, decoded (the game itself is not started yet)
     if (reduced) {
       settleAll();
       type(TEXT[save], true);

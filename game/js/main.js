@@ -181,7 +181,6 @@
       });
     };
     if (G.storyMode && G.mainMenu && !/[?&](nomenu|new|nosave)\b|[?&]seed=/.test(location.search)) {
-      document.body.dataset.ready = 'menu';
       return G.mainMenu.open({ save: G.flow.probeSave() }).then(function (c) { return start({ newGame: c.action === 'new' }); });
     }
     return start();

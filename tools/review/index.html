@@ -28,7 +28,7 @@
     b.textContent = s.label;
     b.onclick = function () {
       localStorage.setItem('cyoa-save:' + R.story, s.save);
-      location.href = '../../game/index.html';
+      location.href = '../../game/index.html?nomenu';
     };
     var n = document.createElement('span'); n.className = 'note'; n.textContent = s.note + ' · seed ' + s.seed;
     row.appendChild(b); row.appendChild(n); list.appendChild(row);

@@ -274,13 +274,13 @@ async function suite(name, base) {
   await page.close();
 
   // 5. Saves: reload restores; the demo rewrite reaches the game ---------------------------------------
-  ({ page, errors } = await open(context, url));
+  ({ page, errors } = await open(context, url + '?nomenu'));
   await settle(page, false);
   s = await info(page);
   check(b, 'saves: a reload restores the autosave at the same node with the same inventory', s.save === 'restored' && s.node === 'prologue-00:expo_property_counter' && s.inv.length === 5, s);
   errorsAll = errorsAll.concat(errors);
   await page.close();
-  ({ page, errors } = await open(context, url, REWRITE));
+  ({ page, errors } = await open(context, url + '?nomenu', REWRITE));
   await settle(page, false);
   s = await info(page);
   check(b, 'saves: after a compatible content revision the save is carried over (migrated)', s.save === 'migrated' && s.node === 'prologue-00:expo_property_counter', s);
@@ -298,7 +298,7 @@ async function suite(name, base) {
   ({ page, errors } = await open(context, url + '?nosave'));
   await page.evaluate((sv) => localStorage.setItem('cyoa-save:the-acceptable-error', sv), saveAt(BASE, TO_DIRECTIONS));
   await page.close();
-  ({ page, errors } = await open(context, url));
+  ({ page, errors } = await open(context, url + '?nomenu'));
   await settle(page, false);
   s = await info(page);
   check(b, 'DEMO: at the key hand-off the tag question is not offered before the tag is read', s.node === 'prologue-00:reception_directions'

@@ -125,7 +125,7 @@ const server = http.createServer((req, res) => {
       // printer begins downloading its paper only for the next navigation to cut it off.
       await page.goto(BASE + SEED);
       await page.evaluate(([k, v]) => { localStorage.clear(); if (v) localStorage.setItem(k, v); }, [KEY, id ? START[id].save : null]);
-      await page.goto(BASE + '/game/index.html' + (query || ''));
+      await page.goto(BASE + '/game/index.html' + (query ? query + '&nomenu' : '?nomenu'));
       await page.waitForFunction(() => ['true', 'error'].includes(document.body.dataset.ready), null, { timeout: 60000 });
     };
     const choosing = (page) => page.waitForFunction(() => document.body.dataset.phase === 'choosing' && !document.getElementById('printTransition'), null, { timeout: 90000 });
