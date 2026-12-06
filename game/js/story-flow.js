@@ -129,10 +129,31 @@
   }
   // { state, cursor, how } from the autosave, or null for a fresh start. A save that does not fit
   // this content is never loaded: it is kept aside under a separate key and the reason reported.
-  function loadSave() {
+  // The main menu's question (game issue #37), answered without changing anything: 'none' (no save, or saving off),
+  // 'ok' (a save this content can load: restored or migrated) or 'refused' (a save it cannot; loadSave sets it aside).
+  F.probeSave = function () {
+    story = G.story;
+    var ls = storage();
+    if (!story.save || !ls || /[?&]nosave\b/.test(location.search)) return 'none';
+    var raw = null;
+    try { raw = ls.getItem('cyoa-save:' + story.id); } catch (e) { raw = null; }
+    if (!raw) return 'none';
+    return Rules.migrate(story, raw).ok ? 'ok' : 'refused';
+  };
+  // opts.newGame (the menu's confirmed NEW GAME): a fresh start; a save on file is not destroyed but kept aside under
+  // '<key>:replaced' (one copy, the latest), or '<key>:refused' if this content could not load it (as loadSave does).
+  function loadSave(opts) {
     var q = location.search;
     var ls = storage();
     document.body.dataset.save = 'new';
+    if (opts && opts.newGame && story.save && ls && !/[?&]nosave\b/.test(q)) {
+      try {
+        var had = ls.getItem(storageKey);
+        if (had) { ls.setItem(storageKey + (Rules.migrate(story, had).ok ? ':replaced' : ':refused'), had); ls.removeItem(storageKey); }
+      } catch (e) { /* ignore */ }
+      saving = true;
+      return null;
+    }
     if (!story.save || /[?&]nosave\b/.test(q)) { saving = !!story.save && !/[?&]nosave\b/.test(q); document.body.dataset.save = 'off'; return null; }
     if (!ls) { document.body.dataset.save = 'unavailable'; return null; }
     var raw = null;
@@ -761,12 +782,12 @@
   F.syncInventory = function () {};
 
   // Start: a saved game (restored, or carried over from an earlier content revision), or a new one.
-  F.start = function () {
+  F.start = function (opts) {
     story = G.story;
     G.port = PORT;
     storageKey = 'cyoa-save:' + story.id;
     tracking = !!(G.endPresentation && G.endPresentation.enabled);
-    var loaded = loadSave();
+    var loaded = loadSave(opts);
     var events;
     if (loaded) {
       G.state = loaded.state;

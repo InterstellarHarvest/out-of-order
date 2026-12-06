@@ -23,6 +23,8 @@
 //     gate off and the ordinary game (BEGIN AGAIN) works, writing an ordinary save again.
 // Writes game/qa/death_controls_qa_results.json and game/qa/death_controls_screenshots/.
 'use strict';
+// ?nomenu: straight to the game, past the main menu (game issue #37); the menu has its own suite.
+const nomenu = (q) => (q ? q + '&nomenu' : '?nomenu');
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
@@ -95,7 +97,7 @@ async function run(name, base) {
     try {
       await page.goto(base + '/story/storyboard-manifest.json');
       await page.evaluate(([k, raw]) => { localStorage.clear(); localStorage.setItem(k, raw); }, [KEY, save]);
-      await page.goto(base + '/game/index.html' + query);
+      await page.goto(base + '/game/index.html' + nomenu(query));
       await page.waitForFunction(() => document.body.dataset.ready === 'true', null, { timeout: 30000 });
       await settle(page, true);
       await fn(page, C);
@@ -289,7 +291,7 @@ async function run(name, base) {
       const after = await live(page);
       const msg = await page.evaluate(() => document.getElementById('endNotice').getAttribute('aria-label'));
       C('activating EXIT only explains it (no menu, no URL change, no restart, no save change)', /MAIN MENU, WHICH DOES NOT EXIST YET/.test(msg) && after.open && J(after.state) === J(before.state)
-        && after.save === before.save && page.url().endsWith('/game/index.html'), msg);
+        && after.save === before.save && page.url().endsWith('/game/index.html' + nomenu('')), msg);
       await shot(page, '05_exit_unavailable');
     });
   }

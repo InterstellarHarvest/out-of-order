@@ -159,7 +159,7 @@ async function run(name, base) {
     try {
       await page.goto(base + '/story/storyboard-manifest.json');
       await page.evaluate(([k, raw]) => localStorage.setItem(k, raw), [SAVE_KEY, save]);
-      await page.goto(base + '/game/index.html' + (on ? '' : '?nodeathpopups')); // ordinary URL = popups on
+      await page.goto(base + '/game/index.html' + (on ? '?nomenu' : '?nodeathpopups&nomenu')); // ordinary URL = popups on (?nomenu: past the main menu, game issue #37)
       await page.waitForFunction(() => document.body.dataset.ready === 'true', null, { timeout: 30000 });
       await settle(page);
       await fn(page, C);

@@ -42,6 +42,7 @@ const SUITES = [
   { id: 'ch02_routes', script: 'game/qa/run_ch02_routes_qa.js', results: ['game/qa/ch02_route_results_browser.json'], screenshots: ['game/qa/ch02_route_screenshots'] },
   { id: 'ch03', script: 'game/qa/run_ch03_qa.js', results: ['game/qa/ch03_qa_results.json'], screenshots: ['game/qa/ch03_screenshots'] },
   { id: 'ch04', script: 'game/qa/run_ch04_qa.js', results: ['game/qa/ch04_qa_results.json'], screenshots: ['game/qa/ch04_screenshots'] },
+  { id: 'main_menu', script: 'game/qa/run_main_menu_qa.js', results: ['game/qa/main_menu_qa_results.json'], screenshots: ['game/qa/main_menu_screenshots'] },
   { id: 'ch05', script: 'game/qa/run_ch05_qa.js', results: ['game/qa/ch05_qa_results.json'], screenshots: ['game/qa/ch05_screenshots'] },
   { id: 'presentation', script: 'game/qa/run_presentation_qa.js', results: ['game/qa/presentation_qa_results.json'], screenshots: ['game/qa/presentation_screenshots'] },
   { id: 'm2_reception', script: 'game/qa/run_qa.js', results: ['game/qa/qa_results.json'], screenshots: ['game/qa/screenshots'] },

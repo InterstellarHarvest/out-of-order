@@ -171,8 +171,27 @@
     fit();
     window.addEventListener('resize', fit);
     qaHooks();
-    return Promise.resolve(G.flow.start()).then(function () {
-      document.body.dataset.ready = 'true';
-    });
+    // The main menu (game issue #37) comes first in the imported story, unless the address already names how to start:
+    // ?nomenu (QA and review tools), ?new, ?nosave or ?seed=. CONTINUE loads the save as before; NEW GAME starts fresh
+    // (Menu -> Prologue printer). The menu stays up until the printer covers it, or until the game is on the stage.
+    var start = function (opts) {
+      return Promise.resolve(G.flow.start(opts)).then(function () {
+        document.body.dataset.ready = 'true';
+        closeMenuWhenCovered();
+      });
+    };
+    if (G.storyMode && G.mainMenu && !/[?&](nomenu|new|nosave)\b|[?&]seed=/.test(location.search)) {
+      return G.mainMenu.open({ save: G.flow.probeSave() }).then(function (c) { return start({ newGame: c.action === 'new' }); });
+    }
+    return start();
   }).catch(failed);
+
+  function closeMenuWhenCovered() {
+    if (!G.mainMenu || !G.mainMenu.isOpen()) return;
+    (function wait() {
+      var printing = G.chapterTransition && G.chapterTransition.isOpen();
+      if (!printing || document.getElementById('printTransition')) return G.mainMenu.close();
+      requestAnimationFrame(wait);
+    })();
+  }
 })();

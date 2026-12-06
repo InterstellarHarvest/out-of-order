@@ -120,7 +120,7 @@ async function take(page, st) {
 async function load(page, base, raw) {
   await page.goto(base + '/story/storyboard-manifest.json');
   await page.evaluate(([k, v]) => localStorage.setItem(k, v), [SAVE_KEY, raw]);
-  await page.goto(base + '/game/index.html');
+  await page.goto(base + '/game/index.html?nomenu');
   await page.waitForFunction(() => document.body.dataset.ready === 'true', null, { timeout: 30000 });
   await settle(page);
 }
