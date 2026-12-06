@@ -163,7 +163,9 @@
   // truncated image), so the bytes are fetched and counted first; the decode that follows reads the HTTP cache. A
   // body cut short rejects; a known length must match (skipped for an encoded response, whose length is compressed).
   function verify(item) {
-    if (!window.fetch) return Promise.resolve();
+    // Only a network download can arrive cut short. Opened from disk (file://, which fetch refuses), the image is whole
+    // or missing, and decoding (the next step) tells which.
+    if (!window.fetch || !/^https?:$/.test(location.protocol)) return Promise.resolve();
     return fetch(item.url).then(function (res) {
       if (!res.ok) throw new Error(item.url + ': HTTP ' + res.status);
       var expected = res.headers.get('content-encoding') ? 0 : +(res.headers.get('content-length') || 0);
