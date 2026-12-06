@@ -54,3 +54,41 @@ Check each command's documented syntax before running; do not bypass any import 
 4. Confirm public storyboard Pages title and live public viewer after the storyboard merge. The public game remains undeployed.
 
 Do not merge before the game branch's generated artifacts have actually been rebuilt and all checks have been reported.
+
+## Completed integration (2026-12-05, Claude Code)
+
+Game branch `review/ch05-final-title-sync-20261205`, pinned to storyboard PR #89 head **`e9a1468ddaa6e28ac01c95c905ad7b669f06cc47`**.
+
+**Storyboard PR #89.** Two test-only commits on top of `63f8a5a`; no canon, narrative or art changed.
+
+- `a5919fb`: `qa-ch5-unreachable-removal.mjs` rebuilds earlier versions of `chapter-05.draft.json` byte for byte. The two title fields broke both pinned SHA-256 reconstructions (CI run 47581833289). The removal manifest now records the fields' exact before and after values (`chapterCorrections`). The suite checks the after values, restores the before values in place, and both original hashes hold. Checks went from 37 to 39, with no assertion removed; negative controls fail as expected.
+- `e9a1468`: `qa-browser.js` pinned the header dropdown's old Chapter 5 label (CI run 47589811711, 24/26). It now expects the manifest's `Chapter 5 — For Your Protection`; 26/26.
+
+**Game projection.**
+
+- `sync.js pull --rev` changes only `chapter-05.draft.json`'s `title` and the manifest's Chapter 5 label in `story/`. The storyboard-only `titleStatus` is stripped as before.
+- `import.js` gives content **`a1b6b0d1e3cf` → `d29c2668e460`**, version `169569038 → 220840551`.
+- The `story` object differs from main only in the two titles and the version: 181 Chapter 5 nodes, items, checks, endings and art are unchanged, and no PNG changed.
+- `build-review-starts.js`: all 81 real-playthrough saves are identical apart from the version stamp.
+- QA pins that moved: `validate_ch04_redesign` `CH5_STORYBOARD` (the pin) and `validate_death_controls`' content pin, both by intentional canon pull.
+
+**Save migration.** All 81 saves made under the old version (169569038) migrate into this build through `Rules.migrate`, with identical state and no migration notes.
+
+**Synchronization.**
+
+- `sync.js verify` and `verify --online` pass at `e9a1468`.
+- `status` reports byte-identical.
+- All 11 lockfile entries match the local files and the storyboard sources at the pin.
+
+**Form 27B-6.** In both browsers, the Chapter 4 → 5 printer types `05 FOR YOUR PROTECTION` on the joined second sheet, in the 9.68 s plan; one printer, one step. It is the sixth encountered row and uses the *long* row layout: the wider title canvas that can hold two lines. `FOR YOUR PROTECTION` fits on that canvas's first line, so it prints as one line, while `04 SOMETHING OLD SOMETHING SOLD` wraps onto two. No printer code or art changed. The draft stamp reads `CHAPTER 5 - FOR YOUR PROTECTION [DRAFT] - BUILD D29C2668`.
+
+**QA.**
+
+- **Storyboard at PR #89's head:** all 11 content steps pass. Browser suites: dropdown 26/26, timeline 136/136, Chapter 5 28/28, artwork preview 64/64, Pages site 70/70, art lab 106/106. PR CI is green at `e9a1468` after a rerun of the known `qa-ch5-browser` 60 s ready-wait timeout on CI; it passes locally.
+- **Game:** full local CI-equivalent QA, 35/35 steps, in Chromium and Firefox at `a0a2c05`, pin `a5919fb`, same projection:
+  - story import 107/107;
+  - Chapter 5 content 270/270 and browser 130/130 (all three bridges);
+  - Chapter 4 224/224, death controls 45/45 content, story browser 136/136;
+  - M2 reception 528/528: Firefox 242/242, so the documented 235/242 baseline did not reproduce in this run;
+  - layout lab: only the 8 known failures.
+- **Content QA after the re-pin to `e9a1468`:** see the PR description.
