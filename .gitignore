@@ -22,6 +22,8 @@ game/qa/ch04_screenshots/
 game/qa/ch05_qa_results.json
 game/qa/ch05_results.json
 game/qa/ch05_screenshots/
+game/qa/printer_preload_qa_results.json
+game/qa/printer_preload_screenshots/
 
 # Presentation capabilities QA run output (storyboard docs/137): never committed
 game/qa/presentation_qa_results.json

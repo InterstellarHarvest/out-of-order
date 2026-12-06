@@ -408,7 +408,7 @@
       next: function (root) { return G.captureStage({ exclude: [root] }); }, onDone: function (r) { printed(r); then(); } });
   }
   function printed(r) {
-    document.body.dataset.printer = r && r.skipped ? 'skipped' : 'done';
+    document.body.dataset.printer = r && r.unavailable ? 'unavailable' : r && r.skipped ? 'skipped' : 'done';
     document.body.dataset.printerCount = String((+document.body.dataset.printerCount || 0) + 1);
     if (G.state && view().chapter) applyView(view());
     if (!pendingNewGame) next();
