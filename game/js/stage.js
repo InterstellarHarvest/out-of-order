@@ -11,7 +11,7 @@
   var P = G.placeholders;
   var R = G.measured.regions;
   var stage;
-  var els = (G.els = { slots: [], cards: [], utility: [] });
+  var els = (G.els = { slots: [], cards: [], utility: [], locked: [] });
   var SPARE = 3; // slots sliding in or out beyond those on show
   var CAP_ROWS = 20;
   var THUMB_INSPECTOR = 'inspector';
@@ -966,7 +966,6 @@
 
   // A locked card is a disabled button: in the accessibility tree with its words and reason, never focusable by Tab
   // or the arrow keys, no click handler, no hover or press feedback. It moves with the open cards (in, clear, send).
-  els.locked = [];
   function makeLocked(j) {
     var btn = el('button', 'hit choice locked', els.viewport, { type: 'button', 'aria-disabled': 'true', tabindex: '-1' });
     var parts = {
@@ -1992,6 +1991,7 @@
     els.slots = [];
     els.cards = [];
     els.utility = [];
+    els.locked = [];
     G.buildStage();
     // The history rewraps to the (maybe new) width; the newest line keeps its place.
     var s = ui.speech;
