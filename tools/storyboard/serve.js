@@ -5,6 +5,7 @@
 //   node tools/storyboard/serve.js --update        fast-forward that clone to origin/main, then serve
 //   node tools/storyboard/serve.js --from <dir>    serve an existing CYOA-storyboard checkout instead
 //   node tools/storyboard/serve.js --port 8766     default 8765 (127.0.0.1 only)
+//   node tools/storyboard/serve.js --open          also open the viewer in the browser (reuses a server already running on the port)
 //   STORYBOARD_DIR=<dir> works like --from.
 //
 // The clone lives in tools/storyboard/local/ and is git-ignored: it is a viewing copy, never a second
@@ -56,10 +57,16 @@ const server = http.createServer((req, res) => {
   });
 });
 const port = Number(opt('port')) || 8765;
-server.on('error', (e) => { console.error(e.code === 'EADDRINUSE' ? 'Port ' + port + ' is busy: use --port <n>' : String(e)); process.exit(1); });
+const url = 'http://127.0.0.1:' + port + '/tools/storyboard/';
+const openBrowser = () => { if (opt('open')) cp.spawn('open', [url], { stdio: 'ignore', detached: true }).unref(); };
+server.on('error', (e) => {
+  if (e.code === 'EADDRINUSE' && opt('open')) { console.log('Already running on port ' + port + ': opening ' + url); openBrowser(); process.exit(0); }
+  console.error(e.code === 'EADDRINUSE' ? 'Port ' + port + ' is busy: use --port <n>' : String(e)); process.exit(1);
+});
 server.listen(port, '127.0.0.1', () => {
   console.log('Storyboard ' + (rev ? '@ ' + rev + ' ' : '') + 'from ' + root);
   console.log('  Viewer:      http://127.0.0.1:' + port + '/tools/storyboard/');
   console.log('  Art lab:     http://127.0.0.1:' + port + '/tools/prologue-art-lab/');
-  console.log('Ctrl+C to stop.');
+  console.log('Close this window (or Ctrl+C) to stop.');
+  openBrowser();
 });

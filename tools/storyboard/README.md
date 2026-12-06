@@ -7,6 +7,8 @@ The storyboard viewer and its QA live only in the canonical public repository:
 
 ## Run it locally
 
+**One click:** double-click `tools/storyboard/Storyboard.command`. It starts the server and opens the viewer; close its Terminal window to stop. (`index.html` here redirects to the viewer once the server is up, or tells you to double-click the launcher: a web page cannot start a program itself.)
+
 ```
 node tools/storyboard/serve.js            # clones the public repo into tools/storyboard/local/ on first run
 node tools/storyboard/serve.js --update   # fast-forward that clone to origin/main first
