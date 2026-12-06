@@ -244,7 +244,7 @@ async function run(b, base) {
             controls: Array.from(document.querySelectorAll('#endPresentation button')).map((x) => x.dataset.label + ':' + x.dataset.available) }; });
         C(t.death.id + ': death popup opens with its own selected image, native 314x206 drawn at 2x', d.open && d.entry === t.death.id && d.art === 'selected' && /\/?art\/deaths\//.test(d.src || '') && (d.src || '').endsWith(t.death.art.path)
           && d.nw === 314 && d.nh === 206 && d.w === 628 && d.h === 412, d);
-        C(t.death.id + ': RETRY and CHECKPOINT available, EXIT unavailable', JSON.stringify(d.controls) === JSON.stringify(['RETRY:true', 'CHECKPOINT:true', 'EXIT:false']), d.controls);
+        C(t.death.id + ': RETRY and CHECKPOINT available, EXIT to the main menu (game issue #37)', JSON.stringify(d.controls) === JSON.stringify(['RETRY:true', 'CHECKPOINT:true', 'EXIT:true']), d.controls);
         await px(t.death.art.path + ' at exactly 2x in the popup', 'endArt', [{ url: url(t.death.art.path), scale: 2, x: 0, y: 0 }]);
         seen.add(t.death.art.path);
         await shot('death');

@@ -393,7 +393,8 @@
   }
   // Form 27B-6 (game issue #27) ------------------------------------------------------------------
   var restarting = false;
-  function printerOn() { return !!G.chapterTransition && !/[?&]noprinter\b/.test(location.search); }
+  // The SETTINGS display's chapter-printer switch (js/settings.js; ?noprinter still turns it off for development).
+  function printerOn() { return !!G.chapterTransition && (G.settings ? G.settings.printer() : !/[?&]noprinter\b/.test(location.search)); }
   // Every chapter this playthrough has entered, in arrival order (the incoming one last), from the transcript
   // the rules keep: only encountered chapters are ever printed. Titles and numbers are canonical metadata.
   function registerRows() {
@@ -837,11 +838,24 @@
   // swap to the point's genuine state in a new attempt (Rules.restoreFrom), saved at once with its
   // points, then presented as a load is: the chapter's art decoded, the view rebuilt, and the
   // point's not-yet-presented text (a chapter entry's arrival narration) typed again.
+  // EXIT (owner follow-up on PR #41, 2026-12-06): back to the main menu, the game kept exactly as autosaved after its
+  // last committed step (nothing is written). Offered on an ending only while the game is being saved and the story's
+  // menu exists; the menu's CONTINUE then resumes the save as a reload does, RETRY and CHECKPOINT included.
+  function exitAvailable() {
+    return !!view().end && saving && !!story.save && !!storage() && !!G.mainMenu && !!G.storyMode;
+  }
+  // The address without the switches that bypass the menu (?nomenu, ?new, ?nosave, ?seed=); others are kept.
+  F.menuUrl = function () {
+    var q = location.search.replace(/^\?/, '').split('&').filter(function (p) { return p && !/^(nomenu|new|nosave|seed)(=|$)/.test(p); });
+    return location.pathname + (q.length ? '?' + q.join('&') : '');
+  };
   F.restoreAvailable = function (kind) {
+    if (kind === 'menu') return exitAvailable();
     return tracking && !!view().end && Rules.canRestore(story, G.state, points, kind, Rules.endCause(story, G.state));
   };
   F.restore = function (kind) {
     if (!F.restoreAvailable(kind)) return false;
+    if (kind === 'menu') { location.assign(F.menuUrl()); return true; }
     var r = Rules.restoreFrom(story, G.state, points, kind);
     if (!r.ok) return false;
     if (G.endPresentation && G.endPresentation.isOpen()) G.endPresentation.close(kind);

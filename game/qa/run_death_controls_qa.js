@@ -17,7 +17,8 @@
 //     the death presents it again with the same cause; RETRY returns to the state before that
 //     checked decision and the re-attempt rolls fresh (attempt 1) exactly as Rules predicts;
 //     CHECKPOINT returns to the chapter entry, keeping the Prologue's state and results.
-//   - EXIT: visibly unavailable (muted ink), explains the pending main menu, changes nothing.
+//   - EXIT (game issue #37): available while the game is saved; it goes to the main menu with the save
+//     byte for byte as it was; CONTINUE resumes the same ending and popup; RETRY still works after it.
 //   - Compatibility: an old save (no points, no attempt) loads with the gate on: RETRY becomes
 //     available from the fatal decision, CHECKPOINT shows unavailable; a tracked save loads with the
 //     gate off and the ordinary game (BEGIN AGAIN) works, writing an ordinary save again.
@@ -115,7 +116,7 @@ async function run(name, base) {
     await scenario('retry', t.save(), '', async (page, C) => {
       await take(page, 'accept_permanent_rest');
       let L = await live(page);
-      C('voluntary death opens the presentation with RETRY and CHECKPOINT available, EXIT unavailable', L.open && L.controls.join() === 'RETRY:true,CHECKPOINT:true,EXIT:false', L.controls);
+      C('voluntary death opens the presentation with RETRY and CHECKPOINT available, EXIT to the main menu', L.open && L.controls.join() === 'RETRY:true,CHECKPOINT:true,EXIT:true', L.controls);
       const dead = L.state;
       await shot(page, '01_death_controls');
       await click(page, 0);
@@ -208,7 +209,7 @@ async function run(name, base) {
       await take(page, 'stapler_breakout');
       let L = await live(page);
       const cause = L.log.filter((x) => x.t === 'open')[0];
-      C('failed stapler check: the shared popup opens with RETRY and CHECKPOINT available, EXIT unavailable', L.open && L.node === 'chapter-01:exit_chair_fatal' && L.controls.join() === 'RETRY:true,CHECKPOINT:true,EXIT:false', L.controls);
+      C('failed stapler check: the shared popup opens with RETRY and CHECKPOINT available, EXIT to the main menu', L.open && L.node === 'chapter-01:exit_chair_fatal' && L.controls.join() === 'RETRY:true,CHECKPOINT:true,EXIT:true', L.controls);
       C('the popup keeps the real cause: stapler_breakout, check house_chair_stapler, ok:false (not the voluntary choice)', cause && cause.cause.choice === 'stapler_breakout'
         && cause.cause.check === 'house_chair_stapler' && cause.cause.ok === false && L.state.checks.house_chair_stapler.ok === false, cause);
       await shot(page, '06_stapler_failed_popup');
@@ -237,7 +238,7 @@ async function run(name, base) {
       let L = await live(page);
       const cause = L.log.filter((x) => x.t === 'open')[0];
       C('failed unarmed check: the shared popup, cause physical_chair_breakout / house_chair_unarmed / ok:false', L.open && cause && cause.cause.choice === 'physical_chair_breakout'
-        && cause.cause.check === 'house_chair_unarmed' && cause.cause.ok === false && L.controls.join() === 'RETRY:true,CHECKPOINT:true,EXIT:false', cause);
+        && cause.cause.check === 'house_chair_unarmed' && cause.cause.ok === false && L.controls.join() === 'RETRY:true,CHECKPOINT:true,EXIT:true', cause);
       await shot(page, '07_unarmed_failed_popup');
       await click(page, 1);
       await settle(page);
@@ -268,7 +269,7 @@ async function run(name, base) {
       // docs/102: the approved NEW ARRIVAL image is integrated (the empty frame of docs/99 applied until then).
       C('Chapter 2 hopper death: its own canonical popup opens in ordinary play with its own selected image; text fits', L.open && L.node === 'chapter-02:fatal_hopper'
         && dom.entry === canon.id && dom.title === canon.title && dom.art === 'selected' && dom.img && canon.art && (dom.src || '').endsWith(canon.art.path) && dom.overflow === 'false', dom);
-      C('Chapter 2 death: RETRY and CHECKPOINT available, EXIT unavailable', L.controls.join() === 'RETRY:true,CHECKPOINT:true,EXIT:false', L.controls);
+      C('Chapter 2 death: RETRY and CHECKPOINT available, EXIT to the main menu', L.controls.join() === 'RETRY:true,CHECKPOINT:true,EXIT:true', L.controls);
       await shot(page, '08_ch2_hopper_popup');
       await click(page, 1);
       await settle(page);
@@ -284,15 +285,27 @@ async function run(name, base) {
     await scenario('exit', t.save(), '', async (page, C) => {
       await take(page, 'accept_permanent_rest');
       const before = await live(page);
-      const ink = await page.evaluate(() => { const c = document.getElementById('endControlLabel2'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; const set = new Set(); for (let i = 0; i < d.length; i += 4) if (d[i + 3]) set.add([d[i], d[i + 1], d[i + 2]].join()); return [...set]; });
-      C('EXIT is visibly unavailable: muted ink #7d9189, aria-disabled, labelled as the pending main menu', ink.length === 1 && ink[0] === '125,145,137'
-        && await page.evaluate(() => document.getElementById('endControl2').getAttribute('aria-disabled') === 'true'), ink);
+      const inks = await page.evaluate(() => [0, 2].map((i) => { const c = document.getElementById('endControlLabel' + i); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; const set = new Set(); for (let k = 0; k < d.length; k += 4) if (d[k + 3]) set.add([d[k], d[k + 1], d[k + 2]].join()); return [...set].sort().join('|'); }));
+      C('EXIT is available while the game is saved (game issue #37): RETRY\'s ink, not aria-disabled, its action the main menu', inks[0] === inks[1] && !/125,145,137/.test(inks[1])
+        && await page.evaluate(() => { const b = document.getElementById('endControl2'); return b.getAttribute('aria-disabled') === 'false' && b.dataset.action === 'menu'; }), inks);
       await click(page, 2);
-      const after = await live(page);
-      const msg = await page.evaluate(() => document.getElementById('endNotice').getAttribute('aria-label'));
-      C('activating EXIT only explains it (no menu, no URL change, no restart, no save change)', /MAIN MENU, WHICH DOES NOT EXIST YET/.test(msg) && after.open && J(after.state) === J(before.state)
-        && after.save === before.save && page.url().endsWith('/game/index.html' + nomenu('')), msg);
-      await shot(page, '05_exit_unavailable');
+      await page.waitForFunction(() => document.body.dataset.ready === 'menu', null, { timeout: 30000 });
+      await page.waitForFunction(() => document.getElementById('mainMenu').dataset.phase === 'ready', null, { timeout: 15000 });
+      const menu = await page.evaluate((k) => ({ path: location.pathname + location.search, save: localStorage.getItem(k), probe: document.getElementById('mainMenu').dataset.save,
+        cont: document.querySelector('#mainMenu [data-plate=continue]').getAttribute('aria-disabled') }), KEY);
+      C('activating EXIT goes to the main menu (no ?nomenu), the save byte for byte as before, CONTINUE offered', menu.path === '/game/index.html' && menu.save === before.save && menu.probe === 'ok' && menu.cont === 'false', menu);
+      await shot(page, '05_exit_main_menu');
+      await page.click('#mainMenu [data-plate=continue]');
+      await page.waitForFunction(() => document.body.dataset.ready === 'true', null, { timeout: 30000 });
+      await settle(page, true);
+      const back = await live(page);
+      C('CONTINUE resumes the same ending: same state, save untouched, the popup once more with RETRY, CHECKPOINT and EXIT', J(back.state) === J(before.state) && back.save === before.save && back.open
+        && back.controls.join() === 'RETRY:true,CHECKPOINT:true,EXIT:true', back.controls);
+      await click(page, 0);
+      await page.waitForFunction(() => !document.body.dataset.endPresentation, null, { timeout: 15000 });
+      await settle(page, true);
+      const retried = await live(page);
+      C('RETRY still works after EXIT and CONTINUE: back before the fatal decision, saved', retried.node === 'chapter-01:chair_locked' && retried.cards.includes('accept_permanent_rest') && retried.save !== before.save, [retried.node, retried.cards]);
     });
   }
 
@@ -306,7 +319,7 @@ async function run(name, base) {
       C('an old save loads unchanged with the gate on', L.saveFlag === 'restored' && J(L.state) === J(s));
       await take(page, 'accept_permanent_rest');
       L = await live(page);
-      C('RETRY becomes available from the fatal decision itself; CHECKPOINT is unavailable (no chapter-entry snapshot in an old save)', L.open && L.controls.join() === 'RETRY:true,CHECKPOINT:false,EXIT:false', L.controls);
+      C('RETRY becomes available from the fatal decision itself; CHECKPOINT is unavailable (no chapter-entry snapshot in an old save)', L.open && L.controls.join() === 'RETRY:true,CHECKPOINT:false,EXIT:true', L.controls);
       await click(page, 1);
       const msg = await page.evaluate(() => document.getElementById('endNotice').getAttribute('aria-label'));
       C('the unavailable CHECKPOINT explains itself and changes nothing', /CHECKPOINT UNAVAILABLE - NO CHAPTER-ENTRY SNAPSHOT/.test(msg) && (await live(page)).open);
@@ -349,7 +362,7 @@ async function run(name, base) {
       const L = await live(page);
       const env = JSON.parse(L.save);
       C('ordinary URL: the death popup opens and the autosave now carries restore points (RETRY = the fatal decision)', L.open && env.points && env.points.retry
-        && env.points.retry.at === 'chapter-01:chair_locked' && L.controls.join() === 'RETRY:true,CHECKPOINT:false,EXIT:false', L.controls);
+        && env.points.retry.at === 'chapter-01:chair_locked' && L.controls.join() === 'RETRY:true,CHECKPOINT:false,EXIT:true', L.controls);
     });
   }
   await context.close();

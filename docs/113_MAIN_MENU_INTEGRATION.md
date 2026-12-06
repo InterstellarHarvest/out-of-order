@@ -16,44 +16,49 @@ All 20 files match the manifest's SHA-256, git blob, PNG size and colour type. `
 
 ## What is built
 
-- **The kiosk:** `game/js/main-menu.js` draws the painting and sprites on one 1672×941 layer that covers the stage exactly as the printer's menu backdrop does (`center / cover`), so Menu → Prologue is seamless. The menu closes once the printer covers it.
-- **The lamp** flickers on and settles lit, using `lampPulses` read as [ms, fluorescent-off opacity, fluorescent-on opacity]. The off overlay darkens the lamp (alpha up to 247) and the on overlay is its glow (alpha up to 79). **Interpretation; please confirm.**
-- **CONTINUE and NEW GAME** are separate plates whose lettering comes online in turn: CONTINUE at 1.05 s, NEW GAME at 2.12 s. Each steps through the `buttonCircuitOffsets` alternating lit / unlit and settles lit. **Interpretation of the circuit pattern; please confirm.** The plates become usable when the kiosk starts typing (3.35 s).
-- **The kiosk screen** types its status at 50 ms per character.
-- **Reduced motion** shows the menu settled at once.
-- **Plate states:** hover, focus and press use the plates' own approved sprites, with no outline. CONTINUE without a loadable save uses the approved `disabled` sprite.
+Owner follow-up on PR #41 (2026-12-06, "let's do it"): the Gameplay PMO's recommendations are implemented on this draft branch.
+
+- **The kiosk:** `game/js/main-menu.js` draws the painting and sprites on one 1672×941 layer that covers the stage exactly as the printer's menu backdrop does (`center / cover`), so Menu → Prologue is seamless. The menu closes once the printer covers it, or at once when no printer runs.
+- **The lamp** flickers on and settles lit, using `lampPulses` read as [ms, fluorescent-off opacity, fluorescent-on opacity]. The PMO accepted this provisionally; it needs Nate's visual review.
+- **CONTINUE and NEW GAME** are separate plates whose lettering comes online in turn: CONTINUE at 1.05 s, NEW GAME at 2.12 s. Each steps through the `buttonCircuitOffsets` alternating lit / unlit and settles lit (also accepted provisionally). The plates become usable when the kiosk starts typing (3.35 s).
+- **The kiosk screen** is the manifest's 428×506 readout canvas, drawn in the approved v06 screen letterforms (`sprites/bitmap-letterforms.png`: 44 characters, two alternate frames, three inks). It was previously drawn in the game's dialogue face, which left that approved sprite unused. The status is typed at 50 ms per character, in the upper part of the L-shaped glass. The four status texts are the owner's working approved wording. At the owner's request (2026-12-06), the no-record status has a blank line after its first sentence.
+- **SETTINGS** comes on in the narrow lower display once a status is typed, flickering at `settingsFlickerAfterTyping` (read like the circuits: alternating lit / unlit from the first cue, settling lit). Pressing it shows two real switches on the kiosk screen (`game/js/settings.js`), saved at once in `localStorage` under `cyoa-settings`, apart from the saved game:
+  - **Chapter printer: ON / OFF** (default on). Off is what the development switch `?noprinter` does: no Form 27B-6 at Menu → Prologue or at any boundary. `?noprinter` still works.
+  - **Motion: FOLLOW SYSTEM / REDUCED** (default: follow the system). Reduced applies wherever the game already follows reduced motion: the menu (shown settled) and the chapter printer, which reads the setting afresh for each run.
+
+  The focused switch is drawn in cream, the others in the screen's dim and green inks: no outline. SETTINGS again, or Escape, returns to the status.
+- **CREDITS** (the red light, `creditsHitTarget`): one page per press, four pages, then back to the status; Escape leaves. They contain verified attribution only: the three SIL OFL 1.1 typefaces with each copyright line exactly as its committed licence file states (Jersey 15, The Soft Type Project Authors; Press Start 2P, The Press Start 2P Project Authors, reserved font name; Tiny5, The Tiny5 Project Authors). No author, studio or contributor is named that the repository does not record.
+- **Death-popup EXIT** now returns to this menu, with the action `menu`. It is offered on an ending while the game is being saved, and it writes nothing: the autosave from the last committed step stays byte for byte. The menu's CONTINUE resumes that save exactly as a reload does: the same ending, its popup and RETRY / CHECKPOINT. With `?nosave`, EXIT stays unavailable and says the game is not being saved. RETRY and CHECKPOINT are unchanged.
+- **Plate states:** hover, focus and press use the plates' own approved sprites, with no outline. CONTINUE without a loadable save uses the approved `disabled` sprite. `new-game-disabled` is the one approved sprite with no state behind it: NEW GAME is always available.
 - **CONTINUE** resumes the save exactly, as a reload did before. It is enabled only for a save this content can load, according to a read-only probe.
-- **NEW GAME** starts a genuine new game through the existing Menu → Prologue printer. Over a loadable save it asks first, on the kiosk screen: NEW GAME again confirms, while CONTINUE or Escape keeps the save. Even when confirmed, the old save is kept as `cyoa-save:<story>:replaced`. A save that can't be read is kept as `:refused`, as before.
-- **Bypass:** `?nomenu`, `?new`, `?nosave` and `?seed=` go straight to the game as before. The QA suites and the review-start page use `?nomenu`. The menu has no effect on autosaves, RETRY, CHECKPOINT or chapter transitions, which all happen after it.
-- **Keyboard:** the arrows move between the enabled plates; Enter and Space press. Each plate is a labelled button. No sound.
+- **NEW GAME** starts a genuine new game through the existing Menu → Prologue printer (unless the printer is switched off). Over a loadable save it asks first, on the kiosk screen: NEW GAME again confirms, while CONTINUE or Escape keeps the save. Even when confirmed, the old save is kept as `cyoa-save:<story>:replaced`. A save that can't be read is kept as `:refused`, as before.
+- **Bypass:** `?nomenu`, `?new`, `?nosave` and `?seed=` go straight to the game as before. The QA suites and the review-start page use `?nomenu`. The menu has no effect on autosaves, RETRY, CHECKPOINT or chapter transitions.
+- **Keyboard:** the arrows move through what can be used, in screen order: CONTINUE, NEW GAME, the two switches (while SETTINGS is open), SETTINGS, then the red light. Enter and Space press. Each control is a labelled button; the switches are `role="switch"` with `aria-checked`. No sound.
 
-## Not built: owner decisions needed
+## Still open for Nate
 
-The approved prototype's own text and its SETTINGS / CREDITS content are not in any repository: the review Site is private (401). Nothing was invented as permanent:
-
-1. **Kiosk wording.** The four status texts are **provisional** (in `TEXT` in `main-menu.js`), each describing a real state:
-   - a record on file;
-   - none on file;
-   - unreadable;
-   - the replace confirmation.
-
-   Please supply or approve the wording.
-2. **SETTINGS** (the narrow lower display, lit after the text) is **not shown**, because a lit control with no settings behind it would be a fake button. Recommendation: two real settings the engine already supports. One is "Chapter printer: on / off", which today is the `?noprinter` switch. The other is "Motion: follow system / reduced", which today follows `prefers-reduced-motion`. Both would be stored locally. Approve, amend or defer.
-3. **CREDITS** (the red light) is **not wired**: it needs the credit text. The three bitmap faces are SIL OFL fonts (Jersey 15, Press Start 2P, Tiny5), and their licences are in the repository. A credits page should name them.
-4. **Death-popup EXIT** still says the main menu does not exist yet. Recommendation: EXIT returns to this menu, with the save kept. This is a separate, small, owner-approved change.
-5. **The two timing interpretations** above (lamp and circuits).
+1. **Visual review** of the finished kiosk at native size and exact 4×: the screen letterforms, the timing interpretations, the settings and credits pages (review captures linked from PR #41).
+2. **A game credit.** The repository records no author or studio name for the game itself, so the credits name only the typefaces. If Nate wants a line such as a byline, he needs to supply its wording.
+3. **The other two status messages** ("on file", "could not be read"): they could take the same blank line after their first sentence as the no-record message, if wanted.
 
 ## QA
 
-- **`validate_main_menu.js`:** 10 checks.
-- **`run_main_menu_qa.js`:** 19 checks per browser, in Chromium and Firefox:
-  - first launch, with nothing saved;
-  - the lamp, the plate sequence and the typed status;
-  - NEW GAME → Prologue printer, played once;
-  - CONTINUE resuming exactly;
-  - the overwrite confirmation, kept by CONTINUE and Escape, with `:replaced` holding the old save byte for byte;
+- **`validate_main_menu.js`:** 20 checks (content job).
+  - The 20 files are byte-exact.
+  - The design lock still says what was approved.
+  - Every layout and timing value is the manifest's own, including SETTINGS, the red light and the 428×506 canvas.
+  - The glyph table equals the letterform sprite's pixels.
+  - Every string is printable in the letterforms (none dropped) and fits.
+  - The credits match the OFL files.
+  - `settings.js`: defaults, only the two settings, persisted, junk ignored, and the printer and motion wiring.
+  - The EXIT config and its no-write path.
+- **`run_main_menu_qa.js`:** 30 checks per browser, Chromium and Firefox:
+  - first launch, the lamp, the plate sequence, the typed status (with its blank line), SETTINGS flickering on afterwards, and placement of all four controls within 1 px;
+  - NEW GAME → the Prologue printer, and CONTINUE resuming exactly;
+  - the overwrite confirmation, kept by CONTINUE and Escape, with `:replaced` byte for byte;
   - an unreadable save kept as `:refused`;
-  - keyboard, reduced motion, reload, and `?nomenu` / `?new`;
-  - placement within 1 px of the manifest's percentages;
-  - a clean console.
-- Every other suite opens the game with `?nomenu`. No assertion changed: the death-control EXIT check now compares against the URL it actually loaded.
+  - SETTINGS by keyboard: saved, kept after a reload; reduced motion settles the menu; printer off means no printer;
+  - CREDITS by keyboard and pointer;
+  - reduced motion, reload, `?nomenu` / `?new`, and a clean console.
+- **`run_death_controls_qa.js`:** the EXIT scenario is now a real round trip (EXIT → menu with the save byte for byte → CONTINUE → the same ending and popup → RETRY still works). `run_end_presentation_qa.js` and `run_ch02_art_qa.js` now expect EXIT available. A popup click away from its controls still does nothing.
+- Every other suite opens the game with `?nomenu`.
