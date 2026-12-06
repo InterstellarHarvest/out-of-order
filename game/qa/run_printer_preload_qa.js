@@ -139,7 +139,7 @@ const paperLog = (since) => net.log.filter((e) => e.url === PAPER && e.at >= sin
       await imagesIdle(page);
       await page.goto(BASE + SEED);
       await page.evaluate(([k, v]) => { localStorage.clear(); if (v) localStorage.setItem(k, v); }, [KEY, id ? START[id].save : null]);
-      await page.goto(BASE + '/game/index.html' + (query || ''));
+      await page.goto(BASE + '/game/index.html' + (query ? query + '&nomenu' : '?nomenu')); // ?nomenu: past the main menu (game issue #37)
       await page.waitForFunction(() => ['true', 'error'].includes(document.body.dataset.ready), null, { timeout: 60000 });
     };
     const settle = (page) => page.waitForFunction(() => document.body.dataset.phase === 'choosing' && !document.getElementById('printTransition'), null, { timeout: 120000 });
