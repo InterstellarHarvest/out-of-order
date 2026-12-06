@@ -12,7 +12,7 @@
 //   - the kiosk screen types its status slowly (startReadout, defaultTypewriterCharacterInterval);
 //   - prefers-reduced-motion skips the sequence (reducedMotionSkipsSequence): everything is shown settled at once.
 // SETTINGS (the narrow lower display) and CREDITS (the red light) are not shown or wired: what they offer has not been
-// decided (docs/111). No sound.
+// decided (docs/113). No sound.
 //
 // open({ save }) -> Promise<{ action: 'continue' | 'new' }>; body data-ready is 'menu' once it shows. save: 'none' | 'ok' | 'refused' (from a read-only probe).
 // CONTINUE resolves only for a loadable save; NEW GAME over a save asks once on the kiosk screen (NEW GAME again to
@@ -35,7 +35,7 @@
     startReadout: 3350,
     charMs: 50
   };
-  // The kiosk's status lines. PROVISIONAL wording (docs/111): the approved prototype's own text is not in the
+  // The kiosk's status lines. PROVISIONAL wording (docs/113): the approved prototype's own text is not in the
   // repository; Nate to confirm or replace. Each is a real state, never decoration.
   var TEXT = {
     ok: 'VISITOR RECORD ON FILE.\nCONTINUE YOUR VISIT,\nOR BEGIN A NEW ONE.',
