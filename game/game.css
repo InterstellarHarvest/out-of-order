@@ -52,6 +52,8 @@ body { background: #000; overflow: hidden; display: flex; align-items: center; j
 #choiceViewport { overflow: hidden; overflow: clip; cursor: default; }
 #objectiveTitle, #objectiveBody { cursor: default; pointer-events: none; }
 .hit[aria-disabled=true] { cursor: default; }
+/* Locked cards (game issue #29): the approved card art and type, dimmed; no hover, press or focus feedback. */
+.hit.choice.locked { cursor: default; filter: grayscale(1) brightness(0.78); opacity: 0.72; }
 
 /* Choices show no focus or hover marker of any kind (docs/53). */
 

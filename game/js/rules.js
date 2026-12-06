@@ -828,6 +828,45 @@
   function openChoices(story, state) {
     return here(story, state).choices.filter(function (c) { return choiceOpen(story, state, c); });
   }
+  // Locked cards (game issue #29; storyboard docs/123 item 5): authored actions shown but unavailable, with a reason.
+  // Presentation only: nothing here is used by step(), saves, replay or the validator (they keep choiceOpen /
+  // openEntry), so a locked card adds no transition and can never be taken. In authored order, a card is locked when
+  //   - 'missing': its only unmet condition is item possession (`has`), every other condition holds; or it is a SHOW /
+  //     USE entry with player-facing words (`say`) whose item is not carried, its own condition holding (SHOW only
+  //     where someone can be shown: a dialogue node);
+  //   - 'attempted': everything holds but it was already taken: its own check is resolved, or a `once` was taken.
+  // Anything else stays hidden: a flag, mark, `lacks` or `untried` guard is story state (an alternative route, or a
+  // card that another card's attempt retires), not something the player can see is missing.
+  function lockedCards(story, state) {
+    var n = here(story, state);
+    var w = at(state);
+    var out = [];
+    var name = function (item) { return (story.items[item] && story.items[item].name) || item.toUpperCase(); };
+    var missing = function (item) { return 'REQUIRES: ' + name(item) + ' \u2014 NOT IN INVENTORY'; };
+    var ATTEMPTED = 'ALREADY ATTEMPTED';
+    n.choices.forEach(function (c) {
+      if (choiceOpen(story, state, c)) return;
+      if (c.back && !state.returnTo) return;
+      var cond = c.if || {};
+      var unmet = Object.keys(cond).filter(function (k) { var one = {}; one[k] = cond[k]; return !holds(one, state); });
+      if (unmet.some(function (k) { return k !== 'has'; })) return;
+      var attempted = (c.once && wasTaken(state, w, c.id)) || (c.check && !!state.checks[c.check.id]);
+      if (attempted) out.push({ id: c.id, kind: c.kind, text: cardText(c), why: 'attempted', reason: ATTEMPTED });
+      else if (unmet.length) out.push({ id: c.id, kind: c.kind, text: cardText(c), why: 'missing', item: cond.has, reason: missing(cond.has) });
+    });
+    ['show', 'use'].forEach(function (verb) {
+      if (!n[verb] || (verb === 'show' && n.mode !== 'dialogue')) return;
+      Object.keys(n[verb]).forEach(function (item) {
+        var e = n[verb][item];
+        if (typeof e.say !== 'string' || !e.say || !holds(e.if, state)) return;
+        if (e.back && !state.returnTo) return;
+        var id = verb + ':' + item;
+        if (state.inventory.indexOf(item) === -1) out.push({ id: id, kind: entryKind(verb, e), text: e.say, why: 'missing', item: item, verb: verb, reason: missing(item) });
+        else if ((e.once && entryTaken(state, w, item, verb)) || (e.check && !!state.checks[e.check.id])) out.push({ id: id, kind: entryKind(verb, e), text: e.say, why: 'attempted', item: item, verb: verb, reason: ATTEMPTED });
+      });
+    });
+    return out;
+  }
   function entryKind(verb, e) {
     return e.kind || (verb === 'show' ? 'spoken' : 'action');
   }
@@ -987,6 +1026,8 @@
       // the view: no die, odds, target, bonus, seed or roll (a marker that vanished when the bonus
       // reached 100% would leak odds, so a `certain` check is still marked).
       cards: openChoices(story, state).map(function (c) { return { id: c.id, kind: c.kind, text: cardText(c), hasCheck: !!c.check }; }),
+      // Shown, never chosen (game issue #29): see lockedCards.
+      locked: lockedCards(story, state),
       items: state.inventory.map(function (id) {
         var show = openEntry(story, state, id, 'show');
         var use = openEntry(story, state, id, 'use');

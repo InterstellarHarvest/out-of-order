@@ -746,8 +746,51 @@
     return last.y + last.height;
   }
 
+  // The open cards and, below them, the locked ones (game issue #29).
+  function choicesHeight() {
+    return Math.max(contentHeight(ui.cards), contentHeight(ui.locked || []));
+  }
+
+  // Locked cards (game issue #29): an authored action the player can see but not take. Its words keep the card face;
+  // the reason is a small line in the dialogue face (the smallest approved face: it fits under every eligible card, up
+  // to three lines of words, within the approved 4-line card). Laid out after the open cards (whose indices, focus
+  // order and motion are unchanged), on the smallest approved card art tall enough; drawn dimmed (game.css .locked).
+  var LOCKED_PAD = 16; // least space above and below the text block
+  G.layoutLocked = function (list, top) {
+    var c = C();
+    var y = top;
+    var rlh = T.face('dialogue').lineHeight;
+    return list.map(function (choice, j) {
+      var shown = choice.kind === 'spoken' && choice.text.indexOf('"') === -1 ? '"' + choice.text + '"' : choice.text;
+      var wrapped = T.wrap(shown, c.text.maxWidth, 'choices').slice(0, 4);
+      var reason = T.wrap(choice.reason, c.text.maxWidth, 'dialogue');
+      var need = wrapped.length * c.text.lineHeight + 4 + reason.length * rlh + 2 * LOCKED_PAD;
+      var lines = 4;
+      for (var n = 1; n <= 4; n++) if (c.cardHeights[n] >= need) { lines = n; break; }
+      var card = {
+        index: j,
+        id: choice.id,
+        text: choice.text,
+        reason: choice.reason,
+        why: choice.why,
+        wrapped: wrapped,
+        reasonLines: reason,
+        reasonLineHeight: rlh,
+        fits: c.cardHeights[lines] >= need,
+        lines: lines,
+        sprite: 'choice_' + lines + 'line_' + 'abc'[j % 3],
+        kind: choice.kind,
+        ink: choice.kind === 'action' ? 'action' : undefined,
+        height: c.cardHeights[lines],
+        y: y
+      };
+      y += card.height + c.gap;
+      return card;
+    });
+  };
+
   function choiceMaxScroll() {
-    return Math.max(0, contentHeight(ui.cards) - C().viewport.height);
+    return Math.max(0, choicesHeight() - C().viewport.height);
   }
   G.choiceMaxScroll = choiceMaxScroll;
 
@@ -756,8 +799,9 @@
     renderChoices(performance.now());
   };
 
-  G.setChoices = function (list, motion) {
+  G.setChoices = function (list, motion, locked) {
     ui.cards = G.layoutCards(list);
+    ui.locked = G.layoutLocked(locked || [], ui.cards.length ? contentHeight(ui.cards) + C().gap : 0);
     ui.choiceScroll = 0;
     ui.motion = motion || null;
     ui.thumbOn = false;
@@ -871,6 +915,7 @@
     var inspecting = !!ui.inspector;
     ui.choiceScroll = clamp(ui.choiceScroll, 0, choiceMaxScroll());
     els.cards.forEach(function (parts, i) { if (i >= ui.cards.length) show(parts.node, false); });
+    renderLocked(now, inspecting);
     ui.cards.forEach(function (card, i) {
       var parts = els.cards[i] || makeCard(i);
       var mo = cardMotion(i, now);
@@ -919,11 +964,69 @@
   }
   G.renderChoices = renderChoices;
 
+  // A locked card is a disabled button: in the accessibility tree with its words and reason, never focusable by Tab
+  // or the arrow keys, no click handler, no hover or press feedback. It moves with the open cards (in, clear, send).
+  els.locked = [];
+  function makeLocked(j) {
+    var btn = el('button', 'hit choice locked', els.viewport, { type: 'button', 'aria-disabled': 'true', tabindex: '-1' });
+    var parts = {
+      node: btn,
+      art: el('canvas', 'sprite', btn, { 'aria-hidden': 'true' }),
+      text: el('canvas', 'card-text', btn, { 'aria-hidden': 'true' }),
+      reason: el('canvas', 'card-text card-reason', btn, { 'aria-hidden': 'true' })
+    };
+    btn.addEventListener('click', function (e) { e.preventDefault(); });
+    els.locked[j] = parts;
+    return parts;
+  }
+  function renderLocked(now, inspecting) {
+    var c = C();
+    var vp = c.viewport;
+    var list = ui.locked || [];
+    els.locked.forEach(function (parts, j) { if (j >= list.length) show(parts.node, false); });
+    list.forEach(function (card, j) {
+      var parts = els.locked[j] || makeLocked(j);
+      var mo = cardMotion(ui.cards.length + j, now);
+      var top = card.y - ui.choiceScroll;
+      var away = 0;
+      if (mo && mo.away) { var eased = mo.entering ? mo.away * mo.away : 1 - (1 - mo.away) * (1 - mo.away); away = Math.round((eased * c.cardWidth) / 2) * 2; }
+      var on = !inspecting && !!mo && top < vp.height && top + card.height > 0 && away < c.cardWidth;
+      show(parts.node, on);
+      parts.node.dataset.choice = card.id;
+      parts.node.dataset.locked = card.why;
+      parts.node.dataset.sprite = card.sprite;
+      if (card.kind) parts.node.dataset.kind = card.kind;
+      else delete parts.node.dataset.kind;
+      parts.node.setAttribute('aria-label', card.text + '. Unavailable: ' + card.reason.toLowerCase() + '.');
+      place(parts.node, away, top, c.cardWidth, card.height);
+      var clipTop = Math.max(0, -top);
+      var clipBottom = Math.max(0, top + card.height - vp.height);
+      parts.node.style.clipPath = clipTop || clipBottom || away ? 'inset(' + clipTop + 'px ' + away + 'px ' + clipBottom + 'px 0)' : '';
+      var artKey = card.sprite + '|' + c.cardWidth + '|' + card.height;
+      if (parts.artKey !== artKey) {
+        drawCardArt(parts.art, card.sprite, c.cardWidth, card.height);
+        parts.artKey = artKey;
+      }
+      var lh = c.text.lineHeight;
+      var wordsH = card.wrapped.length * lh;
+      var reasonH = card.reasonLines.length * card.reasonLineHeight;
+      var textTop = Math.max(6, Math.floor((card.height - (wordsH + 4 + reasonH)) / 2)) + c.text.offsetY;
+      var key = card.text + '|' + card.reason + '|' + card.lines + (card.kind ? '|' + card.kind : '');
+      if (parts.key !== key) {
+        T.draw(parts.text, card.wrapped, card.ink || c.text.font, lh, c.text.maxWidth, wordsH + 8, undefined, 'choices');
+        T.draw(parts.reason, card.reasonLines, 'dark', card.reasonLineHeight, c.text.maxWidth, reasonH + 6, undefined, 'dialogue');
+        parts.key = key;
+      }
+      place(parts.text, c.text.offsetX, textTop, c.text.maxWidth, wordsH + 8);
+      place(parts.reason, c.text.offsetX, textTop + wordsH + 4, c.text.maxWidth, reasonH + 6);
+    });
+  }
+
   // Scrollbar thumb -----------------------------------------------------------------------
   // The same thumb serves the choices and, while inspecting, the item's description.
   function scrollModel() {
     if (ui.inspector) return { total: ui.inspector.height, scroll: ui.inspector.scroll, max: inspectorMaxScroll() };
-    return { total: contentHeight(ui.cards), scroll: ui.choiceScroll, max: choiceMaxScroll() };
+    return { total: choicesHeight(), scroll: ui.choiceScroll, max: choiceMaxScroll() };
   }
 
   G.thumbMetrics = function () {
