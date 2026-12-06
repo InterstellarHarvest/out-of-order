@@ -91,4 +91,4 @@ Game branch `review/ch05-final-title-sync-20261205`, pinned to storyboard PR #89
   - Chapter 4 224/224, death controls 45/45 content, story browser 136/136;
   - M2 reception 528/528: Firefox 242/242, so the documented 235/242 baseline did not reproduce in this run;
   - layout lab: only the 8 known failures.
-- **Content QA after the re-pin to `e9a1468`:** see the PR description.
+- **Content QA after the re-pin to `e9a1468`:** 20/20 steps (story import, Chapter 5 270/270, sync verify and online re-projection at `e9a1468`). The browser suites are unaffected: the story file and review starts are byte-identical.
