@@ -1,0 +1,16 @@
+{
+ "chromium": {
+  "compared": 1518272,
+  "identical": 1496796,
+  "identicalPct": 98.585,
+  "within8Pct": 99.911,
+  "maxDiff": 165
+ },
+ "firefox": {
+  "compared": 1518272,
+  "identical": 1498094,
+  "identicalPct": 98.671,
+  "within8Pct": 99.91,
+  "maxDiff": 166
+ }
+}
