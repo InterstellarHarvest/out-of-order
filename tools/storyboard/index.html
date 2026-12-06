@@ -13,7 +13,7 @@ const url = "http://127.0.0.1:8765/tools/storyboard/";
 fetch(url, { mode: "no-cors", cache: "no-store" }).then(() => { location.replace(url); }, () => {
   document.getElementById("m").innerHTML =
     "<h1>Storyboard server is not running</h1>" +
-    "<p>Double-click <code>Storyboard.command</code> in this folder. It starts the server and opens the viewer.</p>" +
+    "<p>Double-click <code>Storyboard.app</code> in this folder (no Terminal window). It starts the server and opens the viewer; quit the app to stop it.</p>" +
     "<p>This page will open the viewer by itself once the server is up.</p>";
   setInterval(() => fetch(url, { mode: "no-cors", cache: "no-store" }).then(() => location.replace(url), () => {}), 1500);
 });
