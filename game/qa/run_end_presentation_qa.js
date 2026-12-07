@@ -19,9 +19,10 @@
 //     uniform and equal to that frame's block-centre pixel x 0.35; the capture itself against the
 //     real screenshot;
 //   - freeze and isolation: frames stable, no input/focus/keyboard reaches the game, Tab stays on
-//     the unavailable EXIT control, which only explains itself (RETRY / CHECKPOINT restores are
-//     run_death_controls_qa.js's); no save, state, inventory, flag or dice change; Escape returns
-//     to the identical ending frame, whose BEGIN AGAIN still works;
+//     the three controls (RETRY / CHECKPOINT restores are run_death_controls_qa.js's); no save,
+//     state, inventory, flag or dice change; Escape returns to the identical ending frame, whose
+//     BEGIN AGAIN still works; EXIT (game issue #37) leaves for the main menu with the save kept and
+//     CONTINUE brings the same ending and proof back;
 //   - resize (uniform scale, then restored exactly), reduced motion, reload;
 //   - cause selection: the voluntary choice, the failed stapler check and the failed unarmed check
 //     all open the SAME canonical popup (pixel-identical popup region) while the real cause (choice,
@@ -159,7 +160,7 @@ async function run(name, base) {
     try {
       await page.goto(base + '/story/storyboard-manifest.json');
       await page.evaluate(([k, raw]) => localStorage.setItem(k, raw), [SAVE_KEY, save]);
-      await page.goto(base + '/game/index.html' + (on ? '' : '?nodeathpopups')); // ordinary URL = popups on
+      await page.goto(base + '/game/index.html' + (on ? '?nomenu' : '?nodeathpopups&nomenu')); // ordinary URL = popups on (?nomenu: past the main menu, game issue #37)
       await page.waitForFunction(() => document.body.dataset.ready === 'true', null, { timeout: 30000 });
       await settle(page);
       await fn(page, C);
@@ -227,8 +228,8 @@ async function run(name, base) {
       && dom.revision === JSON.parse(fs.readFileSync(path.join(ROOT, 'story/canon.lock.json'), 'utf8')).revision, [dom.copyStatus, dom.revision]);
     C('text column: subtitle at 972,257, the narrative below it, ending above the separator (no overflow, nothing cut)', dom.subtitleBox[0] === 972 && dom.subtitleBox[1] === 257
       && dom.bodyBox[0] === 972 && dom.bodyBox[1] > dom.subtitleBox[1] + dom.subtitleBox[3] && dom.textOverflow === 'false' && dom.textBottom <= 615, [dom.subtitleBox, dom.bodyBox, dom.textBottom]);
-    C('the owner-locked controls at the approved footprints: RETRY and CHECKPOINT available, EXIT unavailable (main menu pending)', dom.controls.map((c) => c.r.join()).join('|') === '570,669,240,62|840,669,240,62|1110,669,240,62'
-      && dom.controls.map((c) => c.label + ':' + c.disabled).join() === 'RETRY:false,CHECKPOINT:false,EXIT:true' && /MAIN MENU, WHICH DOES NOT EXIST YET/.test(dom.controls[2].aria)
+    C('the owner-locked controls at the approved footprints: RETRY, CHECKPOINT and EXIT available (EXIT: the main menu, game issue #37, while the game is saved)', dom.controls.map((c) => c.r.join()).join('|') === '570,669,240,62|840,669,240,62|1110,669,240,62'
+      && dom.controls.map((c) => c.label + ':' + c.disabled).join() === 'RETRY:false,CHECKPOINT:false,EXIT:false' && dom.controls[2].aria === 'EXIT'
       && dom.notice === '' && dom.noticeHidden, dom.controls);
     C('ordinary play: no review banner (the notice plate is hidden until a control needs explaining)', dom.notice === '' && dom.noticeHidden, dom);
     C('topmost layer of the stage; everything beneath inert; focus inside the dialog', dom.top === 'endPresentation' && dom.inert && dom.focus !== 'outside', dom);
@@ -356,24 +357,24 @@ async function run(name, base) {
     await page.mouse.wheel(0, 400);
     for (const k of ['Enter', ' ', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'n', 'f']) await page.keyboard.press(k);
     await page.evaluate(() => { const F = window.CYOA_GAME.flow; F.choose(0); F.toggleInspect('expo_examiner_badge'); F.utility('notes'); F.skip(); });
+    // (Enter / Space on a control would activate it: EXIT now leaves for the main menu, exercised after the reload below.)
     await page.evaluate(() => document.getElementById('endControl2').focus());
-    await page.keyboard.press('Enter');
-    await page.keyboard.press(' ');
+    for (const k of ['ArrowLeft', 'x']) await page.keyboard.press(k);
     const after = await snapshot(page);
     const ui = await page.evaluate(() => ({ overlay: window.CYOA_GAME.ui.overlay, inspector: window.CYOA_GAME.ui.inspector, phase: document.body.dataset.phase, open: !!document.body.dataset.endPresentation, log: window.CYOA_GAME.endPresentation.log() }));
     C('no click, wheel, key or flow call reaches the game: state and save unchanged, no NOTES/inspector, still the one proof',
       after.state === atOpen.state && after.save === atOpen.save && !ui.overlay && !ui.inspector && ui.open && ui.log.filter((x) => x.t === 'open').length === 1, ui);
-    C('the unavailable EXIT does nothing but say so (Enter/Space on it only updates the review notice)', ui.log.filter((x) => x.t === 'control' && x.label === 'EXIT' && x.action === null).length >= 1
-      && after.state === atOpen.state, ui.log);
+    C('EXIT is offered while the game is saved: its action is the main menu (game issue #37), nothing was activated yet', await page.evaluate(() => { const b = document.getElementById('endControl2'); return b.dataset.action === 'menu' && b.dataset.available === 'true'; })
+      && ui.log.filter((x) => x.t === 'control').length === 0 && after.state === atOpen.state, ui.log);
     await page.evaluate(() => document.getElementById('endPresentation').focus());
     const tabs = [];
     for (let i = 0; i < 5; i++) { await page.keyboard.press('Tab'); tabs.push(await page.evaluate(() => document.activeElement.id)); }
     await page.keyboard.press('Shift+Tab');
     tabs.push(await page.evaluate(() => document.activeElement.id));
     C('Tab / Shift+Tab cycle only the three controls (focus never leaves the dialog)', tabs.join() === 'endControl0,endControl1,endControl2,endControl0,endControl1,endControl0', tabs);
-    await page.mouse.click(1110 + 120, 669 + 31); // a real pointer click on EXIT (aria-disabled: Playwright's click() refuses it)
+    await page.mouse.click(1300, 450); // a real pointer click on the popup's text column, away from the controls
     const clicked = await page.evaluate(() => document.getElementById('endNotice').getAttribute('aria-label'));
-    C('clicking EXIT explains the pending main menu and performs no game action (no fake quit, no save change)', /EXIT LEADS TO THE MAIN MENU, WHICH DOES NOT EXIST YET/.test(clicked)
+    C('a click on the popup away from its controls performs no game action (no notice, no state or save change)', !clicked
       && (await snapshot(page)).state === atOpen.state && (await snapshot(page)).save === atOpen.save, clicked);
     await shot(page, '02_voluntary_control_clicked');
 
@@ -416,6 +417,19 @@ async function run(name, base) {
     const rl = await page.evaluate(() => ({ log: window.CYOA_GAME.endPresentation.log(), save: document.body.dataset.save, node: document.body.dataset.node }));
     C('reload at the ending: restored save, the proof once again over the real frame', rl.save === 'restored' && rl.node === 'chapter-01:exit_chair_fatal' && rl.log.filter((x) => x.t === 'open').length === 1, rl);
     await shot(page, '05_voluntary_after_reload');
+    // EXIT (game issue #37): a real pointer click leaves for the main menu with the save untouched; CONTINUE resumes it,
+    // and the proof opens again for the same ending.
+    const beforeExit = await snapshot(page);
+    await page.mouse.click(1110 + 120, 669 + 31);
+    await page.waitForFunction(() => document.body.dataset.ready === 'menu', null, { timeout: 30000 });
+    const menu = await page.evaluate(() => ({ path: location.pathname + location.search, save: localStorage.getItem('cyoa-save:' + window.CYOA_GAME.story.id), probe: document.getElementById('mainMenu').dataset.save }));
+    C('EXIT returns to the main menu (the address without ?nomenu), the save byte for byte as it was, CONTINUE offered', menu.path === '/game/index.html' && menu.save === beforeExit.save && menu.probe === 'ok', menu);
+    await page.waitForFunction(() => document.getElementById('mainMenu').dataset.phase === 'ready', null, { timeout: 15000 });
+    await page.click('#mainMenu [data-plate=continue]');
+    await page.waitForFunction(() => document.body.dataset.ready === 'true' && !!document.body.dataset.endPresentation, null, { timeout: 30000 });
+    const resumed = await snapshot(page);
+    C('CONTINUE after EXIT: the same ending, the same state, the proof once again with RETRY and CHECKPOINT', resumed.state === beforeExit.state && resumed.save === beforeExit.save
+      && await page.evaluate(() => Array.from(document.querySelectorAll('#endPresentation button')).map((b) => b.dataset.label + ':' + b.dataset.available).join() === 'RETRY:true,CHECKPOINT:true,EXIT:true'), resumed.state === beforeExit.state);
     await page.keyboard.press('Escape');
     await take(page, 'restart_chair_death');
     const rs = await page.evaluate(() => ({ node: document.body.dataset.node, open: !!document.body.dataset.endPresentation }));
@@ -443,7 +457,7 @@ async function run(name, base) {
         && /art\/deaths\/rest_assured_voluntary\.png$/.test(s.src) && s.title === ENTRY.title && s.body.replace(/\n/g, ' ') === ENTRY.body.join(' '), s);
       C('failed ' + checkId + ': the real cause is kept (choice, check id, ok:false), distinct from voluntary acceptance', s.cause.choice === choice && s.cause.check === checkId && s.cause.ok === false
         && JSON.stringify(opens[0].cause) === JSON.stringify(s.cause), s.cause);
-      C('failed ' + checkId + ': RETRY (back before this checked decision) and CHECKPOINT available, EXIT unavailable', s.controls.join() === 'RETRY:true,CHECKPOINT:true,EXIT:false', s.controls);
+      C('failed ' + checkId + ': RETRY (back before this checked decision), CHECKPOINT and EXIT (the main menu) available', s.controls.join() === 'RETRY:true,CHECKPOINT:true,EXIT:true', s.controls);
       const shotBuf = await shot(page, file);
       const d = await samePopup(shotBuf, voluntaryShot);
       M['popupDiff_' + checkId] = d;

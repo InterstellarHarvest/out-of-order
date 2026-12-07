@@ -129,10 +129,31 @@
   }
   // { state, cursor, how } from the autosave, or null for a fresh start. A save that does not fit
   // this content is never loaded: it is kept aside under a separate key and the reason reported.
-  function loadSave() {
+  // The main menu's question (game issue #37), answered without changing anything: 'none' (no save, or saving off),
+  // 'ok' (a save this content can load: restored or migrated) or 'refused' (a save it cannot; loadSave sets it aside).
+  F.probeSave = function () {
+    story = G.story;
+    var ls = storage();
+    if (!story.save || !ls || /[?&]nosave\b/.test(location.search)) return 'none';
+    var raw = null;
+    try { raw = ls.getItem('cyoa-save:' + story.id); } catch (e) { raw = null; }
+    if (!raw) return 'none';
+    return Rules.migrate(story, raw).ok ? 'ok' : 'refused';
+  };
+  // opts.newGame (the menu's confirmed NEW GAME): a fresh start; a save on file is not destroyed but kept aside under
+  // '<key>:replaced' (one copy, the latest), or '<key>:refused' if this content could not load it (as loadSave does).
+  function loadSave(opts) {
     var q = location.search;
     var ls = storage();
     document.body.dataset.save = 'new';
+    if (opts && opts.newGame && story.save && ls && !/[?&]nosave\b/.test(q)) {
+      try {
+        var had = ls.getItem(storageKey);
+        if (had) { ls.setItem(storageKey + (Rules.migrate(story, had).ok ? ':replaced' : ':refused'), had); ls.removeItem(storageKey); }
+      } catch (e) { /* ignore */ }
+      saving = true;
+      return null;
+    }
     if (!story.save || /[?&]nosave\b/.test(q)) { saving = !!story.save && !/[?&]nosave\b/.test(q); document.body.dataset.save = 'off'; return null; }
     if (!ls) { document.body.dataset.save = 'unavailable'; return null; }
     var raw = null;
@@ -372,7 +393,8 @@
   }
   // Form 27B-6 (game issue #27) ------------------------------------------------------------------
   var restarting = false;
-  function printerOn() { return !!G.chapterTransition && !/[?&]noprinter\b/.test(location.search); }
+  // The SETTINGS display's chapter-printer switch (js/settings.js; ?noprinter still turns it off for development).
+  function printerOn() { return !!G.chapterTransition && (G.settings ? G.settings.printer() : !/[?&]noprinter\b/.test(location.search)); }
   // Every chapter this playthrough has entered, in arrival order (the incoming one last), from the transcript
   // the rules keep: only encountered chapters are ever printed. Titles and numbers are canonical metadata.
   function registerRows() {
@@ -762,12 +784,12 @@
   F.syncInventory = function () {};
 
   // Start: a saved game (restored, or carried over from an earlier content revision), or a new one.
-  F.start = function () {
+  F.start = function (opts) {
     story = G.story;
     G.port = PORT;
     storageKey = 'cyoa-save:' + story.id;
     tracking = !!(G.endPresentation && G.endPresentation.enabled);
-    var loaded = loadSave();
+    var loaded = loadSave(opts);
     var events;
     if (loaded) {
       G.state = loaded.state;
@@ -817,11 +839,24 @@
   // swap to the point's genuine state in a new attempt (Rules.restoreFrom), saved at once with its
   // points, then presented as a load is: the chapter's art decoded, the view rebuilt, and the
   // point's not-yet-presented text (a chapter entry's arrival narration) typed again.
+  // EXIT (owner follow-up on PR #41, 2026-12-06): back to the main menu, the game kept exactly as autosaved after its
+  // last committed step (nothing is written). Offered on an ending only while the game is being saved and the story's
+  // menu exists; the menu's CONTINUE then resumes the save as a reload does, RETRY and CHECKPOINT included.
+  function exitAvailable() {
+    return !!view().end && saving && !!story.save && !!storage() && !!G.mainMenu && !!G.storyMode;
+  }
+  // The address without the switches that bypass the menu (?nomenu, ?new, ?nosave, ?seed=); others are kept.
+  F.menuUrl = function () {
+    var q = location.search.replace(/^\?/, '').split('&').filter(function (p) { return p && !/^(nomenu|new|nosave|seed)(=|$)/.test(p); });
+    return location.pathname + (q.length ? '?' + q.join('&') : '');
+  };
   F.restoreAvailable = function (kind) {
+    if (kind === 'menu') return exitAvailable();
     return tracking && !!view().end && Rules.canRestore(story, G.state, points, kind, Rules.endCause(story, G.state));
   };
   F.restore = function (kind) {
     if (!F.restoreAvailable(kind)) return false;
+    if (kind === 'menu') { location.assign(F.menuUrl()); return true; }
     var r = Rules.restoreFrom(story, G.state, points, kind);
     if (!r.ok) return false;
     if (G.endPresentation && G.endPresentation.isOpen()) G.endPresentation.close(kind);

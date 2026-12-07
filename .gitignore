@@ -27,6 +27,9 @@ game/qa/printer_preload_screenshots/
 game/qa/locked_cards_results.json
 game/qa/locked_cards_qa_results.json
 game/qa/locked_cards_screenshots/
+game/qa/main_menu_results.json
+game/qa/main_menu_qa_results.json
+game/qa/main_menu_screenshots/
 
 # Presentation capabilities QA run output (storyboard docs/137): never committed
 game/qa/presentation_qa_results.json

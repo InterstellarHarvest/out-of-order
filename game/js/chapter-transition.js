@@ -28,7 +28,13 @@
   var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
   var ease = function (v) { return 1 - Math.pow(1 - clamp(v), 3); };
   var lerp = function (a, b, p) { return a + (b - a) * p; };
-  var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // Reduced motion: the system preference, or the SETTINGS display's motion switch (js/settings.js), read afresh for
+  // every printer run, so a change in the menu applies to the next one.
+  function motionReduced() {
+    if (G.settings) return G.settings.reducedMotion();
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  var reduced = motionReduced();
   // Measured against the alpha-isolated 1024x1536 paper sprite (lab).
   var art = { width: 1024, height: 1536, top: [394, 565, 735, 906], rowHeight: 124 };
   var BOXES = art.top.length;
@@ -181,6 +187,7 @@
     Promise.resolve(opts.next ? opts.next(holder) : null).then(end, function (err) { console.error(err); end(); });
   }
   function play(opts) {
+    reduced = motionReduced();
     if (cur) cur.finish(true);
     if (waiting) { var prev = waiting; waiting = null; prev.drop(); settle(prev.opts, { skipped: true }); }
     var list = artFor(opts);

@@ -26,8 +26,8 @@
 // Controls (owner rulings on PR #11; docs/96): each slot names an `action` from a fixed list, never
 // a free behaviour. 'retry' and 'checkpoint' ask the flow to restore that point (G.flow.restore);
 // a slot whose action is null, or whose point is not available for this ending, is drawn
-// unavailable (muted label, aria-disabled) and activating it only shows its explanation (EXIT: the
-// main menu does not exist yet). Escape (review only) closes the proof and returns to the authored
+// unavailable (muted label, aria-disabled) and activating it only shows its explanation. 'menu' (EXIT,
+// game issue #37) returns to the main menu with the save kept, while the game is being saved. Escape (review only) closes the proof and returns to the authored
 // ending exactly as it was (its BEGIN AGAIN card still works). Opening or closing never commits a
 // rules step, saves, or changes the state; only an available RETRY / CHECKPOINT does, through the
 // flow.
@@ -69,7 +69,7 @@
   var open = null; // { entry, root, buttons, before, key, keyHandler }
   var shownFor = {}; // state step key -> true: an ending opens its presentation once per page
   var log = []; // QA: what opened and closed, and why
-  var ACTIONS = ['retry', 'checkpoint']; // the only actions a control may name
+  var ACTIONS = ['retry', 'checkpoint', 'menu']; // the only actions a control may name ('menu': EXIT, game issue #37)
   function available(c) {
     return !!c.action && ACTIONS.indexOf(c.action) !== -1 && !!(G.flow && G.flow.restoreAvailable && G.flow.restoreAvailable(c.action));
   }

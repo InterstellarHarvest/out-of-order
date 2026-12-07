@@ -22,7 +22,7 @@
 // it stands; wording changes are made in the storyboard and arrive with the next pull. ?<disableWith>
 // (here ?nodeathpopups) turns the facility off for QA comparison with the authored ending. The VISUAL
 // DESIGN is locked (docs/93); control labels, positions and destinations are locked by the owner
-// rulings on PR #11 (2026-11-16).
+// rulings on PR #11 (2026-11-16); EXIT's destination, the main menu, by the owner's follow-up on game PR #41 (2026-12-06).
 (function (root) {
   'use strict';
   var DATA = {
@@ -36,7 +36,7 @@
       controls: [
         { label: 'RETRY', action: 'retry', unavailable: 'RETRY UNAVAILABLE - NO SAVED STATE BEFORE THIS DECISION' },
         { label: 'CHECKPOINT', action: 'checkpoint', unavailable: 'CHECKPOINT UNAVAILABLE - NO CHAPTER-ENTRY SNAPSHOT' },
-        { label: 'EXIT', action: null, unavailable: 'EXIT LEADS TO THE MAIN MENU, WHICH DOES NOT EXIST YET' }
+        { label: 'EXIT', action: 'menu', unavailable: 'EXIT UNAVAILABLE - THIS GAME IS NOT BEING SAVED' }
       ],
       // No standing banner in ordinary play: the notice plate appears only to explain an unavailable control.
       notice: null,
