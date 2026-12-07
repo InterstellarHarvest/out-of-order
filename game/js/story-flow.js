@@ -535,7 +535,7 @@
     // inspector: they never slide in as ordinary choice cards first.
     if (view().scenePickup) { G.setChoices([]); ready(); return; }
     var cards = view().cards.map(function (c) { return { id: c.id, kind: c.kind, text: c.text }; });
-    G.setChoices(cards, { kind: 'in', start: performance.now() });
+    G.setChoices(cards, { kind: 'in', start: performance.now() }, view().locked);
     setPhase('arriving');
   }
   function ready() {
@@ -627,8 +627,9 @@
   // The choices on show, re-read: a new set arrives as any set does; the same set stays.
   function refreshCards() {
     if (F.phase !== 'choosing') return;
-    var now = view().cards.map(function (c) { return c.id; }).join();
-    var was = G.ui.cards.map(function (c) { return c.id; }).join();
+    var lockedKey = function (list) { return (list || []).map(function (c) { return c.id + ':' + c.why; }).join(); };
+    var now = view().cards.map(function (c) { return c.id; }).join() + '|' + lockedKey(view().locked);
+    var was = G.ui.cards.map(function (c) { return c.id; }).join() + '|' + lockedKey(G.ui.locked);
     if (now !== was && G.ui.cards[0] && G.ui.cards[0].id !== '__continue') {
       G.ui.thumbOn = false;
       presentCards();

@@ -123,6 +123,8 @@ jobs:
         run: node game/qa/validate_ch04_redesign.js
       - name: Chapter 5 Park Security (83 approved records / 66 PNGs vs provenance, registry, build bindings, B31 aftermath, counts and rulings, Chapter 4 -> 5 bridge on real playthroughs, silent SHOW / quoted card / glyph scope, 12 deaths with RETRY / CHECKPOINT, walk policy, saves; docs/109)
         run: node game/qa/validate_ch05.js
+      - name: Locked cards (only item-gated or attempted actions, never story-state guards; refused by the rules; view is pure; owner cases from docs/123; game issue #29)
+        run: node game/qa/validate_locked_cards.js
       - name: Death controls (restore points, attempt-scoped dice, saves; RETRY / CHECKPOINT rules)
         run: node game/qa/validate_death_controls.js
       - name: Presentation capabilities C1 text-led / C2 voice-led (import, validator, rules, gameplay-unchanged proof, mutants; storyboard docs/137)
@@ -148,6 +150,7 @@ jobs:
             game/qa/ch03_results.json
             game/qa/ch04_redesign_results.json
             game/qa/ch05_results.json
+            game/qa/locked_cards_results.json
             game/qa/death_controls_results.json
             game/qa/asset_results.json
           if-no-files-found: ignore
@@ -233,6 +236,10 @@ jobs:
         id: printer_preload
         if: (success() || failure()) && steps.pw.outcome == 'success'
         run: node game/qa/run_printer_preload_qa.js
+      - name: Locked cards in the game (real states in Prologue-to-Chapter-5 play; disabled, unfocusable, inert, after the open cards; game issue #29)
+        id: locked_cards
+        if: (success() || failure()) && steps.pw.outcome == 'success'
+        run: node game/qa/run_locked_cards_qa.js
       - name: Chapter 5 in the game (Chapter 4 -> 5 printer from all three park exits and the route opening, no replay on reload / RETRY / CHECKPOINT, every review moment's scene at exact 4x, B31 aftermath timing, twelve death popups at 2x, inventory scrolling, SHOUT "SIT!". card, glyph fallback, silent SHOW; docs/109)
         id: ch05
         if: (success() || failure()) && steps.pw.outcome == 'success'
@@ -287,6 +294,7 @@ jobs:
             game/qa/ch04_qa_results.json
             game/qa/ch05_qa_results.json
             game/qa/printer_preload_qa_results.json
+            game/qa/locked_cards_qa_results.json
             game/qa/presentation_qa_results.json
             game/qa/qa_results.json
             tools/m2-reception-polish-lab/qa/qa_results.json
@@ -325,6 +333,7 @@ jobs:
             game/qa/ch04_screenshots/*.png
             game/qa/ch05_screenshots/*.png
             game/qa/printer_preload_screenshots/*.png
+            game/qa/locked_cards_screenshots/*.png
             game/qa/presentation_screenshots/*.png
             tools/m2-reception-polish-lab/qa/screenshots/*.png
             tools/layout-lab/qa/screenshots/*.png
