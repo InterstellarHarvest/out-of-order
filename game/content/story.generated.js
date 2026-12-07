@@ -7,8 +7,8 @@
     "channel": "preview",
     "story": "the-acceptable-error",
     "storySchema": "cyoa-story-v2",
-    "contentHash": "a1b6b0d1e3cf326aaaa29e39ecfc92251aab7e0c8d3341e06af17dcde803f65e",
-    "version": 169569038,
+    "contentHash": "d29c2668e460ca9b2aeeaa7bd2595e5b121bd6270f107be82f6a98c1847407eb",
+    "version": 220840551,
     "sources": [
       {
         "path": "art/grand_bellevue.conditional-art.json",
@@ -42,8 +42,8 @@
       },
       {
         "path": "story/chapters/chapter-05.draft.json",
-        "sha256": "5f3e18ec09f8c517307a9e236acdfd86e07f323d1c79e80fe2444a8f3aa292aa",
-        "gitBlob": "6ba7beab602403db3aceaa75f0186c4f85df9ad3"
+        "sha256": "68c17e29b6162411cbefc55545eb11bb3a61fb4b394e55926002a104ba585706",
+        "gitBlob": "9fc5b9b9ec8562efbf36c5c9da81c2cb0c2205e0"
       },
       {
         "path": "story/chapters/prologue-00.draft.json",
@@ -67,8 +67,8 @@
       },
       {
         "path": "story/storyboard-manifest.json",
-        "sha256": "c681971cecfa94645c206ddb6aab5ea41dba8ee25a002c31e465ea407990c19c",
-        "gitBlob": "9af5ae325ca9e0da4df10eec3f0d75ca60cd3341"
+        "sha256": "21175fa97ea0a3bbc3e4090842225f69a104c72d7cc028b1f4f87943bd2146f3",
+        "gitBlob": "5f7d6566fc384d07855d2a7968d9d9a2f53d06e2"
       }
     ],
     "chapters": [
@@ -99,7 +99,7 @@
       },
       {
         "id": "chapter-05",
-        "title": "Chapter 5 — Park Security (provisional title)",
+        "title": "Chapter 5 — For Your Protection",
         "status": "draft"
       }
     ],
@@ -2416,7 +2416,7 @@
   var STORY = {
     "schema": "cyoa-story-v2",
     "id": "the-acceptable-error",
-    "version": 169569038,
+    "version": 220840551,
     "profile": "production",
     "save": true,
     "start": "prologue-00",
@@ -15941,7 +15941,7 @@
         }
       },
       "chapter-05": {
-        "title": "Park Security (provisional title)",
+        "title": "For Your Protection",
         "start": "ch5_park_edge",
         "scene": "security_park/park_edge",
         "nodes": {

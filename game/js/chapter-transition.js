@@ -72,8 +72,9 @@
   // not title text; a character the face cannot draw is omitted (the comma), never invented.
   function printable(title) {
     // Owner ruling 2026-11-26: a trailing [ ... ] development note is not printed ("The Last Good Day [working title]").
-    // Chapter 5 (docs/109; PROVISIONAL, for Nate's confirmation): its trailing ( ... ) note likewise ("Park Security
-    // (provisional title)"): the face has no parentheses, so the note would otherwise print as part of the title.
+    // Legacy provisional-title annotations are omitted when a chapter has one; Chapter 5 now uses the
+    // owner-approved final title "For Your Protection" (2026-12-05), read automatically from canonical metadata.
+    // The existing measured bitmap layout wraps its longer printer row across two lines.
     var t = String(title).replace(/\s*\[[^\]]*\]\s*$/, '').replace(/\s*\((?:provisional|working) title\)\s*$/i, '').toUpperCase();
     return Array.from(t).filter(function (ch) { return ch === ' ' || !!glyphs[ch]; }).join('').replace(/ {2,}/g, ' ').trim();
   }
@@ -146,8 +147,79 @@
   // play({ rows: [{ number, title }], scenario, from: canvas | 'menu', next: () => Promise<canvas>, onDone })
   //   rows      every encountered chapter in arrival order, the incoming one last (index = scenario)
   //   scenario  0 = Menu -> Prologue (no cross-out, pause or box advance), else the incoming row's index
+  // Game issue #31: the printer never starts over artwork that is still downloading. play() first fetches (verify) and
+  // decodes the approved paper, the printer slot and (Menu -> Prologue) the menu painting through G.decodeImages (one
+  // request per url, shared with any earlier decode), then builds the overlay and decodes its own images, and only
+  // then mounts it and starts the unchanged timeline. Until
+  // then the frozen stage stays as it is. A failed download is retried once; if the art still cannot be used, the
+  // printer is not shown at all (never a partial sheet): the incoming frame is laid out and onDone reports
+  // { skipped: true, unavailable: true }, so the boundary completes exactly as a skip does. Space, Enter, Escape or a
+  // press while the art loads is a skip, as it is once the printer shows.
+  var waiting = null; // { opts, skip } while the transition artwork decodes
+  function artFor(opts) {
+    return [PAPER, PRINTER].concat(opts.from === 'menu' ? [MENU] : [])
+      .map(function (p) { return { name: 'transition:' + p, url: G.url(p) }; });
+  }
+  // Every byte of an image arrived: a browser may decode a cut-off PNG as if it were whole (Firefox fires load for a
+  // truncated image), so the bytes are fetched and counted first; the decode that follows reads the HTTP cache. A
+  // body cut short rejects; a known length must match (skipped for an encoded response, whose length is compressed).
+  function verify(item) {
+    // Only a network download can arrive cut short. Opened from disk (file://, which fetch refuses), the image is whole
+    // or missing, and decoding (the next step) tells which.
+    if (!window.fetch || !/^https?:$/.test(location.protocol)) return Promise.resolve();
+    return fetch(item.url).then(function (res) {
+      if (!res.ok) throw new Error(item.url + ': HTTP ' + res.status);
+      var expected = res.headers.get('content-encoding') ? 0 : +(res.headers.get('content-length') || 0);
+      return res.arrayBuffer().then(function (buf) {
+        if (expected && buf.byteLength !== expected) throw new Error(item.url + ': ' + buf.byteLength + ' of ' + expected + ' bytes');
+      });
+    });
+  }
+  function settle(opts, result) {
+    var end = function () { if (opts.onDone) opts.onDone(result); };
+    var holder = document.createElement('div'); // nothing to exclude: no overlay was mounted
+    Promise.resolve(opts.next ? opts.next(holder) : null).then(end, function (err) { console.error(err); end(); });
+  }
   function play(opts) {
     if (cur) cur.finish(true);
+    if (waiting) { var prev = waiting; waiting = null; prev.drop(); settle(prev.opts, { skipped: true }); }
+    var list = artFor(opts);
+    var w = { opts: opts, skip: false };
+    var onKey = function (e) { if (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); w.skip = true; } else if (e.key !== 'Tab') e.stopPropagation(); };
+    var onPress = function (e) { if (e.target && e.target.closest && e.target.closest('#stage')) { e.preventDefault(); w.skip = true; } };
+    w.drop = function () { document.removeEventListener('keydown', onKey, true); document.removeEventListener('pointerdown', onPress, true); };
+    document.addEventListener('keydown', onKey, true);
+    document.addEventListener('pointerdown', onPress, true);
+    waiting = w;
+    document.body.dataset.printerArt = 'loading';
+    var prepare = function () { return Promise.all(list.map(verify)).then(function () { return G.decodeImages(list); }); };
+    var retry = function (err) {
+      console.warn('Form 27B-6 artwork not ready (' + err.message + '); retrying once');
+      return new Promise(function (r) { setTimeout(r, 1000); }).then(prepare);
+    };
+    // The overlay's own <img> elements are decoded too, before it is mounted: the shared decode above normally makes
+    // that immediate, but an image the HTTP cache did not keep is fetched again, and must be whole before it shows.
+    var built = null;
+    return prepare().catch(retry).then(function () {
+      if (waiting !== w) return null;
+      built = start(opts);
+      return built.decoded;
+    }).then(function () {
+      if (waiting !== w || !built) return null;
+      waiting = null; w.drop();
+      document.body.dataset.printerArt = 'ready';
+      if (w.skip) { settle(opts, { skipped: true }); return null; }
+      return built.mount();
+    }, function (err) {
+      if (waiting !== w) return null;
+      waiting = null; w.drop();
+      document.body.dataset.printerArt = 'unavailable';
+      console.warn('Form 27B-6 artwork unavailable; the printer is not shown (' + err.message + ')');
+      settle(opts, { skipped: true, unavailable: true });
+      return null;
+    });
+  }
+  function start(opts) {
     var stageEl = document.getElementById('stage');
     var root = el('div', 'print-transition stage');
     root.id = 'printTransition';
@@ -224,6 +296,10 @@
       sheetEls[Math.floor(i / BOXES)].appendChild(row);
       return { noLabel: noLabel, titleLabel: titleLabel, noArt: makeBitmapLayout(noCanvas, item.number, 1), titleArt: makeBitmapLayout(titleCanvas, item.title, item.long ? 2 : 1), strokes: strokes };
     });
+    // Built detached; mounted (and started) by play() once every image in it has decoded (game issue #31).
+    var decoded = Promise.all(Array.prototype.map.call(root.querySelectorAll('img'), function (i) { return i.decode(); }));
+    return { decoded: decoded, mount: mount };
+    function mount() {
     stageEl.appendChild(root);
     var lengths = rows.map(function (row) { return row.strokes.map(function (p) { var len = p.getTotalLength(); p.style.strokeDasharray = String(len); return len; }); });
 
@@ -356,11 +432,14 @@
     root.focus({ preventScroll: true });
     frame = requestAnimationFrame(tick);
     return cur;
+    } // mount
   }
 
   G.chapterTransition = {
     play: play,
-    isOpen: function () { return !!cur; },
+    isOpen: function () { return !!cur || !!waiting; },
+    // QA: true while the transition artwork is still decoding (the printer is not on show yet).
+    isLoading: function () { return !!waiting; },
     skip: function () { if (cur) cur.finish(true); },
     // QA: the plan and rows on show (read-only).
     current: function () { return cur ? { scenario: cur.scenario, total: cur.plan.total, rows: cur.rows.map(function (r) { return { number: r.number, title: r.title, long: r.long }; }), phase: cur.root.dataset.phase } : null; },

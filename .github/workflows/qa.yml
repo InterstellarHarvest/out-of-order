@@ -232,6 +232,10 @@ jobs:
         id: ch04
         if: (success() || failure()) && steps.pw.outcome == 'success'
         run: node game/qa/run_ch04_qa.js
+      - name: Form 27B-6 artwork preloading (game issue #31; slowed, cut-off and held paper downloads, no-cache, reload, skip while loading and once shown, new game on the menu painting, two boundaries in one page, reduced motion)
+        id: printer_preload
+        if: (success() || failure()) && steps.pw.outcome == 'success'
+        run: node game/qa/run_printer_preload_qa.js
       - name: Locked cards in the game (real states in Prologue-to-Chapter-5 play; disabled, unfocusable, inert, after the open cards; game issue #29)
         id: locked_cards
         if: (success() || failure()) && steps.pw.outcome == 'success'
@@ -289,6 +293,7 @@ jobs:
             game/qa/ch03_qa_results.json
             game/qa/ch04_qa_results.json
             game/qa/ch05_qa_results.json
+            game/qa/printer_preload_qa_results.json
             game/qa/locked_cards_qa_results.json
             game/qa/presentation_qa_results.json
             game/qa/qa_results.json
@@ -327,6 +332,7 @@ jobs:
             game/qa/ch03_screenshots/*.png
             game/qa/ch04_screenshots/*.png
             game/qa/ch05_screenshots/*.png
+            game/qa/printer_preload_screenshots/*.png
             game/qa/locked_cards_screenshots/*.png
             game/qa/presentation_screenshots/*.png
             tools/m2-reception-polish-lab/qa/screenshots/*.png
