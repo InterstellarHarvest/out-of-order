@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Browser acceptance of Chapter 5 - Park Security (docs/109), in the real game, Chromium and Firefox. Every save is a real
+// Browser acceptance of Chapter 5 - For Your Protection (docs/109), in the real game, Chromium and Firefox. Every save is a real
 // playthrough (tools/review/build-review-starts.js: real paths, real dice): no invented inventory, flags or rolls.
 //
 //   printer     Chapter 4 -> 5 from each of the three park exits: the Form 27B-6 printer plays once after the exit's
-//               CONTINUE (six encountered chapters, PARK SECURITY typed on the joined second sheet, the selected timing);
+//               CONTINUE (six encountered chapters, FOR YOUR PROTECTION typed on the joined second sheet, the selected timing);
 //               one committed step; Chapter 5 opens at ch5_park_edge with exactly that route's arrival paragraph and the
 //               shared opening once; the scene is park_edge at exact 4x
 //   noreplay    a reload in Chapter 5, RETRY and CHECKPOINT after a Chapter 5 death never print again
@@ -137,8 +137,8 @@ const server = http.createServer((req, res) => {
       const s1 = await st(page);
       const titles = cur.rows.map((r) => r.number + ' ' + r.title).join(' | ');
       check(B, 'printer', id + ': plays once at the Chapter 4 -> 5 boundary after the exit CONTINUE, with one committed step', s0.chapter === 'chapter-04' && s1.steps === s0.steps + 1 && s1.chapter === 'chapter-05' && s1.node === 'ch5_park_edge' && s1.count === 1 && s1.printer === 'done', { s0, s1 });
-      check(B, 'printer', id + ': six encountered chapters, PARK SECURITY (provisional note not printed) typed on the joined second sheet in the selected timing',
-        cur.scenario === 5 && /^00 THE LAST GOOD DAY \| 01 HOUSE OF TOMORROW \| .* \| 04 SOMETHING OLD SOMETHING SOLD \| 05 PARK SECURITY$/.test(titles) && pages === 2 && Math.abs(cur.total - 9.68) < 0.001 && dur > 9.6 && dur < 11, { titles, pages, dur });
+      check(B, 'printer', id + ': six encountered chapters, FOR YOUR PROTECTION (final title, exact second sheet row) typed on the joined second sheet in the selected timing',
+        cur.scenario === 5 && /^00 THE LAST GOOD DAY \| 01 HOUSE OF TOMORROW \| .* \| 04 SOMETHING OLD SOMETHING SOLD \| 05 FOR YOUR PROTECTION$/.test(titles) && pages === 2 && cur.rows[5].long === true && Math.abs(cur.total - 9.68) < 0.001 && dur > 9.6 && dur < 11, { titles, pages, dur });
       const shown = await page.evaluate(() => window.CYOA_GAME.state.transcript.filter((e) => e.node === 'ch5_park_edge' && e.src === 'text').map((e) => e.runs.map((r) => r.text).join(' ')).filter((p) => p !== ''));
       const mine = opening.find((v) => v.if && v.if.flagIs[1] === route).text.split('\n\n')[0];
       const others = opening.filter((v) => v.if && v.if.flagIs[1] !== route).map((v) => v.text.split('\n\n')[0]);
