@@ -181,9 +181,9 @@ check('routes', 'every one of the 50 images is shown on at least one real route 
 // docs/104: Chapter 3 (the approved reboot) is consumed; its own art and routes are validate_ch03.js's. It has no death.
 // Game issue #27: Chapter 4 is consumed too (its four deaths in the runtime); nothing is published beyond it.
 // Game issue #32 (re-pin 2c0ebc4): the storyboard now has Chapter 5, recorded in the lock as NOT consumed; the story has no Chapter 5.
-// Chapter 5 is consumed since docs/109 (its twelve deaths in the runtime); nothing is published beyond it.
-check('scope', 'Chapter 3 is consumed only as the approved reboot, with no death entry; Chapter 4 follows it with its four deaths, Chapter 5 with its twelve; nothing beyond (lock, story, death runtime)', LOCK.chapters.join() === 'prologue-00,chapter-01,chapter-02,chapter-03,chapter-04,chapter-05'
-  && JSON.stringify(LOCK.notConsumed.chapters || []) === JSON.stringify([]) && !!story.chapters['chapter-05'] && DEATHS.entries.filter((e) => e.id.startsWith('chapter-05')).length === 12 && DEATHS.entries.filter((e) => e.id.startsWith('chapter-04')).length === 4 && LOCK.files['story/chapters/chapter-03.reboot-candidate.json'] && !!story.chapters['chapter-04']
+// Chapter 5 is consumed since docs/109 (its twelve deaths in the runtime), Chapter 6 since docs/114 (its seven); nothing is published beyond it.
+check('scope', 'Chapter 3 is consumed only as the approved reboot, with no death entry; Chapter 4 follows it with its four deaths, Chapter 5 with its twelve, Chapter 6 with its seven; nothing beyond (lock, story, death runtime)', LOCK.chapters.join() === 'prologue-00,chapter-01,chapter-02,chapter-03,chapter-04,chapter-05,chapter-06'
+  && JSON.stringify(LOCK.notConsumed.chapters || []) === JSON.stringify([]) && !!story.chapters['chapter-05'] && !!story.chapters['chapter-06'] && DEATHS.entries.filter((e) => e.id.startsWith('chapter-05')).length === 12 && DEATHS.entries.filter((e) => e.id.startsWith('chapter-06')).length === 7 && DEATHS.entries.filter((e) => e.id.startsWith('chapter-04')).length === 4 && LOCK.files['story/chapters/chapter-03.reboot-candidate.json'] && !!story.chapters['chapter-04']
   && !DEATHS.entries.some((e) => e.id.startsWith('chapter-03')), { lock: LOCK.chapters, story: Object.keys(story.chapters) });
 
 const failed = results.filter((r) => !r.ok);

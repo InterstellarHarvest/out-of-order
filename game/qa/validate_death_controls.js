@@ -297,8 +297,9 @@ const { CHAIR, STAPLER_CHAIR } = T;
   // Content pin re-set on purpose 2026-11-17 (public storyboard c086e8a, presentation Batch B: public docs/107 section 9):
   // 407d8ec78f1c -> b8410b88d1ee (Batch A) -> b95b98f24e84 (Batch B) -> 0bb7124ab2f6 (Chapter 2 art, docs/102) -> 8045c71dcbf1 (Chapter 3 integration, docs/104) -> f36c40e5e9f1 (Chapter 4, the staff-pass grant and the Chapter 3 -> 4 hand-off, game issue #27) -> ad95a0aaea3d (re-pin storyboard 2c0ebc4 + the Chapter 4 main-scene redesign dispatch, game issue #32, docs/108: assets.sceneStates / artStates only; chapters, items, cast and initial state byte-identical) -> 9da6439f87df (owner continuity approval, storyboard PR #85, docs/108 section 12: 4 quiet alias scene states, 7 game-owned states re-pointed to the continuity frames, and the one approved florist phrase). Re-pin only for an intentional canon pull, never to silence an engine change.
   // -> a1b6b0d1e3cf (Chapter 5 integration, docs/109: the Chapter 4 -> 5 hand-off, Chapter 5 and its art, by intentional canon pull)
-  // -> d29c2668e460 (Chapter 5 final title For Your Protection, docs/110: the chapter title only, by intentional canon pull).
-  check(g, 'generated story unchanged (content d29c2668e460); the validator never sees attempt or points', gen.build.contentHash.slice(0, 12) === 'd29c2668e460');
+  // -> d29c2668e460 (Chapter 5 final title For Your Protection, docs/110: the chapter title only, by intentional canon pull)
+  // -> f5fc47bc813f (Chapter 6 integration, docs/114: the Chapter 5 -> 6 hand-off, Chapter 6 and its art, by intentional canon pull).
+  check(g, 'generated story unchanged (content f5fc47bc813f); the validator never sees attempt or points', gen.build.contentHash.slice(0, 12) === 'f5fc47bc813f');
   const src = fs.readFileSync(path.join(__dirname, '../js/rules.js'), 'utf8');
   check(g, 'step() reads attempt only for the roll namespace; nothing in step() writes it', (src.match(/\.attempt = /g) || []).length === 3 && /s\.attempt = \(state\.attempt \|\| 0\) \+ 1/.test(src));
 }

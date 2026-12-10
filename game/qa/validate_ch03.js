@@ -167,10 +167,10 @@ const PASS_PROV = J('art/items/pavilion/pavilion_temporary_staff_pass.provenance
 const CH4_PROV = J('art/grand_bellevue.provenance.json');
 // Status of the reconciled Chapter 4 / Staff Pass records: approved at their paths (step A), integrated once published.
 const CH4_REG_STATUS = 'integrated';
-// Chapter 5 (docs/109 section 10) is reconciled too: story/runtime-settings.json lists no pending binding at all, and
-// none of the Pavilion, Staff Pass or Chapter 4 images is bound again.
-check('registry', 'story/runtime-settings.json lists no pending binding; the Pavilion, Staff Pass and Chapter 4 provenance files record the reconciliation',
-  !('pendingArtBindings' in SETTINGS) && [PROV, PASS_PROV, CH4_PROV].every((p) => /^RECONCILED/.test(p.binding || '')), SETTINGS.pendingArtBindings);
+// Chapter 5 (docs/109 section 10) is reconciled too. Chapter 6 (docs/114) is the only pending binding, and none of the
+// Pavilion, Staff Pass or Chapter 4 images is bound again.
+check('registry', 'story/runtime-settings.json lists only the Chapter 6 pending binding; the Pavilion, Staff Pass and Chapter 4 provenance files record the reconciliation',
+  JSON.stringify(SETTINGS.pendingArtBindings) === JSON.stringify(['art/catering.provenance.json']) && [PROV, PASS_PROV, CH4_PROV].every((p) => /^RECONCILED/.test(p.binding || '')), SETTINGS.pendingArtBindings);
 const firstSha = (rec) => { const m = /SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(rec.notes || '')); return m && m[1]; };
 const builtArt = new Map(build.art.map((a) => [a.path, a]));
 for (const [key, want] of Object.entries(APPROVED)) {
@@ -468,7 +468,7 @@ check('saves', 'a Chapter 3 save restores exactly (node, inventory, flags, trans
 check('scope', 'no legacy pavilion/* scene, Registrar portrait or legacy Chapter 3 item is used (the Temporary Staff Pass is the approved re-grant, public docs/153)', !Object.keys(A.scenes).some((s) => /^pavilion\//.test(s)) && !A.portraits.registrar
   && !Object.keys(story.items).some((id) => (/^pavilion_/.test(id) && id !== 'pavilion_temporary_staff_pass') || id === 'certificate_fulfilled_requirements'));
 check('scope', 'no Chapter 3 death presentation (canonical export or runtime)', !DEATHS.entries.some((e) => /^chapter-03:/.test(e.id)) && !J('story/death-presentations.export.json').entries.some((e) => /^chapter-03:/.test(e.id)));
-check('scope', 'consumed chapters are exactly Prologue and Chapters 1-5 (Chapter 4 since game issue #27, Chapter 5 since docs/109)', same(LOCK.chapters, ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05']) && same(build.chapters.map((c) => c.id), LOCK.chapters));
+check('scope', 'consumed chapters are exactly Prologue and Chapters 1-6 (Chapter 4 since game issue #27, Chapter 5 since docs/109, Chapter 6 since docs/114)', same(LOCK.chapters, ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05', 'chapter-06']) && same(build.chapters.map((c) => c.id), LOCK.chapters));
 
 const failed = results.filter((r) => !r.ok);
 const by = {};
