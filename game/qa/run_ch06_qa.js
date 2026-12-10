@@ -119,13 +119,14 @@ const server = http.createServer((req, res) => {
       printer: document.body.dataset.printer || null, count: +(document.body.dataset.printerCount || 0) }));
     // The engine's own selection for the presented state, as approved file paths, and what is on screen.
     const layers = (page) => page.evaluate(() => {
-      const G = window.CYOA_GAME, S = G.content, v = G.flow.view(), a = S.assets, cond = G.rules.artAt(S, G.state);
+      const G = window.CYOA_GAME, S = G.story, v = G.flow.view(), a = S.assets, cond = G.rules.artAt(S, G.state);
       const condPath = (sk, id) => id && (a.artStates[sk] || []).find((x) => x.id === id).path;
       const want = { mode: v.mode, scene: null, focus: null, background: null, pose: null };
       if (v.mode === 'narrative') want.scene = v.sceneArt.replace ? a.sceneStates[v.scene].find((x) => x.id === v.sceneArt.replace).path : a.scenes[v.scene];
       if (v.mode === 'focus') want.focus = condPath('focus:' + v.focus, cond.focus.id) || a.focus[v.focus];
       if (v.mode === 'dialogue') { const p = a.portraits[v.portrait.id]; want.background = p.backgrounds[v.portrait.background]; want.pose = p.poses[v.portrait.pose]; }
-      const src = (id) => { const n = document.getElementById(id); return n && n.parentNode && n.getAttribute('src') ? n.getAttribute('src').replace(/^\//, '').split('?')[0] : null; };
+      // The game sets src relative to game/index.html (../art/...): compare repository paths.
+      const src = (id) => { const n = document.getElementById(id); return n && n.parentNode && n.getAttribute('src') ? n.getAttribute('src').split('?')[0].replace(/^(\.\.\/|\/)+/, '') : null; };
       const sized = Array.from(document.querySelectorAll('#scene img.art, #portrait img.art')).every((i) => i.complete && i.naturalWidth > 0 && i.width === i.naturalWidth * (i.closest('#scene') ? 4 : 1));
       const off = [G.TUNING.portrait.backgroundX, G.TUNING.portrait.backgroundY];
       return { node: G.state.node, want, dom: { scene: src('sceneArt'), focus: src('focusArt'), background: src('portraitBackground'), pose: src('portraitNpc') }, sized, off };
@@ -248,7 +249,7 @@ const server = http.createServer((req, res) => {
           controls: Array.from(document.querySelectorAll('#endPresentation button')).map((x) => x.dataset.label + ':' + x.dataset.available) };
       });
       const entry = DEATHS.find((e) => e.id === 'chapter-06:' + pop.node);
-      check(B, 'fatal', id + ': its popup opens with its approved art at exact 2x (628x412), RETRY, CHECKPOINT and EXIT', pop.open && entry && pop.entry === entry.id && (pop.src || '').replace(/^\//, '').split('?')[0] === entry.art.path
+      check(B, 'fatal', id + ': its popup opens with its approved art at exact 2x (628x412), RETRY, CHECKPOINT and EXIT', pop.open && entry && pop.entry === entry.id && (pop.src || '').split('?')[0].replace(/^(\.\.\/|\/)+/, '') === entry.art.path
         && pop.nw === 314 && pop.w === 628 && pop.h === 412 && JSON.stringify(pop.controls) === JSON.stringify(['RETRY:true', 'CHECKPOINT:true', 'EXIT:true']), pop);
       if (entry) {
         const px = await pixels(page, 'endArt', [{ url: '/' + entry.art.path, scale: 2, x: 0, y: 0 }], B === 'chromium' ? path.join(OUT, 'crop-' + id + '.png') : null);
@@ -259,9 +260,15 @@ const server = http.createServer((req, res) => {
     }
 
     // coverage ----------------------------------------------------------------------------------------------
-    const want = PROV.images.map((i) => i.path).concat(COND.references.filter((r) => !r.unbound).map((r) => r.path));
+    // The entrance default never shows: its three narrative nodes always show the extended tray (the storyboard binding plan,
+    // CH6_STORYBOARD_INTEGRATION section 5); validate_ch06 intake proves its bytes. Asserted here, not assumed.
+    const ENTRANCE = 'art/scenes/catering/entrance.png';
+    const entranceNodes = Object.keys(N).filter((id) => N[id].mode === 'narrative' && N[id].scene === 'catering/entrance');
+    const tray = (story.assets.sceneStates['catering/entrance'] || []).find((st) => st.id === 'tray_extended');
+    check(B, 'coverage', 'the entrance default is never on screen: every entrance narrative node always shows the extended tray', entranceNodes.length === 3 && tray && !tray.if && entranceNodes.every((id) => tray.at.includes('chapter-06:' + id)), entranceNodes);
+    const want = PROV.images.filter((i) => i.path !== ENTRANCE).map((i) => i.path).concat(COND.references.filter((r) => !r.unbound).map((r) => r.path));
     const missed = want.filter((p) => !shown.has(p));
-    check(B, 'coverage', 'every Chapter 6 image (76 records + 7 bound Focus alternates) was shown in play and pixel-compared (' + want.length + ')', !missed.length, missed);
+    check(B, 'coverage', 'every other Chapter 6 image (75 records + 7 bound Focus alternates) was shown in play and pixel-compared (' + want.length + ')', !missed.length, missed);
     await ctx.close();
     check(B, 'console', 'no page or console errors', errs.length === 0, errs.slice(0, 5));
     await browser.close();

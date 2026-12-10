@@ -116,7 +116,18 @@ module.exports = function ch06Starts({ story, Rules, ch5Found, pools, replay, se
   for (const [scene, list] of Object.entries(story.assets.sceneStates || {})) {
     if (!/^catering\//.test(scene)) continue;
     for (const st of list) T.push(['ch6-state-' + scene.split('/')[1].replace(/_/g, '-') + '-' + st.id.replace(/_/g, '-'), 'Chapter 6 scene states (real playthroughs)', 'CH6 STATE ' + big(scene.split('/')[1]) + ' ' + big(st.id),
-      (b, i, t) => t.chapter === CH && st.at.includes(CH + ':' + t.node) && (!st.if || Rules.holds(st.if, t)), condFlags(st.if), 'scene state ' + scene + '#' + st.id + (st.if ? ' (' + JSON.stringify(st.if) + ')' : ''), null, null, st.at.map((a) => a.split(':')[1]), st.if]);
+      // On a narrative node, where the scene is on screen (a conversation or close-up covers it).
+      (b, i, t) => t.chapter === CH && st.at.includes(CH + ':' + t.node) && N[t.node].mode === 'narrative' && (!st.if || Rules.holds(st.if, t)), condFlags(st.if), 'scene state ' + scene + '#' + st.id + (st.if ? ' (' + JSON.stringify(st.if) + ')' : ''), null, null, st.at.map((a) => a.split(':')[1]), st.if]);
+  }
+  // Each scene's own default frame, on a narrative node where no state replaces it. The entrance default never shows: its
+  // three narrative nodes always show the extended tray (storyboard binding plan, CH6_STORYBOARD_INTEGRATION section 5).
+  const sceneOfNode = (id) => N[id].scene || story.chapters[CH].scene;
+  for (const scene of Object.keys(story.assets.scenes).filter((k) => /^catering\//.test(k))) {
+    const always = ((story.assets.sceneStates || {})[scene] || []).filter((st) => !st.if).flatMap((st) => st.at.map((a) => a.split(':')[1]));
+    const free = Object.keys(N).filter((id) => N[id].mode === 'narrative' && sceneOfNode(id) === scene && !always.includes(id));
+    if (!free.length) continue;
+    T.push(['ch6-scene-' + scene.split('/')[1].replace(/_/g, '-'), 'Chapter 6 scenes (real playthroughs)', 'CH6 SCENE ' + big(scene.split('/')[1]),
+      (b, i, t) => t.chapter === CH && free.includes(t.node) && !Rules.view(story, t).sceneArt.replace, [], 'the ' + scene + ' default frame', null, null, free]);
   }
   for (const [sk, list] of Object.entries(story.assets.artStates || {})) {
     if (!/catering\//.test(sk)) continue;
