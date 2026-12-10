@@ -1,0 +1,183 @@
+{
+ "schema": "cyoa-ch06-arrival-profiles-v1",
+ "about": "Chapter 6 walk entries (game docs/114; owner ruling 2026-12-09): each of the five Chapter 6 arrivals (the four Chapter 5 surviving endings, the service road launched and walked) with no item, and with the full kit: every earlier item Chapter 6 reads (has / lacks / SHOW / USE), so both sides of every item gate are reached. Each is laid over a genuine entry into Chapter 6 by the same Chapter 5 exit route (tools/story-import/import.js). validate_ch06.js checks the kit is exactly the items Chapter 6 reads.",
+ "kit": [
+  "acting_director_badge",
+  "broken_property_bits",
+  "certified_seed_canister",
+  "ch5_foam_release_cartridge",
+  "desk_plant",
+  "expo_examiner_badge",
+  "family_portrait_photo",
+  "park_boathook",
+  "park_maintenance_cloth",
+  "park_teaspoon",
+  "pavilion_temporary_staff_pass",
+  "red_stapler",
+  "rubber_band_ball",
+  "timing_clicker",
+  "wc_key",
+  "wedding_ring_lot31"
+ ],
+ "profiles": [
+  {
+   "name": "service_pedestrian_gate:itemless",
+   "flags": {
+    "ch5_exit_route": "service_pedestrian_gate"
+   },
+   "inv": []
+  },
+  {
+   "name": "service_pedestrian_gate:full-kit",
+   "flags": {
+    "ch5_exit_route": "service_pedestrian_gate"
+   },
+   "inv": [
+    "acting_director_badge",
+    "broken_property_bits",
+    "certified_seed_canister",
+    "ch5_foam_release_cartridge",
+    "desk_plant",
+    "expo_examiner_badge",
+    "family_portrait_photo",
+    "park_boathook",
+    "park_maintenance_cloth",
+    "park_teaspoon",
+    "pavilion_temporary_staff_pass",
+    "red_stapler",
+    "rubber_band_ball",
+    "timing_clicker",
+    "wc_key",
+    "wedding_ring_lot31"
+   ]
+  },
+  {
+   "name": "dispatch_gate:itemless",
+   "flags": {
+    "ch5_exit_route": "dispatch_gate"
+   },
+   "inv": []
+  },
+  {
+   "name": "dispatch_gate:full-kit",
+   "flags": {
+    "ch5_exit_route": "dispatch_gate"
+   },
+   "inv": [
+    "acting_director_badge",
+    "broken_property_bits",
+    "certified_seed_canister",
+    "ch5_foam_release_cartridge",
+    "desk_plant",
+    "expo_examiner_badge",
+    "family_portrait_photo",
+    "park_boathook",
+    "park_maintenance_cloth",
+    "park_teaspoon",
+    "pavilion_temporary_staff_pass",
+    "red_stapler",
+    "rubber_band_ball",
+    "timing_clicker",
+    "wc_key",
+    "wedding_ring_lot31"
+   ]
+  },
+  {
+   "name": "canal_towpath:itemless",
+   "flags": {
+    "ch5_exit_route": "canal_towpath"
+   },
+   "inv": []
+  },
+  {
+   "name": "canal_towpath:full-kit",
+   "flags": {
+    "ch5_exit_route": "canal_towpath"
+   },
+   "inv": [
+    "acting_director_badge",
+    "broken_property_bits",
+    "certified_seed_canister",
+    "ch5_foam_release_cartridge",
+    "desk_plant",
+    "expo_examiner_badge",
+    "family_portrait_photo",
+    "park_boathook",
+    "park_maintenance_cloth",
+    "park_teaspoon",
+    "pavilion_temporary_staff_pass",
+    "red_stapler",
+    "rubber_band_ball",
+    "timing_clicker",
+    "wc_key",
+    "wedding_ring_lot31"
+   ]
+  },
+  {
+   "name": "service_road-launched:itemless",
+   "flags": {
+    "ch5_exit_route": "service_road",
+    "ch5_exit_approach": "launched"
+   },
+   "inv": []
+  },
+  {
+   "name": "service_road-launched:full-kit",
+   "flags": {
+    "ch5_exit_route": "service_road",
+    "ch5_exit_approach": "launched"
+   },
+   "inv": [
+    "acting_director_badge",
+    "broken_property_bits",
+    "certified_seed_canister",
+    "ch5_foam_release_cartridge",
+    "desk_plant",
+    "expo_examiner_badge",
+    "family_portrait_photo",
+    "park_boathook",
+    "park_maintenance_cloth",
+    "park_teaspoon",
+    "pavilion_temporary_staff_pass",
+    "red_stapler",
+    "rubber_band_ball",
+    "timing_clicker",
+    "wc_key",
+    "wedding_ring_lot31"
+   ]
+  },
+  {
+   "name": "service_road-walked:itemless",
+   "flags": {
+    "ch5_exit_route": "service_road",
+    "ch5_exit_approach": "walked"
+   },
+   "inv": []
+  },
+  {
+   "name": "service_road-walked:full-kit",
+   "flags": {
+    "ch5_exit_route": "service_road",
+    "ch5_exit_approach": "walked"
+   },
+   "inv": [
+    "acting_director_badge",
+    "broken_property_bits",
+    "certified_seed_canister",
+    "ch5_foam_release_cartridge",
+    "desk_plant",
+    "expo_examiner_badge",
+    "family_portrait_photo",
+    "park_boathook",
+    "park_maintenance_cloth",
+    "park_teaspoon",
+    "pavilion_temporary_staff_pass",
+    "red_stapler",
+    "rubber_band_ball",
+    "timing_clicker",
+    "wc_key",
+    "wedding_ring_lot31"
+   ]
+  }
+ ]
+}

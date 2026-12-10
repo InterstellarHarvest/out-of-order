@@ -227,7 +227,9 @@ function projectDeaths(raw, manifest, pub, art, consumed, errors) {
     // path yet is pending integration (e.g. the Chapter 2 deaths, approved 2026-11-17 before any Chapter 2
     // art integration): it is projected with no art, so the runtime draws the owner-accepted empty frame
     // (docs/99), exactly as for unselected art. Integrated / reused art, and any named path, stay strict.
-    const pendingIntegration = a.status === 'approved' && !a.selectedPath;
+    // Chapter 6 (game docs/114): the public record may name its approved selection by its storyboard source (selectedSource
+    // in the storyboard repository, a review PNG). That is no production path in this game either: pending integration.
+    const pendingIntegration = pendingDeath(a);
     if (SELECTED.includes(a.status) && !pendingIntegration) {
       const src = a.selectedSource || {}, file = a.selectedPath && path.join(ROOT, a.selectedPath);
       if (!a.selectedPath || !/^art\/[a-z0-9_./-]+\.png$/.test(a.selectedPath)) errors.push(w + ': selected art needs a production path under art/');
@@ -243,6 +245,12 @@ function projectDeaths(raw, manifest, pub, art, consumed, errors) {
   }
   return { projected: { ...exp, entries: kept }, excluded };
 }
+// An approved death picture with no production path in this game yet: no selected path at all, or (game docs/114) one that
+// only names its storyboard source. Integrated / reused art, an assetPath, or a selection in this game stay strict.
+function pendingDeath(a) {
+  if (a.status !== 'approved' || a.generatedPath) return false;
+  return !a.selectedPath || !(a.selectedSource && a.selectedSource.repository === CONFIG.gameRepo);
+}
 // The runtime module the game loads (file:// can not fetch JSON): the projected export, unchanged in
 // meaning, plus where it came from. Only selected art is ever handed to the runtime.
 function deathRuntime(exportBytes, revision, art) {
@@ -250,7 +258,7 @@ function deathRuntime(exportBytes, revision, art) {
   const entries = exp.entries.map((e) => ({
     id: e.id, when: e.when, title: e.title, subtitle: e.subtitle, body: e.body,
     popupStatus: e.popupStatus, readyForGameplay: e.readyForGameplay, artId: e.artwork.id, artStatus: e.artwork.status,
-    art: SELECTED.includes(e.artwork.status) && e.artwork.selectedPath
+    art: SELECTED.includes(e.artwork.status) && e.artwork.selectedPath && !pendingDeath(e.artwork)
       ? { path: e.artwork.selectedPath, sha256: e.artwork.selectedSource.sha256, size: e.artwork.dimensions, scale: e.artwork.scale }
       : pendingDeathArt(e, art)
   }));
@@ -267,7 +275,7 @@ function deathRuntime(exportBytes, revision, art) {
 // installed file has exactly those bytes. Anything else stays null: the popup keeps its empty frame.
 function pendingDeathArt(e, art) {
   const a = e.artwork;
-  if (a.status !== 'approved' || a.selectedPath || !art) return null;
+  if (!pendingDeath(a) || !art) return null;
   const rec = (art.deathScreens || {})[a.id];
   if (!rec || rec.assetPath !== null || typeof rec.suggestedFilename !== 'string') return null;
   const m = /SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(rec.notes || ''));

@@ -415,7 +415,11 @@ function seedFor(story, script, check, ok) {
   mutant('USE in a dialogue node without the line it echoes', (c) => { N(c, 'fx_one', 'counter').use = { fx_card: { to: 'counter_code' } }; });
   // Chapter 5 (docs/109): only a SHOW authored as a silent action gesture may omit its line; a spoken SHOW may not.
   mutant('a spoken SHOW in a dialogue node without the line it echoes', (c) => { N(c, 'fx_one', 'counter').show = { fx_card: { kind: 'spoken', to: 'counter_code' } }; });
-  mutant('a USE authored as an action in a dialogue node without the line it echoes', (c) => { N(c, 'fx_one', 'counter').use = { fx_card: { kind: 'action', to: 'counter_code' } }; });
+  // Chapter 6 (docs/114, owner ruling 2026-12-09): a USE explicitly authored as an action may also omit its line (accepted
+  // below); a spoken USE without its line, and a SHOW off a dialogue node that is not a silent action, are still refused.
+  mutant('a USE authored as spoken in a dialogue node without the line it echoes', (c) => { N(c, 'fx_one', 'counter').use = { fx_card: { kind: 'spoken', to: 'counter_code' } }; });
+  mutant('a SHOW on a B node that carries a line', (c) => { N(c, 'fx_one', 'corridor').show = { fx_card: { kind: 'action', say: 'I HOLD IT UP.', to: 'lift' } }; });
+  mutant('a spoken SHOW on a B node', (c) => { N(c, 'fx_one', 'corridor').show = { fx_card: { kind: 'spoken', to: 'lift' } }; });
   mutant('a conditional last variant', (c) => { N(c, 'fx_one', 'lift').text[1].if = { flag: 'askedCode' }; });
   mutant('a text mixing runs and variants', (c) => { N(c, 'fx_one', 'lift').text.push('ALSO THIS.'); });
   mutant('an unregistered scene id', (c) => { N(c, 'fx_one', 'corridor').scene = 'fixture/room_z'; });
@@ -428,6 +432,15 @@ function seedFor(story, script, check, ok) {
   mutant('restart outside an end node', (c) => { N(c, 'fx_one', 'lift').choices.push({ id: 'r', kind: 'system', text: 'AGAIN.', restart: true }); });
   mutant('restart on a non-system choice', (c) => { N(c, 'fx_two', 'end').choices[0].kind = 'action'; });
   mutant('a start node in focus mode', (c) => { c.chapters.fx_one.start = 'keypad'; });
+  // Accepted (Chapter 6, docs/114, owner ruling 2026-12-09): silent action gestures, no line echoed.
+  {
+    const c1 = Rules.clone(FIXTURE); N(c1, 'fx_one', 'counter').use = { fx_card: { kind: 'action', to: 'counter_code' } };
+    const r1 = Rules.validateStory(c1, charset);
+    check(G, 'accepts: a USE authored as an action in a dialogue node with no line (silent gesture)', r1.ok, r1.errors && r1.errors.slice(0, 2));
+    const c2 = Rules.clone(FIXTURE); N(c2, 'fx_one', 'corridor').show = { fx_card: { kind: 'action', to: 'lift' } };
+    const r2 = Rules.validateStory(c2, charset);
+    check(G, 'accepts: a SHOW authored as a silent action on a B node', r2.ok, r2.errors && r2.errors.slice(0, 2));
+  }
   mutant('a context action on a B node', (c) => { N(c, 'fx_one', 'wake').contextAction = { id: 'x', label: 'LOOK', glyph: 'watch', text: 'HM.' }; });
   mutant('an unknown node field', (c) => { N(c, 'fx_one', 'wake').npc = 'HELLO.'; });
   mutant('a node nobody can reach', (c) => { c.chapters.fx_two.nodes.orphan = { mode: 'narrative', text: 'NOBODY.', choices: [{ id: 'x', kind: 'continue', to: 'end' }] }; });
@@ -1034,6 +1047,37 @@ function seedFor(story, script, check, ok) {
   check(G, 'copyJson gives exactly what the JSON round trip gives (played states, and undefined / function members)',
     sample.length > 20 && sample.every((s) => same(Rules.copyJson(s), Rules.clone(s)) && JSON.stringify(Rules.copyJson(s)) === JSON.stringify(s))
     && JSON.stringify(Rules.copyJson(odd)) === JSON.stringify(Rules.clone(odd)), sample.length);
+}
+
+// ================================================================================================
+// 10. Witness chapters (Chapter 6, docs/114; owner ruling 2026-12-09)
+// ================================================================================================
+{
+  const G = 'witness';
+  const N = (c, id) => c.chapters.fx_two.nodes[id];
+  // No barrier here: a barrier cuts fx_two's reads (askedCode, fx_door) out of fx_one's keys, which hides two of arrive's
+  // variants from the exact walk too (the Chapter 5 profiles exist for exactly that); a witness chapter needs no barrier.
+  const W = { routeMarks: true, liveKeys: true, chapterSplit: true, witnessChapters: ['fx_two'], witnessPlaythroughs: 5 };
+  const run = (st, opts) => { const obs = {}; const r = Rules.validateStory(st, charset, Object.assign({}, opts, { observe: obs })); return { r, obs }; };
+  const exact = run(fixture(), { routeMarks: true, liveKeys: true, chapterSplit: true });
+  const wit = run(fixture(), W);
+  check(G, 'a witness walk of the fixture passes and observes exactly what the exact walk observes', wit.r.ok && exact.r.ok && same(wit.obs.seen, exact.obs.seen) && same(wit.obs.used, exact.obs.used), wit.r.errors);
+  check(G, 'its stats name the witness chapter, its rounds and seeded playthroughs, both proofs, and what is not proven',
+    wit.r.stats.witness && same(wit.r.stats.witness.chapters, ['fx_two']) && wit.r.stats.witness.playthroughs > 0 && wit.r.stats.witness.playthroughs % 5 === 0 && wit.r.stats.witness.proofs[0].noDeadEnd && wit.r.stats.witness.proofs[0].canFinish && /not|every combination/.test(wit.r.stats.witness.notProven), wit.r.stats.witness);
+  const mut = (edit) => { const c = fixture(); edit(c); return Rules.validateStory(c, charset, W); };
+  const dead = mut((c) => { N(c, 'arrive').choices[0].if = { flag: 'askedCode' }; });
+  check(G, 'refuses: a witness-chapter node whose only card is conditional (no dead-end proof)', dead.errors.some((e) => /no dead-end proof at arrive/.test(e)), dead.errors.slice(0, 3));
+  const stuck = mut((c) => {
+    N(c, 'arrive').choices = [{ id: 'finish', kind: 'action', text: 'FINISH.', to: 'end', if: { flag: 'askedCode' } }, { id: 'wait', kind: 'action', text: 'WAIT.', to: 'pause' }];
+    c.chapters.fx_two.nodes.pause = { mode: 'narrative', text: 'YOU WAIT.', choices: [{ id: 'again', kind: 'action', text: 'AGAIN.', to: 'arrive' }] };
+  });
+  check(G, 'refuses: a witness-chapter node from which no always-open card leads to an ending (no can-finish proof)', stuck.errors.some((e) => /cannot prove an ending is always reachable from arrive/.test(e)) && stuck.errors.some((e) => /from pause/.test(e)), stuck.errors.slice(0, 4));
+  const pair = mut((c) => {
+    N(c, 'arrive').choices = [{ id: 'finish', kind: 'action', text: 'FINISH.', to: 'end', if: { flag: 'askedCode' } }, { id: 'finish2', kind: 'action', text: 'FINISH ANYWAY.', to: 'end', if: { notFlag: 'askedCode' } }];
+  });
+  check(G, 'accepts: a flag F / notFlag F pair of cards counts as always open (both lead to the ending)', !pair.errors.some((e) => /dead-end proof|cannot prove/.test(e)), pair.errors.slice(0, 3));
+  const never = mut((c) => { N(c, 'arrive').choices.push({ id: 'never', kind: 'action', text: 'NEVER.', to: 'end', if: { flag: 'askedCode', notFlag: 'askedCode' } }); });
+  check(G, 'an unwitnessed goal in a witness chapter is still an error (never a false pass)', never.errors.some((e) => /choice never available: fx_two:arrive:never/.test(e)), never.errors.slice(0, 3));
 }
 
 // ================================================================================================
