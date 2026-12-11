@@ -129,3 +129,12 @@ All 81 review-start saves written by game main `fe2e9e6` (`game/qa/fixtures/ch06
 2. Re-pin the game to that merge commit (`sync.js pull --rev <merge>`; content hash unchanged), regenerate nothing else, run the content QA.
 3. Merge the game PR (normal merge).
 4. Reconciliation, as for Chapters 4 and 5 (docs/107 section 11, docs/109 section 10): storyboard step A (`assetPath` = `suggestedFilename` for the 76 records), death export, then `sync.js publish` from the merged game commit → `integrated`; re-pin the game, drop the pending binding.
+
+## 13. Re-pin to the merged storyboard (2026-12-10)
+
+**Authorization:** Gameplay PMO acceptance on PR #44 (2026-12-10): merge storyboard #92, re-pin to its merge, run the final checks, then merge #44 normally if the re-pin is mechanical.
+
+- Storyboard #92 merged as `af6aeb92120f272a6984c52e69a2c964ff589cc1` (parents `5e99640` + `f9fb214`; its tree equals the reviewed head `f9fb214`).
+- `cc66934`: `node tools/story-sync/sync.js pull --rev af6aeb92120f272a6984c52e69a2c964ff589cc1` (from GitHub). Revision stamps only (`story/canon.lock.json`, the death runtime's header / revision); no `story/` file, generated story, review start, art or engine change. `validate_ch04_redesign`'s projection pin moves to the merge.
+- Content **`f5fc47bc813f`** (version 257934460), unchanged; `import.js --verify`, `sync.js verify` and `verify --online` pass.
+- Final checks on `cc66934`: the content job (every `qa.yml` content step) **23/23**, including story import (2,055 s), Chapter 4 533/533, Chapter 5 270/270, Chapter 6 363/363 (all 81 main saves migrate); the Chapter 6 browser suite **340/340** (Form 27B-6 at all five boundaries, the five arrival variants, the seven fatal popups, the four departures); the art hash receipt 86/86; no existing art file modified or removed since main.
