@@ -73,7 +73,9 @@ jobs:
       browser_full: ${{ steps.scope.outputs.browser_full }}
     # The story-import acceptance suite re-walks every reachable state per case (~15-19 min); it runs when
     # the change can affect the importer (tools/ci/changed-scope.js) and on every manual chromium/full run.
-    timeout-minutes: 45
+    # docs/114: Chapter 6's witness walk adds ~30 s to each of its ~54 builds (~33 min locally; the whole job ~36 min on
+    # the development Mac, likely slower on a hosted runner), so the limit moves 45 -> 75 minutes. No check is skipped or weakened.
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
         with:

@@ -175,7 +175,8 @@ const server = http.createServer((req, res) => {
     }
 
     // scenes + b31 + cards + glyphs + silent + inventory --------------------------------------------------
-    const moments = Object.keys(START).filter((k) => /^ch5-/.test(k) && !/^ch5-fatal-/.test(k));
+    // ch5-end-* (docs/114) stand on the surviving endings themselves, for the Chapter 6 bridge: run_ch06_qa.js plays them.
+    const moments = Object.keys(START).filter((k) => /^ch5-/.test(k) && !/^ch5-fatal-/.test(k) && !/^ch5-end-/.test(k));
     for (const id of moments) {
       await load(page, id); await settle(page);
       const s = START[id], target = s.next;

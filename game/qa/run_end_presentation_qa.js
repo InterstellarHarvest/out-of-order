@@ -527,7 +527,7 @@ function engineCauses() {
   // One opted-in entry, the shared canonical one; its art is the pinned approved file, byte-identical.
   const buf = fs.readFileSync(path.join(ROOT, ENTRY.art.path));
   // Game issue #27: + the four Chapter 4 deaths (6 -> 10). docs/109: + the twelve Chapter 5 deaths (10 -> 22).
-  check('node', g, 'every canonical death entry is opted in (canonical *: 22, with Chapters 4 and 5); the shared chapter-01:exit_chair_fatal art is the approved native PNG (sha256 7f469efa..., 314x206, 2x)', ENTRIES.length === CANON.entries.length && ENTRIES.length === 22 && ENTRIES.filter((e) => /^chapter-05:/.test(e.id)).length === 12 && !!ENTRY
+  check('node', g, 'every canonical death entry is opted in (canonical *: 29, with Chapters 4, 5 and 6; docs/114); the shared chapter-01:exit_chair_fatal art is the approved native PNG (sha256 7f469efa..., 314x206, 2x)', ENTRIES.length === CANON.entries.length && ENTRIES.length === 29 && ENTRIES.filter((e) => /^chapter-05:/.test(e.id)).length === 12 && ENTRIES.filter((e) => /^chapter-06:/.test(e.id)).length === 7 && !!ENTRY
     && JSON.stringify(ENTRY.when) === JSON.stringify({ end: 'chapter-01:exit_chair_fatal' })
     && require('crypto').createHash('sha256').update(buf).digest('hex') === ENTRY.art.sha256 && ENTRY.art.sha256 === '7f469efa40548568af5dfe3c11602b9c6293282d9574caa5f36fc37113e72d9c'
     && buf.readUInt32BE(16) === 314 && buf.readUInt32BE(20) === 206 && ENTRY.art.scale === 2);

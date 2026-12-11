@@ -436,20 +436,34 @@ async function suite(name, base) {
     s = await info(page);
     check(b, '... its CONTINUE enters Chapter 5 at ch5_park_edge with the inventory carried', s.node === 'chapter-05:ch5_park_edge' && s.inv.join() === inv4, s);
   }
-  // BEGIN AGAIN, on a Chapter 5 surviving ending: a real playthrough standing before service_gate_exit
-  // (tools/review/review-starts.generated.js; real rules, real dice).
+  // docs/114: a Chapter 5 surviving ending hands off into Chapter 6 (it offered BEGIN AGAIN only until Chapter 6 existed); the
+  // BEGIN AGAIN restart is checked on a Chapter 6 surviving departure instead. Real playthroughs standing before
+  // service_gate_exit and ch6_exit_public_walkway (tools/review/review-starts.generated.js; real rules, real dice).
   {
     const rbox = {};
     require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'tools/review/review-starts.generated.js'), 'utf8'), { window: rbox });
-    const start = rbox.REVIEW_STARTS.starts.find((x) => x.id === 'ch5-exit-service-gate');
-    await page.evaluate((sv) => localStorage.setItem('cyoa-save:the-acceptable-error', sv), start.save);
-    await page.goto(url + '?nomenu');
-    await page.waitForFunction(() => document.body.dataset.ready, null, { timeout: 30000 });
-    await settle(page, true);
-    await take(page, start.next.choice);
-    await settle(page, true);
+    const startAt = async (id) => {
+      const start = rbox.REVIEW_STARTS.starts.find((x) => x.id === id);
+      await page.evaluate((sv) => localStorage.setItem('cyoa-save:the-acceptable-error', sv), start.save);
+      await page.goto(url + '?nomenu');
+      await page.waitForFunction(() => document.body.dataset.ready, null, { timeout: 30000 });
+      await settle(page, true);
+      await take(page, start.next.choice);
+      await settle(page, true);
+    };
+    await startAt('ch5-exit-service-gate');
     s = await info(page);
-    check(b, 'a Chapter 5 surviving ending offers BEGIN AGAIN only, no death popup', s.node === 'chapter-05:service_gate_exit' && s.cards.length === 1 && s.cards[0].kind === 'system'
+    check(b, 'a Chapter 5 surviving ending offers exactly one CONTINUE into Chapter 6, no death popup', s.node === 'chapter-05:service_gate_exit' && s.cards.length === 1 && s.cards[0].kind === 'continue'
+      && s.cards[0].id === 'continue_to_chapter_06_service_gate_exit' && !(await page.evaluate(() => document.body.dataset.endPresentation)), s);
+    const inv5 = s.inv.join();
+    await take(page, s.cards[0].id);
+    await page.waitForFunction(() => !document.getElementById('printTransition'), null, { timeout: 60000 });
+    await settle(page, false);
+    s = await info(page);
+    check(b, '... its CONTINUE enters Chapter 6 at ch6_arrival with the inventory carried', s.node === 'chapter-06:ch6_arrival' && s.inv.join() === inv5, s);
+    await startAt('ch6-exit-public-walkway');
+    s = await info(page);
+    check(b, 'a Chapter 6 surviving departure offers BEGIN AGAIN only (no Chapter 7), no death popup', s.node === 'chapter-06:ch6_exit_public_walkway' && s.cards.length === 1 && s.cards[0].kind === 'system'
       && !(await page.evaluate(() => document.body.dataset.endPresentation)), s);
     await take(page, s.cards[0].id);
   }

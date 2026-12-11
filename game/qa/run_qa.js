@@ -96,7 +96,10 @@ const PROVENANCE = ['art/house_of_tomorrow.provenance.json', 'art/house_of_tomor
   'art/pavilion_reboot.provenance.json', 'art/grand_bellevue.provenance.json', 'art/items/pavilion/pavilion_temporary_staff_pass.provenance.json',
   'art/grand_bellevue.conditional-art.json', 'art/ui/chapter_transition/provenance.json',
   // Chapter 5 (docs/109): its 83 approved records (66 distinct PNGs), bound pending integration, pinned the same way.
-  'art/security_park.provenance.json'];
+  'art/security_park.provenance.json',
+  // Chapter 6 (docs/114): its 76 approved records bound pending integration and its 10 conditional Focus references (3 unbound),
+  // pinned the same way.
+  'art/catering.provenance.json', 'art/catering.conditional-art.json'];
 const REDESIGN_RECEIPT = 'docs/108_ch04_storyboard_integration_receipt_20261201.json';
 // Game issue #37 (docs/113): the 19 approved v06 main-menu sprites are pinned by the menu manifest's own SHA-256s; the
 // manifest, its README and the design lock (taken byte-exact from the menu intake) are pinned by exact hash here.
