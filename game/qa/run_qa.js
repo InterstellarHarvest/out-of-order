@@ -97,7 +97,7 @@ const PROVENANCE = ['art/house_of_tomorrow.provenance.json', 'art/house_of_tomor
   'art/grand_bellevue.conditional-art.json', 'art/ui/chapter_transition/provenance.json',
   // Chapter 5 (docs/109): its 83 approved records (66 distinct PNGs), bound pending integration, pinned the same way.
   'art/security_park.provenance.json',
-  // Chapter 6 (docs/114): its 76 approved records bound pending integration and its 10 conditional Focus references (3 unbound),
+  // Chapter 6 (docs/114): its 76 records (bound pending integration, reconciled in section 14) and its 10 conditional Focus references (3 unbound),
   // pinned the same way.
   'art/catering.provenance.json', 'art/catering.conditional-art.json'];
 const REDESIGN_RECEIPT = 'docs/108_ch04_storyboard_integration_receipt_20261201.json';

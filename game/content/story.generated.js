@@ -16,19 +16,14 @@
         "gitBlob": "f8df98fc59026065fef915b18ce03ceddece4caa"
       },
       {
-        "path": "art/catering.provenance.json",
-        "sha256": "951bd6db299e146c098d43a1c7caaf10c18781fc117202f9699906411a5e2722",
-        "gitBlob": "9b49543d54f6acec5578717d453eb40ba821c2b9"
-      },
-      {
         "path": "art/grand_bellevue.conditional-art.json",
         "sha256": "0e1f196b610d90db95546b75c5f1c3364b7c2c9ede9469b39a4a5372cc686846",
         "gitBlob": "eaa23c8cd74f506454d85f562f24db04ebbbe044"
       },
       {
         "path": "story/artwork.draft.json",
-        "sha256": "4a01fe297085ea38af6528392dfec990fffbc5621ce2ed5c0cb881839d0864d1",
-        "gitBlob": "a88b76febb0ea5847ae9d93f7c64e34ca8dd2fbc"
+        "sha256": "775604ad1a1ef5fbc20dd63b9b65db90d842c21a8892f171f5a8d2f194fd3b65",
+        "gitBlob": "6a5eb546a982e0a36bf31b588fac1ff5172c8c5e"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
@@ -67,8 +62,8 @@
       },
       {
         "path": "story/death-presentations.export.json",
-        "sha256": "1d7f3098356a5db6a7a61790eeadf0d7708058d109af8a9f909da45d8836bd82",
-        "gitBlob": "a383cbc6f57ebf1c5eca389dfb7c9594c3ebaae2"
+        "sha256": "40df3eec752478d394d98d4b00b5d6c827abe99f94bc3be0dae6090d1f745f68",
+        "gitBlob": "c6ccb219dcc46e5705069d728bbeb5004016945d"
       },
       {
         "path": "story/items.draft.json",
@@ -77,8 +72,8 @@
       },
       {
         "path": "story/runtime-settings.json",
-        "sha256": "35860eaf35702a48c30203de9ee69052c7e67fd6dcd1ce4c0c2cbb4883cdbe05",
-        "gitBlob": "9ad37d7de8df78f3f0eaa77ff77d5760105831e2"
+        "sha256": "54cf7f41697ed4aeeb096cd279140486066420e2f75114473b99eec65c0c6ddc",
+        "gitBlob": "0b88907aca6e04d8b76545f24c5c5d41a844a869"
       },
       {
         "path": "story/storyboard-manifest.json",
@@ -206,62 +201,6 @@
         "conditional": "art/grand_bellevue.conditional-art.json"
       },
       {
-        "kind": "death-screen",
-        "id": "catering/bottomless_refills",
-        "path": "art/deaths/bottomless_refills.png",
-        "status": "approved",
-        "binding": "art/catering.provenance.json",
-        "sha256": "d805b8f127eb8d71682ad869243a4a3031959d5e91b43945ff78d42146894f1b"
-      },
-      {
-        "kind": "death-screen",
-        "id": "catering/just_desserts",
-        "path": "art/deaths/just_desserts.png",
-        "status": "approved",
-        "binding": "art/catering.provenance.json",
-        "sha256": "d303809acf652f2d28c93126d473aeb728dd8410db3d6df56252ca06c23f6648"
-      },
-      {
-        "kind": "death-screen",
-        "id": "catering/may_contain_traces_of_visitor",
-        "path": "art/deaths/may_contain_traces_of_visitor.png",
-        "status": "approved",
-        "binding": "art/catering.provenance.json",
-        "sha256": "1176955cb2519ad0ed71d88699e6229aee490d46bb66941668a5c82822993533"
-      },
-      {
-        "kind": "death-screen",
-        "id": "catering/not_dishwasher_safe",
-        "path": "art/deaths/not_dishwasher_safe.png",
-        "status": "approved",
-        "binding": "art/catering.provenance.json",
-        "sha256": "d05b49968b049f6b2eb410755456e4c73bd5a09d3c75b6122420abce8bbef6d2"
-      },
-      {
-        "kind": "death-screen",
-        "id": "catering/seat_of_learning",
-        "path": "art/deaths/seat_of_learning.png",
-        "status": "approved",
-        "binding": "art/catering.provenance.json",
-        "sha256": "cdecf4d60046366b41a1c5ce0443fd0693c30758e0655e06464aa2ecf09e7d16"
-      },
-      {
-        "kind": "death-screen",
-        "id": "catering/serves_one",
-        "path": "art/deaths/serves_one.png",
-        "status": "approved",
-        "binding": "art/catering.provenance.json",
-        "sha256": "1f6f7847e9d0ec95078e7167bd16702934e1f4389b77b3bcf58d80d692dad065"
-      },
-      {
-        "kind": "death-screen",
-        "id": "catering/table_for_one",
-        "path": "art/deaths/table_for_one.png",
-        "status": "approved",
-        "binding": "art/catering.provenance.json",
-        "sha256": "239bc4ec6ab300251c2560a0dc7054bf9defdf487aee22a5290b0566aff84eb2"
-      },
-      {
         "kind": "focus-reference",
         "id": "chair_seam_open",
         "path": "art/focus/grand_bellevue/auction_floor/chair_armrest/states/chair_seam_open.png",
@@ -358,105 +297,92 @@
         "kind": "focus",
         "id": "catering/banquet_hall/reception_machine",
         "path": "art/focus/catering/banquet_hall/reception_machine.png",
-        "status": "approved",
-        "sha256": "25bcd3633ed40fc0c769320cbbdf57a92472ef3f1825f60fbc8deecae3e3e126",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "25bcd3633ed40fc0c769320cbbdf57a92472ef3f1825f60fbc8deecae3e3e126"
       },
       {
         "kind": "focus",
         "id": "catering/beverage_promenade/dispenser",
         "path": "art/focus/catering/beverage_promenade/dispenser.png",
-        "status": "approved",
-        "sha256": "2b1223c6ec2581a9ccbe2a048fe6e1376b32bf630da8b23988b00b398c17c13c",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "2b1223c6ec2581a9ccbe2a048fe6e1376b32bf630da8b23988b00b398c17c13c"
       },
       {
         "kind": "focus",
         "id": "catering/delivery_entrance/crockery_intake",
         "path": "art/focus/catering/delivery_entrance/crockery_intake.png",
-        "status": "approved",
-        "sha256": "7423ca971d9519b671f92d1e96331dbe5cb4d3bb551c2c8ba4ba8381a4dbcd91",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "7423ca971d9519b671f92d1e96331dbe5cb4d3bb551c2c8ba4ba8381a4dbcd91"
       },
       {
         "kind": "focus",
         "id": "catering/digestive_demonstration/cutaway_toilet",
         "path": "art/focus/catering/digestive_demonstration/cutaway_toilet.png",
-        "status": "approved",
-        "sha256": "30eb91905d325f1cc23e3ce87c24e98dcde48df4bda39b60b2fbabafe178c898",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "30eb91905d325f1cc23e3ce87c24e98dcde48df4bda39b60b2fbabafe178c898"
       },
       {
         "kind": "focus",
         "id": "catering/distribution_hall/delivery_machine",
         "path": "art/focus/catering/distribution_hall/delivery_machine.png",
-        "status": "approved",
-        "sha256": "e675f06b46ae0905e3e81cd47a7bd39811d4f4dee726fd0d2451d2670d76a087",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "e675f06b46ae0905e3e81cd47a7bd39811d4f4dee726fd0d2451d2670d76a087"
       },
       {
         "kind": "focus",
         "id": "catering/distribution_hall/packing_counter",
         "path": "art/focus/catering/distribution_hall/packing_counter.png",
-        "status": "approved",
-        "sha256": "dac4ec8523aaf2db0a8081326c875bfb3e312aef918efc6bf90344890c3cee9d",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "dac4ec8523aaf2db0a8081326c875bfb3e312aef918efc6bf90344890c3cee9d"
       },
       {
         "kind": "focus",
         "id": "catering/food_expo/nutritional_analyser",
         "path": "art/focus/catering/food_expo/nutritional_analyser.png",
-        "status": "approved",
-        "sha256": "b6f8c8bada998492a465671cafa78d8b5a267d292d5c7a49ab4bf39581e0aaa0",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "b6f8c8bada998492a465671cafa78d8b5a267d292d5c7a49ab4bf39581e0aaa0"
       },
       {
         "kind": "focus",
         "id": "catering/food_expo/six_second_dinner",
         "path": "art/focus/catering/food_expo/six_second_dinner.png",
-        "status": "approved",
-        "sha256": "52070f2401610339522094d44c650a1469464b4dd9faf59122f28f5992bc690e",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "52070f2401610339522094d44c650a1469464b4dd9faf59122f28f5992bc690e"
       },
       {
         "kind": "focus",
         "id": "catering/industrial_scullery/pressure_cabinet",
         "path": "art/focus/catering/industrial_scullery/pressure_cabinet.png",
-        "status": "approved",
-        "sha256": "cf070e0e97127bee08a920c1a878d626d9b2d38efc6fc671d5d66b6e277aadcb",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "cf070e0e97127bee08a920c1a878d626d9b2d38efc6fc671d5d66b6e277aadcb"
       },
       {
         "kind": "focus",
         "id": "catering/industrial_scullery/washer",
         "path": "art/focus/catering/industrial_scullery/washer.png",
-        "status": "approved",
-        "sha256": "b85020dc862200861c35e3ea73441ce3cc8f32e3fbb9dc8f1167d4789168aa80",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "b85020dc862200861c35e3ea73441ce3cc8f32e3fbb9dc8f1167d4789168aa80"
       },
       {
         "kind": "focus",
         "id": "catering/public_cooking_exhibition/pudding_mould",
         "path": "art/focus/catering/public_cooking_exhibition/pudding_mould.png",
-        "status": "approved",
-        "sha256": "cfb322024352df4593d383d7e6a0645b68e6c70ab91aafe4ac625eec98153326",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "cfb322024352df4593d383d7e6a0645b68e6c70ab91aafe4ac625eec98153326"
       },
       {
         "kind": "focus",
         "id": "catering/refill_restaurant/table_mechanism",
         "path": "art/focus/catering/refill_restaurant/table_mechanism.png",
-        "status": "approved",
-        "sha256": "3708b34b293a9b40eca002c05247511d261acf3608c4c083928c5d8bb4808a93",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "3708b34b293a9b40eca002c05247511d261acf3608c4c083928c5d8bb4808a93"
       },
       {
         "kind": "focus",
         "id": "catering/restroom_passage/doorway",
         "path": "art/focus/catering/restroom_passage/doorway.png",
-        "status": "approved",
-        "sha256": "e37810f3e1f118d02ea4b3d4e1dbfa37dbe851ed31785dfc4265103c5bd007ed",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "e37810f3e1f118d02ea4b3d4e1dbfa37dbe851ed31785dfc4265103c5bd007ed"
       },
       {
         "kind": "focus",
@@ -897,49 +823,43 @@
         "kind": "portrait-background",
         "id": "catering/beverage_promenade",
         "path": "art/scenes/catering/beverage_promenade_portrait_background.png",
-        "status": "approved",
-        "sha256": "c858ea75adccac4ee4406cdc373a952006d6683523b0008efb096ec31ff16441",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "c858ea75adccac4ee4406cdc373a952006d6683523b0008efb096ec31ff16441"
       },
       {
         "kind": "portrait-background",
         "id": "catering/cafeteria",
         "path": "art/scenes/catering/cafeteria_portrait_background.png",
-        "status": "approved",
-        "sha256": "0ef7b6b03fbbed5bf5310f817c6d7f77029214b7105f04c4ac903ea15904be8e",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "0ef7b6b03fbbed5bf5310f817c6d7f77029214b7105f04c4ac903ea15904be8e"
       },
       {
         "kind": "portrait-background",
         "id": "catering/digestive_demonstration",
         "path": "art/scenes/catering/digestive_demonstration_portrait_background.png",
-        "status": "approved",
-        "sha256": "6b4b9a0b2609765d232d73926b04a5a4821e7e23b880e7ca32cd16a9b5bfcb6c",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "6b4b9a0b2609765d232d73926b04a5a4821e7e23b880e7ca32cd16a9b5bfcb6c"
       },
       {
         "kind": "portrait-background",
         "id": "catering/food_expo",
         "path": "art/scenes/catering/food_expo_portrait_background.png",
-        "status": "approved",
-        "sha256": "6bd5b98ebe0d435f4535cc790411b6e0b3fe3913f779c7b7ae4c6623d0e5fc43",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "6bd5b98ebe0d435f4535cc790411b6e0b3fe3913f779c7b7ae4c6623d0e5fc43"
       },
       {
         "kind": "portrait-background",
         "id": "catering/refill_restaurant",
         "path": "art/scenes/catering/refill_restaurant_portrait_background.png",
-        "status": "approved",
-        "sha256": "46f413da75453053ba1cc2a9dd8a3573825f36e5c6250dca650265b2bad90844",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "46f413da75453053ba1cc2a9dd8a3573825f36e5c6250dca650265b2bad90844"
       },
       {
         "kind": "portrait-background",
         "id": "catering/restroom_passage",
         "path": "art/scenes/catering/restroom_passage_portrait_background.png",
-        "status": "approved",
-        "sha256": "93d3ffc2d494452dc40e9b5759edce46d084ac848273cf995aac7bb07c383024",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "93d3ffc2d494452dc40e9b5759edce46d084ac848273cf995aac7bb07c383024"
       },
       {
         "kind": "portrait-background",
@@ -1085,49 +1005,43 @@
         "kind": "portrait-pose",
         "id": "ch6_beverage_representative:default",
         "path": "art/portraits/catering/ch6_beverage_representative.png",
-        "status": "approved",
-        "sha256": "64ec76a66a6a62d437805f7cb451499998165561405b2b5b72ac1309587c6ef7",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "64ec76a66a6a62d437805f7cb451499998165561405b2b5b72ac1309587c6ef7"
       },
       {
         "kind": "portrait-pose",
         "id": "ch6_catering_supervisor:default",
         "path": "art/portraits/catering/ch6_catering_supervisor.png",
-        "status": "approved",
-        "sha256": "c38c574c795f92ddadd6a11e50a1bb10e570590d8439a8f00dadc96c8bb23c6c",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "c38c574c795f92ddadd6a11e50a1bb10e570590d8439a8f00dadc96c8bb23c6c"
       },
       {
         "kind": "portrait-pose",
         "id": "ch6_digestive_demonstrator:default",
         "path": "art/portraits/catering/ch6_digestive_demonstrator.png",
-        "status": "approved",
-        "sha256": "455d750fd094fe7a0a74618fa121103994d71162ebfe0b00ec83d09183cf76d1",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "455d750fd094fe7a0a74618fa121103994d71162ebfe0b00ec83d09183cf76d1"
       },
       {
         "kind": "portrait-pose",
         "id": "ch6_diner:default",
         "path": "art/portraits/catering/ch6_diner.png",
-        "status": "approved",
-        "sha256": "f306c04b54c3852a413e5b68a035343576e38d3afd9ba7272dd01d655573a853",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "f306c04b54c3852a413e5b68a035343576e38d3afd9ba7272dd01d655573a853"
       },
       {
         "kind": "portrait-pose",
         "id": "ch6_food_presenter:default",
         "path": "art/portraits/catering/ch6_food_presenter.png",
-        "status": "approved",
-        "sha256": "70fd63542a5794f18a6e863335d18cc05f744f7b6acad2616659837ccd27b440",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "70fd63542a5794f18a6e863335d18cc05f744f7b6acad2616659837ccd27b440"
       },
       {
         "kind": "portrait-pose",
         "id": "ch6_restroom_attendant:default",
         "path": "art/portraits/catering/ch6_restroom_attendant.png",
-        "status": "approved",
-        "sha256": "d513cb276f7b87b4fa5ed1114002e876d1ac47895c19ff478ebf6cfcb4f3c7a2",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "d513cb276f7b87b4fa5ed1114002e876d1ac47895c19ff478ebf6cfcb4f3c7a2"
       },
       {
         "kind": "portrait-pose",
@@ -1542,209 +1456,183 @@
         "kind": "scene-replace",
         "id": "catering/backstage_passage#authorized_access",
         "path": "art/scenes/catering/states/backstage_passage_authorized_access.png",
-        "status": "approved",
-        "sha256": "2305591db027b05153e723cdf77d49c549ce154d498c844282b2779751129ea9",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "2305591db027b05153e723cdf77d49c549ce154d498c844282b2779751129ea9"
       },
       {
         "kind": "scene-replace",
         "id": "catering/banquet_hall#bare_wood",
         "path": "art/scenes/catering/states/banquet_hall_bare_wood.png",
-        "status": "approved",
-        "sha256": "0a1c0e2404f989bf5195d02e744280ea7d0bb5954685b561c06795d855a78c88",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "0a1c0e2404f989bf5195d02e744280ea7d0bb5954685b561c06795d855a78c88"
       },
       {
         "kind": "scene-replace",
         "id": "catering/banquet_hall#broken_crockery",
         "path": "art/scenes/catering/states/banquet_hall_broken_crockery.png",
-        "status": "approved",
-        "sha256": "449052305ee84aeb2c4ab89099a1893c3ff9031b10b74c5b5e7f3a06e21f0b7a",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "449052305ee84aeb2c4ab89099a1893c3ff9031b10b74c5b5e7f3a06e21f0b7a"
       },
       {
         "kind": "scene-replace",
         "id": "catering/banquet_hall#pudding",
         "path": "art/scenes/catering/states/banquet_hall_pudding.png",
-        "status": "approved",
-        "sha256": "95191dd45b0f9b0ea5e64f6ee2609a47b7f2a864378250e4a4b4844db8f58abf",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "95191dd45b0f9b0ea5e64f6ee2609a47b7f2a864378250e4a4b4844db8f58abf"
       },
       {
         "kind": "scene-replace",
         "id": "catering/banquet_hall#registered",
         "path": "art/scenes/catering/states/banquet_hall_registered.png",
-        "status": "approved",
-        "sha256": "90b7aee8966c768201dfee4d5cece8ad4d90095697b6ad1ee93654efe1695532",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "90b7aee8966c768201dfee4d5cece8ad4d90095697b6ad1ee93654efe1695532"
       },
       {
         "kind": "scene-replace",
         "id": "catering/beverage_promenade#family",
         "path": "art/scenes/catering/states/beverage_promenade_family.png",
-        "status": "approved",
-        "sha256": "c71fdd6d5f3470cf48bb1025e1040f229cf2cd27195a78fc80aa97c18408c0f6",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "c71fdd6d5f3470cf48bb1025e1040f229cf2cd27195a78fc80aa97c18408c0f6"
       },
       {
         "kind": "scene-replace",
         "id": "catering/beverage_promenade#institutional_off",
         "path": "art/scenes/catering/states/beverage_promenade_institutional_off.png",
-        "status": "approved",
-        "sha256": "ea0050b76ecec563feb76489298839c9b51cb8c1d8f4bff092d08eb3ecb20fe8",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "ea0050b76ecec563feb76489298839c9b51cb8c1d8f4bff092d08eb3ecb20fe8"
       },
       {
         "kind": "scene-replace",
         "id": "catering/beverage_promenade#institutional_torrent",
         "path": "art/scenes/catering/states/beverage_promenade_institutional_torrent.png",
-        "status": "approved",
-        "sha256": "879c88f47ad785a76d68e773aeb4f76c08977471817ee7005178d5bd38a7b892",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "879c88f47ad785a76d68e773aeb4f76c08977471817ee7005178d5bd38a7b892"
       },
       {
         "kind": "scene-replace",
         "id": "catering/cafeteria#soup_spill",
         "path": "art/scenes/catering/states/cafeteria_soup_spill.png",
-        "status": "approved",
-        "sha256": "96dca73854d1864d717e2a1f12c4b8a5e3cefc73ed96b76b2bbbd408dfe6a261",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "96dca73854d1864d717e2a1f12c4b8a5e3cefc73ed96b76b2bbbd408dfe6a261"
       },
       {
         "kind": "scene-replace",
         "id": "catering/cafeteria#trolley",
         "path": "art/scenes/catering/states/cafeteria_trolley.png",
-        "status": "approved",
-        "sha256": "18385041c8c77e0ea0a70ccf54831dabc6e2469b4fc7827e232ee05a3d170607",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "18385041c8c77e0ea0a70ccf54831dabc6e2469b4fc7827e232ee05a3d170607"
       },
       {
         "kind": "scene-replace",
         "id": "catering/cafeteria#trolley_blocked",
         "path": "art/scenes/catering/states/cafeteria_trolley_blocked.png",
-        "status": "approved",
-        "sha256": "53f6989ec839ff26956c7ab9a2894097d546e7307981500f8b276a265529e6df",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "53f6989ec839ff26956c7ab9a2894097d546e7307981500f8b276a265529e6df"
       },
       {
         "kind": "scene-replace",
         "id": "catering/dish_return#diverted",
         "path": "art/scenes/catering/states/dish_return_diverted.png",
-        "status": "approved",
-        "sha256": "9c88956397119f6210f0564847a2801bf3174f007b95a9aae04aaf03a7317daf",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "9c88956397119f6210f0564847a2801bf3174f007b95a9aae04aaf03a7317daf"
       },
       {
         "kind": "scene-replace",
         "id": "catering/distribution_hall#label_printed",
         "path": "art/scenes/catering/states/distribution_hall_label_printed.png",
-        "status": "approved",
-        "sha256": "94766fbc24c4d967a97eb5afac0f9cc02eb71dd51b1908a41db1024a09ee79be",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "94766fbc24c4d967a97eb5afac0f9cc02eb71dd51b1908a41db1024a09ee79be"
       },
       {
         "kind": "scene-replace",
         "id": "catering/entrance#tray_extended",
         "path": "art/scenes/catering/states/entrance_tray_extended.png",
-        "status": "approved",
-        "sha256": "6d9e21cddf97b85120e4e6391265dff7038c49be5af6c5953eb941ace6da319c",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "6d9e21cddf97b85120e4e6391265dff7038c49be5af6c5953eb941ace6da319c"
       },
       {
         "kind": "scene-replace",
         "id": "catering/food_expo#dinner_deflated",
         "path": "art/scenes/catering/states/food_expo_dinner_deflated.png",
-        "status": "approved",
-        "sha256": "82ccad9e456bcfb99fb7351e024c9a88c14b8dd40c0c830327011b7d467735b8",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "82ccad9e456bcfb99fb7351e024c9a88c14b8dd40c0c830327011b7d467735b8"
       },
       {
         "kind": "scene-replace",
         "id": "catering/food_expo#dinner_expanded",
         "path": "art/scenes/catering/states/food_expo_dinner_expanded.png",
-        "status": "approved",
-        "sha256": "f23e47fa15f968a97ce00dcceae69319d5153cf7d759abd2f6f212ed5b31326d",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "f23e47fa15f968a97ce00dcceae69319d5153cf7d759abd2f6f212ed5b31326d"
       },
       {
         "kind": "scene-replace",
         "id": "catering/food_expo#dinner_slumped",
         "path": "art/scenes/catering/states/food_expo_dinner_slumped.png",
-        "status": "approved",
-        "sha256": "3afab82085682d155d6b33623b485732107da54b53e7d735edafc096bf80db16",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "3afab82085682d155d6b33623b485732107da54b53e7d735edafc096bf80db16"
       },
       {
         "kind": "scene-replace",
         "id": "catering/industrial_scullery#maintenance_landing",
         "path": "art/scenes/catering/states/industrial_scullery_maintenance_landing.png",
-        "status": "approved",
-        "sha256": "89011168661208c0b7ebf8cf92e5104fa9598369832fe249e5c5d7f0dc97f5cb",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "89011168661208c0b7ebf8cf92e5104fa9598369832fe249e5c5d7f0dc97f5cb"
       },
       {
         "kind": "scene-replace",
         "id": "catering/industrial_scullery#maintenance_landing_standby",
         "path": "art/scenes/catering/states/industrial_scullery_maintenance_landing_standby.png",
-        "status": "approved",
-        "sha256": "4e350ab0e3cb2ce33ed47a95cbf583bf6172f7430b912459045eadf0c79a2afb",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "4e350ab0e3cb2ce33ed47a95cbf583bf6172f7430b912459045eadf0c79a2afb"
       },
       {
         "kind": "scene-replace",
         "id": "catering/industrial_scullery#standby",
         "path": "art/scenes/catering/states/industrial_scullery_standby.png",
-        "status": "approved",
-        "sha256": "443694289d0d5440c302fb22f2cb499cfda4518cc6f14516f4fcf08c0a6d4c0f",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "443694289d0d5440c302fb22f2cb499cfda4518cc6f14516f4fcf08c0a6d4c0f"
       },
       {
         "kind": "scene-replace",
         "id": "catering/public_cooking_exhibition#saved",
         "path": "art/scenes/catering/states/public_cooking_exhibition_saved.png",
-        "status": "approved",
-        "sha256": "dc5acd5be138d2593348015b0b1032d6da97b5b2f95ca778dc3241b1d267702a",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "dc5acd5be138d2593348015b0b1032d6da97b5b2f95ca778dc3241b1d267702a"
       },
       {
         "kind": "scene-replace",
         "id": "catering/public_cooking_exhibition#spilled",
         "path": "art/scenes/catering/states/public_cooking_exhibition_spilled.png",
-        "status": "approved",
-        "sha256": "1e8f3670d966ee4b4e1a316da8d14198eb1c0f133c52fa3889b7523e766404b0",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "1e8f3670d966ee4b4e1a316da8d14198eb1c0f133c52fa3889b7523e766404b0"
       },
       {
         "kind": "scene-replace",
         "id": "catering/refill_restaurant#diner_departed",
         "path": "art/scenes/catering/states/refill_restaurant_diner_departed.png",
-        "status": "approved",
-        "sha256": "a05cbc6c073ebd623221f7d6ea72f9ccd599c2f1a92b6ac4ae1af6f1be802fdc",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "a05cbc6c073ebd623221f7d6ea72f9ccd599c2f1a92b6ac4ae1af6f1be802fdc"
       },
       {
         "kind": "scene-replace",
         "id": "catering/restroom_passage#auxiliary",
         "path": "art/scenes/catering/states/restroom_passage_auxiliary.png",
-        "status": "approved",
-        "sha256": "31e7704a9a64fd33b7b6f580f7ecfc8d7296fc025c72031753afa3ff80ae24e4",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "31e7704a9a64fd33b7b6f580f7ecfc8d7296fc025c72031753afa3ff80ae24e4"
       },
       {
         "kind": "scene-replace",
         "id": "catering/restroom_passage#queue",
         "path": "art/scenes/catering/states/restroom_passage_queue.png",
-        "status": "approved",
-        "sha256": "f859c60d202bb4f47eb369d89e2898b31b7722f1ef36210aea6fe74d2454edb6",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "f859c60d202bb4f47eb369d89e2898b31b7722f1ef36210aea6fe74d2454edb6"
       },
       {
         "kind": "scene-replace",
         "id": "catering/service_exit#departure",
         "path": "art/scenes/catering/states/service_exit_departure.png",
-        "status": "approved",
-        "sha256": "1ca66ad4a79b4c692f3aad4d64785b35506b99c2f3d76a10acc0353b1d32ad87",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "1ca66ad4a79b4c692f3aad4d64785b35506b99c2f3d76a10acc0353b1d32ad87"
       },
       {
         "kind": "scene-replace",
@@ -2156,145 +2044,127 @@
         "kind": "scene",
         "id": "catering/backstage_passage",
         "path": "art/scenes/catering/backstage_passage.png",
-        "status": "approved",
-        "sha256": "d936bcc43a97dc648ddf3f1f63bb813f3a5036d96a84853a3302a694ae4c0d53",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "d936bcc43a97dc648ddf3f1f63bb813f3a5036d96a84853a3302a694ae4c0d53"
       },
       {
         "kind": "scene",
         "id": "catering/banquet_hall",
         "path": "art/scenes/catering/banquet_hall.png",
-        "status": "approved",
-        "sha256": "0d23931c00875143f4dc8f8ffa634491c678a50359efba77dec18f053992733a",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "0d23931c00875143f4dc8f8ffa634491c678a50359efba77dec18f053992733a"
       },
       {
         "kind": "scene",
         "id": "catering/beverage_promenade",
         "path": "art/scenes/catering/beverage_promenade.png",
-        "status": "approved",
-        "sha256": "77400a15e3b19d2c3ccf75e3c13ba805497bca870e59c6de06321ebf62d6281b",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "77400a15e3b19d2c3ccf75e3c13ba805497bca870e59c6de06321ebf62d6281b"
       },
       {
         "kind": "scene",
         "id": "catering/cafeteria",
         "path": "art/scenes/catering/cafeteria.png",
-        "status": "approved",
-        "sha256": "385eb789b4923611a6c0b7d48f685d6e9b8f3c0cde1e8d07121b5a51bef44815",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "385eb789b4923611a6c0b7d48f685d6e9b8f3c0cde1e8d07121b5a51bef44815"
       },
       {
         "kind": "scene",
         "id": "catering/delivery_entrance",
         "path": "art/scenes/catering/delivery_entrance.png",
-        "status": "approved",
-        "sha256": "0962fa3d33b30456224f39450f4f1163042150df632e567d8197bea993b99073",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "0962fa3d33b30456224f39450f4f1163042150df632e567d8197bea993b99073"
       },
       {
         "kind": "scene",
         "id": "catering/digestive_demonstration",
         "path": "art/scenes/catering/digestive_demonstration.png",
-        "status": "approved",
-        "sha256": "4d9692c27537dec22531e3ad6c134b904ade4cfe104536a72bafc56058337745",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "4d9692c27537dec22531e3ad6c134b904ade4cfe104536a72bafc56058337745"
       },
       {
         "kind": "scene",
         "id": "catering/dish_return",
         "path": "art/scenes/catering/dish_return.png",
-        "status": "approved",
-        "sha256": "8b02e137b2187cc210443d7ad0cd59cd2b9de81566cf56cf4138e2cc3a319834",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "8b02e137b2187cc210443d7ad0cd59cd2b9de81566cf56cf4138e2cc3a319834"
       },
       {
         "kind": "scene",
         "id": "catering/dispatch_yard",
         "path": "art/scenes/catering/dispatch_yard.png",
-        "status": "approved",
-        "sha256": "0679fd4a846d5ea03ba8c6b56e206bc41f0e3a8e956103d22b7781205bfe8147",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "0679fd4a846d5ea03ba8c6b56e206bc41f0e3a8e956103d22b7781205bfe8147"
       },
       {
         "kind": "scene",
         "id": "catering/distribution_hall",
         "path": "art/scenes/catering/distribution_hall.png",
-        "status": "approved",
-        "sha256": "f38f883b316f34010cda254bb121d758877c118c0c7c2a45656f53e5fae28a5e",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "f38f883b316f34010cda254bb121d758877c118c0c7c2a45656f53e5fae28a5e"
       },
       {
         "kind": "scene",
         "id": "catering/entrance",
         "path": "art/scenes/catering/entrance.png",
-        "status": "approved",
-        "sha256": "820fc28355db4a079fb734eb652ca396218cb4200f62e3690eb7d4bafaebe51e",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "820fc28355db4a079fb734eb652ca396218cb4200f62e3690eb7d4bafaebe51e"
       },
       {
         "kind": "scene",
         "id": "catering/exterior",
         "path": "art/scenes/catering/exterior.png",
-        "status": "approved",
-        "sha256": "464113cdb17b9330debf86eee5dbdb2fc3019ff650985bd328cf0548cb4f526f",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "464113cdb17b9330debf86eee5dbdb2fc3019ff650985bd328cf0548cb4f526f"
       },
       {
         "kind": "scene",
         "id": "catering/food_expo",
         "path": "art/scenes/catering/food_expo.png",
-        "status": "approved",
-        "sha256": "bcc6c449eaf439f7527b4b5f12abcbca3a20c8004d701e7dad67819ea96b4737",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "bcc6c449eaf439f7527b4b5f12abcbca3a20c8004d701e7dad67819ea96b4737"
       },
       {
         "kind": "scene",
         "id": "catering/industrial_scullery",
         "path": "art/scenes/catering/industrial_scullery.png",
-        "status": "approved",
-        "sha256": "d71ae23fb68162959a8024c2e05f7de4e5c011dee9133d22aeb594959dc80d71",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "d71ae23fb68162959a8024c2e05f7de4e5c011dee9133d22aeb594959dc80d71"
       },
       {
         "kind": "scene",
         "id": "catering/public_cooking_exhibition",
         "path": "art/scenes/catering/public_cooking_exhibition.png",
-        "status": "approved",
-        "sha256": "f9dcba07dfec99df28fa2adf67ea66347d8dd05cfa20a2945cca8ce50fe329b5",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "f9dcba07dfec99df28fa2adf67ea66347d8dd05cfa20a2945cca8ce50fe329b5"
       },
       {
         "kind": "scene",
         "id": "catering/public_exit",
         "path": "art/scenes/catering/public_exit.png",
-        "status": "approved",
-        "sha256": "b2f50d2ea8cba0a6982a293ea958e8d05e271e3f2b2bb9cfd7ed09e1ba705f13",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "b2f50d2ea8cba0a6982a293ea958e8d05e271e3f2b2bb9cfd7ed09e1ba705f13"
       },
       {
         "kind": "scene",
         "id": "catering/refill_restaurant",
         "path": "art/scenes/catering/refill_restaurant.png",
-        "status": "approved",
-        "sha256": "b713b3f4a6f768fde264195fd87011fc22e2231d1a8471771b8dcb04a291cd3a",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "b713b3f4a6f768fde264195fd87011fc22e2231d1a8471771b8dcb04a291cd3a"
       },
       {
         "kind": "scene",
         "id": "catering/restroom_passage",
         "path": "art/scenes/catering/restroom_passage.png",
-        "status": "approved",
-        "sha256": "1d1d748bf4c3abac2e866cb7decbcee3e3ba73ed532cef1a6ef08818a48f7f75",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "1d1d748bf4c3abac2e866cb7decbcee3e3ba73ed532cef1a6ef08818a48f7f75"
       },
       {
         "kind": "scene",
         "id": "catering/service_exit",
         "path": "art/scenes/catering/service_exit.png",
-        "status": "approved",
-        "sha256": "f0716b83fa4c36da4ab305393fdbabfdca55121a79f68f4c258e57a97a4a8099",
-        "binding": "art/catering.provenance.json"
+        "status": "integrated",
+        "sha256": "f0716b83fa4c36da4ab305393fdbabfdca55121a79f68f4c258e57a97a4a8099"
       },
       {
         "kind": "scene",
