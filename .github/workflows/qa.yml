@@ -73,7 +73,9 @@ jobs:
       browser_full: ${{ steps.scope.outputs.browser_full }}
     # The story-import acceptance suite re-walks every reachable state per case (~15-19 min); it runs when
     # the change can affect the importer (tools/ci/changed-scope.js) and on every manual chromium/full run.
-    timeout-minutes: 45
+    # docs/114: Chapter 6's witness walk adds ~30 s to each of its ~54 builds (~33 min locally; the whole job ~36 min on
+    # the development Mac, likely slower on a hosted runner), so the limit moves 45 -> 75 minutes. No check is skipped or weakened.
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
         with:
@@ -123,6 +125,8 @@ jobs:
         run: node game/qa/validate_ch04_redesign.js
       - name: Chapter 5 Park Security (83 approved records / 66 PNGs vs provenance, registry, build bindings, B31 aftermath, counts and rulings, Chapter 4 -> 5 bridge on real playthroughs, silent SHOW / quoted card / glyph scope, 12 deaths with RETRY / CHECKPOINT, walk policy, saves; docs/109)
         run: node game/qa/validate_ch05.js
+      - name: Chapter 6 At Your Service (76 approved records vs provenance, 10 conditional Focus references, registry, build bindings, counts, Chapters 0-5 unchanged but the hand-off, Chapter 5 -> 6 bridge from all five endings on real playthroughs, silent gestures / middle dot, 7 deaths with RETRY / CHECKPOINT, witness walk policy, 81 saves; docs/114)
+        run: node game/qa/validate_ch06.js
       - name: Locked cards (only item-gated or attempted actions, never story-state guards; refused by the rules; view is pure; owner cases from docs/123; game issue #29)
         run: node game/qa/validate_locked_cards.js
       - name: Main menu art and design lock (20 approved v06 files vs the manifest, design lock, menu code uses the manifest geometry and timing; game issue #37)
@@ -152,6 +156,7 @@ jobs:
             game/qa/ch03_results.json
             game/qa/ch04_redesign_results.json
             game/qa/ch05_results.json
+            game/qa/ch06_results.json
             game/qa/locked_cards_results.json
             game/qa/main_menu_results.json
             game/qa/death_controls_results.json
@@ -251,6 +256,10 @@ jobs:
         id: ch05
         if: (success() || failure()) && steps.pw.outcome == 'success'
         run: node game/qa/run_ch05_qa.js
+      - name: Chapter 6 in the game (Chapter 5 -> 6 printer from all five endings and the arrival variant, no replay on reload / RETRY / CHECKPOINT, every review moment's layers = the engine's selection and the approved PNGs at 4x / 1x, every Chapter 6 image covered, silent gestures, seven death popups at 2x, departures, middle dot; docs/114)
+        id: ch06
+        if: (success() || failure()) && steps.pw.outcome == 'success'
+        run: node game/qa/run_ch06_qa.js
       - name: Presentation capabilities in the game (text-led scene held without a fade, voice-led dialogue on Narrative B with labels, reload; storyboard docs/137)
         id: presentation
         if: (success() || failure()) && steps.pw.outcome == 'success'
@@ -300,6 +309,7 @@ jobs:
             game/qa/ch03_qa_results.json
             game/qa/ch04_qa_results.json
             game/qa/ch05_qa_results.json
+            game/qa/ch06_qa_results.json
             game/qa/printer_preload_qa_results.json
             game/qa/locked_cards_qa_results.json
             game/qa/main_menu_qa_results.json
@@ -340,6 +350,7 @@ jobs:
             game/qa/ch03_screenshots/*.png
             game/qa/ch04_screenshots/*.png
             game/qa/ch05_screenshots/*.png
+            game/qa/ch06_screenshots/*.png
             game/qa/printer_preload_screenshots/*.png
             game/qa/locked_cards_screenshots/*.png
             game/qa/main_menu_screenshots/*.png

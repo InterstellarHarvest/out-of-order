@@ -140,9 +140,58 @@
     },
     "park_dispatch_worker": {
       "name": "DISPATCH WORKER"
+    },
+    "ch6_catering_supervisor": {
+      "name": "CATERING SUPERVISOR"
+    },
+    "ch6_restroom_attendant": {
+      "name": "RESTROOM ATTENDANT"
+    },
+    "ch6_diner": {
+      "name": "DINER"
+    },
+    "ch6_beverage_representative": {
+      "name": "BEVERAGE REPRESENTATIVE"
+    },
+    "ch6_food_presenter": {
+      "name": "FOOD PRESENTER"
+    },
+    "ch6_digestive_demonstrator": {
+      "name": "DIGESTIVE DEMONSTRATOR"
+    },
+    "ch6_recording": {
+      "name": "RECORDING"
+    },
+    "ch6_handwasher": {
+      "name": "HANDWASHER"
+    },
+    "ch6_banquet_recording": {
+      "name": "RECORDING"
+    },
+    "ch6_food_analyser_recording": {
+      "name": "ANALYSER"
+    },
+    "ch6_dinner_recording": {
+      "name": "RECORDING"
+    },
+    "ch6_cooking_recording": {
+      "name": "RECORDING"
+    },
+    "ch6_stage_attendant": {
+      "name": "ATTENDANT"
+    },
+    "ch6_scullery_recording": {
+      "name": "RECORDING"
+    },
+    "ch6_dispatch_recording": {
+      "name": "RECORDING"
     }
   },
+  "pendingArtBindings": [
+    "art/catering.provenance.json"
+  ],
   "conditionalArt": [
-    "art/grand_bellevue.conditional-art.json"
+    "art/grand_bellevue.conditional-art.json",
+    "art/catering.conditional-art.json"
   ]
 }

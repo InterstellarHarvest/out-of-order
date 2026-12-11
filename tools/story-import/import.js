@@ -122,6 +122,17 @@ function ch05Entries(story) {
     flags: p.flags, inventory: p.inv, items: p.marks || {} }));
 }
 
+// Chapter 6's walk entries (docs/114; owner ruling 2026-12-09): the five arrivals, itemless and with the full kit
+// (ch06-arrival-profiles.json), each laid over a genuine entry of its Chapter 5 exit route.
+function ch06Entries(story) {
+  if (!story.chapters['chapter-06']) return [];
+  const acc = JSON.parse(fs.readFileSync(path.join(__dirname, 'ch06-arrival-profiles.json'), 'utf8'));
+  return acc.profiles.map((p) => ({ name: p.name, chapter: 'chapter-06', match: { flag: 'ch5_exit_route', value: p.flags.ch5_exit_route },
+    flags: p.flags, inventory: p.inv, items: {} }));
+}
+// Chapter 6 is a witness chapter (docs/114): its independent hub sections cannot be walked exhaustively.
+const CH06_WITNESS = { chapters: ['chapter-06'], playthroughs: 60 };
+
 // The whole build, in memory: { ok, text, report }.
 function build(opts) {
   const o = Object.assign({ from: DEFAULT_FROM, mode: 'preview' }, opts || {});
@@ -160,7 +171,14 @@ function build(opts) {
     // barrier), and Chapter 5 is walked exhaustively from every genuine state that walk carries into it plus the
     // storyboard's eight owner-approved Chapter 5 acceptance profiles (ch05-acceptance-profiles.json, a byte copy of the
     // public tools/storyboard/qa-fixtures/ch5-acceptance.json), each laid over a genuine entry of its Chapter 4 exit.
-    const v = Rules.validateStory(story, charset, { routeMarks: true, liveKeys: true, chapterSplit: true, liveBarrier: ['chapter-05'], barrierEntries: ch05Entries(story) });
+    // Chapter 6 (docs/114, owner ruling 2026-12-09): a second barrier, so Chapter 6's reads do not reach back into Chapters 0-5,
+    // which are walked exactly as before. Chapter 6 itself is a witness chapter: every genuine state carried in plus the
+    // ten arrival profiles, a coarse-key witness walk, 60 seeded real playthroughs per entry, targeted rounds for anything
+    // unwitnessed, and the static no-dead-end / can-finish proofs (Rules.validateStory witnessChapters).
+    const witness = story.chapters['chapter-06'] ? CH06_WITNESS : null;
+    const v = Rules.validateStory(story, charset, { routeMarks: true, liveKeys: true, chapterSplit: true,
+      liveBarrier: witness ? ['chapter-05', 'chapter-06'] : ['chapter-05'], barrierEntries: ch05Entries(story).concat(ch06Entries(story)),
+      witnessChapters: witness ? witness.chapters : undefined, witnessPlaythroughs: witness ? witness.playthroughs : undefined });
     // The schema requires every variant list to end with an unconditional fallback. When the
     // conditions above it already cover every reachable case, that fallback can never show: report
     // it, but do not block on it (every other never-shown variant is still an error).

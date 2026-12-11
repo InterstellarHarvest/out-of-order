@@ -14,9 +14,11 @@
     '’': "'", // right single quotation mark (typographic apostrophe)
     '‘': "'", // left single quotation mark
     'è': 'e', // e grave (boutonniere)
-    // Chapter 5 (docs/109; PROVISIONAL, for Nate's ruling): two signage characters no approved face has.
+    // Chapter 5 (docs/109, Nate's ruling 3 of 2026-12-04): two signage characters no approved face has.
     '>': '-', // the arrow in LENS OBSTRUCTED -> CLEANING SUSPENDED. (ch5_rest_lens, ch5_rest_rear_hatch)
-    '/': '-' // PERIMETER MOTOR — RUN / STOP. (fence_drainage, fence_building_service_room)
+    '/': '-', // PERIMETER MOTOR — RUN / STOP. (fence_drainage, fence_building_service_room)
+    // Chapter 6 (docs/114; owner ruling 2026-12-09): the facilities sign BREAKFAST · LUNCHEON · DINNER (ch6_arrival).
+    '·': '-'
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = FALLBACK;
   else root.CYOA_GLYPH_FALLBACK = FALLBACK;

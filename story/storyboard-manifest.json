@@ -35,6 +35,12 @@
       "title": "Chapter 5 — For Your Protection",
       "file": "chapters/chapter-05.draft.json",
       "status": "draft"
+    },
+    {
+      "id": "chapter-06",
+      "title": "Chapter 6 — At Your Service",
+      "file": "chapters/chapter-06.draft.json",
+      "status": "draft"
     }
   ],
   "items": "items.draft.json",

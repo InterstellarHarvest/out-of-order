@@ -6952,10 +6952,10 @@
       ],
       "choices": [
         {
-          "id": "restart_after_service_pedestrian_gate",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "continue_to_chapter_06_service_gate_exit",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "chapter": "chapter-06"
         }
       ],
       "end": true,
@@ -7038,10 +7038,10 @@
       "text": "The loading gate rolls open. Beyond it is the public footway outside the park.\n\nYou follow the trolley through.\n\nBehind you, someone calls for another replacement shrub.\n\nEND CHAPTER 5.",
       "choices": [
         {
-          "id": "restart_after_dispatch_gate",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "continue_to_chapter_06_dispatch_gate_exit",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "chapter": "chapter-06"
         }
       ],
       "end": true,
@@ -7908,10 +7908,10 @@
       ],
       "choices": [
         {
-          "id": "restart_after_canal_towpath",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "continue_to_chapter_06_ch5_grounds_towpath_exit",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "chapter": "chapter-06"
         }
       ],
       "end": true,
@@ -8221,10 +8221,10 @@
       ],
       "choices": [
         {
-          "id": "restart_after_service_road",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "continue_to_chapter_06_ch5_grounds_service_road",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "chapter": "chapter-06"
         }
       ],
       "end": true,

@@ -95,10 +95,11 @@ function png(buf) { return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), d
 // 2. Registry and scope -----------------------------------------------------------------------------------------
 {
   const g = 'registry', CFG = J('tools/story-sync/config.json'), SET = J('story/runtime-settings.json');
-  const all = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05'];
-  check(g, 'scope: Prologue + Chapters 1-5 in the allowlist, the lock and the build; nothing unconsumed, no Chapter 6', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
+  // Chapter 6 is consumed since docs/114 (validate_ch06.js).
+  const all = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05', 'chapter-06'];
+  check(g, 'scope: Prologue + Chapters 1-6 in the allowlist, the lock and the build (Chapter 6 since docs/114); nothing unconsumed', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
   check(g, 'Chapter 5 uses Nate-approved final title, without a provisional note', (build.chapters.find((c) => c.id === 'chapter-05') || {}).title === 'Chapter 5 — For Your Protection' && CH5.title === 'For Your Protection');
-  check(g, 'no pending binding remains (Chapter 5 reconciled; the key is gone, as after Chapter 4)', !('pendingArtBindings' in SET));
+  check(g, 'no Chapter 5 image is bound pending integration (Chapter 5 reconciled; the only pending binding is Chapter 6\'s, docs/114)', same(SET.pendingArtBindings, ['art/catering.provenance.json']) && J('art/catering.provenance.json').images.every((i) => !PROV.images.some((x) => x.path === i.path)));
   check(g, 'the five Chapter 5 items are consumed (none left unconsumed)', CH5_ITEMS.every((i) => story.items[i]) && CH5_ITEMS.every((i) => !LOCK.notConsumed.items.includes(i)));
   check(g, 'the acceptance-profile copy is the storyboard fixture at the pin byte for byte (8 profiles)', sha256(fs.readFileSync(path.join(ROOT, 'tools/story-import/ch05-acceptance-profiles.json'))) === PROFILES_SHA
     && J('tools/story-import/ch05-acceptance-profiles.json').profiles.length === 8);
@@ -129,15 +130,19 @@ function png(buf) { return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), d
 // 4. Narrative --------------------------------------------------------------------------------------------------
 {
   const g = 'narrative', nodes = Object.values(N);
-  const cards = nodes.reduce((a, n) => a + n.choices.filter((c) => !c.restart).length, 0);
+  // Player cards: not BEGIN AGAIN and not the four hand-off CONTINUEs that replaced BEGIN AGAIN (docs/114).
+  const cards = nodes.reduce((a, n) => a + n.choices.filter((c) => !c.restart && !c.chapter).length, 0);
   const entries = nodes.reduce((a, n) => a + ['show', 'use'].reduce((b, v) => b + Object.keys(n[v] || {}).length, 0), 0);
   const checks = new Set();
   const scan = (v) => { if (Array.isArray(v)) v.forEach(scan); else if (v && typeof v === 'object') { if (v.check && v.check.id) checks.add(v.check.id); Object.values(v).forEach(scan); } };
   scan(N);
   check(g, '181 nodes, 294 player cards (300 less the six removed), 4 contextual SHOW / USE, 24 hidden-d6 check ids', nodes.length === 181 && cards === 294 && entries === 4 && checks.size === 24, { nodes: nodes.length, cards, entries, checks: checks.size });
   const deaths = Object.keys(N).filter((id) => N[id].end && require('../content/death-presentations.generated.js').entries.some((e) => e.id === 'chapter-05:' + id));
-  check(g, '16 endings: 12 fatal, 4 surviving; every ending offers only BEGIN AGAIN (no Chapter 6)', Object.keys(N).filter((id) => N[id].end).length === 16 && deaths.length === 12
-    && Object.values(N).filter((n) => n.end).every((n) => n.choices.length === 1 && n.choices[0].restart === true && !n.choices[0].chapter));
+  // docs/114: the four surviving endings hand off with one CONTINUE into Chapter 6 (validate_ch06.js proves the bridge); the
+  // twelve fatal endings keep BEGIN AGAIN only.
+  check(g, '16 endings: 12 fatal offering only BEGIN AGAIN, 4 surviving offering only the CONTINUE into Chapter 6', Object.keys(N).filter((id) => N[id].end).length === 16 && deaths.length === 12
+    && deaths.every((id) => N[id].choices.length === 1 && N[id].choices[0].restart === true)
+    && Object.keys(SURVIVING).every((id) => same(N[id].choices, [{ id: 'continue_to_chapter_06_' + id, kind: 'continue', text: 'CONTINUE', chapter: 'chapter-06' }])));
   check(g, 'the four surviving exits record ch5_exit_route (the service road also ch5_exit_approach on its way in)', Object.entries(SURVIVING).every(([id, route]) => N[id] && N[id].end && !deaths.includes(id) && same(N[id].effects && N[id].effects.set && N[id].effects.set.ch5_exit_route, route)));
   check(g, 'ruling: the six never-available cards are gone', !N.ch5_open_squirrels.choices.some((c) => c.id === 'inspect_squirrels') && !N.ch5_pav_hat_fail.choices.some((c) => c.id === 'fold_hat')
     && !N.ch5_pav_hat_empty_hand.choices.some((c) => c.id === 'empty_hand') && !N.ch5_pav_rep_refusal.choices.some((c) => c.id === 'switch_off')
@@ -236,10 +241,11 @@ const restore = (id) => { const m = Rules.migrate(story, START[id].save); if (!m
 // 8. Walk policy (Nate's ruling 2026-12-04) -----------------------------------------------------------------------
 {
   const g = 'walk', imp = fs.readFileSync(path.join(ROOT, 'tools/story-import/import.js'), 'utf8');
-  check(g, "the importer walks with the Chapter 5 barrier and the acceptance-profile entries", /liveBarrier: \['chapter-05'\], barrierEntries: ch05Entries\(story\)/.test(imp));
+  // docs/114: Chapter 6 adds a second barrier and its own entries; Chapter 5's barrier and profiles are unchanged.
+  check(g, "the importer walks with the Chapter 5 barrier and the acceptance-profile entries (plus Chapter 6's, docs/114)", /liveBarrier: witness \? \['chapter-05', 'chapter-06'\] : \['chapter-05'\], barrierEntries: ch05Entries\(story\)\.concat\(ch06Entries\(story\)\)/.test(imp));
   const prof = J('tools/story-import/ch05-acceptance-profiles.json').profiles;
   check(g, 'each acceptance profile names a Chapter 4 exit route, so it lays over a genuine entry of that exit', prof.every((p) => Object.values(EXITS).includes(p.flags.ch4_exit_route)));
-  check(g, 'the build was validated by that walk (its stats are in the build)', build.stats && build.stats.chapters === 6 && build.stats.reachableStates > 100000 && build.stats.endingsReached === 36, build.stats);
+  check(g, 'the build was validated by that walk (its stats are in the build; 7 chapters and 47 endings since Chapter 6, docs/114)', build.stats && build.stats.chapters === 7 && build.stats.reachableStates > 100000 && build.stats.endingsReached === 47, build.stats);
 }
 
 // 9. Saves from game main -----------------------------------------------------------------------------------------

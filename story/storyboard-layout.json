@@ -7,11 +7,65 @@
       "timeline": {
         "note": "Viewer-only grouping for the storyboard timeline. Not read by the game or the story importer.",
         "incidents": [
-          {"id": "notice", "title": "Work complete & the drone's notice", "nodes": ["work_complete", "drone_intercepts", "drone_presents_notice", "signed_response", "disputed_response", "declined_response", "restroom_denied"]},
-          {"id": "leaving", "title": "Leaving work", "nodes": ["personal_effects_handoff", "street_expo"]},
-          {"id": "intake", "title": "Exposition property intake", "nodes": ["expo_container_check", "expo_property_counter", "expo_no_property", "expo_stored_all", "expo_choose_one", "expo_kept_one", "expo_donated"]},
-          {"id": "reception", "title": "Reception & the examiner badge", "nodes": ["expo_reception_handoff", "reception_opening", "reception_restroom_request", "reception_sign_report", "reception_corridor_attempt", "reception_notice_reply", "reception_badge_issued", "reception_dispute", "reception_practical", "reception_duties"]},
-          {"id": "hallway", "title": "Directions, key & hallway → Chapter 1", "nodes": ["reception_directions", "reception_key_discrepancy", "reception_hallway"]}
+          {
+            "id": "notice",
+            "title": "Work complete & the drone's notice",
+            "nodes": [
+              "work_complete",
+              "drone_intercepts",
+              "drone_presents_notice",
+              "signed_response",
+              "disputed_response",
+              "declined_response",
+              "restroom_denied"
+            ]
+          },
+          {
+            "id": "leaving",
+            "title": "Leaving work",
+            "nodes": [
+              "personal_effects_handoff",
+              "street_expo"
+            ]
+          },
+          {
+            "id": "intake",
+            "title": "Exposition property intake",
+            "nodes": [
+              "expo_container_check",
+              "expo_property_counter",
+              "expo_no_property",
+              "expo_stored_all",
+              "expo_choose_one",
+              "expo_kept_one",
+              "expo_donated"
+            ]
+          },
+          {
+            "id": "reception",
+            "title": "Reception & the examiner badge",
+            "nodes": [
+              "expo_reception_handoff",
+              "reception_opening",
+              "reception_restroom_request",
+              "reception_sign_report",
+              "reception_corridor_attempt",
+              "reception_notice_reply",
+              "reception_badge_issued",
+              "reception_dispute",
+              "reception_practical",
+              "reception_duties"
+            ]
+          },
+          {
+            "id": "hallway",
+            "title": "Directions, key & hallway → Chapter 1",
+            "nodes": [
+              "reception_directions",
+              "reception_key_discrepancy",
+              "reception_hallway"
+            ]
+          }
         ]
       }
     },
@@ -21,13 +75,84 @@
       "timeline": {
         "note": "Viewer-only grouping for the storyboard timeline. Not read by the game or the story importer.",
         "incidents": [
-          {"id": "arrival", "title": "Arrival · badge · House introduction", "nodes": ["house_arrival", "badge_registration", "welcome_home", "orientation_storage", "orientation_refusal"]},
-          {"id": "housekeeping", "title": "Housekeeping & storage", "nodes": ["storage_cabinet", "storage_reclaimed"]},
-          {"id": "comfort_dinner", "title": "Comfort, refreshments & dinner", "nodes": ["comfort_offer", "refreshments", "refused_both", "dinner_arrival", "dinner_clue", "foyer_attempt", "dinner_redirect", "plant_adoption"]},
-          {"id": "martin", "title": "Martin & the wardrobe passage", "nodes": ["martin_bedtime", "martin_bedroom", "wardrobe_passage"]},
-          {"id": "photographs", "title": "Family photographs & album", "nodes": ["portrait_intro", "portrait_print", "album_closeup", "portrait_before_album", "bathroom_arrival", "bathroom_fake_flush", "showroom_reset"]},
-          {"id": "chair", "title": "Rest Assured chair & service escape", "nodes": ["chair_warning", "chair_locked", "exit_chair_fatal", "service_breach", "service_records", "service_exit"]},
-          {"id": "exits", "title": "Surviving House exits → Chapter 2", "nodes": ["exit_named_plant", "exit_martin", "exit_service_clean", "exit_service_registered", "exit_showroom_reset"]}
+          {
+            "id": "arrival",
+            "title": "Arrival · badge · House introduction",
+            "nodes": [
+              "house_arrival",
+              "badge_registration",
+              "welcome_home",
+              "orientation_storage",
+              "orientation_refusal"
+            ]
+          },
+          {
+            "id": "housekeeping",
+            "title": "Housekeeping & storage",
+            "nodes": [
+              "storage_cabinet",
+              "storage_reclaimed"
+            ]
+          },
+          {
+            "id": "comfort_dinner",
+            "title": "Comfort, refreshments & dinner",
+            "nodes": [
+              "comfort_offer",
+              "refreshments",
+              "refused_both",
+              "dinner_arrival",
+              "dinner_clue",
+              "foyer_attempt",
+              "dinner_redirect",
+              "plant_adoption"
+            ]
+          },
+          {
+            "id": "martin",
+            "title": "Martin & the wardrobe passage",
+            "nodes": [
+              "martin_bedtime",
+              "martin_bedroom",
+              "wardrobe_passage"
+            ]
+          },
+          {
+            "id": "photographs",
+            "title": "Family photographs & album",
+            "nodes": [
+              "portrait_intro",
+              "portrait_print",
+              "album_closeup",
+              "portrait_before_album",
+              "bathroom_arrival",
+              "bathroom_fake_flush",
+              "showroom_reset"
+            ]
+          },
+          {
+            "id": "chair",
+            "title": "Rest Assured chair & service escape",
+            "nodes": [
+              "chair_warning",
+              "chair_locked",
+              "exit_chair_fatal",
+              "service_breach",
+              "service_records",
+              "service_exit"
+            ]
+          },
+          {
+            "id": "exits",
+            "title": "Surviving House exits → Chapter 2",
+            "nodes": [
+              "exit_named_plant",
+              "exit_martin",
+              "exit_service_clean",
+              "exit_service_registered",
+              "exit_showroom_reset"
+            ]
+          }
         ]
       }
     },
@@ -37,18 +162,177 @@
       "timeline": {
         "note": "Viewer-only grouping for the storyboard timeline. Not read by the game or the story importer.",
         "incidents": [
-          {"id": "bureau", "title": "Conveniences Bureau & groundskeeper", "nodes": ["bureau_arrival", "bureau_emergency", "gardener_arrival", "gardener_choices", "gardener_review", "gardener_review_result", "gardener_promotion", "formal_park_entry"]},
-          {"id": "sorting", "title": "Sorting & hopper outcomes", "nodes": ["gardener_jam_success", "gardener_jam_failure", "sorter_escape", "fatal_sorter", "hopper_escape", "fatal_hopper"]},
-          {"id": "tower", "title": "Environmental Control Tower", "nodes": ["park_junction", "tower_arrival", "tower_archive", "director_order", "cease_stairs", "director_passage", "tower_trace"]},
-          {"id": "spore", "title": "Spore Garden & damaged walkway", "nodes": ["spore_garden", "garden_crossed", "garden_infected", "walkway_crossing", "walkway_success", "walkway_failure", "garden_vented", "garden_after"]},
-          {"id": "forest", "title": "Moving Forest", "nodes": ["forest_arrival", "forest_clear", "forest_thorn", "forest_overhead", "forest_fall", "sensor_gallery"]},
-          {"id": "tram", "title": "Tour tram & reserve tram", "nodes": ["tour_start", "tour_rooted", "tour_roof_escape", "tour_roof_fall", "tour_brake_slide", "tour_rescue", "tram_siding", "tram_walk", "reserve_tram", "tram_power_success", "tram_power_failure", "robot_concourse_crash", "silent_tram_descent", "station_ticket"]},
-          {"id": "flower", "title": "Central flower, appeals & planting", "nodes": ["flower_arrival", "flower_requests", "appeal_docket", "appeal_house_success", "appeal_director_success", "appeal_examiner_success", "appeal_biology_success", "planting_active", "reclassification_success", "reclassification_stapler", "breakout_success", "breakout_failed", "waste_chute_escape", "fatal_transformation", "fatal_planting"]},
-          {"id": "translator", "title": "Translator sabotage & late tower", "nodes": ["translator_controls", "sabotage_cable_recoil", "sabotage_cable_alarm", "cable_alarm_survived", "fatal_roots", "sabotage_tape_stalled", "sabotage_staple_stalled", "sabotage_staple_alarm", "sabotage_clicker_stalled", "sabotage_rubber_stalled", "sabotage_window", "tower_late_entry", "tower_late_records", "tower_bypass_exit"]},
-          {"id": "courier_customs", "title": "Courier route & customs exit", "nodes": ["courier_assignment", "customs_checkpoint", "customs_seeds_destroyed", "customs_seed_rupture", "customs_dust_avoided", "customs_dust_infected", "customs_exit", "customs_kit_focus", "customs_kit_read_focus"]},
-          {"id": "public_exit", "title": "Public exit & antidote kit", "nodes": ["public_exit_staging", "public_kit_focus", "public_kit_read_focus"]},
-          {"id": "maintenance_exit", "title": "Irrigation & maintenance exit", "nodes": ["irrigation_hub", "maintenance_exit_staging", "maintenance_kit_focus", "maintenance_kit_read_focus"]},
-          {"id": "endings", "title": "Living endings → Chapter 3", "nodes": ["end_concourse_robot", "end_underground_station", "end_public", "end_maintenance", "end_customs"]}
+          {
+            "id": "bureau",
+            "title": "Conveniences Bureau & groundskeeper",
+            "nodes": [
+              "bureau_arrival",
+              "bureau_emergency",
+              "gardener_arrival",
+              "gardener_choices",
+              "gardener_review",
+              "gardener_review_result",
+              "gardener_promotion",
+              "formal_park_entry"
+            ]
+          },
+          {
+            "id": "sorting",
+            "title": "Sorting & hopper outcomes",
+            "nodes": [
+              "gardener_jam_success",
+              "gardener_jam_failure",
+              "sorter_escape",
+              "fatal_sorter",
+              "hopper_escape",
+              "fatal_hopper"
+            ]
+          },
+          {
+            "id": "tower",
+            "title": "Environmental Control Tower",
+            "nodes": [
+              "park_junction",
+              "tower_arrival",
+              "tower_archive",
+              "director_order",
+              "cease_stairs",
+              "director_passage",
+              "tower_trace"
+            ]
+          },
+          {
+            "id": "spore",
+            "title": "Spore Garden & damaged walkway",
+            "nodes": [
+              "spore_garden",
+              "garden_crossed",
+              "garden_infected",
+              "walkway_crossing",
+              "walkway_success",
+              "walkway_failure",
+              "garden_vented",
+              "garden_after"
+            ]
+          },
+          {
+            "id": "forest",
+            "title": "Moving Forest",
+            "nodes": [
+              "forest_arrival",
+              "forest_clear",
+              "forest_thorn",
+              "forest_overhead",
+              "forest_fall",
+              "sensor_gallery"
+            ]
+          },
+          {
+            "id": "tram",
+            "title": "Tour tram & reserve tram",
+            "nodes": [
+              "tour_start",
+              "tour_rooted",
+              "tour_roof_escape",
+              "tour_roof_fall",
+              "tour_brake_slide",
+              "tour_rescue",
+              "tram_siding",
+              "tram_walk",
+              "reserve_tram",
+              "tram_power_success",
+              "tram_power_failure",
+              "robot_concourse_crash",
+              "silent_tram_descent",
+              "station_ticket"
+            ]
+          },
+          {
+            "id": "flower",
+            "title": "Central flower, appeals & planting",
+            "nodes": [
+              "flower_arrival",
+              "flower_requests",
+              "appeal_docket",
+              "appeal_house_success",
+              "appeal_director_success",
+              "appeal_examiner_success",
+              "appeal_biology_success",
+              "planting_active",
+              "reclassification_success",
+              "reclassification_stapler",
+              "breakout_success",
+              "breakout_failed",
+              "waste_chute_escape",
+              "fatal_transformation",
+              "fatal_planting"
+            ]
+          },
+          {
+            "id": "translator",
+            "title": "Translator sabotage & late tower",
+            "nodes": [
+              "translator_controls",
+              "sabotage_cable_recoil",
+              "sabotage_cable_alarm",
+              "cable_alarm_survived",
+              "fatal_roots",
+              "sabotage_tape_stalled",
+              "sabotage_staple_stalled",
+              "sabotage_staple_alarm",
+              "sabotage_clicker_stalled",
+              "sabotage_rubber_stalled",
+              "sabotage_window",
+              "tower_late_entry",
+              "tower_late_records",
+              "tower_bypass_exit"
+            ]
+          },
+          {
+            "id": "courier_customs",
+            "title": "Courier route & customs exit",
+            "nodes": [
+              "courier_assignment",
+              "customs_checkpoint",
+              "customs_seeds_destroyed",
+              "customs_seed_rupture",
+              "customs_dust_avoided",
+              "customs_dust_infected",
+              "customs_exit",
+              "customs_kit_focus",
+              "customs_kit_read_focus"
+            ]
+          },
+          {
+            "id": "public_exit",
+            "title": "Public exit & antidote kit",
+            "nodes": [
+              "public_exit_staging",
+              "public_kit_focus",
+              "public_kit_read_focus"
+            ]
+          },
+          {
+            "id": "maintenance_exit",
+            "title": "Irrigation & maintenance exit",
+            "nodes": [
+              "irrigation_hub",
+              "maintenance_exit_staging",
+              "maintenance_kit_focus",
+              "maintenance_kit_read_focus"
+            ]
+          },
+          {
+            "id": "endings",
+            "title": "Living endings → Chapter 3",
+            "nodes": [
+              "end_concourse_robot",
+              "end_underground_station",
+              "end_public",
+              "end_maintenance",
+              "end_customs"
+            ]
+          }
         ]
       }
     },
@@ -61,27 +345,66 @@
           {
             "id": "arrival",
             "title": "Arrival · One Experience Per Person",
-            "nodes": ["pavilion_arrival", "real_restroom", "attendant_greeting", "attendant_refusal", "attendant_key_callback"]
+            "nodes": [
+              "pavilion_arrival",
+              "real_restroom",
+              "attendant_greeting",
+              "attendant_refusal",
+              "attendant_key_callback"
+            ]
           },
           {
             "id": "human",
             "title": "Human Verification · Live demonstrations",
-            "nodes": ["human_verification_arrival", "presenter_verification", "photo_verification", "photo_verification_reply", "authentic_urgency", "authentic_urgency_visitor", "authentic_urgency_reply", "human_locomotion", "locomotion_pass", "locomotion_fail", "unauthorized_presenter", "genuine_surprise", "presenter_help_end"]
+            "nodes": [
+              "human_verification_arrival",
+              "presenter_verification",
+              "photo_verification",
+              "photo_verification_reply",
+              "authentic_urgency",
+              "authentic_urgency_visitor",
+              "authentic_urgency_reply",
+              "human_locomotion",
+              "locomotion_pass",
+              "locomotion_fail",
+              "unauthorized_presenter",
+              "genuine_surprise",
+              "presenter_help_end"
+            ]
           },
           {
             "id": "record",
             "title": "The Original's Record · Endless receipt",
-            "nodes": ["record_print", "record_challenge", "record_choices", "stapler_printer_snarl", "record_scanner", "record_scanner_result", "paper_problem_end", "attendant_honest", "attendant_honest_end"]
+            "nodes": [
+              "record_print",
+              "record_challenge",
+              "record_choices",
+              "stapler_printer_snarl",
+              "record_scanner",
+              "record_scanner_result",
+              "paper_problem_end",
+              "attendant_honest",
+              "attendant_honest_end"
+            ]
           },
           {
             "id": "door",
             "title": "The Real Door · Courtesy and misdirection",
-            "nodes": ["door_wait", "door_choices", "door_dash_pass", "door_dash_fail", "door_courtesy", "door_reverse_end"]
+            "nodes": [
+              "door_wait",
+              "door_choices",
+              "door_dash_pass",
+              "door_dash_fail",
+              "door_courtesy",
+              "door_reverse_end"
+            ]
           },
           {
             "id": "departure",
             "title": "Shared backstage departure",
-            "nodes": ["backstage_exit"]
+            "nodes": [
+              "backstage_exit"
+            ]
           }
         ]
       }
@@ -329,25 +652,594 @@
       "timeline": {
         "note": "Viewer-only Chapter 5 timeline. Narrative assembled from approved records 01-69, with B31 post-impact card split; selected art previews staged B27/B30, production craft unverified and gameplay not integrated (notForGameplay).",
         "incidents": [
-          {"id": "arrival", "title": "Park edge · Secluded wired shrubs", "nodes": ["ch5_park_edge", "ch5_open_shrub_discovery", "ch5_open_squirrels", "ch5_open_fatal_well_grounded", "ch5_open_wire_follow"]},
-          {"id": "pavilion_hat", "title": "Pavilion · Paper-hat crossing", "nodes": ["ch5_pav_arrival", "ch5_pav_hat_gesture", "ch5_pav_hat_options", "ch5_pav_hat_paper", "ch5_pav_hat_fold", "ch5_pav_hat_success", "ch5_pav_hat_fail", "ch5_pav_hat_empty_hand", "ch5_pav_hat_retreat"]},
-          {"id": "pavilion_rep", "title": "Pavilion · Representative: route, escort, distraction, badge", "nodes": ["ch5_pav_rep_footprints", "ch5_pav_rep_hub", "ch5_pav_rep_refusal", "ch5_pav_rep_escort_demo", "ch5_pav_rep_timing_success", "ch5_pav_rep_timing_fail", "ch5_pav_rep_distraction", "ch5_pav_rep_badge"]},
-          {"id": "pavilion_cabinet", "title": "Pavilion · Control cabinet, demonstration, commotion, stapler", "nodes": ["ch5_pav_cabinet", "ch5_pav_cabinet_cleaning", "ch5_pav_cable_success", "ch5_pav_cable_fail", "ch5_pav_demo_mode", "ch5_pav_commotion_success", "ch5_pav_commotion_fail", "ch5_pav_stapler_jam"]},
-          {"id": "restroom", "title": "Original brick restroom · Automatic cleaning and sensor", "nodes": ["ch5_restroom_door", "ch5_rest_fatal_squeaky_clean", "ch5_rest_wait", "ch5_rest_catch_leaf", "ch5_rest_lens", "ch5_rest_cover_sensor", "ch5_rest_service_passage", "ch5_rest_rear_service", "ch5_rest_rear_hatch", "ch5_rest_cloth_return"]},
-          {"id": "keeper", "title": "Keeper · Pond, cloth, rear hatch, runoff directions", "nodes": ["ch5_keep_rear_meeting", "ch5_pond_keeper", "ch5_keep_conversation", "ch5_keep_return", "ch5_keep_hatch_answer", "ch5_keep_behind_stands", "ch5_keep_way_out", "ch5_keep_runoff_path"]},
-          {"id": "dog", "title": "Demonstration yard · Mechanical dog", "nodes": ["ch5_dog_yard", "ch5_yard_handler", "ch5_yard_lead", "ch5_yard_let_go", "ch5_yard_resist_pass", "ch5_yard_resist_fail", "ch5_yard_sit", "ch5_yard_ball_charge", "ch5_yard_ball_entry", "ch5_yard_dog_request", "ch5_yard_decline"]},
-          {"id": "protector", "title": "Behind the stands · Public Protector", "nodes": ["ch5_protector_intro", "ch5_robot_pickup", "ch5_robot_carry", "ch5_robot_put_down", "ch5_robot_escape", "ch5_robot_read_only"]},
-          {"id": "map", "title": "Park map", "nodes": ["ch5_park_map"]},
-          {"id": "lake", "title": "Lake · One unattended security boat", "nodes": ["ch5_lake_landing", "ch5_lake_boat_board", "ch5_lake_boat_countermeasures", "ch5_lake_steer_success", "ch5_lake_cloth_crossing", "ch5_lake_cloth_dock", "ch5_lake_swim_success", "ch5_lake_fatal_clear_the_deck", "ch5_lake_fatal_bycatch"]},
-          {"id": "boathouse", "title": "Boathouse · Automated storage and over-water cubicle", "nodes": ["ch5_boathouse_entry", "ch5_boathouse_storage_active", "ch5_boathouse_aisle_success", "ch5_boathouse_strip_success", "ch5_boathouse_fatal_under_cover", "ch5_boathouse_cabinet", "ch5_boathouse_cabinet_boathook", "ch5_boathouse_manual_crossing", "ch5_boathouse_aisle_fail", "ch5_boathouse_cage", "ch5_boathouse_cage_released", "ch5_boathouse_seal_engaged", "ch5_boathouse_dispatch", "ch5_boathouse_dispatch_walk", "ch5_boathouse_far_landing", "ch5_boathouse_toilet_collapse", "ch5_boathouse_collapse_aftermath", "ch5_boathouse_rear_walk"]},
-          {"id": "long_way", "title": "Long way · Incinerator bin and internal gate", "nodes": ["ch5_long_way", "ch5_bin_recess", "ch5_bin_fatal_nothing_to_hide", "ch5_bin_inspect", "ch5_bin_spoon", "ch5_bin_show", "ch5_bin_feed", "ch5_bin_copy", "ch5_gate_approach", "ch5_gate_post", "ch5_gate_cover", "ch5_gate_bypass", "ch5_gate_timed", "ch5_gate_climbed", "ch5_gate_fatal_closed_to_the_public"]},
-          {"id": "station", "title": "Optional property-return station", "nodes": ["ch5_property_station", "ch5_station_intact", "ch5_station_broken", "ch5_station_onward"]},
-          {"id": "fence", "title": "Later park · Rising fence and fence-side building", "nodes": ["later_park_arrival", "fence_arrival", "fence_run", "fence_release", "fence_squeeze_success", "fence_band", "fence_drainage", "fence_climb_success", "fence_building_approach", "fence_building_service_room", "fence_building_staff_reader", "fence_building_cable", "fence_building_trapped_occupant", "rescue_brace", "rescue_retract", "other_toilet_directions", "fatal_perimeter_complete"]},
-          {"id": "foam", "title": "Later park · Foam lawn, control hut, rear foam toilet", "nodes": ["foam_arrival", "foam_valve", "foam_stand", "foam_climb_success", "control_hut", "shutdown_help", "shutdown_director", "shutdown_staff", "foam_rear_restroom", "fatal_please_remain_dispersed"]},
-          {"id": "depot", "title": "Service depot · Cartridge, service gate, dispatch gate", "nodes": ["depot_early", "depot_late", "depot_offer", "take_cartridge", "depot_departure", "service_gate_exit", "dispatch_question", "dispatch_yard", "dispatch_gate_exit"]},
-          {"id": "walkway", "title": "Security grounds · Anti-loitering walkway and intrusion display", "nodes": ["ch5_walkway_arrival", "ch5_grounds_walkway_belt", "ch5_grounds_sprint_success", "ch5_grounds_boathook_stop", "ch5_grounds_removal_chute", "ch5_grounds_observation", "ch5_grounds_lane_reset", "ch5_grounds_lane_cleared", "ch5_grounds_fatal_padded", "ch5_grounds_underside", "ch5_grounds_hatch_release", "ch5_grounds_service_gap"]},
-          {"id": "cordon", "title": "Security grounds · Marker-cart cordon and incident reception", "nodes": ["ch5_grounds_cordon_arrival", "ch5_grounds_cordon_marker", "ch5_grounds_statue", "ch5_grounds_tip_success", "ch5_grounds_tip_stumble", "ch5_grounds_cordon_walk", "ch5_grounds_gravel_path", "ch5_grounds_incident_reception"]},
-          {"id": "departures", "title": "Security grounds · Quiet garden, towpath, evacuation apron, service walk", "nodes": ["ch5_grounds_quiet_garden", "ch5_grounds_garden_cross", "ch5_grounds_garden_redirect", "ch5_grounds_hedge_path", "ch5_grounds_boundary_stair", "ch5_grounds_towpath_exit", "ch5_grounds_evacuation_apron", "ch5_grounds_spring_adjuster", "ch5_grounds_launch_landing", "ch5_grounds_fatal_off_target", "ch5_grounds_maintenance_path", "ch5_grounds_landing_gate", "ch5_grounds_service_road"]}
+          {
+            "id": "arrival",
+            "title": "Park edge · Secluded wired shrubs",
+            "nodes": [
+              "ch5_park_edge",
+              "ch5_open_shrub_discovery",
+              "ch5_open_squirrels",
+              "ch5_open_fatal_well_grounded",
+              "ch5_open_wire_follow"
+            ]
+          },
+          {
+            "id": "pavilion_hat",
+            "title": "Pavilion · Paper-hat crossing",
+            "nodes": [
+              "ch5_pav_arrival",
+              "ch5_pav_hat_gesture",
+              "ch5_pav_hat_options",
+              "ch5_pav_hat_paper",
+              "ch5_pav_hat_fold",
+              "ch5_pav_hat_success",
+              "ch5_pav_hat_fail",
+              "ch5_pav_hat_empty_hand",
+              "ch5_pav_hat_retreat"
+            ]
+          },
+          {
+            "id": "pavilion_rep",
+            "title": "Pavilion · Representative: route, escort, distraction, badge",
+            "nodes": [
+              "ch5_pav_rep_footprints",
+              "ch5_pav_rep_hub",
+              "ch5_pav_rep_refusal",
+              "ch5_pav_rep_escort_demo",
+              "ch5_pav_rep_timing_success",
+              "ch5_pav_rep_timing_fail",
+              "ch5_pav_rep_distraction",
+              "ch5_pav_rep_badge"
+            ]
+          },
+          {
+            "id": "pavilion_cabinet",
+            "title": "Pavilion · Control cabinet, demonstration, commotion, stapler",
+            "nodes": [
+              "ch5_pav_cabinet",
+              "ch5_pav_cabinet_cleaning",
+              "ch5_pav_cable_success",
+              "ch5_pav_cable_fail",
+              "ch5_pav_demo_mode",
+              "ch5_pav_commotion_success",
+              "ch5_pav_commotion_fail",
+              "ch5_pav_stapler_jam"
+            ]
+          },
+          {
+            "id": "restroom",
+            "title": "Original brick restroom · Automatic cleaning and sensor",
+            "nodes": [
+              "ch5_restroom_door",
+              "ch5_rest_fatal_squeaky_clean",
+              "ch5_rest_wait",
+              "ch5_rest_catch_leaf",
+              "ch5_rest_lens",
+              "ch5_rest_cover_sensor",
+              "ch5_rest_service_passage",
+              "ch5_rest_rear_service",
+              "ch5_rest_rear_hatch",
+              "ch5_rest_cloth_return"
+            ]
+          },
+          {
+            "id": "keeper",
+            "title": "Keeper · Pond, cloth, rear hatch, runoff directions",
+            "nodes": [
+              "ch5_keep_rear_meeting",
+              "ch5_pond_keeper",
+              "ch5_keep_conversation",
+              "ch5_keep_return",
+              "ch5_keep_hatch_answer",
+              "ch5_keep_behind_stands",
+              "ch5_keep_way_out",
+              "ch5_keep_runoff_path"
+            ]
+          },
+          {
+            "id": "dog",
+            "title": "Demonstration yard · Mechanical dog",
+            "nodes": [
+              "ch5_dog_yard",
+              "ch5_yard_handler",
+              "ch5_yard_lead",
+              "ch5_yard_let_go",
+              "ch5_yard_resist_pass",
+              "ch5_yard_resist_fail",
+              "ch5_yard_sit",
+              "ch5_yard_ball_charge",
+              "ch5_yard_ball_entry",
+              "ch5_yard_dog_request",
+              "ch5_yard_decline"
+            ]
+          },
+          {
+            "id": "protector",
+            "title": "Behind the stands · Public Protector",
+            "nodes": [
+              "ch5_protector_intro",
+              "ch5_robot_pickup",
+              "ch5_robot_carry",
+              "ch5_robot_put_down",
+              "ch5_robot_escape",
+              "ch5_robot_read_only"
+            ]
+          },
+          {
+            "id": "map",
+            "title": "Park map",
+            "nodes": [
+              "ch5_park_map"
+            ]
+          },
+          {
+            "id": "lake",
+            "title": "Lake · One unattended security boat",
+            "nodes": [
+              "ch5_lake_landing",
+              "ch5_lake_boat_board",
+              "ch5_lake_boat_countermeasures",
+              "ch5_lake_steer_success",
+              "ch5_lake_cloth_crossing",
+              "ch5_lake_cloth_dock",
+              "ch5_lake_swim_success",
+              "ch5_lake_fatal_clear_the_deck",
+              "ch5_lake_fatal_bycatch"
+            ]
+          },
+          {
+            "id": "boathouse",
+            "title": "Boathouse · Automated storage and over-water cubicle",
+            "nodes": [
+              "ch5_boathouse_entry",
+              "ch5_boathouse_storage_active",
+              "ch5_boathouse_aisle_success",
+              "ch5_boathouse_strip_success",
+              "ch5_boathouse_fatal_under_cover",
+              "ch5_boathouse_cabinet",
+              "ch5_boathouse_cabinet_boathook",
+              "ch5_boathouse_manual_crossing",
+              "ch5_boathouse_aisle_fail",
+              "ch5_boathouse_cage",
+              "ch5_boathouse_cage_released",
+              "ch5_boathouse_seal_engaged",
+              "ch5_boathouse_dispatch",
+              "ch5_boathouse_dispatch_walk",
+              "ch5_boathouse_far_landing",
+              "ch5_boathouse_toilet_collapse",
+              "ch5_boathouse_collapse_aftermath",
+              "ch5_boathouse_rear_walk"
+            ]
+          },
+          {
+            "id": "long_way",
+            "title": "Long way · Incinerator bin and internal gate",
+            "nodes": [
+              "ch5_long_way",
+              "ch5_bin_recess",
+              "ch5_bin_fatal_nothing_to_hide",
+              "ch5_bin_inspect",
+              "ch5_bin_spoon",
+              "ch5_bin_show",
+              "ch5_bin_feed",
+              "ch5_bin_copy",
+              "ch5_gate_approach",
+              "ch5_gate_post",
+              "ch5_gate_cover",
+              "ch5_gate_bypass",
+              "ch5_gate_timed",
+              "ch5_gate_climbed",
+              "ch5_gate_fatal_closed_to_the_public"
+            ]
+          },
+          {
+            "id": "station",
+            "title": "Optional property-return station",
+            "nodes": [
+              "ch5_property_station",
+              "ch5_station_intact",
+              "ch5_station_broken",
+              "ch5_station_onward"
+            ]
+          },
+          {
+            "id": "fence",
+            "title": "Later park · Rising fence and fence-side building",
+            "nodes": [
+              "later_park_arrival",
+              "fence_arrival",
+              "fence_run",
+              "fence_release",
+              "fence_squeeze_success",
+              "fence_band",
+              "fence_drainage",
+              "fence_climb_success",
+              "fence_building_approach",
+              "fence_building_service_room",
+              "fence_building_staff_reader",
+              "fence_building_cable",
+              "fence_building_trapped_occupant",
+              "rescue_brace",
+              "rescue_retract",
+              "other_toilet_directions",
+              "fatal_perimeter_complete"
+            ]
+          },
+          {
+            "id": "foam",
+            "title": "Later park · Foam lawn, control hut, rear foam toilet",
+            "nodes": [
+              "foam_arrival",
+              "foam_valve",
+              "foam_stand",
+              "foam_climb_success",
+              "control_hut",
+              "shutdown_help",
+              "shutdown_director",
+              "shutdown_staff",
+              "foam_rear_restroom",
+              "fatal_please_remain_dispersed"
+            ]
+          },
+          {
+            "id": "depot",
+            "title": "Service depot · Cartridge, service gate, dispatch gate",
+            "nodes": [
+              "depot_early",
+              "depot_late",
+              "depot_offer",
+              "take_cartridge",
+              "depot_departure",
+              "service_gate_exit",
+              "dispatch_question",
+              "dispatch_yard",
+              "dispatch_gate_exit"
+            ]
+          },
+          {
+            "id": "walkway",
+            "title": "Security grounds · Anti-loitering walkway and intrusion display",
+            "nodes": [
+              "ch5_walkway_arrival",
+              "ch5_grounds_walkway_belt",
+              "ch5_grounds_sprint_success",
+              "ch5_grounds_boathook_stop",
+              "ch5_grounds_removal_chute",
+              "ch5_grounds_observation",
+              "ch5_grounds_lane_reset",
+              "ch5_grounds_lane_cleared",
+              "ch5_grounds_fatal_padded",
+              "ch5_grounds_underside",
+              "ch5_grounds_hatch_release",
+              "ch5_grounds_service_gap"
+            ]
+          },
+          {
+            "id": "cordon",
+            "title": "Security grounds · Marker-cart cordon and incident reception",
+            "nodes": [
+              "ch5_grounds_cordon_arrival",
+              "ch5_grounds_cordon_marker",
+              "ch5_grounds_statue",
+              "ch5_grounds_tip_success",
+              "ch5_grounds_tip_stumble",
+              "ch5_grounds_cordon_walk",
+              "ch5_grounds_gravel_path",
+              "ch5_grounds_incident_reception"
+            ]
+          },
+          {
+            "id": "departures",
+            "title": "Security grounds · Quiet garden, towpath, evacuation apron, service walk",
+            "nodes": [
+              "ch5_grounds_quiet_garden",
+              "ch5_grounds_garden_cross",
+              "ch5_grounds_garden_redirect",
+              "ch5_grounds_hedge_path",
+              "ch5_grounds_boundary_stair",
+              "ch5_grounds_towpath_exit",
+              "ch5_grounds_evacuation_apron",
+              "ch5_grounds_spring_adjuster",
+              "ch5_grounds_launch_landing",
+              "ch5_grounds_fatal_off_target",
+              "ch5_grounds_maintenance_path",
+              "ch5_grounds_landing_gate",
+              "ch5_grounds_service_road"
+            ]
+          }
+        ]
+      }
+    },
+    "chapter-06": {
+      "positions": {},
+      "layoutRevision": 1,
+      "timeline": {
+        "note": "Partial Chapter 6 narrative review. Unwritten branches are explicitly marked.",
+        "incidents": [
+          {
+            "id": "arrival",
+            "title": "Arrival and exterior",
+            "nodes": [
+              "ch6_arrival",
+              "ch6_exterior"
+            ]
+          },
+          {
+            "id": "tray",
+            "title": "Automatic tray service",
+            "nodes": [
+              "ch6_tray",
+              "ch6_tray_choice",
+              "ch6_tray_accepted",
+              "ch6_tray_follow",
+              "ch6_tray_returned",
+              "ch6_tray_intercept",
+              "ch6_tray_race",
+              "ch6_tray_race_win",
+              "ch6_tray_race_fail",
+              "ch6_tray_race_supervisor"
+            ]
+          },
+          {
+            "id": "supervisor",
+            "title": "Catering supervisor",
+            "nodes": [
+              "ch6_supervisor",
+              "ch6_supervisor_accepted",
+              "ch6_supervisor_returned",
+              "ch6_supervisor_decline",
+              "ch6_supervisor_soup",
+              "ch6_supervisor_handback",
+              "ch6_supervisor_directions",
+              "ch6_supervisor_final"
+            ]
+          },
+          {
+            "id": "restroom",
+            "title": "Public restroom · mandatory handwashing",
+            "nodes": [
+              "ch6_wc_passage",
+              "ch6_wc_boundary",
+              "ch6_wc_explain",
+              "ch6_wc_when",
+              "ch6_wc_compromise",
+              "ch6_wc_rule",
+              "ch6_wc_wash_elsewhere",
+              "ch6_wc_wash_first",
+              "ch6_wc_promise",
+              "ch6_wc_yes",
+              "ch6_wc_look",
+              "ch6_wc_other",
+              "ch6_wc_revisit",
+              "ch6_wc_cloth",
+              "ch6_wc_badge",
+              "ch6_wc_key"
+            ]
+          },
+          {
+            "id": "dish_return_lead",
+            "title": "Dish return · unwanted lunch resolution",
+            "nodes": [
+              "ch6_wc_follow_waiter",
+              "ch6_wc_divert",
+              "ch6_wc_return_tray"
+            ]
+          },
+          {
+            "id": "next_routes",
+            "title": "Dining and exhibition leads",
+            "nodes": [
+              "ch6_wc_to_exhibit",
+              "ch6_wc_departure"
+            ]
+          },
+          {
+            "id": "refill_restaurant",
+            "title": "All you can eat · the diner",
+            "nodes": [
+              "ch6_refill_boundary",
+              "ch6_refill_diner",
+              "ch6_refill_breakfast",
+              "ch6_refill_mother",
+              "ch6_refill_bathroom",
+              "ch6_refill_permission",
+              "ch6_refill_table",
+              "ch6_refill_lift",
+              "ch6_refill_clear",
+              "ch6_refill_stapler",
+              "ch6_refill_solved",
+              "ch6_refill_passage",
+              "ch6_potato_win",
+              "ch6_potato_fail",
+              "ch6_potato_spoon_win",
+              "ch6_potato_spoon_fail"
+            ]
+          },
+          {
+            "id": "beverage",
+            "title": "Complimentary refreshments · beverage promenade",
+            "nodes": [
+              "ch6_beverage_boundary",
+              "ch6_beverage_rep",
+              "ch6_beverage_refuse",
+              "ch6_beverage_directions",
+              "ch6_beverage_sample",
+              "ch6_beverage_return_sample",
+              "ch6_beverage_counter_sample",
+              "ch6_beverage_sip",
+              "ch6_beverage_machine",
+              "ch6_beverage_family",
+              "ch6_beverage_demo",
+              "ch6_beverage_demo_answer",
+              "ch6_beverage_redirect",
+              "ch6_beverage_sign",
+              "ch6_beverage_return",
+              "ch6_beverage_plant",
+              "ch6_beverage_institutional",
+              "ch6_beverage_institutional_cup",
+              "ch6_beverage_institutional_safe",
+              "ch6_beverage_institutional_win",
+              "ch6_beverage_institutional_fatal"
+            ]
+          },
+          {
+            "id": "food_expo",
+            "title": "Food of Tomorrow · nutritional analyser and six-second dinner",
+            "nodes": [
+              "ch6_food_expo_boundary",
+              "ch6_food_analyser",
+              "ch6_food_analyser_sample",
+              "ch6_food_analyser_ball",
+              "ch6_food_analyser_bits",
+              "ch6_food_dinner",
+              "ch6_food_presenter",
+              "ch6_food_vegetation",
+              "ch6_food_seeds",
+              "ch6_food_dinner_focus",
+              "ch6_food_dinner_watch",
+              "ch6_food_dinner_challenge",
+              "ch6_food_dinner_commit",
+              "ch6_food_dinner_win",
+              "ch6_food_dinner_foam",
+              "ch6_food_dinner_fatal",
+              "ch6_food_digestive_display"
+            ]
+          },
+          {
+            "id": "digestive_demo",
+            "title": "Complete digestive cycle · cutaway toilet",
+            "nodes": [
+              "ch6_demo_boundary",
+              "ch6_digestive_presenter",
+              "ch6_digestive_toilet",
+              "ch6_digestive_watch",
+              "ch6_digestive_directions",
+              "ch6_digestive_toilet_attempt",
+              "ch6_digestive_toilet_fatal"
+            ]
+          },
+          {
+            "id": "cooking_demo",
+            "title": "Public automatic cookery · giant pudding",
+            "nodes": [
+              "ch6_cooking_demo",
+              "ch6_pudding_focus",
+              "ch6_pudding_rescue",
+              "ch6_pudding_success",
+              "ch6_pudding_boathook",
+              "ch6_pudding_safe",
+              "ch6_pudding_fatal"
+            ]
+          },
+          {
+            "id": "backstage",
+            "title": "Backstage passage · dish return and banquet connections",
+            "nodes": [
+              "ch6_backstage_passage",
+              "ch6_backstage_staff_pass",
+              "ch6_backstage_examiner"
+            ]
+          },
+          {
+            "id": "delivery",
+            "title": "Delivery entrance · crockery intake",
+            "nodes": [
+              "ch6_delivery_boundary",
+              "ch6_delivery_intake",
+              "ch6_delivery_staff"
+            ]
+          },
+          {
+            "id": "scullery",
+            "title": "Industrial scullery · tray shortcut and water pressure",
+            "nodes": [
+              "ch6_dish_return_boundary",
+              "ch6_scullery_washer",
+              "ch6_scullery_tray",
+              "ch6_scullery_tray_success",
+              "ch6_scullery_tray_fatal",
+              "ch6_scullery_walkway",
+              "ch6_pressure_cabinet",
+              "ch6_pressure_handle_step",
+              "ch6_pressure_handle_hook",
+              "ch6_pressure_leave",
+              "ch6_pressure_restore"
+            ]
+          },
+          {
+            "id": "restroom_restored",
+            "title": "Handwasher restored · auxiliary dishwashing",
+            "nodes": [
+              "ch6_wc_repaired",
+              "ch6_wc_aux_argument"
+            ]
+          },
+          {
+            "id": "banquet",
+            "title": "Banquet hall · empty places and automatic table service",
+            "nodes": [
+              "ch6_banquet_boundary",
+              "ch6_banquet_reception",
+              "ch6_banquet_one",
+              "ch6_banquet_two",
+              "ch6_banquet_four",
+              "ch6_banquet_photo",
+              "ch6_banquet_ring",
+              "ch6_banquet_table",
+              "ch6_banquet_cloth_setup",
+              "ch6_banquet_cloth_success",
+              "ch6_banquet_cloth_failure",
+              "ch6_banquet_cross_setup",
+              "ch6_banquet_cross_success",
+              "ch6_banquet_cross_fatal",
+              "ch6_banquet_perimeter"
+            ]
+          },
+          {
+            "id": "distribution",
+            "title": "Take away · delivery labelling and packaging",
+            "nodes": [
+              "ch6_dispatch_boundary",
+              "ch6_dispatch_machine",
+              "ch6_dispatch_address",
+              "ch6_dispatch_label_release",
+              "ch6_dispatch_label_spoon",
+              "ch6_dispatch_label",
+              "ch6_dispatch_self_label",
+              "ch6_dispatch_self_commit",
+              "ch6_dispatch_self_retreat",
+              "ch6_dispatch_self_success",
+              "ch6_dispatch_self_cloth",
+              "ch6_dispatch_self_fatal",
+              "ch6_dispatch_packaging",
+              "ch6_dispatch_unwrapped",
+              "ch6_dispatch_unwrapped_success",
+              "ch6_dispatch_unwrapped_failure",
+              "ch6_dispatch_unwrapped_hook"
+            ]
+          },
+          {
+            "id": "loading_yard",
+            "title": "Distribution yard · pedestrian and personnel gates",
+            "nodes": [
+              "ch6_dispatch_loading",
+              "ch6_dispatch_staff"
+            ]
+          },
+          {
+            "id": "departures",
+            "title": "Four nonfatal departures",
+            "nodes": [
+              "ch6_public_exit_boundary",
+              "ch6_exit_public_walkway",
+              "ch6_exhibition_exit_approach",
+              "ch6_exit_exhibition_side",
+              "ch6_service_exit_boundary",
+              "ch6_exit_staff_passage",
+              "ch6_dispatch_exit_boundary",
+              "ch6_exit_dispatch_road"
+            ]
+          }
         ]
       }
     }

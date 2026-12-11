@@ -867,14 +867,21 @@
     });
     return out;
   }
+  // A SHOW or USE explicitly authored as an action with no line: nothing is echoed; its destination narrates the act
+  // (Chapter 5 SHOW, docs/109; Chapter 6 USE and non-dialogue SHOW, docs/114, owner ruling 2026-12-09).
+  function silentGesture(verb, e) {
+    return !!e && e.kind === 'action' && e.say === undefined;
+  }
   function entryKind(verb, e) {
     return e.kind || (verb === 'show' ? 'spoken' : 'action');
   }
   function openEntry(story, state, item, verb) {
     var n = here(story, state);
     if (state.inventory.indexOf(item) === -1) return null;
-    if (verb === 'show' && n.mode !== 'dialogue') return null; // nobody to show it to
     var e = n[verb] && n[verb][item];
+    // Outside a conversation there is nobody to show it to (docs/72), unless the SHOW is authored as a silent action
+    // gesture to someone or something present (Chapter 6, docs/114; owner ruling 2026-12-09).
+    if (verb === 'show' && n.mode !== 'dialogue' && !silentGesture(verb, e)) return null;
     if (!e || !holds(e.if, state)) return null;
     if (e.once && entryTaken(state, at(state), item, verb)) return null;
     if (e.check && state.checks[e.check.id]) return null;
@@ -1973,7 +1980,10 @@
             }
           }
         } else {
-          ['speaker', 'pose', 'backdrop', 'show'].forEach(function (k) { if (has(n, k)) err(w, k + ' is for dialogue nodes only'); });
+          ['speaker', 'pose', 'backdrop'].forEach(function (k) { if (has(n, k)) err(w, k + ' is for dialogue nodes only'); });
+          // Chapter 6 (docs/114, owner ruling 2026-12-09): a narrative or Focus A node may offer SHOW only as a silent action gesture.
+          if (has(n, 'show') && !(obj(n.show) && Object.keys(n.show).every(function (it) { return silentGesture('show', n.show[it]); })))
+            err(w, 'show is for dialogue nodes only (outside one, only a silent action gesture: kind action, no say)');
           if (has(n, 'contextAction') && n.contextAction !== null) err(w, 'the context action is dialogue-only until the thought contract');
         }
         if (n.mode === 'focus') {
@@ -2076,7 +2086,7 @@
               // Chapter 5 (docs/109): a SHOW explicitly authored as an action (a silent gesture; a SHOW is spoken by default)
               // may author no say. Nothing is echoed; its destination narrates the act itself (SHOW expo_examiner_badge ->
               // ch5_pav_rep_badge: "You show the badge."). Every other dialogue entry still needs its line.
-              if (e.say === undefined) { if (!(verb === 'show' && e.kind === 'action')) err(x, 'needs say: the line echoed in the dialogue box'); }
+              if (e.say === undefined) { if (!silentGesture(verb, e)) err(x, 'needs say: the line echoed in the dialogue box'); }
               else textField(x + ' say', e.say);
             } else if (e.say !== undefined) {
               // game issue #27 (docs/140): an action's say on a Focus A node is echoed on the Focus A surface.
@@ -2375,6 +2385,9 @@
       });
       var live = {};
       var succOf = {};
+      // opts.witnessChapters (Chapter 6, docs/114): what each node reads itself (its text, cards, entries and art states,
+      // plus what the story reads everywhere), before the backward propagation below.
+      var localRead = {};
       chapterIds.forEach(function (chId) {
         Object.keys(story.chapters[chId].nodes).forEach(function (id) {
           var w = chId + ':' + id;
@@ -2386,6 +2399,7 @@
           scanWrites(story.chapters[chId].nodes[id], acc);
           scanReads(artReads[sceneOf(story, chId, id)] || [], acc, chId, null);
           (artAt2[w] || []).forEach(function (c) { scanReads(c, acc, chId, null); });
+          localRead[w] = { flags: Object.assign({}, acc.flags), checks: Object.assign({}, acc.checks) };
           live[w] = acc;
         });
       });
@@ -2444,6 +2458,28 @@
         return [k, s.items[k].filter(function (m) { return (!routeMark || routeMark[k + ':' + m]) && (!L || L.marks[k + ':' + m] || (L.gate[k + ':' + m] && (s.inventory.indexOf(k) !== -1 || L.witems[k]))); }).sort()];
       }).filter(function (e) { return !routeMark || e[1].length; });
     }
+    // opts.witnessChapters (Chapter 6, docs/114; owner ruling 2026-12-09). A witness chapter is too large to walk exactly
+    // (its independent, revisitable hub sections multiply). Its states are merged on a coarse key instead: the node, the
+    // opener, the held items and marks something ahead reads, the once-cards spent here, and only the flags and checks this
+    // node itself reads (plus, in later rounds, those the still-unwitnessed goals read: witnessExtra). Every state visited is
+    // a genuine state reached by real steps, so every observation is real; a merge can only hide one, and an unwitnessed
+    // goal is still an error (never a false pass). What exhaustiveness proved there (no dead end, can always finish) is
+    // proved statically instead (witnessProofs), and the walk reports what it does not prove.
+    var witnessCh = {};
+    (o.witnessChapters || []).forEach(function (c) { witnessCh[c] = true; });
+    var witnessExtra = { flags: {}, checks: {} };
+    var witnessRound = 0;
+    var witnessIds = {};
+    function witnessKey(s) {
+      var L = liveOf(s), w = at(s), loc = localRead[w] || { flags: {}, checks: {} };
+      var flags = {};
+      Object.keys(loc.flags).concat(Object.keys(witnessExtra.flags)).sort().forEach(function (f) { if (Object.prototype.hasOwnProperty.call(s.flags, f)) flags[f] = s.flags[f]; });
+      var spent = s.taken.filter(function (t) { return t.at === w; }).map(function (t) { return t.at + ':' + (t.c || t.item + ':' + t.verb); })
+        .filter(function (k) { return onceKeys[k]; }).sort();
+      return JSON.stringify(['witness', witnessRound, s.chapter, s.node, s.returnTo, flags, s.inventory.filter(function (id) { return L.items[id]; }).sort(), keyMarks(s, L), spent,
+        Object.keys(s.checks).filter(function (k) { return loc.checks[k] || witnessExtra.checks[k]; }).sort().map(function (k) { return [k, s.checks[k].ok]; })]);
+    }
+    function keyFor(s) { return witnessCh[s.chapter] ? witnessKey(s) : key(s); }
     function key(s) {
       if (liveOf) {
         var L = liveOf(s);
@@ -2515,13 +2551,14 @@
       // representative that does not hold an item nothing ahead reads; the item was still held here).
       s.inventory.forEach(function (id) { seen['item ' + id + ' description[' + variantIndex2(items[id].description, s) + ']'] = true; });
       (story.files || []).forEach(function (f, i) { if (holds(f.if, s)) seen['files[' + i + ']'] = true; });
-      var k = key(s);
+      var k = keyFor(s);
       if (split && walked[s.chapter]) throw REENTERED; // not a sequence: the single walk is used instead (below)
       var map = mapFor(s.chapter);
       var toId = map[k];
       if (toId === undefined) {
         toId = stateCount++;
         map[k] = toId;
+        if (witnessCh[s.chapter]) witnessIds[toId] = true;
         queueFor(s.chapter).list.push({ id: toId, state: s });
         if (wantKeys && wantKeys[toId]) keyOfId[toId] = k;
       }
@@ -2531,6 +2568,7 @@
     // in story order that has states waiting, freeing each completed chapter's key map.
     var current = null;
     var currentMap = mapName(first.chapter);
+    var witnessEntries = {}; // witness chapter -> its entry states (genuine carried-in states and barrier entries)
     function nextState() {
       for (;;) {
         var q = queues[currentMap];
@@ -2547,6 +2585,7 @@
         if (!nextCh) return null;
         currentMap = nextCh;
         if (o.barrierEntries) barrierEntries(nextCh);
+        if (witnessCh[nextCh]) witnessEntries[nextCh] = queues[nextCh].list.slice(queues[nextCh].index).map(function (x) { return copyJson(x.state); });
         if (o.progress) o.progress({ chapterStart: nextCh, entries: queues[nextCh].list.length - queues[nextCh].index, states: stateCount, sample: queues[nextCh].list.slice(queues[nextCh].index).map(function (x) { return x.state; }), key: key }); // QA only
       }
     }
@@ -2565,8 +2604,8 @@
         t.items = {};
         Object.keys(e.items || {}).forEach(function (id) { t.items[id] = e.items[id].slice(); });
         t.inventory.forEach(function (id) { seen['item ' + id + ' description[' + variantIndex2(items[id].description, t) + ']'] = true; });
-        var k = key(t), map = mapFor(ch);
-        if (map[k] === undefined) { map[k] = stateCount++; q.list.push({ id: map[k], state: t }); if (wantKeys && wantKeys[map[k]]) keyOfId[map[k]] = k; }
+        var k = keyFor(t), map = mapFor(ch);
+        if (map[k] === undefined) { map[k] = stateCount++; if (witnessCh[ch]) witnessIds[map[k]] = true; q.list.push({ id: map[k], state: t }); if (wantKeys && wantKeys[map[k]]) keyOfId[map[k]] = k; }
       });
     }
     function walkStep(s, input) {
@@ -2586,6 +2625,184 @@
       if (e !== REENTERED) throw e;
       // A chapter is entered again after its walk: the chapters are not a sequence, so the exact single walk runs.
       return validateStory(story, charset, Object.assign({}, o, { chapterSplit: false, _wantKeys: null }));
+    }
+    var witnessStats = null;
+    if (Object.keys(witnessCh).length) {
+      witnessStats = { chapters: Object.keys(witnessCh), rounds: [], playthroughs: 0, playthroughSteps: 0, proofs: [] };
+      if (!o.liveKeys || !split) errors.push('witnessChapters needs liveKeys and chapterSplit');
+      var roundStates = function () { return stateCount; };
+      var before = roundStates();
+      witnessStats.rounds.push({ round: 0, extraFlags: 0, extraChecks: 0, states: Object.keys(witnessIds).length });
+      // Seeded playthroughs (owner ruling 2026-12-09): from every entry, real random playthroughs (choices and both check
+      // outcomes chosen by a fixed-seed generator). Each state they pass through is a further genuine root of round 1.
+      var extraRoots = {};
+      Object.keys(witnessCh).forEach(function (ch) {
+        extraRoots[ch] = [];
+        var rng = 0x9e3779b9 >>> 0;
+        var rand = function (n) { rng = (Math.imul(rng ^ (rng >>> 15), 0x2c1b3c6d) + 0x6d2b79f5) >>> 0; rng ^= rng >>> 12; return (rng >>> 0) % n; };
+        (witnessEntries[ch] || []).forEach(function (entry) {
+          for (var r = 0; r < (o.witnessPlaythroughs || 0); r++) {
+            var cur = copyJson(entry);
+            for (var stepNo = 0; stepNo < 400 && cur.chapter === ch; stepNo++) {
+              var nn = here(story, cur);
+              if (nn.end) break;
+              var inputs = openChoices(story, cur).filter(function (c) { return !c.restart; }).map(function (c) { return [{ choice: c.id }, c]; });
+              cur.inventory.forEach(function (id) { ['show', 'use'].forEach(function (verb) { var e = openEntry(story, cur, id, verb); if (e) inputs.push([{ item: id, verb: verb }, e]); }); });
+              if (!inputs.length) break;
+              var pick = inputs[rand(inputs.length)];
+              var outs = walkAll(cur, pick[0], pick[1]);
+              cur = bare(outs[rand(outs.length)]);
+              witnessStats.playthroughSteps++;
+              if (stepNo % 7 === 0) extraRoots[ch].push(copyJson(cur));
+            }
+            witnessStats.playthroughs++;
+          }
+        });
+      });
+      // Round 1 walks on from the playthrough states (same coarse key). Then targeted rounds: the flags and checks that the
+      // still-unwitnessed goals read join the key, and the chapter is walked again from its entries.
+      for (var round = 1; round <= 1 + (o.witnessRounds === undefined ? 4 : o.witnessRounds); round++) {
+        var added = { flags: 0, checks: 0 };
+        if (round > 1) Object.keys(witnessCh).forEach(function (ch) {
+          var m = witnessMissing(ch);
+          Object.keys(m.flags).forEach(function (f) { if (!witnessExtra.flags[f]) { witnessExtra.flags[f] = true; added.flags++; } });
+          Object.keys(m.checks).forEach(function (c) { if (!witnessExtra.checks[c]) { witnessExtra.checks[c] = true; added.checks++; } });
+        });
+        var roots = round === 1 && Object.keys(extraRoots).some(function (ch) { return extraRoots[ch].length; });
+        if (round === 1 ? !roots : (!added.flags && !added.checks)) continue;
+        witnessRound = round;
+        before = roundStates();
+        Object.keys(witnessCh).forEach(function (ch) {
+          if (!witnessEntries[ch]) return;
+          walked[ch] = false;
+          maps[ch] = Object.create(null);
+          queues[ch] = { list: [], index: 0 };
+          (round === 1 ? extraRoots[ch] : witnessEntries[ch]).forEach(function (st) {
+            var t = copyJson(st), k = keyFor(t);
+            if (maps[ch][k] !== undefined) return;
+            maps[ch][k] = stateCount++;
+            witnessIds[maps[ch][k]] = true;
+            queues[ch].list.push({ id: maps[ch][k], state: t });
+          });
+          currentMap = ch;
+          walkLoop();
+        });
+        witnessStats.rounds.push({ round: round, extraFlags: added.flags, extraChecks: added.checks, states: roundStates() - before });
+      }
+      Object.keys(witnessCh).forEach(function (ch) { witnessProofs(ch); });
+    }
+    // The goals of a witness chapter not yet witnessed, and what their conditions read (flags, checks).
+    function witnessMissing(ch) {
+      var acc = { flags: {}, checks: {} };
+      var reads = function (c) {
+        Object.keys(c || {}).forEach(function (k) {
+          var v = c[k];
+          if (k === 'flag' || k === 'notFlag') acc.flags[v] = true;
+          else if (k === 'flagIs') acc.flags[v[0]] = true;
+          else if (k === 'passed' || k === 'failed' || k === 'untried') acc.checks[v] = true;
+        });
+      };
+      var textReads = function (t, prefix) {
+        if (isVariants(t)) t.forEach(function (v, i) { if (!seen[prefix + '[' + i + ']']) reads(v.if); else runReads(v.text, prefix + '[' + i + ']'); });
+        else if (!seen[prefix + '[0]']) runReads(t, null);
+        else runReads(t, prefix + '[0]');
+      };
+      var runReads = function (t, prefix) {
+        if (!Array.isArray(t)) return;
+        t.forEach(function (r, ri) { if (obj(r) && has(r, 'if') && (!prefix || !seen[prefix + ' run ' + ri + ':shown'])) reads(r.if); });
+      };
+      var nodes = story.chapters[ch].nodes;
+      var entryReads = function (w, e, label) {
+        reads(e.if);
+        if (e.check) { acc.checks[e.check.id] = true; (e.check.mods || []).forEach(function (m) { reads(m.if); }); }
+        if (e.result !== undefined) textReads(e.result, 'result ' + label);
+      };
+      Object.keys(nodes).forEach(function (id) {
+        var n = nodes[id], w = ch + ':' + id;
+        if (!seen['node ' + w]) {
+          Object.keys(nodes).forEach(function (pid) {
+            var pn = nodes[pid];
+            pn.choices.concat(['show', 'use'].reduce(function (a, v) { return a.concat(Object.values(pn[v] || {})); }, [])).forEach(function (c) {
+              if ([c.to, c.pass && c.pass.to, c.fail && c.fail.to].indexOf(id) !== -1) { reads(c.if); if (c.check) acc.checks[c.check.id] = true; }
+            });
+          });
+          return;
+        }
+        textReads(n.text, 'text ' + w);
+        if (n.objective !== undefined) textReads(n.objective, 'objective ' + w);
+        n.choices.forEach(function (c) {
+          var label = w + ':' + c.id;
+          if (!used.choices[label] || (c.check && (!seen['outcome ' + c.check.id + ':pass'] || !seen['outcome ' + c.check.id + ':fail'])) || c.result !== undefined) entryReads(w, c, label);
+        });
+        ['show', 'use'].forEach(function (verb) {
+          Object.keys(n[verb] || {}).forEach(function (item) {
+            var e = n[verb][item], label = w + ':' + verb + ':' + item;
+            if (!used.entries[label] || (e.check && (!seen['outcome ' + e.check.id + ':pass'] || !seen['outcome ' + e.check.id + ':fail'])) || e.result !== undefined) entryReads(w, e, label);
+          });
+        });
+      });
+      Object.keys(artStates).forEach(function (sk) { artStates[sk].forEach(function (st) { if (!seen['art state ' + sk + '#' + st.id] && st.at.some(function (a) { return a.indexOf(ch + ':') === 0; })) reads(st.if); }); });
+      Object.keys(anyStates ? assets.sceneStates : {}).forEach(function (sid) {
+        assets.sceneStates[sid].forEach(function (st) { if (!seen['scene state ' + sid + '#' + st.id] && (st.at || []).some(function (a) { return a.indexOf(ch + ':') === 0; })) reads(st.if); });
+      });
+      return acc;
+    }
+    // Static proofs for a witness chapter, sound over every reachable state (conditions are never assumed to hold):
+    //   no dead end     every nonterminal node offers a card that is always open: no condition, once or check (a BEGIN AGAIN
+    //                   is not one), or a back card on a node whose opener always exists, or a pair of such cards guarded
+    //                   by flag F and notFlag F (exactly one of them is open);
+    //   can finish      from every node such cards lead to an ending (a back card to every opener the node can have; a
+    //                   complementary pair through both of its destinations).
+    // An opener: moving into a non-narrative node from a narrative one records it, moving between non-narrative nodes keeps
+    // it, entering a narrative node clears it, and a chapter is entered at its start; so with a narrative start every
+    // non-narrative node always has an opener, one of the narrative nodes that lead into it through non-narrative nodes.
+    function witnessProofs(ch) {
+      var nodes = story.chapters[ch].nodes, startId = story.chapters[ch].start;
+      var narr = function (id) { return nodes[id].mode === 'narrative'; };
+      if (!narr(startId)) { errors.push('witness chapter ' + ch + ': its start node must be narrative (opener proof)'); return; }
+      var outs = function (m) {
+        var list = [];
+        m.choices.concat(['show', 'use'].reduce(function (a, v) { return a.concat(Object.values(m[v] || {})); }, [])).forEach(function (e) {
+          [e.to, e.pass && e.pass.to, e.fail && e.fail.to].forEach(function (t) { if (t) list.push(t); });
+        });
+        return list;
+      };
+      var openers = {};
+      Object.keys(nodes).forEach(function (id) {
+        if (!narr(id)) return;
+        var q = outs(nodes[id]).filter(function (t) { return !narr(t); }), done = {};
+        while (q.length) {
+          var t = q.pop();
+          if (done[t]) continue;
+          done[t] = true;
+          (openers[t] = openers[t] || {})[id] = true;
+          outs(nodes[t]).forEach(function (u) { if (!narr(u)) q.push(u); });
+        }
+      });
+      var plain = function (c) { return !c.once && !c.check && !c.restart; };
+      var literal = function (c) { var k = Object.keys(c.if || {}); return k.length === 1 && (k[0] === 'flag' || k[0] === 'notFlag') ? [k[0], c.if[k[0]]] : null; };
+      var groups = function (id) {
+        var n = nodes[id], g = [];
+        n.choices.forEach(function (c) { if (plain(c) && !c.if && (!c.back || (!narr(id) && openers[id]))) g.push([c]); });
+        var lits = n.choices.filter(function (c) { return plain(c) && !c.back && literal(c); });
+        lits.forEach(function (a) { lits.forEach(function (b) { var x = literal(a), y = literal(b); if (x[0] === 'flag' && y[0] === 'notFlag' && x[1] === y[1]) g.push([a, b]); }); });
+        return g;
+      };
+      var finish = {};
+      Object.keys(nodes).forEach(function (id) { if (nodes[id].end) finish[id] = true; });
+      var ok = function (id, c) { return c.back ? Object.keys(openers[id]).every(function (x) { return finish[x]; }) : !!finish[c.to]; };
+      for (var grew = true; grew;) {
+        grew = false;
+        Object.keys(nodes).forEach(function (id) {
+          if (finish[id]) return;
+          if (groups(id).some(function (g) { return g.every(function (c) { return ok(id, c); }); })) { finish[id] = true; grew = true; }
+        });
+      }
+      var dead = Object.keys(nodes).filter(function (id) { return !nodes[id].end && !groups(id).length; });
+      var stuck = Object.keys(nodes).filter(function (id) { return !finish[id]; });
+      dead.forEach(function (id) { errors.push('witness chapter ' + ch + ': no dead-end proof at ' + id + ' (no card that is always open)'); });
+      stuck.forEach(function (id) { errors.push('witness chapter ' + ch + ': cannot prove an ending is always reachable from ' + id); });
+      witnessStats.proofs.push({ chapter: ch, nodes: Object.keys(nodes).length, noDeadEnd: !dead.length, canFinish: !stuck.length });
     }
     function walkLoop() {
     while ((current = nextState())) {
@@ -2729,7 +2946,9 @@
       // The key maps are gone: the same deterministic walk is repeated once, keeping only the keys of the
       // states that cannot finish, so the report names exactly the states a single walk would.
       var stuckIds = [];
-      for (var sid2 = 0; sid2 < stateCount; sid2++) if (!canFinish[sid2]) stuckIds.push(sid2);
+      // Witness-chapter states are representatives of merged states: their merged graph proves nothing about finishing
+      // (witnessProofs proves it for every reachable state instead).
+      for (var sid2 = 0; sid2 < stateCount; sid2++) if (!canFinish[sid2] && !witnessIds[sid2]) stuckIds.push(sid2);
       if (stuckIds.length) {
         if (wantKeys) stuckIds.forEach(function (id) { errors.push('cannot reach an ending from state ' + keyOfId[id]); });
         else {
@@ -2755,7 +2974,9 @@
         endingsReached: Object.keys(endAt).length,
         checks: Object.keys(allChecks).length,
         // Conditional runs whose condition held in every reachable state that showed them (reported, not an error).
-        runsAlwaysShown: runsAlwaysShown
+        runsAlwaysShown: runsAlwaysShown,
+        // opts.witnessChapters (Chapter 6, docs/114): how the witness chapters were covered, and what is not proven.
+        witness: witnessStats ? Object.assign(witnessStats, { notProven: 'every combination of flags, items and check outcomes in ' + witnessStats.chapters.join(', ') + ' (states are merged on a coarse key; every goal above was witnessed in genuine states, and no dead end / can always finish are proved statically)' }) : undefined
       }
     };
   }

@@ -1,0 +1,331 @@
+{
+ "about": "Real saves written by game main fe2e9e6 (tools/review/review-starts.generated.js there: all 81 review starts, real playthroughs, real dice). validate_ch06.js migrates each into the Chapter 6 build (docs/114).",
+ "main": "fe2e9e6d38532b8d8ca27b351abe03548af1317c",
+ "version": 220840551,
+ "saves": {
+  "prologue-00-end": {
+   "file": "prologue-00-end.json",
+   "node": "prologue-00:reception_hallway"
+  },
+  "chapter-01-end": {
+   "file": "chapter-01-end.json",
+   "node": "chapter-01:exit_named_plant"
+  },
+  "chapter-02-end": {
+   "file": "chapter-02-end.json",
+   "node": "chapter-02:end_customs"
+  },
+  "ch3-presenter_help_end-pass": {
+   "file": "ch3-presenter_help_end-pass.json",
+   "node": "chapter-03:presenter_help_end"
+  },
+  "ch3-backstage_exit-pass": {
+   "file": "ch3-backstage_exit-pass.json",
+   "node": "chapter-03:backstage_exit"
+  },
+  "ch3-backstage_exit": {
+   "file": "ch3-backstage_exit.json",
+   "node": "chapter-03:backstage_exit"
+  },
+  "ch3-locomotion_fail": {
+   "file": "ch3-locomotion_fail.json",
+   "node": "chapter-03:locomotion_fail"
+  },
+  "ch3-paper_problem_end": {
+   "file": "ch3-paper_problem_end.json",
+   "node": "chapter-03:paper_problem_end"
+  },
+  "ch3-attendant_honest_end": {
+   "file": "ch3-attendant_honest_end.json",
+   "node": "chapter-03:attendant_honest_end"
+  },
+  "ch3-door_dash_fail": {
+   "file": "ch3-door_dash_fail.json",
+   "node": "chapter-03:door_dash_fail"
+  },
+  "ch3-door_reverse_end": {
+   "file": "ch3-door_reverse_end.json",
+   "node": "chapter-03:door_reverse_end"
+  },
+  "ch4-bridal-door": {
+   "file": "ch4-bridal-door.json",
+   "node": "chapter-04:hotel_bridal_room"
+  },
+  "ch4-bixby": {
+   "file": "ch4-bixby.json",
+   "node": "chapter-04:hotel_wheel_buyer_lead"
+  },
+  "ch4-lot61": {
+   "file": "ch4-lot61.json",
+   "node": "chapter-04:hotel_ring_inspect_inscription"
+  },
+  "ch4-restroom-burst": {
+   "file": "ch4-restroom-burst.json",
+   "node": "chapter-04:hotel_restroom_entry"
+  },
+  "ch4-fatal-stall": {
+   "file": "ch4-fatal-stall.json",
+   "node": "chapter-04:hotel_stall_lot_claimed"
+  },
+  "ch4-fatal-boiler": {
+   "file": "ch4-fatal-boiler.json",
+   "node": "chapter-04:hotel_boiler_pressure_intro"
+  },
+  "ch4-fatal-lot61": {
+   "file": "ch4-fatal-lot61.json",
+   "node": "chapter-04:hotel_lot61_pod_auction"
+  },
+  "ch4-fatal-gown": {
+   "file": "ch4-fatal-gown.json",
+   "node": "chapter-04:hotel_bridal_gown_try"
+  },
+  "ch4-auctioneer-arrival": {
+   "file": "ch4-auctioneer-arrival.json",
+   "node": "chapter-04:entry_backstage_exit"
+  },
+  "ch4-stall-crane": {
+   "file": "ch4-stall-crane.json",
+   "node": "chapter-04:hotel_isolator_restrooms"
+  },
+  "ch4-valve-flood": {
+   "file": "ch4-valve-flood.json",
+   "node": "chapter-04:hotel_restroom_plumber"
+  },
+  "ch4-wheel-return": {
+   "file": "ch4-wheel-return.json",
+   "node": "chapter-04:hotel_bixby_emergency"
+  },
+  "ch4-key-cabinet": {
+   "file": "ch4-key-cabinet.json",
+   "node": "chapter-04:hotel_restroom_plumber"
+  },
+  "ch4-staff-boxes": {
+   "file": "ch4-staff-boxes.json",
+   "node": "chapter-04:hotel_staff_lavatory_storage"
+  },
+  "ch4-staff-permit": {
+   "file": "ch4-staff-permit.json",
+   "node": "chapter-04:hotel_staff_lavatory_move_boxes"
+  },
+  "ch4-corridor-walk": {
+   "file": "ch4-corridor-walk.json",
+   "node": "chapter-04:hotel_stall_lot_claimed"
+  },
+  "ch4-loading-dock": {
+   "file": "ch4-loading-dock.json",
+   "node": "chapter-04:entry_presenter_help_end"
+  },
+  "ch4-ballroom": {
+   "file": "ch4-ballroom.json",
+   "node": "chapter-04:entry_door_reverse_end"
+  },
+  "ch4-upper-salvage": {
+   "file": "ch4-upper-salvage.json",
+   "node": "chapter-04:hotel_stall_crane_success"
+  },
+  "ch4-porter-chair": {
+   "file": "ch4-porter-chair.json",
+   "node": "chapter-04:hotel_stall_public_corridor_walk"
+  },
+  "ch4-boiler-relieved": {
+   "file": "ch4-boiler-relieved.json",
+   "node": "chapter-04:hotel_boiler_pressure_intro"
+  },
+  "ch4-lot61-escaped": {
+   "file": "ch4-lot61-escaped.json",
+   "node": "chapter-04:hotel_lot61_pod_auction"
+  },
+  "ch4-boiler-hold": {
+   "file": "ch4-boiler-hold.json",
+   "node": "chapter-04:hotel_boiler_pressure_intro"
+  },
+  "ch4-boiler-access": {
+   "file": "ch4-boiler-access.json",
+   "node": "chapter-04:hotel_boiler_pressure_intro"
+  },
+  "ch4-bridal-corridor": {
+   "file": "ch4-bridal-corridor.json",
+   "node": "chapter-04:hotel_bridal_room"
+  },
+  "ch4-freight-lift": {
+   "file": "ch4-freight-lift.json",
+   "node": "chapter-04:hotel_service_foreman"
+  },
+  "ch4-exit-service": {
+   "file": "ch4-exit-service.json",
+   "node": "chapter-04:hotel_service_park_exit"
+  },
+  "ch4-exit-bridal-corridor": {
+   "file": "ch4-exit-bridal-corridor.json",
+   "node": "chapter-04:hotel_bridal_corridor_park_exit"
+  },
+  "ch4-exit-bridal-lavatory": {
+   "file": "ch4-exit-bridal-lavatory.json",
+   "node": "chapter-04:hotel_bridal_lavatory_park_exit"
+  },
+  "ch5-squirrels": {
+   "file": "ch5-squirrels.json",
+   "node": "chapter-05:ch5_open_shrub_discovery"
+  },
+  "ch5-paper-hat": {
+   "file": "ch5-paper-hat.json",
+   "node": "chapter-05:ch5_pav_hat_fold"
+  },
+  "ch5-rep-badge": {
+   "file": "ch5-rep-badge.json",
+   "node": "chapter-05:ch5_pav_rep_footprints"
+  },
+  "ch5-demo-mode": {
+   "file": "ch5-demo-mode.json",
+   "node": "chapter-05:ch5_pav_cabinet"
+  },
+  "ch5-restroom-lens": {
+   "file": "ch5-restroom-lens.json",
+   "node": "chapter-05:ch5_rest_wait"
+  },
+  "ch5-keeper-cloth": {
+   "file": "ch5-keeper-cloth.json",
+   "node": "chapter-05:ch5_pond_keeper"
+  },
+  "ch5-dog-yard": {
+   "file": "ch5-dog-yard.json",
+   "node": "chapter-05:ch5_yard_handler"
+  },
+  "ch5-protector": {
+   "file": "ch5-protector.json",
+   "node": "chapter-05:ch5_protector_intro"
+  },
+  "ch5-park-map": {
+   "file": "ch5-park-map.json",
+   "node": "chapter-05:ch5_robot_carry"
+  },
+  "ch5-lake-boat": {
+   "file": "ch5-lake-boat.json",
+   "node": "chapter-05:ch5_lake_boat_board"
+  },
+  "ch5-boathook": {
+   "file": "ch5-boathook.json",
+   "node": "chapter-05:ch5_boathouse_cabinet"
+  },
+  "ch5-boathouse-collapse": {
+   "file": "ch5-boathouse-collapse.json",
+   "node": "chapter-05:ch5_boathouse_far_landing"
+  },
+  "ch5-bin-teaspoon": {
+   "file": "ch5-bin-teaspoon.json",
+   "node": "chapter-05:ch5_bin_inspect"
+  },
+  "ch5-bin-return": {
+   "file": "ch5-bin-return.json",
+   "node": "chapter-05:ch5_bin_show"
+  },
+  "ch5-property-station": {
+   "file": "ch5-property-station.json",
+   "node": "chapter-05:ch5_property_station"
+  },
+  "ch5-fence-switch": {
+   "file": "ch5-fence-switch.json",
+   "node": "chapter-05:fence_climb_success"
+  },
+  "ch5-foam-hut": {
+   "file": "ch5-foam-hut.json",
+   "node": "chapter-05:foam_valve"
+  },
+  "ch5-cartridge": {
+   "file": "ch5-cartridge.json",
+   "node": "chapter-05:depot_offer"
+  },
+  "ch5-dispatch-yard": {
+   "file": "ch5-dispatch-yard.json",
+   "node": "chapter-05:dispatch_question"
+  },
+  "ch5-walkway-boathook": {
+   "file": "ch5-walkway-boathook.json",
+   "node": "chapter-05:ch5_grounds_walkway_belt"
+  },
+  "ch5-cordon": {
+   "file": "ch5-cordon.json",
+   "node": "chapter-05:ch5_grounds_cordon_arrival"
+  },
+  "ch5-quiet-garden": {
+   "file": "ch5-quiet-garden.json",
+   "node": "chapter-05:ch5_grounds_gravel_path"
+  },
+  "ch5-evacuation-apron": {
+   "file": "ch5-evacuation-apron.json",
+   "node": "chapter-05:ch5_grounds_garden_cross"
+  },
+  "ch5-inventory-seven": {
+   "file": "ch5-inventory-seven.json",
+   "node": "chapter-05:ch5_station_intact"
+  },
+  "ch5-fatal-dont-whiz": {
+   "file": "ch5-fatal-dont-whiz.json",
+   "node": "chapter-05:ch5_open_shrub_discovery"
+  },
+  "ch5-fatal-squeaky-clean": {
+   "file": "ch5-fatal-squeaky-clean.json",
+   "node": "chapter-05:ch5_restroom_door"
+  },
+  "ch5-fatal-read-only": {
+   "file": "ch5-fatal-read-only.json",
+   "node": "chapter-05:ch5_robot_pickup"
+  },
+  "ch5-fatal-clear-the-deck": {
+   "file": "ch5-fatal-clear-the-deck.json",
+   "node": "chapter-05:ch5_lake_boat_countermeasures"
+  },
+  "ch5-fatal-bycatch": {
+   "file": "ch5-fatal-bycatch.json",
+   "node": "chapter-05:ch5_lake_boat_countermeasures"
+  },
+  "ch5-fatal-under-cover": {
+   "file": "ch5-fatal-under-cover.json",
+   "node": "chapter-05:ch5_boathouse_storage_active"
+  },
+  "ch5-fatal-nothing-to-hide": {
+   "file": "ch5-fatal-nothing-to-hide.json",
+   "node": "chapter-05:ch5_bin_recess"
+  },
+  "ch5-fatal-closed": {
+   "file": "ch5-fatal-closed.json",
+   "node": "chapter-05:ch5_gate_approach"
+  },
+  "ch5-fatal-perimeter": {
+   "file": "ch5-fatal-perimeter.json",
+   "node": "chapter-05:fence_arrival"
+  },
+  "ch5-fatal-dispersed": {
+   "file": "ch5-fatal-dispersed.json",
+   "node": "chapter-05:foam_arrival"
+  },
+  "ch5-fatal-padded": {
+   "file": "ch5-fatal-padded.json",
+   "node": "chapter-05:ch5_grounds_lane_reset"
+  },
+  "ch5-fatal-off-target": {
+   "file": "ch5-fatal-off-target.json",
+   "node": "chapter-05:ch5_grounds_evacuation_apron"
+  },
+  "ch5-exit-service-gate": {
+   "file": "ch5-exit-service-gate.json",
+   "node": "chapter-05:depot_departure"
+  },
+  "ch5-exit-dispatch-gate": {
+   "file": "ch5-exit-dispatch-gate.json",
+   "node": "chapter-05:dispatch_yard"
+  },
+  "ch5-exit-towpath": {
+   "file": "ch5-exit-towpath.json",
+   "node": "chapter-05:ch5_grounds_boundary_stair"
+  },
+  "ch5-exit-road-launched": {
+   "file": "ch5-exit-road-launched.json",
+   "node": "chapter-05:ch5_grounds_launch_landing"
+  },
+  "ch5-exit-road-walked": {
+   "file": "ch5-exit-road-walked.json",
+   "node": "chapter-05:ch5_grounds_landing_gate"
+  }
+ }
+}

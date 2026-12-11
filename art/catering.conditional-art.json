@@ -1,0 +1,303 @@
+{
+  "schema": "cyoa-conditional-art-v1",
+  "about": "GAME-OWNED conditional art dispatch for Chapter 6 (game docs/114): the ten approved Focus A alternates of public PR #91, copied byte for byte from tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/, and when each is shown. The states are exactly the storyboard proposal docs/chapter-06/artwork/CH6_CONDITIONAL_ART_PROPOSAL_20261209.json (the authored node and a condition over the real state; whole-frame alternates, no beat or region). Seven are bound. The three six-second-dinner alternates (expanded, slumped, deflated) stay approved, installed and verified but unbound, as PR #91 resolved (ruling O-2): ch6_food_dinner_focus is reachable only before the demonstration ends, and those states show in the main scene through dinner_expanded, dinner_slumped and dinner_deflated.",
+  "storyboard": {
+    "repo": "InterstellarHarvest/CYOA-storyboard",
+    "revision": "5e99640d0b7e5d069ea2ac1cc76aa1be495b1792"
+  },
+  "references": [
+    {
+      "id": "six_second_dinner_expanded",
+      "surface": "focus",
+      "base": "catering/food_expo/six_second_dinner",
+      "path": "art/focus/catering/food_expo/six_second_dinner/states/six_second_dinner_expanded.png",
+      "sha256": "383191d27f5338f00f583a1ea7ab5df90684322bac63daf995ed2d278c4297fc",
+      "gitBlob": "fe26d1a3b0211eb68dbc79cf4ad1ecb41122fa22",
+      "width": 564,
+      "height": 278,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "5e99640d0b7e5d069ea2ac1cc76aa1be495b1792",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/food_expo/six_second_dinner_expanded.png",
+        "review": {
+          "commit": "fa4a1971eca38891e7a656432aa522c84149ffdb",
+          "path": "docs/chapter-06/artwork/review/C06b_dinner_expanded_v02_564x278.png",
+          "gitBlob": "fe26d1a3b0211eb68dbc79cf4ad1ecb41122fa22"
+        }
+      },
+      "unbound": "approved and installed, intentionally unbound (storyboard PR #91 ruling O-2; docs/chapter-06/artwork/CH6_STORYBOARD_INTEGRATION_20261209.md section 9): ch6_food_dinner_focus is reachable only while ch6_food_dinner_finished is false (every route into it is gated notFlag ch6_food_dinner_finished), so the Focus only ever shows the cube; the expansion happens in narrative nodes, shown by scene state dinner_expanded."
+    },
+    {
+      "id": "six_second_dinner_slumped",
+      "surface": "focus",
+      "base": "catering/food_expo/six_second_dinner",
+      "path": "art/focus/catering/food_expo/six_second_dinner/states/six_second_dinner_slumped.png",
+      "sha256": "62edb0c987d1301a88829ccc695dd2760c81231c122f0f2b306750ba72b9a8bc",
+      "gitBlob": "dfff0b5e64adc9609db55cf3ef80f5065d6f26ab",
+      "width": 564,
+      "height": 278,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "5e99640d0b7e5d069ea2ac1cc76aa1be495b1792",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/food_expo/six_second_dinner_slumped.png",
+        "review": {
+          "commit": "fa4a1971eca38891e7a656432aa522c84149ffdb",
+          "path": "docs/chapter-06/artwork/review/C06c_dinner_slumped_v02_564x278.png",
+          "gitBlob": "dfff0b5e64adc9609db55cf3ef80f5065d6f26ab"
+        }
+      },
+      "unbound": "approved and installed, intentionally unbound (storyboard PR #91 ruling O-2; docs/chapter-06/artwork/CH6_STORYBOARD_INTEGRATION_20261209.md section 9): As above: no Focus presentation after the demonstration ends."
+    },
+    {
+      "id": "six_second_dinner_deflated",
+      "surface": "focus",
+      "base": "catering/food_expo/six_second_dinner",
+      "path": "art/focus/catering/food_expo/six_second_dinner/states/six_second_dinner_deflated.png",
+      "sha256": "48e45284e7ad9b9701a7acf3122f1e32f6f968656ddddd208b78a98775d3389d",
+      "gitBlob": "076ee41e70ee914e587cb871ed73ed7af43bf58d",
+      "width": 564,
+      "height": 278,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "5e99640d0b7e5d069ea2ac1cc76aa1be495b1792",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/food_expo/six_second_dinner_deflated.png",
+        "review": {
+          "commit": "fa4a1971eca38891e7a656432aa522c84149ffdb",
+          "path": "docs/chapter-06/artwork/review/C06d_dinner_deflated_v02_564x278.png",
+          "gitBlob": "076ee41e70ee914e587cb871ed73ed7af43bf58d"
+        }
+      },
+      "unbound": "approved and installed, intentionally unbound (storyboard PR #91 ruling O-2; docs/chapter-06/artwork/CH6_STORYBOARD_INTEGRATION_20261209.md section 9): As above: no Focus presentation after the foam release."
+    },
+    {
+      "id": "washer_standby",
+      "surface": "focus",
+      "base": "catering/industrial_scullery/washer",
+      "path": "art/focus/catering/industrial_scullery/washer/states/washer_standby.png",
+      "sha256": "7fea4407ae3715fe48e741f3605990cfe1dee0c75e48c3667507df738529857c",
+      "gitBlob": "3c9ed92db028f46740d366a29b851d3f824b2479",
+      "width": 564,
+      "height": 278,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "5e99640d0b7e5d069ea2ac1cc76aa1be495b1792",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/industrial_scullery/washer_standby.png",
+        "review": {
+          "commit": "306c28076b69745ef3c4cc7f912c12c916e9b413",
+          "path": "docs/chapter-06/artwork/review/E04_washer_tunnel_standby_v01_564x278.png",
+          "gitBlob": "3c9ed92db028f46740d366a29b851d3f824b2479"
+        }
+      }
+    },
+    {
+      "id": "pressure_cabinet_handle_installed",
+      "surface": "focus",
+      "base": "catering/industrial_scullery/pressure_cabinet",
+      "path": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_installed.png",
+      "sha256": "56ff93f208ed47bfd7029b6d1cde81fd0579d7394035381711e979927876f722",
+      "gitBlob": "1de16bca28f356c9c67865bee2a1a4970f8fdc31",
+      "width": 564,
+      "height": 278,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "5e99640d0b7e5d069ea2ac1cc76aa1be495b1792",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/industrial_scullery/pressure_cabinet_handle_installed.png",
+        "review": {
+          "commit": "e521633bf345adc73c8d4481dcdb9eb47e4a4709",
+          "path": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_installed_v02_564x278.png",
+          "gitBlob": "1de16bca28f356c9c67865bee2a1a4970f8fdc31"
+        }
+      }
+    },
+    {
+      "id": "pressure_cabinet_handwasher_priority",
+      "surface": "focus",
+      "base": "catering/industrial_scullery/pressure_cabinet",
+      "path": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handwasher_priority.png",
+      "sha256": "e91bb23397996fcc8d7df2632306b3f50147c06f59481d6f8d99557b94374d0d",
+      "gitBlob": "32949656d9ea636e1668d166035e30634b6b3eb9",
+      "width": 564,
+      "height": 278,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "5e99640d0b7e5d069ea2ac1cc76aa1be495b1792",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/industrial_scullery/pressure_cabinet_handwasher_priority.png",
+        "review": {
+          "commit": "e521633bf345adc73c8d4481dcdb9eb47e4a4709",
+          "path": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handwasher_priority_v02_564x278.png",
+          "gitBlob": "32949656d9ea636e1668d166035e30634b6b3eb9"
+        }
+      }
+    },
+    {
+      "id": "reception_registered_1",
+      "surface": "focus",
+      "base": "catering/banquet_hall/reception_machine",
+      "path": "art/focus/catering/banquet_hall/reception_machine/states/reception_registered_1.png",
+      "sha256": "cda0bd058718e9c654245834836ee3f7df1215875f02d2559c02c9fe421d4ac1",
+      "gitBlob": "5c89fb31caeea06f81195057ff223ac9ed397125",
+      "width": 564,
+      "height": 278,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "5e99640d0b7e5d069ea2ac1cc76aa1be495b1792",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/banquet_hall/reception_registered_1.png",
+        "review": {
+          "commit": "80e37edeab48e0020999f08162f4d99a7a97b9a8",
+          "path": "docs/chapter-06/artwork/review/F03_reception_registered_1_v01_564x278.png",
+          "gitBlob": "5c89fb31caeea06f81195057ff223ac9ed397125"
+        }
+      }
+    },
+    {
+      "id": "reception_registered_2",
+      "surface": "focus",
+      "base": "catering/banquet_hall/reception_machine",
+      "path": "art/focus/catering/banquet_hall/reception_machine/states/reception_registered_2.png",
+      "sha256": "b32b58f052f9bec2aeee7dfba5d4b632e260a14c77c3ab8ebc57201d63ae5f9c",
+      "gitBlob": "46c3cda4f2d1f1d96aa4daefd348062e2672d108",
+      "width": 564,
+      "height": 278,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "5e99640d0b7e5d069ea2ac1cc76aa1be495b1792",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/banquet_hall/reception_registered_2.png",
+        "review": {
+          "commit": "80e37edeab48e0020999f08162f4d99a7a97b9a8",
+          "path": "docs/chapter-06/artwork/review/F03_reception_registered_2_v01_564x278.png",
+          "gitBlob": "46c3cda4f2d1f1d96aa4daefd348062e2672d108"
+        }
+      }
+    },
+    {
+      "id": "reception_registered_4",
+      "surface": "focus",
+      "base": "catering/banquet_hall/reception_machine",
+      "path": "art/focus/catering/banquet_hall/reception_machine/states/reception_registered_4.png",
+      "sha256": "285210cbd9c0adb9c6f9efdabab4a49dc4c25288185153da2e88bb14f323d022",
+      "gitBlob": "f496c9f256248c5da9db21fb2a203638cf0bfb91",
+      "width": 564,
+      "height": 278,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "5e99640d0b7e5d069ea2ac1cc76aa1be495b1792",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/banquet_hall/reception_registered_4.png",
+        "review": {
+          "commit": "80e37edeab48e0020999f08162f4d99a7a97b9a8",
+          "path": "docs/chapter-06/artwork/review/F03_reception_registered_4_v01_564x278.png",
+          "gitBlob": "f496c9f256248c5da9db21fb2a203638cf0bfb91"
+        }
+      }
+    },
+    {
+      "id": "delivery_terminal_printed",
+      "surface": "focus",
+      "base": "catering/distribution_hall/delivery_machine",
+      "path": "art/focus/catering/distribution_hall/delivery_machine/states/delivery_terminal_printed.png",
+      "sha256": "29ce58c67a7ee2763c6ec34050674621a5c030c9af9d6b64b2518e242725a262",
+      "gitBlob": "f8f66279bb615633c332b4926a6957efa58b6938",
+      "width": 564,
+      "height": 278,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "5e99640d0b7e5d069ea2ac1cc76aa1be495b1792",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/distribution_hall/delivery_terminal_printed.png",
+        "review": {
+          "commit": "d9cced44b1f35031843d67137fe17e8395faa8b0",
+          "path": "docs/chapter-06/artwork/review/G02_delivery_terminal_printed_v02_564x278.png",
+          "gitBlob": "f8f66279bb615633c332b4926a6957efa58b6938"
+        }
+      }
+    }
+  ],
+  "states": {
+    "focus:catering/industrial_scullery/washer": [
+      {
+        "id": "washer_standby",
+        "ref": "washer_standby",
+        "at": [
+          "chapter-06:ch6_scullery_washer"
+        ],
+        "if": {
+          "flag": "ch6_handwasher_restored"
+        }
+      }
+    ],
+    "focus:catering/industrial_scullery/pressure_cabinet": [
+      {
+        "id": "pressure_cabinet_handle_installed",
+        "ref": "pressure_cabinet_handle_installed",
+        "at": [
+          "chapter-06:ch6_pressure_cabinet"
+        ],
+        "if": {
+          "flag": "ch6_pressure_handle_retrieved",
+          "notFlag": "ch6_handwasher_restored"
+        }
+      },
+      {
+        "id": "pressure_cabinet_handwasher_priority",
+        "ref": "pressure_cabinet_handwasher_priority",
+        "at": [
+          "chapter-06:ch6_pressure_cabinet"
+        ],
+        "if": {
+          "flag": "ch6_handwasher_restored"
+        }
+      }
+    ],
+    "focus:catering/banquet_hall/reception_machine": [
+      {
+        "id": "reception_registered_1",
+        "ref": "reception_registered_1",
+        "at": [
+          "chapter-06:ch6_banquet_reception"
+        ],
+        "if": {
+          "flagIs": [
+            "ch6_banquet_party",
+            1
+          ]
+        }
+      },
+      {
+        "id": "reception_registered_2",
+        "ref": "reception_registered_2",
+        "at": [
+          "chapter-06:ch6_banquet_reception"
+        ],
+        "if": {
+          "flagIs": [
+            "ch6_banquet_party",
+            2
+          ]
+        }
+      },
+      {
+        "id": "reception_registered_4",
+        "ref": "reception_registered_4",
+        "at": [
+          "chapter-06:ch6_banquet_reception"
+        ],
+        "if": {
+          "flagIs": [
+            "ch6_banquet_party",
+            4
+          ]
+        }
+      }
+    ],
+    "focus:catering/distribution_hall/delivery_machine": [
+      {
+        "id": "delivery_terminal_printed",
+        "ref": "delivery_terminal_printed",
+        "at": [
+          "chapter-06:ch6_dispatch_machine"
+        ],
+        "if": {
+          "flag": "ch6_dispatch_label_printed"
+        }
+      }
+    ]
+  }
+}
