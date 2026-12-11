@@ -2826,28 +2826,28 @@
     "catering/exterior": {
       "title": "WORLD'S LARGEST CAFETERIA — EXTERIOR",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/exterior.png",
       "suggestedFilename": "art/scenes/catering/exterior.png",
       "prompt": "Exact owner-selected Chapter 6 A01 exterior v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 464113cdb17b9330debf86eee5dbdb2fc3019ff650985bd328cf0548cb4f526f. Owner-selected A01 exterior v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A01_exterior_v02.png (git blob 6df5155cd46233eceb9d585434a846ea2a7e5e1e). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (2): ch6_arrival, ch6_exterior. Reuse (terrace, ch6_exterior): base A01 (owner-resolved reuse)."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 464113cdb17b9330debf86eee5dbdb2fc3019ff650985bd328cf0548cb4f526f. Owner-selected A01 exterior v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A01_exterior_v02.png (git blob 6df5155cd46233eceb9d585434a846ea2a7e5e1e). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (2): ch6_arrival, ch6_exterior. Reuse (terrace, ch6_exterior): base A01 (owner-resolved reuse)."
     },
     "catering/entrance": {
       "title": "CAFETERIA ENTRANCE — TRAY DISPENSER",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/entrance.png",
       "suggestedFilename": "art/scenes/catering/entrance.png",
       "prompt": "Exact owner-selected Chapter 6 A02 entrance retracted v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 820fc28355db4a079fb734eb652ca396218cb4200f62e3690eb7d4bafaebe51e. Owner-selected A02 entrance retracted v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A02_entrance_retracted_v02.png (git blob 0d2e636359b5ff1ccc0a7a0d4a7ad76c294c8684). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (3): ch6_tray, ch6_tray_choice, ch6_tray_returned. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): tray_extended; otherwise this default.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 820fc28355db4a079fb734eb652ca396218cb4200f62e3690eb7d4bafaebe51e. Owner-selected A02 entrance retracted v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A02_entrance_retracted_v02.png (git blob 0d2e636359b5ff1ccc0a7a0d4a7ad76c294c8684). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (3): ch6_tray, ch6_tray_choice, ch6_tray_returned. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): tray_extended; otherwise this default.",
       "states": [
         {
           "id": "tray_extended",
           "title": "TRAY EXTENDED AT THE SLOT",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -2857,38 +2857,38 @@
               "chapter-06:ch6_tray_returned"
             ]
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/entrance_tray_extended.png",
           "suggestedFilename": "art/scenes/catering/states/entrance_tray_extended.png",
           "prompt": "Exact owner-selected Chapter 6 A02 entrance tray extended v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 6d9e21cddf97b85120e4e6391265dff7038c49be5af6c5953eb941ace6da319c. Owner-selected A02 entrance tray extended v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A02_entrance_tray_extended_v02.png (git blob 6a2cbd74864e2750371a9af72473341a7352c396). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: tray_extended. Priority 1 of 1. Register demand nodes. Every entrance node ends with a tray presented at the slot (first tray, reissued tray, fresh tray after the return), so the retracted base is the scene default and is not on screen at any current node."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 6d9e21cddf97b85120e4e6391265dff7038c49be5af6c5953eb941ace6da319c. Owner-selected A02 entrance tray extended v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A02_entrance_tray_extended_v02.png (git blob 6a2cbd74864e2750371a9af72473341a7352c396). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: tray_extended. Priority 1 of 1. Register demand nodes. Every entrance node ends with a tray presented at the slot (first tray, reissued tray, fresh tray after the return), so the retracted base is the scene default and is not on screen at any current node."
         }
       ]
     },
     "catering/cafeteria": {
       "title": "CAFETERIA SERVING HALL",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/cafeteria.png",
       "suggestedFilename": "art/scenes/catering/cafeteria.png",
       "prompt": "Exact owner-selected Chapter 6 A03 cafeteria v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 385eb789b4923611a6c0b7d48f685d6e9b8f3c0cde1e8d07121b5a51bef44815. Owner-selected A03 cafeteria v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A03_cafeteria_v02.png (git blob da9972047da4a508ffe506db5d42de0a665b2afe). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (17): ch6_tray_accepted, ch6_tray_follow, ch6_supervisor, ch6_supervisor_accepted, ch6_supervisor_returned, ch6_supervisor_decline, ch6_supervisor_soup, ch6_supervisor_handback, ch6_supervisor_directions, ch6_supervisor_final, ch6_wc_to_exhibit, ch6_wc_departure, ch6_tray_intercept, ch6_tray_race, ch6_tray_race_win, ch6_tray_race_fail, ch6_tray_race_supervisor. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): trolley > trolley_blocked > soup_spill; otherwise this default.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 385eb789b4923611a6c0b7d48f685d6e9b8f3c0cde1e8d07121b5a51bef44815. Owner-selected A03 cafeteria v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A03_cafeteria_v02.png (git blob da9972047da4a508ffe506db5d42de0a665b2afe). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (17): ch6_tray_accepted, ch6_tray_follow, ch6_supervisor, ch6_supervisor_accepted, ch6_supervisor_returned, ch6_supervisor_decline, ch6_supervisor_soup, ch6_supervisor_handback, ch6_supervisor_directions, ch6_supervisor_final, ch6_wc_to_exhibit, ch6_wc_departure, ch6_tray_intercept, ch6_tray_race, ch6_tray_race_win, ch6_tray_race_fail, ch6_tray_race_supervisor. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): trolley > trolley_blocked > soup_spill; otherwise this default.",
       "portraitBackground": {
         "title": "CATERING SUPERVISOR — CONVERSATION BACKGROUND",
         "kind": "portrait-background",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "564x278",
-        "assetPath": null,
+        "assetPath": "art/scenes/catering/cafeteria_portrait_background.png",
         "suggestedFilename": "art/scenes/catering/cafeteria_portrait_background.png",
         "prompt": "Exact owner-selected Chapter 6 A06 v02 background; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-        "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 0ef7b6b03fbbed5bf5310f817c6d7f77029214b7105f04c4ac903ea15904be8e. Owner-selected A06 v02 background (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@91c9e9591d70a724170a3da7dca5b92dff7dc0be:docs/chapter-06/artwork/review/A06_catering_supervisor_v02_background.png (git blob f93a578ecc0e2f8c6d9537af35771737dc7111f5). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Independently authored opaque conversation background behind the separate binary-alpha NPC foreground; the review composite is not installed."
+        "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 0ef7b6b03fbbed5bf5310f817c6d7f77029214b7105f04c4ac903ea15904be8e. Owner-selected A06 v02 background (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@91c9e9591d70a724170a3da7dca5b92dff7dc0be:docs/chapter-06/artwork/review/A06_catering_supervisor_v02_background.png (git blob f93a578ecc0e2f8c6d9537af35771737dc7111f5). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Independently authored opaque conversation background behind the separate binary-alpha NPC foreground; the review composite is not installed."
       },
       "states": [
         {
           "id": "trolley",
           "title": "LOADED LUNCH TROLLEY IN PURSUIT",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -2908,16 +2908,16 @@
               ]
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/cafeteria_trolley.png",
           "suggestedFilename": "art/scenes/catering/states/cafeteria_trolley.png",
           "prompt": "Exact owner-selected Chapter 6 A04 trolley loaded v01; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 18385041c8c77e0ea0a70ccf54831dabc6e2469b4fc7827e232ee05a3d170607. Owner-selected A04 trolley loaded v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A04_trolley_loaded_v01.png (git blob 3723961a5caaf809c1a4d6e29fe56d2bcca23df9). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: trolley. Priority 1 of 3. Register demand nodes ch6_tray_follow / ch6_tray_race / ch6_tray_intercept, extended to the supervisor conversation nodes the intercept leads to while the trolley is still following (ch6_tray_status = following; she 'looks at the trolley'). ch6_supervisor_final sets the status to returned on entry, so the trolley is gone there."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 18385041c8c77e0ea0a70ccf54831dabc6e2469b4fc7827e232ee05a3d170607. Owner-selected A04 trolley loaded v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A04_trolley_loaded_v01.png (git blob 3723961a5caaf809c1a4d6e29fe56d2bcca23df9). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: trolley. Priority 1 of 3. Register demand nodes ch6_tray_follow / ch6_tray_race / ch6_tray_intercept, extended to the supervisor conversation nodes the intercept leads to while the trolley is still following (ch6_tray_status = following; she 'looks at the trolley'). ch6_supervisor_final sets the status to returned on entry, so the trolley is gone there."
         },
         {
           "id": "trolley_blocked",
           "title": "TROLLEY STOPPED UNDER STACKED PLATES",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -2925,16 +2925,16 @@
               "chapter-06:ch6_tray_race_win"
             ]
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/cafeteria_trolley_blocked.png",
           "suggestedFilename": "art/scenes/catering/states/cafeteria_trolley_blocked.png",
           "prompt": "Exact owner-selected Chapter 6 A04 trolley blocked v01; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 53f6989ec839ff26956c7ab9a2894097d546e7307981500f8b276a265529e6df. Owner-selected A04 trolley blocked v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A04_trolley_blocked_v01.png (git blob e1df6471481084f0fb90e6f677689d3aa91b5e9a). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: trolley_blocked. Priority 2 of 3. Register demand node (race won)."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 53f6989ec839ff26956c7ab9a2894097d546e7307981500f8b276a265529e6df. Owner-selected A04 trolley blocked v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A04_trolley_blocked_v01.png (git blob e1df6471481084f0fb90e6f677689d3aa91b5e9a). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: trolley_blocked. Priority 2 of 3. Register demand node (race won)."
         },
         {
           "id": "soup_spill",
           "title": "TIPPED SOUP BOWL",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -2943,38 +2943,38 @@
               "chapter-06:ch6_tray_race_supervisor"
             ]
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/cafeteria_soup_spill.png",
           "suggestedFilename": "art/scenes/catering/states/cafeteria_soup_spill.png",
           "prompt": "Exact owner-selected Chapter 6 A04 soup spill v01; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 96dca73854d1864d717e2a1f12c4b8a5e3cefc73ed96b76b2bbbd408dfe6a261. Owner-selected A04 soup spill v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A04_soup_spill_v01.png (git blob 0cffd03b4bc2f546476b9cdc4d8d417f14903ed3). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: soup_spill. Priority 3 of 3. Register demand node ch6_tray_race_fail, extended to the supervisor reply that follows it directly (only entry: race failed; she takes the empty tray from the trolley)."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 96dca73854d1864d717e2a1f12c4b8a5e3cefc73ed96b76b2bbbd408dfe6a261. Owner-selected A04 soup spill v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A04_soup_spill_v01.png (git blob 0cffd03b4bc2f546476b9cdc4d8d417f14903ed3). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: soup_spill. Priority 3 of 3. Register demand node ch6_tray_race_fail, extended to the supervisor reply that follows it directly (only entry: race failed; she takes the empty tray from the trolley)."
         }
       ]
     },
     "catering/restroom_passage": {
       "title": "PUBLIC RESTROOM PASSAGE",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/restroom_passage.png",
       "suggestedFilename": "art/scenes/catering/restroom_passage.png",
       "prompt": "Exact owner-selected Chapter 6 P01-B v03 (closed); do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 1d1d748bf4c3abac2e866cb7decbcee3e3ba73ed532cef1a6ef08818a48f7f75. Owner-selected P01-B v03 (closed) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5d52fca8b9ecf452e820806581ab98cabd697d3f:docs/chapter-06/artwork/review/CH6_P01B_v03_314x206.png (git blob 10a704f686ea6cc9de5ef35d42ab02ae304e57a9). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (19): ch6_wc_passage, ch6_wc_boundary, ch6_wc_explain, ch6_wc_when, ch6_wc_compromise, ch6_wc_yes, ch6_wc_look, ch6_wc_other, ch6_wc_follow_waiter, ch6_wc_revisit, ch6_wc_rule, ch6_wc_wash_elsewhere, ch6_wc_wash_first, ch6_wc_promise, ch6_wc_cloth, ch6_wc_badge, ch6_wc_key, ch6_wc_repaired, ch6_wc_aux_argument. The register has no separate family base: its three P01 frames are variants. The CLOSED frame is installed as the scene default because it is the steady state for every restroom node from ch6_wc_boundary until the handwasher is restored. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): queue > auxiliary; otherwise this default.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 1d1d748bf4c3abac2e866cb7decbcee3e3ba73ed532cef1a6ef08818a48f7f75. Owner-selected P01-B v03 (closed) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5d52fca8b9ecf452e820806581ab98cabd697d3f:docs/chapter-06/artwork/review/CH6_P01B_v03_314x206.png (git blob 10a704f686ea6cc9de5ef35d42ab02ae304e57a9). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (19): ch6_wc_passage, ch6_wc_boundary, ch6_wc_explain, ch6_wc_when, ch6_wc_compromise, ch6_wc_yes, ch6_wc_look, ch6_wc_other, ch6_wc_follow_waiter, ch6_wc_revisit, ch6_wc_rule, ch6_wc_wash_elsewhere, ch6_wc_wash_first, ch6_wc_promise, ch6_wc_cloth, ch6_wc_badge, ch6_wc_key, ch6_wc_repaired, ch6_wc_aux_argument. The register has no separate family base: its three P01 frames are variants. The CLOSED frame is installed as the scene default because it is the steady state for every restroom node from ch6_wc_boundary until the handwasher is restored. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): queue > auxiliary; otherwise this default.",
       "portraitBackground": {
         "title": "RESTROOM ATTENDANT — CONVERSATION BACKGROUND",
         "kind": "portrait-background",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "564x278",
-        "assetPath": null,
+        "assetPath": "art/scenes/catering/restroom_passage_portrait_background.png",
         "suggestedFilename": "art/scenes/catering/restroom_passage_portrait_background.png",
         "prompt": "Exact owner-selected Chapter 6 A08 v02 background; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-        "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 93d3ffc2d494452dc40e9b5759edce46d084ac848273cf995aac7bb07c383024. Owner-selected A08 v02 background (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@8659eefaf89df349edabbab15d2a8d7426884a12:docs/chapter-06/artwork/review/A08_restroom_attendant_v02_background.png (git blob 2344c38b88c9ec227146d6590efd238f89dec438). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Independently authored opaque conversation background behind the separate binary-alpha NPC foreground; the review composite is not installed."
+        "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 93d3ffc2d494452dc40e9b5759edce46d084ac848273cf995aac7bb07c383024. Owner-selected A08 v02 background (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@8659eefaf89df349edabbab15d2a8d7426884a12:docs/chapter-06/artwork/review/A08_restroom_attendant_v02_background.png (git blob 2344c38b88c9ec227146d6590efd238f89dec438). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Independently authored opaque conversation background behind the separate binary-alpha NPC foreground; the review composite is not installed."
       },
       "states": [
         {
           "id": "queue",
           "title": "SHORT QUEUE, DOOR OPEN (FIRST ARRIVAL)",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -2985,16 +2985,16 @@
               "notFlag": "ch6_handwasher_restored"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/restroom_passage_queue.png",
           "suggestedFilename": "art/scenes/catering/states/restroom_passage_queue.png",
           "prompt": "Exact owner-selected Chapter 6 P01-A v03; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 f859c60d202bb4f47eb369d89e2898b31b7722f1ef36210aea6fe74d2454edb6. Owner-selected P01-A v03 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5d52fca8b9ecf452e820806581ab98cabd697d3f:docs/chapter-06/artwork/review/CH6_P01A_v03_314x206.png (git blob b2e5726db89fc2dabcfad2e3fb107f54221aac82). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: queue. Priority 1 of 2. Register: ch6_wc_passage before the handwasher is restored. Every later restroom node shows the closed default."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 f859c60d202bb4f47eb369d89e2898b31b7722f1ef36210aea6fe74d2454edb6. Owner-selected P01-A v03 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5d52fca8b9ecf452e820806581ab98cabd697d3f:docs/chapter-06/artwork/review/CH6_P01A_v03_314x206.png (git blob b2e5726db89fc2dabcfad2e3fb107f54221aac82). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: queue. Priority 1 of 2. Register: ch6_wc_passage before the handwasher is restored. Every later restroom node shows the closed default."
         },
         {
           "id": "auxiliary",
           "title": "AUXILIARY DISHWASHING STATION",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3009,48 +3009,48 @@
               "flag": "ch6_handwasher_restored"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/restroom_passage_auxiliary.png",
           "suggestedFilename": "art/scenes/catering/states/restroom_passage_auxiliary.png",
           "prompt": "Exact owner-selected Chapter 6 P01-C v06; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 31e7704a9a64fd33b7b6f580f7ecfc8d7296fc025c72031753afa3ff80ae24e4. Owner-selected P01-C v06 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5d52fca8b9ecf452e820806581ab98cabd697d3f:docs/chapter-06/artwork/review/CH6_P01C_v06_crisp_314x206.png (git blob 89916eb3960830a7292b5ac56004bb012e40c38f). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: auxiliary. Priority 2 of 2. Restored-system state: overrides both the queue and the closed default at every restroom node reachable after ch6_pressure_restore."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 31e7704a9a64fd33b7b6f580f7ecfc8d7296fc025c72031753afa3ff80ae24e4. Owner-selected P01-C v06 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5d52fca8b9ecf452e820806581ab98cabd697d3f:docs/chapter-06/artwork/review/CH6_P01C_v06_crisp_314x206.png (git blob 89916eb3960830a7292b5ac56004bb012e40c38f). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: auxiliary. Priority 2 of 2. Restored-system state: overrides both the queue and the closed default at every restroom node reachable after ch6_pressure_restore."
         }
       ]
     },
     "catering/delivery_entrance": {
       "title": "CROCKERY INTAKE — DELIVERY ENTRANCE",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/delivery_entrance.png",
       "suggestedFilename": "art/scenes/catering/delivery_entrance.png",
       "prompt": "Exact owner-selected Chapter 6 E01 v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 0962fa3d33b30456224f39450f4f1163042150df632e567d8197bea993b99073. Owner-selected E01 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@7f6d5ccb9d216c5dcc8340bf1dce4d0962aa8755:docs/chapter-06/artwork/review/E01_delivery_entrance_v02_314x206.png (git blob 38a60e9605b3707ded9281f65e9476635b32aa54). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (3): ch6_delivery_boundary, ch6_delivery_intake, ch6_delivery_staff. Text-carried: ch6_handwasher_restored: stationary trolleys and motionless flaps are narrated; no approved restored frame exists."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 0962fa3d33b30456224f39450f4f1163042150df632e567d8197bea993b99073. Owner-selected E01 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@7f6d5ccb9d216c5dcc8340bf1dce4d0962aa8755:docs/chapter-06/artwork/review/E01_delivery_entrance_v02_314x206.png (git blob 38a60e9605b3707ded9281f65e9476635b32aa54). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (3): ch6_delivery_boundary, ch6_delivery_intake, ch6_delivery_staff. Text-carried: ch6_handwasher_restored: stationary trolleys and motionless flaps are narrated; no approved restored frame exists."
     },
     "catering/beverage_promenade": {
       "title": "BEVERAGE PROMENADE",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/beverage_promenade.png",
       "suggestedFilename": "art/scenes/catering/beverage_promenade.png",
       "prompt": "Exact owner-selected Chapter 6 B04 v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 77400a15e3b19d2c3ccf75e3c13ba805497bca870e59c6de06321ebf62d6281b. Owner-selected B04 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B04_beverage_promenade_v02.png (git blob 29a6b81c11bf30794e7c96ca857b1648c6f5859b). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (21): ch6_beverage_boundary, ch6_beverage_rep, ch6_beverage_refuse, ch6_beverage_directions, ch6_beverage_sample, ch6_beverage_return_sample, ch6_beverage_counter_sample, ch6_beverage_sip, ch6_beverage_machine, ch6_beverage_family, ch6_beverage_demo, ch6_beverage_demo_answer, ch6_beverage_redirect, ch6_beverage_sign, ch6_beverage_return, ch6_beverage_plant, ch6_beverage_institutional, ch6_beverage_institutional_cup, ch6_beverage_institutional_safe, ch6_beverage_institutional_win, ch6_beverage_institutional_fatal. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): institutional_torrent > family > institutional_off; otherwise this default.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 77400a15e3b19d2c3ccf75e3c13ba805497bca870e59c6de06321ebf62d6281b. Owner-selected B04 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B04_beverage_promenade_v02.png (git blob 29a6b81c11bf30794e7c96ca857b1648c6f5859b). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (21): ch6_beverage_boundary, ch6_beverage_rep, ch6_beverage_refuse, ch6_beverage_directions, ch6_beverage_sample, ch6_beverage_return_sample, ch6_beverage_counter_sample, ch6_beverage_sip, ch6_beverage_machine, ch6_beverage_family, ch6_beverage_demo, ch6_beverage_demo_answer, ch6_beverage_redirect, ch6_beverage_sign, ch6_beverage_return, ch6_beverage_plant, ch6_beverage_institutional, ch6_beverage_institutional_cup, ch6_beverage_institutional_safe, ch6_beverage_institutional_win, ch6_beverage_institutional_fatal. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): institutional_torrent > family > institutional_off; otherwise this default.",
       "portraitBackground": {
         "title": "BEVERAGE REPRESENTATIVE — CONVERSATION BACKGROUND",
         "kind": "portrait-background",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "564x278",
-        "assetPath": null,
+        "assetPath": "art/scenes/catering/beverage_promenade_portrait_background.png",
         "suggestedFilename": "art/scenes/catering/beverage_promenade_portrait_background.png",
         "prompt": "Exact owner-selected Chapter 6 B10 v02 background; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-        "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 c858ea75adccac4ee4406cdc373a952006d6683523b0008efb096ec31ff16441. Owner-selected B10 v02 background (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@75aec910bbb3b59d911d5618eb474441caffe231:docs/chapter-06/artwork/review/B10_beverage_representative_v02_background.png (git blob 3030f1962ee10728b307448cc2a3bdab1382f8da). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Independently authored opaque conversation background behind the separate binary-alpha NPC foreground; the review composite is not installed."
+        "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 c858ea75adccac4ee4406cdc373a952006d6683523b0008efb096ec31ff16441. Owner-selected B10 v02 background (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@75aec910bbb3b59d911d5618eb474441caffe231:docs/chapter-06/artwork/review/B10_beverage_representative_v02_background.png (git blob 3030f1962ee10728b307448cc2a3bdab1382f8da). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Independently authored opaque conversation background behind the separate binary-alpha NPC foreground; the review composite is not installed."
       },
       "states": [
         {
           "id": "institutional_torrent",
           "title": "INSTITUTIONAL OUTLET DELIVERING",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3060,16 +3060,16 @@
               "chapter-06:ch6_beverage_institutional_fatal"
             ]
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/beverage_promenade_institutional_torrent.png",
           "suggestedFilename": "art/scenes/catering/states/beverage_promenade_institutional_torrent.png",
           "prompt": "Exact owner-selected Chapter 6 B06 v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 879c88f47ad785a76d68e773aeb4f76c08977471817ee7005178d5bd38a7b892. Owner-selected B06 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B06_institutional_torrent_v02.png (git blob 66b717683fd027ff035e933d4ceda80e75f33c40). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: institutional_torrent. Priority 1 of 3. Register demand nodes, extended to the fatal outcome node whose text is the same torrent (its aftermath picture stays the death screen)."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 879c88f47ad785a76d68e773aeb4f76c08977471817ee7005178d5bd38a7b892. Owner-selected B06 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B06_institutional_torrent_v02.png (git blob 66b717683fd027ff035e933d4ceda80e75f33c40). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: institutional_torrent. Priority 1 of 3. Register demand nodes, extended to the fatal outcome node whose text is the same torrent (its aftermath picture stays the death screen)."
         },
         {
           "id": "family",
           "title": "FAMILY JUG, REPRESENTATIVE BUSY",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3084,16 +3084,16 @@
               "flag": "ch6_beverage_redirected"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/beverage_promenade_family.png",
           "suggestedFilename": "art/scenes/catering/states/beverage_promenade_family.png",
           "prompt": "Exact owner-selected Chapter 6 B05 v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 c71fdd6d5f3470cf48bb1025e1040f229cf2cd27195a78fc80aa97c18408c0f6. Owner-selected B05 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B05_family_serving_v02.png (git blob f72b490c6a59bef0d8fef090840f9e9c46ec2e76). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: family. Priority 2 of 3. Register trigger ch6_beverage_redirected. Takes precedence over institutional_off when both hold (institutional first, then the family redirect): the redirect is the later event and the boundary text describes it."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 c71fdd6d5f3470cf48bb1025e1040f229cf2cd27195a78fc80aa97c18408c0f6. Owner-selected B05 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B05_family_serving_v02.png (git blob f72b490c6a59bef0d8fef090840f9e9c46ec2e76). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: family. Priority 2 of 3. Register trigger ch6_beverage_redirected. Takes precedence over institutional_off when both hold (institutional first, then the family redirect): the redirect is the later event and the boundary text describes it."
         },
         {
           "id": "institutional_off",
           "title": "INSTITUTIONAL OUTLET OFF, TANK FULL",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3119,28 +3119,28 @@
               "notFlag": "ch6_beverage_redirected"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/beverage_promenade_institutional_off.png",
           "suggestedFilename": "art/scenes/catering/states/beverage_promenade_institutional_off.png",
           "prompt": "Exact owner-selected Chapter 6 B07 v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 ea0050b76ecec563feb76489298839c9b51cb8c1d8f4bff092d08eb3ecb20fe8. Owner-selected B07 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B07_institutional_off_v02.png (git blob 78d5100d84b6781cbda5248af13c52ad03c29524). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: institutional_off. Priority 3 of 3. Register trigger ch6_institutional_attempted (persistent), at every promenade node except the three torrent nodes; yields to family."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 ea0050b76ecec563feb76489298839c9b51cb8c1d8f4bff092d08eb3ecb20fe8. Owner-selected B07 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B07_institutional_off_v02.png (git blob 78d5100d84b6781cbda5248af13c52ad03c29524). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: institutional_off. Priority 3 of 3. Register trigger ch6_institutional_attempted (persistent), at every promenade node except the three torrent nodes; yields to family."
         }
       ]
     },
     "catering/dish_return": {
       "title": "DISH RETURN",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/dish_return.png",
       "suggestedFilename": "art/scenes/catering/dish_return.png",
       "prompt": "Exact owner-selected Chapter 6 A05 dish return v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 8b02e137b2187cc210443d7ad0cd59cd2b9de81566cf56cf4138e2cc3a319834. Owner-selected A05 dish return v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A05_dish_return_v02.png (git blob c8fe222a3246240f0c899310b1a5832c1eed3bb0). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (3): ch6_wc_divert, ch6_wc_return_tray, ch6_dish_return_boundary. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): diverted; otherwise this default.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 8b02e137b2187cc210443d7ad0cd59cd2b9de81566cf56cf4138e2cc3a319834. Owner-selected A05 dish return v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A05_dish_return_v02.png (git blob c8fe222a3246240f0c899310b1a5832c1eed3bb0). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (3): ch6_wc_divert, ch6_wc_return_tray, ch6_dish_return_boundary. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): diverted; otherwise this default.",
       "states": [
         {
           "id": "diverted",
           "title": "BELT DIVERTED TO AUXILIARY WASHING",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3153,38 +3153,38 @@
               "flag": "ch6_handwasher_restored"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/dish_return_diverted.png",
           "suggestedFilename": "art/scenes/catering/states/dish_return_diverted.png",
           "prompt": "Exact owner-selected Chapter 6 A05 dish return diverted v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 9c88956397119f6210f0564847a2801bf3174f007b95a9aae04aaf03a7317daf. Owner-selected A05 dish return diverted v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A05_dish_return_diverted_v02.png (git blob 4d5ccc425574c4bee2e09786ab0f0ebaf7e3dba2). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: diverted. Priority 1 of 1. Restored-system state at every dish-return node."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 9c88956397119f6210f0564847a2801bf3174f007b95a9aae04aaf03a7317daf. Owner-selected A05 dish return diverted v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@9debe94830364152efce84cfeccb6c7c1399553f:docs/chapter-06/artwork/review/A05_dish_return_diverted_v02.png (git blob 4d5ccc425574c4bee2e09786ab0f0ebaf7e3dba2). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: diverted. Priority 1 of 1. Restored-system state at every dish-return node."
         }
       ]
     },
     "catering/refill_restaurant": {
       "title": "ALL YOU CAN EAT — REFILL RESTAURANT",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/refill_restaurant.png",
       "suggestedFilename": "art/scenes/catering/refill_restaurant.png",
       "prompt": "Exact owner-selected Chapter 6 B01 v07; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 b713b3f4a6f768fde264195fd87011fc22e2231d1a8471771b8dcb04a291cd3a. Owner-selected B01 v07 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B01_refill_restaurant_v07.png (git blob 495b97285b37138fcf139d48f7af251f7821d0ee). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (16): ch6_refill_boundary, ch6_refill_diner, ch6_refill_breakfast, ch6_refill_mother, ch6_refill_permission, ch6_refill_bathroom, ch6_refill_table, ch6_refill_lift, ch6_refill_clear, ch6_refill_stapler, ch6_refill_solved, ch6_refill_passage, ch6_potato_win, ch6_potato_fail, ch6_potato_spoon_win, ch6_potato_spoon_fail. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): diner_departed; otherwise this default. Reuse (potato_recess, ch6_refill_lift): base B01 (owner-resolved reuse); B03 table Focus is available from ch6_refill_table.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 b713b3f4a6f768fde264195fd87011fc22e2231d1a8471771b8dcb04a291cd3a. Owner-selected B01 v07 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B01_refill_restaurant_v07.png (git blob 495b97285b37138fcf139d48f7af251f7821d0ee). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (16): ch6_refill_boundary, ch6_refill_diner, ch6_refill_breakfast, ch6_refill_mother, ch6_refill_permission, ch6_refill_bathroom, ch6_refill_table, ch6_refill_lift, ch6_refill_clear, ch6_refill_stapler, ch6_refill_solved, ch6_refill_passage, ch6_potato_win, ch6_potato_fail, ch6_potato_spoon_win, ch6_potato_spoon_fail. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): diner_departed; otherwise this default. Reuse (potato_recess, ch6_refill_lift): base B01 (owner-resolved reuse); B03 table Focus is available from ch6_refill_table.",
       "portraitBackground": {
         "title": "DINER — CONVERSATION BACKGROUND",
         "kind": "portrait-background",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "564x278",
-        "assetPath": null,
+        "assetPath": "art/scenes/catering/refill_restaurant_portrait_background.png",
         "suggestedFilename": "art/scenes/catering/refill_restaurant_portrait_background.png",
         "prompt": "Exact owner-selected Chapter 6 B09 v02 background; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-        "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 46f413da75453053ba1cc2a9dd8a3573825f36e5c6250dca650265b2bad90844. Owner-selected B09 v02 background (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B09_diner_v02_background.png (git blob e2b1da0fdab1a294ceb0e1a350e3f27883860096). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Independently authored opaque conversation background behind the separate binary-alpha NPC foreground; the review composite is not installed."
+        "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 46f413da75453053ba1cc2a9dd8a3573825f36e5c6250dca650265b2bad90844. Owner-selected B09 v02 background (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B09_diner_v02_background.png (git blob e2b1da0fdab1a294ceb0e1a350e3f27883860096). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Independently authored opaque conversation background behind the separate binary-alpha NPC foreground; the review composite is not installed."
       },
       "states": [
         {
           "id": "diner_departed",
           "title": "NEAREST SEAT EMPTY, SERVICE SIGN DARK",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3197,28 +3197,28 @@
               "flag": "ch6_diner_helped"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/refill_restaurant_diner_departed.png",
           "suggestedFilename": "art/scenes/catering/states/refill_restaurant_diner_departed.png",
           "prompt": "Exact owner-selected Chapter 6 B02 v01; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 a05cbc6c073ebd623221f7d6ea72f9ccd599c2f1a92b6ac4ae1af6f1be802fdc. Owner-selected B02 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B02_refill_restaurant_departed_v01.png (git blob 9815aadda70035ee379032d9b2bb8fdb62bcacc5). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: diner_departed. Priority 1 of 1. Register trigger ch6_diner_helped. The flag is set on entry to ch6_refill_permission / ch6_refill_clear / ch6_refill_stapler, whose text still shows the man at the table, so (Chapter 4 docs/152 rule: a node-entry flag alone must not reveal a later state) those three nodes keep the seated base; the empty seat appears from ch6_refill_solved on."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 a05cbc6c073ebd623221f7d6ea72f9ccd599c2f1a92b6ac4ae1af6f1be802fdc. Owner-selected B02 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B02_refill_restaurant_departed_v01.png (git blob 9815aadda70035ee379032d9b2bb8fdb62bcacc5). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: diner_departed. Priority 1 of 1. Register trigger ch6_diner_helped. The flag is set on entry to ch6_refill_permission / ch6_refill_clear / ch6_refill_stapler, whose text still shows the man at the table, so (Chapter 4 docs/152 rule: a node-entry flag alone must not reveal a later state) those three nodes keep the seated base; the empty seat appears from ch6_refill_solved on."
         }
       ]
     },
     "catering/banquet_hall": {
       "title": "BANQUET HALL",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/banquet_hall.png",
       "suggestedFilename": "art/scenes/catering/banquet_hall.png",
       "prompt": "Exact owner-selected Chapter 6 F01 v03; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 0d23931c00875143f4dc8f8ffa634491c678a50359efba77dec18f053992733a. Owner-selected F01 v03 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@0c4168195c456725b4397dcf0aeaf99a06ce8253:docs/chapter-06/artwork/review/F01_banquet_hall_v03_314x206.png (git blob eee3bad79e0b773420e879040da70ebd85ed4787). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (15): ch6_banquet_boundary, ch6_banquet_reception, ch6_banquet_one, ch6_banquet_two, ch6_banquet_four, ch6_banquet_photo, ch6_banquet_ring, ch6_banquet_table, ch6_banquet_cloth_setup, ch6_banquet_cloth_success, ch6_banquet_cloth_failure, ch6_banquet_cross_setup, ch6_banquet_cross_success, ch6_banquet_cross_fatal, ch6_banquet_perimeter. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): broken_crockery > bare_wood > pudding > registered; otherwise this default.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 0d23931c00875143f4dc8f8ffa634491c678a50359efba77dec18f053992733a. Owner-selected F01 v03 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@0c4168195c456725b4397dcf0aeaf99a06ce8253:docs/chapter-06/artwork/review/F01_banquet_hall_v03_314x206.png (git blob eee3bad79e0b773420e879040da70ebd85ed4787). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (15): ch6_banquet_boundary, ch6_banquet_reception, ch6_banquet_one, ch6_banquet_two, ch6_banquet_four, ch6_banquet_photo, ch6_banquet_ring, ch6_banquet_table, ch6_banquet_cloth_setup, ch6_banquet_cloth_success, ch6_banquet_cloth_failure, ch6_banquet_cross_setup, ch6_banquet_cross_success, ch6_banquet_cross_fatal, ch6_banquet_perimeter. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): broken_crockery > bare_wood > pudding > registered; otherwise this default.",
       "states": [
         {
           "id": "broken_crockery",
           "title": "BROKEN CROCKERY, SWEEPING ARM",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3241,16 +3241,16 @@
               "flag": "ch6_banquet_crockery_broken"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/banquet_hall_broken_crockery.png",
           "suggestedFilename": "art/scenes/catering/states/banquet_hall_broken_crockery.png",
           "prompt": "Exact owner-selected Chapter 6 F06 v01; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 449052305ee84aeb2c4ab89099a1893c3ff9031b10b74c5b5e7f3a06e21f0b7a. Owner-selected F06 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@80e37edeab48e0020999f08162f4d99a7a97b9a8:docs/chapter-06/artwork/review/F06_banquet_broken_crockery_v01_314x206.png (git blob aebbdfd3970507f5058919d09799fdbe8bfccba0). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: broken_crockery. Priority 1 of 4. Priority 1 (tablecloth outcome; mutually exclusive with bare_wood: one roll)."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 449052305ee84aeb2c4ab89099a1893c3ff9031b10b74c5b5e7f3a06e21f0b7a. Owner-selected F06 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@80e37edeab48e0020999f08162f4d99a7a97b9a8:docs/chapter-06/artwork/review/F06_banquet_broken_crockery_v01_314x206.png (git blob aebbdfd3970507f5058919d09799fdbe8bfccba0). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: broken_crockery. Priority 1 of 4. Priority 1 (tablecloth outcome; mutually exclusive with bare_wood: one roll)."
         },
         {
           "id": "bare_wood",
           "title": "SETTINGS ON BARE WOOD, CLOTH ON CHAIR",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3273,16 +3273,16 @@
               "flag": "ch6_banquet_cloth_success"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/banquet_hall_bare_wood.png",
           "suggestedFilename": "art/scenes/catering/states/banquet_hall_bare_wood.png",
           "prompt": "Exact owner-selected Chapter 6 F05 v01; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 0a1c0e2404f989bf5195d02e744280ea7d0bb5954685b561c06795d855a78c88. Owner-selected F05 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@80e37edeab48e0020999f08162f4d99a7a97b9a8:docs/chapter-06/artwork/review/F05_banquet_bare_wood_v01_314x206.png (git blob fe33d8ad7c4643e59c7f063152612e559c36a5e2). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: bare_wood. Priority 2 of 4. Priority 1 (tablecloth outcome)."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 0a1c0e2404f989bf5195d02e744280ea7d0bb5954685b561c06795d855a78c88. Owner-selected F05 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@80e37edeab48e0020999f08162f4d99a7a97b9a8:docs/chapter-06/artwork/review/F05_banquet_bare_wood_v01_314x206.png (git blob fe33d8ad7c4643e59c7f063152612e559c36a5e2). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: bare_wood. Priority 2 of 4. Priority 1 (tablecloth outcome)."
         },
         {
           "id": "pudding",
           "title": "RESCUED PUDDING ON THE FAR PLATTER",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3306,16 +3306,16 @@
               "notFlag": "ch6_banquet_cloth_attempted"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/banquet_hall_pudding.png",
           "suggestedFilename": "art/scenes/catering/states/banquet_hall_pudding.png",
           "prompt": "Exact owner-selected Chapter 6 F02 v03; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 95191dd45b0f9b0ea5e64f6ee2609a47b7f2a864378250e4a4b4844db8f58abf. Owner-selected F02 v03 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@0c4168195c456725b4397dcf0aeaf99a06ce8253:docs/chapter-06/artwork/review/F02_banquet_pudding_v03_314x206.png (git blob 0d73479826c2154b59a114976328d53bb93c09a8). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: pudding. Priority 3 of 4. Priority 2: shown while no tablecloth outcome has happened."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 95191dd45b0f9b0ea5e64f6ee2609a47b7f2a864378250e4a4b4844db8f58abf. Owner-selected F02 v03 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@0c4168195c456725b4397dcf0aeaf99a06ce8253:docs/chapter-06/artwork/review/F02_banquet_pudding_v03_314x206.png (git blob 0d73479826c2154b59a114976328d53bb93c09a8). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: pudding. Priority 3 of 4. Priority 2: shown while no tablecloth outcome has happened."
         },
         {
           "id": "registered",
           "title": "PLACE RESERVED (REGISTRATION MARKER)",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3340,38 +3340,38 @@
               "untried": "ch6_banquet_tablecloth"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/banquet_hall_registered.png",
           "suggestedFilename": "art/scenes/catering/states/banquet_hall_registered.png",
           "prompt": "Exact owner-selected Chapter 6 F04 v01; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 90b7aee8966c768201dfee4d5cece8ad4d90095697b6ad1ee93654efe1695532. Owner-selected F04 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@80e37edeab48e0020999f08162f4d99a7a97b9a8:docs/chapter-06/artwork/review/F04_banquet_registered_v01_314x206.png (git blob b9326d0db780a707758bac00c9304e28e9926952). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: registered. Priority 4 of 4. Priority 3: the smallest local change (a 16x6 place marker); party size 1/2/4 stays with the reception Focus and the text."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 90b7aee8966c768201dfee4d5cece8ad4d90095697b6ad1ee93654efe1695532. Owner-selected F04 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@80e37edeab48e0020999f08162f4d99a7a97b9a8:docs/chapter-06/artwork/review/F04_banquet_registered_v01_314x206.png (git blob b9326d0db780a707758bac00c9304e28e9926952). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: registered. Priority 4 of 4. Priority 3: the smallest local change (a 16x6 place marker); party size 1/2/4 stays with the reception Focus and the text."
         }
       ]
     },
     "catering/food_expo": {
       "title": "THE FOOD OF TOMORROW",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/food_expo.png",
       "suggestedFilename": "art/scenes/catering/food_expo.png",
       "prompt": "Exact owner-selected Chapter 6 C01 v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 bcc6c449eaf439f7527b4b5f12abcbca3a20c8004d701e7dad67819ea96b4737. Owner-selected C01 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/C01_food_expo_v02.png (git blob 4789fef5a9ab97cb3da8382c230f12f8d68f6ecf). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (17): ch6_food_expo_boundary, ch6_food_analyser, ch6_food_analyser_sample, ch6_food_analyser_ball, ch6_food_analyser_bits, ch6_food_dinner, ch6_food_presenter, ch6_food_vegetation, ch6_food_seeds, ch6_food_dinner_focus, ch6_food_dinner_watch, ch6_food_dinner_challenge, ch6_food_dinner_commit, ch6_food_dinner_win, ch6_food_dinner_foam, ch6_food_dinner_fatal, ch6_food_digestive_display. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): dinner_expanded > dinner_slumped > dinner_deflated; otherwise this default.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 bcc6c449eaf439f7527b4b5f12abcbca3a20c8004d701e7dad67819ea96b4737. Owner-selected C01 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/C01_food_expo_v02.png (git blob 4789fef5a9ab97cb3da8382c230f12f8d68f6ecf). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (17): ch6_food_expo_boundary, ch6_food_analyser, ch6_food_analyser_sample, ch6_food_analyser_ball, ch6_food_analyser_bits, ch6_food_dinner, ch6_food_presenter, ch6_food_vegetation, ch6_food_seeds, ch6_food_dinner_focus, ch6_food_dinner_watch, ch6_food_dinner_challenge, ch6_food_dinner_commit, ch6_food_dinner_win, ch6_food_dinner_foam, ch6_food_dinner_fatal, ch6_food_digestive_display. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): dinner_expanded > dinner_slumped > dinner_deflated; otherwise this default.",
       "portraitBackground": {
         "title": "FOOD PRESENTER — CONVERSATION BACKGROUND",
         "kind": "portrait-background",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "564x278",
-        "assetPath": null,
+        "assetPath": "art/scenes/catering/food_expo_portrait_background.png",
         "suggestedFilename": "art/scenes/catering/food_expo_portrait_background.png",
         "prompt": "Exact owner-selected Chapter 6 C09 v02 background; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-        "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 6bd5b98ebe0d435f4535cc790411b6e0b3fe3913f779c7b7ae4c6623d0e5fc43. Owner-selected C09 v02 background (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@6cca0106eaae741bdb37fe9bb9ce737b4ce097d9:docs/chapter-06/artwork/review/C09_food_presenter_v02_background.png (git blob 00b75ee80b8864e82903d345fcac9749b5dcd869). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Independently authored opaque conversation background behind the separate binary-alpha NPC foreground; the review composite is not installed."
+        "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 6bd5b98ebe0d435f4535cc790411b6e0b3fe3913f779c7b7ae4c6623d0e5fc43. Owner-selected C09 v02 background (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@6cca0106eaae741bdb37fe9bb9ce737b4ce097d9:docs/chapter-06/artwork/review/C09_food_presenter_v02_background.png (git blob 00b75ee80b8864e82903d345fcac9749b5dcd869). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Independently authored opaque conversation background behind the separate binary-alpha NPC foreground; the review composite is not installed."
       },
       "states": [
         {
           "id": "dinner_expanded",
           "title": "DISPLAY DINNER EXPANDED",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3382,16 +3382,16 @@
               "chapter-06:ch6_food_dinner_fatal"
             ]
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/food_expo_dinner_expanded.png",
           "suggestedFilename": "art/scenes/catering/states/food_expo_dinner_expanded.png",
           "prompt": "Exact owner-selected Chapter 6 C02 v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 f23e47fa15f968a97ce00dcceae69319d5153cf7d759abd2f6f212ed5b31326d. Owner-selected C02 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/C02_dinner_expanded_v02.png (git blob 0cb9385155a96bd5b549acc51016a34f77774c75). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: dinner_expanded. Priority 1 of 3. Register demand nodes ch6_food_dinner_watch / ch6_food_dinner_win (the expansion moment), extended to ch6_food_dinner_commit (the cube swells to a beach ball) and the fatal node (the mound fills the enclosure). Overrides the finished-state images set on entry to watch / win / fatal."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 f23e47fa15f968a97ce00dcceae69319d5153cf7d759abd2f6f212ed5b31326d. Owner-selected C02 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/C02_dinner_expanded_v02.png (git blob 0cb9385155a96bd5b549acc51016a34f77774c75). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: dinner_expanded. Priority 1 of 3. Register demand nodes ch6_food_dinner_watch / ch6_food_dinner_win (the expansion moment), extended to ch6_food_dinner_commit (the cube swells to a beach ball) and the fatal node (the mound fills the enclosure). Overrides the finished-state images set on entry to watch / win / fatal."
         },
         {
           "id": "dinner_slumped",
           "title": "DISPLAY SWITCHED OFF, MOUND SLUMPED",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3412,16 +3412,16 @@
               "notFlag": "ch6_food_foam_released"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/food_expo_dinner_slumped.png",
           "suggestedFilename": "art/scenes/catering/states/food_expo_dinner_slumped.png",
           "prompt": "Exact owner-selected Chapter 6 C03 v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 3afab82085682d155d6b33623b485732107da54b53e7d735edafc096bf80db16. Owner-selected C03 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/C03_dinner_slumped_v02.png (git blob 2e9be8e88857e21b1101bc80c1e756ad7f6c2c0e). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: dinner_slumped. Priority 2 of 3. Register: finished, outcome watched / won; persistent on every later food-expo visit."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 3afab82085682d155d6b33623b485732107da54b53e7d735edafc096bf80db16. Owner-selected C03 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/C03_dinner_slumped_v02.png (git blob 2e9be8e88857e21b1101bc80c1e756ad7f6c2c0e). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: dinner_slumped. Priority 2 of 3. Register: finished, outcome watched / won; persistent on every later food-expo visit."
         },
         {
           "id": "dinner_deflated",
           "title": "DISPLAY DINNER DEFLATED TO A PUDDLE",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3442,48 +3442,48 @@
               "flag": "ch6_food_foam_released"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/food_expo_dinner_deflated.png",
           "suggestedFilename": "art/scenes/catering/states/food_expo_dinner_deflated.png",
           "prompt": "Exact owner-selected Chapter 6 C04 v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 82ccad9e456bcfb99fb7351e024c9a88c14b8dd40c0c830327011b7d467735b8. Owner-selected C04 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/C04_dinner_deflated_v02.png (git blob 5fae8510c821ddca847d45cb0271f85b4703ee24). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: dinner_deflated. Priority 3 of 3. Register trigger ch6_food_foam_released (set by the choice, so it shows from the foam node on)."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 82ccad9e456bcfb99fb7351e024c9a88c14b8dd40c0c830327011b7d467735b8. Owner-selected C04 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/C04_dinner_deflated_v02.png (git blob 5fae8510c821ddca847d45cb0271f85b4703ee24). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: dinner_deflated. Priority 3 of 3. Register trigger ch6_food_foam_released (set by the choice, so it shows from the foam node on)."
         }
       ]
     },
     "catering/digestive_demonstration": {
       "title": "THE COMPLETE DIGESTIVE CYCLE",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/digestive_demonstration.png",
       "suggestedFilename": "art/scenes/catering/digestive_demonstration.png",
       "prompt": "Exact owner-selected Chapter 6 C07 v01; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 4d9692c27537dec22531e3ad6c134b904ade4cfe104536a72bafc56058337745. Owner-selected C07 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@6cca0106eaae741bdb37fe9bb9ce737b4ce097d9:docs/chapter-06/artwork/review/C07_digestive_demonstration_v01_314x206.png (git blob feb17d3e592f002586aaf644cbdeaf7eeac9540b). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (7): ch6_demo_boundary, ch6_digestive_presenter, ch6_digestive_toilet, ch6_digestive_watch, ch6_digestive_directions, ch6_digestive_toilet_attempt, ch6_digestive_toilet_fatal. Reuse (demonstration, ch6_digestive_watch): base C07 (owner-resolved reuse); C08 cutaway Focus is available from ch6_digestive_toilet.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 4d9692c27537dec22531e3ad6c134b904ade4cfe104536a72bafc56058337745. Owner-selected C07 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@6cca0106eaae741bdb37fe9bb9ce737b4ce097d9:docs/chapter-06/artwork/review/C07_digestive_demonstration_v01_314x206.png (git blob feb17d3e592f002586aaf644cbdeaf7eeac9540b). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (7): ch6_demo_boundary, ch6_digestive_presenter, ch6_digestive_toilet, ch6_digestive_watch, ch6_digestive_directions, ch6_digestive_toilet_attempt, ch6_digestive_toilet_fatal. Reuse (demonstration, ch6_digestive_watch): base C07 (owner-resolved reuse); C08 cutaway Focus is available from ch6_digestive_toilet.",
       "portraitBackground": {
         "title": "DIGESTIVE DEMONSTRATOR — CONVERSATION BACKGROUND",
         "kind": "portrait-background",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "564x278",
-        "assetPath": null,
+        "assetPath": "art/scenes/catering/digestive_demonstration_portrait_background.png",
         "suggestedFilename": "art/scenes/catering/digestive_demonstration_portrait_background.png",
         "prompt": "Exact owner-selected Chapter 6 C10 v01 background; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-        "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 6b4b9a0b2609765d232d73926b04a5a4821e7e23b880e7ca32cd16a9b5bfcb6c. Owner-selected C10 v01 background (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@7c94b1ec3d930854658ef4ad611084129621328b:docs/chapter-06/artwork/review/C10_digestive_demonstrator_v01_background.png (git blob e74258644e17b1ab01ebf4b1e5c6cfe3ddcd03f6). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Independently authored opaque conversation background behind the separate binary-alpha NPC foreground; the review composite is not installed."
+        "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 6b4b9a0b2609765d232d73926b04a5a4821e7e23b880e7ca32cd16a9b5bfcb6c. Owner-selected C10 v01 background (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@7c94b1ec3d930854658ef4ad611084129621328b:docs/chapter-06/artwork/review/C10_digestive_demonstrator_v01_background.png (git blob e74258644e17b1ab01ebf4b1e5c6cfe3ddcd03f6). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Independently authored opaque conversation background behind the separate binary-alpha NPC foreground; the review composite is not installed."
       }
     },
     "catering/public_cooking_exhibition": {
       "title": "AUTOMATIC COOKERY THEATRE",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/public_cooking_exhibition.png",
       "suggestedFilename": "art/scenes/catering/public_cooking_exhibition.png",
       "prompt": "Exact owner-selected Chapter 6 D01 v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 f9dcba07dfec99df28fa2adf67ea66347d8dd05cfa20a2945cca8ce50fe329b5. Owner-selected D01 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@ba449d98496cc962a083b2f9394427503b591b4e:docs/chapter-06/artwork/review/D01_cookery_theatre_v02_314x206.png (git blob afffb3859c82f8dd51820a918b140c71617b5d7b). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (7): ch6_cooking_demo, ch6_pudding_focus, ch6_pudding_rescue, ch6_pudding_success, ch6_pudding_boathook, ch6_pudding_safe, ch6_pudding_fatal. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): saved > spilled; otherwise this default.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 f9dcba07dfec99df28fa2adf67ea66347d8dd05cfa20a2945cca8ce50fe329b5. Owner-selected D01 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@ba449d98496cc962a083b2f9394427503b591b4e:docs/chapter-06/artwork/review/D01_cookery_theatre_v02_314x206.png (git blob afffb3859c82f8dd51820a918b140c71617b5d7b). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (7): ch6_cooking_demo, ch6_pudding_focus, ch6_pudding_rescue, ch6_pudding_success, ch6_pudding_boathook, ch6_pudding_safe, ch6_pudding_fatal. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): saved > spilled; otherwise this default.",
       "states": [
         {
           "id": "saved",
           "title": "PUDDING SAVED ON THE PLATTER",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3496,16 +3496,16 @@
               "flag": "ch6_pudding_saved"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/public_cooking_exhibition_saved.png",
           "suggestedFilename": "art/scenes/catering/states/public_cooking_exhibition_saved.png",
           "prompt": "Exact owner-selected Chapter 6 D02 v01; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 dc5acd5be138d2593348015b0b1032d6da97b5b2f95ca778dc3241b1d267702a. Owner-selected D02 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@de51cfa6f3cb2bd86bbdf152a5332e8ac14d6196:docs/chapter-06/artwork/review/D02_pudding_saved_v01_314x206.png (git blob 72e2de5128e9e2e3460c8a4a0183835e7dc2484a). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: saved. Priority 1 of 2. Register trigger ch6_pudding_saved."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 dc5acd5be138d2593348015b0b1032d6da97b5b2f95ca778dc3241b1d267702a. Owner-selected D02 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@de51cfa6f3cb2bd86bbdf152a5332e8ac14d6196:docs/chapter-06/artwork/review/D02_pudding_saved_v01_314x206.png (git blob 72e2de5128e9e2e3460c8a4a0183835e7dc2484a). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: saved. Priority 1 of 2. Register trigger ch6_pudding_saved."
         },
         {
           "id": "spilled",
           "title": "PUDDING SPILLED BESIDE THE PLATTER",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3518,28 +3518,28 @@
               "notFlag": "ch6_pudding_saved"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/public_cooking_exhibition_spilled.png",
           "suggestedFilename": "art/scenes/catering/states/public_cooking_exhibition_spilled.png",
           "prompt": "Exact owner-selected Chapter 6 D03 v01; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 1e8f3670d966ee4b4e1a316da8d14198eb1c0f133c52fa3889b7523e766404b0. Owner-selected D03 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@de51cfa6f3cb2bd86bbdf152a5332e8ac14d6196:docs/chapter-06/artwork/review/D03_pudding_spilled_v01_314x206.png (git blob dba80b8a53f35e88f2edd4c587cec37e7cb0bf79). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: spilled. Priority 2 of 2. Register: finished and not saved, NONFATAL only; ch6_pudding_fatal keeps the base scene behind its death screen."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 1e8f3670d966ee4b4e1a316da8d14198eb1c0f133c52fa3889b7523e766404b0. Owner-selected D03 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@de51cfa6f3cb2bd86bbdf152a5332e8ac14d6196:docs/chapter-06/artwork/review/D03_pudding_spilled_v01_314x206.png (git blob dba80b8a53f35e88f2edd4c587cec37e7cb0bf79). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: spilled. Priority 2 of 2. Register: finished and not saved, NONFATAL only; ch6_pudding_fatal keeps the base scene behind its death screen."
         }
       ]
     },
     "catering/backstage_passage": {
       "title": "BACKSTAGE SERVICE PASSAGE",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/backstage_passage.png",
       "suggestedFilename": "art/scenes/catering/backstage_passage.png",
       "prompt": "Exact owner-selected Chapter 6 D05 v02 (closed); do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 d936bcc43a97dc648ddf3f1f63bb813f3a5036d96a84853a3302a694ae4c0d53. Owner-selected D05 v02 (closed) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@850e7c7ac787ded14c9323a53c4d20f9ced704a9:docs/chapter-06/artwork/review/D05_backstage_closed_v02_314x206.png (git blob 5df504d34f4e002258e6a0f9b57fc1f85f7bc427). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (5): ch6_backstage_passage, ch6_backstage_staff_pass, ch6_backstage_examiner, ch6_exhibition_exit_approach, ch6_exit_exhibition_side. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): authorized_access; otherwise this default. Reuse (side_departure, ch6_exit_exhibition_side): state authorized_access (D05 v02 open passage, owner-resolved reuse).",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 d936bcc43a97dc648ddf3f1f63bb813f3a5036d96a84853a3302a694ae4c0d53. Owner-selected D05 v02 (closed) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@850e7c7ac787ded14c9323a53c4d20f9ced704a9:docs/chapter-06/artwork/review/D05_backstage_closed_v02_314x206.png (git blob 5df504d34f4e002258e6a0f9b57fc1f85f7bc427). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (5): ch6_backstage_passage, ch6_backstage_staff_pass, ch6_backstage_examiner, ch6_exhibition_exit_approach, ch6_exit_exhibition_side. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): authorized_access; otherwise this default. Reuse (side_departure, ch6_exit_exhibition_side): state authorized_access (D05 v02 open passage, owner-resolved reuse).",
       "states": [
         {
           "id": "authorized_access",
           "title": "SERVICE DOOR OPEN",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3549,28 +3549,28 @@
               "chapter-06:ch6_exit_exhibition_side"
             ]
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/backstage_passage_authorized_access.png",
           "suggestedFilename": "art/scenes/catering/states/backstage_passage_authorized_access.png",
           "prompt": "Exact owner-selected Chapter 6 D05 v02 (open); do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 2305591db027b05153e723cdf77d49c549ce154d498c844282b2779751129ea9. Owner-selected D05 v02 (open) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@850e7c7ac787ded14c9323a53c4d20f9ced704a9:docs/chapter-06/artwork/review/D05_backstage_open_v02_314x206.png (git blob badd96f5c8cdacacf6b8740671b3d1b8cb087044). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: authorized_access. Priority 1 of 1. Register trigger 'staff shown OR examiner shown' cannot be one condition (no OR in the rules); the door is opened in the two showing nodes, which are bound by node. The revisit text of ch6_backstage_passage describes the attendant checking passes, so the closed default stays there. Also the owner-resolved reuse for the exhibition-side departure (D05 open passage)."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 2305591db027b05153e723cdf77d49c549ce154d498c844282b2779751129ea9. Owner-selected D05 v02 (open) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@850e7c7ac787ded14c9323a53c4d20f9ced704a9:docs/chapter-06/artwork/review/D05_backstage_open_v02_314x206.png (git blob badd96f5c8cdacacf6b8740671b3d1b8cb087044). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: authorized_access. Priority 1 of 1. Register trigger 'staff shown OR examiner shown' cannot be one condition (no OR in the rules); the door is opened in the two showing nodes, which are bound by node. The revisit text of ch6_backstage_passage describes the attendant checking passes, so the closed default stays there. Also the owner-resolved reuse for the exhibition-side departure (D05 open passage)."
         }
       ]
     },
     "catering/industrial_scullery": {
       "title": "INDUSTRIAL SCULLERY",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/industrial_scullery.png",
       "suggestedFilename": "art/scenes/catering/industrial_scullery.png",
       "prompt": "Exact owner-selected Chapter 6 E03 v01 (active); do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 d71ae23fb68162959a8024c2e05f7de4e5c011dee9133d22aeb594959dc80d71. Owner-selected E03 v01 (active) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@306c28076b69745ef3c4cc7f912c12c916e9b413:docs/chapter-06/artwork/review/E03_scullery_active_v01_314x206.png (git blob eed883156a14cfa58903e98261af4717cdcbf6c8). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (10): ch6_scullery_washer, ch6_scullery_tray, ch6_scullery_tray_success, ch6_scullery_tray_fatal, ch6_scullery_walkway, ch6_pressure_cabinet, ch6_pressure_handle_step, ch6_pressure_handle_hook, ch6_pressure_leave, ch6_pressure_restore. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): standby > maintenance_landing > maintenance_landing_standby; otherwise this default.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 d71ae23fb68162959a8024c2e05f7de4e5c011dee9133d22aeb594959dc80d71. Owner-selected E03 v01 (active) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@306c28076b69745ef3c4cc7f912c12c916e9b413:docs/chapter-06/artwork/review/E03_scullery_active_v01_314x206.png (git blob eed883156a14cfa58903e98261af4717cdcbf6c8). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (10): ch6_scullery_washer, ch6_scullery_tray, ch6_scullery_tray_success, ch6_scullery_tray_fatal, ch6_scullery_walkway, ch6_pressure_cabinet, ch6_pressure_handle_step, ch6_pressure_handle_hook, ch6_pressure_leave, ch6_pressure_restore. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): standby > maintenance_landing > maintenance_landing_standby; otherwise this default.",
       "states": [
         {
           "id": "standby",
           "title": "DISHWASHER STANDBY",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3583,16 +3583,16 @@
               "flag": "ch6_handwasher_restored"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/industrial_scullery_standby.png",
           "suggestedFilename": "art/scenes/catering/states/industrial_scullery_standby.png",
           "prompt": "Exact owner-selected Chapter 6 E03 v01 (standby); do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 443694289d0d5440c302fb22f2cb499cfda4518cc6f14516f4fcf08c0a6d4c0f. Owner-selected E03 v01 (standby) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@306c28076b69745ef3c4cc7f912c12c916e9b413:docs/chapter-06/artwork/review/E03_scullery_standby_v01_314x206.png (git blob 5b45531d8530abaee493d6f15415a742e9f97c9c). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: standby. Priority 1 of 3. Restored-system state on the scullery camera."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 443694289d0d5440c302fb22f2cb499cfda4518cc6f14516f4fcf08c0a6d4c0f. Owner-selected E03 v01 (standby) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@306c28076b69745ef3c4cc7f912c12c916e9b413:docs/chapter-06/artwork/review/E03_scullery_standby_v01_314x206.png (git blob 5b45531d8530abaee493d6f15415a742e9f97c9c). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: standby. Priority 1 of 3. Restored-system state on the scullery camera."
         },
         {
           "id": "maintenance_landing",
           "title": "MAINTENANCE LANDING (DISHWASHER RUNNING)",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3607,16 +3607,16 @@
               "notFlag": "ch6_handwasher_restored"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/industrial_scullery_maintenance_landing.png",
           "suggestedFilename": "art/scenes/catering/states/industrial_scullery_maintenance_landing.png",
           "prompt": "Exact owner-selected Chapter 6 E05 v02 (active); do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 89011168661208c0b7ebf8cf92e5104fa9598369832fe249e5c5d7f0dc97f5cb. Owner-selected E05 v02 (active) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@26837dce64addeb3bd46d6a8e837073a90f8bbd8:docs/chapter-06/artwork/review/E05_maintenance_landing_active_v02_314x206.png (git blob 9027e2827f53a7adba9ad671d0f45a55d3ad08f0). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: maintenance_landing + tray_shortcut. Priority 2 of 3. One state serves both register variants maintenance_landing and tray_shortcut, which select the identical E05 v02 active PNG (installed once)."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 89011168661208c0b7ebf8cf92e5104fa9598369832fe249e5c5d7f0dc97f5cb. Owner-selected E05 v02 (active) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@26837dce64addeb3bd46d6a8e837073a90f8bbd8:docs/chapter-06/artwork/review/E05_maintenance_landing_active_v02_314x206.png (git blob 9027e2827f53a7adba9ad671d0f45a55d3ad08f0). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: maintenance_landing + tray_shortcut. Priority 2 of 3. One state serves both register variants maintenance_landing and tray_shortcut, which select the identical E05 v02 active PNG (installed once)."
         },
         {
           "id": "maintenance_landing_standby",
           "title": "MAINTENANCE LANDING (DISHWASHER STANDBY)",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3627,28 +3627,28 @@
               "flag": "ch6_handwasher_restored"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/industrial_scullery_maintenance_landing_standby.png",
           "suggestedFilename": "art/scenes/catering/states/industrial_scullery_maintenance_landing_standby.png",
           "prompt": "Exact owner-selected Chapter 6 E05 v02 (standby); do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 4e350ab0e3cb2ce33ed47a95cbf583bf6172f7430b912459045eadf0c79a2afb. Owner-selected E05 v02 (standby) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@26837dce64addeb3bd46d6a8e837073a90f8bbd8:docs/chapter-06/artwork/review/E05_maintenance_landing_standby_v02_314x206.png (git blob ed705ee8d313411581fffaa10a7f12ef5c85cdd7). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: maintenance_landing (standby). Priority 3 of 3. The restored landing view recorded in the selected E05 v02 entry (standby field); restored-system precedence."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 4e350ab0e3cb2ce33ed47a95cbf583bf6172f7430b912459045eadf0c79a2afb. Owner-selected E05 v02 (standby) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@26837dce64addeb3bd46d6a8e837073a90f8bbd8:docs/chapter-06/artwork/review/E05_maintenance_landing_standby_v02_314x206.png (git blob ed705ee8d313411581fffaa10a7f12ef5c85cdd7). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: maintenance_landing (standby). Priority 3 of 3. The restored landing view recorded in the selected E05 v02 entry (standby field); restored-system precedence."
         }
       ]
     },
     "catering/distribution_hall": {
       "title": "DISTRIBUTION HALL",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/distribution_hall.png",
       "suggestedFilename": "art/scenes/catering/distribution_hall.png",
       "prompt": "Exact owner-selected Chapter 6 G01 v01; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 f38f883b316f34010cda254bb121d758877c118c0c7c2a45656f53e5fae28a5e. Owner-selected G01 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@6900dbd0a504e0c15f542a5820b94910d158d3fb:docs/chapter-06/artwork/review/G01_distribution_hall_v01_314x206.png (git blob 88d6fb7f392f62ffe2831c904fbc868330310614). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (17): ch6_dispatch_boundary, ch6_dispatch_machine, ch6_dispatch_address, ch6_dispatch_label_release, ch6_dispatch_label_spoon, ch6_dispatch_label, ch6_dispatch_self_label, ch6_dispatch_self_commit, ch6_dispatch_self_retreat, ch6_dispatch_self_success, ch6_dispatch_self_cloth, ch6_dispatch_self_fatal, ch6_dispatch_packaging, ch6_dispatch_unwrapped, ch6_dispatch_unwrapped_success, ch6_dispatch_unwrapped_failure, ch6_dispatch_unwrapped_hook. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): label_printed; otherwise this default. Reuse (packing_action, ch6_dispatch_self_commit, ch6_dispatch_unwrapped): base G01 or label_printed as the flag decides (owner-resolved reuse); G03 packing Focus available from ch6_dispatch_packaging.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 f38f883b316f34010cda254bb121d758877c118c0c7c2a45656f53e5fae28a5e. Owner-selected G01 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@6900dbd0a504e0c15f542a5820b94910d158d3fb:docs/chapter-06/artwork/review/G01_distribution_hall_v01_314x206.png (git blob 88d6fb7f392f62ffe2831c904fbc868330310614). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (17): ch6_dispatch_boundary, ch6_dispatch_machine, ch6_dispatch_address, ch6_dispatch_label_release, ch6_dispatch_label_spoon, ch6_dispatch_label, ch6_dispatch_self_label, ch6_dispatch_self_commit, ch6_dispatch_self_retreat, ch6_dispatch_self_success, ch6_dispatch_self_cloth, ch6_dispatch_self_fatal, ch6_dispatch_packaging, ch6_dispatch_unwrapped, ch6_dispatch_unwrapped_success, ch6_dispatch_unwrapped_failure, ch6_dispatch_unwrapped_hook. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): label_printed; otherwise this default. Reuse (packing_action, ch6_dispatch_self_commit, ch6_dispatch_unwrapped): base G01 or label_printed as the flag decides (owner-resolved reuse); G03 packing Focus available from ch6_dispatch_packaging.",
       "states": [
         {
           "id": "label_printed",
           "title": "DELIVERY LABEL PRINTED",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3674,48 +3674,48 @@
               "flag": "ch6_dispatch_label_printed"
             }
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/distribution_hall_label_printed.png",
           "suggestedFilename": "art/scenes/catering/states/distribution_hall_label_printed.png",
           "prompt": "Exact owner-selected Chapter 6 G01 printed v01; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 94766fbc24c4d967a97eb5afac0f9cc02eb71dd51b1908a41db1024a09ee79be. Owner-selected G01 printed v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@63fa77c79ea8733e6f7370e58c1108e512c3f786:docs/chapter-06/artwork/review/G01_distribution_hall_printed_v01_314x206.png (git blob ee45b3267a45ec5c000372ad17b6e74db8bfbe20). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: label_printed. Priority 1 of 1. Register trigger, persistent."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 94766fbc24c4d967a97eb5afac0f9cc02eb71dd51b1908a41db1024a09ee79be. Owner-selected G01 printed v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@63fa77c79ea8733e6f7370e58c1108e512c3f786:docs/chapter-06/artwork/review/G01_distribution_hall_printed_v01_314x206.png (git blob ee45b3267a45ec5c000372ad17b6e74db8bfbe20). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: label_printed. Priority 1 of 1. Register trigger, persistent."
         }
       ]
     },
     "catering/public_exit": {
       "title": "BANQUET HALL PUBLIC EXIT",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/public_exit.png",
       "suggestedFilename": "art/scenes/catering/public_exit.png",
       "prompt": "Exact owner-selected Chapter 6 F07 v01; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 b2f50d2ea8cba0a6982a293ea958e8d05e271e3f2b2bb9cfd7ed09e1ba705f13. Owner-selected F07 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5ed125cac7bb92c15ecda40be47031d7967d71ce:docs/chapter-06/artwork/review/F07_public_exit_v01_314x206.png (git blob 80902f316169dfcee063776f246c8480d54497da). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (2): ch6_public_exit_boundary, ch6_exit_public_walkway. departure (ch6_exit_public_walkway): base: the register selects the identical F07 v01 PNG."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 b2f50d2ea8cba0a6982a293ea958e8d05e271e3f2b2bb9cfd7ed09e1ba705f13. Owner-selected F07 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5ed125cac7bb92c15ecda40be47031d7967d71ce:docs/chapter-06/artwork/review/F07_public_exit_v01_314x206.png (git blob 80902f316169dfcee063776f246c8480d54497da). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (2): ch6_public_exit_boundary, ch6_exit_public_walkway. departure (ch6_exit_public_walkway): base: the register selects the identical F07 v01 PNG."
     },
     "catering/dispatch_yard": {
       "title": "DISPATCH YARD",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/dispatch_yard.png",
       "suggestedFilename": "art/scenes/catering/dispatch_yard.png",
       "prompt": "Exact owner-selected Chapter 6 G04 v01; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 0679fd4a846d5ea03ba8c6b56e206bc41f0e3a8e956103d22b7781205bfe8147. Owner-selected G04 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@63005a4bc07ddb8862e6a83deb6bc0e50d4c6b20:docs/chapter-06/artwork/review/G04_dispatch_yard_v01_314x206.png (git blob 120b702ad9150dc1f6701f743afb836f64331dfb). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (4): ch6_dispatch_loading, ch6_dispatch_staff, ch6_dispatch_exit_boundary, ch6_exit_dispatch_road. departure (ch6_exit_dispatch_road): base: the register selects the identical G04 v01 PNG."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 0679fd4a846d5ea03ba8c6b56e206bc41f0e3a8e956103d22b7781205bfe8147. Owner-selected G04 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@63005a4bc07ddb8862e6a83deb6bc0e50d4c6b20:docs/chapter-06/artwork/review/G04_dispatch_yard_v01_314x206.png (git blob 120b702ad9150dc1f6701f743afb836f64331dfb). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (4): ch6_dispatch_loading, ch6_dispatch_staff, ch6_dispatch_exit_boundary, ch6_exit_dispatch_road. departure (ch6_exit_dispatch_road): base: the register selects the identical G04 v01 PNG."
     },
     "catering/service_exit": {
       "title": "PERSONNEL EXIT",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/catering/service_exit.png",
       "suggestedFilename": "art/scenes/catering/service_exit.png",
       "prompt": "Exact owner-selected Chapter 6 G05 v02 (closed); do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 f0716b83fa4c36da4ab305393fdbabfdca55121a79f68f4c258e57a97a4a8099. Owner-selected G05 v02 (closed) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@52d55b81d0285afea9f20cc1cbb67b680c2bdac9:docs/chapter-06/artwork/review/G05_service_exit_closed_v02_314x206.png (git blob de0d728ce964d3721741ca188994b39ea8493d22). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Nodes (2): ch6_service_exit_boundary, ch6_exit_staff_passage. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): departure; otherwise this default.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 f0716b83fa4c36da4ab305393fdbabfdca55121a79f68f4c258e57a97a4a8099. Owner-selected G05 v02 (closed) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@52d55b81d0285afea9f20cc1cbb67b680c2bdac9:docs/chapter-06/artwork/review/G05_service_exit_closed_v02_314x206.png (git blob de0d728ce964d3721741ca188994b39ea8493d22). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (2): ch6_service_exit_boundary, ch6_exit_staff_passage. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): departure; otherwise this default.",
       "states": [
         {
           "id": "departure",
           "title": "PERSONNEL EXIT OPEN TO DAYLIGHT",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -3723,10 +3723,10 @@
               "chapter-06:ch6_exit_staff_passage"
             ]
           },
-          "assetPath": null,
+          "assetPath": "art/scenes/catering/states/service_exit_departure.png",
           "suggestedFilename": "art/scenes/catering/states/service_exit_departure.png",
           "prompt": "Exact owner-selected Chapter 6 G05 v02 (open); do not regenerate, redraw, resample or re-encode. Native 314x206 opaque replacement of the whole scene, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 1ca66ad4a79b4c692f3aad4d64785b35506b99c2f3d76a10acc0353b1d32ad87. Owner-selected G05 v02 (open) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@52d55b81d0285afea9f20cc1cbb67b680c2bdac9:docs/chapter-06/artwork/review/G05_service_exit_open_v02_314x206.png (git blob 39acd43431713828223f23573eea3e24703e647b). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Register variant: departure. Priority 1 of 1. Register demand node (the door is pushed open)."
+          "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 1ca66ad4a79b4c692f3aad4d64785b35506b99c2f3d76a10acc0353b1d32ad87. Owner-selected G05 v02 (open) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@52d55b81d0285afea9f20cc1cbb67b680c2bdac9:docs/chapter-06/artwork/review/G05_service_exit_open_v02_314x206.png (git blob 39acd43431713828223f23573eea3e24703e647b). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Register variant: departure. Priority 1 of 1. Register demand node (the door is pushed open)."
         }
       ]
     }
@@ -4396,74 +4396,74 @@
     "ch6_catering_supervisor:default": {
       "title": "CATERING SUPERVISOR",
       "kind": "portrait",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/portraits/catering/ch6_catering_supervisor.png",
       "suggestedFilename": "art/portraits/catering/ch6_catering_supervisor.png",
       "foregroundFormat": "transparent-rgba-png",
       "portraitBackgroundScene": "catering/cafeteria",
       "prompt": "Exact owner-selected Chapter 6 A06 v02 foreground; do not regenerate, redraw, resample or re-encode. Native 564x278 transparent RGBA, hard 0/255 alpha, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 c38c574c795f92ddadd6a11e50a1bb10e570590d8439a8f00dadc96c8bb23c6c. Owner-selected A06 v02 foreground (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@668b28928e34cbbceb856445058ec79b7a4f5527:docs/chapter-06/artwork/review/A06_catering_supervisor_v02_foreground.png (git blob d4d276cfc07ef7124da03175a0cdb19173dd5179). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Shown over scenes:catering/cafeteria#portraitBackground. Dialogue nodes (9): ch6_supervisor, ch6_supervisor_accepted, ch6_supervisor_returned, ch6_supervisor_decline, ch6_supervisor_soup, ch6_supervisor_handback, ch6_supervisor_directions, ch6_supervisor_final, ch6_tray_race_supervisor."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 c38c574c795f92ddadd6a11e50a1bb10e570590d8439a8f00dadc96c8bb23c6c. Owner-selected A06 v02 foreground (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@668b28928e34cbbceb856445058ec79b7a4f5527:docs/chapter-06/artwork/review/A06_catering_supervisor_v02_foreground.png (git blob d4d276cfc07ef7124da03175a0cdb19173dd5179). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Shown over scenes:catering/cafeteria#portraitBackground. Dialogue nodes (9): ch6_supervisor, ch6_supervisor_accepted, ch6_supervisor_returned, ch6_supervisor_decline, ch6_supervisor_soup, ch6_supervisor_handback, ch6_supervisor_directions, ch6_supervisor_final, ch6_tray_race_supervisor."
     },
     "ch6_restroom_attendant:default": {
       "title": "RESTROOM ATTENDANT",
       "kind": "portrait",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/portraits/catering/ch6_restroom_attendant.png",
       "suggestedFilename": "art/portraits/catering/ch6_restroom_attendant.png",
       "foregroundFormat": "transparent-rgba-png",
       "portraitBackgroundScene": "catering/restroom_passage",
       "prompt": "Exact owner-selected Chapter 6 A08 v02 foreground; do not regenerate, redraw, resample or re-encode. Native 564x278 transparent RGBA, hard 0/255 alpha, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 d513cb276f7b87b4fa5ed1114002e876d1ac47895c19ff478ebf6cfcb4f3c7a2. Owner-selected A08 v02 foreground (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@8659eefaf89df349edabbab15d2a8d7426884a12:docs/chapter-06/artwork/review/A08_restroom_attendant_v02_foreground.png (git blob 2fcbbcef317b6048c90ec24b908f5bbbb108c377). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Shown over scenes:catering/restroom_passage#portraitBackground. Dialogue nodes (12): ch6_wc_explain, ch6_wc_when, ch6_wc_compromise, ch6_wc_yes, ch6_wc_other, ch6_wc_rule, ch6_wc_wash_elsewhere, ch6_wc_wash_first, ch6_wc_promise, ch6_wc_cloth, ch6_wc_badge, ch6_wc_aux_argument."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 d513cb276f7b87b4fa5ed1114002e876d1ac47895c19ff478ebf6cfcb4f3c7a2. Owner-selected A08 v02 foreground (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@8659eefaf89df349edabbab15d2a8d7426884a12:docs/chapter-06/artwork/review/A08_restroom_attendant_v02_foreground.png (git blob 2fcbbcef317b6048c90ec24b908f5bbbb108c377). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Shown over scenes:catering/restroom_passage#portraitBackground. Dialogue nodes (12): ch6_wc_explain, ch6_wc_when, ch6_wc_compromise, ch6_wc_yes, ch6_wc_other, ch6_wc_rule, ch6_wc_wash_elsewhere, ch6_wc_wash_first, ch6_wc_promise, ch6_wc_cloth, ch6_wc_badge, ch6_wc_aux_argument."
     },
     "ch6_diner:default": {
       "title": "DINER",
       "kind": "portrait",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/portraits/catering/ch6_diner.png",
       "suggestedFilename": "art/portraits/catering/ch6_diner.png",
       "foregroundFormat": "transparent-rgba-png",
       "portraitBackgroundScene": "catering/refill_restaurant",
       "prompt": "Exact owner-selected Chapter 6 B09 v02 foreground; do not regenerate, redraw, resample or re-encode. Native 564x278 transparent RGBA, hard 0/255 alpha, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 f306c04b54c3852a413e5b68a035343576e38d3afd9ba7272dd01d655573a853. Owner-selected B09 v02 foreground (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B09_diner_v02_foreground.png (git blob e713570aa4b4efaac842e5c05ecb6af1f95407b6). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Shown over scenes:catering/refill_restaurant#portraitBackground. Dialogue nodes (6): ch6_refill_diner, ch6_refill_breakfast, ch6_refill_mother, ch6_refill_permission, ch6_refill_bathroom, ch6_refill_solved."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 f306c04b54c3852a413e5b68a035343576e38d3afd9ba7272dd01d655573a853. Owner-selected B09 v02 foreground (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B09_diner_v02_foreground.png (git blob e713570aa4b4efaac842e5c05ecb6af1f95407b6). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Shown over scenes:catering/refill_restaurant#portraitBackground. Dialogue nodes (6): ch6_refill_diner, ch6_refill_breakfast, ch6_refill_mother, ch6_refill_permission, ch6_refill_bathroom, ch6_refill_solved."
     },
     "ch6_beverage_representative:default": {
       "title": "BEVERAGE REPRESENTATIVE",
       "kind": "portrait",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/portraits/catering/ch6_beverage_representative.png",
       "suggestedFilename": "art/portraits/catering/ch6_beverage_representative.png",
       "foregroundFormat": "transparent-rgba-png",
       "portraitBackgroundScene": "catering/beverage_promenade",
       "prompt": "Exact owner-selected Chapter 6 B10 v02 foreground; do not regenerate, redraw, resample or re-encode. Native 564x278 transparent RGBA, hard 0/255 alpha, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 64ec76a66a6a62d437805f7cb451499998165561405b2b5b72ac1309587c6ef7. Owner-selected B10 v02 foreground (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@87c5202d0603f18ebdf78ad2e355974dedc9cb3f:docs/chapter-06/artwork/review/B10_beverage_representative_v02_foreground.png (git blob a469a7936cd288457c4ceb65bc0724a33e12dcc3). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Shown over scenes:catering/beverage_promenade#portraitBackground. Dialogue nodes (5): ch6_beverage_rep, ch6_beverage_refuse, ch6_beverage_directions, ch6_beverage_demo, ch6_beverage_demo_answer."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 64ec76a66a6a62d437805f7cb451499998165561405b2b5b72ac1309587c6ef7. Owner-selected B10 v02 foreground (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@87c5202d0603f18ebdf78ad2e355974dedc9cb3f:docs/chapter-06/artwork/review/B10_beverage_representative_v02_foreground.png (git blob a469a7936cd288457c4ceb65bc0724a33e12dcc3). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Shown over scenes:catering/beverage_promenade#portraitBackground. Dialogue nodes (5): ch6_beverage_rep, ch6_beverage_refuse, ch6_beverage_directions, ch6_beverage_demo, ch6_beverage_demo_answer."
     },
     "ch6_food_presenter:default": {
       "title": "FOOD PRESENTER",
       "kind": "portrait",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/portraits/catering/ch6_food_presenter.png",
       "suggestedFilename": "art/portraits/catering/ch6_food_presenter.png",
       "foregroundFormat": "transparent-rgba-png",
       "portraitBackgroundScene": "catering/food_expo",
       "prompt": "Exact owner-selected Chapter 6 C09 v02 foreground; do not regenerate, redraw, resample or re-encode. Native 564x278 transparent RGBA, hard 0/255 alpha, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 70fd63542a5794f18a6e863335d18cc05f744f7b6acad2616659837ccd27b440. Owner-selected C09 v02 foreground (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@6cca0106eaae741bdb37fe9bb9ce737b4ce097d9:docs/chapter-06/artwork/review/C09_food_presenter_v02_foreground.png (git blob d42069900746132d4eaa035f5b44b146222f953c). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Shown over scenes:catering/food_expo#portraitBackground. Dialogue nodes (3): ch6_food_presenter, ch6_food_vegetation, ch6_food_seeds."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 70fd63542a5794f18a6e863335d18cc05f744f7b6acad2616659837ccd27b440. Owner-selected C09 v02 foreground (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@6cca0106eaae741bdb37fe9bb9ce737b4ce097d9:docs/chapter-06/artwork/review/C09_food_presenter_v02_foreground.png (git blob d42069900746132d4eaa035f5b44b146222f953c). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Shown over scenes:catering/food_expo#portraitBackground. Dialogue nodes (3): ch6_food_presenter, ch6_food_vegetation, ch6_food_seeds."
     },
     "ch6_digestive_demonstrator:default": {
       "title": "DIGESTIVE DEMONSTRATOR",
       "kind": "portrait",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/portraits/catering/ch6_digestive_demonstrator.png",
       "suggestedFilename": "art/portraits/catering/ch6_digestive_demonstrator.png",
       "foregroundFormat": "transparent-rgba-png",
       "portraitBackgroundScene": "catering/digestive_demonstration",
       "prompt": "Exact owner-selected Chapter 6 C10 v01 foreground; do not regenerate, redraw, resample or re-encode. Native 564x278 transparent RGBA, hard 0/255 alpha, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 455d750fd094fe7a0a74618fa121103994d71162ebfe0b00ec83d09183cf76d1. Owner-selected C10 v01 foreground (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@b0d6680a30fee4623b7ab2023f1dd0679d90e77e:docs/chapter-06/artwork/review/C10_digestive_demonstrator_v01_foreground.png (git blob 2437f184968c93cb7a985f0a1b00b374d4c42eb5). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Shown over scenes:catering/digestive_demonstration#portraitBackground. Dialogue nodes (2): ch6_digestive_presenter, ch6_digestive_directions."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 455d750fd094fe7a0a74618fa121103994d71162ebfe0b00ec83d09183cf76d1. Owner-selected C10 v01 foreground (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@b0d6680a30fee4623b7ab2023f1dd0679d90e77e:docs/chapter-06/artwork/review/C10_digestive_demonstrator_v01_foreground.png (git blob 2437f184968c93cb7a985f0a1b00b374d4c42eb5). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Shown over scenes:catering/digestive_demonstration#portraitBackground. Dialogue nodes (2): ch6_digestive_presenter, ch6_digestive_directions."
     }
   },
   "items": {
@@ -5574,132 +5574,132 @@
     "catering/restroom_passage/doorway": {
       "title": "RESTROOM DOORWAY — WORKING TOILET, DRY HANDWASHER",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/catering/restroom_passage/doorway.png",
       "suggestedFilename": "art/focus/catering/restroom_passage/doorway.png",
       "prompt": "Exact owner-selected Chapter 6 A07 v01; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 e37810f3e1f118d02ea4b3d4e1dbfa37dbe851ed31785dfc4265103c5bd007ed. Owner-selected A07 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@decb1293658855eae25ab2149eab08b2bd7d448a:docs/chapter-06/artwork/review/A07_restroom_doorway_v01_564x278.png (git blob 077d0763cd638203d8c19a769fc1a5e40fefea5b). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Focus node: ch6_wc_look. This image is the default."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 e37810f3e1f118d02ea4b3d4e1dbfa37dbe851ed31785dfc4265103c5bd007ed. Owner-selected A07 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@decb1293658855eae25ab2149eab08b2bd7d448a:docs/chapter-06/artwork/review/A07_restroom_doorway_v01_564x278.png (git blob 077d0763cd638203d8c19a769fc1a5e40fefea5b). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Focus node: ch6_wc_look. This image is the default."
     },
     "catering/refill_restaurant/table_mechanism": {
       "title": "CONTINUOUS-SERVICE TABLE MECHANISM",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/catering/refill_restaurant/table_mechanism.png",
       "suggestedFilename": "art/focus/catering/refill_restaurant/table_mechanism.png",
       "prompt": "Exact owner-selected Chapter 6 B03 v01; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 3708b34b293a9b40eca002c05247511d261acf3608c4c083928c5d8bb4808a93. Owner-selected B03 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B03_table_mechanism_v01_runtime_candidate_564x278.png (git blob 05326c7f38b5b412a0be01b4b4ebfa7b94578fdf). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Focus node: ch6_refill_table. This image is the default."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 3708b34b293a9b40eca002c05247511d261acf3608c4c083928c5d8bb4808a93. Owner-selected B03 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B03_table_mechanism_v01_runtime_candidate_564x278.png (git blob 05326c7f38b5b412a0be01b4b4ebfa7b94578fdf). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Focus node: ch6_refill_table. This image is the default."
     },
     "catering/beverage_promenade/dispenser": {
       "title": "BEVERAGE DISPENSER — SAMPLE SIZE DIAL",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/catering/beverage_promenade/dispenser.png",
       "suggestedFilename": "art/focus/catering/beverage_promenade/dispenser.png",
       "prompt": "Exact owner-selected Chapter 6 B08 v05; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 2b1223c6ec2581a9ccbe2a048fe6e1376b32bf630da8b23988b00b398c17c13c. Owner-selected B08 v05 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B08_dispenser_focus_v05_runtime_candidate_564x278.png (git blob b2264334f423fa6ce099bf50749ec0f186e11b76). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Focus node: ch6_beverage_machine. This image is the default. Text-carried: Dial INDIVIDUAL / FAMILY and the switched-off institutional outlet are narrated; the register selects one image for all three focus variants."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 2b1223c6ec2581a9ccbe2a048fe6e1376b32bf630da8b23988b00b398c17c13c. Owner-selected B08 v05 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/B08_dispenser_focus_v05_runtime_candidate_564x278.png (git blob b2264334f423fa6ce099bf50749ec0f186e11b76). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Focus node: ch6_beverage_machine. This image is the default. Text-carried: Dial INDIVIDUAL / FAMILY and the switched-off institutional outlet are narrated; the register selects one image for all three focus variants."
     },
     "catering/food_expo/nutritional_analyser": {
       "title": "AUTOMATIC FOOD IDENTIFICATION",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/catering/food_expo/nutritional_analyser.png",
       "suggestedFilename": "art/focus/catering/food_expo/nutritional_analyser.png",
       "prompt": "Exact owner-selected Chapter 6 C05 v01; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 b6f8c8bada998492a465671cafa78d8b5a267d292d5c7a49ab4bf39581e0aaa0. Owner-selected C05 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/C05_nutritional_analyser_v01_runtime_candidate_564x278.png (git blob 36dd9f6cfe0ab06371413e59718812d21a0d647a). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Focus node: ch6_food_analyser. This image is the default."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 b6f8c8bada998492a465671cafa78d8b5a267d292d5c7a49ab4bf39581e0aaa0. Owner-selected C05 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/C05_nutritional_analyser_v01_runtime_candidate_564x278.png (git blob 36dd9f6cfe0ab06371413e59718812d21a0d647a). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Focus node: ch6_food_analyser. This image is the default."
     },
     "catering/food_expo/six_second_dinner": {
       "title": "THE SIX-SECOND DINNER — CUBE",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/catering/food_expo/six_second_dinner.png",
       "suggestedFilename": "art/focus/catering/food_expo/six_second_dinner.png",
       "prompt": "Exact owner-selected Chapter 6 C06a v02 (cube); do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 52070f2401610339522094d44c650a1469464b4dd9faf59122f28f5992bc690e. Owner-selected C06a v02 (cube) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/C06a_dinner_cube_v02_564x278.png (git blob d14c9a5835d22ede5049b23a8b2dd6334d658ca4). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Focus node: ch6_food_dinner_focus. This image is the default. APPROVED / PRESERVED, intentionally UNBOUND: six_second_dinner_expanded, six_second_dinner_slumped, six_second_dinner_deflated — ch6_food_dinner_focus is reachable only while ch6_food_dinner_finished is false (every route into it is gated notFlag ch6_food_dinner_finished), so the Focus only ever shows the cube; the expansion happens in narrative nodes, shown by scene state dinner_expanded."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 52070f2401610339522094d44c650a1469464b4dd9faf59122f28f5992bc690e. Owner-selected C06a v02 (cube) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/C06a_dinner_cube_v02_564x278.png (git blob d14c9a5835d22ede5049b23a8b2dd6334d658ca4). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Focus node: ch6_food_dinner_focus. This image is the default. APPROVED / PRESERVED, intentionally UNBOUND: six_second_dinner_expanded, six_second_dinner_slumped, six_second_dinner_deflated — ch6_food_dinner_focus is reachable only while ch6_food_dinner_finished is false (every route into it is gated notFlag ch6_food_dinner_finished), so the Focus only ever shows the cube; the expansion happens in narrative nodes, shown by scene state dinner_expanded."
     },
     "catering/digestive_demonstration/cutaway_toilet": {
       "title": "CUTAWAY DEMONSTRATION TOILET",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/catering/digestive_demonstration/cutaway_toilet.png",
       "suggestedFilename": "art/focus/catering/digestive_demonstration/cutaway_toilet.png",
       "prompt": "Exact owner-selected Chapter 6 C08 v02; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 30eb91905d325f1cc23e3ce87c24e98dcde48df4bda39b60b2fbabafe178c898. Owner-selected C08 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@6cca0106eaae741bdb37fe9bb9ce737b4ce097d9:docs/chapter-06/artwork/review/C08_cutaway_toilet_v02_564x278.png (git blob d3a97edf450b44aeb3216963a1e1d6faa28603b3). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Focus node: ch6_digestive_toilet. This image is the default."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 30eb91905d325f1cc23e3ce87c24e98dcde48df4bda39b60b2fbabafe178c898. Owner-selected C08 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@6cca0106eaae741bdb37fe9bb9ce737b4ce097d9:docs/chapter-06/artwork/review/C08_cutaway_toilet_v02_564x278.png (git blob d3a97edf450b44aeb3216963a1e1d6faa28603b3). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Focus node: ch6_digestive_toilet. This image is the default."
     },
     "catering/public_cooking_exhibition/pudding_mould": {
       "title": "ONE-HUNDRED-PORTION PUDDING MOULD",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/catering/public_cooking_exhibition/pudding_mould.png",
       "suggestedFilename": "art/focus/catering/public_cooking_exhibition/pudding_mould.png",
       "prompt": "Exact owner-selected Chapter 6 D04 v01; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 cfb322024352df4593d383d7e6a0645b68e6c70ab91aafe4ac625eec98153326. Owner-selected D04 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@c960297ff7831f1512ce77f36c55434a5502241c:docs/chapter-06/artwork/review/D04_pudding_apparatus_v01_564x278.png (git blob f8cf028db2181bc2f5606a9d58b29410ddfe9643). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Focus node: ch6_pudding_focus. This image is the default."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 cfb322024352df4593d383d7e6a0645b68e6c70ab91aafe4ac625eec98153326. Owner-selected D04 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@c960297ff7831f1512ce77f36c55434a5502241c:docs/chapter-06/artwork/review/D04_pudding_apparatus_v01_564x278.png (git blob f8cf028db2181bc2f5606a9d58b29410ddfe9643). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Focus node: ch6_pudding_focus. This image is the default."
     },
     "catering/delivery_entrance/crockery_intake": {
       "title": "AUTOMATIC CROCKERY INTAKE",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/catering/delivery_entrance/crockery_intake.png",
       "suggestedFilename": "art/focus/catering/delivery_entrance/crockery_intake.png",
       "prompt": "Exact owner-selected Chapter 6 E02 v01; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 7423ca971d9519b671f92d1e96331dbe5cb4d3bb551c2c8ba4ba8381a4dbcd91. Owner-selected E02 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@192b11709727bdbea477b38e16149146484cec59:docs/chapter-06/artwork/review/E02_crockery_intake_v01_564x278.png (git blob 00eaf1c1fb829bfaf8e3ef51c7ad299a1cd7a10c). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Focus node: ch6_delivery_intake. This image is the default."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 7423ca971d9519b671f92d1e96331dbe5cb4d3bb551c2c8ba4ba8381a4dbcd91. Owner-selected E02 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@192b11709727bdbea477b38e16149146484cec59:docs/chapter-06/artwork/review/E02_crockery_intake_v01_564x278.png (git blob 00eaf1c1fb829bfaf8e3ef51c7ad299a1cd7a10c). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Focus node: ch6_delivery_intake. This image is the default."
     },
     "catering/industrial_scullery/washer": {
       "title": "WASHING TUNNEL — RUNNING",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/catering/industrial_scullery/washer.png",
       "suggestedFilename": "art/focus/catering/industrial_scullery/washer.png",
       "prompt": "Exact owner-selected Chapter 6 E04 v01 (active); do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 b85020dc862200861c35e3ea73441ce3cc8f32e3fbb9dc8f1167d4789168aa80. Owner-selected E04 v01 (active) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@306c28076b69745ef3c4cc7f912c12c916e9b413:docs/chapter-06/artwork/review/E04_washer_tunnel_active_v01_564x278.png (git blob 6a026c2a0fe8bc349285730223bc65c34c3910d0). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Focus node: ch6_scullery_washer. This image is the default. APPROVED / PRESERVED conditional alternates (no artwork key; game-owned binding, docs/chapter-06/artwork/CH6_CONDITIONAL_ART_PROPOSAL_20261209.json): washer_standby when {\"flag\":\"ch6_handwasher_restored\"}."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 b85020dc862200861c35e3ea73441ce3cc8f32e3fbb9dc8f1167d4789168aa80. Owner-selected E04 v01 (active) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@306c28076b69745ef3c4cc7f912c12c916e9b413:docs/chapter-06/artwork/review/E04_washer_tunnel_active_v01_564x278.png (git blob 6a026c2a0fe8bc349285730223bc65c34c3910d0). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Focus node: ch6_scullery_washer. This image is the default. APPROVED / PRESERVED conditional alternates (no artwork key; game-owned binding, docs/chapter-06/artwork/CH6_CONDITIONAL_ART_PROPOSAL_20261209.json): washer_standby when {\"flag\":\"ch6_handwasher_restored\"}."
     },
     "catering/industrial_scullery/pressure_cabinet": {
       "title": "SHARED WATER SUPPLY — HANDLE MISSING",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/catering/industrial_scullery/pressure_cabinet.png",
       "suggestedFilename": "art/focus/catering/industrial_scullery/pressure_cabinet.png",
       "prompt": "Exact owner-selected Chapter 6 E06 v02 (handle missing); do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 cf070e0e97127bee08a920c1a878d626d9b2d38efc6fc671d5d66b6e277aadcb. Owner-selected E06 v02 (handle missing) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@e521633bf345adc73c8d4481dcdb9eb47e4a4709:docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_missing_v02_564x278.png (git blob 6065d972dd236a1651e4e470251e353363a7ef8b). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Focus node: ch6_pressure_cabinet. This image is the default. APPROVED / PRESERVED conditional alternates (no artwork key; game-owned binding, docs/chapter-06/artwork/CH6_CONDITIONAL_ART_PROPOSAL_20261209.json): pressure_cabinet_handle_installed when {\"flag\":\"ch6_pressure_handle_retrieved\",\"notFlag\":\"ch6_handwasher_restored\"}; pressure_cabinet_handwasher_priority when {\"flag\":\"ch6_handwasher_restored\"}."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 cf070e0e97127bee08a920c1a878d626d9b2d38efc6fc671d5d66b6e277aadcb. Owner-selected E06 v02 (handle missing) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@e521633bf345adc73c8d4481dcdb9eb47e4a4709:docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_missing_v02_564x278.png (git blob 6065d972dd236a1651e4e470251e353363a7ef8b). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Focus node: ch6_pressure_cabinet. This image is the default. APPROVED / PRESERVED conditional alternates (no artwork key; game-owned binding, docs/chapter-06/artwork/CH6_CONDITIONAL_ART_PROPOSAL_20261209.json): pressure_cabinet_handle_installed when {\"flag\":\"ch6_pressure_handle_retrieved\",\"notFlag\":\"ch6_handwasher_restored\"}; pressure_cabinet_handwasher_priority when {\"flag\":\"ch6_handwasher_restored\"}."
     },
     "catering/banquet_hall/reception_machine": {
       "title": "BANQUET RECEPTION MACHINE — NUMBER IN PARTY?",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/catering/banquet_hall/reception_machine.png",
       "suggestedFilename": "art/focus/catering/banquet_hall/reception_machine.png",
       "prompt": "Exact owner-selected Chapter 6 F03 v01 (unregistered); do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 25bcd3633ed40fc0c769320cbbdf57a92472ef3f1825f60fbc8deecae3e3e126. Owner-selected F03 v01 (unregistered) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@80e37edeab48e0020999f08162f4d99a7a97b9a8:docs/chapter-06/artwork/review/F03_reception_unregistered_v01_564x278.png (git blob 7c6127b0a5e539c343737eaf202c26b8ce249be0). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Focus node: ch6_banquet_reception. This image is the default. APPROVED / PRESERVED conditional alternates (no artwork key; game-owned binding, docs/chapter-06/artwork/CH6_CONDITIONAL_ART_PROPOSAL_20261209.json): reception_registered_1 when {\"flagIs\":[\"ch6_banquet_party\",1]}; reception_registered_2 when {\"flagIs\":[\"ch6_banquet_party\",2]}; reception_registered_4 when {\"flagIs\":[\"ch6_banquet_party\",4]}."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 25bcd3633ed40fc0c769320cbbdf57a92472ef3f1825f60fbc8deecae3e3e126. Owner-selected F03 v01 (unregistered) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@80e37edeab48e0020999f08162f4d99a7a97b9a8:docs/chapter-06/artwork/review/F03_reception_unregistered_v01_564x278.png (git blob 7c6127b0a5e539c343737eaf202c26b8ce249be0). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Focus node: ch6_banquet_reception. This image is the default. APPROVED / PRESERVED conditional alternates (no artwork key; game-owned binding, docs/chapter-06/artwork/CH6_CONDITIONAL_ART_PROPOSAL_20261209.json): reception_registered_1 when {\"flagIs\":[\"ch6_banquet_party\",1]}; reception_registered_2 when {\"flagIs\":[\"ch6_banquet_party\",2]}; reception_registered_4 when {\"flagIs\":[\"ch6_banquet_party\",4]}."
     },
     "catering/distribution_hall/delivery_machine": {
       "title": "DELIVERY TERMINAL — LABEL JAMMED",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/catering/distribution_hall/delivery_machine.png",
       "suggestedFilename": "art/focus/catering/distribution_hall/delivery_machine.png",
       "prompt": "Exact owner-selected Chapter 6 G02 v02 (jammed); do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 e675f06b46ae0905e3e81cd47a7bd39811d4f4dee726fd0d2451d2670d76a087. Owner-selected G02 v02 (jammed) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@d9cced44b1f35031843d67137fe17e8395faa8b0:docs/chapter-06/artwork/review/G02_delivery_terminal_jammed_v02_564x278.png (git blob 94bb3b5cff4f5f47b721cb93be340e7c274d2c89). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Focus node: ch6_dispatch_machine. This image is the default. APPROVED / PRESERVED conditional alternates (no artwork key; game-owned binding, docs/chapter-06/artwork/CH6_CONDITIONAL_ART_PROPOSAL_20261209.json): delivery_terminal_printed when {\"flag\":\"ch6_dispatch_label_printed\"}."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 e675f06b46ae0905e3e81cd47a7bd39811d4f4dee726fd0d2451d2670d76a087. Owner-selected G02 v02 (jammed) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@d9cced44b1f35031843d67137fe17e8395faa8b0:docs/chapter-06/artwork/review/G02_delivery_terminal_jammed_v02_564x278.png (git blob 94bb3b5cff4f5f47b721cb93be340e7c274d2c89). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Focus node: ch6_dispatch_machine. This image is the default. APPROVED / PRESERVED conditional alternates (no artwork key; game-owned binding, docs/chapter-06/artwork/CH6_CONDITIONAL_ART_PROPOSAL_20261209.json): delivery_terminal_printed when {\"flag\":\"ch6_dispatch_label_printed\"}."
     },
     "catering/distribution_hall/packing_counter": {
       "title": "INDIVIDUAL WRAPPING COUNTER",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/catering/distribution_hall/packing_counter.png",
       "suggestedFilename": "art/focus/catering/distribution_hall/packing_counter.png",
       "prompt": "Exact owner-selected Chapter 6 G03 v01; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 dac4ec8523aaf2db0a8081326c875bfb3e312aef918efc6bf90344890c3cee9d. Owner-selected G03 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@63fa77c79ea8733e6f7370e58c1108e512c3f786:docs/chapter-06/artwork/review/G03_packing_counter_v01_564x278.png (git blob c73629c5b9acb5af468fa6d1e4ad1d8599f46685). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Focus node: ch6_dispatch_packaging. This image is the default."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 dac4ec8523aaf2db0a8081326c875bfb3e312aef918efc6bf90344890c3cee9d. Owner-selected G03 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@63fa77c79ea8733e6f7370e58c1108e512c3f786:docs/chapter-06/artwork/review/G03_packing_counter_v01_564x278.png (git blob c73629c5b9acb5af468fa6d1e4ad1d8599f46685). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Focus node: ch6_dispatch_packaging. This image is the default."
     }
   },
   "deathScreens": {
@@ -6132,16 +6132,16 @@
     "catering/bottomless_refills": {
       "title": "BOTTOMLESS REFILLS",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/bottomless_refills.png",
       "suggestedFilename": "art/deaths/bottomless_refills.png",
       "prompt": "Exact owner-selected Chapter 6 H01 v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 2x (the approved death-popup illustration scale) nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 d805b8f127eb8d71682ad869243a4a3031959d5e91b43945ff78d42146894f1b. Owner-selected H01 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H01_bottomless_refills_v02_314x206.png (git blob c4a9ca839b0c0e63f152767bd1f10f02f8439dd1). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Fatal node ch6_beverage_institutional_fatal (deathPopup \"BOTTOMLESS REFILLS\"). Chapter 6 stays notForGameplay, so the death-popup export does not list it yet.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 d805b8f127eb8d71682ad869243a4a3031959d5e91b43945ff78d42146894f1b. Owner-selected H01 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H01_bottomless_refills_v02_314x206.png (git blob c4a9ca839b0c0e63f152767bd1f10f02f8439dd1). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Fatal node ch6_beverage_institutional_fatal (deathPopup \"BOTTOMLESS REFILLS\"). Chapter 6 is consumed by the gameplay integration (docs/156); its owner-approved popup is in the death-popup export.",
       "selectedSource": {
-        "repository": "InterstellarHarvest/CYOA-storyboard",
-        "branch": "art/ch06-at-your-service-review-20261206",
-        "path": "docs/chapter-06/artwork/review/H01_bottomless_refills_v02_314x206.png",
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/bottomless_refills.png",
         "gitBlob": "c4a9ca839b0c0e63f152767bd1f10f02f8439dd1",
         "sha256": "d805b8f127eb8d71682ad869243a4a3031959d5e91b43945ff78d42146894f1b",
         "dimensions": "314x206"
@@ -6150,16 +6150,16 @@
     "catering/serves_one": {
       "title": "SERVES ONE",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/serves_one.png",
       "suggestedFilename": "art/deaths/serves_one.png",
       "prompt": "Exact owner-selected Chapter 6 H02 v03; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 2x (the approved death-popup illustration scale) nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 1f6f7847e9d0ec95078e7167bd16702934e1f4389b77b3bcf58d80d692dad065. Owner-selected H02 v03 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@f1307c20336efa47ef33929b99d248a5488403c6:docs/chapter-06/artwork/review/H02_serves_one_v03_314x206.png (git blob 253610fc20f7e77118e6da44814a8056590fe315). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Fatal node ch6_food_dinner_fatal (deathPopup \"SERVES ONE\"). Chapter 6 stays notForGameplay, so the death-popup export does not list it yet.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 1f6f7847e9d0ec95078e7167bd16702934e1f4389b77b3bcf58d80d692dad065. Owner-selected H02 v03 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@f1307c20336efa47ef33929b99d248a5488403c6:docs/chapter-06/artwork/review/H02_serves_one_v03_314x206.png (git blob 253610fc20f7e77118e6da44814a8056590fe315). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Fatal node ch6_food_dinner_fatal (deathPopup \"SERVES ONE\"). Chapter 6 is consumed by the gameplay integration (docs/156); its owner-approved popup is in the death-popup export.",
       "selectedSource": {
-        "repository": "InterstellarHarvest/CYOA-storyboard",
-        "branch": "art/ch06-at-your-service-review-20261206",
-        "path": "docs/chapter-06/artwork/review/H02_serves_one_v03_314x206.png",
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/serves_one.png",
         "gitBlob": "253610fc20f7e77118e6da44814a8056590fe315",
         "sha256": "1f6f7847e9d0ec95078e7167bd16702934e1f4389b77b3bcf58d80d692dad065",
         "dimensions": "314x206"
@@ -6168,16 +6168,16 @@
     "catering/just_desserts": {
       "title": "JUST DESSERTS",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/just_desserts.png",
       "suggestedFilename": "art/deaths/just_desserts.png",
       "prompt": "Exact owner-selected Chapter 6 H03 v03; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 2x (the approved death-popup illustration scale) nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 d303809acf652f2d28c93126d473aeb728dd8410db3d6df56252ca06c23f6648. Owner-selected H03 v03 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H03_just_desserts_v03_314x206.png (git blob 0b64fc5f91c65299bcae676a6706a066374f9351). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Fatal node ch6_pudding_fatal (deathPopup \"JUST DESSERTS\"). Chapter 6 stays notForGameplay, so the death-popup export does not list it yet.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 d303809acf652f2d28c93126d473aeb728dd8410db3d6df56252ca06c23f6648. Owner-selected H03 v03 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H03_just_desserts_v03_314x206.png (git blob 0b64fc5f91c65299bcae676a6706a066374f9351). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Fatal node ch6_pudding_fatal (deathPopup \"JUST DESSERTS\"). Chapter 6 is consumed by the gameplay integration (docs/156); its owner-approved popup is in the death-popup export.",
       "selectedSource": {
-        "repository": "InterstellarHarvest/CYOA-storyboard",
-        "branch": "art/ch06-at-your-service-review-20261206",
-        "path": "docs/chapter-06/artwork/review/H03_just_desserts_v03_314x206.png",
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/just_desserts.png",
         "gitBlob": "0b64fc5f91c65299bcae676a6706a066374f9351",
         "sha256": "d303809acf652f2d28c93126d473aeb728dd8410db3d6df56252ca06c23f6648",
         "dimensions": "314x206"
@@ -6186,16 +6186,16 @@
     "catering/seat_of_learning": {
       "title": "SEAT OF LEARNING",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/seat_of_learning.png",
       "suggestedFilename": "art/deaths/seat_of_learning.png",
       "prompt": "Exact owner-selected Chapter 6 H04 v05; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 2x (the approved death-popup illustration scale) nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 cdecf4d60046366b41a1c5ce0443fd0693c30758e0655e06464aa2ecf09e7d16. Owner-selected H04 v05 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H04_seat_of_learning_v05_314x206.png (git blob b1e7db3a9f513e3f4c28a87486ffc87b8a1ed334). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Fatal node ch6_digestive_toilet_fatal (deathPopup \"SEAT OF LEARNING\"). Chapter 6 stays notForGameplay, so the death-popup export does not list it yet.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 cdecf4d60046366b41a1c5ce0443fd0693c30758e0655e06464aa2ecf09e7d16. Owner-selected H04 v05 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H04_seat_of_learning_v05_314x206.png (git blob b1e7db3a9f513e3f4c28a87486ffc87b8a1ed334). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Fatal node ch6_digestive_toilet_fatal (deathPopup \"SEAT OF LEARNING\"). Chapter 6 is consumed by the gameplay integration (docs/156); its owner-approved popup is in the death-popup export.",
       "selectedSource": {
-        "repository": "InterstellarHarvest/CYOA-storyboard",
-        "branch": "art/ch06-at-your-service-review-20261206",
-        "path": "docs/chapter-06/artwork/review/H04_seat_of_learning_v05_314x206.png",
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/seat_of_learning.png",
         "gitBlob": "b1e7db3a9f513e3f4c28a87486ffc87b8a1ed334",
         "sha256": "cdecf4d60046366b41a1c5ce0443fd0693c30758e0655e06464aa2ecf09e7d16",
         "dimensions": "314x206"
@@ -6204,16 +6204,16 @@
     "catering/not_dishwasher_safe": {
       "title": "NOT DISHWASHER SAFE",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/not_dishwasher_safe.png",
       "suggestedFilename": "art/deaths/not_dishwasher_safe.png",
       "prompt": "Exact owner-selected Chapter 6 H05 v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 2x (the approved death-popup illustration scale) nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 d05b49968b049f6b2eb410755456e4c73bd5a09d3c75b6122420abce8bbef6d2. Owner-selected H05 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H05_not_dishwasher_safe_v02_314x206.png (git blob 6b30db824401329a19972a35fe175a67427180c2). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Fatal node ch6_scullery_tray_fatal (deathPopup \"NOT DISHWASHER SAFE\"). Chapter 6 stays notForGameplay, so the death-popup export does not list it yet.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 d05b49968b049f6b2eb410755456e4c73bd5a09d3c75b6122420abce8bbef6d2. Owner-selected H05 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H05_not_dishwasher_safe_v02_314x206.png (git blob 6b30db824401329a19972a35fe175a67427180c2). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Fatal node ch6_scullery_tray_fatal (deathPopup \"NOT DISHWASHER SAFE\"). Chapter 6 is consumed by the gameplay integration (docs/156); its owner-approved popup is in the death-popup export.",
       "selectedSource": {
-        "repository": "InterstellarHarvest/CYOA-storyboard",
-        "branch": "art/ch06-at-your-service-review-20261206",
-        "path": "docs/chapter-06/artwork/review/H05_not_dishwasher_safe_v02_314x206.png",
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/not_dishwasher_safe.png",
         "gitBlob": "6b30db824401329a19972a35fe175a67427180c2",
         "sha256": "d05b49968b049f6b2eb410755456e4c73bd5a09d3c75b6122420abce8bbef6d2",
         "dimensions": "314x206"
@@ -6222,16 +6222,16 @@
     "catering/table_for_one": {
       "title": "TABLE FOR ONE",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/table_for_one.png",
       "suggestedFilename": "art/deaths/table_for_one.png",
       "prompt": "Exact owner-selected Chapter 6 H06 v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 2x (the approved death-popup illustration scale) nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 239bc4ec6ab300251c2560a0dc7054bf9defdf487aee22a5290b0566aff84eb2. Owner-selected H06 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H06_table_for_one_v02_314x206.png (git blob 950958e0c5e374e272f482278a5417d42e42a268). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Fatal node ch6_banquet_cross_fatal (deathPopup \"TABLE FOR ONE\"). Chapter 6 stays notForGameplay, so the death-popup export does not list it yet.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 239bc4ec6ab300251c2560a0dc7054bf9defdf487aee22a5290b0566aff84eb2. Owner-selected H06 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H06_table_for_one_v02_314x206.png (git blob 950958e0c5e374e272f482278a5417d42e42a268). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Fatal node ch6_banquet_cross_fatal (deathPopup \"TABLE FOR ONE\"). Chapter 6 is consumed by the gameplay integration (docs/156); its owner-approved popup is in the death-popup export.",
       "selectedSource": {
-        "repository": "InterstellarHarvest/CYOA-storyboard",
-        "branch": "art/ch06-at-your-service-review-20261206",
-        "path": "docs/chapter-06/artwork/review/H06_table_for_one_v02_314x206.png",
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/table_for_one.png",
         "gitBlob": "950958e0c5e374e272f482278a5417d42e42a268",
         "sha256": "239bc4ec6ab300251c2560a0dc7054bf9defdf487aee22a5290b0566aff84eb2",
         "dimensions": "314x206"
@@ -6240,16 +6240,16 @@
     "catering/may_contain_traces_of_visitor": {
       "title": "MAY CONTAIN TRACES OF VISITOR",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/may_contain_traces_of_visitor.png",
       "suggestedFilename": "art/deaths/may_contain_traces_of_visitor.png",
       "prompt": "Exact owner-selected Chapter 6 H07 v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 2x (the approved death-popup illustration scale) nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 1176955cb2519ad0ed71d88699e6229aee490d46bb66941668a5c82822993533. Owner-selected H07 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H07_may_contain_traces_of_visitor_v02_314x206.png (git blob 8d977950bed966182a3931aec2de856a984f2d34). Approved, not integrated: assetPath stays null until Gameplay PMO integration (docs/105). Fatal node ch6_dispatch_self_fatal (deathPopup \"MAY CONTAIN TRACES OF VISITOR\"). Chapter 6 stays notForGameplay, so the death-popup export does not list it yet.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 1176955cb2519ad0ed71d88699e6229aee490d46bb66941668a5c82822993533. Owner-selected H07 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H07_may_contain_traces_of_visitor_v02_314x206.png (git blob 8d977950bed966182a3931aec2de856a984f2d34). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Fatal node ch6_dispatch_self_fatal (deathPopup \"MAY CONTAIN TRACES OF VISITOR\"). Chapter 6 is consumed by the gameplay integration (docs/156); its owner-approved popup is in the death-popup export.",
       "selectedSource": {
-        "repository": "InterstellarHarvest/CYOA-storyboard",
-        "branch": "art/ch06-at-your-service-review-20261206",
-        "path": "docs/chapter-06/artwork/review/H07_may_contain_traces_of_visitor_v02_314x206.png",
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/may_contain_traces_of_visitor.png",
         "gitBlob": "8d977950bed966182a3931aec2de856a984f2d34",
         "sha256": "1176955cb2519ad0ed71d88699e6229aee490d46bb66941668a5c82822993533",
         "dimensions": "314x206"

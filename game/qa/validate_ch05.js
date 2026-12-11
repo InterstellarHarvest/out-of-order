@@ -99,7 +99,7 @@ function png(buf) { return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), d
   const all = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05', 'chapter-06'];
   check(g, 'scope: Prologue + Chapters 1-6 in the allowlist, the lock and the build (Chapter 6 since docs/114); nothing unconsumed', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
   check(g, 'Chapter 5 uses Nate-approved final title, without a provisional note', (build.chapters.find((c) => c.id === 'chapter-05') || {}).title === 'Chapter 5 — For Your Protection' && CH5.title === 'For Your Protection');
-  check(g, 'no Chapter 5 image is bound pending integration (Chapter 5 reconciled; the only pending binding is Chapter 6\'s, docs/114)', same(SET.pendingArtBindings, ['art/catering.provenance.json']) && J('art/catering.provenance.json').images.every((i) => !PROV.images.some((x) => x.path === i.path)));
+  check(g, 'no Chapter 5 image is bound pending integration (Chapter 5 reconciled; Chapter 6 too since docs/114 section 14: no pending binding remains)', !('pendingArtBindings' in SET) && J('art/catering.provenance.json').images.every((i) => !PROV.images.some((x) => x.path === i.path)));
   check(g, 'the five Chapter 5 items are consumed (none left unconsumed)', CH5_ITEMS.every((i) => story.items[i]) && CH5_ITEMS.every((i) => !LOCK.notConsumed.items.includes(i)));
   check(g, 'the acceptance-profile copy is the storyboard fixture at the pin byte for byte (8 profiles)', sha256(fs.readFileSync(path.join(ROOT, 'tools/story-import/ch05-acceptance-profiles.json'))) === PROFILES_SHA
     && J('tools/story-import/ch05-acceptance-profiles.json').profiles.length === 8);

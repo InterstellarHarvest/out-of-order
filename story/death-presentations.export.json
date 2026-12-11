@@ -747,19 +747,19 @@
       "narrativeBeat": "You have received more than your recommended daily allowance.",
       "artwork": {
         "id": "catering/bottomless_refills",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": "docs/chapter-06/artwork/review/H01_bottomless_refills_v02_314x206.png",
-        "generatedPath": null,
+        "selectedPath": "art/deaths/bottomless_refills.png",
+        "generatedPath": "art/deaths/bottomless_refills.png",
         "proposedPath": "art/deaths/bottomless_refills.png",
         "selectedSource": {
-          "repository": "InterstellarHarvest/CYOA-storyboard",
-          "branch": "art/ch06-at-your-service-review-20261206",
-          "path": "docs/chapter-06/artwork/review/H01_bottomless_refills_v02_314x206.png",
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/bottomless_refills.png",
           "gitBlob": "c4a9ca839b0c0e63f152767bd1f10f02f8439dd1",
           "sha256": "d805b8f127eb8d71682ad869243a4a3031959d5e91b43945ff78d42146894f1b",
           "dimensions": "314x206"
@@ -780,19 +780,19 @@
       "narrativeBeat": "One complete dinner. One satisfied serving. No room for seconds.",
       "artwork": {
         "id": "catering/serves_one",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": "docs/chapter-06/artwork/review/H02_serves_one_v03_314x206.png",
-        "generatedPath": null,
+        "selectedPath": "art/deaths/serves_one.png",
+        "generatedPath": "art/deaths/serves_one.png",
         "proposedPath": "art/deaths/serves_one.png",
         "selectedSource": {
-          "repository": "InterstellarHarvest/CYOA-storyboard",
-          "branch": "art/ch06-at-your-service-review-20261206",
-          "path": "docs/chapter-06/artwork/review/H02_serves_one_v03_314x206.png",
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/serves_one.png",
           "gitBlob": "253610fc20f7e77118e6da44814a8056590fe315",
           "sha256": "1f6f7847e9d0ec95078e7167bd16702934e1f4389b77b3bcf58d80d692dad065",
           "dimensions": "314x206"
@@ -813,19 +813,19 @@
       "narrativeBeat": "You have successfully prevented a hundred portions of pudding from reaching the floor.",
       "artwork": {
         "id": "catering/just_desserts",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": "docs/chapter-06/artwork/review/H03_just_desserts_v03_314x206.png",
-        "generatedPath": null,
+        "selectedPath": "art/deaths/just_desserts.png",
+        "generatedPath": "art/deaths/just_desserts.png",
         "proposedPath": "art/deaths/just_desserts.png",
         "selectedSource": {
-          "repository": "InterstellarHarvest/CYOA-storyboard",
-          "branch": "art/ch06-at-your-service-review-20261206",
-          "path": "docs/chapter-06/artwork/review/H03_just_desserts_v03_314x206.png",
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/just_desserts.png",
           "gitBlob": "0b64fc5f91c65299bcae676a6706a066374f9351",
           "sha256": "d303809acf652f2d28c93126d473aeb728dd8410db3d6df56252ca06c23f6648",
           "dimensions": "314x206"
@@ -846,19 +846,19 @@
       "narrativeBeat": "The audience receives an unexpected practical demonstration of gravity. The digestive cycle remains incomplete.",
       "artwork": {
         "id": "catering/seat_of_learning",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": "docs/chapter-06/artwork/review/H04_seat_of_learning_v05_314x206.png",
-        "generatedPath": null,
+        "selectedPath": "art/deaths/seat_of_learning.png",
+        "generatedPath": "art/deaths/seat_of_learning.png",
         "proposedPath": "art/deaths/seat_of_learning.png",
         "selectedSource": {
-          "repository": "InterstellarHarvest/CYOA-storyboard",
-          "branch": "art/ch06-at-your-service-review-20261206",
-          "path": "docs/chapter-06/artwork/review/H04_seat_of_learning_v05_314x206.png",
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/seat_of_learning.png",
           "gitBlob": "b1e7db3a9f513e3f4c28a87486ffc87b8a1ed334",
           "sha256": "cdecf4d60046366b41a1c5ce0443fd0693c30758e0655e06464aa2ecf09e7d16",
           "dimensions": "314x206"
@@ -879,19 +879,19 @@
       "narrativeBeat": "Your tray is spotless. Unfortunately, the load was not suitable for machine washing.",
       "artwork": {
         "id": "catering/not_dishwasher_safe",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": "docs/chapter-06/artwork/review/H05_not_dishwasher_safe_v02_314x206.png",
-        "generatedPath": null,
+        "selectedPath": "art/deaths/not_dishwasher_safe.png",
+        "generatedPath": "art/deaths/not_dishwasher_safe.png",
         "proposedPath": "art/deaths/not_dishwasher_safe.png",
         "selectedSource": {
-          "repository": "InterstellarHarvest/CYOA-storyboard",
-          "branch": "art/ch06-at-your-service-review-20261206",
-          "path": "docs/chapter-06/artwork/review/H05_not_dishwasher_safe_v02_314x206.png",
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/not_dishwasher_safe.png",
           "gitBlob": "6b30db824401329a19972a35fe175a67427180c2",
           "sha256": "d05b49968b049f6b2eb410755456e4c73bd5a09d3c75b6122420abce8bbef6d2",
           "dimensions": "314x206"
@@ -912,19 +912,19 @@
       "narrativeBeat": "Your place has been set. You will be kept warm until the remaining guests arrive.",
       "artwork": {
         "id": "catering/table_for_one",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": "docs/chapter-06/artwork/review/H06_table_for_one_v02_314x206.png",
-        "generatedPath": null,
+        "selectedPath": "art/deaths/table_for_one.png",
+        "generatedPath": "art/deaths/table_for_one.png",
         "proposedPath": "art/deaths/table_for_one.png",
         "selectedSource": {
-          "repository": "InterstellarHarvest/CYOA-storyboard",
-          "branch": "art/ch06-at-your-service-review-20261206",
-          "path": "docs/chapter-06/artwork/review/H06_table_for_one_v02_314x206.png",
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/table_for_one.png",
           "gitBlob": "950958e0c5e374e272f482278a5417d42e42a268",
           "sha256": "239bc4ec6ab300251c2560a0dc7054bf9defdf487aee22a5290b0566aff84eb2",
           "dimensions": "314x206"
@@ -945,19 +945,19 @@
       "narrativeBeat": "One complete dinner has been dispatched to your requested destination. Contents may vary.",
       "artwork": {
         "id": "catering/may_contain_traces_of_visitor",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": "docs/chapter-06/artwork/review/H07_may_contain_traces_of_visitor_v02_314x206.png",
-        "generatedPath": null,
+        "selectedPath": "art/deaths/may_contain_traces_of_visitor.png",
+        "generatedPath": "art/deaths/may_contain_traces_of_visitor.png",
         "proposedPath": "art/deaths/may_contain_traces_of_visitor.png",
         "selectedSource": {
-          "repository": "InterstellarHarvest/CYOA-storyboard",
-          "branch": "art/ch06-at-your-service-review-20261206",
-          "path": "docs/chapter-06/artwork/review/H07_may_contain_traces_of_visitor_v02_314x206.png",
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/may_contain_traces_of_visitor.png",
           "gitBlob": "8d977950bed966182a3931aec2de856a984f2d34",
           "sha256": "1176955cb2519ad0ed71d88699e6229aee490d46bb66941668a5c82822993533",
           "dimensions": "314x206"
