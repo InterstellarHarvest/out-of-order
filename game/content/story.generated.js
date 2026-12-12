@@ -7,8 +7,8 @@
     "channel": "preview",
     "story": "the-acceptable-error",
     "storySchema": "cyoa-story-v2",
-    "contentHash": "f5fc47bc813fccf105db71b3dc78543095b892a38e804621d239c3802b0436e1",
-    "version": 257934460,
+    "contentHash": "bea45c5aea0232f7f9db112fa0a35ee28b1509f17d63288d0e334df8e9388a5d",
+    "version": 199902662,
     "sources": [
       {
         "path": "art/catering.conditional-art.json",
@@ -22,8 +22,8 @@
       },
       {
         "path": "story/artwork.draft.json",
-        "sha256": "775604ad1a1ef5fbc20dd63b9b65db90d842c21a8892f171f5a8d2f194fd3b65",
-        "gitBlob": "6a5eb546a982e0a36bf31b588fac1ff5172c8c5e"
+        "sha256": "028f070c59c6a66f51ba43f3934c30fa95ba23777161659764b561fda661a5b2",
+        "gitBlob": "fc9040e0d5c4d03df259e3086265cafc36c9ea4e"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
@@ -52,8 +52,8 @@
       },
       {
         "path": "story/chapters/chapter-06.draft.json",
-        "sha256": "11ba5bff9768a7244027e4f9037ff10bc48dc400845b0575269c3587402522c1",
-        "gitBlob": "b2d732e4052d8b2f8b7df3ed7e36c4b1fb330b42"
+        "sha256": "7d35fad36f82ec40112b9fe112a288cf93a8f4001fc0b545b317e34c6c21d258",
+        "gitBlob": "0bdbe927d02d1278818c2c5a3fd2b75df1b156ff"
       },
       {
         "path": "story/chapters/prologue-00.draft.json",
@@ -67,8 +67,8 @@
       },
       {
         "path": "story/items.draft.json",
-        "sha256": "aaee893175edc39fc33b461ed5c13ddb43c5472580185984e691d7cdf831aa8d",
-        "gitBlob": "187ea1c4a8dadb941fa81deeeaf1bbf155e2bcf7"
+        "sha256": "881e207c97cd298bb250da33ce4aec1f809cf1c7915d0e58e140096b081e15d5",
+        "gitBlob": "c5d82e40e9ba6d5e4b073740b0ee420f5995bf42"
       },
       {
         "path": "story/runtime-settings.json",
@@ -2953,9 +2953,9 @@
     ],
     "stats": {
       "chapters": 7,
-      "nodes": 669,
-      "choices": 1359,
-      "reachableStates": 169547,
+      "nodes": 673,
+      "choices": 1385,
+      "reachableStates": 357282,
       "endings": 47,
       "endingStates": 402,
       "endingsReached": 47,
@@ -2974,21 +2974,21 @@
             "round": 0,
             "extraFlags": 0,
             "extraChecks": 0,
-            "states": 8221
+            "states": 111457
           },
           {
             "round": 1,
             "extraFlags": 0,
             "extraChecks": 0,
-            "states": 8889
+            "states": 93388
           }
         ],
         "playthroughs": 2760,
-        "playthroughSteps": 229069,
+        "playthroughSteps": 231684,
         "proofs": [
           {
             "chapter": "chapter-06",
-            "nodes": 170,
+            "nodes": 174,
             "noDeadEnd": true,
             "canFinish": true
           }
@@ -3000,8 +3000,8 @@
   var STORY = {
     "schema": "cyoa-story-v2",
     "id": "the-acceptable-error",
-    "version": 257934460,
-    "profile": "production",
+    "version": 199902662,
+    "profile": "fixture",
     "save": true,
     "start": "prologue-00",
     "initialState": {
@@ -3272,6 +3272,7 @@
         "ch6_diner_helped": false,
         "ch6_diner_mother_asked": false,
         "ch6_diner_solution": false,
+        "ch6_dinner_voucher_taken": false,
         "ch6_dispatch_label_printed": false,
         "ch6_dispatch_roll_outcome": false,
         "ch6_dispatch_seen": false,
@@ -3280,6 +3281,7 @@
         "ch6_dispatch_sleeve_wrapped": false,
         "ch6_dispatch_staff_verified": false,
         "ch6_dispatch_unwrapped_attempted": false,
+        "ch6_emergency_dinner_taken": false,
         "ch6_exit_route": false,
         "ch6_food_ball_tested": false,
         "ch6_food_bits_tested": false,
@@ -3312,6 +3314,7 @@
         "ch6_scullery_tray_attempted": false,
         "ch6_scullery_tray_outcome": false,
         "ch6_scullery_tray_unavailable": false,
+        "ch6_selector_handle_taken": false,
         "ch6_service_access": false,
         "ch6_tray_status": false,
         "ch6_water_fault_known": false,
@@ -3322,6 +3325,7 @@
         "ch6_wc_door_locked": false,
         "ch6_wc_key_tried": false,
         "ch6_wc_key_unavailable": false,
+        "ch6_wooden_ball_taken": false,
         "chair_survived": false,
         "chapter3_entry_group": false,
         "courtesy_driver_activated": false,
@@ -4034,6 +4038,50 @@
             "mark": [
               [
                 "ch5_foam_release_cartridge",
+                "read"
+              ]
+            ]
+          }
+        }
+      },
+      "ch6_educational_wooden_ball": {
+        "name": "EDUCATIONAL WOODEN BALL",
+        "slotArt": null,
+        "inspectArt": null,
+        "description": "A COLORED WOODEN BALL FROM THE DIGESTIVE-CYCLE EXHIBITION. SUCCESSFULLY COMPLETED THE DIGESTIVE CYCLE."
+      },
+      "ch6_concentrated_emergency_dinner": {
+        "name": "CONCENTRATED EMERGENCY DINNER",
+        "slotArt": null,
+        "inspectArt": null,
+        "description": "ONE COMPLETE DINNER IN A REMARKABLY SMALL PACKAGE. FOR EMERGENCY USE. SERVING SUGGESTION NOT TO SCALE.",
+        "read": {
+          "effects": {
+            "mark": [
+              [
+                "ch6_concentrated_emergency_dinner",
+                "read"
+              ]
+            ]
+          }
+        }
+      },
+      "ch6_detachable_selector_handle": {
+        "name": "DETACHABLE SELECTOR HANDLE",
+        "slotArt": null,
+        "inspectArt": null,
+        "description": "A REMOVABLE METAL CONTROL HANDLE FROM THE CAFETERIA'S WATER-PRESSURE CABINET. APPARENTLY DESIGNED TO PREVENT UNAUTHORIZED ADJUSTMENTS."
+      },
+      "ch6_complimentary_dinner_voucher": {
+        "name": "COMPLIMENTARY DINNER VOUCHER",
+        "slotArt": null,
+        "inspectArt": null,
+        "description": "ENTITLES THE BEARER TO ONE COMPLIMENTARY DINNER AT PARTICIPATING EXPOSITION FACILITIES. SUBJECT TO AVAILABILITY OF DINNER.",
+        "read": {
+          "effects": {
+            "mark": [
+              [
+                "ch6_complimentary_dinner_voucher",
                 "read"
               ]
             ]
@@ -5166,6 +5214,7 @@
               "chapter-06:ch6_banquet_four",
               "chapter-06:ch6_banquet_photo",
               "chapter-06:ch6_banquet_ring",
+              "chapter-06:ch6_banquet_voucher",
               "chapter-06:ch6_banquet_table",
               "chapter-06:ch6_banquet_cloth_failure",
               "chapter-06:ch6_banquet_cross_setup",
@@ -5189,6 +5238,7 @@
               "chapter-06:ch6_banquet_four",
               "chapter-06:ch6_banquet_photo",
               "chapter-06:ch6_banquet_ring",
+              "chapter-06:ch6_banquet_voucher",
               "chapter-06:ch6_banquet_table",
               "chapter-06:ch6_banquet_cloth_success",
               "chapter-06:ch6_banquet_cross_setup",
@@ -5212,6 +5262,7 @@
               "chapter-06:ch6_banquet_four",
               "chapter-06:ch6_banquet_photo",
               "chapter-06:ch6_banquet_ring",
+              "chapter-06:ch6_banquet_voucher",
               "chapter-06:ch6_banquet_table",
               "chapter-06:ch6_banquet_cloth_setup",
               "chapter-06:ch6_banquet_cross_setup",
@@ -5236,6 +5287,7 @@
               "chapter-06:ch6_banquet_four",
               "chapter-06:ch6_banquet_photo",
               "chapter-06:ch6_banquet_ring",
+              "chapter-06:ch6_banquet_voucher",
               "chapter-06:ch6_banquet_table",
               "chapter-06:ch6_banquet_cloth_setup",
               "chapter-06:ch6_banquet_cross_setup",
@@ -5276,6 +5328,7 @@
               "chapter-06:ch6_food_presenter",
               "chapter-06:ch6_food_vegetation",
               "chapter-06:ch6_food_seeds",
+              "chapter-06:ch6_food_emergency_dinner",
               "chapter-06:ch6_food_digestive_display"
             ],
             "if": {
@@ -5298,6 +5351,7 @@
               "chapter-06:ch6_food_presenter",
               "chapter-06:ch6_food_vegetation",
               "chapter-06:ch6_food_seeds",
+              "chapter-06:ch6_food_emergency_dinner",
               "chapter-06:ch6_food_digestive_display"
             ],
             "if": {
@@ -5353,7 +5407,8 @@
             "at": [
               "chapter-06:ch6_scullery_washer",
               "chapter-06:ch6_pressure_cabinet",
-              "chapter-06:ch6_pressure_restore"
+              "chapter-06:ch6_pressure_restore",
+              "chapter-06:ch6_pressure_handle_keep"
             ],
             "if": {
               "flag": "ch6_handwasher_restored"
@@ -29589,6 +29644,13 @@
                   "flag": "ch6_food_director_shown"
                 },
                 "desc": "He takes particular care not to say anything more about the vegetables."
+              },
+              {
+                "if": {
+                  "notFlag": "ch6_emergency_dinner_taken"
+                },
+                "say": "Before you go: would you care for a complimentary emergency dinner? Not the display, of course. The edible kind. It doesn't expand.",
+                "who": "ch6_food_presenter"
               }
             ],
             "choices": [
@@ -29610,6 +29672,16 @@
                 "if": {
                   "has": "certified_seed_canister",
                   "notFlag": "ch6_food_seeds_shown"
+                }
+              },
+              {
+                "id": "emergency_dinner",
+                "kind": "action",
+                "text": "ACCEPT A COMPLIMENTARY EMERGENCY DINNER.",
+                "to": "ch6_food_emergency_dinner",
+                "if": {
+                  "notFlag": "ch6_emergency_dinner_taken",
+                  "lacks": "ch6_concentrated_emergency_dinner"
                 }
               },
               {
@@ -29736,6 +29808,54 @@
               "Best keep that closed."
             ],
             "choices": [
+              {
+                "id": "presenter",
+                "kind": "action",
+                "text": "SPEAK TO THE DEMONSTRATOR.",
+                "to": "ch6_food_presenter"
+              },
+              {
+                "id": "restroom",
+                "kind": "action",
+                "text": "FOLLOW THE RESTROOM SYMBOL.",
+                "to": "ch6_food_digestive_display"
+              },
+              {
+                "id": "hall",
+                "kind": "action",
+                "text": "RETURN TO THE EXHIBITION HALL.",
+                "to": "ch6_food_expo_boundary"
+              }
+            ]
+          },
+          "ch6_food_emergency_dinner": {
+            "mode": "dialogue",
+            "scene": "catering/food_expo",
+            "speaker": "ch6_food_presenter",
+            "effects": {
+              "give": [
+                "ch6_concentrated_emergency_dinner"
+              ],
+              "set": {
+                "ch6_emergency_dinner_taken": true
+              }
+            },
+            "text": [
+              "For emergencies. You never know when you might find yourself somewhere without adequate catering facilities.",
+              {
+                "desc": "He hands you a remarkably small sealed package.\n\nYou can think of several emergencies. None of them involves a shortage of food.\n\nYou put it in your pocket."
+              }
+            ],
+            "choices": [
+              {
+                "id": "inspect",
+                "kind": "action",
+                "text": "EXAMINE THE SIX-SECOND DINNER.",
+                "to": "ch6_food_dinner_focus",
+                "if": {
+                  "notFlag": "ch6_food_dinner_finished"
+                }
+              },
               {
                 "id": "presenter",
                 "kind": "action",
@@ -30310,6 +30430,16 @@
                 }
               },
               {
+                "id": "wooden_ball",
+                "kind": "action",
+                "text": "TAKE ONE OF THE WOODEN BALLS.",
+                "to": "ch6_digestive_ball",
+                "if": {
+                  "notFlag": "ch6_wooden_ball_taken",
+                  "lacks": "ch6_educational_wooden_ball"
+                }
+              },
+              {
                 "id": "cooking",
                 "kind": "action",
                 "text": "LEAVE THE EXHIBIT.",
@@ -30350,6 +30480,55 @@
                 "kind": "action",
                 "text": "TRY TO USE THE TOILET ANYWAY.",
                 "to": "ch6_digestive_toilet_attempt"
+              },
+              {
+                "id": "directions",
+                "kind": "spoken",
+                "text": "WHERE IS THE ACTUAL RESTROOM?",
+                "to": "ch6_digestive_directions"
+              },
+              {
+                "id": "wooden_ball",
+                "kind": "action",
+                "text": "TAKE ONE OF THE WOODEN BALLS.",
+                "to": "ch6_digestive_ball",
+                "if": {
+                  "notFlag": "ch6_wooden_ball_taken",
+                  "lacks": "ch6_educational_wooden_ball"
+                }
+              },
+              {
+                "id": "cooking",
+                "kind": "action",
+                "text": "CONTINUE TOWARD THE COOKING EXHIBITION.",
+                "to": "ch6_cooking_demo"
+              },
+              {
+                "id": "food",
+                "kind": "action",
+                "text": "RETURN TO THE FOOD EXHIBITION.",
+                "to": "ch6_food_digestive_display"
+              }
+            ]
+          },
+          "ch6_digestive_ball": {
+            "mode": "narrative",
+            "scene": "catering/digestive_demonstration",
+            "effects": {
+              "give": [
+                "ch6_educational_wooden_ball"
+              ],
+              "set": {
+                "ch6_wooden_ball_taken": true
+              }
+            },
+            "text": "You retrieve one of the colored wooden balls from the demonstration bucket.\n\nAt least something has managed to complete the digestive cycle today.\n\nYou put it in your pocket.",
+            "choices": [
+              {
+                "id": "inspect",
+                "kind": "action",
+                "text": "EXAMINE THE TOILET.",
+                "to": "ch6_digestive_toilet"
               },
               {
                 "id": "directions",
@@ -31353,9 +31532,16 @@
               },
               {
                 "if": {
-                  "flag": "ch6_handwasher_restored"
+                  "flag": "ch6_handwasher_restored",
+                  "notFlag": "ch6_selector_handle_taken"
                 },
                 "desc": "The selector is set to HANDWASHER PRIORITY. The handwasher gauge reads NORMAL. The dishwasher gauge reads STANDBY."
+              },
+              {
+                "if": {
+                  "flag": "ch6_selector_handle_taken"
+                },
+                "desc": "The selector is set to HANDWASHER PRIORITY, but its socket is empty: the handle is in your pocket. The handwasher gauge reads NORMAL. The dishwasher gauge reads STANDBY."
               }
             ],
             "choices": [
@@ -31395,6 +31581,17 @@
                 "to": "ch6_pressure_leave",
                 "if": {
                   "notFlag": "ch6_handwasher_restored"
+                }
+              },
+              {
+                "id": "keep_handle",
+                "kind": "action",
+                "text": "REMOVE AND KEEP THE SELECTOR HANDLE.",
+                "to": "ch6_pressure_handle_keep",
+                "if": {
+                  "flag": "ch6_handwasher_restored",
+                  "notFlag": "ch6_selector_handle_taken",
+                  "lacks": "ch6_detachable_selector_handle"
                 }
               },
               {
@@ -31537,10 +31734,66 @@
             ],
             "choices": [
               {
+                "id": "keep_handle",
+                "kind": "action",
+                "text": "REMOVE AND KEEP THE SELECTOR HANDLE.",
+                "to": "ch6_pressure_handle_keep",
+                "if": {
+                  "flag": "ch6_handwasher_restored",
+                  "notFlag": "ch6_selector_handle_taken",
+                  "lacks": "ch6_detachable_selector_handle"
+                }
+              },
+              {
                 "id": "wc",
                 "kind": "action",
                 "text": "GO TO THE PUBLIC RESTROOM.",
                 "to": "ch6_wc_repaired"
+              },
+              {
+                "id": "walkway",
+                "kind": "action",
+                "text": "FOLLOW THE SERVICE WALKWAY.",
+                "to": "ch6_scullery_walkway"
+              },
+              {
+                "id": "banquet",
+                "kind": "action",
+                "text": "FOLLOW THE PASSAGE TO THE BANQUET HALL.",
+                "to": "ch6_banquet_boundary"
+              }
+            ]
+          },
+          "ch6_pressure_handle_keep": {
+            "mode": "narrative",
+            "scene": "catering/industrial_scullery",
+            "effects": {
+              "give": [
+                "ch6_detachable_selector_handle"
+              ],
+              "set": {
+                "ch6_selector_handle_taken": true
+              }
+            },
+            "text": "You pull the handle from its socket. The selector stays at HANDWASHER PRIORITY.\n\nAt least nobody can put the dishwasher back on without finding another one.\n\nYou put the handle away.",
+            "choices": [
+              {
+                "id": "wc",
+                "kind": "action",
+                "text": "GO TO THE PUBLIC RESTROOM.",
+                "to": "ch6_wc_repaired",
+                "if": {
+                  "notFlag": "ch6_public_wc_seen"
+                }
+              },
+              {
+                "id": "wc_again",
+                "kind": "action",
+                "text": "RETURN TO THE PUBLIC RESTROOM.",
+                "to": "ch6_wc_repaired",
+                "if": {
+                  "flag": "ch6_public_wc_seen"
+                }
               },
               {
                 "id": "walkway",
@@ -31844,6 +32097,17 @@
                 }
               },
               {
+                "id": "voucher",
+                "kind": "action",
+                "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+                "to": "ch6_banquet_voucher",
+                "if": {
+                  "flag": "ch6_banquet_registered",
+                  "notFlag": "ch6_dinner_voucher_taken",
+                  "lacks": "ch6_complimentary_dinner_voucher"
+                }
+              },
+              {
                 "id": "edge",
                 "kind": "action",
                 "text": "IGNORE THE MACHINE.",
@@ -31895,6 +32159,16 @@
             ],
             "choices": [
               {
+                "id": "voucher",
+                "kind": "action",
+                "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+                "to": "ch6_banquet_voucher",
+                "if": {
+                  "notFlag": "ch6_dinner_voucher_taken",
+                  "lacks": "ch6_complimentary_dinner_voucher"
+                }
+              },
+              {
                 "id": "table",
                 "kind": "action",
                 "text": "APPROACH THE BANQUET TABLE.",
@@ -31934,6 +32208,16 @@
             ],
             "choices": [
               {
+                "id": "voucher",
+                "kind": "action",
+                "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+                "to": "ch6_banquet_voucher",
+                "if": {
+                  "notFlag": "ch6_dinner_voucher_taken",
+                  "lacks": "ch6_complimentary_dinner_voucher"
+                }
+              },
+              {
                 "id": "table",
                 "kind": "action",
                 "text": "APPROACH THE BANQUET TABLE.",
@@ -31972,6 +32256,16 @@
               "You have no idea who the other three people are supposed to be."
             ],
             "choices": [
+              {
+                "id": "voucher",
+                "kind": "action",
+                "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+                "to": "ch6_banquet_voucher",
+                "if": {
+                  "notFlag": "ch6_dinner_voucher_taken",
+                  "lacks": "ch6_complimentary_dinner_voucher"
+                }
+              },
               {
                 "id": "table",
                 "kind": "action",
@@ -32016,6 +32310,16 @@
               "For a moment, you feel an uncomfortable sense of familiarity.\n\nThe photograph emerges from the slot. You put it away."
             ],
             "choices": [
+              {
+                "id": "voucher",
+                "kind": "action",
+                "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+                "to": "ch6_banquet_voucher",
+                "if": {
+                  "notFlag": "ch6_dinner_voucher_taken",
+                  "lacks": "ch6_complimentary_dinner_voucher"
+                }
+              },
               {
                 "id": "table",
                 "kind": "action",
@@ -32063,6 +32367,49 @@
               },
               "You put the ring away."
             ],
+            "choices": [
+              {
+                "id": "voucher",
+                "kind": "action",
+                "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+                "to": "ch6_banquet_voucher",
+                "if": {
+                  "notFlag": "ch6_dinner_voucher_taken",
+                  "lacks": "ch6_complimentary_dinner_voucher"
+                }
+              },
+              {
+                "id": "table",
+                "kind": "action",
+                "text": "APPROACH THE BANQUET TABLE.",
+                "to": "ch6_banquet_table"
+              },
+              {
+                "id": "edge",
+                "kind": "action",
+                "text": "WALK AROUND THE EDGE OF THE HALL.",
+                "to": "ch6_banquet_perimeter"
+              },
+              {
+                "id": "hall",
+                "kind": "action",
+                "text": "RETURN TO THE BANQUET ENTRANCE.",
+                "to": "ch6_banquet_boundary"
+              }
+            ]
+          },
+          "ch6_banquet_voucher": {
+            "mode": "narrative",
+            "scene": "catering/banquet_hall",
+            "effects": {
+              "give": [
+                "ch6_complimentary_dinner_voucher"
+              ],
+              "set": {
+                "ch6_dinner_voucher_taken": true
+              }
+            },
+            "text": "A little ticket emerges from the reception machine.\n\nCOMPLIMENTARY DINNER.\n\nYou have spent a considerable portion of the afternoon attempting to avoid dinner.\n\nYou put the ticket in your pocket.",
             "choices": [
               {
                 "id": "table",

@@ -1,0 +1,157 @@
+#!/usr/bin/env node
+// Browser acceptance of the Chapter 6 inventory continuity enhancement (docs/115), in the real game, Chromium and Firefox.
+// Every save is a real playthrough (tools/review/build-review-starts-ch06.js, group "Chapter 6 inventory enhancement").
+//
+//   pickup      each pickup card where it is offered: taking it adds the item once (ITEM RECEIVED notice, no image
+//               while its art is pending), the strip shows it, and a reload resumes holding it
+//   strip       at each surviving departure, holding all four: never more than six visible slots; the arrows scroll the
+//               strip to every held item; each of the four has its labelled runtime stand (no slot art yet)
+//   inspect     each of the four opens in the inspector with its name and description and the labelled DEV PLACEHOLDER
+//               ("INSPECT ART NOT YET APPROVED"); READ marks the two printed items; the two plain objects offer no READ
+//   departures  the departure offers BEGIN AGAIN only, with the four still held
+//   console     no page or console errors
+//   NODE_PATH=<playwright install> node game/qa/run_ch06_inventory_qa.js
+// Writes game/qa/ch06_inventory_qa_results.json and game/qa/ch06_inventory_screenshots/ (not committed).
+'use strict';
+const fs = require('fs');
+const http = require('http');
+const path = require('path');
+const vm = require('vm');
+const { createRequire } = require('module');
+const ROOT = path.resolve(__dirname, '../..');
+let pw;
+try { pw = createRequire(__filename)('playwright'); } catch (_) { console.error('Playwright required; set NODE_PATH to its installation directory'); process.exit(2); }
+const OUT = path.join(__dirname, 'ch06_inventory_screenshots');
+fs.mkdirSync(OUT, { recursive: true });
+const box = {};
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'tools/review/review-starts.generated.js'), 'utf8'), { window: box });
+const START = Object.fromEntries(box.REVIEW_STARTS.starts.map((s) => [s.id, s]));
+const { story } = require('../content/story.generated.js');
+const N = story.chapters['chapter-06'].nodes;
+const ITEMS = { ch6_educational_wooden_ball: 'ch6_digestive_ball', ch6_concentrated_emergency_dinner: 'ch6_food_emergency_dinner', ch6_detachable_selector_handle: 'ch6_pressure_handle_keep', ch6_complimentary_dinner_voucher: 'ch6_banquet_voucher' };
+const itemOf = (pickNode) => Object.keys(ITEMS).find((i) => ITEMS[i] === pickNode);
+const results = [];
+function check(browser, scenario, name, ok, detail) {
+  results.push({ browser, scenario, name, ok: !!ok });
+  if (!ok) console.error('FAIL [' + browser + ' / ' + scenario + '] ' + name + (detail === undefined ? '' : ' ' + JSON.stringify(detail).slice(0, 700)));
+}
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.json': 'application/json' };
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+
+(async () => {
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const BASE = 'http://127.0.0.1:' + server.address().port;
+  const KEY = 'cyoa-save:' + box.REVIEW_STARTS.story;
+  const SEED = '/__qa_seed__';
+  const pickups = Object.keys(START).filter((k) => /^ch6-inv-/.test(k) && !/^ch6-inv-(all-four|cabinet)/.test(k));
+  const allFour = Object.keys(START).filter((k) => /^ch6-inv-all-four-/.test(k));
+  if (pickups.length !== 11 || allFour.length !== 4) throw new Error('review starts: expected 11 pickup and 4 all-four starts, got ' + pickups.length + ' / ' + allFour.length);
+  for (const B of (process.env.QA_BROWSERS || 'chromium,firefox').split(',')) {
+    const browser = await pw[B].launch();
+    const errs = [];
+    const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => errs.push(e.message));
+    page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+    await page.route(BASE + SEED, (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: '<!doctype html><meta charset="utf-8"><title>seed</title>' }));
+    const ready = () => page.waitForFunction(() => ['true', 'error'].includes(document.body.dataset.ready), null, { timeout: 60000 });
+    const load = async (id) => {
+      await page.goto(BASE + SEED);
+      await page.evaluate(([k, v]) => { localStorage.clear(); if (v) localStorage.setItem(k, v); }, [KEY, START[id].save]);
+      await page.goto(BASE + '/game/index.html?nomenu');
+      await ready();
+    };
+    const settle = () => page.waitForFunction(() => document.body.dataset.phase === 'choosing' && !document.getElementById('printTransition'), null, { timeout: 120000 });
+    const take = (inp) => page.evaluate((n) => { const G = window.CYOA_GAME; if (n.choice) G.flow.choose(G.ui.cards.findIndex((c) => c.id === n.choice)); else { G.flow.toggleInspect(n.item); G.flow.utility(n.verb); } }, inp);
+    const pageOn = async () => { for (let i = 0; i < 40 && await page.evaluate(() => window.CYOA_GAME.ui.cards.length === 1 && window.CYOA_GAME.ui.cards[0].id === '__continue'); i++) { await take({ choice: '__continue' }); await settle(); } };
+    const strip = () => page.evaluate(() => {
+      const G = window.CYOA_GAME;
+      const shown = Array.from(document.querySelectorAll('#invWindow [data-item]')).filter((n) => n.dataset.item && getComputedStyle(n).display !== 'none' && n.getClientRects().length)
+        .map((n) => { const stand = n.querySelector('canvas.item-art'), img = n.querySelector('img');
+          return { index: Number(n.dataset.index), item: n.dataset.item, stand: !!stand && getComputedStyle(stand).display !== 'none' && stand.dataset.item === n.dataset.item, img: !!img && getComputedStyle(img).display !== 'none' }; })
+        .sort((a, b) => a.index - b.index);
+      return { start: G.ui.inv.start, inv: G.state.inventory.slice(), shown };
+    });
+    const settleStrip = () => page.waitForFunction(() => !window.CYOA_GAME.inventoryBusy(performance.now()), null, { timeout: 10000 });
+    // Scroll until `id` is visible (right first, then left); returns the strip.
+    const reveal = async (id) => {
+      for (const dir of ['#inv-right', '#inv-left']) for (let k = 0; k < 24; k++) {
+        const s = await strip(); if (s.shown.some((x) => x.item === id)) return s;
+        await page.click(dir); await settleStrip();
+      }
+      return strip();
+    };
+
+    // pickup -------------------------------------------------------------------------------------------------------
+    for (const id of pickups) {
+      const s = START[id], item = itemOf(id.replace(/^ch6-inv-(.+)-at-.+$/, 'ch6_$1').replace(/-/g, '_'));
+      await load(id); await settle();
+      const before = await page.evaluate(() => window.CYOA_GAME.state.inventory.slice());
+      await take(s.next); await settle();
+      const after = await page.evaluate(() => ({ node: window.CYOA_GAME.state.node, inv: window.CYOA_GAME.state.inventory.slice(),
+        notice: (document.getElementById('itemNotice') || {}).dataset || {} }));
+      check(B, 'pickup', id + ': taking it adds ' + item + ' once (it was not held)', item && !before.includes(item) && after.inv.filter((x) => x === item).length === 1 && after.node === ITEMS[item], { item, before, after: after.inv, node: after.node });
+      check(B, 'pickup', id + ': the ITEM RECEIVED notice names it', after.notice.item === item && after.notice.text === 'ITEM RECEIVED: ' + story.items[item].name, after.notice);
+      const st = await reveal(item), slot = st.shown.find((x) => x.item === item);
+      check(B, 'pickup', id + ': the strip shows it on its labelled runtime stand (no slot art yet), within six visible slots', slot && slot.stand && !slot.img && st.shown.length <= 6, st);
+      await pageOn();
+      await page.reload(); await ready(); await settle();
+      const re = await page.evaluate(() => window.CYOA_GAME.state.inventory.slice());
+      check(B, 'pickup', id + ': a reload resumes holding it', re.filter((x) => x === item).length === 1, re);
+      if (id === pickups[0]) await page.screenshot({ path: path.join(OUT, B + '-' + id + '.png') });
+    }
+
+    // strip + inspect + departures ----------------------------------------------------------------------------------
+    for (const id of allFour) {
+      await load(id); await settle();
+      await take(START[id].next); await settle(); await pageOn();
+      const node = await page.evaluate(() => window.CYOA_GAME.state.node);
+      const cards = await page.evaluate(() => window.CYOA_GAME.ui.cards.map((c) => ({ kind: c.kind, text: c.text })));
+      let st = await strip();
+      check(B, 'departures', id + ': ' + node + ' is a surviving departure offering BEGIN AGAIN only, holding all four', /^ch6_exit_/.test(node) && N[node].end && cards.length === 1 && /BEGIN AGAIN/.test(cards[0].text)
+        && Object.keys(ITEMS).every((i) => st.inv.includes(i)), { node, cards, inv: st.inv });
+      check(B, 'strip', id + ': at most six slots visible, six when six or more are held (' + st.inv.length + ' held)', st.shown.length === Math.min(6, st.inv.length), st.shown.length);
+      const seen = new Set(st.shown.map((x) => x.item));
+      for (let k = 0; k < 24; k++) { await page.click('#inv-right'); await settleStrip(); (await strip()).shown.forEach((x) => seen.add(x.item)); }
+      st = await strip();
+      check(B, 'strip', id + ': the arrows scroll the strip to every held item; the end still shows six (or all)', st.inv.every((i) => seen.has(i)) && st.shown.length === Math.min(6, st.inv.length), { inv: st.inv, seen: [...seen] });
+      for (const item of Object.keys(ITEMS)) {
+        st = await reveal(item);
+        const slot = st.shown.find((x) => x.item === item);
+        check(B, 'strip', id + ': ' + item + ' on its labelled runtime stand', slot && slot.stand && !slot.img, slot);
+        if (id !== allFour[0]) continue;
+        await page.click('#invWindow [data-item="' + item + '"]');
+        await page.waitForFunction((i) => { const G = window.CYOA_GAME; return G.ui.inspector && G.ui.inspector.id === i; }, item, { timeout: 10000 });
+        const ins = await page.evaluate(() => { const a = document.getElementById('inspectArt'), c = a && a.querySelector('canvas');
+          return { kind: a && a.dataset.kind, label: c && c.dataset.placeholder, utilities: Array.from(document.querySelectorAll('[id^="util-"]')).map((u) => ({ id: u.id, state: u.dataset.state, label: u.getAttribute('aria-label') })) }; });
+        check(B, 'inspect', item + ': the inspector shows the labelled DEV PLACEHOLDER (inspect art not yet approved)', ins.kind === 'placeholder' && ins.label === story.items[item].name + ' - INSPECT ART NOT YET APPROVED', ins);
+        await page.screenshot({ path: path.join(OUT, B + '-inspect-' + item + '.png') });
+        const readable = !!story.items[item].read;
+        const can = await page.evaluate((i) => { const v = window.CYOA_GAME.rules.view(window.CYOA_GAME.story, window.CYOA_GAME.state); return (v.items.find((x) => x.id === i) || {}).read; }, item);
+        check(B, 'inspect', item + ': READ ' + (readable ? 'offered (printed item)' : 'not offered (plain object)'), can === readable, can);
+        if (readable) {
+          await page.evaluate(() => window.CYOA_GAME.flow.utility('read'));
+          const marks = await page.evaluate((i) => (window.CYOA_GAME.state.items[i] || {}), item);
+          check(B, 'inspect', item + ': READ marks it read', marks && (marks.read === true || (Array.isArray(marks) && marks.includes('read'))), marks);
+        }
+        await page.evaluate((i) => window.CYOA_GAME.ui.inspector && window.CYOA_GAME.flow.toggleInspect(i), item);
+      }
+      await page.screenshot({ path: path.join(OUT, B + '-' + id + '.png') });
+    }
+
+    await ctx.close();
+    check(B, 'console', 'no page or console errors', errs.length === 0, errs.slice(0, 5));
+    await browser.close();
+  }
+  server.close();
+  const failed = results.filter((r) => !r.ok), by = {};
+  results.forEach((r) => { by[r.scenario] = by[r.scenario] || { total: 0, passed: 0 }; by[r.scenario].total++; if (r.ok) by[r.scenario].passed++; });
+  fs.writeFileSync(path.join(__dirname, 'ch06_inventory_qa_results.json'), JSON.stringify({ suite: 'ch06-inventory-browser', passed: results.length - failed.length, total: results.length, groups: by, results }, null, 1) + '\n');
+  console.log('Chapter 6 inventory browser QA: ' + (results.length - failed.length) + '/' + results.length + (failed.length ? ' FAILED ' : ' passed ') + JSON.stringify(by));
+  process.exitCode = failed.length ? 1 : 0;
+})().catch((e) => { console.error(e); server.close(); process.exit(1); });

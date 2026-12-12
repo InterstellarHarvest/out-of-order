@@ -144,6 +144,17 @@ module.exports = function ch06Starts({ story, Rules, ch5Found, pools, replay, se
   for (const id of deaths) T.push(['ch6-fatal-' + id.replace(/^ch6_/, '').replace(/_fatal$/, '').replace(/_/g, '-'), 'Chapter 6 fatal endings (real playthroughs)', 'CH6 FATAL ' + big(id.replace(/^ch6_|_fatal$/g, '')), at(id), [], 'fatal ending ' + id, 'decide', id, [id]]);
   for (const id of Object.keys(N).filter((x) => /^ch6_exit_/.test(x) && N[x].end)) T.push(['ch6-exit-' + id.replace(/^ch6_exit_/, '').replace(/_/g, '-'), 'Chapter 6 surviving departures (real playthroughs)', 'CH6 DEPARTURE ' + big(id.replace(/^ch6_exit_/, '')), at(id), [], 'surviving departure ' + id + ' (BEGIN AGAIN: no Chapter 7)', null, null, [id]]);
 
+  // Inventory continuity enhancement (docs/115): every pickup card, standing where it is offered (the reviewer takes it),
+  // and the restored cabinet after the handle is kept (the empty-socket text).
+  const INV_GROUP = 'Chapter 6 inventory enhancement (real playthroughs, docs/115)';
+  const INV = { ch6_digestive_ball: 'ch6_educational_wooden_ball', ch6_food_emergency_dinner: 'ch6_concentrated_emergency_dinner', ch6_pressure_handle_keep: 'ch6_detachable_selector_handle', ch6_banquet_voucher: 'ch6_complimentary_dinner_voucher' };
+  for (const [pick, item] of Object.entries(INV)) for (const from of Object.keys(N).filter((id) => N[id].choices.some((c) => c.to === pick))) {
+    T.push(['ch6-inv-' + pick.replace(/^ch6_/, '').replace(/_/g, '-') + '-at-' + from.replace(/^ch6_/, '').replace(/_/g, '-'), INV_GROUP, 'CH6 TAKE ' + story.items[item].name + ' AT ' + big(from.replace(/^ch6_/, '')),
+      (b, i, t) => b.node === from && t.chapter === CH && t.node === pick, [], 'stands on ' + from + ' with the pickup card open; it gives ' + item + ' once', null, null, [from]]);
+  }
+  T.push(['ch6-inv-cabinet-handle-kept', INV_GROUP, 'CH6 PRESSURE CABINET AFTER KEEPING THE HANDLE', (b, i, t) => t.chapter === CH && t.node === 'ch6_pressure_cabinet' && !!t.flags.ch6_selector_handle_taken,
+    ['ch6_selector_handle_taken'], 'the restored cabinet with the handle in your pocket: the empty-socket text (the Focus art variant is requested, docs/115 section 5)', null, null, ['ch6_pressure_cabinet'], { flag: 'ch6_selector_handle_taken' }]);
+
   // Items a condition needs: when every place that sets one of its positive flags (a node's own effects, or a card / entry
   // / outcome's) is reachable only through a card or entry that needs item X (has X, or SHOW / USE of X), X is needed.
   const edges = [];
@@ -312,6 +323,31 @@ module.exports = function ch06Starts({ story, Rules, ch5Found, pools, replay, se
     process.stderr.write('  ch6 ' + id + ' <- ' + found.state.node + '\n');
     starts.push({ id, group: found.cand.profile ? 'Chapter 6 from the full-kit arrival profile (item no review playthrough carries)' : group, label, profile: found.cand.profile ? 'full-kit' : undefined, note: (found.cand.profile ? 'FULL-KIT ARRIVAL PROFILE (the walk\'s entry: a genuine Chapter 6 entry with the 16 earlier items laid over it) · ' : '') + 'stands on ' + found.state.node + '; ' + (found.input.choice || found.input.verb + ' ' + found.input.item).toUpperCase() + (mode === 'decide' ? ' is fatal on this playthrough' : ' leads to it') + ' (' + note + ') · via CH5 ' + big(found.cand.exitNode),
       next: found.input, seed: found.cand.seed, node: CH + ':' + found.state.node, save: save(found.state, found.cand.entry) });
+  }
+  // All four collectibles through each surviving departure (docs/115): one real playthrough per departure, chained
+  // searches (each pickup in turn, then the departure) from a Chapter 6 entry; the start stands one input before it.
+  const ORDERS = [['ch6_food_emergency_dinner', 'ch6_digestive_ball', 'ch6_pressure_handle_keep', 'ch6_banquet_voucher'],
+    ['ch6_pressure_handle_keep', 'ch6_banquet_voucher', 'ch6_food_emergency_dinner', 'ch6_digestive_ball']];
+  const ALL4 = Object.values(INV);
+  for (const dep of Object.keys(N).filter((x) => /^ch6_exit_/.test(x) && N[x].end)) {
+    let found = null;
+    for (const cand of pool.slice(0, 12)) for (const order of ORDERS) {
+      if (found) break;
+      let s = cand.entry;
+      for (const pick of order) {
+        const r = s && search(s, (b, i, t) => t.chapter === CH && t.node === pick, [], 120000);
+        s = r ? Rules.step(story, replay(s, r.path), r.input).state : null;
+      }
+      const r = s && search(s, (b, i, t) => t.chapter === CH && t.node === dep && ALL4.every((x) => t.inventory.includes(x)), [], 120000);
+      if (r) found = { cand, state: replay(s, r.path), input: r.input };
+    }
+    if (!found) { missing.push('ch6-inv-all-four-' + dep); continue; }
+    const after = Rules.step(story, found.state, found.input).state;
+    if (after.node !== dep || !ALL4.every((x) => after.inventory.includes(x))) throw new Error('all-four start does not reach ' + dep + ' holding the four');
+    starts.push({ id: 'ch6-inv-all-four-' + dep.replace(/^ch6_exit_/, '').replace(/_/g, '-'), group: INV_GROUP, label: 'CH6 ALL FOUR -> ' + big(dep.replace(/^ch6_exit_/, '')),
+      note: 'holds all four Chapter 6 collectibles; stands on ' + found.state.node + '; ' + (found.input.choice || found.input.verb + ' ' + found.input.item).toUpperCase() + ' leaves by ' + dep + ' with them (docs/115) · via CH5 ' + big(found.cand.exitNode),
+      next: found.input, seed: found.cand.seed, node: CH + ':' + found.state.node, save: save(found.state, found.cand.entry) });
+    process.stderr.write('  ch6 all four -> ' + dep + ' <- ' + found.state.node + '\n');
   }
   if (missing.length) throw new Error('no review playthrough reaches Chapter 6 target(s): ' + missing.join(', '));
   return starts;

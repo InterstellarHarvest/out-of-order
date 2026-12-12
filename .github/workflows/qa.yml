@@ -127,6 +127,8 @@ jobs:
         run: node game/qa/validate_ch05.js
       - name: Chapter 6 At Your Service (76 approved records vs provenance, 10 conditional Focus references, registry, build bindings, counts, Chapters 0-5 unchanged but the hand-off, Chapter 5 -> 6 bridge from all five endings on real playthroughs, silent gestures / middle dot, 7 deaths with RETRY / CHECKPOINT, witness walk policy, 81 saves; docs/114)
         run: node game/qa/validate_ch06.js
+      - name: Chapter 6 inventory enhancement in the engine (four collectibles from itemless arrivals over the real bridge, once only, all four through every departure, selector handle, voucher from all five registrations, 106 Chapter 6 saves of game main migrate and keep every pickup reachable; docs/115)
+        run: node game/qa/validate_ch06_inventory.js
       - name: Locked cards (only item-gated or attempted actions, never story-state guards; refused by the rules; view is pure; owner cases from docs/123; game issue #29)
         run: node game/qa/validate_locked_cards.js
       - name: Main menu art and design lock (20 approved v06 files vs the manifest, design lock, menu code uses the manifest geometry and timing; game issue #37)
@@ -157,6 +159,7 @@ jobs:
             game/qa/ch04_redesign_results.json
             game/qa/ch05_results.json
             game/qa/ch06_results.json
+            game/qa/ch06_inventory_results.json
             game/qa/locked_cards_results.json
             game/qa/main_menu_results.json
             game/qa/death_controls_results.json
@@ -260,6 +263,10 @@ jobs:
         id: ch06
         if: (success() || failure()) && steps.pw.outcome == 'success'
         run: node game/qa/run_ch06_qa.js
+      - name: Chapter 6 inventory enhancement in the game (each pickup adds its item once with the ITEM RECEIVED notice and survives a reload; six visible slots, scrolling to every held item, the labelled runtime stands and inspection placeholders, READ on the printed items, all four held at every departure; docs/115)
+        id: ch06_inventory
+        if: (success() || failure()) && steps.pw.outcome == 'success'
+        run: node game/qa/run_ch06_inventory_qa.js
       - name: Presentation capabilities in the game (text-led scene held without a fade, voice-led dialogue on Narrative B with labels, reload; storyboard docs/137)
         id: presentation
         if: (success() || failure()) && steps.pw.outcome == 'success'
@@ -310,6 +317,7 @@ jobs:
             game/qa/ch04_qa_results.json
             game/qa/ch05_qa_results.json
             game/qa/ch06_qa_results.json
+            game/qa/ch06_inventory_qa_results.json
             game/qa/printer_preload_qa_results.json
             game/qa/locked_cards_qa_results.json
             game/qa/main_menu_qa_results.json
@@ -351,6 +359,7 @@ jobs:
             game/qa/ch04_screenshots/*.png
             game/qa/ch05_screenshots/*.png
             game/qa/ch06_screenshots/*.png
+            game/qa/ch06_inventory_screenshots/*.png
             game/qa/printer_preload_screenshots/*.png
             game/qa/locked_cards_screenshots/*.png
             game/qa/main_menu_screenshots/*.png

@@ -3212,7 +3212,7 @@
       "assetPath": "art/scenes/catering/banquet_hall.png",
       "suggestedFilename": "art/scenes/catering/banquet_hall.png",
       "prompt": "Exact owner-selected Chapter 6 F01 v03; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 0d23931c00875143f4dc8f8ffa634491c678a50359efba77dec18f053992733a. Owner-selected F01 v03 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@0c4168195c456725b4397dcf0aeaf99a06ce8253:docs/chapter-06/artwork/review/F01_banquet_hall_v03_314x206.png (git blob eee3bad79e0b773420e879040da70ebd85ed4787). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (15): ch6_banquet_boundary, ch6_banquet_reception, ch6_banquet_one, ch6_banquet_two, ch6_banquet_four, ch6_banquet_photo, ch6_banquet_ring, ch6_banquet_table, ch6_banquet_cloth_setup, ch6_banquet_cloth_success, ch6_banquet_cloth_failure, ch6_banquet_cross_setup, ch6_banquet_cross_success, ch6_banquet_cross_fatal, ch6_banquet_perimeter. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): broken_crockery > bare_wood > pudding > registered; otherwise this default.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 0d23931c00875143f4dc8f8ffa634491c678a50359efba77dec18f053992733a. Owner-selected F01 v03 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@0c4168195c456725b4397dcf0aeaf99a06ce8253:docs/chapter-06/artwork/review/F01_banquet_hall_v03_314x206.png (git blob eee3bad79e0b773420e879040da70ebd85ed4787). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (16): ch6_banquet_boundary, ch6_banquet_reception, ch6_banquet_one, ch6_banquet_two, ch6_banquet_four, ch6_banquet_photo, ch6_banquet_ring, ch6_banquet_voucher, ch6_banquet_table, ch6_banquet_cloth_setup, ch6_banquet_cloth_success, ch6_banquet_cloth_failure, ch6_banquet_cross_setup, ch6_banquet_cross_success, ch6_banquet_cross_fatal, ch6_banquet_perimeter. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): broken_crockery > bare_wood > pudding > registered; otherwise this default.",
       "states": [
         {
           "id": "broken_crockery",
@@ -3230,6 +3230,7 @@
               "chapter-06:ch6_banquet_four",
               "chapter-06:ch6_banquet_photo",
               "chapter-06:ch6_banquet_ring",
+              "chapter-06:ch6_banquet_voucher",
               "chapter-06:ch6_banquet_table",
               "chapter-06:ch6_banquet_cloth_failure",
               "chapter-06:ch6_banquet_cross_setup",
@@ -3262,6 +3263,7 @@
               "chapter-06:ch6_banquet_four",
               "chapter-06:ch6_banquet_photo",
               "chapter-06:ch6_banquet_ring",
+              "chapter-06:ch6_banquet_voucher",
               "chapter-06:ch6_banquet_table",
               "chapter-06:ch6_banquet_cloth_success",
               "chapter-06:ch6_banquet_cross_setup",
@@ -3294,6 +3296,7 @@
               "chapter-06:ch6_banquet_four",
               "chapter-06:ch6_banquet_photo",
               "chapter-06:ch6_banquet_ring",
+              "chapter-06:ch6_banquet_voucher",
               "chapter-06:ch6_banquet_table",
               "chapter-06:ch6_banquet_cloth_setup",
               "chapter-06:ch6_banquet_cross_setup",
@@ -3327,6 +3330,7 @@
               "chapter-06:ch6_banquet_four",
               "chapter-06:ch6_banquet_photo",
               "chapter-06:ch6_banquet_ring",
+              "chapter-06:ch6_banquet_voucher",
               "chapter-06:ch6_banquet_table",
               "chapter-06:ch6_banquet_cloth_setup",
               "chapter-06:ch6_banquet_cross_setup",
@@ -3355,7 +3359,7 @@
       "assetPath": "art/scenes/catering/food_expo.png",
       "suggestedFilename": "art/scenes/catering/food_expo.png",
       "prompt": "Exact owner-selected Chapter 6 C01 v02; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 bcc6c449eaf439f7527b4b5f12abcbca3a20c8004d701e7dad67819ea96b4737. Owner-selected C01 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/C01_food_expo_v02.png (git blob 4789fef5a9ab97cb3da8382c230f12f8d68f6ecf). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (17): ch6_food_expo_boundary, ch6_food_analyser, ch6_food_analyser_sample, ch6_food_analyser_ball, ch6_food_analyser_bits, ch6_food_dinner, ch6_food_presenter, ch6_food_vegetation, ch6_food_seeds, ch6_food_dinner_focus, ch6_food_dinner_watch, ch6_food_dinner_challenge, ch6_food_dinner_commit, ch6_food_dinner_win, ch6_food_dinner_foam, ch6_food_dinner_fatal, ch6_food_digestive_display. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): dinner_expanded > dinner_slumped > dinner_deflated; otherwise this default.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 bcc6c449eaf439f7527b4b5f12abcbca3a20c8004d701e7dad67819ea96b4737. Owner-selected C01 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@fa4a1971eca38891e7a656432aa522c84149ffdb:docs/chapter-06/artwork/review/C01_food_expo_v02.png (git blob 4789fef5a9ab97cb3da8382c230f12f8d68f6ecf). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (18): ch6_food_expo_boundary, ch6_food_analyser, ch6_food_analyser_sample, ch6_food_analyser_ball, ch6_food_analyser_bits, ch6_food_dinner, ch6_food_presenter, ch6_food_vegetation, ch6_food_seeds, ch6_food_emergency_dinner, ch6_food_dinner_focus, ch6_food_dinner_watch, ch6_food_dinner_challenge, ch6_food_dinner_commit, ch6_food_dinner_win, ch6_food_dinner_foam, ch6_food_dinner_fatal, ch6_food_digestive_display. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): dinner_expanded > dinner_slumped > dinner_deflated; otherwise this default.",
       "portraitBackground": {
         "title": "FOOD PRESENTER — CONVERSATION BACKGROUND",
         "kind": "portrait-background",
@@ -3405,6 +3409,7 @@
               "chapter-06:ch6_food_presenter",
               "chapter-06:ch6_food_vegetation",
               "chapter-06:ch6_food_seeds",
+              "chapter-06:ch6_food_emergency_dinner",
               "chapter-06:ch6_food_digestive_display"
             ],
             "if": {
@@ -3436,6 +3441,7 @@
               "chapter-06:ch6_food_presenter",
               "chapter-06:ch6_food_vegetation",
               "chapter-06:ch6_food_seeds",
+              "chapter-06:ch6_food_emergency_dinner",
               "chapter-06:ch6_food_digestive_display"
             ],
             "if": {
@@ -3457,7 +3463,7 @@
       "assetPath": "art/scenes/catering/digestive_demonstration.png",
       "suggestedFilename": "art/scenes/catering/digestive_demonstration.png",
       "prompt": "Exact owner-selected Chapter 6 C07 v01; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 4d9692c27537dec22531e3ad6c134b904ade4cfe104536a72bafc56058337745. Owner-selected C07 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@6cca0106eaae741bdb37fe9bb9ce737b4ce097d9:docs/chapter-06/artwork/review/C07_digestive_demonstration_v01_314x206.png (git blob feb17d3e592f002586aaf644cbdeaf7eeac9540b). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (7): ch6_demo_boundary, ch6_digestive_presenter, ch6_digestive_toilet, ch6_digestive_watch, ch6_digestive_directions, ch6_digestive_toilet_attempt, ch6_digestive_toilet_fatal. Reuse (demonstration, ch6_digestive_watch): base C07 (owner-resolved reuse); C08 cutaway Focus is available from ch6_digestive_toilet.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 4d9692c27537dec22531e3ad6c134b904ade4cfe104536a72bafc56058337745. Owner-selected C07 v01 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@6cca0106eaae741bdb37fe9bb9ce737b4ce097d9:docs/chapter-06/artwork/review/C07_digestive_demonstration_v01_314x206.png (git blob feb17d3e592f002586aaf644cbdeaf7eeac9540b). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (8): ch6_demo_boundary, ch6_digestive_presenter, ch6_digestive_toilet, ch6_digestive_watch, ch6_digestive_ball, ch6_digestive_directions, ch6_digestive_toilet_attempt, ch6_digestive_toilet_fatal. Reuse (demonstration, ch6_digestive_watch): base C07 (owner-resolved reuse); C08 cutaway Focus is available from ch6_digestive_toilet.",
       "portraitBackground": {
         "title": "DIGESTIVE DEMONSTRATOR — CONVERSATION BACKGROUND",
         "kind": "portrait-background",
@@ -3564,7 +3570,7 @@
       "assetPath": "art/scenes/catering/industrial_scullery.png",
       "suggestedFilename": "art/scenes/catering/industrial_scullery.png",
       "prompt": "Exact owner-selected Chapter 6 E03 v01 (active); do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 d71ae23fb68162959a8024c2e05f7de4e5c011dee9133d22aeb594959dc80d71. Owner-selected E03 v01 (active) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@306c28076b69745ef3c4cc7f912c12c916e9b413:docs/chapter-06/artwork/review/E03_scullery_active_v01_314x206.png (git blob eed883156a14cfa58903e98261af4717cdcbf6c8). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (10): ch6_scullery_washer, ch6_scullery_tray, ch6_scullery_tray_success, ch6_scullery_tray_fatal, ch6_scullery_walkway, ch6_pressure_cabinet, ch6_pressure_handle_step, ch6_pressure_handle_hook, ch6_pressure_leave, ch6_pressure_restore. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): standby > maintenance_landing > maintenance_landing_standby; otherwise this default.",
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 d71ae23fb68162959a8024c2e05f7de4e5c011dee9133d22aeb594959dc80d71. Owner-selected E03 v01 (active) (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@306c28076b69745ef3c4cc7f912c12c916e9b413:docs/chapter-06/artwork/review/E03_scullery_active_v01_314x206.png (git blob eed883156a14cfa58903e98261af4717cdcbf6c8). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Nodes (11): ch6_scullery_washer, ch6_scullery_tray, ch6_scullery_tray_success, ch6_scullery_tray_fatal, ch6_scullery_walkway, ch6_pressure_cabinet, ch6_pressure_handle_step, ch6_pressure_handle_hook, ch6_pressure_leave, ch6_pressure_restore, ch6_pressure_handle_keep. Conditional states, in priority order (at most one shows; proved by tools/storyboard/qa-ch6-artwork.mjs): standby > maintenance_landing > maintenance_landing_standby; otherwise this default.",
       "states": [
         {
           "id": "standby",
@@ -3577,7 +3583,8 @@
             "at": [
               "chapter-06:ch6_scullery_washer",
               "chapter-06:ch6_pressure_cabinet",
-              "chapter-06:ch6_pressure_restore"
+              "chapter-06:ch6_pressure_restore",
+              "chapter-06:ch6_pressure_handle_keep"
             ],
             "if": {
               "flag": "ch6_handwasher_restored"
@@ -4451,7 +4458,7 @@
       "foregroundFormat": "transparent-rgba-png",
       "portraitBackgroundScene": "catering/food_expo",
       "prompt": "Exact owner-selected Chapter 6 C09 v02 foreground; do not regenerate, redraw, resample or re-encode. Native 564x278 transparent RGBA, hard 0/255 alpha, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-06/artwork/CH6_CANONICAL_BINDINGS_20261209.json.",
-      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 70fd63542a5794f18a6e863335d18cc05f744f7b6acad2616659837ccd27b440. Owner-selected C09 v02 foreground (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@6cca0106eaae741bdb37fe9bb9ce737b4ce097d9:docs/chapter-06/artwork/review/C09_food_presenter_v02_foreground.png (git blob d42069900746132d4eaa035f5b44b146222f953c). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Shown over scenes:catering/food_expo#portraitBackground. Dialogue nodes (3): ch6_food_presenter, ch6_food_vegetation, ch6_food_seeds."
+      "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 70fd63542a5794f18a6e863335d18cc05f744f7b6acad2616659837ccd27b440. Owner-selected C09 v02 foreground (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@6cca0106eaae741bdb37fe9bb9ce737b4ce097d9:docs/chapter-06/artwork/review/C09_food_presenter_v02_foreground.png (git blob d42069900746132d4eaa035f5b44b146222f953c). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Shown over scenes:catering/food_expo#portraitBackground. Dialogue nodes (4): ch6_food_presenter, ch6_food_vegetation, ch6_food_seeds, ch6_food_emergency_dinner."
     },
     "ch6_digestive_demonstrator:default": {
       "title": "DIGESTIVE DEMONSTRATOR",
@@ -5345,6 +5352,94 @@
         "prompt": "Same one-charge cartridge as the slot view; intact seal, readable simple pictogram, opaque RGB inspection composition. No invented additional charges or functions.",
         "suggestedFilename": "art/items/security_park/ch5_foam_release_cartridge_inspect.png",
         "notes": "OWNER-APPROVED CHAPTER 5 SELECTION (B27/B30 selection, B31 timing, B32 final visual audit; docs/chapter-05/art-selection, docs/chapter-05/art-audit/B32). Source InterstellarHarvest/CYOA-storyboard@9efaa7e51519c109f0357001e11f507b8f6492c9:docs/chapter-05/art-review/B24/ch5_foam_release_cartridge_inspect_design_v01_565x451.png; SHA-256 04a93f28ced339eb5f3d28500cbc51ea7dbf68cafc988884a6c4924d6d4f11fa; 565x451 opaque. Source-derived where its review provenance says so (B32 exception for these exact bytes). Not integrated: runtime assetPath stays null until the post-merge game reconciliation (sync.js publish). Earlier demand note: CH5 ARTWORK DEMAND — not generated. One charge; spent on the lower intrusion hatch (review 59); no empty-applicator item."
+      }
+    },
+    "ch6_educational_wooden_ball": {
+      "slot": {
+        "title": "EDUCATIONAL WOODEN BALL — SLOT",
+        "kind": "item-slot",
+        "status": "not-started",
+        "dimensions": "96x96",
+        "assetPath": null,
+        "suggestedFilename": "art/items/catering/ch6_educational_wooden_ball_slot.png",
+        "prompt": "EXACT 96×96 transparent RGBA item icon, hard 0/255 alpha, no frame. Small painted red wooden sphere, about the size of a golf ball, matching the red balls in the approved cutaway-toilet demonstration bucket (Chapter 6 C08 Focus; reference crop docs/chapter-06/artwork/review/inventory-157/REF_demonstration_bucket_balls_*). Subtle wear spots and one or two small chips where pale bare wood shows through the red paint. Simple, recognisable at 1× in the inventory strip. Future design must match its inspection version.",
+        "notes": "CH6 INVENTORY ENHANCEMENT ARTWORK DEMAND (storyboard docs/157, artwork request docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REQUEST_157.md) — not generated. No programmatic placeholder is a production asset; the game shows its labelled runtime DEV PLACEHOLDER until an owner-approved selection is registered (tools/sync/register-art.mjs)."
+      },
+      "inspect": {
+        "title": "EDUCATIONAL WOODEN BALL — INSPECT",
+        "kind": "item-inspect",
+        "status": "not-started",
+        "dimensions": "565x451",
+        "assetPath": null,
+        "suggestedFilename": "art/items/catering/ch6_educational_wooden_ball_inspect.png",
+        "prompt": "EXACT 565×451 opaque RGB inspection view, separately drawn (not an enlarged slot icon). Same painted red wooden sphere as the slot view, larger and more detailed: worn red paint with small chips revealing pale wood grain underneath, faint handling scuffs. Flat warm light-grey backdrop and dark pixel outline, as in the approved Chapter 5 item inspections (for example the foam-release cartridge, teaspoon). No text, no bucket, no toilet, no hands.",
+        "notes": "CH6 INVENTORY ENHANCEMENT ARTWORK DEMAND (storyboard docs/157, artwork request docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REQUEST_157.md) — not generated. No programmatic placeholder is a production asset; the game shows its labelled runtime DEV PLACEHOLDER until an owner-approved selection is registered (tools/sync/register-art.mjs)."
+      }
+    },
+    "ch6_concentrated_emergency_dinner": {
+      "slot": {
+        "title": "CONCENTRATED EMERGENCY DINNER — SLOT",
+        "kind": "item-slot",
+        "status": "not-started",
+        "dimensions": "96x96",
+        "assetPath": null,
+        "suggestedFilename": "art/items/catering/ch6_concentrated_emergency_dinner_slot.png",
+        "prompt": "EXACT 96×96 transparent RGBA item icon, hard 0/255 alpha, no frame. Small cream-colored sealed ration package (a flat foil-sealed pouch or small carton, crimped seal), with restrained teal and red mid-century commercial typography reduced to legible blocks at this size. It must read as packaged food, clearly NOT the pale expanding display cube from the six-second-dinner demonstration (no cube on a plate, no foam). Future design must match its inspection version.",
+        "notes": "CH6 INVENTORY ENHANCEMENT ARTWORK DEMAND (storyboard docs/157, artwork request docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REQUEST_157.md) — not generated. No programmatic placeholder is a production asset; the game shows its labelled runtime DEV PLACEHOLDER until an owner-approved selection is registered (tools/sync/register-art.mjs)."
+      },
+      "inspect": {
+        "title": "CONCENTRATED EMERGENCY DINNER — INSPECT",
+        "kind": "item-inspect",
+        "status": "not-started",
+        "dimensions": "565x451",
+        "assetPath": null,
+        "suggestedFilename": "art/items/catering/ch6_concentrated_emergency_dinner_inspect.png",
+        "prompt": "EXACT 565×451 opaque RGB inspection view, separately drawn (not an enlarged slot icon). Same sealed cream package as the slot view, front panel readable: EMERGENCY DINNER (or CONCENTRATED EMERGENCY DINNER) in teal mid-century lettering with a small red accent band, a tiny serving-suggestion vignette of a full dinner plate captioned SERVING SUGGESTION NOT TO SCALE, crimped sealed edge. Flat warm light-grey backdrop and dark pixel outline, as in the approved Chapter 5 item inspections. No expanding cube, no enclosure, no nozzle, no hands.",
+        "notes": "CH6 INVENTORY ENHANCEMENT ARTWORK DEMAND (storyboard docs/157, artwork request docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REQUEST_157.md) — not generated. No programmatic placeholder is a production asset; the game shows its labelled runtime DEV PLACEHOLDER until an owner-approved selection is registered (tools/sync/register-art.mjs)."
+      }
+    },
+    "ch6_detachable_selector_handle": {
+      "slot": {
+        "title": "DETACHABLE SELECTOR HANDLE — SLOT",
+        "kind": "item-slot",
+        "status": "not-started",
+        "dimensions": "96x96",
+        "assetPath": null,
+        "suggestedFilename": "art/items/catering/ch6_detachable_selector_handle_slot.png",
+        "prompt": "EXACT 96×96 transparent RGBA item icon, hard 0/255 alpha, no frame. The exact selector handle of the approved pressure-cabinet Focus art (Chapter 6 E06 v02; exact-pixel reference crops docs/chapter-06/artwork/review/inventory-157/REF_handle_*): an open rust-orange ring grip with a short flat dark teal-grey key blade that fits the cabinet's square socket. Same shape, colours and proportions; do not invent a lever, knob or any other shape or colour. Future design must match its inspection version.",
+        "notes": "CH6 INVENTORY ENHANCEMENT ARTWORK DEMAND (storyboard docs/157, artwork request docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REQUEST_157.md) — not generated. No programmatic placeholder is a production asset; the game shows its labelled runtime DEV PLACEHOLDER until an owner-approved selection is registered (tools/sync/register-art.mjs)."
+      },
+      "inspect": {
+        "title": "DETACHABLE SELECTOR HANDLE — INSPECT",
+        "kind": "item-inspect",
+        "status": "not-started",
+        "dimensions": "565x451",
+        "assetPath": null,
+        "suggestedFilename": "art/items/catering/ch6_detachable_selector_handle_inspect.png",
+        "prompt": "EXACT 565×451 opaque RGB inspection view, separately drawn (not an enlarged slot icon). Same handle as the slot view and the E06 v02 cabinet art (docs/chapter-06/artwork/review/inventory-157/REF_handle_*), seen whole: open rust-orange ring grip with slightly worn paint, short flat dark teal-grey key blade. Flat warm light-grey backdrop and dark pixel outline, as in the approved Chapter 5 item inspections. No cabinet, no hands, no text.",
+        "notes": "CH6 INVENTORY ENHANCEMENT ARTWORK DEMAND (storyboard docs/157, artwork request docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REQUEST_157.md) — not generated. No programmatic placeholder is a production asset; the game shows its labelled runtime DEV PLACEHOLDER until an owner-approved selection is registered (tools/sync/register-art.mjs)."
+      }
+    },
+    "ch6_complimentary_dinner_voucher": {
+      "slot": {
+        "title": "COMPLIMENTARY DINNER VOUCHER — SLOT",
+        "kind": "item-slot",
+        "status": "not-started",
+        "dimensions": "96x96",
+        "assetPath": null,
+        "suggestedFilename": "art/items/catering/ch6_complimentary_dinner_voucher_slot.png",
+        "prompt": "EXACT 96×96 transparent RGBA item icon, hard 0/255 alpha, no frame. Small cream-colored printed voucher ticket with a decorative mid-century border (teal or red), a clear COMPLIMENTARY DINNER heading reduced to legible blocks at this size, and a small serial number. Paper, slightly curled; recognisable at 1×. Future design must match its inspection version.",
+        "notes": "CH6 INVENTORY ENHANCEMENT ARTWORK DEMAND (storyboard docs/157, artwork request docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REQUEST_157.md) — not generated. No programmatic placeholder is a production asset; the game shows its labelled runtime DEV PLACEHOLDER until an owner-approved selection is registered (tools/sync/register-art.mjs)."
+      },
+      "inspect": {
+        "title": "COMPLIMENTARY DINNER VOUCHER — INSPECT",
+        "kind": "item-inspect",
+        "status": "not-started",
+        "dimensions": "565x451",
+        "assetPath": null,
+        "suggestedFilename": "art/items/catering/ch6_complimentary_dinner_voucher_inspect.png",
+        "prompt": "EXACT 565×451 opaque RGB inspection view, separately drawn (not an enlarged slot icon). Same voucher as the slot view, flat and readable: decorative mid-century border, heading COMPLIMENTARY DINNER, one line ENTITLES THE BEARER TO ONE COMPLIMENTARY DINNER, a small-print line SUBJECT TO AVAILABILITY OF DINNER, and a serial number (for example No. 0001). Machine-printed look matching the banquet reception machine's cream and teal palette. Flat warm light-grey backdrop and dark pixel outline, as in the approved Chapter 5 item inspections. No hands.",
+        "notes": "CH6 INVENTORY ENHANCEMENT ARTWORK DEMAND (storyboard docs/157, artwork request docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REQUEST_157.md) — not generated. No programmatic placeholder is a production asset; the game shows its labelled runtime DEV PLACEHOLDER until an owner-approved selection is registered (tools/sync/register-art.mjs)."
       }
     }
   },
