@@ -4,7 +4,7 @@
 #             route validators and the static asset checks. The story-import acceptance suite (~15-19 min)
 #             runs only when the change can affect the importer (tools/ci/changed-scope.js) and on manual
 #             chromium/full runs.
-#   browsers  Playwright, headless Linux: every browser suite. AUTOMATIC on non-draft PRs affecting
+#   browsers  Playwright, headless Linux: every browser suite, spread over three concurrent bounded partitions. AUTOMATIC on non-draft PRs affecting
 #             game, story, art, runtime labs or QA; also on release tags (v*) or a PR labeled
 #             full-browser-qa. Manual chromium/full runs remain available. Regular main pushes
 #             rely on the PR gate instead of paying for a second full browser run.
@@ -164,6 +164,7 @@ jobs:
           if-no-files-found: ignore
 
   browsers:
+    name: browsers (${{ matrix.partition }})
     # Run both browsers before gameplay-sensitive PR merges, on release tags, or when a PR owner
     # explicitly requests full-browser-qa. Routine main pushes do not duplicate the PR run.
     # Manual chromium/full runs remain available (docs/105).
@@ -174,15 +175,23 @@ jobs:
       || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v'))
       || (github.event_name == 'workflow_dispatch' && inputs.scope != 'quick')
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        partition: [early, middle, late]
     # Both browsers measured on GitHub's runner 2026-11-24 (run 45313464297): Playwright install ~12 min, then the
     # suites ~32 min through Chapter 3 alone; at 45 minutes the job was cut off before M2 reception, polish lab and
     # layout lab (as was main's run 45262294661). 75 left room for the complete Chromium + Firefox run until
     # game issue #32 (docs/108): run 47198139594 reached Chapter 4 at 54 minutes (install ~6, earlier suites ~48)
     # and was cut off 21 minutes into it. Chapter 4 now plays 26 redesign moments per browser (~25 min locally),
-    # and ~11 minutes of suites follow it, so the complete run is ~90 minutes. 105 leaves room for it.
+    # and ~11 minutes of suites follow it, so the complete run exceeds 105 minutes on hosted runners.
+    # Each of the three parallel partitions retains a 105-minute ceiling, full two-browser selection
+    # and fail-fast=false. This prevents an early suite from starving later suites, without raising the
+    # per-job timeout. Each browser partition has its own small artifact uploads.
     timeout-minutes: 105
     env:
       PLAYWRIGHT_VERSION: 1.59.1
+      QA_PARTITION: ${{ matrix.partition }}
       QA_BROWSERS: ${{ github.event_name == 'workflow_dispatch' && inputs.scope == 'chromium' && 'chromium' || 'chromium,firefox' }}
     steps:
       - uses: actions/checkout@v4
@@ -203,78 +212,79 @@ jobs:
           echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
       - name: Assets (in the browser)
         id: assets_browser
+        if: matrix.partition == 'early'
         run: node game/qa/validate_assets.js --browser
       - name: Imported story in the browser (Narrative B, dialogue, Focus A, dice checks, saves, draft stamp)
         id: story
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'early'
         run: node game/qa/run_story_qa.js
       - name: House of Tomorrow full branch acceptance (actual Prologue inventory, 9 routes in two browsers)
         id: ch01_routes
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'early'
         run: node game/qa/run_ch01_routes_qa.js
       - name: Chapter 1 production art in the game (album pages, storage, pedestal, RETURNS, House views; pixels vs source; reloads)
         id: ch01_art
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'early'
         run: node game/qa/run_ch01_art_qa.js
       - name: Rest Assured death presentation proof (feature-gated; geometry, A1 parity, backdrop, isolation, cause selection)
         id: end_presentation
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'early'
         run: node game/qa/run_end_presentation_qa.js
       - name: Death controls in the game (RETRY / CHECKPOINT / EXIT, reloads, save compatibility, two browsers)
         id: death_controls
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'early'
         run: node game/qa/run_death_controls_qa.js
       - name: Chapter 2 production art in the game (scenes, conversations, Focus A, items, death popups; pixels vs source; docs/102)
         id: ch02_art
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'early'
         run: node game/qa/run_ch02_art_qa.js
       - name: Biology Park full routes + Scene Pickup Inspector (House hand-offs, antidote kits, two browsers)
         id: ch02_routes
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'early'
         run: node game/qa/run_ch02_routes_qa.js
       - name: Chapter 3 Pavilion in the game (Chapter 2 hand-off, every scene + conversation pair pixel-compared, SHOW / USE, dice, incidental voices, '%', reload, endings; docs/104)
         id: ch03
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'early'
         run: node game/qa/run_ch03_qa.js
       - name: Chapter 4 + Form 27B-6 printer in the game (Chapter 3 hand-off, printer at every boundary incl. skip / reload / reduced motion / scale, INSPECT, timed conditional art, four fatal popups, CHECKPOINT; game issue #27)
         id: ch04
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'middle'
         run: node game/qa/run_ch04_qa.js
       - name: Form 27B-6 artwork preloading (game issue #31; slowed, cut-off and held paper downloads, no-cache, reload, skip while loading and once shown, new game on the menu painting, two boundaries in one page, reduced motion)
         id: printer_preload
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'middle'
         run: node game/qa/run_printer_preload_qa.js
       - name: Locked cards in the game (real states in Prologue-to-Chapter-5 play; disabled, unfocusable, inert, after the open cards; game issue #29)
         id: locked_cards
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'middle'
         run: node game/qa/run_locked_cards_qa.js
       - name: Main menu in the game (first launch, NEW GAME -> Prologue printer, CONTINUE, overwrite confirmation, unreadable save, keyboard, reduced motion, reload, ?nomenu / ?new; game issue #37)
         id: main_menu
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'middle'
         run: node game/qa/run_main_menu_qa.js
       - name: Chapter 5 in the game (Chapter 4 -> 5 printer from all three park exits and the route opening, no replay on reload / RETRY / CHECKPOINT, every review moment's scene at exact 4x, B31 aftermath timing, twelve death popups at 2x, inventory scrolling, SHOUT "SIT!". card, glyph fallback, silent SHOW; docs/109)
         id: ch05
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'late'
         run: node game/qa/run_ch05_qa.js
       - name: Chapter 6 in the game (Chapter 5 -> 6 printer from all five endings and the arrival variant, no replay on reload / RETRY / CHECKPOINT, every review moment's layers = the engine's selection and the approved PNGs at 4x / 1x, every Chapter 6 image covered, silent gestures, seven death popups at 2x, departures, middle dot; docs/114)
         id: ch06
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'late'
         run: node game/qa/run_ch06_qa.js
       - name: Presentation capabilities in the game (text-led scene held without a fade, voice-led dialogue on Narrative B with labels, reload; storyboard docs/137)
         id: presentation
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'late'
         run: node game/qa/run_presentation_qa.js
       - name: M2 reception game (regression fixture, ?story=reception)
         id: m2_reception
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'late'
         run: node game/qa/run_qa.js
       - name: Polish lab
         id: polish_lab
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'late'
         run: node tools/m2-reception-polish-lab/qa/run_qa.js
       - name: Layout lab (only the 8 known failures allowed)
         id: layout_lab
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && matrix.partition == 'late'
         run: |
           rm -f tools/layout-lab/qa/qa_results.json
           node tools/layout-lab/qa/run_qa.js || true
@@ -289,13 +299,14 @@ jobs:
           JOB_STATUS: ${{ job.status }}
           VISUAL_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.visual_review }}
           STEP_OUTCOMES: ${{ toJSON(steps) }}
+          QA_PARTITION: ${{ matrix.partition }}
         run: node tools/ci/qa-artifact-index.js
       - name: Results summary (every run, 7 days)
         if: always()
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: qa-browsers-summary
+          name: qa-browsers-summary-${{ matrix.partition }}
           retention-days: 7
           path: |
             game/qa/ci_artifact_index_browsers.json
@@ -323,7 +334,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: qa-browsers-failure-screenshots
+          name: qa-browsers-failure-screenshots-${{ matrix.partition }}
           retention-days: 1
           # PNGs are already compressed; zipping them again only costs time.
           compression-level: 0
@@ -335,7 +346,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: qa-browsers-screenshots
+          name: qa-browsers-screenshots-${{ matrix.partition }}
           retention-days: 1
           compression-level: 0
           path: |
