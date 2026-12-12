@@ -1,6 +1,6 @@
 {
   "schema": "cyoa-conditional-art-v1",
-  "about": "GAME-OWNED conditional art dispatch for Chapter 6 (game docs/114): the ten approved Focus A alternates of public PR #91, copied byte for byte from tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/, and when each is shown. The states are exactly the storyboard proposal docs/chapter-06/artwork/CH6_CONDITIONAL_ART_PROPOSAL_20261209.json (the authored node and a condition over the real state; whole-frame alternates, no beat or region). Seven are bound. The three six-second-dinner alternates (expanded, slumped, deflated) stay approved, installed and verified but unbound, as PR #91 resolved (ruling O-2): ch6_food_dinner_focus is reachable only before the demonstration ends, and those states show in the main scene through dinner_expanded, dinner_slumped and dinner_deflated.",
+  "about": "GAME-OWNED conditional art dispatch for Chapter 6 (game docs/114): the ten approved Focus A alternates of public PR #91, plus the owner-approved handle-removed cabinet of the inventory enhancement (game docs/115, public PR #94), copied byte for byte from tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/, and when each is shown. The states are exactly the storyboard proposal docs/chapter-06/artwork/CH6_CONDITIONAL_ART_PROPOSAL_20261209.json (the authored node and a condition over the real state; whole-frame alternates, no beat or region). Eight are bound (the handwasher-priority cabinet narrowed to notFlag ch6_selector_handle_taken, as the proposal states). The three six-second-dinner alternates (expanded, slumped, deflated) stay approved, installed and verified but unbound, as PR #91 resolved (ruling O-2): ch6_food_dinner_focus is reachable only before the demonstration ends, and those states show in the main scene through dinner_expanded, dinner_slumped and dinner_deflated.",
   "storyboard": {
     "repo": "InterstellarHarvest/CYOA-storyboard",
     "revision": "5e99640d0b7e5d069ea2ac1cc76aa1be495b1792"
@@ -208,6 +208,26 @@
           "gitBlob": "f8f66279bb615633c332b4926a6957efa58b6938"
         }
       }
+    },
+    {
+      "id": "pressure_cabinet_handle_removed",
+      "surface": "focus",
+      "base": "catering/industrial_scullery/pressure_cabinet",
+      "path": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_removed.png",
+      "sha256": "efd0b92728208771d65762262c47f6a181784adc1079138ec8ea439e4c3a915e",
+      "gitBlob": "042fc8cb38515f83741bb2c1f6a917b61042f4fd",
+      "width": 564,
+      "height": 278,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "0d98b91aa40a39d0fa7a8199f2195c957527de5d",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-06/industrial_scullery/pressure_cabinet_handle_removed.png",
+        "review": {
+          "commit": "cc02a53deceb33cbb7ef8111dce2eb2c5ca25148",
+          "path": "docs/chapter-06/artwork/review/E06_pressure_cabinet_handle_removed_v01_564x278.png",
+          "gitBlob": "042fc8cb38515f83741bb2c1f6a917b61042f4fd"
+        }
+      }
     }
   ],
   "states": {
@@ -242,7 +262,18 @@
           "chapter-06:ch6_pressure_cabinet"
         ],
         "if": {
-          "flag": "ch6_handwasher_restored"
+          "flag": "ch6_handwasher_restored",
+          "notFlag": "ch6_selector_handle_taken"
+        }
+      },
+      {
+        "id": "pressure_cabinet_handle_removed",
+        "ref": "pressure_cabinet_handle_removed",
+        "at": [
+          "chapter-06:ch6_pressure_cabinet"
+        ],
+        "if": {
+          "flag": "ch6_selector_handle_taken"
         }
       }
     ],

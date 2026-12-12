@@ -4,8 +4,8 @@
 //   node game/qa/validate_ch06_inventory.js      exit 1 on any failure; writes game/qa/ch06_inventory_results.json
 //
 // Everything runs on the real rules (game/js/rules.js) and the generated story, with real dice:
-//   items      the four items exist with the authored names / descriptions / READ, and the build reports their art as a
-//              pending demand (no file, no programmatic placeholder in art/; the runtime DEV PLACEHOLDER stands in)
+//   items      the four items exist with the authored names / descriptions / READ and their owner-approved slot and inspect
+//              art; the build is the production profile
 //   acquire    from each of the five arrivals with NO item (the walk's itemless arrival profile laid over a genuine
 //              Chapter 6 entry from a real save of game main), a real playthrough reaches each pickup and holds the item
 //   once       after each pickup, every location that offered it offers it no more and the engine refuses the card;
@@ -13,7 +13,8 @@
 //   departures from the itemless arrivals, one real playthrough per surviving departure collects all four and leaves
 //              holding them; a save at the departure restores them
 //   handle     never offered before the pressure is restored; the cabinet text after keeping it says the socket is
-//              empty (never "back in place"); retrieval by step and by boathook still work
+//              empty (never "back in place") and its Focus is the handle-removed alternate; retrieval by step and by
+//              boathook still work
 //   voucher    each of the five registrations offers it (photo / ring carrying only that item); the registered machine
 //              offers it on a revisit
 //   saves      every save game main 5a01773 writes inside Chapter 6 (106 review starts) migrates at its node with its
@@ -84,11 +85,11 @@ const SAVES = JSON.parse(rawSaves.toString('utf8'));
   for (const id of ITEMS) {
     const it = story.items[id], P = PICK[id];
     check(g, id + ': in the build with its authored name, description and ' + (P.read ? 'READ' : 'no READ'), it && it.name === P.name && typeof it.description === 'string' && /^[A-Z]/.test(it.description) && !!it.read === P.read);
-    check(g, id + ': slot and inspect art are pending (no file; the runtime DEV PLACEHOLDER stands in, nothing generated into art/)', it && it.slotArt === null && it.inspectArt === null
-      && !fs.existsSync(path.join(ROOT, 'art/items/catering/' + id + '_slot.png')) && !fs.existsSync(path.join(ROOT, 'art/items/catering/' + id + '_inspect.png')));
+    check(g, id + ': shows its owner-approved slot and inspect art (installed files; bytes proved by validate_ch06 inventory-art)', it && it.slotArt === 'art/items/catering/' + id + '_slot.png' && it.inspectArt === 'art/items/catering/' + id + '_inspect.png'
+      && fs.existsSync(path.join(ROOT, it.slotArt)) && fs.existsSync(path.join(ROOT, it.inspectArt)));
   }
-  check(g, 'the build reports exactly the eight pending item images and is the DEV PLACEHOLDER (fixture) profile until they are approved', story.profile === 'fixture'
-    && same(Object.entries(story.items).filter(([, v]) => v.slotArt === null || v.inspectArt === null).map(([k]) => k).sort(), ITEMS.slice().sort()), story.profile);
+  check(g, 'no item lacks art and the build is the production profile (no DEV PLACEHOLDER)', story.profile === 'production'
+    && Object.values(story.items).every((v) => v.slotArt && v.inspectArt), story.profile);
 }
 
 // ---- entries: the five arrivals, itemless ---------------------------------------------------------------------------
@@ -161,9 +162,14 @@ for (const id of Object.keys(SAVES).filter((k) => /^ch5-end-/.test(k))) {
   const t = back ? texts(back) : '';
   check(g, 'the cabinet after keeping it: the socket is empty; never "back in place" or "missing"; no keep / retrieve / restore / dishwasher card', back && /socket is empty/.test(t) && !/back in place|is missing/.test(t)
     && !Rules.view(story, back).cards.some((c) => ['keep_handle', 'retrieve', 'hook', 'handwasher', 'dishwasher'].includes(c.id)), t);
-  // Known pending art (docs/115 section 5): until the requested state variant is approved, the restored Focus shows E06 v02 handwasher priority.
+  // The owner-approved handle-removed cabinet (docs/115 section 5): the Focus agrees with the text once the handle is kept.
   const focus = back && Rules.view(story, back).artStates.focus.id;
-  check(g, 'the restored cabinet Focus is the approved handwasher-priority alternate (the handle-removed variant is requested, docs/115 section 5)', focus === 'pressure_cabinet_handwasher_priority', focus);
+  check(g, 'the cabinet Focus after keeping it is the approved handle-removed alternate (no handle drawn in the socket)', focus === 'pressure_cabinet_handle_removed', focus);
+  const restoredBack = restored && find(restored, 'ch6_pressure_cabinet', (x) => !x.inventory.includes('ch6_detachable_selector_handle'));
+  const f2 = restoredBack && Rules.view(story, restoredBack).artStates.focus.id;
+  check(g, 'the cabinet Focus when restored but the handle not kept is still the approved handwasher-priority alternate', f2 === 'pressure_cabinet_handwasher_priority', f2);
+  const f3 = cab2 && Rules.view(story, find(cab2, 'ch6_pressure_cabinet') || cab2).artStates.focus.id;
+  check(g, 'the cabinet Focus with the handle back in place (not restored) is still the approved handle-installed alternate', f3 === 'pressure_cabinet_handle_installed', f3);
   const restroom = kept && find(kept, 'ch6_wc_repaired');
   check(g, 'the auxiliary dishwashing consequence is unchanged after keeping it', restroom && /AUXILIARY DISHWASHING STATION/.test(texts(restroom)) && /TOILET STILL WORKS/i.test(texts(restroom)));
 }

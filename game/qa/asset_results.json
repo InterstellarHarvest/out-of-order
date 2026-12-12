@@ -1,8 +1,8 @@
 {
   "schema": "cyoa-asset-validation-v1",
   "browser": false,
-  "total": 60,
-  "passed": 60,
+  "total": 62,
+  "passed": 62,
   "groups": {
     "registry": {
       "total": 10,
@@ -25,8 +25,8 @@
       "passed": 10
     },
     "negative": {
-      "total": 25,
-      "passed": 25
+      "total": 27,
+      "passed": 27
     }
   },
   "results": [
@@ -402,10 +402,10 @@
       "name": "portrait layering in buildApertures: background -> rear FX -> pose -> front FX, then the shell above",
       "ok": true,
       "detail": [
-        19795,
-        20159,
-        20229,
-        20505
+        19807,
+        20171,
+        20241,
+        20517
       ]
     },
     {
@@ -593,6 +593,36 @@
           "one file registered under 2 keys: scene:grand_bellevue/service_passage, scene:grand_bellevue/bridal_corridor (art/scenes/grand_bellevue/service_passage.png)",
           "one file registered under 2 keys: scene:grand_bellevue/upper_salvage, scene:grand_bellevue/freight_lift (art/scenes/grand_bellevue/upper_salvage.png)",
           "one file registered under 2 keys: portrait:pavilion_attendant:background:pavilion_reboot/record_printer, portrait:pavilion_presenter:background:pavilion_reboot/urgency_stage (art/portraits/pavilion_reboot/backgrounds/record_printer.png)"
+        ],
+        "A2": [],
+        "A3": []
+      }
+    },
+    {
+      "group": "negative",
+      "name": "conditional reference on the file of a canonical state it does not name (duplicate registration) -> A1",
+      "ok": true,
+      "detail": {
+        "A1": [
+          "one file registered under 3 keys: scene:grand_bellevue/wedding_entry, scene:grand_bellevue/ballroom, scene:grand_bellevue/refreshment_table (art/scenes/grand_bellevue/ballroom.png)",
+          "one file registered under 2 keys: scene:grand_bellevue/service_passage, scene:grand_bellevue/bridal_corridor (art/scenes/grand_bellevue/service_passage.png)",
+          "one file registered under 2 keys: scene:grand_bellevue/upper_salvage, scene:grand_bellevue/freight_lift (art/scenes/grand_bellevue/upper_salvage.png)",
+          "one file registered under 2 keys: scene:grand_bellevue/restroom#redesign_20261201_contained, cond:scene:grand_bellevue/restroom#restroom_redesign_active_jet (art/scenes/grand_bellevue/states/restroom_redesign_20261201_contained.png)"
+        ],
+        "A2": [],
+        "A3": []
+      }
+    },
+    {
+      "group": "negative",
+      "name": "a third key on a re-timed canonical file (duplicate registration) -> A1",
+      "ok": true,
+      "detail": {
+        "A1": [
+          "one file registered under 3 keys: scene:grand_bellevue/wedding_entry, scene:grand_bellevue/ballroom, scene:grand_bellevue/refreshment_table (art/scenes/grand_bellevue/ballroom.png)",
+          "one file registered under 2 keys: scene:grand_bellevue/service_passage, scene:grand_bellevue/bridal_corridor (art/scenes/grand_bellevue/service_passage.png)",
+          "one file registered under 2 keys: scene:grand_bellevue/upper_salvage, scene:grand_bellevue/freight_lift (art/scenes/grand_bellevue/upper_salvage.png)",
+          "one file registered under 3 keys: scene:grand_bellevue/restroom#redesign_20261201_contained, scene:grand_bellevue/restroom#redesign_20261201_crane, cond:scene:grand_bellevue/restroom#restroom_redesign_crane (art/scenes/grand_bellevue/states/restroom_redesign_20261201_crane.png)"
         ],
         "A2": [],
         "A3": []

@@ -1,0 +1,193 @@
+{
+  "schema": "cyoa-art-provenance-v1",
+  "handoff": "Out of Order Chapter 6 inventory continuity enhancement (game docs/115, storyboard docs/157). The eight owner-approved item images (owner approval 2026-12-12: v02 voucher slot, v01 otherwise), registered approved by tools/sync/register-art.mjs on public CYOA-storyboard PR #94, read at storyboard 0d98b91aa40a39d0fa7a8199f2195c957527de5d.",
+  "binding": "PENDING INTEGRATION (docs/104 section 3; game docs/115): every record stays approved with assetPath null on the storyboard; story/runtime-settings.json pendingArtBindings lists this file, and the importer binds each record to its own suggestedFilename only while the first SHA-256 its canonical notes name equals sha256. After merge, the reconciliation (sync.js publish, storyboard integration) sets the canonical paths and this file leaves pendingArtBindings.",
+  "sourceRepo": "InterstellarHarvest/CYOA-storyboard",
+  "copied": "byte-for-byte from the git blob of each registered selection (git show <revision>:<registered path>); no decode, re-encode, resize, sharpening or metadata change. Each equals the canonical artwork-preview sha256, the first SHA-256 in its approval notes, the inventory register sha256 and the bytes of its review source at its recorded source commit.",
+  "images": [
+    {
+      "kind": "item-slot",
+      "key": "items:ch6_educational_wooden_ball#slot",
+      "path": "art/items/catering/ch6_educational_wooden_ball_slot.png",
+      "sha256": "fa9eb6a2e0d42a5f6640c1ae0597d933640516fe9378d9f88d5d757ca51ec3e1",
+      "gitBlob": "de7c7f117dcbac869a14cc3bc5c7ec228350566b",
+      "bytes": 7701,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "integration/ch06-inventory-continuity-20261211",
+        "commit": "ce0d2dde59783ce5d2f75ceeddc760d1ed98b266",
+        "path": "docs/chapter-06/artwork/review/inventory-157/ch6_educational_wooden_ball_slot_v01_96x96.png",
+        "gitBlob": "de7c7f117dcbac869a14cc3bc5c7ec228350566b"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "0d98b91aa40a39d0fa7a8199f2195c957527de5d",
+        "path": "assets/selected/pending-integration/items/ch6_educational_wooden_ball/slot.png"
+      }
+    },
+    {
+      "kind": "item-inspect",
+      "key": "items:ch6_educational_wooden_ball#inspect",
+      "path": "art/items/catering/ch6_educational_wooden_ball_inspect.png",
+      "sha256": "028b2bd40ec1b50f7d406d8edbfd4997fe29b7e86d681ed03369716b926c8e2c",
+      "gitBlob": "d27a6b262454495910d1552a663f5461e4e988e0",
+      "bytes": 83290,
+      "width": 565,
+      "height": 451,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "integration/ch06-inventory-continuity-20261211",
+        "commit": "ce0d2dde59783ce5d2f75ceeddc760d1ed98b266",
+        "path": "docs/chapter-06/artwork/review/inventory-157/ch6_educational_wooden_ball_inspect_v01_565x451.png",
+        "gitBlob": "d27a6b262454495910d1552a663f5461e4e988e0"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "0d98b91aa40a39d0fa7a8199f2195c957527de5d",
+        "path": "assets/selected/pending-integration/items/ch6_educational_wooden_ball/inspect.png"
+      }
+    },
+    {
+      "kind": "item-slot",
+      "key": "items:ch6_concentrated_emergency_dinner#slot",
+      "path": "art/items/catering/ch6_concentrated_emergency_dinner_slot.png",
+      "sha256": "ed1bc651284b3a0cfb6a5e28decb7f6e2d24c9344a810896476b8124a81aa699",
+      "gitBlob": "134acc3df04a8779693f6dcf38fac7db1febefe7",
+      "bytes": 11578,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "integration/ch06-inventory-continuity-20261211",
+        "commit": "ce0d2dde59783ce5d2f75ceeddc760d1ed98b266",
+        "path": "docs/chapter-06/artwork/review/inventory-157/ch6_concentrated_emergency_dinner_slot_v01_96x96.png",
+        "gitBlob": "134acc3df04a8779693f6dcf38fac7db1febefe7"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "0d98b91aa40a39d0fa7a8199f2195c957527de5d",
+        "path": "assets/selected/pending-integration/items/ch6_concentrated_emergency_dinner/slot.png"
+      }
+    },
+    {
+      "kind": "item-inspect",
+      "key": "items:ch6_concentrated_emergency_dinner#inspect",
+      "path": "art/items/catering/ch6_concentrated_emergency_dinner_inspect.png",
+      "sha256": "4da0ad8398596f5063e2d59c9a2f56b6137c08b0651772d24664457597a5bc43",
+      "gitBlob": "452385f4e9dd146f7acc52ba42701ead16df21ec",
+      "bytes": 184637,
+      "width": 565,
+      "height": 451,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "integration/ch06-inventory-continuity-20261211",
+        "commit": "ce0d2dde59783ce5d2f75ceeddc760d1ed98b266",
+        "path": "docs/chapter-06/artwork/review/inventory-157/ch6_concentrated_emergency_dinner_inspect_v01_565x451.png",
+        "gitBlob": "452385f4e9dd146f7acc52ba42701ead16df21ec"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "0d98b91aa40a39d0fa7a8199f2195c957527de5d",
+        "path": "assets/selected/pending-integration/items/ch6_concentrated_emergency_dinner/inspect.png"
+      }
+    },
+    {
+      "kind": "item-slot",
+      "key": "items:ch6_detachable_selector_handle#slot",
+      "path": "art/items/catering/ch6_detachable_selector_handle_slot.png",
+      "sha256": "4181fac11bcfc417bc5a231d0e4df8cdc0fb1c1647fb90d4432e375e8f2cc837",
+      "gitBlob": "714266f49ca5279a149bfe9db60cbf084137c745",
+      "bytes": 5139,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "integration/ch06-inventory-continuity-20261211",
+        "commit": "ce0d2dde59783ce5d2f75ceeddc760d1ed98b266",
+        "path": "docs/chapter-06/artwork/review/inventory-157/ch6_detachable_selector_handle_slot_v01_96x96.png",
+        "gitBlob": "714266f49ca5279a149bfe9db60cbf084137c745"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "0d98b91aa40a39d0fa7a8199f2195c957527de5d",
+        "path": "assets/selected/pending-integration/items/ch6_detachable_selector_handle/slot.png"
+      }
+    },
+    {
+      "kind": "item-inspect",
+      "key": "items:ch6_detachable_selector_handle#inspect",
+      "path": "art/items/catering/ch6_detachable_selector_handle_inspect.png",
+      "sha256": "c91591a8b1497be2e5212d400b50f5e24222059f523387831c15589ae9d9625a",
+      "gitBlob": "705e676ce94c28707269c00fa968943e39a7b2b8",
+      "bytes": 57548,
+      "width": 565,
+      "height": 451,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "integration/ch06-inventory-continuity-20261211",
+        "commit": "ce0d2dde59783ce5d2f75ceeddc760d1ed98b266",
+        "path": "docs/chapter-06/artwork/review/inventory-157/ch6_detachable_selector_handle_inspect_v01_565x451.png",
+        "gitBlob": "705e676ce94c28707269c00fa968943e39a7b2b8"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "0d98b91aa40a39d0fa7a8199f2195c957527de5d",
+        "path": "assets/selected/pending-integration/items/ch6_detachable_selector_handle/inspect.png"
+      }
+    },
+    {
+      "kind": "item-slot",
+      "key": "items:ch6_complimentary_dinner_voucher#slot",
+      "path": "art/items/catering/ch6_complimentary_dinner_voucher_slot.png",
+      "sha256": "7ccd9fb864b843ba8282b3938f39733ec851859656303fbcbcc591459fe85a5b",
+      "gitBlob": "2e962e69b111753d81f8475574903c9c59cbc57c",
+      "bytes": 660,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "integration/ch06-inventory-continuity-20261211",
+        "commit": "0bf3a418537fee4eb4345983bb9a686ebbd01af3",
+        "path": "docs/chapter-06/artwork/review/inventory-157/ch6_complimentary_dinner_voucher_slot_v02_96x96.png",
+        "gitBlob": "2e962e69b111753d81f8475574903c9c59cbc57c"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "0d98b91aa40a39d0fa7a8199f2195c957527de5d",
+        "path": "assets/selected/pending-integration/items/ch6_complimentary_dinner_voucher/slot.png"
+      }
+    },
+    {
+      "kind": "item-inspect",
+      "key": "items:ch6_complimentary_dinner_voucher#inspect",
+      "path": "art/items/catering/ch6_complimentary_dinner_voucher_inspect.png",
+      "sha256": "b945c29050eb7ddccc339d71eaf344ae2d40ac35630e7b5383b10a0f687f071b",
+      "gitBlob": "2b4f251b053764341a3413ffc45ee021ca01c41a",
+      "bytes": 139850,
+      "width": 565,
+      "height": 451,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "integration/ch06-inventory-continuity-20261211",
+        "commit": "ce0d2dde59783ce5d2f75ceeddc760d1ed98b266",
+        "path": "docs/chapter-06/artwork/review/inventory-157/ch6_complimentary_dinner_voucher_inspect_v01_565x451.png",
+        "gitBlob": "2b4f251b053764341a3413ffc45ee021ca01c41a"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "0d98b91aa40a39d0fa7a8199f2195c957527de5d",
+        "path": "assets/selected/pending-integration/items/ch6_complimentary_dinner_voucher/inspect.png"
+      }
+    }
+  ]
+}

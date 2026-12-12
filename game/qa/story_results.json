@@ -1,7 +1,7 @@
 {
   "schema": "cyoa-engine-story-validation-v1",
-  "total": 178,
-  "passed": 178,
+  "total": 191,
+  "passed": 191,
   "failed": 0,
   "groups": {
     "reception": {
@@ -13,8 +13,8 @@
       "passed": 40
     },
     "mutants": {
-      "total": 59,
-      "passed": 59
+      "total": 65,
+      "passed": 65
     },
     "checks": {
       "total": 18,
@@ -41,8 +41,12 @@
       "passed": 10
     },
     "validator": {
-      "total": 2,
-      "passed": 2
+      "total": 3,
+      "passed": 3
+    },
+    "witness": {
+      "total": 6,
+      "passed": 6
     }
   },
   "checks": [
@@ -525,7 +529,7 @@
       "name": "rejects: SHOW in a B node",
       "ok": true,
       "detail": [
-        "node fx_one:corridor: show is for dialogue nodes only"
+        "node fx_one:corridor: show is for dialogue nodes only (outside one, only a silent action gesture: kind action, no say)"
       ]
     },
     {
@@ -542,6 +546,39 @@
       "ok": true,
       "detail": [
         "node fx_one:counter use fx_card: needs say: the line echoed in the dialogue box"
+      ]
+    },
+    {
+      "group": "mutants",
+      "name": "rejects: a spoken SHOW in a dialogue node without the line it echoes",
+      "ok": true,
+      "detail": [
+        "node fx_one:counter show fx_card: needs say: the line echoed in the dialogue box"
+      ]
+    },
+    {
+      "group": "mutants",
+      "name": "rejects: a USE authored as spoken in a dialogue node without the line it echoes",
+      "ok": true,
+      "detail": [
+        "node fx_one:counter use fx_card: needs say: the line echoed in the dialogue box"
+      ]
+    },
+    {
+      "group": "mutants",
+      "name": "rejects: a SHOW on a B node that carries a line",
+      "ok": true,
+      "detail": [
+        "node fx_one:corridor: show is for dialogue nodes only (outside one, only a silent action gesture: kind action, no say)",
+        "node fx_one:corridor show fx_card: say is only echoed in dialogue nodes (and, for an action, on a Focus A node)"
+      ]
+    },
+    {
+      "group": "mutants",
+      "name": "rejects: a spoken SHOW on a B node",
+      "ok": true,
+      "detail": [
+        "node fx_one:corridor: show is for dialogue nodes only (outside one, only a silent action gesture: kind action, no say)"
       ]
     },
     {
@@ -641,6 +678,18 @@
       "detail": [
         "chapter fx_one: start node must be narrative or dialogue"
       ]
+    },
+    {
+      "group": "mutants",
+      "name": "accepts: a USE authored as an action in a dialogue node with no line (silent gesture)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "group": "mutants",
+      "name": "accepts: a SHOW authored as a silent action on a B node",
+      "ok": true,
+      "detail": []
     },
     {
       "group": "mutants",
@@ -1347,8 +1396,16 @@
       "name": "liveKeys: every validated story (reception, fixtures, every mutant; with and without routeMarks) gives the same verdict, errors and observations as the full-key walk",
       "ok": true,
       "detail": {
-        "compared": 136,
+        "compared": 148,
         "diffs": []
+      }
+    },
+    {
+      "group": "validator",
+      "name": "the free INSPECT / READ skip (docs/109): every validated story walks identically with every free action stepped",
+      "ok": true,
+      "detail": {
+        "n": 148
       }
     },
     {
@@ -1356,6 +1413,82 @@
       "name": "copyJson gives exactly what the JSON round trip gives (played states, and undefined / function members)",
       "ok": true,
       "detail": 46
+    },
+    {
+      "group": "witness",
+      "name": "a witness walk of the fixture passes and observes exactly what the exact walk observes",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "group": "witness",
+      "name": "its stats name the witness chapter, its rounds and seeded playthroughs, both proofs, and what is not proven",
+      "ok": true,
+      "detail": {
+        "chapters": [
+          "fx_two"
+        ],
+        "rounds": [
+          {
+            "round": 0,
+            "extraFlags": 0,
+            "extraChecks": 0,
+            "states": 5
+          },
+          {
+            "round": 1,
+            "extraFlags": 0,
+            "extraChecks": 0,
+            "states": 1
+          }
+        ],
+        "playthroughs": 20,
+        "playthroughSteps": 20,
+        "proofs": [
+          {
+            "chapter": "fx_two",
+            "nodes": 2,
+            "noDeadEnd": true,
+            "canFinish": true
+          }
+        ],
+        "notProven": "every combination of flags, items and check outcomes in fx_two (states are merged on a coarse key; every goal above was witnessed in genuine states, and no dead end / can always finish are proved statically)"
+      }
+    },
+    {
+      "group": "witness",
+      "name": "refuses: a witness-chapter node whose only card is conditional (no dead-end proof)",
+      "ok": true,
+      "detail": [
+        "dead end: no choice is available at fx_two:arrive with state [\"fx_two\",\"arrive\",null,{\"askedCode\":false},[],[],[],[[\"fx_door\",true]]]",
+        "dead end: no choice is available at fx_two:arrive with state [\"fx_two\",\"arrive\",null,{\"askedCode\":false},[],[],[],[[\"fx_door\",false]]]",
+        "witness chapter fx_two: no dead-end proof at arrive (no card that is always open)"
+      ]
+    },
+    {
+      "group": "witness",
+      "name": "refuses: a witness-chapter node from which no always-open card leads to an ending (no can-finish proof)",
+      "ok": true,
+      "detail": [
+        "witness chapter fx_two: cannot prove an ending is always reachable from arrive",
+        "witness chapter fx_two: cannot prove an ending is always reachable from pause",
+        "cannot reach an ending from state [\"fx_one\",\"corridor\",null,{\"askedCode\":false,\"usedCard\":false},[],[],[],[[\"fx_door\",true]]]",
+        "cannot reach an ending from state [\"fx_one\",\"side_hatch\",null,{\"askedCode\":false,\"usedCard\":false},[],[],[],[[\"fx_door\",false]]]"
+      ]
+    },
+    {
+      "group": "witness",
+      "name": "accepts: a flag F / notFlag F pair of cards counts as always open (both lead to the ending)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "group": "witness",
+      "name": "an unwitnessed goal in a witness chapter is still an error (never a false pass)",
+      "ok": true,
+      "detail": [
+        "choice never available: fx_two:arrive:never"
+      ]
     }
   ]
 }

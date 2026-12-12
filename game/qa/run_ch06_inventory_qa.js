@@ -76,10 +76,13 @@ const server = http.createServer((req, res) => {
       const shown = Array.from(document.querySelectorAll('#invWindow .slot[data-item]')).filter((n) => { if (!n.dataset.item || getComputedStyle(n).display === 'none' || !n.getClientRects().length) return false;
         const r = n.getBoundingClientRect(); return r.left >= W.left - 1 && r.right <= W.right + 1; })
         .map((n) => { const stand = n.querySelector('canvas.item-art'), img = n.querySelector('img.item-art');
-          return { index: Number(n.dataset.index), item: n.dataset.item, stand: !!stand && getComputedStyle(stand).display !== 'none' && stand.dataset.item === n.dataset.item, img: !!img && getComputedStyle(img).display !== 'none' }; })
+          return { index: Number(n.dataset.index), item: n.dataset.item, stand: !!stand && getComputedStyle(stand).display !== 'none' && stand.dataset.item === n.dataset.item,
+            img: !!img && getComputedStyle(img).display !== 'none', src: img ? img.getAttribute('src') : null, nw: img ? img.naturalWidth : 0, nh: img ? img.naturalHeight : 0, complete: !!img && img.complete }; })
         .sort((a, b) => a.index - b.index);
       return { start: G.ui.inv.start, inv: G.state.inventory.slice(), shown };
     });
+    // The approved slot art in a visible strip slot: the item's own 96x96 PNG, decoded, and no runtime stand drawn.
+    const slotArt = (slot, item) => !!slot && slot.img && !slot.stand && (slot.src || '').endsWith(story.items[item].slotArt) && slot.complete && slot.nw === 96 && slot.nh === 96;
     const settleStrip = () => page.waitForFunction(() => !window.CYOA_GAME.inventoryBusy(performance.now()), null, { timeout: 10000 });
     // Scroll until `id` is visible (right first, then left); returns the strip.
     const reveal = async (id) => {
@@ -101,7 +104,7 @@ const server = http.createServer((req, res) => {
       check(B, 'pickup', id + ': taking it adds ' + item + ' once (it was not held)', item && !before.includes(item) && after.inv.filter((x) => x === item).length === 1 && after.node === ITEMS[item], { item, before, after: after.inv, node: after.node });
       check(B, 'pickup', id + ': the ITEM RECEIVED notice names it', after.notice.item === item && after.notice.text === 'ITEM RECEIVED: ' + story.items[item].name, after.notice);
       const st = await reveal(item), slot = st.shown.find((x) => x.item === item);
-      check(B, 'pickup', id + ': the strip shows it on its labelled runtime stand (no slot art yet), within six visible slots', slot && slot.stand && !slot.img && st.shown.length <= 6, st);
+      check(B, 'pickup', id + ': the strip shows its approved slot art ' + story.items[item].slotArt + ' (96x96, decoded, no runtime stand), within six visible slots', slotArt(slot, item) && st.shown.length <= 6, st);
       await pageOn();
       await page.reload(); await ready(); await settle();
       const re = await page.evaluate(() => window.CYOA_GAME.state.inventory.slice());
@@ -126,13 +129,15 @@ const server = http.createServer((req, res) => {
       for (const item of Object.keys(ITEMS)) {
         st = await reveal(item);
         const slot = st.shown.find((x) => x.item === item);
-        check(B, 'strip', id + ': ' + item + ' on its labelled runtime stand', slot && slot.stand && !slot.img, slot);
+        check(B, 'strip', id + ': ' + item + ' shows its approved slot art (96x96, decoded, no runtime stand)', slotArt(slot, item), slot);
         if (id !== allFour[0]) continue;
         await page.click('#invWindow [data-item="' + item + '"]');
         await page.waitForFunction((i) => { const G = window.CYOA_GAME; return G.ui.inspector && G.ui.inspector.id === i; }, item, { timeout: 10000 });
-        const ins = await page.evaluate(() => { const a = document.getElementById('inspectArt'), c = a && a.querySelector('canvas');
-          return { kind: a && a.dataset.kind, label: c && c.dataset.placeholder, utilities: Array.from(document.querySelectorAll('[id^="util-"]')).map((u) => ({ id: u.id, state: u.dataset.state, label: u.getAttribute('aria-label') })) }; });
-        check(B, 'inspect', item + ': the inspector shows the labelled DEV PLACEHOLDER (inspect art not yet approved)', ins.kind === 'placeholder' && ins.label === story.items[item].name + ' - INSPECT ART NOT YET APPROVED', ins);
+        await page.waitForFunction(() => { const a = document.getElementById('inspectArt'), i = a && a.querySelector('img'); return a && a.dataset.kind && (!i || (i.complete && i.naturalWidth)); }, null, { timeout: 10000 });
+        const ins = await page.evaluate(() => { const a = document.getElementById('inspectArt'), i = a && a.querySelector('img'), c = a && a.querySelector('canvas');
+          return { kind: a && a.dataset.kind, src: i && i.getAttribute('src'), nw: i && i.naturalWidth, nh: i && i.naturalHeight, complete: !!i && i.complete, placeholder: !!(c && c.dataset.placeholder) }; });
+        check(B, 'inspect', item + ': the inspector shows its approved inspect art ' + story.items[item].inspectArt + ' (565x451, decoded, not a placeholder)', ins.kind === 'art' && (ins.src || '').endsWith(story.items[item].inspectArt)
+          && ins.complete && ins.nw === 565 && ins.nh === 451 && !ins.placeholder, ins);
         await page.screenshot({ path: path.join(OUT, B + '-inspect-' + item + '.png') });
         const readable = !!story.items[item].read;
         const can = await page.evaluate((i) => { const v = window.CYOA_GAME.rules.view(window.CYOA_GAME.story, window.CYOA_GAME.state); return (v.items.find((x) => x.id === i) || {}).read; }, item);

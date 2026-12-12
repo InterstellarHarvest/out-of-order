@@ -7,7 +7,7 @@
 //                  native contract size; scenes and backgrounds fully opaque; poses 564x278 with binary alpha
 //   2. registry    reconciled (docs/104 section 8): each canonical record is integrated at its production assetPath =
 //                  its suggestedFilename = the pinned file, with the current approved SHA-256 its notes name
-//                  first; no pending binding remains; the build uses exactly those bytes there
+//                  first; no pending binding but the Chapter 6 inventory's (docs/115); the build uses exactly those bytes there
 //   3. narrative   chapter-03 is the locked approved narrative (source sha256 of blob 857ffdf), projected
 //                  unchanged into the runtime: every node, text, choice, check, SHOW / USE and ending
 //   4. bindings    every Chapter 3 scene, conversation background and pose resolves to its pinned file
@@ -169,8 +169,11 @@ const CH4_PROV = J('art/grand_bellevue.provenance.json');
 const CH4_REG_STATUS = 'integrated';
 // Chapter 5 (docs/109 section 10) and Chapter 6 (docs/114 section 14) are reconciled too: no pending binding remains, and
 // none of the Pavilion, Staff Pass or Chapter 4 images is bound again.
-check('registry', 'story/runtime-settings.json lists no pending binding; the Pavilion, Staff Pass, Chapter 4 and Chapter 6 provenance files record the reconciliation',
-  !('pendingArtBindings' in SETTINGS) && [PROV, PASS_PROV, CH4_PROV, JSON.parse(fs.readFileSync(path.join(ROOT, 'art/catering.provenance.json'), 'utf8'))].every((p) => /^RECONCILED/.test(p.binding || '')), SETTINGS.pendingArtBindings);
+// The one pending binding since then is the Chapter 6 inventory enhancement's (docs/115): exactly its eight item images.
+const INV_PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/catering.inventory.provenance.json'), 'utf8'));
+check('registry', 'story/runtime-settings.json lists only the Chapter 6 inventory pending binding (its eight items:ch6_* images, docs/115); the Pavilion, Staff Pass, Chapter 4 and Chapter 6 provenance files record the reconciliation',
+  JSON.stringify(SETTINGS.pendingArtBindings) === JSON.stringify(['art/catering.inventory.provenance.json']) && INV_PROV.images.length === 8 && INV_PROV.images.every((i) => /^items:ch6_[a-z_]+#(slot|inspect)$/.test(i.key))
+  && [PROV, PASS_PROV, CH4_PROV, JSON.parse(fs.readFileSync(path.join(ROOT, 'art/catering.provenance.json'), 'utf8'))].every((p) => /^RECONCILED/.test(p.binding || '')), SETTINGS.pendingArtBindings);
 const firstSha = (rec) => { const m = /SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(rec.notes || '')); return m && m[1]; };
 const builtArt = new Map(build.art.map((a) => [a.path, a]));
 for (const [key, want] of Object.entries(APPROVED)) {

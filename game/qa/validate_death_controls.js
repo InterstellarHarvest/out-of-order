@@ -299,8 +299,9 @@ const { CHAIR, STAPLER_CHAIR } = T;
   // -> a1b6b0d1e3cf (Chapter 5 integration, docs/109: the Chapter 4 -> 5 hand-off, Chapter 5 and its art, by intentional canon pull)
   // -> d29c2668e460 (Chapter 5 final title For Your Protection, docs/110: the chapter title only, by intentional canon pull)
   // -> f5fc47bc813f (Chapter 6 integration, docs/114: the Chapter 5 -> 6 hand-off, Chapter 6 and its art, by intentional canon pull).
-  // -> bea45c5aea02 (Chapter 6 inventory enhancement, docs/115: four collectibles, their pickups and art demands, by intentional canon pull).
-  check(g, 'generated story unchanged (content bea45c5aea02); the validator never sees attempt or points', gen.build.contentHash.slice(0, 12) === 'bea45c5aea02');
+  // -> bea45c5aea02 (Chapter 6 inventory enhancement, docs/115: four collectibles, their pickups and art demands, by intentional canon pull)
+  // -> 6e9db3978df2 (its owner-approved art: eight item images bound pending integration, the handle-removed cabinet; production profile).
+  check(g, 'generated story unchanged (content 6e9db3978df2); the validator never sees attempt or points', gen.build.contentHash.slice(0, 12) === '6e9db3978df2');
   const src = fs.readFileSync(path.join(__dirname, '../js/rules.js'), 'utf8');
   check(g, 'step() reads attempt only for the roll namespace; nothing in step() writes it', (src.match(/\.attempt = /g) || []).length === 3 && /s\.attempt = \(state\.attempt \|\| 0\) \+ 1/.test(src));
 }

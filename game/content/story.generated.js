@@ -7,13 +7,18 @@
     "channel": "preview",
     "story": "the-acceptable-error",
     "storySchema": "cyoa-story-v2",
-    "contentHash": "bea45c5aea0232f7f9db112fa0a35ee28b1509f17d63288d0e334df8e9388a5d",
-    "version": 199902662,
+    "contentHash": "6e9db3978df2f3bdc9bfd3c7dd0b135562012bedad9cd367f8a724bb708af3a7",
+    "version": 115989306,
     "sources": [
       {
         "path": "art/catering.conditional-art.json",
-        "sha256": "e58e303416f1916325b7fd6891a627dcb8383e9295299b03bcc193df6675ad54",
-        "gitBlob": "f8df98fc59026065fef915b18ce03ceddece4caa"
+        "sha256": "d3c2fb23846f6f9f9e88ef6827167b40e6c4ed8adf069fbfdaa543b1df971b48",
+        "gitBlob": "0a842fcf0eb879ae4e2e28b9df6182f7d44cd78d"
+      },
+      {
+        "path": "art/catering.inventory.provenance.json",
+        "sha256": "f5f5bd920c8db90cca844114bdf3bf0872f47c4935b8fb5caf31ce0746c2c03b",
+        "gitBlob": "b083cf478adf2d90da8c83362ee31c4d05d3e770"
       },
       {
         "path": "art/grand_bellevue.conditional-art.json",
@@ -22,8 +27,8 @@
       },
       {
         "path": "story/artwork.draft.json",
-        "sha256": "028f070c59c6a66f51ba43f3934c30fa95ba23777161659764b561fda661a5b2",
-        "gitBlob": "fc9040e0d5c4d03df259e3086265cafc36c9ea4e"
+        "sha256": "4b234bce812adffa953e7303dde3a77d7d820d1aa8df467a6ebbc5e5d39d132f",
+        "gitBlob": "edbf5bd4e88aa26bec16e1080bd3e93f5ae1d156"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
@@ -72,8 +77,8 @@
       },
       {
         "path": "story/runtime-settings.json",
-        "sha256": "54cf7f41697ed4aeeb096cd279140486066420e2f75114473b99eec65c0c6ddc",
-        "gitBlob": "0b88907aca6e04d8b76545f24c5c5d41a844a869"
+        "sha256": "5b890100ba6586f45e7c9a526fe984067a2b152a2715630fa3d1108018e3c6f5",
+        "gitBlob": "635b545051093c748fec0bada160062cbc7da9eb"
       },
       {
         "path": "story/storyboard-manifest.json",
@@ -230,6 +235,14 @@
         "path": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_installed.png",
         "status": "approved",
         "sha256": "56ff93f208ed47bfd7029b6d1cde81fd0579d7394035381711e979927876f722",
+        "conditional": "art/catering.conditional-art.json"
+      },
+      {
+        "kind": "focus-reference",
+        "id": "pressure_cabinet_handle_removed",
+        "path": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_removed.png",
+        "status": "approved",
+        "sha256": "efd0b92728208771d65762262c47f6a181784adc1079138ec8ea439e4c3a915e",
         "conditional": "art/catering.conditional-art.json"
       },
       {
@@ -520,6 +533,38 @@
       },
       {
         "kind": "item-inspect",
+        "id": "ch6_complimentary_dinner_voucher",
+        "path": "art/items/catering/ch6_complimentary_dinner_voucher_inspect.png",
+        "status": "approved",
+        "sha256": "b945c29050eb7ddccc339d71eaf344ae2d40ac35630e7b5383b10a0f687f071b",
+        "binding": "art/catering.inventory.provenance.json"
+      },
+      {
+        "kind": "item-inspect",
+        "id": "ch6_concentrated_emergency_dinner",
+        "path": "art/items/catering/ch6_concentrated_emergency_dinner_inspect.png",
+        "status": "approved",
+        "sha256": "4da0ad8398596f5063e2d59c9a2f56b6137c08b0651772d24664457597a5bc43",
+        "binding": "art/catering.inventory.provenance.json"
+      },
+      {
+        "kind": "item-inspect",
+        "id": "ch6_detachable_selector_handle",
+        "path": "art/items/catering/ch6_detachable_selector_handle_inspect.png",
+        "status": "approved",
+        "sha256": "c91591a8b1497be2e5212d400b50f5e24222059f523387831c15589ae9d9625a",
+        "binding": "art/catering.inventory.provenance.json"
+      },
+      {
+        "kind": "item-inspect",
+        "id": "ch6_educational_wooden_ball",
+        "path": "art/items/catering/ch6_educational_wooden_ball_inspect.png",
+        "status": "approved",
+        "sha256": "028b2bd40ec1b50f7d406d8edbfd4997fe29b7e86d681ed03369716b926c8e2c",
+        "binding": "art/catering.inventory.provenance.json"
+      },
+      {
+        "kind": "item-inspect",
         "id": "desk_plant",
         "path": "art/items/small_desk_plant_inspect.png",
         "status": "integrated",
@@ -685,6 +730,38 @@
         "path": "art/items/security_park/ch5_foam_release_cartridge_slot.png",
         "status": "integrated",
         "sha256": "94ad796e4f2a758cc4fddce8c170368726f4a6cd809aad6e0667b2310886975b"
+      },
+      {
+        "kind": "item-slot",
+        "id": "ch6_complimentary_dinner_voucher",
+        "path": "art/items/catering/ch6_complimentary_dinner_voucher_slot.png",
+        "status": "approved",
+        "sha256": "7ccd9fb864b843ba8282b3938f39733ec851859656303fbcbcc591459fe85a5b",
+        "binding": "art/catering.inventory.provenance.json"
+      },
+      {
+        "kind": "item-slot",
+        "id": "ch6_concentrated_emergency_dinner",
+        "path": "art/items/catering/ch6_concentrated_emergency_dinner_slot.png",
+        "status": "approved",
+        "sha256": "ed1bc651284b3a0cfb6a5e28decb7f6e2d24c9344a810896476b8124a81aa699",
+        "binding": "art/catering.inventory.provenance.json"
+      },
+      {
+        "kind": "item-slot",
+        "id": "ch6_detachable_selector_handle",
+        "path": "art/items/catering/ch6_detachable_selector_handle_slot.png",
+        "status": "approved",
+        "sha256": "4181fac11bcfc417bc5a231d0e4df8cdc0fb1c1647fb90d4432e375e8f2cc837",
+        "binding": "art/catering.inventory.provenance.json"
+      },
+      {
+        "kind": "item-slot",
+        "id": "ch6_educational_wooden_ball",
+        "path": "art/items/catering/ch6_educational_wooden_ball_slot.png",
+        "status": "approved",
+        "sha256": "fa9eb6a2e0d42a5f6640c1ae0597d933640516fe9378d9f88d5d757ca51ec3e1",
+        "binding": "art/catering.inventory.provenance.json"
       },
       {
         "kind": "item-slot",
@@ -3000,8 +3077,8 @@
   var STORY = {
     "schema": "cyoa-story-v2",
     "id": "the-acceptable-error",
-    "version": 199902662,
-    "profile": "fixture",
+    "version": 115989306,
+    "profile": "production",
     "save": true,
     "start": "prologue-00",
     "initialState": {
@@ -4046,14 +4123,14 @@
       },
       "ch6_educational_wooden_ball": {
         "name": "EDUCATIONAL WOODEN BALL",
-        "slotArt": null,
-        "inspectArt": null,
+        "slotArt": "art/items/catering/ch6_educational_wooden_ball_slot.png",
+        "inspectArt": "art/items/catering/ch6_educational_wooden_ball_inspect.png",
         "description": "A COLORED WOODEN BALL FROM THE DIGESTIVE-CYCLE EXHIBITION. SUCCESSFULLY COMPLETED THE DIGESTIVE CYCLE."
       },
       "ch6_concentrated_emergency_dinner": {
         "name": "CONCENTRATED EMERGENCY DINNER",
-        "slotArt": null,
-        "inspectArt": null,
+        "slotArt": "art/items/catering/ch6_concentrated_emergency_dinner_slot.png",
+        "inspectArt": "art/items/catering/ch6_concentrated_emergency_dinner_inspect.png",
         "description": "ONE COMPLETE DINNER IN A REMARKABLY SMALL PACKAGE. FOR EMERGENCY USE. SERVING SUGGESTION NOT TO SCALE.",
         "read": {
           "effects": {
@@ -4068,14 +4145,14 @@
       },
       "ch6_detachable_selector_handle": {
         "name": "DETACHABLE SELECTOR HANDLE",
-        "slotArt": null,
-        "inspectArt": null,
+        "slotArt": "art/items/catering/ch6_detachable_selector_handle_slot.png",
+        "inspectArt": "art/items/catering/ch6_detachable_selector_handle_inspect.png",
         "description": "A REMOVABLE METAL CONTROL HANDLE FROM THE CAFETERIA'S WATER-PRESSURE CABINET. APPARENTLY DESIGNED TO PREVENT UNAUTHORIZED ADJUSTMENTS."
       },
       "ch6_complimentary_dinner_voucher": {
         "name": "COMPLIMENTARY DINNER VOUCHER",
-        "slotArt": null,
-        "inspectArt": null,
+        "slotArt": "art/items/catering/ch6_complimentary_dinner_voucher_slot.png",
+        "inspectArt": "art/items/catering/ch6_complimentary_dinner_voucher_inspect.png",
         "description": "ENTITLES THE BEARER TO ONE COMPLIMENTARY DINNER AT PARTICIPATING EXPOSITION FACILITIES. SUBJECT TO AVAILABILITY OF DINNER.",
         "read": {
           "effects": {
@@ -5839,7 +5916,19 @@
               "chapter-06:ch6_pressure_cabinet"
             ],
             "if": {
-              "flag": "ch6_handwasher_restored"
+              "flag": "ch6_handwasher_restored",
+              "notFlag": "ch6_selector_handle_taken"
+            }
+          },
+          {
+            "id": "pressure_cabinet_handle_removed",
+            "ref": "pressure_cabinet_handle_removed",
+            "path": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_removed.png",
+            "at": [
+              "chapter-06:ch6_pressure_cabinet"
+            ],
+            "if": {
+              "flag": "ch6_selector_handle_taken"
             }
           }
         ],

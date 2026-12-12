@@ -1,6 +1,6 @@
 # 115 — Chapter 6 inventory continuity enhancement
 
-**Date:** 2026-12-11.
+**Date:** 2026-12-11. **Artwork integrated:** 2026-12-12 (section 5).
 
 **Authorization:** the owner. Add the four approved carry-forward collectibles to the completed Chapter 6 on dedicated enhancement branches, preserving the integrated narrative, artwork, mechanics and save compatibility.
 
@@ -12,8 +12,8 @@
 **Branches:**
 - Game `agent/ch06-inventory-continuity-20261211`, from `main` `5a01773` (the PR #45 merge).
 - Storyboard `integration/ch06-inventory-continuity-20261211`, from `main` `a89eb9b`; its record is storyboard docs/157.
-- The game pins storyboard `1c0185a`, the last commit that changes `story/`. At merge it is re-pinned to the storyboard merge commit.
-- Content `f5fc47bc813f` → **`bea45c5aea02`**. The build is the **fixture profile** (labelled DEV PLACEHOLDERs) until the item art is approved: section 5.
+- The game pins storyboard `0d98b91`, the last commit that changes `story/` (the art registration; before it, `1c0185a`). At merge it is re-pinned to the storyboard merge commit.
+- Content `f5fc47bc813f` → `bea45c5aea02` (the canon, fixture profile) → **`6e9db3978df2`** (the owner-approved art, **production profile**: no DEV PLACEHOLDER): section 5.
 
 ## 1. What changed in the canon (storyboard docs/157)
 
@@ -50,10 +50,14 @@
 
 | Change | Where |
 |---|---|
-| Projection of storyboard `1c0185a` (`sync.js pull --rev`), re-import | `story/`, `game/content/story.generated.js`, `game/content/death-presentations.generated.js` (revision stamp only) |
-| No engine, importer or art change | — |
+| Projection of storyboard `0d98b91` (`sync.js pull --rev`), re-import | `story/`, `game/content/story.generated.js`, `game/content/death-presentations.generated.js` (revision stamp only) |
+| The nine owner-approved images, byte for byte from the storyboard's registered copies (section 5) | `art/items/catering/ch6_*_{slot,inspect}.png`, `art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_removed.png` |
+| **New** pending binding for the eight item images (the Chapter 5 and 6 precedent), listed in `pendingArtBindings` | `art/catering.inventory.provenance.json`, `story/runtime-settings.json` |
+| The handle-removed cabinet: an eleventh conditional reference and its state; handwasher priority narrowed (exactly the storyboard proposal) | `art/catering.conditional-art.json` |
+| No engine or importer change | — |
 | Review starts: a new group, *Chapter 6 inventory enhancement*. It has every pickup card where it is offered (11), the restored cabinet after keeping the handle, and one real playthrough per surviving departure holding all four (4). The photo and ring registrations use the walk's full-kit arrival profile, as docs/114 section 10 item 3. | `tools/review/build-review-starts-ch06.js`, `tools/review/review-starts.generated.js` |
-| `validate_ch06.js` pins restated for the enhancement (the lock; the 16-item kit excludes the items Chapter 6 itself gives; 174 / 527 counts; earlier items unchanged and exactly four added; walk proof over 174 nodes) | `game/qa/validate_ch06.js` |
+| `validate_ch06.js` pins restated for the enhancement (the lock; the 16-item kit excludes the items Chapter 6 itself gives; 174 / 527 counts; earlier items unchanged and exactly four added; walk proof over 174 nodes). For the art: a new *inventory-art* group (the eight images byte for byte, approved records, the pending binding, the production profile); eleven conditional references and eight bound states, and undoing the enhancement's binding change gives exactly the registration pin's states | `game/qa/validate_ch06.js` |
+| The "no pending binding" checks of `validate_ch03` and `validate_ch05` restated: the only pending binding is the inventory file, binding exactly the eight `items:ch6_*` images. Content pin (`validate_death_controls`) and storyboard pin (`validate_ch04_redesign`) moved | `game/qa/` |
 | **New** `validate_ch06_inventory.js` (engine) and `run_ch06_inventory_qa.js` (browser); both in `qa.yml`, the artifact index and `.gitignore` | `game/qa/`, `.github/workflows/qa.yml`, `tools/ci/qa-artifact-index.js` |
 | **New** save fixture: every save game main `5a01773` writes inside Chapter 6 (106) and its five Chapter 5 ending saves, gzip, SHA-256 pinned | `game/qa/fixtures/ch06_inventory_save_compat/` |
 
@@ -113,31 +117,32 @@
 - The registered reception machine offers the voucher to saves made after registering but before this enhancement.
 - **Earlier saves:** game main `fe2e9e6`'s 81 still migrate (`validate_ch06` saves 82/82). All Chapter 3–5 save fixtures pass.
 
-## 5. Artwork: the merge gate
+## 5. Artwork
 
-- **Nine images are requested** (storyboard `docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REQUEST_157.md`; register `CH6_INVENTORY_ARTWORK_REGISTER_157.json`):
-  - 4 × (96×96 hard-alpha slot + 565×451 opaque inspect);
-  - one targeted Focus state of the approved E06 v02 handwasher-priority frame with the handle removed.
+**All nine images are owner-approved (2026-12-12) and installed.** The v02 voucher slot was selected; v01 for every other image. Storyboard: committed to PR #94 (`cc02a53`, `0bf3a41`, `ce0d2dd`), registered at `0d98b91` (storyboard docs/157 section 4).
 
-  The handle is drawn installed in the approved restored frame, so after the player keeps it that frame contradicts the text.
-- **Until they are approved, nothing is generated into `art/`.**
-  - The importer records the eight item images as missing and builds the **fixture profile**.
-  - The game draws its labelled runtime stands: the grey slot with the item's name; the inspector's "<NAME> - INSPECT ART NOT YET APPROVED"; the ITEM RECEIVED notice without an image.
-  - The kept-handle cabinet shows the approved handwasher-priority frame (validate_ch06_inventory pins this as the known pending state).
-- **Expected red until then** (the production art gate, not weakened):
-  - `validate_ch03` "the build has no DEV PLACEHOLDER: production profile";
-  - `validate_story_import` "with the first four chapters marked approved, no required artwork is missing".
-- **When the art is approved:**
-  1. register it in the storyboard;
-  2. install the cabinet reference with its binding (the variant `if flag ch6_selector_handle_taken`; handwasher priority `notFlag ch6_selector_handle_taken`);
-  3. re-pin, re-import (production profile), regenerate the review starts, rerun QA;
-  4. move the pins that assert the pending state (validate_ch06_inventory items / handle; run_ch06_inventory_qa stands and placeholders) to the approved art and pixel comparisons.
+| Image | Game path | SHA-256 |
+|---|---|---|
+| Wooden ball slot / inspect | `art/items/catering/ch6_educational_wooden_ball_{slot,inspect}.png` | `fa9eb6a2e0d4…` / `028b2bd40ec1…` |
+| Emergency dinner slot / inspect | `art/items/catering/ch6_concentrated_emergency_dinner_{slot,inspect}.png` | `ed1bc651284b…` / `4da0ad839859…` |
+| Selector handle slot / inspect | `art/items/catering/ch6_detachable_selector_handle_{slot,inspect}.png` | `4181fac11bcf…` / `c91591a8b149…` |
+| Dinner voucher slot (**v02**) / inspect | `art/items/catering/ch6_complimentary_dinner_voucher_{slot,inspect}.png` | `7ccd9fb864b8…` / `b945c29050eb…` |
+| Cabinet, handle removed (E06 v01) | `art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_removed.png` | `efd0b9272820…` |
+
+- **Byte for byte.** Each file is the git blob of the storyboard's registered copy at `0d98b91`. It equals the review PNG at its approval commit, the register SHA-256, the storyboard preview and the first SHA-256 of its record's notes. No decode, re-encode or resize.
+- **Items: bound pending integration.** The storyboard keeps the eight records `approved` with `assetPath` null until the post-merge reconciliation (docs/105). `art/catering.inventory.provenance.json` (in `pendingArtBindings`) binds each to its own `suggestedFilename` while its notes name that SHA-256 first. This is the Chapter 5 and 6 precedent.
+- **The build is the production profile.** No item lacks art, and no DEV PLACEHOLDER is drawn: the strip shows the 96×96 slot art, the inspector the 565×451 art. The two art-gate failures of the earlier run now pass (section 3).
+- **The cabinet.** The handle-removed frame is an edit of the approved handwasher-priority frame. 533 pixels changed, all inside x303–338, y141–178; every other pixel is the approved frame. Binding (game-owned, exactly the storyboard proposal):
+  - `pressure_cabinet_handle_removed` at `ch6_pressure_cabinet` if `flag ch6_selector_handle_taken`;
+  - `pressure_cabinet_handwasher_priority` narrowed to `flag ch6_handwasher_restored` + `notFlag ch6_selector_handle_taken`.
+
+  So the cabinet shows: nothing done → handle missing; handle back in place → installed; restored → handwasher priority; handle kept → handle removed. The earlier contradiction is gone; `validate_ch06_inventory` handle checks all three alternates on real playthroughs.
+- **Unchanged:** every other image, reference, state and binding. `validate_ch06` proves that undoing the binding change gives exactly the registration pin's states (hash `8657f33a…`).
 
 ## 6. Open items for the owner
 
 1. The text additions (storyboard docs/157 section 2).
-2. The nine images (section 5).
-3. **CI time (for the owner; see section 3).**
+2. **CI time (for the owner; see section 3).**
 - The `lacks` possession gates keep the four items in the Chapter 6 witness walk's key, because each item's own gate stays "ahead" at its revisitable location. So each Chapter 6 walk takes ~151 s instead of ~73 s, measured on the same canon with only the eleven `lacks` removed.
 - Two options:
   - (A) keep the gates the brief asks for, with the content limit at 120 min. This is applied; the repo is public, so it costs nothing.
@@ -160,12 +165,12 @@
 
 The runtime slot stand draws the item's name in 96 px, so long names are cut off ("EMERG…"). That is the engine's existing dev placeholder, replaced by the slot art.
 
-## 8. Merge (after the owner's approval, including the artwork)
+## 8. Merge (after the owner's approval)
 
-1. Section 5, steps 1–4 on both branches.
+1. ~~Section 5 on both branches.~~ Done: the art is approved, registered, installed and QA'd.
 2. Merge the storyboard PR normally.
 3. Re-pin this branch to the merge commit (`sync.js pull --rev <merge>`; content unchanged). Run the content QA.
 4. Merge this PR normally.
-5. Reconciliation, as for Chapters 4–6: storyboard production paths for the new records, `sync.js publish`, re-pin.
+5. Reconciliation, as for Chapters 4–6: storyboard production paths for the eight item records, `sync.js publish`, re-pin. The inventory pending binding then becomes RECONCILED and leaves `pendingArtBindings`.
 
 The public game is not deployed.
