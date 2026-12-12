@@ -119,8 +119,8 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   check(g, 'story/ (prologue-00 + chapter-01 drafts) builds as a preview with no errors', b.ok, b.report.errors);
   // Game issue #27: + Chapter 4, Something Old, Something Sold (120 nodes). docs/109: + Chapter 5, For Your Protection (181 nodes).
   // docs/114: + Chapter 6, At Your Service (170 nodes).
-  check(g, 'seven chapters: 29 Prologue, 36 House, 99 Biology Park, 34 Pavilion, 120 Grand Bellevue, 181 For Your Protection and 170 At Your Service nodes (docs/104, docs/107, docs/109, docs/114), with no unfinished draft-stop nodes', b.ok
-    && b.report.stats.chapters === 7 && b.report.stats.nodes === 669 && Object.keys(b.story.chapters['chapter-05'].nodes).length === 181 && Object.keys(b.story.chapters['chapter-06'].nodes).length === 170 && Object.keys(b.story.chapters['prologue-00'].nodes).length === 29
+  check(g, 'seven chapters: 29 Prologue, 36 House, 99 Biology Park, 34 Pavilion, 120 Grand Bellevue, 181 For Your Protection and 174 At Your Service nodes (docs/104, docs/107, docs/109, docs/114; +4 inventory pickups, docs/115), with no unfinished draft-stop nodes', b.ok
+    && b.report.stats.chapters === 7 && b.report.stats.nodes === 673 && Object.keys(b.story.chapters['chapter-05'].nodes).length === 181 && Object.keys(b.story.chapters['chapter-06'].nodes).length === 174 && Object.keys(b.story.chapters['prologue-00'].nodes).length === 29
     && Object.keys(b.story.chapters['chapter-01'].nodes).length === 36 && Object.keys(b.story.chapters['chapter-02'].nodes).length === 99
     && Object.keys(b.story.chapters['chapter-03'].nodes).length === 34 && Object.keys(b.story.chapters['chapter-04'].nodes).length === 120
     && b.report.draftStops.length === 0, b.ok && [b.report.stats, b.report.draftStops]);

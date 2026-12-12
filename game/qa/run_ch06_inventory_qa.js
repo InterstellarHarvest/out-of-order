@@ -71,8 +71,11 @@ const server = http.createServer((req, res) => {
     const pageOn = async () => { for (let i = 0; i < 40 && await page.evaluate(() => window.CYOA_GAME.ui.cards.length === 1 && window.CYOA_GAME.ui.cards[0].id === '__continue'); i++) { await take({ choice: '__continue' }); await settle(); } };
     const strip = () => page.evaluate(() => {
       const G = window.CYOA_GAME;
-      const shown = Array.from(document.querySelectorAll('#invWindow [data-item]')).filter((n) => n.dataset.item && getComputedStyle(n).display !== 'none' && n.getClientRects().length)
-        .map((n) => { const stand = n.querySelector('canvas.item-art'), img = n.querySelector('img');
+      // Visible = displayed and inside the strip window's clip (the spare slots that carry the slide sit outside it).
+      const W = document.getElementById('invWindow').getBoundingClientRect();
+      const shown = Array.from(document.querySelectorAll('#invWindow .slot[data-item]')).filter((n) => { if (!n.dataset.item || getComputedStyle(n).display === 'none' || !n.getClientRects().length) return false;
+        const r = n.getBoundingClientRect(); return r.left >= W.left - 1 && r.right <= W.right + 1; })
+        .map((n) => { const stand = n.querySelector('canvas.item-art'), img = n.querySelector('img.item-art');
           return { index: Number(n.dataset.index), item: n.dataset.item, stand: !!stand && getComputedStyle(stand).display !== 'none' && stand.dataset.item === n.dataset.item, img: !!img && getComputedStyle(img).display !== 'none' }; })
         .sort((a, b) => a.index - b.index);
       return { start: G.ui.inv.start, inv: G.state.inventory.slice(), shown };

@@ -75,7 +75,10 @@ jobs:
     # the change can affect the importer (tools/ci/changed-scope.js) and on every manual chromium/full run.
     # docs/114: Chapter 6's witness walk adds ~30 s to each of its ~54 builds (~33 min locally; the whole job ~36 min on
     # the development Mac, likely slower on a hosted runner), so the limit moves 45 -> 75 minutes. No check is skipped or weakened.
-    timeout-minutes: 75
+    # docs/115: the Chapter 6 inventory enhancement's four possession-gated pickups keep their items in the witness key, so
+    # each Chapter 6 walk takes ~150 s instead of ~73 s (story import 69.5 min locally; the whole job ~78 min), so the limit
+    # moves 75 -> 120 minutes. No check is skipped or weakened. (Flag-only pickup gates would avoid it: docs/115 section 6.)
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
