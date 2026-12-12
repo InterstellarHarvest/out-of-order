@@ -52,6 +52,33 @@ const SUITES = [
   { id: 'polish_lab', script: 'tools/m2-reception-polish-lab/qa/run_qa.js', results: ['tools/m2-reception-polish-lab/qa/qa_results.json'], screenshots: ['tools/m2-reception-polish-lab/qa/screenshots'] },
   { id: 'layout_lab', script: 'tools/layout-lab/qa/run_qa.js', results: ['tools/layout-lab/qa/qa_results.json'], screenshots: ['tools/layout-lab/qa/screenshots'] }
 ];
+const PARTITIONS = {
+  early: [
+    'assets_browser',
+    'story',
+    'ch01_routes',
+    'ch01_art',
+    'end_presentation',
+    'death_controls',
+    'ch02_art',
+    'ch02_routes',
+    'ch03'
+  ],
+  middle: [
+    'ch04',
+    'printer_preload',
+    'locked_cards',
+    'main_menu'
+  ],
+  late: [
+    'ch05',
+    'ch06',
+    'presentation',
+    'm2_reception',
+    'polish_lab',
+    'layout_lab'
+  ]
+};
 const RESULTS = SUITES.flatMap(s => s.results);
 const SCREENSHOTS = SUITES.flatMap(s => s.screenshots);
 
@@ -112,6 +139,16 @@ function main() {
   });
 
   const status = process.env.JOB_STATUS || 'unknown';
+  const partition = process.env.QA_PARTITION || 'all';
+  if (partition !== 'all' && !PARTITIONS[partition]) throw Error('Unknown QA_PARTITION: ' + partition);
+  const expectedSuites = partition === 'all' ? SUITES.map(s => s.id) : PARTITIONS[partition];
+  const expected = new Set(expectedSuites);
+  if (status === 'success') {
+    const unrun = expectedSuites.filter(id => outcomeOf(id) !== 'success');
+    if (unrun.length) throw Error('A successful browser partition is missing passing QA suites: ' + unrun.join(', '));
+  }
+  const unexpected = SUITES.filter(s => !expected.has(s.id) && !['not-run', 'skipped'].includes(outcomeOf(s.id)));
+  if (unexpected.length) throw Error('Browser partition ran out-of-scope suites: ' + unexpected.map(s => s.id).join(', '));
   const visual = process.env.VISUAL_REVIEW === 'true';
   const suites = SUITES.map(s => ({ id: s.id, script: s.script, outcome: outcomeOf(s.id), screenshots: s.screenshots }));
   const failedSuites = suites.filter(s => s.outcome === 'failure');
@@ -141,6 +178,8 @@ function main() {
   const index = {
     schema: 'cyoa-ci-artifact-index-v2',
     job: 'browsers',
+    partition,
+    expectedSuites,
     sha: process.env.GITHUB_SHA || null,
     run: process.env.GITHUB_RUN_ID ? { id: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT || null } : null,
     jobStatusAtIndex: status,
@@ -181,4 +220,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { SUITES, RESULTS, SCREENSHOTS, OUT, STAGE };
+module.exports = { SUITES, PARTITIONS, RESULTS, SCREENSHOTS, OUT, STAGE };
