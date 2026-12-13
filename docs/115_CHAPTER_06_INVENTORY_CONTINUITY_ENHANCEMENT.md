@@ -63,31 +63,33 @@
 
 ## 3. Validation
 
-**Full local run:** `node tools/ci/run-local-qa.js full --restore` at `0d545c5`. It runs every step of `qa.yml`, in Chromium and Firefox, on macOS with Node 20.20.2. The only uncommitted file was this document. No paid CI was used. **41 of 44 steps pass.** The three that fail:
+**Full local run:** `node tools/ci/run-local-qa.js full --restore` at `4cf374e` (production art, content `6e9db3978df2`, storyboard pin `0d98b91`). It runs every step of `qa.yml`, in Chromium and Firefox, on macOS with Node 20.20.2. No paid CI was used. **41 of 44 steps passed**; the three that failed were rerun after the fixes below:
 
-| Step | Result | Why |
-|---|---|---|
-| Story import acceptance | 107/108 | **Art gate.** "With the first four chapters marked approved, no required artwork is missing": the approved channel refuses exactly the eight pending item images (checked separately: 11 errors = 3 draft statuses + those 8). |
-| Chapter 3 (`validate_ch03`) | 452/453 | **Art gate.** "The build has no DEV PLACEHOLDER: production profile": the build is the fixture profile until the item art exists. |
-| M2 reception | 521/528 | Firefox 235/242: the pre-existing issue #42 race. The main baseline fails the same way (docs/114 section 9). Chromium 242/242. |
+| Step | Full run | Cause | After the fix |
+|---|---|---|---|
+| Story import acceptance | 104/108 | Four assertions still said "no pending binding" and the Chapter 6 counts before the enhancement. Restated: the only binding is the 8 inventory images (approved, at their provenance bytes); 15 build sources; 31 conditional references; 39 approved. | **108/108** |
+| M2 reception | 527/528 | Static: the new `art/catering.inventory.provenance.json` was not in the list of hash-pinned art data files (`run_qa.js` `PROVENANCE`). Added. | static **44/44**, Chromium 242/242; Firefox 235/242 on the rerun (242/242 in the full run): the pre-existing issue #42 race, which fails the same way on main |
+| Layout lab | 1 new Firefox failure | "Slide starts one pitch away from rest", a timing check. This branch changes no engine, UI or lab file. | **pass** (only the 8 known failures) |
+
+The two art-gate failures of the fixture-profile run (story import's approved channel, `validate_ch03`'s production profile) now pass: the build has no DEV PLACEHOLDER.
 
 **Results on every other step:**
 
 | Area | Results |
 |---|---|
-| Generated story, projection, re-projection from GitHub (`verify --online` of `1c0185a`), drift, sync self-test, glyph table | pass |
+| Generated story, projection, re-projection from GitHub (`verify --online` of `0d98b91`), drift, sync self-test, glyph table | pass |
 | Routes v1 / v2, rules | 49, 49, 191 |
-| Chapter 1 art, Chapter 2 art, Biology Park routes | 261, 326, 157 |
-| Chapter 4 redesign, Chapter 5, **Chapter 6** | 533, 270, **363** |
-| **Chapter 6 inventory enhancement (engine, new)** | **209/209** |
-| Locked cards, main menu, death controls, presentation, assets, CI artifact policy | 13, 20, 45, 33, 62, **197** (+8 for the new suite's outputs) |
+| Chapter 1 art, Chapter 2 art, Biology Park routes, Chapter 3 | 261, 326, 157, **453** |
+| Chapter 4 redesign, Chapter 5, **Chapter 6** | 533, 270, **389** (+ `inventory-art` 23: the eight files and the cabinet reference at their approved bytes; the binding is exactly the storyboard proposal) |
+| **Chapter 6 inventory enhancement (engine)** | **211/211** |
+| Locked cards, main menu, death controls, presentation, assets, CI artifact policy | 13, 20, 45, 33, 62, 197 |
 
-**`validate_ch06_inventory.js` (209):**
-- items 9: authored names, descriptions and READ; art pending; the fixture profile;
+**`validate_ch06_inventory.js` (211):**
+- items 9: authored names, descriptions and READ; the real slot and inspect files exist; the production profile;
 - acquire 21: five genuine entries over the real bridge from game main's Chapter 5 ending saves, each with the walk's itemless arrival profile; every item from every arrival, carrying nothing;
 - once 12: revisits offer no second pickup; the engine refuses the card; the item is held once;
 - departures 24: from every arrival, one real playthrough per surviving departure collects all four and leaves holding them; a save at the departure restores them;
-- handle 9: no keep card before restoring; both retrieval methods work (step; boathook card and USE); the keep card right after restoring; the empty-socket text and no stale card afterwards; the auxiliary dishwashing unchanged; the Focus is the approved handwasher-priority frame (pending art, section 5);
+- handle 11: no keep card before restoring; both retrieval methods work (step; boathook card and USE); the keep card right after restoring; the empty-socket text and no stale card afterwards; the auxiliary dishwashing unchanged; the cabinet Focus is handle-removed once the handle is kept, handwasher priority when restored and not kept, handle-installed when retrieved;
 - voucher 16: no voucher at the unregistered machine; each of ONE / TWO / FOUR / photo / ring offers it (photo and ring carrying only that item); the registered machine offers it again;
 - saves 118: section 4.
 
@@ -98,15 +100,15 @@
 | Assets, story, House, Chapter 1 art, Rest Assured, death controls | 100, 140, 154, 164, pass, 106 |
 | Chapter 2 art, Biology Park, Chapter 3 | 224, 346, 248 |
 | Chapter 4 + Form 27B-6, printer preload, locked cards, main menu, Chapter 5 | 224, 60, 147, 64, 130 |
-| **Chapter 6** | **372/372** (340 + the 16 new review moments in two browsers) |
-| **Chapter 6 inventory (new)** | **166/166**: pickup 88, strip 48, inspect 20, departures 8, console 2 |
+| **Chapter 6** | **374/374** |
+| **Chapter 6 inventory** | **166/166**: pickup 88, strip 48 and inspect 20 now assert the approved art (each slot is the item's own 96×96 PNG, decoded, with no runtime stand; each inspector is its 565×451 PNG, no placeholder), departures 8, console 2 |
 | Presentation, polish lab, layout lab | 28, 143, pass (only the 8 known failures) |
 
-**Storyboard:** every storyboard-review step passes locally (storyboard docs/157 section 5), including the new `qa-ch6-inventory.mjs` (144/144).
+**Storyboard:** every storyboard-review step passes locally at `0d98b91` (storyboard docs/157 section 5): `qa-ch6-inventory` 186/186, `qa-ch6-artwork` 1658/1658.
 
 **Timing:**
-- Content job: 71 min locally. Story import alone: 66 min (33 min at docs/114). Hence `qa.yml`'s content limit 75 → 120 (section 6, item 3).
-- Review-start regeneration: 77 min. It is not a CI step.
+- Story import alone: 68 min (33 min at docs/114). Hence `qa.yml`'s content limit 75 → 120 (section 6, item 2).
+- Review-start regeneration: 78 min. It is not a CI step.
 - The browsers job was already over its 105-min cap (issue #43); this change adds the inventory suite (~6 min).
 
 ## 4. Saves
@@ -157,13 +159,13 @@
    - each pickup where it is offered;
    - the cabinet after keeping the handle;
    - each departure holding all four.
-4. Captures: Orphan branch `review/ch06-inventory-captures-20261211` (`cf793e0`; README index; never merge), 20 Chromium full frames:
-- each pickup just after taking it;
-- the kept-handle cabinet (new text over the approved installed-handle frame: the requested variant);
-- each departure holding all four (the runtime stands);
-- the four inspection placeholders.
+4. Captures: orphan branch `review/ch06-inventory-captures-20261211` (`f51d45c`; README index; never merge). 21 Chromium full frames of game `4cf374e`, with the production art:
+   - each of the 11 pickups just after taking it (the strip shows the new slot art);
+   - the scullery after keeping the handle, then the cabinet Focus: the handle-removed frame, its socket empty, under the new text;
+   - each departure holding all four;
+   - the four inspection images.
 
-The runtime slot stand draws the item's name in 96 px, so long names are cut off ("EMERG…"). That is the engine's existing dev placeholder, replaced by the slot art.
+   These replace the earlier placeholder captures (`cf793e0`).
 
 ## 8. Merge (after the owner's approval)
 

@@ -2,12 +2,12 @@
 // Browser acceptance of the Chapter 6 inventory continuity enhancement (docs/115), in the real game, Chromium and Firefox.
 // Every save is a real playthrough (tools/review/build-review-starts-ch06.js, group "Chapter 6 inventory enhancement").
 //
-//   pickup      each pickup card where it is offered: taking it adds the item once (ITEM RECEIVED notice, no image
-//               while its art is pending), the strip shows it, and a reload resumes holding it
+//   pickup      each pickup card where it is offered: taking it adds the item once (ITEM RECEIVED notice), the strip
+//               shows its owner-approved 96x96 slot art, and a reload resumes holding it
 //   strip       at each surviving departure, holding all four: never more than six visible slots; the arrows scroll the
-//               strip to every held item; each of the four has its labelled runtime stand (no slot art yet)
-//   inspect     each of the four opens in the inspector with its name and description and the labelled DEV PLACEHOLDER
-//               ("INSPECT ART NOT YET APPROVED"); READ marks the two printed items; the two plain objects offer no READ
+//               strip to every held item; each of the four shows its approved slot art (no runtime stand)
+//   inspect     each of the four opens in the inspector with its name, description and approved 565x451 inspect art
+//               (no DEV PLACEHOLDER); READ marks the two printed items; the two plain objects offer no READ
 //   departures  the departure offers BEGIN AGAIN only, with the four still held
 //   console     no page or console errors
 //   NODE_PATH=<playwright install> node game/qa/run_ch06_inventory_qa.js

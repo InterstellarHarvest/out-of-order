@@ -266,7 +266,7 @@ jobs:
         id: ch06
         if: (success() || failure()) && steps.pw.outcome == 'success'
         run: node game/qa/run_ch06_qa.js
-      - name: Chapter 6 inventory enhancement in the game (each pickup adds its item once with the ITEM RECEIVED notice and survives a reload; six visible slots, scrolling to every held item, the labelled runtime stands and inspection placeholders, READ on the printed items, all four held at every departure; docs/115)
+      - name: Chapter 6 inventory enhancement in the game (each pickup adds its item once with the ITEM RECEIVED notice and survives a reload; six visible slots, scrolling to every held item, the approved slot and inspect art, READ on the printed items, all four held at every departure; docs/115)
         id: ch06_inventory
         if: (success() || failure()) && steps.pw.outcome == 'success'
         run: node game/qa/run_ch06_inventory_qa.js

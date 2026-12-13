@@ -99,7 +99,10 @@ const PROVENANCE = ['art/house_of_tomorrow.provenance.json', 'art/house_of_tomor
   'art/security_park.provenance.json',
   // Chapter 6 (docs/114): its 76 records (bound pending integration, reconciled in section 14) and its 10 conditional Focus references (3 unbound),
   // pinned the same way.
-  'art/catering.provenance.json', 'art/catering.conditional-art.json'];
+  'art/catering.provenance.json', 'art/catering.conditional-art.json',
+  // Chapter 6 inventory enhancement (docs/115): its 8 item images, bound pending integration, pinned the same way
+  // (the handle-removed cabinet is the eleventh reference in art/catering.conditional-art.json).
+  'art/catering.inventory.provenance.json'];
 const REDESIGN_RECEIPT = 'docs/108_ch04_storyboard_integration_receipt_20261201.json';
 // Game issue #37 (docs/113): the 19 approved v06 main-menu sprites are pinned by the menu manifest's own SHA-256s; the
 // manifest, its README and the design lock (taken byte-exact from the menu intake) are pinned by exact hash here.
