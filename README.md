@@ -1,10 +1,10 @@
 # Chapter 6 inventory continuity enhancement: review captures
 
-Screenshot-only orphan branch (never merge). Game docs/115, storyboard docs/157. Build content `bea45c5aea02`, game branch `agent/ch06-inventory-continuity-20261211`, Chromium 1920x1080 at 1x, real playthroughs (review starts, group *Chapter 6 inventory enhancement*); full frames as JPEG.
+Screenshot-only orphan branch (never merge). Game docs/115, storyboard docs/157. Game commit `4cf374e` (branch `agent/ch06-inventory-continuity-20261211`), content `6e9db3978df2`, storyboard pin `0d98b91`. Chromium 1920x1080 at 1x, real playthroughs (review starts, group *Chapter 6 inventory enhancement*); full frames as JPEG (quality 90; the installed PNGs are byte-for-byte the approved files).
 
-Item art is not yet produced: the grey slot stands and inspection panels are the engine's labelled runtime DEV PLACEHOLDERs (nothing is written into `art/`). Artwork request: storyboard `docs/chapter-06/artwork/CH6_INVENTORY_ARTWORK_REQUEST_157.md`.
+**Production art.** All nine owner-approved images are installed: the four 96x96 slot images (voucher slot v02, the rest v01), the four 565x451 inspection images, and the cabinet with its handle removed (E06 v01). No runtime stand or DEV PLACEHOLDER is drawn. These captures replace the earlier placeholder set.
 
-## Each pickup, just after taking it
+## Each pickup, just after taking it (the strip shows the new slot art)
 
 **ch6-inv-banquet-voucher-at-banquet-four**
 
@@ -42,17 +42,25 @@ Item art is not yet produced: the grey slot stands and inspection panels are the
 
 ![](captures/ch6-inv-food-emergency-dinner-at-food-presenter.jpg)
 
+**ch6-inv-pressure-handle-keep-at-pressure-cabinet**
+
+![](captures/ch6-inv-pressure-handle-keep-at-pressure-cabinet.jpg)
+
 **ch6-inv-pressure-handle-keep-at-pressure-restore**
 
 ![](captures/ch6-inv-pressure-handle-keep-at-pressure-restore.jpg)
 
-## The restored cabinet after keeping the handle (text updated; the Focus still shows the approved handwasher-priority frame with the handle installed: the requested variant replaces it)
+## The cabinet after keeping the handle: the scullery, then the cabinet Focus (handle-removed frame, empty socket, new text)
 
 **ch6-inv-cabinet-handle-kept**
 
 ![](captures/ch6-inv-cabinet-handle-kept.jpg)
 
-## Each surviving departure holding all four (inventory strip: the labelled runtime stands)
+**ch6-inv-cabinet-handle-kept-focus**
+
+![](captures/ch6-inv-cabinet-handle-kept-focus.jpg)
+
+## Each surviving departure holding all four (the strip shows the four slot images)
 
 **ch6-inv-all-four-dispatch-road**
 
@@ -70,7 +78,7 @@ Item art is not yet produced: the grey slot stands and inspection panels are the
 
 ![](captures/ch6-inv-all-four-staff-passage.jpg)
 
-## Inspector: each item with the labelled DEV PLACEHOLDER (inspect art not yet approved)
+## Inspector: each item with its approved inspection art
 
 **inspect-ch6_complimentary_dinner_voucher**
 
