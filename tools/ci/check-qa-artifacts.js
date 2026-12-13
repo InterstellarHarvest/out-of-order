@@ -52,7 +52,7 @@ function steps(jobLines) {
     return {
       name: get('name'), id: get('id'), if: get('if'), uses: get('uses'), run: get('run'),
       runBlock: (/^\s+run: \|\n((?:\s{10}.*\n?)+)/m.exec(body) || [])[1] || '',
-      artifact: (/^\s+name: (\S+)\s*$/m.exec(body.split('\n').filter(x => /^\s{10}name:/.test(x)).join('\n')) || [])[1] || null,
+      artifact: ((/^\s+name: (.+)$/m.exec(body.split('\n').filter(x => /^\s{10}name:/.test(x)).join('\n')) || [])[1] || '').trim() || null,
       retention: (/^\s+retention-days: (\d+)/m.exec(body) || [])[1] || null,
       paths: pathBlock ? pathBlock[1].split('\n').map(s => s.trim()).filter(Boolean) : null,
       body
@@ -77,9 +77,11 @@ for (const u of uploads) {
   }
 }
 const byName = Object.fromEntries(uploads.map(u => [u.artifact, u]));
-check('artifacts are exactly qa-content, qa-browsers-summary, qa-browsers-failure-screenshots, qa-browsers-screenshots',
-  same(Object.keys(byName), ['qa-content', 'qa-browsers-summary', 'qa-browsers-failure-screenshots', 'qa-browsers-screenshots']), Object.keys(byName));
-const qc = byName['qa-content'], qs = byName['qa-browsers-summary'], qf = byName['qa-browsers-failure-screenshots'], qp = byName['qa-browsers-screenshots'];
+const mpart = '${{ matrix.partition }}';
+const artNames = ['qa-content', 'qa-browsers-summary-' + mpart, 'qa-browsers-failure-screenshots-' + mpart, 'qa-browsers-screenshots-' + mpart];
+check('artifacts are exactly the content artifact and three unique per-partition browser artifacts',
+  same(Object.keys(byName), artNames), Object.keys(byName));
+const qc = byName['qa-content'], qs = byName['qa-browsers-summary-' + mpart], qf = byName['qa-browsers-failure-screenshots-' + mpart], qp = byName['qa-browsers-screenshots-' + mpart];
 check('qa-content: every run, 7 days', qc && qc.if === 'always()' && qc.retention === '7', qc && [qc.if, qc.retention]);
 check('qa-browsers-summary: every run, 7 days', qs && qs.if === 'always()' && qs.retention === '7', qs && [qs.if, qs.retention]);
 const VISUAL = "github.event_name == 'workflow_dispatch' && inputs.visual_review";
@@ -95,11 +97,19 @@ const coe = [...content, ...browsers].filter(s => /^\s+continue-on-error:/m.test
 const coeAllowed = s => uploads.includes(s) || s.run === 'node tools/story-sync/sync.js status';
 check('continue-on-error only on uploads and the informational drift report', coe.every(coeAllowed), coe.filter(s => !coeAllowed(s)).map(s => s.name));
 const PW_IF = "(success() || failure()) && steps.pw.outcome == 'success'";
+const partitionOf = Object.fromEntries(Object.entries(IDX.PARTITIONS).flatMap(([part, ids]) => ids.map(id => [id, part])));
+check('three bounded browser partitions and no first-failure cancellation',
+  /strategy:\n      fail-fast: false\n      matrix:\n        partition: \[early, middle, late\]/.test((J.browsers || []).join('\n')));
+check('each known browser QA suite is assigned exactly once',
+  Object.values(IDX.PARTITIONS).flat().length === IDX.SUITES.length &&
+  same(new Set(Object.values(IDX.PARTITIONS).flat()), IDX.SUITES.map(s => s.id)) &&
+  new Set(Object.values(IDX.PARTITIONS).flat()).size === IDX.SUITES.length);
 for (const suite of IDX.SUITES) {
   const st = browsers.find(s => s.id === suite.id);
   const cmd = st ? (st.run !== '|' ? st.run : st.runBlock) : '';
   check(`QA step ${suite.id}: present, runs ${suite.script}`, st && cmd.includes('node ' + suite.script), st && cmd);
-  check(`QA step ${suite.id}: run condition unchanged`, st && (st.if === null || st.if === PW_IF), st && st.if);
+  const expectedIf = suite.id === 'assets_browser' ? "matrix.partition == '" + partitionOf[suite.id] + "'" : PW_IF + " && matrix.partition == '" + partitionOf[suite.id] + "'";
+  check(`QA step ${suite.id}: runs in exactly its assigned partition`, st && st.if === expectedIf, st && st.if);
   // The exit code of the suite is the step's result: no "|| true", "; exit 0" or similar, except the
   // layout lab, whose 8 known failures are then gated by exact name in the same step.
   const lines = cmd.split('\n').map(l => l.trim()).filter(Boolean);
@@ -145,6 +155,7 @@ check('browsers run only for sensitive PRs, full-browser-qa label, version tags 
 // never silently drop the last suites (run 45313464297 lost M2 reception, polish lab and layout lab at 45).
 check('browser job allows the complete Chromium + Firefox run (timeout-minutes >= 105; docs/105, docs/108)',
   (J.browsers || []).some(l => /^    timeout-minutes: (\d+)$/.test(l) && Number(l.match(/(\d+)$/)[1]) >= 105), (J.browsers || []).filter(l => /timeout-minutes/.test(l)));
+check('browser job exposes the partition to its runners', (J.browsers || []).includes('      QA_PARTITION: ${{ matrix.partition }}'));
 check('browser job picks Chromium-only only for manual chromium; automated/full uses both browsers',
   (J.browsers || []).includes("      QA_BROWSERS: ${{ github.event_name == 'workflow_dispatch' && inputs.scope == 'chromium' && 'chromium' || 'chromium,firefox' }}")
   && /playwright" install --with-deps \$\{QA_BROWSERS\/\/,\/ \}/.test((J.browsers || []).join('\n')));
@@ -177,6 +188,7 @@ check('artifact index runs on every run before the uploads, with job status, vis
   idxStep && idxStep.if === 'always()' && browsers.indexOf(idxStep) < browsers.indexOf(qs) &&
   !/continue-on-error/.test(idxStep.body) &&
   /JOB_STATUS: \$\{\{ job\.status \}\}/.test(idxStep.body) &&
+  /QA_PARTITION: \$\{\{ matrix\.partition \}\}/.test(idxStep.body) &&
   /VISUAL_REVIEW: \$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.visual_review \}\}/.test(idxStep.body) &&
   /STEP_OUTCOMES: \$\{\{ toJSON\(steps\) \}\}/.test(idxStep.body));
 const ignore = fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8');
