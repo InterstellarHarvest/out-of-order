@@ -53,9 +53,9 @@ const MAIN = 'fe2e9e6d38532b8d8ca27b351abe03548af1317c';
 // its production assetPath and was published from game main 679f889 as integrating all 76; the pending binding is gone.
 const RECONCILED = 'a89eb9ba3e0be331605c9abb1a22a23346202f56';
 // Inventory continuity enhancement (docs/115; storyboard docs/157): the pinned storyboard revision (the branch head
-// that changes story/; re-pinned to the storyboard merge commit at merge, docs/115 section 9) and its four items.
-// Option B (owner decision 2026-12-12): the acquisition cards are gated by their flags only (storyboard 8f46803).
-const ENHANCED = '8f46803afa94f93a5c817f7df6a0a83e140f78cd';
+// that changed story/ was 8f46803 (option B, owner decision 2026-12-12: the acquisition cards gated by their flags
+// only); re-pinned to storyboard main 8c1546b, the merge of PR #94, whose story/ is identical) and its four items.
+const ENHANCED = '8c1546b3d155afd7ec0f228bc0d9950ea815db58';
 // The storyboard revision that registered the owner-approved art (register-art.mjs; the conditional reference). It does
 // not move with the pin: the provenance records it.
 const REGISTERED_AT = '0d98b91aa40a39d0fa7a8199f2195c957527de5d';

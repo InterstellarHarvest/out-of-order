@@ -12,7 +12,7 @@
 **Branches:**
 - Game `agent/ch06-inventory-continuity-20261211`, from `main` `5a01773` (the PR #45 merge).
 - Storyboard `integration/ch06-inventory-continuity-20261211`, from `main` `a89eb9b`; its record is storyboard docs/157.
-- The game pins storyboard `8f46803`, the last commit that changes `story/` (option B; before it, the art registration `0d98b91` and `1c0185a`). At merge it is re-pinned to the storyboard merge commit.
+- The game pins storyboard main **`8c1546b`**, the merge of storyboard PR #94 (its `story/` is the branch's last change, `8f46803`, option B; before it the game pinned the art registration `0d98b91` and `1c0185a`).
 - Content `f5fc47bc813f` → `bea45c5aea02` (the canon, fixture profile) → `6e9db3978df2` (the owner-approved art, **production profile**: no DEV PLACEHOLDER; section 5) → **`9dfa3ff17ede`** (option B: flag-only acquisition gates; section 6).
 
 ## 1. What changed in the canon (storyboard docs/157)
