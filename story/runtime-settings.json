@@ -187,6 +187,9 @@
       "name": "RECORDING"
     }
   },
+  "pendingArtBindings": [
+    "art/catering.inventory.provenance.json"
+  ],
   "conditionalArt": [
     "art/grand_bellevue.conditional-art.json",
     "art/catering.conditional-art.json"

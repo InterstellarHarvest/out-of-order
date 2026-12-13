@@ -449,5 +449,49 @@
         ]
       }
     }
+  },
+  "ch6_educational_wooden_ball": {
+    "name": "EDUCATIONAL WOODEN BALL",
+    "description": "A COLORED WOODEN BALL FROM THE DIGESTIVE-CYCLE EXHIBITION. SUCCESSFULLY COMPLETED THE DIGESTIVE CYCLE.",
+    "slotArt": null,
+    "inspectArt": null
+  },
+  "ch6_concentrated_emergency_dinner": {
+    "name": "CONCENTRATED EMERGENCY DINNER",
+    "description": "ONE COMPLETE DINNER IN A REMARKABLY SMALL PACKAGE. FOR EMERGENCY USE. SERVING SUGGESTION NOT TO SCALE.",
+    "slotArt": null,
+    "inspectArt": null,
+    "read": {
+      "effects": {
+        "mark": [
+          [
+            "ch6_concentrated_emergency_dinner",
+            "read"
+          ]
+        ]
+      }
+    }
+  },
+  "ch6_detachable_selector_handle": {
+    "name": "DETACHABLE SELECTOR HANDLE",
+    "description": "A REMOVABLE METAL CONTROL HANDLE FROM THE CAFETERIA'S WATER-PRESSURE CABINET. APPARENTLY DESIGNED TO PREVENT UNAUTHORIZED ADJUSTMENTS.",
+    "slotArt": null,
+    "inspectArt": null
+  },
+  "ch6_complimentary_dinner_voucher": {
+    "name": "COMPLIMENTARY DINNER VOUCHER",
+    "description": "ENTITLES THE BEARER TO ONE COMPLIMENTARY DINNER AT PARTICIPATING EXPOSITION FACILITIES. SUBJECT TO AVAILABILITY OF DINNER.",
+    "slotArt": null,
+    "inspectArt": null,
+    "read": {
+      "effects": {
+        "mark": [
+          [
+            "ch6_complimentary_dinner_voucher",
+            "read"
+          ]
+        ]
+      }
+    }
   }
 }

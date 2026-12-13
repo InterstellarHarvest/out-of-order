@@ -56,7 +56,7 @@ const CONT_RECEIPT_FILE = 'docs/108_ch04_continuity_owner_approval_receipt_20261
 const CONT_RECEIPT_BLOB = '69eb3837bf95426c0ee29e0bd583bd5c61316c5a'; // OWNER_APPROVAL_RECEIPT.json at CONT_STORYBOARD (and unchanged since)
 // Reconciliation (storyboard PR #86): game main d108834 (the PR #33 merge) published by sync.js publish; the merge is the pin.
 const STORYBOARD = '8beb057000abe11f890fa5843c1e08ed1259dbf8'; // storyboard main, the PR #86 merge (the Chapter 4 reconciliation)
-const CH5_STORYBOARD = 'a89eb9ba3e0be331605c9abb1a22a23346202f56'; // the pinned projection: storyboard main a89eb9b, the merge of PR #93 (the Chapter 6 art reconciliation, docs/114 section 14) onto af6aeb9, the merge of PR #92 (the Chapter 6 activation, docs/114; storyboard docs/156) onto main 5e99640 (which contains 6ed9d51, the Chapter 5 final title, and 290721f, the #88 reconciliation); moves at re-pin
+const CH5_STORYBOARD = '8c1546b3d155afd7ec0f228bc0d9950ea815db58'; // the pinned projection: storyboard main 8c1546b, the merge of PR #94 (the Chapter 6 inventory enhancement with its owner-approved art, option B flag-only gates; docs/115; storyboard docs/157) onto main a89eb9b; before it: storyboard main a89eb9b, the merge of PR #93 (the Chapter 6 art reconciliation, docs/114 section 14) onto af6aeb9, the merge of PR #92 (the Chapter 6 activation, docs/114; storyboard docs/156) onto main 5e99640 (which contains 6ed9d51, the Chapter 5 final title, and 290721f, the #88 reconciliation); moves at re-pin
 // The classification the published game report fixes: shown by node selection = integrated (24 redesign states + 4 quiet
 // aliases); never node-selected = approved (6 unbound bases + 6 continuity frames, the latter shown only as game-owned references).
 const INTEGRATED = 28, APPROVED = 12;
@@ -405,6 +405,8 @@ const S = (function (st) {
     n.choices = [{ id: id, kind: 'system', text: 'BEGIN AGAIN', restart: true }];
   });
   CH5_ITEMS.forEach((id) => delete m.items[id]);
+  // Chapter 6's own four collectibles (docs/115) are set aside with Chapter 6: validate_ch06(_inventory).js prove them.
+  ['ch6_educational_wooden_ball', 'ch6_concentrated_emergency_dinner', 'ch6_detachable_selector_handle', 'ch6_complimentary_dinner_voucher'].forEach((id) => delete m.items[id]);
   drop(m.cast, /^park_/);
   drop(m.initialState.flags, /^ch5_/);
   drop(m.assets.scenes, /^security_park\//); drop(m.assets.portraits, /^park_/); drop(m.assets.sceneStates, /^security_park\//);

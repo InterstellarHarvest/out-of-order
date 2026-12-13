@@ -7,13 +7,18 @@
     "channel": "preview",
     "story": "the-acceptable-error",
     "storySchema": "cyoa-story-v2",
-    "contentHash": "f5fc47bc813fccf105db71b3dc78543095b892a38e804621d239c3802b0436e1",
-    "version": 257934460,
+    "contentHash": "9dfa3ff17ede0bd5c2867c849706995f52b811a45897dc77c68f85c445c9d854",
+    "version": 165651456,
     "sources": [
       {
         "path": "art/catering.conditional-art.json",
-        "sha256": "e58e303416f1916325b7fd6891a627dcb8383e9295299b03bcc193df6675ad54",
-        "gitBlob": "f8df98fc59026065fef915b18ce03ceddece4caa"
+        "sha256": "d3c2fb23846f6f9f9e88ef6827167b40e6c4ed8adf069fbfdaa543b1df971b48",
+        "gitBlob": "0a842fcf0eb879ae4e2e28b9df6182f7d44cd78d"
+      },
+      {
+        "path": "art/catering.inventory.provenance.json",
+        "sha256": "f5f5bd920c8db90cca844114bdf3bf0872f47c4935b8fb5caf31ce0746c2c03b",
+        "gitBlob": "b083cf478adf2d90da8c83362ee31c4d05d3e770"
       },
       {
         "path": "art/grand_bellevue.conditional-art.json",
@@ -22,8 +27,8 @@
       },
       {
         "path": "story/artwork.draft.json",
-        "sha256": "775604ad1a1ef5fbc20dd63b9b65db90d842c21a8892f171f5a8d2f194fd3b65",
-        "gitBlob": "6a5eb546a982e0a36bf31b588fac1ff5172c8c5e"
+        "sha256": "4b234bce812adffa953e7303dde3a77d7d820d1aa8df467a6ebbc5e5d39d132f",
+        "gitBlob": "edbf5bd4e88aa26bec16e1080bd3e93f5ae1d156"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
@@ -52,8 +57,8 @@
       },
       {
         "path": "story/chapters/chapter-06.draft.json",
-        "sha256": "11ba5bff9768a7244027e4f9037ff10bc48dc400845b0575269c3587402522c1",
-        "gitBlob": "b2d732e4052d8b2f8b7df3ed7e36c4b1fb330b42"
+        "sha256": "988c980f06ea6d24ac2223a9fc15e8f5bf557281ede11f3a5d46a6c8898b3a80",
+        "gitBlob": "cca30c4440b1a7000a3c7ceec9b7bcfa56e8c4ed"
       },
       {
         "path": "story/chapters/prologue-00.draft.json",
@@ -67,13 +72,13 @@
       },
       {
         "path": "story/items.draft.json",
-        "sha256": "aaee893175edc39fc33b461ed5c13ddb43c5472580185984e691d7cdf831aa8d",
-        "gitBlob": "187ea1c4a8dadb941fa81deeeaf1bbf155e2bcf7"
+        "sha256": "881e207c97cd298bb250da33ce4aec1f809cf1c7915d0e58e140096b081e15d5",
+        "gitBlob": "c5d82e40e9ba6d5e4b073740b0ee420f5995bf42"
       },
       {
         "path": "story/runtime-settings.json",
-        "sha256": "54cf7f41697ed4aeeb096cd279140486066420e2f75114473b99eec65c0c6ddc",
-        "gitBlob": "0b88907aca6e04d8b76545f24c5c5d41a844a869"
+        "sha256": "5b890100ba6586f45e7c9a526fe984067a2b152a2715630fa3d1108018e3c6f5",
+        "gitBlob": "635b545051093c748fec0bada160062cbc7da9eb"
       },
       {
         "path": "story/storyboard-manifest.json",
@@ -230,6 +235,14 @@
         "path": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_installed.png",
         "status": "approved",
         "sha256": "56ff93f208ed47bfd7029b6d1cde81fd0579d7394035381711e979927876f722",
+        "conditional": "art/catering.conditional-art.json"
+      },
+      {
+        "kind": "focus-reference",
+        "id": "pressure_cabinet_handle_removed",
+        "path": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_removed.png",
+        "status": "approved",
+        "sha256": "efd0b92728208771d65762262c47f6a181784adc1079138ec8ea439e4c3a915e",
         "conditional": "art/catering.conditional-art.json"
       },
       {
@@ -520,6 +533,38 @@
       },
       {
         "kind": "item-inspect",
+        "id": "ch6_complimentary_dinner_voucher",
+        "path": "art/items/catering/ch6_complimentary_dinner_voucher_inspect.png",
+        "status": "approved",
+        "sha256": "b945c29050eb7ddccc339d71eaf344ae2d40ac35630e7b5383b10a0f687f071b",
+        "binding": "art/catering.inventory.provenance.json"
+      },
+      {
+        "kind": "item-inspect",
+        "id": "ch6_concentrated_emergency_dinner",
+        "path": "art/items/catering/ch6_concentrated_emergency_dinner_inspect.png",
+        "status": "approved",
+        "sha256": "4da0ad8398596f5063e2d59c9a2f56b6137c08b0651772d24664457597a5bc43",
+        "binding": "art/catering.inventory.provenance.json"
+      },
+      {
+        "kind": "item-inspect",
+        "id": "ch6_detachable_selector_handle",
+        "path": "art/items/catering/ch6_detachable_selector_handle_inspect.png",
+        "status": "approved",
+        "sha256": "c91591a8b1497be2e5212d400b50f5e24222059f523387831c15589ae9d9625a",
+        "binding": "art/catering.inventory.provenance.json"
+      },
+      {
+        "kind": "item-inspect",
+        "id": "ch6_educational_wooden_ball",
+        "path": "art/items/catering/ch6_educational_wooden_ball_inspect.png",
+        "status": "approved",
+        "sha256": "028b2bd40ec1b50f7d406d8edbfd4997fe29b7e86d681ed03369716b926c8e2c",
+        "binding": "art/catering.inventory.provenance.json"
+      },
+      {
+        "kind": "item-inspect",
         "id": "desk_plant",
         "path": "art/items/small_desk_plant_inspect.png",
         "status": "integrated",
@@ -685,6 +730,38 @@
         "path": "art/items/security_park/ch5_foam_release_cartridge_slot.png",
         "status": "integrated",
         "sha256": "94ad796e4f2a758cc4fddce8c170368726f4a6cd809aad6e0667b2310886975b"
+      },
+      {
+        "kind": "item-slot",
+        "id": "ch6_complimentary_dinner_voucher",
+        "path": "art/items/catering/ch6_complimentary_dinner_voucher_slot.png",
+        "status": "approved",
+        "sha256": "7ccd9fb864b843ba8282b3938f39733ec851859656303fbcbcc591459fe85a5b",
+        "binding": "art/catering.inventory.provenance.json"
+      },
+      {
+        "kind": "item-slot",
+        "id": "ch6_concentrated_emergency_dinner",
+        "path": "art/items/catering/ch6_concentrated_emergency_dinner_slot.png",
+        "status": "approved",
+        "sha256": "ed1bc651284b3a0cfb6a5e28decb7f6e2d24c9344a810896476b8124a81aa699",
+        "binding": "art/catering.inventory.provenance.json"
+      },
+      {
+        "kind": "item-slot",
+        "id": "ch6_detachable_selector_handle",
+        "path": "art/items/catering/ch6_detachable_selector_handle_slot.png",
+        "status": "approved",
+        "sha256": "4181fac11bcfc417bc5a231d0e4df8cdc0fb1c1647fb90d4432e375e8f2cc837",
+        "binding": "art/catering.inventory.provenance.json"
+      },
+      {
+        "kind": "item-slot",
+        "id": "ch6_educational_wooden_ball",
+        "path": "art/items/catering/ch6_educational_wooden_ball_slot.png",
+        "status": "approved",
+        "sha256": "fa9eb6a2e0d42a5f6640c1ae0597d933640516fe9378d9f88d5d757ca51ec3e1",
+        "binding": "art/catering.inventory.provenance.json"
       },
       {
         "kind": "item-slot",
@@ -2953,9 +3030,9 @@
     ],
     "stats": {
       "chapters": 7,
-      "nodes": 669,
-      "choices": 1359,
-      "reachableStates": 169547,
+      "nodes": 673,
+      "choices": 1385,
+      "reachableStates": 170360,
       "endings": 47,
       "endingStates": 402,
       "endingsReached": 47,
@@ -2974,21 +3051,21 @@
             "round": 0,
             "extraFlags": 0,
             "extraChecks": 0,
-            "states": 8221
+            "states": 8484
           },
           {
             "round": 1,
             "extraFlags": 0,
             "extraChecks": 0,
-            "states": 8889
+            "states": 9439
           }
         ],
         "playthroughs": 2760,
-        "playthroughSteps": 229069,
+        "playthroughSteps": 231684,
         "proofs": [
           {
             "chapter": "chapter-06",
-            "nodes": 170,
+            "nodes": 174,
             "noDeadEnd": true,
             "canFinish": true
           }
@@ -3000,7 +3077,7 @@
   var STORY = {
     "schema": "cyoa-story-v2",
     "id": "the-acceptable-error",
-    "version": 257934460,
+    "version": 165651456,
     "profile": "production",
     "save": true,
     "start": "prologue-00",
@@ -3272,6 +3349,7 @@
         "ch6_diner_helped": false,
         "ch6_diner_mother_asked": false,
         "ch6_diner_solution": false,
+        "ch6_dinner_voucher_taken": false,
         "ch6_dispatch_label_printed": false,
         "ch6_dispatch_roll_outcome": false,
         "ch6_dispatch_seen": false,
@@ -3280,6 +3358,7 @@
         "ch6_dispatch_sleeve_wrapped": false,
         "ch6_dispatch_staff_verified": false,
         "ch6_dispatch_unwrapped_attempted": false,
+        "ch6_emergency_dinner_taken": false,
         "ch6_exit_route": false,
         "ch6_food_ball_tested": false,
         "ch6_food_bits_tested": false,
@@ -3312,6 +3391,7 @@
         "ch6_scullery_tray_attempted": false,
         "ch6_scullery_tray_outcome": false,
         "ch6_scullery_tray_unavailable": false,
+        "ch6_selector_handle_taken": false,
         "ch6_service_access": false,
         "ch6_tray_status": false,
         "ch6_water_fault_known": false,
@@ -3322,6 +3402,7 @@
         "ch6_wc_door_locked": false,
         "ch6_wc_key_tried": false,
         "ch6_wc_key_unavailable": false,
+        "ch6_wooden_ball_taken": false,
         "chair_survived": false,
         "chapter3_entry_group": false,
         "courtesy_driver_activated": false,
@@ -4034,6 +4115,50 @@
             "mark": [
               [
                 "ch5_foam_release_cartridge",
+                "read"
+              ]
+            ]
+          }
+        }
+      },
+      "ch6_educational_wooden_ball": {
+        "name": "EDUCATIONAL WOODEN BALL",
+        "slotArt": "art/items/catering/ch6_educational_wooden_ball_slot.png",
+        "inspectArt": "art/items/catering/ch6_educational_wooden_ball_inspect.png",
+        "description": "A COLORED WOODEN BALL FROM THE DIGESTIVE-CYCLE EXHIBITION. SUCCESSFULLY COMPLETED THE DIGESTIVE CYCLE."
+      },
+      "ch6_concentrated_emergency_dinner": {
+        "name": "CONCENTRATED EMERGENCY DINNER",
+        "slotArt": "art/items/catering/ch6_concentrated_emergency_dinner_slot.png",
+        "inspectArt": "art/items/catering/ch6_concentrated_emergency_dinner_inspect.png",
+        "description": "ONE COMPLETE DINNER IN A REMARKABLY SMALL PACKAGE. FOR EMERGENCY USE. SERVING SUGGESTION NOT TO SCALE.",
+        "read": {
+          "effects": {
+            "mark": [
+              [
+                "ch6_concentrated_emergency_dinner",
+                "read"
+              ]
+            ]
+          }
+        }
+      },
+      "ch6_detachable_selector_handle": {
+        "name": "DETACHABLE SELECTOR HANDLE",
+        "slotArt": "art/items/catering/ch6_detachable_selector_handle_slot.png",
+        "inspectArt": "art/items/catering/ch6_detachable_selector_handle_inspect.png",
+        "description": "A REMOVABLE METAL CONTROL HANDLE FROM THE CAFETERIA'S WATER-PRESSURE CABINET. APPARENTLY DESIGNED TO PREVENT UNAUTHORIZED ADJUSTMENTS."
+      },
+      "ch6_complimentary_dinner_voucher": {
+        "name": "COMPLIMENTARY DINNER VOUCHER",
+        "slotArt": "art/items/catering/ch6_complimentary_dinner_voucher_slot.png",
+        "inspectArt": "art/items/catering/ch6_complimentary_dinner_voucher_inspect.png",
+        "description": "ENTITLES THE BEARER TO ONE COMPLIMENTARY DINNER AT PARTICIPATING EXPOSITION FACILITIES. SUBJECT TO AVAILABILITY OF DINNER.",
+        "read": {
+          "effects": {
+            "mark": [
+              [
+                "ch6_complimentary_dinner_voucher",
                 "read"
               ]
             ]
@@ -5166,6 +5291,7 @@
               "chapter-06:ch6_banquet_four",
               "chapter-06:ch6_banquet_photo",
               "chapter-06:ch6_banquet_ring",
+              "chapter-06:ch6_banquet_voucher",
               "chapter-06:ch6_banquet_table",
               "chapter-06:ch6_banquet_cloth_failure",
               "chapter-06:ch6_banquet_cross_setup",
@@ -5189,6 +5315,7 @@
               "chapter-06:ch6_banquet_four",
               "chapter-06:ch6_banquet_photo",
               "chapter-06:ch6_banquet_ring",
+              "chapter-06:ch6_banquet_voucher",
               "chapter-06:ch6_banquet_table",
               "chapter-06:ch6_banquet_cloth_success",
               "chapter-06:ch6_banquet_cross_setup",
@@ -5212,6 +5339,7 @@
               "chapter-06:ch6_banquet_four",
               "chapter-06:ch6_banquet_photo",
               "chapter-06:ch6_banquet_ring",
+              "chapter-06:ch6_banquet_voucher",
               "chapter-06:ch6_banquet_table",
               "chapter-06:ch6_banquet_cloth_setup",
               "chapter-06:ch6_banquet_cross_setup",
@@ -5236,6 +5364,7 @@
               "chapter-06:ch6_banquet_four",
               "chapter-06:ch6_banquet_photo",
               "chapter-06:ch6_banquet_ring",
+              "chapter-06:ch6_banquet_voucher",
               "chapter-06:ch6_banquet_table",
               "chapter-06:ch6_banquet_cloth_setup",
               "chapter-06:ch6_banquet_cross_setup",
@@ -5276,6 +5405,7 @@
               "chapter-06:ch6_food_presenter",
               "chapter-06:ch6_food_vegetation",
               "chapter-06:ch6_food_seeds",
+              "chapter-06:ch6_food_emergency_dinner",
               "chapter-06:ch6_food_digestive_display"
             ],
             "if": {
@@ -5298,6 +5428,7 @@
               "chapter-06:ch6_food_presenter",
               "chapter-06:ch6_food_vegetation",
               "chapter-06:ch6_food_seeds",
+              "chapter-06:ch6_food_emergency_dinner",
               "chapter-06:ch6_food_digestive_display"
             ],
             "if": {
@@ -5353,7 +5484,8 @@
             "at": [
               "chapter-06:ch6_scullery_washer",
               "chapter-06:ch6_pressure_cabinet",
-              "chapter-06:ch6_pressure_restore"
+              "chapter-06:ch6_pressure_restore",
+              "chapter-06:ch6_pressure_handle_keep"
             ],
             "if": {
               "flag": "ch6_handwasher_restored"
@@ -5784,7 +5916,19 @@
               "chapter-06:ch6_pressure_cabinet"
             ],
             "if": {
-              "flag": "ch6_handwasher_restored"
+              "flag": "ch6_handwasher_restored",
+              "notFlag": "ch6_selector_handle_taken"
+            }
+          },
+          {
+            "id": "pressure_cabinet_handle_removed",
+            "ref": "pressure_cabinet_handle_removed",
+            "path": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_removed.png",
+            "at": [
+              "chapter-06:ch6_pressure_cabinet"
+            ],
+            "if": {
+              "flag": "ch6_selector_handle_taken"
             }
           }
         ],
@@ -29589,6 +29733,13 @@
                   "flag": "ch6_food_director_shown"
                 },
                 "desc": "He takes particular care not to say anything more about the vegetables."
+              },
+              {
+                "if": {
+                  "notFlag": "ch6_emergency_dinner_taken"
+                },
+                "say": "Before you go: would you care for a complimentary emergency dinner? Not the display, of course. The edible kind. It doesn't expand.",
+                "who": "ch6_food_presenter"
               }
             ],
             "choices": [
@@ -29610,6 +29761,15 @@
                 "if": {
                   "has": "certified_seed_canister",
                   "notFlag": "ch6_food_seeds_shown"
+                }
+              },
+              {
+                "id": "emergency_dinner",
+                "kind": "action",
+                "text": "ACCEPT A COMPLIMENTARY EMERGENCY DINNER.",
+                "to": "ch6_food_emergency_dinner",
+                "if": {
+                  "notFlag": "ch6_emergency_dinner_taken"
                 }
               },
               {
@@ -29736,6 +29896,54 @@
               "Best keep that closed."
             ],
             "choices": [
+              {
+                "id": "presenter",
+                "kind": "action",
+                "text": "SPEAK TO THE DEMONSTRATOR.",
+                "to": "ch6_food_presenter"
+              },
+              {
+                "id": "restroom",
+                "kind": "action",
+                "text": "FOLLOW THE RESTROOM SYMBOL.",
+                "to": "ch6_food_digestive_display"
+              },
+              {
+                "id": "hall",
+                "kind": "action",
+                "text": "RETURN TO THE EXHIBITION HALL.",
+                "to": "ch6_food_expo_boundary"
+              }
+            ]
+          },
+          "ch6_food_emergency_dinner": {
+            "mode": "dialogue",
+            "scene": "catering/food_expo",
+            "speaker": "ch6_food_presenter",
+            "effects": {
+              "give": [
+                "ch6_concentrated_emergency_dinner"
+              ],
+              "set": {
+                "ch6_emergency_dinner_taken": true
+              }
+            },
+            "text": [
+              "For emergencies. You never know when you might find yourself somewhere without adequate catering facilities.",
+              {
+                "desc": "He hands you a remarkably small sealed package.\n\nYou can think of several emergencies. None of them involves a shortage of food.\n\nYou put it in your pocket."
+              }
+            ],
+            "choices": [
+              {
+                "id": "inspect",
+                "kind": "action",
+                "text": "EXAMINE THE SIX-SECOND DINNER.",
+                "to": "ch6_food_dinner_focus",
+                "if": {
+                  "notFlag": "ch6_food_dinner_finished"
+                }
+              },
               {
                 "id": "presenter",
                 "kind": "action",
@@ -30310,6 +30518,15 @@
                 }
               },
               {
+                "id": "wooden_ball",
+                "kind": "action",
+                "text": "TAKE ONE OF THE WOODEN BALLS.",
+                "to": "ch6_digestive_ball",
+                "if": {
+                  "notFlag": "ch6_wooden_ball_taken"
+                }
+              },
+              {
                 "id": "cooking",
                 "kind": "action",
                 "text": "LEAVE THE EXHIBIT.",
@@ -30350,6 +30567,54 @@
                 "kind": "action",
                 "text": "TRY TO USE THE TOILET ANYWAY.",
                 "to": "ch6_digestive_toilet_attempt"
+              },
+              {
+                "id": "directions",
+                "kind": "spoken",
+                "text": "WHERE IS THE ACTUAL RESTROOM?",
+                "to": "ch6_digestive_directions"
+              },
+              {
+                "id": "wooden_ball",
+                "kind": "action",
+                "text": "TAKE ONE OF THE WOODEN BALLS.",
+                "to": "ch6_digestive_ball",
+                "if": {
+                  "notFlag": "ch6_wooden_ball_taken"
+                }
+              },
+              {
+                "id": "cooking",
+                "kind": "action",
+                "text": "CONTINUE TOWARD THE COOKING EXHIBITION.",
+                "to": "ch6_cooking_demo"
+              },
+              {
+                "id": "food",
+                "kind": "action",
+                "text": "RETURN TO THE FOOD EXHIBITION.",
+                "to": "ch6_food_digestive_display"
+              }
+            ]
+          },
+          "ch6_digestive_ball": {
+            "mode": "narrative",
+            "scene": "catering/digestive_demonstration",
+            "effects": {
+              "give": [
+                "ch6_educational_wooden_ball"
+              ],
+              "set": {
+                "ch6_wooden_ball_taken": true
+              }
+            },
+            "text": "You retrieve one of the colored wooden balls from the demonstration bucket.\n\nAt least something has managed to complete the digestive cycle today.\n\nYou put it in your pocket.",
+            "choices": [
+              {
+                "id": "inspect",
+                "kind": "action",
+                "text": "EXAMINE THE TOILET.",
+                "to": "ch6_digestive_toilet"
               },
               {
                 "id": "directions",
@@ -31353,9 +31618,16 @@
               },
               {
                 "if": {
-                  "flag": "ch6_handwasher_restored"
+                  "flag": "ch6_handwasher_restored",
+                  "notFlag": "ch6_selector_handle_taken"
                 },
                 "desc": "The selector is set to HANDWASHER PRIORITY. The handwasher gauge reads NORMAL. The dishwasher gauge reads STANDBY."
+              },
+              {
+                "if": {
+                  "flag": "ch6_selector_handle_taken"
+                },
+                "desc": "The selector is set to HANDWASHER PRIORITY, but its socket is empty: the handle is in your pocket. The handwasher gauge reads NORMAL. The dishwasher gauge reads STANDBY."
               }
             ],
             "choices": [
@@ -31395,6 +31667,16 @@
                 "to": "ch6_pressure_leave",
                 "if": {
                   "notFlag": "ch6_handwasher_restored"
+                }
+              },
+              {
+                "id": "keep_handle",
+                "kind": "action",
+                "text": "REMOVE AND KEEP THE SELECTOR HANDLE.",
+                "to": "ch6_pressure_handle_keep",
+                "if": {
+                  "flag": "ch6_handwasher_restored",
+                  "notFlag": "ch6_selector_handle_taken"
                 }
               },
               {
@@ -31537,10 +31819,65 @@
             ],
             "choices": [
               {
+                "id": "keep_handle",
+                "kind": "action",
+                "text": "REMOVE AND KEEP THE SELECTOR HANDLE.",
+                "to": "ch6_pressure_handle_keep",
+                "if": {
+                  "flag": "ch6_handwasher_restored",
+                  "notFlag": "ch6_selector_handle_taken"
+                }
+              },
+              {
                 "id": "wc",
                 "kind": "action",
                 "text": "GO TO THE PUBLIC RESTROOM.",
                 "to": "ch6_wc_repaired"
+              },
+              {
+                "id": "walkway",
+                "kind": "action",
+                "text": "FOLLOW THE SERVICE WALKWAY.",
+                "to": "ch6_scullery_walkway"
+              },
+              {
+                "id": "banquet",
+                "kind": "action",
+                "text": "FOLLOW THE PASSAGE TO THE BANQUET HALL.",
+                "to": "ch6_banquet_boundary"
+              }
+            ]
+          },
+          "ch6_pressure_handle_keep": {
+            "mode": "narrative",
+            "scene": "catering/industrial_scullery",
+            "effects": {
+              "give": [
+                "ch6_detachable_selector_handle"
+              ],
+              "set": {
+                "ch6_selector_handle_taken": true
+              }
+            },
+            "text": "You pull the handle from its socket. The selector stays at HANDWASHER PRIORITY.\n\nAt least nobody can put the dishwasher back on without finding another one.\n\nYou put the handle away.",
+            "choices": [
+              {
+                "id": "wc",
+                "kind": "action",
+                "text": "GO TO THE PUBLIC RESTROOM.",
+                "to": "ch6_wc_repaired",
+                "if": {
+                  "notFlag": "ch6_public_wc_seen"
+                }
+              },
+              {
+                "id": "wc_again",
+                "kind": "action",
+                "text": "RETURN TO THE PUBLIC RESTROOM.",
+                "to": "ch6_wc_repaired",
+                "if": {
+                  "flag": "ch6_public_wc_seen"
+                }
               },
               {
                 "id": "walkway",
@@ -31844,6 +32181,16 @@
                 }
               },
               {
+                "id": "voucher",
+                "kind": "action",
+                "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+                "to": "ch6_banquet_voucher",
+                "if": {
+                  "flag": "ch6_banquet_registered",
+                  "notFlag": "ch6_dinner_voucher_taken"
+                }
+              },
+              {
                 "id": "edge",
                 "kind": "action",
                 "text": "IGNORE THE MACHINE.",
@@ -31895,6 +32242,15 @@
             ],
             "choices": [
               {
+                "id": "voucher",
+                "kind": "action",
+                "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+                "to": "ch6_banquet_voucher",
+                "if": {
+                  "notFlag": "ch6_dinner_voucher_taken"
+                }
+              },
+              {
                 "id": "table",
                 "kind": "action",
                 "text": "APPROACH THE BANQUET TABLE.",
@@ -31934,6 +32290,15 @@
             ],
             "choices": [
               {
+                "id": "voucher",
+                "kind": "action",
+                "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+                "to": "ch6_banquet_voucher",
+                "if": {
+                  "notFlag": "ch6_dinner_voucher_taken"
+                }
+              },
+              {
                 "id": "table",
                 "kind": "action",
                 "text": "APPROACH THE BANQUET TABLE.",
@@ -31972,6 +32337,15 @@
               "You have no idea who the other three people are supposed to be."
             ],
             "choices": [
+              {
+                "id": "voucher",
+                "kind": "action",
+                "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+                "to": "ch6_banquet_voucher",
+                "if": {
+                  "notFlag": "ch6_dinner_voucher_taken"
+                }
+              },
               {
                 "id": "table",
                 "kind": "action",
@@ -32016,6 +32390,15 @@
               "For a moment, you feel an uncomfortable sense of familiarity.\n\nThe photograph emerges from the slot. You put it away."
             ],
             "choices": [
+              {
+                "id": "voucher",
+                "kind": "action",
+                "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+                "to": "ch6_banquet_voucher",
+                "if": {
+                  "notFlag": "ch6_dinner_voucher_taken"
+                }
+              },
               {
                 "id": "table",
                 "kind": "action",
@@ -32063,6 +32446,48 @@
               },
               "You put the ring away."
             ],
+            "choices": [
+              {
+                "id": "voucher",
+                "kind": "action",
+                "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
+                "to": "ch6_banquet_voucher",
+                "if": {
+                  "notFlag": "ch6_dinner_voucher_taken"
+                }
+              },
+              {
+                "id": "table",
+                "kind": "action",
+                "text": "APPROACH THE BANQUET TABLE.",
+                "to": "ch6_banquet_table"
+              },
+              {
+                "id": "edge",
+                "kind": "action",
+                "text": "WALK AROUND THE EDGE OF THE HALL.",
+                "to": "ch6_banquet_perimeter"
+              },
+              {
+                "id": "hall",
+                "kind": "action",
+                "text": "RETURN TO THE BANQUET ENTRANCE.",
+                "to": "ch6_banquet_boundary"
+              }
+            ]
+          },
+          "ch6_banquet_voucher": {
+            "mode": "narrative",
+            "scene": "catering/banquet_hall",
+            "effects": {
+              "give": [
+                "ch6_complimentary_dinner_voucher"
+              ],
+              "set": {
+                "ch6_dinner_voucher_taken": true
+              }
+            },
+            "text": "A little ticket emerges from the reception machine.\n\nCOMPLIMENTARY DINNER.\n\nYou have spent a considerable portion of the afternoon attempting to avoid dinner.\n\nYou put the ticket in your pocket.",
             "choices": [
               {
                 "id": "table",

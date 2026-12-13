@@ -5,13 +5,16 @@
 //               (SHA-256, git blob, size, native dimensions, colour type; portrait foregrounds binary alpha), the canonical
 //               records (integrated, assetPath = suggestedFilename = path, first SHA-256 of the notes = the bytes) and
 //               the pinned registration revision (storyboard main 5e99640, PR #91)
-//   conditional the ten approved Focus alternates (art/catering.conditional-art.json): bytes, seven bound with exactly the
-//               storyboard proposal's states, the three six-second-dinner alternates installed but unbound (PR #91 O-2)
-//   registry    scope (Prologue + Chapters 1-6), the pinned projection, no pending binding (reconciled), 15 cast names, the profiles
+//   inventory-art the eight owner-approved inventory item images (docs/115): byte for byte, bound pending integration by
+//               art/catering.inventory.provenance.json; the build is the production profile
+//   conditional the ten approved Focus alternates + the handle-removed cabinet (docs/115) (art/catering.conditional-art.json):
+//               bytes, eight bound with exactly the storyboard proposal's states (undoing the enhancement gives the
+//               registration pin's), the three six-second-dinner alternates installed but unbound (PR #91 O-2)
+//   registry    scope (Prologue + Chapters 1-6), the pinned projection, only the inventory pending binding, 15 cast names, the profiles
 //   build       every record reaches the build at its canonical path, integrated, unbound; the canonical scene states and the
 //               conditional Focus states are built as authored; the seven deaths reach the death runtime, owner-approved,
 //               integrated art at 314x206 x2
-//   narrative   counts (170 nodes, 501 cards, 30 SHOW / USE, 18 check ids, 7 deaths, 4 surviving departures), no Chapter 7
+//   narrative   counts (174 nodes = 170 + 4 inventory pickups (docs/115), 527 cards, 30 SHOW / USE, 18 check ids, 7 deaths, 4 surviving departures), no Chapter 7
 //   earlier     Chapters 0-5 equal game main's build except the four authorized Chapter 5 -> 6 hand-off cards
 //   bridge      the five Chapter 5 surviving endings on real playthroughs: one CONTINUE into ch6_arrival, state carried
 //               unchanged, exactly that arrival's paragraph once and the shared opening once
@@ -49,6 +52,20 @@ const MAIN = 'fe2e9e6d38532b8d8ca27b351abe03548af1317c';
 // Reconciled (docs/114 section 14): storyboard PR #93 (merge a89eb9ba3e0be331605c9abb1a22a23346202f56) gave each record
 // its production assetPath and was published from game main 679f889 as integrating all 76; the pending binding is gone.
 const RECONCILED = 'a89eb9ba3e0be331605c9abb1a22a23346202f56';
+// Inventory continuity enhancement (docs/115; storyboard docs/157): the pinned storyboard revision (the branch head
+// that changed story/ was 8f46803 (option B, owner decision 2026-12-12: the acquisition cards gated by their flags
+// only); re-pinned to storyboard main 8c1546b, the merge of PR #94, whose story/ is identical) and its four items.
+const ENHANCED = '8c1546b3d155afd7ec0f228bc0d9950ea815db58';
+// The storyboard revision that registered the owner-approved art (register-art.mjs; the conditional reference). It does
+// not move with the pin: the provenance records it.
+const REGISTERED_AT = '0d98b91aa40a39d0fa7a8199f2195c957527de5d';
+// Its owner-approved artwork (2026-12-12; storyboard PR #94 ce0d2dd): eight item images bound pending integration by
+// art/catering.inventory.provenance.json, and the handle-removed cabinet as the eleventh conditional reference.
+const INV_PROV = 'art/catering.inventory.provenance.json';
+const INV_SHA_SET = '4c1e1527add5f093fca5fe6f7abdf3ec9d5b87cf725580ad7a6cb82708840fe6'; // sha256 of the 8 sorted item SHA-256s of the inventory register at REGISTERED_AT
+const HANDLE_REMOVED = { id: 'pressure_cabinet_handle_removed', sha256: 'efd0b92728208771d65762262c47f6a181784adc1079138ec8ea439e4c3a915e', review: 'cc02a53deceb33cbb7ef8111dce2eb2c5ca25148' };
+const PROPOSAL_STATES_157 = '86a14856bff82ddb66ceb67a6620a17335690b81617da7cc5adb39a04d2ed3e2'; // the proposal's states at REGISTERED_AT (handle removed bound, handwasher priority narrowed)
+const CH6_ITEMS = ['ch6_educational_wooden_ball', 'ch6_concentrated_emergency_dinner', 'ch6_detachable_selector_handle', 'ch6_complimentary_dinner_voucher'];
 const KINDS = { scene: 18, 'scene-replace': 26, 'portrait-pose': 6, 'portrait-background': 6, focus: 13, 'death-screen': 7 };
 const SIZE = { scene: [314, 206], 'scene-replace': [314, 206], 'death-screen': [314, 206], 'portrait-pose': [564, 278], 'portrait-background': [564, 278], focus: [564, 278] };
 const UNBOUND = ['six_second_dinner_expanded', 'six_second_dinner_slumped', 'six_second_dinner_deflated'];
@@ -69,7 +86,7 @@ function record(key) {
   const g = key.slice(0, key.indexOf(':')), [id, v] = key.slice(key.indexOf(':') + 1).split('#');
   const r = (ART[g] || {})[id];
   if (!r || !v) return r || null;
-  if (v === 'portraitBackground') return r[v];
+  if (v === 'portraitBackground' || (g === 'items' && (v === 'slot' || v === 'inspect'))) return r[v];
   const [k, name] = v.split(':');
   return k === 'states' ? (r.states || []).find((s) => s.id === name) : null;
 }
@@ -117,21 +134,56 @@ function alphaValues(buf) {
   }
 }
 
+// 1b. Inventory enhancement artwork (docs/115) -------------------------------------------------------------------------
+{
+  const g = 'inventory-art', P = J(INV_PROV), imgs = P.images;
+  check(g, 'the inventory provenance binds the eight owner-approved item images pending integration', P.schema === 'cyoa-art-provenance-v1' && imgs.length === 8 && /^PENDING INTEGRATION/.test(P.binding)
+    && same(imgs.map((i) => i.key).sort(), CH6_ITEMS.flatMap((id) => ['items:' + id + '#inspect', 'items:' + id + '#slot']).sort()));
+  const shas = [...new Set(imgs.map((i) => i.sha256))].sort();
+  check(g, '8 distinct images, exactly the pinned set', shas.length === 8 && sha256(Buffer.from(shas.join('\n'))) === INV_SHA_SET, sha256(Buffer.from(shas.join('\n'))));
+  const byPath = new Map(build.art.map((a) => [a.path, a]));
+  for (const i of imgs) {
+    const f = path.join(ROOT, i.path), ok = fs.existsSync(f), buf = ok ? fs.readFileSync(f) : Buffer.alloc(0), p = ok ? png(buf) : {}, rec = record(i.key);
+    const named = rec && (/SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(rec.notes || '')) || [])[1];
+    const slot = /#slot$/.test(i.key), alpha = ok && slot ? alphaValues(buf) : null;
+    check(g, i.key + ': installed byte for byte at ' + i.path + (slot ? ', 96x96 RGBA, binary alpha, no hidden colour' : ', 565x451 opaque') + '; the record is approved, assetPath null, its first SHA-256 the bytes',
+      ok && sha256(buf) === i.sha256 && gitBlob(buf) === i.gitBlob && buf.length === i.bytes && p.depth === 8
+      && (slot ? (p.w === 96 && p.h === 96 && p.type === 6 && alpha && same(alpha.vals, [0, 255]) && alpha.hidden === 0) : (p.w === 565 && p.h === 451 && (p.type === 2 || (p.type === 3 && !p.trns))))
+      && rec && rec.status === 'approved' && rec.assetPath === null && rec.suggestedFilename === i.path && named === i.sha256
+      && i.registered.revision === REGISTERED_AT && /^assets\/selected\/pending-integration\/items\//.test(i.registered.path) && /^docs\/chapter-06\/artwork\/review\/inventory-157\//.test(i.source.path) && i.source.gitBlob === i.gitBlob, { path: i.path, rec: rec && rec.status, alpha });
+    const b = byPath.get(i.path);
+    check(g, i.key + ': built from its suggested path through the pending binding, approved', b && b.binding === INV_PROV && b.sha256 === i.sha256 && b.status === 'approved');
+  }
+  for (const id of CH6_ITEMS) check(g, id + ': the item shows its approved slot and inspect art', story.items[id] && story.items[id].slotArt === 'art/items/catering/' + id + '_slot.png' && story.items[id].inspectArt === 'art/items/catering/' + id + '_inspect.png');
+  check(g, 'the build is the production profile (no DEV PLACEHOLDER art)', story.profile === 'production');
+}
+
 // 2. Conditional Focus art ----------------------------------------------------------------------------------------
 {
   const g = 'conditional', refs = COND.references;
-  check(g, 'ten references at the pinned storyboard revision, all Focus A alternates of Chapter 6 bases', COND.schema === 'cyoa-conditional-art-v1' && COND.storyboard.revision === REGISTERED && refs.length === 10
-    && refs.every((r) => r.surface === 'focus' && /^catering\//.test(r.base) && ART.focus[r.base] && r.source.revision === REGISTERED && /^tools\/prologue-art-lab\/assets\/approved\/conditional-production-references\/chapter-06\//.test(r.source.path)));
+  const enh = refs.filter((r) => r.id === HANDLE_REMOVED.id), orig = refs.filter((r) => r.id !== HANDLE_REMOVED.id);
+  check(g, 'eleven references, all Focus A alternates of Chapter 6 bases: the ten at the pinned registration revision, the handle-removed cabinet at the enhancement revision', COND.schema === 'cyoa-conditional-art-v1' && COND.storyboard.revision === REGISTERED && refs.length === 11 && orig.length === 10
+    && refs.every((r) => r.surface === 'focus' && /^catering\//.test(r.base) && ART.focus[r.base] && /^tools\/prologue-art-lab\/assets\/approved\/conditional-production-references\/chapter-06\//.test(r.source.path))
+    && orig.every((r) => r.source.revision === REGISTERED));
+  check(g, 'the handle-removed cabinet: the owner-approved E06 v01 (review commit ' + HANDLE_REMOVED.review.slice(0, 7) + '), registered at the enhancement revision, a state of the cabinet Focus', enh.length === 1 && enh[0].sha256 === HANDLE_REMOVED.sha256 && enh[0].source.revision === REGISTERED_AT
+    && enh[0].source.review.commit === HANDLE_REMOVED.review && enh[0].base === 'catering/industrial_scullery/pressure_cabinet' && enh[0].path === 'art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_removed.png' && !enh[0].unbound);
   for (const r of refs) {
     const f = path.join(ROOT, r.path), ok = fs.existsSync(f), buf = ok ? fs.readFileSync(f) : Buffer.alloc(0), p = ok ? png(buf) : {};
     check(g, r.id + ': byte for byte at ' + r.path + ', 564x278 opaque', ok && sha256(buf) === r.sha256 && gitBlob(buf) === r.gitBlob && p.w === 564 && p.h === 278 && (p.type === 2 || (p.type === 3 && !p.trns)));
   }
-  check(g, 'the three six-second-dinner alternates are installed but unbound (PR #91 ruling O-2); the other seven are bound', same(refs.filter((r) => r.unbound).map((r) => r.id).sort(), UNBOUND.slice().sort()) && refs.filter((r) => !r.unbound).length === 7);
+  check(g, 'the three six-second-dinner alternates are installed but unbound (PR #91 ruling O-2); the other eight are bound', same(refs.filter((r) => r.unbound).map((r) => r.id).sort(), UNBOUND.slice().sort()) && refs.filter((r) => !r.unbound).length === 8);
   // The states are exactly the storyboard's proposal (game-owned binding of the approved alternates, docs/152 section 4),
   // pinned by its hash at the registration revision (docs/chapter-06/artwork/CH6_CONDITIONAL_ART_PROPOSAL_20261209.json).
   const strip = (st) => Object.fromEntries(Object.entries(st).map(([k, v]) => [k, v.map((x) => ({ id: x.id, ref: x.ref, at: x.at, if: x.if }))]));
-  check(g, 'the bound states are exactly the storyboard proposal at the pin (four Focus groups, seven states)', sha256(Buffer.from(JSON.stringify(strip(COND.states)))) === PROPOSAL_STATES
-    && Object.values(COND.states).reduce((n, l) => n + l.length, 0) === 7);
+  check(g, 'the bound states are exactly the storyboard proposal at the enhancement revision (four Focus groups, eight states)', sha256(Buffer.from(JSON.stringify(strip(COND.states)))) === PROPOSAL_STATES_157
+    && Object.values(COND.states).reduce((n, l) => n + l.length, 0) === 8);
+  // The only binding change since the registration pin: the handle-removed state added and handwasher priority narrowed.
+  const undone = JSON.parse(JSON.stringify(COND.states)), cab = 'focus:catering/industrial_scullery/pressure_cabinet';
+  undone[cab] = undone[cab].filter((st) => st.id !== HANDLE_REMOVED.id);
+  const hp = undone[cab].find((st) => st.id === 'pressure_cabinet_handwasher_priority');
+  const narrowed = hp && same(hp.if, { flag: 'ch6_handwasher_restored', notFlag: 'ch6_selector_handle_taken' });
+  if (hp) delete hp.if.notFlag;
+  check(g, 'undoing the enhancement (drop handle removed, un-narrow handwasher priority) gives exactly the proposal at the registration pin', narrowed && sha256(Buffer.from(JSON.stringify(strip(undone)))) === PROPOSAL_STATES);
 }
 
 // 3. Registry and scope -----------------------------------------------------------------------------------------
@@ -140,12 +192,14 @@ function alphaValues(buf) {
   const all = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05', 'chapter-06'];
   check(g, 'scope: Prologue + Chapters 1-6 in the allowlist, the lock and the build; nothing unconsumed', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
   check(g, 'Chapter 6 keeps its canonical title', (build.chapters.find((c) => c.id === 'chapter-06') || {}).title === 'Chapter 6 — At Your Service' && CH6.title === 'At Your Service');
-  check(g, 'no pending binding remains (Chapter 6 reconciled, docs/114 section 14); both conditional-art files are listed; the lock is the reconciliation merge', !('pendingArtBindings' in SET) && LOCK.revision === RECONCILED && same(SET.conditionalArt, ['art/grand_bellevue.conditional-art.json', 'art/catering.conditional-art.json']));
+  check(g, 'the only pending binding is the inventory enhancement\'s eight item images (the 76 Chapter 6 records stay reconciled, docs/114 section 14); both conditional-art files are listed; the lock is the inventory enhancement (docs/115)', same(SET.pendingArtBindings, [INV_PROV]) && LOCK.revision === ENHANCED && same(SET.conditionalArt, ['art/grand_bellevue.conditional-art.json', 'art/catering.conditional-art.json']));
   check(g, '15 Chapter 6 cast display names, each used (6 portrait titles, 9 voices from the text)', same(Object.fromEntries(Object.entries(story.cast).filter(([k]) => /^ch6_/.test(k)).map(([k, v]) => [k, v.name]).sort()), Object.fromEntries(Object.entries(CAST).sort())));
   check(g, 'the six speakers have a portrait over their own conversation background', ['ch6_catering_supervisor', 'ch6_restroom_attendant', 'ch6_diner', 'ch6_beverage_representative', 'ch6_food_presenter', 'ch6_digestive_demonstrator'].every((s) => {
     const p = story.assets.portraits[s]; return p && p.poses.default && Object.keys(p.backgrounds).length === 1 && /^catering\//.test(Object.keys(p.backgrounds)[0]); }));
   const prof = J('tools/story-import/ch06-arrival-profiles.json');
   const readsItems = new Set(); JSON.stringify(N, (k, v) => { if ((k === 'has' || k === 'lacks') && typeof v === 'string') readsItems.add(v); if ((k === 'show' || k === 'use') && v && typeof v === 'object' && !Array.isArray(v)) Object.keys(v).forEach((i) => readsItems.add(i)); return v; });
+  // An item Chapter 6 itself gives (docs/115) can never be carried in (option B: no Chapter 6 condition reads it).
+  CH6_ITEMS.forEach((i) => readsItems.delete(i));
   check(g, 'the arrival profiles: five arrivals x (itemless, full kit); the kit is exactly the 16 earlier items Chapter 6 reads', prof.profiles.length === 10 && same(prof.kit.slice().sort(), [...readsItems].sort()) && readsItems.size === 16
     && prof.profiles.every((p) => p.inv.length === 0 || same(p.inv, prof.kit)) && same([...new Set(prof.profiles.map((p) => p.flags.ch5_exit_route + '/' + (p.flags.ch5_exit_approach || '')))].sort(), ['canal_towpath/', 'dispatch_gate/', 'service_pedestrian_gate/', 'service_road/launched', 'service_road/walked']));
 }
@@ -183,7 +237,7 @@ function alphaValues(buf) {
   const checks = new Set();
   const scan = (v) => { if (Array.isArray(v)) v.forEach(scan); else if (v && typeof v === 'object') { if (v.check && v.check.id) checks.add(v.check.id); Object.values(v).forEach(scan); } };
   scan(N);
-  check(g, '170 nodes, 501 player cards, 30 SHOW / USE entries, 18 hidden-d6 check ids', nodes.length === 170 && cards === 501 && entries === 30 && checks.size === 18, { nodes: nodes.length, cards, entries, checks: checks.size });
+  check(g, '174 nodes (170 + the four inventory pickups, docs/115), 527 player cards (+26), 30 SHOW / USE entries, 18 hidden-d6 check ids', nodes.length === 174 && cards === 527 && entries === 30 && checks.size === 18, { nodes: nodes.length, cards, entries, checks: checks.size });
   const ends = Object.keys(N).filter((id) => N[id].end), deaths = ends.filter((id) => DEATHS.some((e) => e.id === 'chapter-06:' + id));
   check(g, '11 endings: 7 fatal, 4 surviving; every ending offers only BEGIN AGAIN (no Chapter 7 destination)', ends.length === 11 && deaths.length === 7 && Object.values(N).filter((n) => n.end).every((n) => n.choices.length === 1 && n.choices[0].restart === true));
   check(g, 'no Chapter 6 card or entry leaves the chapter', !JSON.stringify(N).includes('"chapter":'));
@@ -211,7 +265,8 @@ function alphaValues(buf) {
     }
     const keepAssets = (st) => { const a = JSON.parse(JSON.stringify(st.assets)); const drop = (o) => Object.keys(o || {}).forEach((k) => { if (/^catering\/|^ch6_|catering/.test(k)) delete o[k]; }); ['scenes', 'portraits', 'focus', 'sceneStates', 'artStates'].forEach((k) => drop(a[k])); return a; };
     check(g, 'every earlier asset (scenes, states, portraits, Focus, conditional art) is unchanged; Chapter 6 only adds its own', same(keepAssets(story), keepAssets(main)));
-    check(g, 'items unchanged (Chapter 6 adds none); initial flags only gain Chapter 6\'s', same(story.items, main.items) && Object.keys(main.initialState.flags).every((f) => story.initialState.flags[f] === main.initialState.flags[f])
+    const earlierItems = Object.fromEntries(Object.entries(story.items).filter(([k]) => !CH6_ITEMS.includes(k)));
+    check(g, 'earlier items unchanged; Chapter 6 adds exactly its four collectibles (docs/115); initial flags only gain Chapter 6\'s', same(earlierItems, main.items) && same(Object.keys(story.items).filter((k) => !main.items[k]).sort(), CH6_ITEMS.slice().sort()) && Object.keys(main.initialState.flags).every((f) => story.initialState.flags[f] === main.initialState.flags[f])
       && Object.keys(story.initialState.flags).filter((f) => !(f in main.initialState.flags)).every((f) => /^ch6_/.test(f)));
     check(g, 'the earlier cast is unchanged; Chapter 6 only adds its 15 voices', Object.keys(main.cast).every((k) => same(main.cast[k], story.cast[k])) && Object.keys(story.cast).filter((k) => !main.cast[k]).length === 15);
   }
@@ -309,7 +364,7 @@ const restore = (id) => { const m = Rules.migrate(story, START[id].save); if (!m
     /liveBarrier: witness \? \['chapter-05', 'chapter-06'\]/.test(imp) && /CH06_WITNESS = \{ chapters: \['chapter-06'\], playthroughs: 60 \}/.test(imp) && /barrierEntries: ch05Entries\(story\)\.concat\(ch06Entries\(story\)\)/.test(imp));
   const w = build.stats && build.stats.witness;
   check(g, 'the build was validated by that walk: 7 chapters, 47 endings, Chapter 6 witnessed, both proofs hold', build.stats && build.stats.chapters === 7 && build.stats.endingsReached === 47
-    && w && same(w.chapters, ['chapter-06']) && w.proofs.length === 1 && w.proofs[0].nodes === 170 && w.proofs[0].noDeadEnd && w.proofs[0].canFinish && w.playthroughs > 0 && /every combination/.test(w.notProven), build.stats);
+    && w && same(w.chapters, ['chapter-06']) && w.proofs.length === 1 && w.proofs[0].nodes === 174 && w.proofs[0].noDeadEnd && w.proofs[0].canFinish && w.playthroughs > 0 && /every combination/.test(w.notProven), build.stats);
 }
 
 // 11. Saves from game main ----------------------------------------------------------------------------------------

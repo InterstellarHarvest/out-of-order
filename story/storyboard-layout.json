@@ -1095,6 +1095,7 @@
               "ch6_food_presenter",
               "ch6_food_vegetation",
               "ch6_food_seeds",
+              "ch6_food_emergency_dinner",
               "ch6_food_dinner_focus",
               "ch6_food_dinner_watch",
               "ch6_food_dinner_challenge",
@@ -1113,6 +1114,7 @@
               "ch6_digestive_presenter",
               "ch6_digestive_toilet",
               "ch6_digestive_watch",
+              "ch6_digestive_ball",
               "ch6_digestive_directions",
               "ch6_digestive_toilet_attempt",
               "ch6_digestive_toilet_fatal"
@@ -1163,7 +1165,8 @@
               "ch6_pressure_handle_step",
               "ch6_pressure_handle_hook",
               "ch6_pressure_leave",
-              "ch6_pressure_restore"
+              "ch6_pressure_restore",
+              "ch6_pressure_handle_keep"
             ]
           },
           {
@@ -1185,6 +1188,7 @@
               "ch6_banquet_four",
               "ch6_banquet_photo",
               "ch6_banquet_ring",
+              "ch6_banquet_voucher",
               "ch6_banquet_table",
               "ch6_banquet_cloth_setup",
               "ch6_banquet_cloth_success",
