@@ -7,8 +7,8 @@
     "channel": "preview",
     "story": "the-acceptable-error",
     "storySchema": "cyoa-story-v2",
-    "contentHash": "6e9db3978df2f3bdc9bfd3c7dd0b135562012bedad9cd367f8a724bb708af3a7",
-    "version": 115989306,
+    "contentHash": "9dfa3ff17ede0bd5c2867c849706995f52b811a45897dc77c68f85c445c9d854",
+    "version": 165651456,
     "sources": [
       {
         "path": "art/catering.conditional-art.json",
@@ -57,8 +57,8 @@
       },
       {
         "path": "story/chapters/chapter-06.draft.json",
-        "sha256": "7d35fad36f82ec40112b9fe112a288cf93a8f4001fc0b545b317e34c6c21d258",
-        "gitBlob": "0bdbe927d02d1278818c2c5a3fd2b75df1b156ff"
+        "sha256": "988c980f06ea6d24ac2223a9fc15e8f5bf557281ede11f3a5d46a6c8898b3a80",
+        "gitBlob": "cca30c4440b1a7000a3c7ceec9b7bcfa56e8c4ed"
       },
       {
         "path": "story/chapters/prologue-00.draft.json",
@@ -3032,7 +3032,7 @@
       "chapters": 7,
       "nodes": 673,
       "choices": 1385,
-      "reachableStates": 357282,
+      "reachableStates": 170360,
       "endings": 47,
       "endingStates": 402,
       "endingsReached": 47,
@@ -3051,13 +3051,13 @@
             "round": 0,
             "extraFlags": 0,
             "extraChecks": 0,
-            "states": 111457
+            "states": 8484
           },
           {
             "round": 1,
             "extraFlags": 0,
             "extraChecks": 0,
-            "states": 93388
+            "states": 9439
           }
         ],
         "playthroughs": 2760,
@@ -3077,7 +3077,7 @@
   var STORY = {
     "schema": "cyoa-story-v2",
     "id": "the-acceptable-error",
-    "version": 115989306,
+    "version": 165651456,
     "profile": "production",
     "save": true,
     "start": "prologue-00",
@@ -29769,8 +29769,7 @@
                 "text": "ACCEPT A COMPLIMENTARY EMERGENCY DINNER.",
                 "to": "ch6_food_emergency_dinner",
                 "if": {
-                  "notFlag": "ch6_emergency_dinner_taken",
-                  "lacks": "ch6_concentrated_emergency_dinner"
+                  "notFlag": "ch6_emergency_dinner_taken"
                 }
               },
               {
@@ -30524,8 +30523,7 @@
                 "text": "TAKE ONE OF THE WOODEN BALLS.",
                 "to": "ch6_digestive_ball",
                 "if": {
-                  "notFlag": "ch6_wooden_ball_taken",
-                  "lacks": "ch6_educational_wooden_ball"
+                  "notFlag": "ch6_wooden_ball_taken"
                 }
               },
               {
@@ -30582,8 +30580,7 @@
                 "text": "TAKE ONE OF THE WOODEN BALLS.",
                 "to": "ch6_digestive_ball",
                 "if": {
-                  "notFlag": "ch6_wooden_ball_taken",
-                  "lacks": "ch6_educational_wooden_ball"
+                  "notFlag": "ch6_wooden_ball_taken"
                 }
               },
               {
@@ -31679,8 +31676,7 @@
                 "to": "ch6_pressure_handle_keep",
                 "if": {
                   "flag": "ch6_handwasher_restored",
-                  "notFlag": "ch6_selector_handle_taken",
-                  "lacks": "ch6_detachable_selector_handle"
+                  "notFlag": "ch6_selector_handle_taken"
                 }
               },
               {
@@ -31829,8 +31825,7 @@
                 "to": "ch6_pressure_handle_keep",
                 "if": {
                   "flag": "ch6_handwasher_restored",
-                  "notFlag": "ch6_selector_handle_taken",
-                  "lacks": "ch6_detachable_selector_handle"
+                  "notFlag": "ch6_selector_handle_taken"
                 }
               },
               {
@@ -32192,8 +32187,7 @@
                 "to": "ch6_banquet_voucher",
                 "if": {
                   "flag": "ch6_banquet_registered",
-                  "notFlag": "ch6_dinner_voucher_taken",
-                  "lacks": "ch6_complimentary_dinner_voucher"
+                  "notFlag": "ch6_dinner_voucher_taken"
                 }
               },
               {
@@ -32253,8 +32247,7 @@
                 "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
                 "to": "ch6_banquet_voucher",
                 "if": {
-                  "notFlag": "ch6_dinner_voucher_taken",
-                  "lacks": "ch6_complimentary_dinner_voucher"
+                  "notFlag": "ch6_dinner_voucher_taken"
                 }
               },
               {
@@ -32302,8 +32295,7 @@
                 "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
                 "to": "ch6_banquet_voucher",
                 "if": {
-                  "notFlag": "ch6_dinner_voucher_taken",
-                  "lacks": "ch6_complimentary_dinner_voucher"
+                  "notFlag": "ch6_dinner_voucher_taken"
                 }
               },
               {
@@ -32351,8 +32343,7 @@
                 "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
                 "to": "ch6_banquet_voucher",
                 "if": {
-                  "notFlag": "ch6_dinner_voucher_taken",
-                  "lacks": "ch6_complimentary_dinner_voucher"
+                  "notFlag": "ch6_dinner_voucher_taken"
                 }
               },
               {
@@ -32405,8 +32396,7 @@
                 "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
                 "to": "ch6_banquet_voucher",
                 "if": {
-                  "notFlag": "ch6_dinner_voucher_taken",
-                  "lacks": "ch6_complimentary_dinner_voucher"
+                  "notFlag": "ch6_dinner_voucher_taken"
                 }
               },
               {
@@ -32463,8 +32453,7 @@
                 "text": "TAKE THE COMPLIMENTARY DINNER VOUCHER.",
                 "to": "ch6_banquet_voucher",
                 "if": {
-                  "notFlag": "ch6_dinner_voucher_taken",
-                  "lacks": "ch6_complimentary_dinner_voucher"
+                  "notFlag": "ch6_dinner_voucher_taken"
                 }
               },
               {

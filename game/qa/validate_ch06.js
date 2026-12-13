@@ -54,13 +54,17 @@ const MAIN = 'fe2e9e6d38532b8d8ca27b351abe03548af1317c';
 const RECONCILED = 'a89eb9ba3e0be331605c9abb1a22a23346202f56';
 // Inventory continuity enhancement (docs/115; storyboard docs/157): the pinned storyboard revision (the branch head
 // that changes story/; re-pinned to the storyboard merge commit at merge, docs/115 section 9) and its four items.
-const ENHANCED = '0d98b91aa40a39d0fa7a8199f2195c957527de5d';
+// Option B (owner decision 2026-12-12): the acquisition cards are gated by their flags only (storyboard 8f46803).
+const ENHANCED = '8f46803afa94f93a5c817f7df6a0a83e140f78cd';
+// The storyboard revision that registered the owner-approved art (register-art.mjs; the conditional reference). It does
+// not move with the pin: the provenance records it.
+const REGISTERED_AT = '0d98b91aa40a39d0fa7a8199f2195c957527de5d';
 // Its owner-approved artwork (2026-12-12; storyboard PR #94 ce0d2dd): eight item images bound pending integration by
 // art/catering.inventory.provenance.json, and the handle-removed cabinet as the eleventh conditional reference.
 const INV_PROV = 'art/catering.inventory.provenance.json';
-const INV_SHA_SET = '4c1e1527add5f093fca5fe6f7abdf3ec9d5b87cf725580ad7a6cb82708840fe6'; // sha256 of the 8 sorted item SHA-256s of the inventory register at ENHANCED
+const INV_SHA_SET = '4c1e1527add5f093fca5fe6f7abdf3ec9d5b87cf725580ad7a6cb82708840fe6'; // sha256 of the 8 sorted item SHA-256s of the inventory register at REGISTERED_AT
 const HANDLE_REMOVED = { id: 'pressure_cabinet_handle_removed', sha256: 'efd0b92728208771d65762262c47f6a181784adc1079138ec8ea439e4c3a915e', review: 'cc02a53deceb33cbb7ef8111dce2eb2c5ca25148' };
-const PROPOSAL_STATES_157 = '86a14856bff82ddb66ceb67a6620a17335690b81617da7cc5adb39a04d2ed3e2'; // the proposal's states at ENHANCED (handle removed bound, handwasher priority narrowed)
+const PROPOSAL_STATES_157 = '86a14856bff82ddb66ceb67a6620a17335690b81617da7cc5adb39a04d2ed3e2'; // the proposal's states at REGISTERED_AT (handle removed bound, handwasher priority narrowed)
 const CH6_ITEMS = ['ch6_educational_wooden_ball', 'ch6_concentrated_emergency_dinner', 'ch6_detachable_selector_handle', 'ch6_complimentary_dinner_voucher'];
 const KINDS = { scene: 18, 'scene-replace': 26, 'portrait-pose': 6, 'portrait-background': 6, focus: 13, 'death-screen': 7 };
 const SIZE = { scene: [314, 206], 'scene-replace': [314, 206], 'death-screen': [314, 206], 'portrait-pose': [564, 278], 'portrait-background': [564, 278], focus: [564, 278] };
@@ -146,7 +150,7 @@ function alphaValues(buf) {
       ok && sha256(buf) === i.sha256 && gitBlob(buf) === i.gitBlob && buf.length === i.bytes && p.depth === 8
       && (slot ? (p.w === 96 && p.h === 96 && p.type === 6 && alpha && same(alpha.vals, [0, 255]) && alpha.hidden === 0) : (p.w === 565 && p.h === 451 && (p.type === 2 || (p.type === 3 && !p.trns))))
       && rec && rec.status === 'approved' && rec.assetPath === null && rec.suggestedFilename === i.path && named === i.sha256
-      && i.registered.revision === ENHANCED && /^assets\/selected\/pending-integration\/items\//.test(i.registered.path) && /^docs\/chapter-06\/artwork\/review\/inventory-157\//.test(i.source.path) && i.source.gitBlob === i.gitBlob, { path: i.path, rec: rec && rec.status, alpha });
+      && i.registered.revision === REGISTERED_AT && /^assets\/selected\/pending-integration\/items\//.test(i.registered.path) && /^docs\/chapter-06\/artwork\/review\/inventory-157\//.test(i.source.path) && i.source.gitBlob === i.gitBlob, { path: i.path, rec: rec && rec.status, alpha });
     const b = byPath.get(i.path);
     check(g, i.key + ': built from its suggested path through the pending binding, approved', b && b.binding === INV_PROV && b.sha256 === i.sha256 && b.status === 'approved');
   }
@@ -161,7 +165,7 @@ function alphaValues(buf) {
   check(g, 'eleven references, all Focus A alternates of Chapter 6 bases: the ten at the pinned registration revision, the handle-removed cabinet at the enhancement revision', COND.schema === 'cyoa-conditional-art-v1' && COND.storyboard.revision === REGISTERED && refs.length === 11 && orig.length === 10
     && refs.every((r) => r.surface === 'focus' && /^catering\//.test(r.base) && ART.focus[r.base] && /^tools\/prologue-art-lab\/assets\/approved\/conditional-production-references\/chapter-06\//.test(r.source.path))
     && orig.every((r) => r.source.revision === REGISTERED));
-  check(g, 'the handle-removed cabinet: the owner-approved E06 v01 (review commit ' + HANDLE_REMOVED.review.slice(0, 7) + '), registered at the enhancement revision, a state of the cabinet Focus', enh.length === 1 && enh[0].sha256 === HANDLE_REMOVED.sha256 && enh[0].source.revision === ENHANCED
+  check(g, 'the handle-removed cabinet: the owner-approved E06 v01 (review commit ' + HANDLE_REMOVED.review.slice(0, 7) + '), registered at the enhancement revision, a state of the cabinet Focus', enh.length === 1 && enh[0].sha256 === HANDLE_REMOVED.sha256 && enh[0].source.revision === REGISTERED_AT
     && enh[0].source.review.commit === HANDLE_REMOVED.review && enh[0].base === 'catering/industrial_scullery/pressure_cabinet' && enh[0].path === 'art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_removed.png' && !enh[0].unbound);
   for (const r of refs) {
     const f = path.join(ROOT, r.path), ok = fs.existsSync(f), buf = ok ? fs.readFileSync(f) : Buffer.alloc(0), p = ok ? png(buf) : {};
@@ -194,7 +198,7 @@ function alphaValues(buf) {
     const p = story.assets.portraits[s]; return p && p.poses.default && Object.keys(p.backgrounds).length === 1 && /^catering\//.test(Object.keys(p.backgrounds)[0]); }));
   const prof = J('tools/story-import/ch06-arrival-profiles.json');
   const readsItems = new Set(); JSON.stringify(N, (k, v) => { if ((k === 'has' || k === 'lacks') && typeof v === 'string') readsItems.add(v); if ((k === 'show' || k === 'use') && v && typeof v === 'object' && !Array.isArray(v)) Object.keys(v).forEach((i) => readsItems.add(i)); return v; });
-  // An item Chapter 6 itself gives (docs/115) is read there (its pickup's lacks gate) but can never be carried in.
+  // An item Chapter 6 itself gives (docs/115) can never be carried in (option B: no Chapter 6 condition reads it).
   CH6_ITEMS.forEach((i) => readsItems.delete(i));
   check(g, 'the arrival profiles: five arrivals x (itemless, full kit); the kit is exactly the 16 earlier items Chapter 6 reads', prof.profiles.length === 10 && same(prof.kit.slice().sort(), [...readsItems].sort()) && readsItems.size === 16
     && prof.profiles.every((p) => p.inv.length === 0 || same(p.inv, prof.kit)) && same([...new Set(prof.profiles.map((p) => p.flags.ch5_exit_route + '/' + (p.flags.ch5_exit_approach || '')))].sort(), ['canal_towpath/', 'dispatch_gate/', 'service_pedestrian_gate/', 'service_road/launched', 'service_road/walked']));

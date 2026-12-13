@@ -20,6 +20,11 @@
 //   saves      every save game main 5a01773 writes inside Chapter 6 (106 review starts) migrates at its node with its
 //              inventory, marks, flags and checks; each save at a pickup location is offered exactly the pickups its
 //              state allows; from every live save each pickup not yet taken is still reachable
+//   invariant  no duplicate acquisition without possession gates (owner decision 2026-12-12, option B): statically, each
+//              item is given only on entry to its pickup node, which sets its flag; nothing clears the flag or takes the
+//              item; every way into the pickup node is gated by the flag alone. The engine's give never duplicates.
+//              Every state this suite reaches and every migrated save (game main's and this build's review starts)
+//              holds each item at most once, and only with its flag set
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -54,6 +59,7 @@ const dist = (target) => { if (distOf.has(target)) return distOf.get(target); co
 const lean = (s) => Object.assign({}, s, { transcript: [], presentFrom: 0 });
 const key = (s) => JSON.stringify([s.node, s.returnTo, s.inventory.slice().sort(), Object.entries(s.flags).filter(([, v]) => v !== false).sort(), Object.keys(s.checks).sort().map((k) => [k, s.checks[k].ok]),
   s.taken.filter((t) => t.at === CH + ':' + s.node).map((t) => t.c || t.item + ':' + t.verb).sort()]);
+const REACHED = []; // every state find() returns (checked by the invariant group)
 // Best-first to a state at `target` where goal(state) holds; returns the state (real rules, real dice) or null.
 function find(from, target, goal, limit) {
   const d = dist(target), buckets = [], seen = new Set();
@@ -62,7 +68,7 @@ function find(from, target, goal, limit) {
   for (let n = 0; n < (limit || 60000); n++) {
     const i = buckets.findIndex((b) => b && b.length); if (i < 0) return null;
     const [s, depth] = buckets[i].pop();
-    if (s.node === target && (!goal || goal(s))) return s;
+    if (s.node === target && (!goal || goal(s))) { REACHED.push(s); return s; }
     if (N[s.node].end) continue;
     const p = lean(s); for (const inp of inputsOf(p)) { let t; try { t = Rules.step(story, p, inp).state; } catch (e) { continue; } push(t, depth + 1); } // t keeps only its own step's transcript
   }
@@ -217,6 +223,52 @@ for (const id of Object.keys(SAVES).filter((k) => /^ch5-end-/.test(k))) {
     }
   }
   check(g, 'from every live Chapter 6 save of game main, all four pickups remain reachable (' + reach + ' of ' + live * 4 + ')', reach === live * 4);
+}
+
+// ---- no duplicate acquisition (option B: the acquisition flags alone) ------------------------------------------------
+{
+  const g = 'invariant';
+  const fxList = (fx) => (Array.isArray(fx) ? fx : fx ? [fx] : []);
+  const every = []; // [where, effects] over every chapter: node entry, cards (and their pass / fail), SHOW / USE
+  const edges = []; // [where, to, if] for every way into a node
+  for (const [cid, ch] of Object.entries(story.chapters)) for (const [nid, n] of Object.entries(ch.nodes)) {
+    every.push([cid + ':' + nid, n.effects]);
+    const outs = (n.choices || []).map((c) => ['card ' + c.id, c]).concat(...['show', 'use'].map((v) => Object.entries(n[v] || {}).map(([i, e]) => [v + ' ' + i, e])));
+    for (const [w, c] of outs) for (const [ww, x] of [[w, c], [w + ':pass', c.pass], [w + ':fail', c.fail]]) if (x) {
+      every.push([cid + ':' + nid + '/' + ww, x.effects]);
+      if (x.to) edges.push([cid + ':' + nid + '/' + ww, x.to, c.if]);
+    }
+  }
+  for (const id of ITEMS) {
+    const P = PICK[id];
+    const givers = every.filter(([, fx]) => fxList(fx).some((x) => (x.give || []).includes(id))).map(([w]) => w);
+    check(g, id + ': given only on entry to ' + P.node + ', which sets ' + P.flag + ' in the same effect', same(givers, [CH + ':' + P.node]) && N[P.node].effects.set[P.flag] === true, givers);
+    check(g, id + ': no effect takes it; ' + P.flag + ' is never cleared', !every.some(([, fx]) => fxList(fx).some((x) => (x.take || []).includes(id) || (x.set && P.flag in x.set && x.set[P.flag] !== true))));
+    const into = edges.filter(([, to]) => to === P.node);
+    check(g, id + ': every way into ' + P.node + ' (' + into.length + ') is gated notFlag ' + P.flag + ' alone, with no possession gate', into.length > 0 && into.every(([, , q]) => q && q.notFlag === P.flag && !('lacks' in q) && !('has' in q)), into.map(([w, , q]) => [w, q]));
+  }
+  // The engine: even in a forged state that holds the item with its flag cleared (unreachable by the static proof), taking
+  // the pickup again leaves it held once (give never duplicates).
+  const AGAIN = { ch6_educational_wooden_ball: 'ch6_digestive_toilet', ch6_concentrated_emergency_dinner: 'ch6_food_presenter', ch6_detachable_selector_handle: 'ch6_pressure_cabinet', ch6_complimentary_dinner_voucher: 'ch6_banquet_reception' };
+  for (const id of ITEMS) {
+    const P = PICK[id], got = REACHED.find((s) => s.node === P.node && s.inventory.includes(id)), from = got && find(got, AGAIN[id]);
+    const forged = from && Object.assign({}, lean(from), { flags: Object.assign({}, from.flags, { [P.flag]: false }) });
+    const card = forged && N[forged.node].choices.find((c) => c.to === P.node);
+    let after = null; try { after = card && Rules.step(story, forged, { choice: card.id }).state; } catch (x) { after = null; }
+    check(g, id + ': the engine\'s give never duplicates (forged state at ' + (forged && forged.node) + ': held once after a second pickup)', after && after.node === P.node && after.inventory.filter((x) => x === id).length === 1 && after.flags[P.flag] === true);
+  }
+  const ok = (s) => ITEMS.every((id) => s.inventory.filter((x) => x === id).length <= 1 && (!s.inventory.includes(id) || s.flags[PICK[id].flag] === true));
+  const bad = REACHED.filter((s) => !ok(s));
+  check(g, 'every state this suite\'s real playthroughs reach (' + REACHED.length + ') holds each item at most once, and only with its flag set', REACHED.length > 100 && bad.length === 0, bad.length);
+  let migrated = 0, badSaves = [];
+  for (const [id, raw] of Object.entries(SAVES)) { const m = Rules.migrate(story, raw); if (!m.ok) continue; migrated++; if (!ok(m.state)) badSaves.push(id); }
+  const box = {}; require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'tools/review/review-starts.generated.js'), 'utf8'), { window: box });
+  const RS = box.REVIEW_STARTS.starts.filter((x) => /^ch6-/.test(x.id));
+  let rsOk = 0, rsHold = 0, allFour = 0;
+  for (const x of RS) { const m = Rules.migrate(story, x.save); if (!m.ok) { badSaves.push(x.id + ' (' + m.reason + ')'); continue; } rsOk++; if (ITEMS.some((i) => m.state.inventory.includes(i))) rsHold++; if (!ok(m.state)) badSaves.push(x.id);
+    if (/^ch6-inv-all-four-/.test(x.id) && ITEMS.every((i) => m.state.inventory.includes(i))) allFour++; }
+  check(g, 'every save of game main (' + migrated + ') and every Chapter 6 review start of this build (' + rsOk + ', ' + rsHold + ' holding enhancement items, the four all-four starts each holding all four) migrates holding each item at most once, and only with its flag set',
+    migrated === Object.keys(SAVES).length && rsOk === RS.length && allFour === 4 && rsHold >= allFour && badSaves.length === 0, badSaves.slice(0, 5));
 }
 
 const failed = results.filter((r) => !r.ok);
