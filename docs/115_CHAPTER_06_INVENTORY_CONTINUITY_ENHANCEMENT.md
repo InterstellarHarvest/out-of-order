@@ -184,9 +184,30 @@ The two art-gate failures of the fixture-profile run (story import's approved ch
 ## 8. Merge (after the owner's approval)
 
 1. ~~Section 5 on both branches.~~ Done: the art is approved, registered, installed and QA'd.
-2. Merge the storyboard PR normally.
-3. Re-pin this branch to the merge commit (`sync.js pull --rev <merge>`; content unchanged). Run the content QA.
-4. Merge this PR normally.
-5. Reconciliation, as for Chapters 4–6: storyboard production paths for the eight item records, `sync.js publish`, re-pin. The inventory pending binding then becomes RECONCILED and leaves `pendingArtBindings`.
+2. ~~Merge the storyboard PR normally.~~ Storyboard PR #94 → `main` `8c1546b`.
+3. ~~Re-pin this branch to the merge commit; run the content QA.~~ `664449f`; content unchanged; content job 24/24.
+4. ~~Merge this PR normally.~~ Game PR #47 → `main` `df7a734`.
+5. ~~Reconciliation, as for Chapters 4–6.~~ Section 9.
 
 The public game is not deployed.
+
+## 9. Merge and artwork reconciliation record (2026-12-13)
+
+**Authorization:** the owner's acceptance (section 6). No public game deployment; no Chapter 7 work.
+
+| Step | Result |
+|---|---|
+| Storyboard PR #94 merged normally | `main` **`8c1546b3d155afd7ec0f228bc0d9950ea815db58`** (parents `a89eb9b` + `8f46803`; same tree as `8f46803`). Pages publish succeeded. |
+| Game re-pinned to `8c1546b` | `664449f`: the lock revision, the death-presentation revision stamp and two QA pins only. Content `9dfa3ff17ede` unchanged; `verify --online` OK; local content job 24/24 in 37 min. |
+| Game PR #47 merged normally | `main` **`df7a73485606a4fe248f75853e7904575ac0256b`** (same tree as `664449f`). |
+| Storyboard reconciliation, PR #95 | Step A (`8d51c4c`): `assetPath` = `suggestedFilename` for the eight `items:ch6_*` records, each verified byte for byte against game `main` `df7a734`; previews moved out of `pending-integration/items/` through `register-art` (8 R100 renames). Notes made true in both states (`a1c9d90`). `sync.js publish` **from game `main` `df7a734`** (`6ed5f42`): the eight records `integrated`, `game-integration.json` = 408 images + 31 references. The register stamps `integratedByGame`; `qa-ch6-inventory` accepts approved-with-no-path or integrated-as-reported (194/194, negative controls fail) (`ac4f680`). Storyboard CI and every local gate pass. Merged: `main` **`e295e8540a7900fe14b6a5abb931822a1ec30c37`**. |
+| Game re-pin to the reconciled storyboard (this branch) | `sync.js pull --rev e295e85`. `story/runtime-settings.json` no longer has `pendingArtBindings`; `art/catering.inventory.provenance.json` records RECONCILED. Re-imported: **content `9dfa3ff17ede` unchanged**; the eight images are `integrated` at the same SHA-256 with no binding; build sources 15 → 14. No PNG changed. |
+
+**QA pins moved to the reconciled state:**
+- `validate_ch06`: inventory-art, and the registry pin `INV_RECONCILED` (no pending binding);
+- `validate_story_import`: the eight images integrated and unbound; 14 sources; 31 approved; the real build binds nothing;
+- `validate_ch05` and `validate_ch03`: no pending binding; every provenance file RECONCILED;
+- the `validate_ch04_redesign` projection pin;
+- a `run_qa.js` comment.
+
+Each restates the Chapter 6 precedent (docs/114 section 14); none is loosened.

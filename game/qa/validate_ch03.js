@@ -169,11 +169,12 @@ const CH4_PROV = J('art/grand_bellevue.provenance.json');
 const CH4_REG_STATUS = 'integrated';
 // Chapter 5 (docs/109 section 10) and Chapter 6 (docs/114 section 14) are reconciled too: no pending binding remains, and
 // none of the Pavilion, Staff Pass or Chapter 4 images is bound again.
-// The one pending binding since then is the Chapter 6 inventory enhancement's (docs/115): exactly its eight item images.
+// The Chapter 6 inventory enhancement's pending binding (docs/115: exactly its eight item images) is reconciled too
+// (docs/115 section 9).
 const INV_PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/catering.inventory.provenance.json'), 'utf8'));
-check('registry', 'story/runtime-settings.json lists only the Chapter 6 inventory pending binding (its eight items:ch6_* images, docs/115); the Pavilion, Staff Pass, Chapter 4 and Chapter 6 provenance files record the reconciliation',
-  JSON.stringify(SETTINGS.pendingArtBindings) === JSON.stringify(['art/catering.inventory.provenance.json']) && INV_PROV.images.length === 8 && INV_PROV.images.every((i) => /^items:ch6_[a-z_]+#(slot|inspect)$/.test(i.key))
-  && [PROV, PASS_PROV, CH4_PROV, JSON.parse(fs.readFileSync(path.join(ROOT, 'art/catering.provenance.json'), 'utf8'))].every((p) => /^RECONCILED/.test(p.binding || '')), SETTINGS.pendingArtBindings);
+check('registry', 'story/runtime-settings.json lists no pending binding; the Pavilion, Staff Pass, Chapter 4, Chapter 6 and Chapter 6 inventory (its eight items:ch6_* images, docs/115) provenance files record the reconciliation',
+  !('pendingArtBindings' in SETTINGS) && INV_PROV.images.length === 8 && INV_PROV.images.every((i) => /^items:ch6_[a-z_]+#(slot|inspect)$/.test(i.key))
+  && [PROV, PASS_PROV, CH4_PROV, JSON.parse(fs.readFileSync(path.join(ROOT, 'art/catering.provenance.json'), 'utf8')), INV_PROV].every((p) => /^RECONCILED/.test(p.binding || '')), SETTINGS.pendingArtBindings);
 const firstSha = (rec) => { const m = /SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(rec.notes || '')); return m && m[1]; };
 const builtArt = new Map(build.art.map((a) => [a.path, a]));
 for (const [key, want] of Object.entries(APPROVED)) {
