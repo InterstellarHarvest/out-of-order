@@ -1,6 +1,6 @@
 # 115 — Chapter 6 inventory continuity enhancement
 
-**Date:** 2026-12-11. **Artwork integrated:** 2026-12-12 (section 5). **Accepted by the owner, option B applied:** 2026-12-13 (section 6).
+**Date:** 2026-12-11. **Artwork integrated:** 2026-12-12 (section 5). **Accepted by the owner, option B:** 2026-12-12; applied 2026-12-13 (section 6).
 
 **Authorization:** the owner. Add the four approved carry-forward collectibles to the completed Chapter 6 on dedicated enhancement branches, preserving the integrated narrative, artwork, mechanics and save compatibility.
 
@@ -150,7 +150,7 @@ The two art-gate failures of the fixture-profile run (story import's approved ch
   So the cabinet shows: nothing done → handle missing; handle back in place → installed; restored → handwasher priority; handle kept → handle removed. The earlier contradiction is gone; `validate_ch06_inventory` handle checks all three alternates on real playthroughs.
 - **Unchanged:** every other image, reference, state and binding. `validate_ch06` proves that undoing the binding change gives exactly the registration pin's states (hash `8657f33a…`).
 
-## 6. Owner decisions (2026-12-13)
+## 6. Owner decisions (2026-12-12)
 
 1. **Accepted:** the enhancement, the four collectibles, the nine approved images and the three text additions (storyboard docs/157 section 2).
 2. **Option B: flag-only acquisition gates.**
