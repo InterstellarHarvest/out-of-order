@@ -16,19 +16,14 @@
         "gitBlob": "0a842fcf0eb879ae4e2e28b9df6182f7d44cd78d"
       },
       {
-        "path": "art/catering.inventory.provenance.json",
-        "sha256": "f5f5bd920c8db90cca844114bdf3bf0872f47c4935b8fb5caf31ce0746c2c03b",
-        "gitBlob": "b083cf478adf2d90da8c83362ee31c4d05d3e770"
-      },
-      {
         "path": "art/grand_bellevue.conditional-art.json",
         "sha256": "0e1f196b610d90db95546b75c5f1c3364b7c2c9ede9469b39a4a5372cc686846",
         "gitBlob": "eaa23c8cd74f506454d85f562f24db04ebbbe044"
       },
       {
         "path": "story/artwork.draft.json",
-        "sha256": "4b234bce812adffa953e7303dde3a77d7d820d1aa8df467a6ebbc5e5d39d132f",
-        "gitBlob": "edbf5bd4e88aa26bec16e1080bd3e93f5ae1d156"
+        "sha256": "1735c72e9988b88013004c0f5c3a46ef3b5bbbe4832dadf02873c5e30da9485e",
+        "gitBlob": "d7ed0626bef631a60fa67c34bf6aaf6046c44c08"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
@@ -77,8 +72,8 @@
       },
       {
         "path": "story/runtime-settings.json",
-        "sha256": "5b890100ba6586f45e7c9a526fe984067a2b152a2715630fa3d1108018e3c6f5",
-        "gitBlob": "635b545051093c748fec0bada160062cbc7da9eb"
+        "sha256": "54cf7f41697ed4aeeb096cd279140486066420e2f75114473b99eec65c0c6ddc",
+        "gitBlob": "0b88907aca6e04d8b76545f24c5c5d41a844a869"
       },
       {
         "path": "story/storyboard-manifest.json",
@@ -535,33 +530,29 @@
         "kind": "item-inspect",
         "id": "ch6_complimentary_dinner_voucher",
         "path": "art/items/catering/ch6_complimentary_dinner_voucher_inspect.png",
-        "status": "approved",
-        "sha256": "b945c29050eb7ddccc339d71eaf344ae2d40ac35630e7b5383b10a0f687f071b",
-        "binding": "art/catering.inventory.provenance.json"
+        "status": "integrated",
+        "sha256": "b945c29050eb7ddccc339d71eaf344ae2d40ac35630e7b5383b10a0f687f071b"
       },
       {
         "kind": "item-inspect",
         "id": "ch6_concentrated_emergency_dinner",
         "path": "art/items/catering/ch6_concentrated_emergency_dinner_inspect.png",
-        "status": "approved",
-        "sha256": "4da0ad8398596f5063e2d59c9a2f56b6137c08b0651772d24664457597a5bc43",
-        "binding": "art/catering.inventory.provenance.json"
+        "status": "integrated",
+        "sha256": "4da0ad8398596f5063e2d59c9a2f56b6137c08b0651772d24664457597a5bc43"
       },
       {
         "kind": "item-inspect",
         "id": "ch6_detachable_selector_handle",
         "path": "art/items/catering/ch6_detachable_selector_handle_inspect.png",
-        "status": "approved",
-        "sha256": "c91591a8b1497be2e5212d400b50f5e24222059f523387831c15589ae9d9625a",
-        "binding": "art/catering.inventory.provenance.json"
+        "status": "integrated",
+        "sha256": "c91591a8b1497be2e5212d400b50f5e24222059f523387831c15589ae9d9625a"
       },
       {
         "kind": "item-inspect",
         "id": "ch6_educational_wooden_ball",
         "path": "art/items/catering/ch6_educational_wooden_ball_inspect.png",
-        "status": "approved",
-        "sha256": "028b2bd40ec1b50f7d406d8edbfd4997fe29b7e86d681ed03369716b926c8e2c",
-        "binding": "art/catering.inventory.provenance.json"
+        "status": "integrated",
+        "sha256": "028b2bd40ec1b50f7d406d8edbfd4997fe29b7e86d681ed03369716b926c8e2c"
       },
       {
         "kind": "item-inspect",
@@ -735,33 +726,29 @@
         "kind": "item-slot",
         "id": "ch6_complimentary_dinner_voucher",
         "path": "art/items/catering/ch6_complimentary_dinner_voucher_slot.png",
-        "status": "approved",
-        "sha256": "7ccd9fb864b843ba8282b3938f39733ec851859656303fbcbcc591459fe85a5b",
-        "binding": "art/catering.inventory.provenance.json"
+        "status": "integrated",
+        "sha256": "7ccd9fb864b843ba8282b3938f39733ec851859656303fbcbcc591459fe85a5b"
       },
       {
         "kind": "item-slot",
         "id": "ch6_concentrated_emergency_dinner",
         "path": "art/items/catering/ch6_concentrated_emergency_dinner_slot.png",
-        "status": "approved",
-        "sha256": "ed1bc651284b3a0cfb6a5e28decb7f6e2d24c9344a810896476b8124a81aa699",
-        "binding": "art/catering.inventory.provenance.json"
+        "status": "integrated",
+        "sha256": "ed1bc651284b3a0cfb6a5e28decb7f6e2d24c9344a810896476b8124a81aa699"
       },
       {
         "kind": "item-slot",
         "id": "ch6_detachable_selector_handle",
         "path": "art/items/catering/ch6_detachable_selector_handle_slot.png",
-        "status": "approved",
-        "sha256": "4181fac11bcfc417bc5a231d0e4df8cdc0fb1c1647fb90d4432e375e8f2cc837",
-        "binding": "art/catering.inventory.provenance.json"
+        "status": "integrated",
+        "sha256": "4181fac11bcfc417bc5a231d0e4df8cdc0fb1c1647fb90d4432e375e8f2cc837"
       },
       {
         "kind": "item-slot",
         "id": "ch6_educational_wooden_ball",
         "path": "art/items/catering/ch6_educational_wooden_ball_slot.png",
-        "status": "approved",
-        "sha256": "fa9eb6a2e0d42a5f6640c1ae0597d933640516fe9378d9f88d5d757ca51ec3e1",
-        "binding": "art/catering.inventory.provenance.json"
+        "status": "integrated",
+        "sha256": "fa9eb6a2e0d42a5f6640c1ae0597d933640516fe9378d9f88d5d757ca51ec3e1"
       },
       {
         "kind": "item-slot",
