@@ -130,8 +130,22 @@ function ch06Entries(story) {
   return acc.profiles.map((p) => ({ name: p.name, chapter: 'chapter-06', match: { flag: 'ch5_exit_route', value: p.flags.ch5_exit_route },
     flags: p.flags, inventory: p.inv, items: {} }));
 }
-// Chapter 6 is a witness chapter (docs/114): its independent hub sections cannot be walked exhaustively.
+// Chapter 7's walk entries (docs/116; Chapter 6 precedent): the four arrivals, itemless and with the full kit
+// (ch07-arrival-profiles.json), each laid over a genuine entry of its Chapter 6 exit route.
+function ch07Entries(story) {
+  if (!story.chapters['chapter-07']) return [];
+  const acc = JSON.parse(fs.readFileSync(path.join(__dirname, 'ch07-arrival-profiles.json'), 'utf8'));
+  return acc.profiles.map((p) => ({ name: p.name, chapter: 'chapter-07', match: { flag: 'ch6_exit_route', value: p.flags.ch6_exit_route },
+    flags: p.flags, inventory: p.inv, items: {} }));
+}
+// Chapter 7's witness routes (docs/116): recorded real playthroughs replayed by the walk from named arrival profiles.
+function ch07Routes(story) {
+  if (!story.chapters['chapter-07']) return undefined;
+  return JSON.parse(fs.readFileSync(path.join(__dirname, 'ch07-witness-routes.json'), 'utf8')).routes;
+}
+// Chapters 6 and 7 are witness chapters (docs/114, docs/116): their independent hub sections cannot be walked exhaustively.
 const CH06_WITNESS = { chapters: ['chapter-06'], playthroughs: 60 };
+const CH07_WITNESS = { chapters: ['chapter-06', 'chapter-07'], playthroughs: 60 };
 
 // The whole build, in memory: { ok, text, report }.
 function build(opts) {
@@ -175,10 +189,17 @@ function build(opts) {
     // which are walked exactly as before. Chapter 6 itself is a witness chapter: every genuine state carried in plus the
     // ten arrival profiles, a coarse-key witness walk, 60 seeded real playthroughs per entry, targeted rounds for anything
     // unwitnessed, and the static no-dead-end / can-finish proofs (Rules.validateStory witnessChapters).
-    const witness = story.chapters['chapter-06'] ? CH06_WITNESS : null;
+    // Chapter 7 (docs/116): a third barrier (its reads do not reach back into Chapters 0-6, walked exactly as before) and a
+    // second witness chapter, entered from every genuine state carried in plus its eight arrival profiles.
+    const witness = story.chapters['chapter-07'] ? CH07_WITNESS : story.chapters['chapter-06'] ? CH06_WITNESS : null;
+    const barrier = story.chapters['chapter-07'] ? ['chapter-05', 'chapter-06', 'chapter-07'] : witness ? ['chapter-05', 'chapter-06'] : ['chapter-05'];
     const v = Rules.validateStory(story, charset, { routeMarks: true, liveKeys: true, chapterSplit: true,
-      liveBarrier: witness ? ['chapter-05', 'chapter-06'] : ['chapter-05'], barrierEntries: ch05Entries(story).concat(ch06Entries(story)),
-      witnessChapters: witness ? witness.chapters : undefined, witnessPlaythroughs: witness ? witness.playthroughs : undefined });
+      liveBarrier: barrier, barrierEntries: ch05Entries(story).concat(ch06Entries(story), ch07Entries(story)),
+      witnessChapters: witness ? witness.chapters : undefined, witnessPlaythroughs: witness ? witness.playthroughs : undefined,
+      witnessLocalItems: story.chapters['chapter-07'] ? ['chapter-07'] : undefined, barrierReArrive: story.chapters['chapter-07'] ? ['chapter-07'] : undefined,
+      witnessRoutes: ch07Routes(story),
+      // With Chapter 7 the recorded routes cover what targeted rounds would chase; the rounds are not run (docs/116).
+      witnessRounds: story.chapters['chapter-07'] ? 0 : undefined });
     // The schema requires every variant list to end with an unconditional fallback. When the
     // conditions above it already cover every reachable case, that fallback can never show: report
     // it, but do not block on it (every other never-shown variant is still an error).

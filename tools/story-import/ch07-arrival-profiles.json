@@ -1,0 +1,238 @@
+{
+ "schema": "cyoa-ch07-arrival-profiles-v1",
+ "about": "Chapter 7 walk entries (game docs/116; Chapter 6 witness precedent, docs/114): each of the four Chapter 7 arrivals (the four Chapter 6 surviving departures, ch6_exit_route) with no item, and with the full kit: every earlier obtainable item Chapter 7 reads (has / lacks / item marks / SHOW / USE), so both sides of every item gate are reached. Each is laid over a genuine entry into Chapter 7 by the same Chapter 6 exit route (tools/story-import/import.js). Chapter 7's own items are given inside the chapter; never-obtainable items (owner ruling 3) cannot be held. validate_ch07.js checks the kit is exactly the obtainable earlier items Chapter 7 reads. One more entry carries a partial kit (the first ten kit items) on the public walkway, so the arrival belongings tally also reaches its many band (8 to 12 items); each profile re-arrives at ch7_arrival with its own inventory (barrierReArrive).",
+ "kit": [
+  "acting_director_badge",
+  "botanical_antidote_customs",
+  "botanical_antidote_maintenance",
+  "botanical_antidote_public",
+  "broken_property_bits",
+  "certified_seed_canister",
+  "ch5_foam_release_cartridge",
+  "ch6_complimentary_dinner_voucher",
+  "ch6_concentrated_emergency_dinner",
+  "ch6_detachable_selector_handle",
+  "ch6_educational_wooden_ball",
+  "desk_plant",
+  "effects_box_empty",
+  "effects_box_full",
+  "expo_examiner_badge",
+  "family_portrait_photo",
+  "lot_53_dispute_ticket",
+  "park_boathook",
+  "park_maintenance_cloth",
+  "park_teaspoon",
+  "pavilion_temporary_staff_pass",
+  "property_claim_ticket",
+  "red_stapler",
+  "rubber_band_ball",
+  "termination_notice",
+  "timing_clicker",
+  "wc_key",
+  "wedding_ring_lot31"
+ ],
+ "profiles": [
+  {
+   "name": "public_walkway:itemless",
+   "flags": {
+    "ch6_exit_route": "public_walkway"
+   },
+   "inv": []
+  },
+  {
+   "name": "public_walkway:full-kit",
+   "flags": {
+    "ch6_exit_route": "public_walkway"
+   },
+   "inv": [
+    "acting_director_badge",
+    "botanical_antidote_customs",
+    "botanical_antidote_maintenance",
+    "botanical_antidote_public",
+    "broken_property_bits",
+    "certified_seed_canister",
+    "ch5_foam_release_cartridge",
+    "ch6_complimentary_dinner_voucher",
+    "ch6_concentrated_emergency_dinner",
+    "ch6_detachable_selector_handle",
+    "ch6_educational_wooden_ball",
+    "desk_plant",
+    "effects_box_empty",
+    "effects_box_full",
+    "expo_examiner_badge",
+    "family_portrait_photo",
+    "lot_53_dispute_ticket",
+    "park_boathook",
+    "park_maintenance_cloth",
+    "park_teaspoon",
+    "pavilion_temporary_staff_pass",
+    "property_claim_ticket",
+    "red_stapler",
+    "rubber_band_ball",
+    "termination_notice",
+    "timing_clicker",
+    "wc_key",
+    "wedding_ring_lot31"
+   ]
+  },
+  {
+   "name": "exhibition_side:itemless",
+   "flags": {
+    "ch6_exit_route": "exhibition_side"
+   },
+   "inv": []
+  },
+  {
+   "name": "exhibition_side:full-kit",
+   "flags": {
+    "ch6_exit_route": "exhibition_side"
+   },
+   "inv": [
+    "acting_director_badge",
+    "botanical_antidote_customs",
+    "botanical_antidote_maintenance",
+    "botanical_antidote_public",
+    "broken_property_bits",
+    "certified_seed_canister",
+    "ch5_foam_release_cartridge",
+    "ch6_complimentary_dinner_voucher",
+    "ch6_concentrated_emergency_dinner",
+    "ch6_detachable_selector_handle",
+    "ch6_educational_wooden_ball",
+    "desk_plant",
+    "effects_box_empty",
+    "effects_box_full",
+    "expo_examiner_badge",
+    "family_portrait_photo",
+    "lot_53_dispute_ticket",
+    "park_boathook",
+    "park_maintenance_cloth",
+    "park_teaspoon",
+    "pavilion_temporary_staff_pass",
+    "property_claim_ticket",
+    "red_stapler",
+    "rubber_band_ball",
+    "termination_notice",
+    "timing_clicker",
+    "wc_key",
+    "wedding_ring_lot31"
+   ]
+  },
+  {
+   "name": "staff_passage:itemless",
+   "flags": {
+    "ch6_exit_route": "staff_passage"
+   },
+   "inv": []
+  },
+  {
+   "name": "staff_passage:full-kit",
+   "flags": {
+    "ch6_exit_route": "staff_passage"
+   },
+   "inv": [
+    "acting_director_badge",
+    "botanical_antidote_customs",
+    "botanical_antidote_maintenance",
+    "botanical_antidote_public",
+    "broken_property_bits",
+    "certified_seed_canister",
+    "ch5_foam_release_cartridge",
+    "ch6_complimentary_dinner_voucher",
+    "ch6_concentrated_emergency_dinner",
+    "ch6_detachable_selector_handle",
+    "ch6_educational_wooden_ball",
+    "desk_plant",
+    "effects_box_empty",
+    "effects_box_full",
+    "expo_examiner_badge",
+    "family_portrait_photo",
+    "lot_53_dispute_ticket",
+    "park_boathook",
+    "park_maintenance_cloth",
+    "park_teaspoon",
+    "pavilion_temporary_staff_pass",
+    "property_claim_ticket",
+    "red_stapler",
+    "rubber_band_ball",
+    "termination_notice",
+    "timing_clicker",
+    "wc_key",
+    "wedding_ring_lot31"
+   ]
+  },
+  {
+   "name": "dispatch_road:itemless",
+   "flags": {
+    "ch6_exit_route": "dispatch_road"
+   },
+   "inv": []
+  },
+  {
+   "name": "dispatch_road:full-kit",
+   "flags": {
+    "ch6_exit_route": "dispatch_road"
+   },
+   "inv": [
+    "acting_director_badge",
+    "botanical_antidote_customs",
+    "botanical_antidote_maintenance",
+    "botanical_antidote_public",
+    "broken_property_bits",
+    "certified_seed_canister",
+    "ch5_foam_release_cartridge",
+    "ch6_complimentary_dinner_voucher",
+    "ch6_concentrated_emergency_dinner",
+    "ch6_detachable_selector_handle",
+    "ch6_educational_wooden_ball",
+    "desk_plant",
+    "effects_box_empty",
+    "effects_box_full",
+    "expo_examiner_badge",
+    "family_portrait_photo",
+    "lot_53_dispute_ticket",
+    "park_boathook",
+    "park_maintenance_cloth",
+    "park_teaspoon",
+    "pavilion_temporary_staff_pass",
+    "property_claim_ticket",
+    "red_stapler",
+    "rubber_band_ball",
+    "termination_notice",
+    "timing_clicker",
+    "wc_key",
+    "wedding_ring_lot31"
+   ]
+  },
+  {
+   "name": "public_walkway:partial-kit",
+   "flags": {
+    "ch6_exit_route": "public_walkway"
+   },
+   "inv": [
+    "acting_director_badge",
+    "botanical_antidote_customs",
+    "botanical_antidote_maintenance",
+    "botanical_antidote_public",
+    "broken_property_bits",
+    "certified_seed_canister",
+    "ch5_foam_release_cartridge",
+    "ch6_complimentary_dinner_voucher",
+    "ch6_concentrated_emergency_dinner",
+    "ch6_detachable_selector_handle"
+   ]
+  }
+ ],
+ "partialKit": [
+  "acting_director_badge",
+  "botanical_antidote_customs",
+  "botanical_antidote_maintenance",
+  "botanical_antidote_public",
+  "broken_property_bits",
+  "certified_seed_canister",
+  "ch5_foam_release_cartridge",
+  "ch6_complimentary_dinner_voucher",
+  "ch6_concentrated_emergency_dinner",
+  "ch6_detachable_selector_handle"
+ ]
+}

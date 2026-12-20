@@ -18,7 +18,11 @@
     '>': '-', // the arrow in LENS OBSTRUCTED -> CLEANING SUSPENDED. (ch5_rest_lens, ch5_rest_rear_hatch)
     '/': '-', // PERIMETER MOTOR — RUN / STOP. (fence_drainage, fence_building_service_room)
     // Chapter 6 (docs/114; owner ruling 2026-12-09): the facilities sign BREAKFAST · LUNCHEON · DINNER (ch6_arrival).
-    '·': '-'
+    '·': '-',
+    // Chapter 7 (docs/116; owner ruling 1 of 2026-12-19): the taxi fare sign (25¢ / 10¢, ch7_taxi_fare_sign) and the
+    // spoken card *SIGH* (ch7_car_manual_empty).
+    '¢': 'c',
+    '*': '-'
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = FALLBACK;
   else root.CYOA_GLYPH_FALLBACK = FALLBACK;

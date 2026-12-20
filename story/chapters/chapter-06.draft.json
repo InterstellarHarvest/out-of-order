@@ -8101,10 +8101,10 @@
       ],
       "choices": [
         {
-          "id": "restart_after_public_walkway",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "continue_to_chapter_07_ch6_exit_public_walkway",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "chapter": "chapter-07"
         }
       ],
       "end": true,
@@ -8144,10 +8144,10 @@
       ],
       "choices": [
         {
-          "id": "restart_after_exhibition_side",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "continue_to_chapter_07_ch6_exit_exhibition_side",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "chapter": "chapter-07"
         }
       ],
       "end": true,
@@ -8177,10 +8177,10 @@
       ],
       "choices": [
         {
-          "id": "restart_after_staff_passage",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "continue_to_chapter_07_ch6_exit_staff_passage",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "chapter": "chapter-07"
         }
       ],
       "end": true,
@@ -8212,10 +8212,10 @@
       ],
       "choices": [
         {
-          "id": "restart_after_dispatch_road",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "continue_to_chapter_07_ch6_exit_dispatch_road",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "chapter": "chapter-07"
         }
       ],
       "end": true,
