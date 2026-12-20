@@ -8,7 +8,7 @@
 //               strip to every held item; each of the four shows its approved slot art (no runtime stand)
 //   inspect     each of the four opens in the inspector with its name, description and approved 565x451 inspect art
 //               (no DEV PLACEHOLDER); READ marks the two printed items; the two plain objects offer no READ
-//   departures  the departure offers BEGIN AGAIN only, with the four still held
+//   departures  the departure offers one CONTINUE into Chapter 7 (docs/116), with the four still held
 //   console     no page or console errors
 //   NODE_PATH=<playwright install> node game/qa/run_ch06_inventory_qa.js
 // Writes game/qa/ch06_inventory_qa_results.json and game/qa/ch06_inventory_screenshots/ (not committed).
@@ -119,7 +119,7 @@ const server = http.createServer((req, res) => {
       const node = await page.evaluate(() => window.CYOA_GAME.state.node);
       const cards = await page.evaluate(() => window.CYOA_GAME.ui.cards.map((c) => ({ kind: c.kind, text: c.text })));
       let st = await strip();
-      check(B, 'departures', id + ': ' + node + ' is a surviving departure offering BEGIN AGAIN only, holding all four', /^ch6_exit_/.test(node) && N[node].end && cards.length === 1 && /BEGIN AGAIN/.test(cards[0].text)
+      check(B, 'departures', id + ': ' + node + ' is a surviving departure offering one CONTINUE into Chapter 7 (docs/116), holding all four', /^ch6_exit_/.test(node) && N[node].end && cards.length === 1 && cards[0].kind === 'continue' && /CONTINUE/.test(cards[0].text)
         && Object.keys(ITEMS).every((i) => st.inv.includes(i)), { node, cards, inv: st.inv });
       check(B, 'strip', id + ': at most six slots visible, six when six or more are held (' + st.inv.length + ' held)', st.shown.length === Math.min(6, st.inv.length), st.shown.length);
       const seen = new Set(st.shown.map((x) => x.item));

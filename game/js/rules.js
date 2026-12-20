@@ -3034,7 +3034,8 @@
       (story.files || []).forEach(function (f, i) { if (holds(f.if, s)) seen['files[' + i + ']'] = true; });
       Object.keys(artStates).forEach(function (sk) { artStates[sk].forEach(function (st) { if (st.at.indexOf(where) !== -1 && (!st.if || holds(st.if, s))) seen['art state ' + sk + '#' + st.id] = true; }); });
       openChoices(story, s).forEach(function (c) { used.choices[where + ':' + c.id] = true; });
-      if (n.end) return;
+      // An ending reached only here (a recorded route) still counts as reached in the stats.
+      if (n.end) { endAt[where] = endAt[where] || []; return; }
       s.inventory.forEach(function (id) { ['show', 'use'].forEach(function (verb) { if (openEntry(story, s, id, verb)) used.entries[where + ':' + verb + ':' + id] = true; }); });
       s.inventory.forEach(function (id) { seen['item ' + id + ' description[' + variantIndex2(items[id].description, s) + ']'] = true; });
     }

@@ -22,18 +22,18 @@
       },
       {
         "path": "art/transportation.conditional-art.json",
-        "sha256": "94bf426d67286b69eebb80615ce603e7f9a3bd36a340d6f8183d6f0fb78c2828",
-        "gitBlob": "0219df1464f4c31d0b56cedfcf15d10d9a09fff9"
+        "sha256": "06adf99eea815ec5c839974f7537b7f17354a2bade39c9abb7ca61b5ded4e183",
+        "gitBlob": "44ddcbe1585072bcf1251b5b6133f28fd8966e3c"
       },
       {
         "path": "art/transportation.provenance.json",
-        "sha256": "68da929d29f1eb2b69d59794eff0292ac178846040cd91edb223b2d05dbe4f44",
-        "gitBlob": "34aa763323079b53968c248efc2318fcf9e19db5"
+        "sha256": "7ae030b704f3bdb6e5956db6c21119516fa7b59e9036390f5f1cec887b9311d7",
+        "gitBlob": "f8aea1017dfa02686ffb7ac641ad9767ffe73335"
       },
       {
         "path": "story/artwork.draft.json",
-        "sha256": "6c68456a8b51c72cc38114ff71c98228065ee2ba0a48859a119614b2fa653655",
-        "gitBlob": "5bb2bbde0fe4c45899895f49c9d3846f0e6d344c"
+        "sha256": "3e661f4930ee9ee46c091b0848a2ad8bb82d236ee4f17c99d7aaf4ef5ef6cc78",
+        "gitBlob": "9a983be23e6fc80aab39ea7ad3d58fa7aeb99f79"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
@@ -3164,7 +3164,7 @@
         "kind": "scene-replace",
         "id": "transportation/pneumatic_receiving#residential",
         "path": "art/scenes/transportation/residential_collection_point.png",
-        "status": "approved",
+        "status": "reused",
         "sha256": "6906f4cf507473c71758ebab0aa8cf3bc47741b6822cfb32a36df18239c03f33",
         "binding": "art/transportation.provenance.json"
       },
@@ -3228,7 +3228,7 @@
         "kind": "scene-replace",
         "id": "transportation/sidewalks#economy",
         "path": "art/scenes/transportation/states/promenade_economy.png",
-        "status": "approved",
+        "status": "reused",
         "sha256": "841444aa3dffff7da841e8d5765d3d860bc90c7e4baa2b2b7398bb263c52fca7",
         "binding": "art/transportation.provenance.json"
       },
@@ -4545,7 +4545,7 @@
         "kind": "scene",
         "id": "transportation/information_desk",
         "path": "art/scenes/transportation/concourse.png",
-        "status": "approved",
+        "status": "reused",
         "sha256": "9aa56823095d5df4cb3bc79d30e9b9f69cbc62794e9ab4d0cc73e501dc15d50b",
         "binding": "art/transportation.provenance.json"
       },
@@ -4737,7 +4737,7 @@
         "kind": "scene",
         "id": "transportation/pneumatic_receiving",
         "path": "art/scenes/transportation/states/transportation_exchange_pneumatic_receiving.png",
-        "status": "approved",
+        "status": "reused",
         "sha256": "58cef4f27fc6d9e2f9705aa1391b8863a03881fa0ded7cd364c4b83bd9242bb0",
         "binding": "art/transportation.provenance.json"
       },
@@ -4793,7 +4793,7 @@
         "kind": "scene",
         "id": "transportation/sidewalks",
         "path": "art/scenes/transportation/promenade.png",
-        "status": "approved",
+        "status": "reused",
         "sha256": "72f5503550ad0cb724daf43d404e749be5d3e356f1de40cb395b3d9c64b05718",
         "binding": "art/transportation.provenance.json"
       },
@@ -4882,7 +4882,7 @@
       "reachableStates": 173898,
       "endings": 56,
       "endingStates": 346,
-      "endingsReached": 55,
+      "endingsReached": 56,
       "checks": 133,
       "runsAlwaysShown": [
         "text of chapter-04:hotel_seashell_instructions run 2",

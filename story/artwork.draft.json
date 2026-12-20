@@ -3760,7 +3760,7 @@
     "transportation/information_desk": {
       "title": "INFORMATION DESK (REUSES THE CONCOURSE)",
       "kind": "scene",
-      "status": "approved",
+      "status": "reused",
       "dimensions": "314x206",
       "assetPath": null,
       "suggestedFilename": "art/scenes/transportation/concourse.png",
@@ -3925,7 +3925,7 @@
     "transportation/sidewalks": {
       "title": "MOVING SIDEWALKS (REUSES THE PROMENADE)",
       "kind": "scene",
-      "status": "approved",
+      "status": "reused",
       "dimensions": "314x206",
       "assetPath": null,
       "suggestedFilename": "art/scenes/transportation/promenade.png",
@@ -3936,7 +3936,7 @@
           "id": "economy",
           "title": "EXECUTIVE LANE IN ECONOMY MODE",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "reused",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -5484,7 +5484,7 @@
     "transportation/pneumatic_receiving": {
       "title": "ASSIGNED RECEIVING TERMINAL (REUSE)",
       "kind": "scene",
-      "status": "approved",
+      "status": "reused",
       "dimensions": "314x206",
       "assetPath": null,
       "suggestedFilename": "art/scenes/transportation/states/transportation_exchange_pneumatic_receiving.png",
@@ -5495,7 +5495,7 @@
           "id": "residential",
           "title": "RESIDENTIAL COLLECTION POINT",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "reused",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {

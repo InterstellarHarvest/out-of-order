@@ -2362,7 +2362,7 @@
     },
     {
       "kind": "scene",
-      "key": "scenes:transportation/pneumatic_receiving",
+      "key": "scenes:transportation/transportation_exchange#states:pneumatic_receiving",
       "path": "art/scenes/transportation/states/transportation_exchange_pneumatic_receiving.png",
       "sha256": "58cef4f27fc6d9e2f9705aa1391b8863a03881fa0ded7cd364c4b83bd9242bb0",
       "gitBlob": "6977a298ebb99017468638e7876fce6f7d20d90d",
@@ -2383,12 +2383,12 @@
         "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_receiving.png"
       },
       "alsoKeys": [
-        "scenes:transportation/transportation_exchange#states:pneumatic_receiving"
+        "scenes:transportation/pneumatic_receiving"
       ]
     },
     {
       "kind": "scene-replace",
-      "key": "scenes:transportation/pneumatic_receiving#states:residential",
+      "key": "scenes:transportation/residential_collection_point",
       "path": "art/scenes/transportation/residential_collection_point.png",
       "sha256": "6906f4cf507473c71758ebab0aa8cf3bc47741b6822cfb32a36df18239c03f33",
       "gitBlob": "d1fd5a3df6b4a1861f85b08a20b0cd520fad8eac",
@@ -2409,7 +2409,7 @@
         "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_receiving/states/residential.png"
       },
       "alsoKeys": [
-        "scenes:transportation/residential_collection_point"
+        "scenes:transportation/pneumatic_receiving#states:residential"
       ]
     },
     {

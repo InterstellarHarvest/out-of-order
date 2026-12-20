@@ -461,10 +461,40 @@ async function suite(name, base) {
     await settle(page, false);
     s = await info(page);
     check(b, '... its CONTINUE enters Chapter 6 at ch6_arrival with the inventory carried', s.node === 'chapter-06:ch6_arrival' && s.inv.join() === inv5, s);
+    // docs/116: a Chapter 6 surviving departure hands off into Chapter 7 (it offered BEGIN AGAIN only until Chapter 7 existed);
+    // BEGIN AGAIN is checked on Chapter 7's surviving final exit, reached by a dice-free path from the real arrival state,
+    // found with the real rules (as the Chapter 4 path above).
     await startAt('ch6-exit-public-walkway');
     s = await info(page);
-    check(b, 'a Chapter 6 surviving departure offers BEGIN AGAIN only (no Chapter 7), no death popup', s.node === 'chapter-06:ch6_exit_public_walkway' && s.cards.length === 1 && s.cards[0].kind === 'system'
-      && !(await page.evaluate(() => document.body.dataset.endPresentation)), s);
+    check(b, 'a Chapter 6 surviving departure offers exactly one CONTINUE into Chapter 7, no death popup', s.node === 'chapter-06:ch6_exit_public_walkway' && s.cards.length === 1 && s.cards[0].kind === 'continue'
+      && s.cards[0].id === 'continue_to_chapter_07_ch6_exit_public_walkway' && !(await page.evaluate(() => document.body.dataset.endPresentation)), s);
+    const inv6 = s.inv.join();
+    await take(page, s.cards[0].id);
+    await page.waitForFunction(() => !document.getElementById('printTransition'), null, { timeout: 60000 });
+    await settle(page, false);
+    s = await info(page);
+    check(b, '... its CONTINUE enters Chapter 7 at ch7_arrival with the inventory carried', s.node === 'chapter-07:ch7_arrival' && s.inv.join() === inv6, s);
+    const RulesN = require('../js/rules.js'), storyN = require('../content/story.generated.js').story;
+    const start7 = await page.evaluate(() => JSON.parse(JSON.stringify(window.CYOA_GAME.state)));
+    const q = [{ st: start7, path: [] }], seen = new Set();
+    let path7 = null;
+    while (q.length && !path7) {
+      const { st, path: p } = q.shift();
+      const n = storyN.chapters[st.chapter].nodes[st.node];
+      for (const c of RulesN.view(storyN, st).cards) {
+        const e = n.choices.find((x) => x.id === c.id);
+        if (!e || e.check || e.restart || c.locked) continue;
+        const t = RulesN.step(storyN, st, { choice: c.id }).state;
+        if (t.node === 'ch7_final_exit') { path7 = p.concat([c.id]); break; }
+        if (storyN.chapters[t.chapter].nodes[t.node].end) continue;
+        const k = t.node + '|' + t.inventory.join() + '|' + JSON.stringify(t.flags);
+        if (!seen.has(k) && p.length < 30) { seen.add(k); t.transcript = []; q.push({ st: t, path: p.concat([c.id]) }); }
+      }
+    }
+    for (const c of path7 || []) { await take(page, c); await settle(page, true); }
+    s = await info(page);
+    check(b, 'Chapter 7\'s surviving final exit offers BEGIN AGAIN only, no death popup', !!path7 && s.node === 'chapter-07:ch7_final_exit' && s.cards.length === 1 && s.cards[0].kind === 'system'
+      && !(await page.evaluate(() => document.body.dataset.endPresentation)), { path7, s });
     await take(page, s.cards[0].id);
   }
   s = await info(page);

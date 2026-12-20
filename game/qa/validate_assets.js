@@ -131,8 +131,9 @@ function audit(story) {
   };
   // A second exception (public docs/137 C3, game issue #27): an approved scene reused under other scene keys. Every key
   // is a scene key, and all but exactly one (the source) are records the build reports as `reused`.
-  const REUSED = new Set((story === STORIES.imported ? require('../content/story.generated.js').build.art : []).filter((a) => a.kind === 'scene' && a.status === 'reused').map((a) => 'scene:' + a.id));
-  const reusedScene = (ks) => ks.every((k) => /^scene:[a-z0-9_]+\/[a-z0-9_]+$/.test(k)) && ks.filter((k) => !REUSED.has(k)).length === 1;
+  // Chapter 7 (game docs/116) adds reuses between a scene and a scene state (`scene:<S>#<state>`), recorded the same way.
+  const REUSED = new Set((story === STORIES.imported ? require('../content/story.generated.js').build.art : []).filter((a) => (a.kind === 'scene' || a.kind === 'scene-replace') && a.status === 'reused').map((a) => 'scene:' + a.id));
+  const reusedScene = (ks) => ks.every((k) => /^scene:[a-z0-9_]+\/[a-z0-9_]+(#[a-z0-9_]+)?$/.test(k)) && ks.filter((k) => !REUSED.has(k)).length === 1;
   // A third exception (game issue #32, docs/108 section 4): the game-owned conditional-art dispatch RE-TIMES one canonical
   // scene state at a text beat (the storyboard selection is per node). Exactly two keys, `scene:<S>#<state>` and
   // `cond:scene:<S>#<ref>`, of the same scene, and that conditional-art reference names exactly this record as its source.
@@ -140,9 +141,22 @@ function audit(story) {
     if (ks.length !== 2) return false;
     const st = ks.map((k) => /^scene:([a-z0-9_]+\/[a-z0-9_]+)#([a-z0-9_]+)$/.exec(k)).filter(Boolean);
     const cd = ks.map((k) => /^cond:scene:([a-z0-9_]+\/[a-z0-9_]+)#([a-z0-9_]+)$/.exec(k)).filter(Boolean);
-    return st.length === 1 && cd.length === 1 && st[0][1] === cd[0][1] && COND_SOURCE[cd[0][2]] === 'scenes:' + st[0][1] + '#states:' + st[0][2];
+    if (st.length === 1 && cd.length === 1 && st[0][1] === cd[0][1] && COND_SOURCE[cd[0][2]] === 'scenes:' + st[0][1] + '#states:' + st[0][2]) return true;
+    // Chapter 7 (game docs/116): the same for a scene's BASE image, `scene:<S>` and `cond:scene:<S>#<ref>` whose
+    // reference names `scenes:<S>` itself as its source (it restores the base over a layered state at a beat).
+    const sc = ks.map((k) => /^scene:([a-z0-9_]+\/[a-z0-9_]+)$/.exec(k)).filter(Boolean);
+    return sc.length === 1 && cd.length === 1 && sc[0][1] === cd[0][1] && COND_SOURCE[cd[0][2]] === 'scenes:' + sc[0][1];
   };
-  Object.keys(byPath).forEach((p) => { if (byPath[p].length > 1 && !sharedSceneBackground(byPath[p]) && !reusedScene(byPath[p]) && !retimedState(byPath[p])) out.A1.push('one file registered under ' + byPath[p].length + ' keys: ' + byPath[p].join(', ') + ' (' + p + ')'); });
+  // A fourth exception (Chapter 7, game docs/116): one approved conditional reference drawn on several scenes, as the
+  // reference itself and per-scene aliases `<ref>_on_<scene leaf>` (a reference binds to one surface base). Every key is a
+  // conditional scene key, exactly one is the unaliased reference, and each alias names that reference and its own scene.
+  const aliasedReference = (ks) => {
+    const m = ks.map((k) => /^cond:scene:[a-z0-9_]+\/([a-z0-9_]+)#([a-z0-9_]+)$/.exec(k));
+    if (!m.every(Boolean)) return false;
+    const plain = m.filter((x) => !/_on_/.test(x[2]));
+    return plain.length === 1 && m.every((x) => x === plain[0] || x[2] === plain[0][2] + '_on_' + x[1]);
+  };
+  Object.keys(byPath).forEach((p) => { if (byPath[p].length > 1 && !sharedSceneBackground(byPath[p]) && !reusedScene(byPath[p]) && !retimedState(byPath[p]) && !aliasedReference(byPath[p])) out.A1.push('one file registered under ' + byPath[p].length + ' keys: ' + byPath[p].join(', ') + ' (' + p + ')'); });
   // EF-A2: the file exists and its PNG size is its class's.
   keys.forEach((k) => {
     const e = reg[k];

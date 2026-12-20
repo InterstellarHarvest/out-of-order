@@ -13,7 +13,7 @@
 //   coverage    every one of the 76 records' story images and the 7 bound Focus alternates was shown and compared
 //   gestures    the seven silent SHOW / USE gestures: no echo, the destination narrates them
 //   fatal       each of the seven deaths: its popup with its approved art at exact 2x (628x412), RETRY, CHECKPOINT, EXIT
-//   departures  the four surviving departures end with BEGIN AGAIN only (no Chapter 7)
+//   departures  the four surviving departures end with one CONTINUE into Chapter 7 (docs/116)
 //   glyph       the facilities sign BREAKFAST · LUNCHEON · DINNER is presented (dash fallback) with no error
 //   console     no page or console errors
 //   NODE_PATH=<playwright install> node game/qa/run_ch06_qa.js
@@ -233,7 +233,8 @@ const server = http.createServer((req, res) => {
       if (/^ch6-exit-/.test(id)) {
         const cards = await page.evaluate(() => window.CYOA_GAME.ui.cards.map((c) => ({ id: c.id, kind: c.kind, text: c.text })));
         const node = await page.evaluate(() => window.CYOA_GAME.state.node);
-        check(B, 'departures', id + ': ' + node + ' is a surviving ending offering only BEGIN AGAIN (no Chapter 7)', N[node] && N[node].end && cards.length === 1 && cards[0].kind === 'system' && /BEGIN AGAIN/.test(cards[0].text), { node, cards });
+        // docs/116: the departures hand off into Chapter 7 (BEGIN AGAIN only until Chapter 7 existed).
+        check(B, 'departures', id + ': ' + node + ' is a surviving ending offering exactly one CONTINUE into Chapter 7', N[node] && N[node].end && cards.length === 1 && cards[0].kind === 'continue' && cards[0].id === 'continue_to_chapter_07_' + node && /CONTINUE/.test(cards[0].text), { node, cards });
       }
       await page.screenshot({ path: path.join(OUT, B + '-' + id + '.png') });
     }

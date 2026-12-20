@@ -408,21 +408,30 @@
       "surface": "scene",
       "base": "transportation/car_suspension",
       "path": "art/scenes/transportation/car_suspension.png",
-      "sha256": "8e319bbedd3d6990989db7b7300819964dd73a089fdddf37e94e9f48859424ab"
+      "sha256": "8e319bbedd3d6990989db7b7300819964dd73a089fdddf37e94e9f48859424ab",
+      "source": {
+        "record": "scenes:transportation/car_suspension"
+      }
     },
     {
       "id": "rec_car_suspension__right_raised",
       "surface": "scene",
       "base": "transportation/car_suspension",
       "path": "art/scenes/transportation/states/car_suspension_right_raised.png",
-      "sha256": "2eabff463b3ab67ceeaf2c28777dc64bccc53e64d60872b7353705fae7866e65"
+      "sha256": "2eabff463b3ab67ceeaf2c28777dc64bccc53e64d60872b7353705fae7866e65",
+      "source": {
+        "record": "scenes:transportation/car_suspension#states:right_raised"
+      }
     },
     {
       "id": "rec_car_suspension__left_raised",
       "surface": "scene",
       "base": "transportation/car_suspension",
       "path": "art/scenes/transportation/states/car_suspension_left_raised.png",
-      "sha256": "cc4f27fa3ff6c914ed4e44f7b7cc6f475564e35e5c212c5875d75f8fb06245e1"
+      "sha256": "cc4f27fa3ff6c914ed4e44f7b7cc6f475564e35e5c212c5875d75f8fb06245e1",
+      "source": {
+        "record": "scenes:transportation/car_suspension#states:left_raised"
+      }
     },
     {
       "id": "cabin_cup_on_car_suspension",
@@ -457,42 +466,60 @@
       "surface": "scene",
       "base": "transportation/taxi_interior",
       "path": "art/scenes/transportation/taxi_interior.png",
-      "sha256": "e6e9ed1ffa5b22ae2030e9e23d7471d06e2ffe75fb96a831153917b155a24c88"
+      "sha256": "e6e9ed1ffa5b22ae2030e9e23d7471d06e2ffe75fb96a831153917b155a24c88",
+      "source": {
+        "record": "scenes:transportation/taxi_interior"
+      }
     },
     {
       "id": "rec_monorail_interior__clean_residential",
       "surface": "scene",
       "base": "transportation/monorail_interior",
       "path": "art/scenes/transportation/states/monorail_interior_clean_residential.png",
-      "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34"
+      "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34",
+      "source": {
+        "record": "scenes:transportation/monorail_interior#states:clean_residential"
+      }
     },
     {
       "id": "rec_monorail_interior__clean_exchange",
       "surface": "scene",
       "base": "transportation/monorail_interior",
       "path": "art/scenes/transportation/states/monorail_interior_clean_exchange.png",
-      "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647"
+      "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647",
+      "source": {
+        "record": "scenes:transportation/monorail_interior#states:clean_exchange"
+      }
     },
     {
       "id": "rec_monorail_interior__clean_riverside",
       "surface": "scene",
       "base": "transportation/monorail_interior",
       "path": "art/scenes/transportation/states/monorail_interior_clean_riverside.png",
-      "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957"
+      "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957",
+      "source": {
+        "record": "scenes:transportation/monorail_interior#states:clean_riverside"
+      }
     },
     {
       "id": "rec_pneumatic_interior",
       "surface": "scene",
       "base": "transportation/pneumatic_interior",
       "path": "art/scenes/transportation/pneumatic_interior.png",
-      "sha256": "842835f406b06c89331cb0c27b2133fc72a785d2024a90705ae983b429a8d4fc"
+      "sha256": "842835f406b06c89331cb0c27b2133fc72a785d2024a90705ae983b429a8d4fc",
+      "source": {
+        "record": "scenes:transportation/pneumatic_interior"
+      }
     },
     {
       "id": "rec_pneumatic_interior__travelling",
       "surface": "scene",
       "base": "transportation/pneumatic_interior",
       "path": "art/scenes/transportation/states/pneumatic_interior_travelling.png",
-      "sha256": "41c45d18da740797bfe89bdf3f0ac8cfc22a7d142f628007c3258b9a2b6dc19e"
+      "sha256": "41c45d18da740797bfe89bdf3f0ac8cfc22a7d142f628007c3258b9a2b6dc19e",
+      "source": {
+        "record": "scenes:transportation/pneumatic_interior#states:travelling"
+      }
     }
   ],
   "states": {

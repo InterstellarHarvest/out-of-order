@@ -94,8 +94,9 @@ const SAVES = JSON.parse(rawSaves.toString('utf8'));
     check(g, id + ': shows its owner-approved slot and inspect art (installed files; bytes proved by validate_ch06 inventory-art)', it && it.slotArt === 'art/items/catering/' + id + '_slot.png' && it.inspectArt === 'art/items/catering/' + id + '_inspect.png'
       && fs.existsSync(path.join(ROOT, it.slotArt)) && fs.existsSync(path.join(ROOT, it.inspectArt)));
   }
-  check(g, 'no item lacks art and the build is the production profile (no DEV PLACEHOLDER)', story.profile === 'production'
-    && Object.values(story.items).every((v) => v.slotArt && v.inspectArt), story.profile);
+  // Owner ruling 3 of 2026-12-19 (docs/116): an item nothing ever gives is built artless and `unobtainable`.
+  check(g, 'no obtainable item lacks art and the build is the production profile (no DEV PLACEHOLDER)', story.profile === 'production'
+    && Object.values(story.items).every((v) => v.unobtainable || (v.slotArt && v.inspectArt)), story.profile);
 }
 
 // ---- entries: the five arrivals, itemless ---------------------------------------------------------------------------
@@ -241,9 +242,15 @@ for (const id of Object.keys(SAVES).filter((k) => /^ch5-end-/.test(k))) {
   }
   for (const id of ITEMS) {
     const P = PICK[id];
+    // Chapter 7 (docs/116) may take a Chapter 6 item (it is shipped) and give it back; that give-back is gated `lacks`, so
+    // it can never duplicate. Chapter 6's own rule is unchanged.
+    const inCh6 = ([w]) => w.startsWith(CH + ':');
     const givers = every.filter(([, fx]) => fxList(fx).some((x) => (x.give || []).includes(id))).map(([w]) => w);
-    check(g, id + ': given only on entry to ' + P.node + ', which sets ' + P.flag + ' in the same effect', same(givers, [CH + ':' + P.node]) && N[P.node].effects.set[P.flag] === true, givers);
-    check(g, id + ': no effect takes it; ' + P.flag + ' is never cleared', !every.some(([, fx]) => fxList(fx).some((x) => (x.take || []).includes(id) || (x.set && P.flag in x.set && x.set[P.flag] !== true))));
+    check(g, id + ': given in Chapter 6 only on entry to ' + P.node + ', which sets ' + P.flag + ' in the same effect', same(givers.filter((w) => w.startsWith(CH + ':')), [CH + ':' + P.node]) && N[P.node].effects.set[P.flag] === true, givers);
+    const later = givers.filter((w) => !w.startsWith(CH + ':'));
+    const cardOf = (w) => { const [cid, rest] = w.split(':'); const [nid, ...cw] = rest.split('/'); const n = story.chapters[cid].nodes[nid]; const c = cw.length ? (n.choices || []).find((x) => 'card ' + x.id === cw[0].replace(/:(pass|fail)$/, '')) : null; return c; };
+    check(g, id + ': any later chapter gives it back only on a card gated lacks ' + id, later.every((w) => w.startsWith('chapter-07:') && cardOf(w) && cardOf(w).if && cardOf(w).if.lacks === id), later);
+    check(g, id + ': no Chapter 6 effect takes it; ' + P.flag + ' is never cleared', !every.filter(inCh6).some(([, fx]) => fxList(fx).some((x) => (x.take || []).includes(id))) && !every.some(([, fx]) => fxList(fx).some((x) => x.set && P.flag in x.set && x.set[P.flag] !== true)));
     const into = edges.filter(([, to]) => to === P.node);
     check(g, id + ': every way into ' + P.node + ' (' + into.length + ') is gated notFlag ' + P.flag + ' alone, with no possession gate', into.length > 0 && into.every(([, , q]) => q && q.notFlag === P.flag && !('lacks' in q) && !('has' in q)), into.map(([w, , q]) => [w, q]));
   }

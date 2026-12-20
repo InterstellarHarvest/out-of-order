@@ -78,7 +78,10 @@ jobs:
     # docs/115: the Chapter 6 inventory enhancement's pickups are gated by their acquisition flags only (owner option B), so
     # the items stay out of the witness key and the time is docs/114's again (story import 33.3 min locally); the limit
     # stays 75 minutes. No check is skipped or weakened.
-    timeout-minutes: 75
+    # docs/116: Chapter 7's flags ride in every walked state, so each of the ~54 builds and every rules step costs more: the
+    # story import takes ~71 min locally (was ~33), the whole job ~80 min, likely slower on a hosted runner. The limit moves
+    # 75 -> 120 minutes. No check is skipped or weakened.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:

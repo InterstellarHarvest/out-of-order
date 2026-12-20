@@ -437,6 +437,8 @@ function artKeysByPath(art) {
   const boundPaths = new Set(pendingBindings().map((b) => b.path));
   for (const [id, r] of Object.entries(art.scenes || {})) {
     if (r && r.status === 'reused' && r.assetPath === null && boundPaths.has(r.suggestedFilename)) add('scenes:' + id, r.suggestedFilename);
+    // Chapter 7 (game docs/116): a reused scene STATE, the same way.
+    for (const st of (r && r.states) || []) if (st.status === 'reused' && st.assetPath === null && boundPaths.has(st.suggestedFilename)) add('scenes:' + id + '#states:' + st.id, st.suggestedFilename);
   }
   return m;
 }
