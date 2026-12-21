@@ -133,6 +133,9 @@ module.exports = function ch07Starts({ story, Rules, prior, log }) {
   //   hit(before, input, after), keep?: flags a targeted search keeps, items?: items it needs }
   const T = [];
   const sceneOf = (id) => N[id].scene || story.chapters[CH].scene;
+  // A fatal node's death popup covers the stage: a scene, state or artwork moment never stands there (the deaths have their
+  // own starts). The surviving exit has no popup.
+  const FATALS = new Set(Object.keys(N).filter((id) => N[id].end && N[id].choices.every((c) => c.restart) && id !== 'ch7_final_exit'));
   const condFlags = (c) => { const a = new Set(); scan(c || {}, a); return [...a]; };
   const firstFocus = {}, firstSpeaker = {};
   for (const [id, n] of Object.entries(N)) {
@@ -148,7 +151,7 @@ module.exports = function ch07Starts({ story, Rules, prior, log }) {
   // entrance; run_ch07_qa.js asserts that instead of showing it).
   for (const scene of Object.keys(story.assets.scenes).filter((k) => /^transportation\//.test(k))) {
     const always = ((story.assets.sceneStates || {})[scene] || []).filter((st) => !st.if && st.layer === 'replace').flatMap((st) => st.at.map((a) => a.split(':')[1]));
-    const free = Object.keys(N).filter((id) => N[id].mode === 'narrative' && sceneOf(id) === scene && !always.includes(id));
+    const free = Object.keys(N).filter((id) => N[id].mode === 'narrative' && sceneOf(id) === scene && !always.includes(id) && !FATALS.has(id));
     if (!free.length) continue;
     T.push({ id: 'ch7-scene-' + scene.split('/')[1].replace(/_/g, '-'), group: 'Chapter 7 transportation systems and scenes (real playthroughs)', label: 'CH7 SCENE ' + big(scene.split('/')[1]),
       note: 'the ' + scene + ' frame', after: free, hit: (b, i, t) => t.chapter === CH && free.includes(t.node) && !Rules.view(story, t).sceneArt.replace });
@@ -156,7 +159,7 @@ module.exports = function ch07Starts({ story, Rules, prior, log }) {
   for (const [scene, list] of Object.entries(story.assets.sceneStates || {})) {
     if (!/^transportation\//.test(scene)) continue;
     for (const st of list) {
-      const nodes = st.at.filter((a) => a.indexOf(CH + ':') === 0).map((a) => a.split(':')[1]).filter((n) => N[n].mode === 'narrative');
+      const nodes = st.at.filter((a) => a.indexOf(CH + ':') === 0).map((a) => a.split(':')[1]).filter((n) => N[n].mode === 'narrative' && !FATALS.has(n));
       T.push({ id: 'ch7-state-' + scene.split('/')[1].replace(/_/g, '-') + '-' + st.id.replace(/_/g, '-'), group: 'Chapter 7 scene states (real playthroughs)', label: 'CH7 STATE ' + big(scene.split('/')[1]) + ' ' + big(st.id),
         note: 'scene state ' + scene + '#' + st.id + (st.if ? ' (' + JSON.stringify(st.if) + ')' : ''), after: nodes, keep: condFlags(st.if), cond: st.if,
         hit: (b, i, t) => t.chapter === CH && nodes.includes(t.node) && (!st.if || Rules.holds(st.if, t)) && Rules.view(story, t).sceneArt[st.layer === 'replace' ? 'replace' : 'overlay'] === st.id });
@@ -170,11 +173,11 @@ module.exports = function ch07Starts({ story, Rules, prior, log }) {
     for (const st of list) (byRef[st.ref] = byRef[st.ref] || []).push(Object.assign({ surface: sk }, st));
   }
   for (const [ref, list] of Object.entries(byRef)) {
-    const nodes = [...new Set(list.flatMap((st) => st.at.filter((a) => a.indexOf(CH + ':') === 0).map((a) => a.split(':')[1])))];
+    const nodes = [...new Set(list.flatMap((st) => st.at.filter((a) => a.indexOf(CH + ':') === 0).map((a) => a.split(':')[1])))].filter((n) => !FATALS.has(n));
     T.push({ id: 'ch7-art-' + ref.replace(/_/g, '-'), group: 'Chapter 7 conditional artwork (real playthroughs)', label: 'CH7 ART ' + big(ref),
       note: 'conditional reference ' + ref + ' (' + list.map((st) => st.id + ' at ' + st.at.map((a) => a.split(':')[1]).join('/') + (st.if ? ' if ' + JSON.stringify(st.if) : '') + (st.beat ? ' from "' + st.beat + '"' : '') + (st.until ? ' until "' + st.until + '"' : '')).join('; ') + ')',
       after: nodes, keep: [...new Set(list.flatMap((st) => condFlags(st.if)))], cond: list.length === 1 ? list[0].if : undefined,
-      hit: (b, i, t) => t.chapter === CH && list.some((st) => st.at.includes(CH + ':' + t.node) && (!st.if || Rules.holds(st.if, t))) });
+      hit: (b, i, t) => t.chapter === CH && !FATALS.has(t.node) && list.some((st) => st.at.includes(CH + ':' + t.node) && (!st.if || Rules.holds(st.if, t))) });
   }
   // Inventory: every card or entry (or one of its outcomes) that gives an item, standing where it is offered.
   const gives = (fx) => { const out = []; JSON.stringify(fx || {}, (k, v) => { if (k === 'give') [].concat(v).forEach((x) => out.push(x)); return v; }); return out; };

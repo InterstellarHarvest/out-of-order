@@ -380,6 +380,9 @@ const bucketOf = (n) => (n === 0 ? 'none' : n <= 3 ? 'light' : n <= 7 ? 'moderat
   check(g, 'every death and every way to the surviving exit has a start', has('ch7-fatal-').length === 8 && has('ch7-exit-via-').length === 3);
   check(g, 'every pickup card or entry has a start', has('ch7-take-').length >= 8, has('ch7-take-').map((s) => s.id));
   check(g, 'every Chapter 7 start names its next input and stands inside Chapter 7 (bridges on Chapter 6 departures)', S7.every((s) => s.next && s.node.indexOf(CH + ':') === 0) && has('ch6-end-').length === 0 && STARTS.filter((s) => /^ch6-end-/.test(s.id)).length === 5);
+  const lands = (s) => Rules.step(story, restore(s.id).state, s.next).state.node;
+  const onDeath = S7.filter((s) => !/^ch7-(fatal|show|use|take)-/.test(s.id) && FATAL.includes(lands(s)));
+  check(g, 'no scene, state, artwork, Focus, conversation, exit or glyph start lands on a death (its popup would cover the stage)', onDeath.length === 0, onDeath.map((s) => s.id));
   const prof = S7.filter((s) => s.profile);
   check(g, 'a start stands on the full-kit arrival profile only where no review playthrough carries an item it needs, and says so', prof.every((s) => s.profile === 'full-kit' && /^Chapter 7 from the full-kit arrival profile/.test(s.group) && /^FULL-KIT ARRIVAL PROFILE/.test(s.note)), prof.map((s) => s.id));
   console.log('  Chapter 7 starts: ' + S7.length + ' (' + prof.length + ' from the full-kit profile: ' + prof.map((s) => s.id).join(', ') + ')');

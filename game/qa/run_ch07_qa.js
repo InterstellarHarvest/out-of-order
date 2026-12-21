@@ -314,7 +314,15 @@ const server = http.createServer((req, res) => {
           await page.evaluate((i) => window.CYOA_GAME.ui.inspector && window.CYOA_GAME.flow.toggleInspect(i), item);
         }
       }
-      // Moments whose art the target state names are checked on the presented node (and every following CONTINUE page).
+      // Moments whose art the target state names are checked on the presented node (and every following CONTINUE page). A
+      // SHOW / USE whose roll is fatal on this playthrough ends in its death popup, which covers the stage: the popup is checked.
+      if (DEATHS.some((d) => d.id === CH + ':' + EXPECT[id].node)) {
+        for (let i = 0; i < 80 && !(await page.evaluate(() => window.CYOA_GAME.endPresentation.isOpen())); i++) { await page.keyboard.press('Enter'); await page.waitForTimeout(250); }
+        const pop = await page.evaluate(() => ({ open: window.CYOA_GAME.endPresentation.isOpen(), entry: (document.getElementById('endPresentation') || {}).dataset.entry }));
+        check(B, 'fatal', id + ': this playthrough\'s roll is fatal: the ' + EXPECT[id].node + ' popup opens', pop.open && pop.entry === CH + ':' + EXPECT[id].node, pop);
+        await page.screenshot({ path: path.join(OUT, B + '-' + id + '.png') });
+        continue;
+      }
       await verifyArt(page, B, id);
       await pageOn(page, true);
       if (/^ch7-exit-via-/.test(id)) {
