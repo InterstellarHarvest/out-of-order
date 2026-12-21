@@ -26,14 +26,9 @@
         "gitBlob": "44ddcbe1585072bcf1251b5b6133f28fd8966e3c"
       },
       {
-        "path": "art/transportation.provenance.json",
-        "sha256": "7ae030b704f3bdb6e5956db6c21119516fa7b59e9036390f5f1cec887b9311d7",
-        "gitBlob": "f8aea1017dfa02686ffb7ac641ad9767ffe73335"
-      },
-      {
         "path": "story/artwork.draft.json",
-        "sha256": "3e661f4930ee9ee46c091b0848a2ad8bb82d236ee4f17c99d7aaf4ef5ef6cc78",
-        "gitBlob": "9a983be23e6fc80aab39ea7ad3d58fa7aeb99f79"
+        "sha256": "672587dc9e7f483cd65df4f8bbdfcd1deca5bc9d710b40b9d2b0def2826f90cc",
+        "gitBlob": "30f83ba1009b77399dab56f8e82998f46cd24ddd"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
@@ -77,8 +72,8 @@
       },
       {
         "path": "story/death-presentations.export.json",
-        "sha256": "7ca11375f69de88310e45b21cdba3dacbf9720769959f3fdfb85b0a5bc2e9bd8",
-        "gitBlob": "f876a2ba4d99ac4554d78b2d5dcc0736c9fc4d26"
+        "sha256": "7c16eefec5d62214fe73b1509043e3e59142849bd77eaa128e1951b9361aa558",
+        "gitBlob": "b93c3d27af813eadd877cb2316807192e62282d9"
       },
       {
         "path": "story/items.draft.json",
@@ -87,8 +82,8 @@
       },
       {
         "path": "story/runtime-settings.json",
-        "sha256": "41313e629e9263485dbec00eacc2cc7d34c7e14d79c7c21e4b72698dbdbf6526",
-        "gitBlob": "a46cc1bf1249df83aa2e7eaf56dd7a85b9334e74"
+        "sha256": "8e8bc374773cdb6e4367455a97952eb1648acafddcdd3c560f247432955448bc",
+        "gitBlob": "551e966231939ae8e1395d1d81aee39ab84ce841"
       },
       {
         "path": "story/storyboard-manifest.json",
@@ -219,70 +214,6 @@
         "status": "approved",
         "sha256": "cc9d19c2413df5b017b72592e3d5c676a84ad0ad91c354093a0a9e0199233e7d",
         "conditional": "art/grand_bellevue.conditional-art.json"
-      },
-      {
-        "kind": "death-screen",
-        "id": "transportation/ch7_display_model_only",
-        "path": "art/deaths/ch7_display_model_only.png",
-        "status": "approved",
-        "binding": "art/transportation.provenance.json",
-        "sha256": "ba07a939baee313d51382a8569c7e4f2c47b4ea9f5a6e2a561d4934d69a73160"
-      },
-      {
-        "kind": "death-screen",
-        "id": "transportation/ch7_executive_speed",
-        "path": "art/deaths/ch7_executive_speed.png",
-        "status": "approved",
-        "binding": "art/transportation.provenance.json",
-        "sha256": "f2f08940b188f695a081af675415aea3563721a81280526199493e4de77fc216"
-      },
-      {
-        "kind": "death-screen",
-        "id": "transportation/ch7_flushed_with_success",
-        "path": "art/deaths/ch7_flushed_with_success.png",
-        "status": "approved",
-        "binding": "art/transportation.provenance.json",
-        "sha256": "723cd6839c973d8d7cae4183ba4403becfd7d44438b5801d03e439f73714a9f1"
-      },
-      {
-        "kind": "death-screen",
-        "id": "transportation/ch7_personal_convenience",
-        "path": "art/deaths/ch7_personal_convenience.png",
-        "status": "approved",
-        "binding": "art/transportation.provenance.json",
-        "sha256": "6322bbcf3cd4375791752054ab050746972633d4d7ccff3b3c09c51992ee693c"
-      },
-      {
-        "kind": "death-screen",
-        "id": "transportation/ch7_return_service",
-        "path": "art/deaths/ch7_return_service.png",
-        "status": "approved",
-        "binding": "art/transportation.provenance.json",
-        "sha256": "81c5fc4157eb36d145e22c683c94a77c74faf4b3da32a9430d5eda4b74a92be9"
-      },
-      {
-        "kind": "death-screen",
-        "id": "transportation/ch7_simulated_accident",
-        "path": "art/deaths/ch7_simulated_accident.png",
-        "status": "approved",
-        "binding": "art/transportation.provenance.json",
-        "sha256": "3f61dbae6e00454c4209cfe17a94f9b744bed04d12f2a739a4b40b664c44c34e"
-      },
-      {
-        "kind": "death-screen",
-        "id": "transportation/damaged_in_transit",
-        "path": "art/deaths/damaged_in_transit.png",
-        "status": "approved",
-        "binding": "art/transportation.provenance.json",
-        "sha256": "7be8201a0d758ca70f21defe13f6ec27fd4ed034460c096a73d99dd990bf5451"
-      },
-      {
-        "kind": "death-screen",
-        "id": "transportation/sealed_for_your_protection",
-        "path": "art/deaths/sealed_for_your_protection.png",
-        "status": "approved",
-        "binding": "art/transportation.provenance.json",
-        "sha256": "1375eb14fa90724a266a13eb4fe482d208b1e51158df67753a5fdd7295c5d8f2"
       },
       {
         "kind": "focus-reference",
@@ -557,25 +488,22 @@
         "kind": "focus",
         "id": "transportation/car_toilet/convenience",
         "path": "art/focus/transportation/car_toilet/convenience.png",
-        "status": "approved",
-        "sha256": "fbd7c884e131574c7d98030d2123c201122334ff47a1569a5f3b4b84757c6a41",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "fbd7c884e131574c7d98030d2123c201122334ff47a1569a5f3b4b84757c6a41"
       },
       {
         "kind": "focus",
         "id": "transportation/taxi_driver",
         "path": "art/focus/transportation/taxi_driver.png",
-        "status": "approved",
-        "sha256": "0cdf79f9c690ebbb55abee1e73a9d2b2e23ac2beca48b64a970cadec70b83c95",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "0cdf79f9c690ebbb55abee1e73a9d2b2e23ac2beca48b64a970cadec70b83c95"
       },
       {
         "kind": "focus",
         "id": "transportation/taxi_map",
         "path": "art/focus/transportation/taxi_map.png",
-        "status": "approved",
-        "sha256": "90bffcc7dd73bac600c58ee61b3ddc7e3c8403ad0d4055251cf4aa27346f0ac7",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "90bffcc7dd73bac600c58ee61b3ddc7e3c8403ad0d4055251cf4aa27346f0ac7"
       },
       {
         "kind": "inspect-reference",
@@ -666,41 +594,36 @@
         "kind": "item-inspect",
         "id": "ch7_brown_fedora",
         "path": "art/items/transportation/ch7_brown_fedora_inspect.png",
-        "status": "approved",
-        "sha256": "567554deed4bde6f3b5a35f2d9444a074595cc7ff500e3e213ff3b21f9cdadcd",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "567554deed4bde6f3b5a35f2d9444a074595cc7ff500e3e213ff3b21f9cdadcd"
       },
       {
         "kind": "item-inspect",
         "id": "ch7_flathead_screwdriver",
         "path": "art/items/transportation/ch7_flathead_screwdriver_inspect.png",
-        "status": "approved",
-        "sha256": "84a45794994274a438a5a03161fc274a12b36bf1eaf02f7bfcdbc7d19ba73fde",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "84a45794994274a438a5a03161fc274a12b36bf1eaf02f7bfcdbc7d19ba73fde"
       },
       {
         "kind": "item-inspect",
         "id": "ch7_pocket_periscope",
         "path": "art/items/transportation/ch7_pocket_periscope_inspect.png",
-        "status": "approved",
-        "sha256": "bb6f1ecdefb042a41422df15b6129d3e4e5e28ad5d51ac39937595f7089ced53",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "bb6f1ecdefb042a41422df15b6129d3e4e5e28ad5d51ac39937595f7089ced53"
       },
       {
         "kind": "item-inspect",
         "id": "ch7_route27_timetable",
         "path": "art/items/transportation/ch7_route27_timetable_inspect.png",
-        "status": "approved",
-        "sha256": "6edead17674798b45410359b499cd4fbe68e6236990c8b361d6d6092cc3db000",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "6edead17674798b45410359b499cd4fbe68e6236990c8b361d6d6092cc3db000"
       },
       {
         "kind": "item-inspect",
         "id": "ch7_single_journey_ticket",
         "path": "art/items/transportation/ch7_single_journey_ticket_inspect.png",
-        "status": "approved",
-        "sha256": "c8e8bf78cfcd89fc2350b1eb6d5dac6bcf6edfdf16a3b6c9c4a32d19d843c978",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "c8e8bf78cfcd89fc2350b1eb6d5dac6bcf6edfdf16a3b6c9c4a32d19d843c978"
       },
       {
         "kind": "item-inspect",
@@ -902,41 +825,36 @@
         "kind": "item-slot",
         "id": "ch7_brown_fedora",
         "path": "art/items/transportation/ch7_brown_fedora_slot.png",
-        "status": "approved",
-        "sha256": "b614f3c1c0290529c4f08b2bb7ddf5dc877672ccb73233d2bf2186b6c8eebc71",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "b614f3c1c0290529c4f08b2bb7ddf5dc877672ccb73233d2bf2186b6c8eebc71"
       },
       {
         "kind": "item-slot",
         "id": "ch7_flathead_screwdriver",
         "path": "art/items/transportation/ch7_flathead_screwdriver_slot.png",
-        "status": "approved",
-        "sha256": "fd60eeb49e4e652ad751b35b5b5104691437a620d86687cb410d3c7c763980db",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "fd60eeb49e4e652ad751b35b5b5104691437a620d86687cb410d3c7c763980db"
       },
       {
         "kind": "item-slot",
         "id": "ch7_pocket_periscope",
         "path": "art/items/transportation/ch7_pocket_periscope_slot.png",
-        "status": "approved",
-        "sha256": "5e4625afca9e2874cb67c4fbeb8a0aed690247061b4a1f70cfff07ef7b075cb6",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "5e4625afca9e2874cb67c4fbeb8a0aed690247061b4a1f70cfff07ef7b075cb6"
       },
       {
         "kind": "item-slot",
         "id": "ch7_route27_timetable",
         "path": "art/items/transportation/ch7_route27_timetable_slot.png",
-        "status": "approved",
-        "sha256": "dc8851ee9ff12470d2ef2d37d7966aa8b3560add28f5559edf008a6be8e6c240",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "dc8851ee9ff12470d2ef2d37d7966aa8b3560add28f5559edf008a6be8e6c240"
       },
       {
         "kind": "item-slot",
         "id": "ch7_single_journey_ticket",
         "path": "art/items/transportation/ch7_single_journey_ticket_slot.png",
-        "status": "approved",
-        "sha256": "24025fa61d0a171dd1688081144750820e3068425cbd30db53ca918389445b36",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "24025fa61d0a171dd1688081144750820e3068425cbd30db53ca918389445b36"
       },
       {
         "kind": "item-slot",
@@ -1250,65 +1168,57 @@
         "kind": "portrait-background",
         "id": "transportation/automobile",
         "path": "art/scenes/transportation/automobile_portrait_background.png",
-        "status": "approved",
-        "sha256": "7faa3bf51beff0e6cf1736e5f2316b70d6f698c83b545f8da3ed559fb6d0a066",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "7faa3bf51beff0e6cf1736e5f2316b70d6f698c83b545f8da3ed559fb6d0a066"
       },
       {
         "kind": "portrait-background",
         "id": "transportation/baggage_exhibit",
         "path": "art/scenes/transportation/baggage_exhibit_portrait_background.png",
-        "status": "approved",
-        "sha256": "5de0dbaade2c883f0b1d11e7779930b900462c0baf71a67ea9da87e199cfa169",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "5de0dbaade2c883f0b1d11e7779930b900462c0baf71a67ea9da87e199cfa169"
       },
       {
         "kind": "portrait-background",
         "id": "transportation/information_desk",
         "path": "art/scenes/transportation/information_desk_portrait_background.png",
-        "status": "approved",
-        "sha256": "6c4f9a5059b809866a4cad3d6bcf942bb2e8e9e8204b67b1a3d735d09b6b667d",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "6c4f9a5059b809866a4cad3d6bcf942bb2e8e9e8204b67b1a3d735d09b6b667d"
       },
       {
         "kind": "portrait-background",
         "id": "transportation/leisurely_sidewalk",
         "path": "art/scenes/transportation/leisurely_sidewalk_portrait_background.png",
-        "status": "approved",
-        "sha256": "3dbc453c8f185cd6fd9764f50213c4348bc35fa43fb36192831d933af7b2a22c",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "3dbc453c8f185cd6fd9764f50213c4348bc35fa43fb36192831d933af7b2a22c"
       },
       {
         "kind": "portrait-background",
         "id": "transportation/monorail_booth",
         "path": "art/scenes/transportation/monorail_booth_portrait_background.png",
-        "status": "approved",
-        "sha256": "a8319690a434914e9f0e7059cb84ebc9433fb5879f72d89e6efcaddb04842e92",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "a8319690a434914e9f0e7059cb84ebc9433fb5879f72d89e6efcaddb04842e92"
       },
       {
         "kind": "portrait-background",
         "id": "transportation/municipal_bus",
         "path": "art/scenes/transportation/municipal_bus_portrait_background.png",
-        "status": "approved",
-        "sha256": "bea6fc268171ce18fcc63f51a51331a3064bac76ee809070d80da768ed3ef2cf",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "bea6fc268171ce18fcc63f51a51331a3064bac76ee809070d80da768ed3ef2cf"
       },
       {
         "kind": "portrait-background",
         "id": "transportation/pneumatic_dispatch",
         "path": "art/scenes/transportation/pneumatic_dispatch_portrait_background.png",
-        "status": "approved",
-        "sha256": "a98b478e8de0d96d12658ce2d7e9a5441874a216db617059bd2633b0c89a164b",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "a98b478e8de0d96d12658ce2d7e9a5441874a216db617059bd2633b0c89a164b"
       },
       {
         "kind": "portrait-background",
         "id": "transportation/taxi_driver",
         "path": "art/scenes/transportation/taxi_driver_portrait_background.png",
-        "status": "approved",
-        "sha256": "baf7a3d463a4e1e98fa63a199a706e24cae6a4be26bf5c354442a405b50df652",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "baf7a3d463a4e1e98fa63a199a706e24cae6a4be26bf5c354442a405b50df652"
       },
       {
         "kind": "portrait-background",
@@ -1363,65 +1273,57 @@
         "kind": "portrait-pose",
         "id": "ch7_baggage_attendant:default",
         "path": "art/portraits/transportation/ch7_baggage_attendant.png",
-        "status": "approved",
-        "sha256": "58b7aa2a6db7d74b8f8e3daabc7ac76230b9620d7afec0f6e4897ef920a596e9",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "58b7aa2a6db7d74b8f8e3daabc7ac76230b9620d7afec0f6e4897ef920a596e9"
       },
       {
         "kind": "portrait-pose",
         "id": "ch7_bus_driver:default",
         "path": "art/portraits/transportation/ch7_bus_driver.png",
-        "status": "approved",
-        "sha256": "2b902bb641452059114b9a10399fe4d8b63d9710911d736ecd66a8d5cd13caaa",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "2b902bb641452059114b9a10399fe4d8b63d9710911d736ecd66a8d5cd13caaa"
       },
       {
         "kind": "portrait-pose",
         "id": "ch7_car_salesman:default",
         "path": "art/portraits/transportation/ch7_car_salesman.png",
-        "status": "approved",
-        "sha256": "04600037445350214784d7c94daaad8fb1e63421799c09789edac072610f2425",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "04600037445350214784d7c94daaad8fb1e63421799c09789edac072610f2425"
       },
       {
         "kind": "portrait-pose",
         "id": "ch7_elderly_gentleman:default",
         "path": "art/portraits/transportation/ch7_elderly_gentleman.png",
-        "status": "approved",
-        "sha256": "77d2c24e9852450fa998f38b41e4167bffc25dceda4d7576e38a3263f61c65ff",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "77d2c24e9852450fa998f38b41e4167bffc25dceda4d7576e38a3263f61c65ff"
       },
       {
         "kind": "portrait-pose",
         "id": "ch7_information_attendant:default",
         "path": "art/portraits/transportation/ch7_information_attendant.png",
-        "status": "approved",
-        "sha256": "9fdc4da92d0578548c5d9be67b25656e9044fbc66716ed711793707a4351ca40",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "9fdc4da92d0578548c5d9be67b25656e9044fbc66716ed711793707a4351ca40"
       },
       {
         "kind": "portrait-pose",
         "id": "ch7_monorail_attendant:default",
         "path": "art/portraits/transportation/ch7_monorail_attendant.png",
-        "status": "approved",
-        "sha256": "2a39b003f0013bc0c4cc6134d92844d20fb94ecc3c0eefc2577d1acc7d184cfc",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "2a39b003f0013bc0c4cc6134d92844d20fb94ecc3c0eefc2577d1acc7d184cfc"
       },
       {
         "kind": "portrait-pose",
         "id": "ch7_pneumatic_attendant:default",
         "path": "art/portraits/transportation/ch7_pneumatic_attendant.png",
-        "status": "approved",
-        "sha256": "72926b482ed0a761069d0b8f41c8e9702c83c7d8549fa750c939c479adbd2a16",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "72926b482ed0a761069d0b8f41c8e9702c83c7d8549fa750c939c479adbd2a16"
       },
       {
         "kind": "portrait-pose",
         "id": "ch7_taxi_driver:default",
         "path": "art/portraits/transportation/ch7_taxi_driver.png",
-        "status": "approved",
-        "sha256": "8b9c9918936ae43eb9d6075dac0155c6ed1ee471ca604acd387fbe866f99a361",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "8b9c9918936ae43eb9d6075dac0155c6ed1ee471ca604acd387fbe866f99a361"
       },
       {
         "kind": "portrait-pose",
@@ -1686,9 +1588,8 @@
         "kind": "portrait-view",
         "id": "ch7_automatic_chauffeur@transportation/car_interior",
         "path": "art/portraits/transportation/ch7_automatic_chauffeur_car_interior.png",
-        "status": "approved",
-        "sha256": "28d645c3d0a79fa3f55a755dcdc68897fae35c4843db9c1cfa56ccec354b3d6d",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "28d645c3d0a79fa3f55a755dcdc68897fae35c4843db9c1cfa56ccec354b3d6d"
       },
       {
         "kind": "portrait-view",
@@ -2748,521 +2649,456 @@
         "kind": "scene-replace",
         "id": "transportation/automobile#door_open",
         "path": "art/scenes/transportation/states/automobile_door_open.png",
-        "status": "approved",
-        "sha256": "f37ca40a6f5fe1ee529b8a44128cd2c45367116c924f7d5e33963e2aeb2edcf3",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "f37ca40a6f5fe1ee529b8a44128cd2c45367116c924f7d5e33963e2aeb2edcf3"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/baggage_carousel#demo_returned",
         "path": "art/scenes/transportation/states/baggage_carousel_demo_returned.png",
-        "status": "approved",
-        "sha256": "63fe00b241733c346a8ab19c4576ee42da602ea7ea9897e9be0d5c1907624bd6",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "63fe00b241733c346a8ab19c4576ee42da602ea7ea9897e9be0d5c1907624bd6"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/baggage_intake#demo_sent",
         "path": "art/scenes/transportation/states/baggage_intake_demo_sent.png",
-        "status": "approved",
-        "sha256": "abccd6f64a23ab01c138047214e790d42e60e8db8732eddd36801b0647f7e9b9",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "abccd6f64a23ab01c138047214e790d42e60e8db8732eddd36801b0647f7e9b9"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/business_sidewalk#fedora_absent",
         "path": "art/scenes/transportation/states/business_sidewalk_fedora_absent.png",
-        "status": "approved",
-        "sha256": "2812c6065256b6dce1578592a1a1c1896dea42cabe4d74e87aaf73f8e0d9a623",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "2812c6065256b6dce1578592a1a1c1896dea42cabe4d74e87aaf73f8e0d9a623"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/car_suspension#left_raised",
         "path": "art/scenes/transportation/states/car_suspension_left_raised.png",
-        "status": "approved",
-        "sha256": "cc4f27fa3ff6c914ed4e44f7b7cc6f475564e35e5c212c5875d75f8fb06245e1",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "cc4f27fa3ff6c914ed4e44f7b7cc6f475564e35e5c212c5875d75f8fb06245e1"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/car_suspension#right_raised",
         "path": "art/scenes/transportation/states/car_suspension_right_raised.png",
-        "status": "approved",
-        "sha256": "2eabff463b3ab67ceeaf2c28777dc64bccc53e64d60872b7353705fae7866e65",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "2eabff463b3ab67ceeaf2c28777dc64bccc53e64d60872b7353705fae7866e65"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/car_toilet#underseat",
         "path": "art/scenes/transportation/states/car_toilet_underseat.png",
-        "status": "approved",
-        "sha256": "b29a8ac79dd12408f6854d9b94342b12c1af90a48fca166d0f982000fd2b6cd0",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "b29a8ac79dd12408f6854d9b94342b12c1af90a48fca166d0f982000fd2b6cd0"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/car_toilet_hazard#purge_obstruction",
         "path": "art/scenes/transportation/states/car_toilet_hazard_purge_obstruction.png",
-        "status": "approved",
-        "sha256": "4fac8cf13fc556c7dc155336aa66f0ec00ca05643567707dec83b4177350c0e6",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "4fac8cf13fc556c7dc155336aa66f0ec00ca05643567707dec83b4177350c0e6"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/car_toilet_hazard#purge_warning",
         "path": "art/scenes/transportation/states/car_toilet_hazard_purge_warning.png",
-        "status": "approved",
-        "sha256": "5db1de62cb563b58947da845ebfc06ce96e4a3a23d2b79ed2232c77315170a86",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "5db1de62cb563b58947da845ebfc06ce96e4a3a23d2b79ed2232c77315170a86"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/departures_board#actual",
         "path": "art/scenes/transportation/states/departures_board_actual.png",
-        "status": "approved",
-        "sha256": "1f2a0b8df3a8292e7ddcc931b310605831d635c7534368d0450d0195febd71ee",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "1f2a0b8df3a8292e7ddcc931b310605831d635c7534368d0450d0195febd71ee"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/departures_panel#screwdriver_removed",
         "path": "art/scenes/transportation/states/departures_panel_screwdriver_removed.png",
-        "status": "approved",
-        "sha256": "8ab8d63fab0e791baffa2d9ad52982b52803bae4fe0d45787c25e5dcd654bbea",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "8ab8d63fab0e791baffa2d9ad52982b52803bae4fe0d45787c25e5dcd654bbea"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/departures_panel#selector_actual",
         "path": "art/scenes/transportation/states/departures_panel_selector_actual.png",
-        "status": "approved",
-        "sha256": "a46e0344eecd2467caac1ac15d770f3981fc8e46f61887e070ec972d171a463d",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "a46e0344eecd2467caac1ac15d770f3981fc8e46f61887e070ec972d171a463d"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/departures_panel#selector_actual_screwdriver_removed",
         "path": "art/scenes/transportation/states/departures_panel_selector_actual_screwdriver_removed.png",
-        "status": "approved",
-        "sha256": "91260050ea6af18111babad8df10e8112fa2a854c10671127a7344a92ec53287",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "91260050ea6af18111babad8df10e8112fa2a854c10671127a7344a92ec53287"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/executive_sidewalk#stopped",
         "path": "art/scenes/transportation/states/executive_sidewalk_stopped.png",
-        "status": "approved",
-        "sha256": "11e7162873d7b6d14167a2d3cb1ab1b3874b3d3d1d2cf2f4206e27e9d51dca7e",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "11e7162873d7b6d14167a2d3cb1ab1b3874b3d3d1d2cf2f4206e27e9d51dca7e"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_chamber#level",
         "path": "art/scenes/transportation/states/monorail_chamber_level.png",
-        "status": "approved",
-        "sha256": "c200deaa4d696be3fc3d5a78073fb578f1ed86d1939859212df2a3a152011a9b",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "c200deaa4d696be3fc3d5a78073fb578f1ed86d1939859212df2a3a152011a9b"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_door#ajar",
         "path": "art/scenes/transportation/states/monorail_door_ajar.png",
-        "status": "approved",
-        "sha256": "ddd5db72a140a2b1e002385b49f3ac5f28eeee26bb8849e73fed44f5858aeb40",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "ddd5db72a140a2b1e002385b49f3ac5f28eeee26bb8849e73fed44f5858aeb40"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#clean_exchange",
         "path": "art/scenes/transportation/states/monorail_interior_clean_exchange.png",
-        "status": "approved",
-        "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#clean_residential",
         "path": "art/scenes/transportation/states/monorail_interior_clean_residential.png",
-        "status": "approved",
-        "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#clean_riverside",
         "path": "art/scenes/transportation/states/monorail_interior_clean_riverside.png",
-        "status": "approved",
-        "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#rolling_city",
         "path": "art/scenes/transportation/states/monorail_interior_rolling_city.png",
-        "status": "approved",
-        "sha256": "c539d3efc0b8c6f3b09bb0d619161ae8dfb9ade08a65e699b92c3d8cf874a660",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "c539d3efc0b8c6f3b09bb0d619161ae8dfb9ade08a65e699b92c3d8cf874a660"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#rolling_exchange",
         "path": "art/scenes/transportation/states/monorail_interior_rolling_exchange.png",
-        "status": "approved",
-        "sha256": "53fcd7ad2cef5ecce50718079528b972c2eec321500556d4fa1f62f0326c237c",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "53fcd7ad2cef5ecce50718079528b972c2eec321500556d4fa1f62f0326c237c"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#rolling_residential",
         "path": "art/scenes/transportation/states/monorail_interior_rolling_residential.png",
-        "status": "approved",
-        "sha256": "08b8e19cfe43446b2b119f8142a8393060e14749adfd9bf41644b15960faa47b",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "08b8e19cfe43446b2b119f8142a8393060e14749adfd9bf41644b15960faa47b"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#rolling_riverside",
         "path": "art/scenes/transportation/states/monorail_interior_rolling_riverside.png",
-        "status": "approved",
-        "sha256": "eee2ebdd48867fcf0305a0061cf7db3a5e1ff5a242a239b910f631ef12ea2934",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "eee2ebdd48867fcf0305a0061cf7db3a5e1ff5a242a239b910f631ef12ea2934"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#scanlines_city",
         "path": "art/scenes/transportation/states/monorail_interior_scanlines_city.png",
-        "status": "approved",
-        "sha256": "4593876aeb7c8d91890ac45c1a01d261ea3e286144fcd4691cccae76b14e460c",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "4593876aeb7c8d91890ac45c1a01d261ea3e286144fcd4691cccae76b14e460c"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#scanlines_exchange",
         "path": "art/scenes/transportation/states/monorail_interior_scanlines_exchange.png",
-        "status": "approved",
-        "sha256": "8f807fcc2b8a1c8ee3bc6b6a7fbfc1d82e5450cfd76a224640bdbdbc576ee07b",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "8f807fcc2b8a1c8ee3bc6b6a7fbfc1d82e5450cfd76a224640bdbdbc576ee07b"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#scanlines_residential",
         "path": "art/scenes/transportation/states/monorail_interior_scanlines_residential.png",
-        "status": "approved",
-        "sha256": "2990c1f2295a972640fce2809e3c77c6b47fb284fcc0ed16e35602f20199d268",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "2990c1f2295a972640fce2809e3c77c6b47fb284fcc0ed16e35602f20199d268"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#scanlines_riverside",
         "path": "art/scenes/transportation/states/monorail_interior_scanlines_riverside.png",
-        "status": "approved",
-        "sha256": "17ba7732c9dd198e9068dc854c36651492cbc6d64d9a53997355d06eddf7aa25",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "17ba7732c9dd198e9068dc854c36651492cbc6d64d9a53997355d06eddf7aa25"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_map#city_highlight",
         "path": "art/scenes/transportation/states/monorail_map_city_highlight.png",
-        "status": "approved",
-        "sha256": "923b5e4abd3fdc2602ed35d8f46877fda4b3006c7e9ca3fa0e5a9835a55e6ad9",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "923b5e4abd3fdc2602ed35d8f46877fda4b3006c7e9ca3fa0e5a9835a55e6ad9"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_map#exchange_highlight",
         "path": "art/scenes/transportation/states/monorail_map_exchange_highlight.png",
-        "status": "approved",
-        "sha256": "a2bdf06e2945c64c4faa7f637cb673faff19eecb0838cccdba1cdb5c9ca545b0",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "a2bdf06e2945c64c4faa7f637cb673faff19eecb0838cccdba1cdb5c9ca545b0"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_map#residential_highlight",
         "path": "art/scenes/transportation/states/monorail_map_residential_highlight.png",
-        "status": "approved",
-        "sha256": "90be164d64511e28ac92965c06601b37fb6de0c77b6d679b6b90d28ce8cdbb00",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "90be164d64511e28ac92965c06601b37fb6de0c77b6d679b6b90d28ce8cdbb00"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_map#riverside_highlight",
         "path": "art/scenes/transportation/states/monorail_map_riverside_highlight.png",
-        "status": "approved",
-        "sha256": "6e8bbe6d8e25f0b3c500741d1f903e47fafecec3521fb60f2c6e9a2b3fe55255",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "6e8bbe6d8e25f0b3c500741d1f903e47fafecec3521fb60f2c6e9a2b3fe55255"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_motion_assembly#stopped",
         "path": "art/scenes/transportation/states/monorail_motion_assembly_stopped.png",
-        "status": "approved",
-        "sha256": "02e1e292c41826ce49c1a4de16f22fc502fd03fd8bbde866276b592cda17bf47",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "02e1e292c41826ce49c1a4de16f22fc502fd03fd8bbde866276b592cda17bf47"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_pressure_hazard#decreased",
         "path": "art/scenes/transportation/states/monorail_pressure_hazard_decreased.png",
-        "status": "approved",
-        "sha256": "848590e9ea5027afd0745ee00d6e4748cb7fc1ac37e4da69685747ae51ab0244",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "848590e9ea5027afd0745ee00d6e4748cb7fc1ac37e4da69685747ae51ab0244"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_underplatform#pressure_decreased",
         "path": "art/scenes/transportation/states/monorail_underplatform_pressure_decreased.png",
-        "status": "approved",
-        "sha256": "b5e7bac7a16932ada1c8ffbedeaafa476320e6b3dcf7e8ce1df179abc7fe773e",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "b5e7bac7a16932ada1c8ffbedeaafa476320e6b3dcf7e8ce1df179abc7fe773e"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_underplatform#pressure_increased",
         "path": "art/scenes/transportation/states/monorail_underplatform_pressure_increased.png",
-        "status": "approved",
-        "sha256": "d6fe8f2a72ad95e9f940f0ae90e6c7bc94f1006343e0402dc65ccd7991f44172",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "d6fe8f2a72ad95e9f940f0ae90e6c7bc94f1006343e0402dc65ccd7991f44172"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_window_controls#rolling_exchange",
         "path": "art/scenes/transportation/states/monorail_window_controls_rolling_exchange.png",
-        "status": "approved",
-        "sha256": "2d4480c15223d2511377343df222920d6f355de09c60b9ef18051ce805f903f2",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "2d4480c15223d2511377343df222920d6f355de09c60b9ef18051ce805f903f2"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_window_controls#rolling_residential",
         "path": "art/scenes/transportation/states/monorail_window_controls_rolling_residential.png",
-        "status": "approved",
-        "sha256": "5961d0cfac042a7bc601cbcf8fb00395d8ff9b40f82fd0e35e48b11b68dc673c",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "5961d0cfac042a7bc601cbcf8fb00395d8ff9b40f82fd0e35e48b11b68dc673c"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_window_controls#rolling_riverside",
         "path": "art/scenes/transportation/states/monorail_window_controls_rolling_riverside.png",
-        "status": "approved",
-        "sha256": "988b062385a9f04fb6267fcef6231eff7d4094cf260f3a719f844a64252c1ff5",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "988b062385a9f04fb6267fcef6231eff7d4094cf260f3a719f844a64252c1ff5"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_window_controls#washed_city",
         "path": "art/scenes/transportation/states/monorail_window_controls_washed_city.png",
-        "status": "approved",
-        "sha256": "f60618b7ad1d108274171d3aa9ba9ab88b1485d8671954f12d6bc94b3da82c0a",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "f60618b7ad1d108274171d3aa9ba9ab88b1485d8671954f12d6bc94b3da82c0a"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_window_controls#washed_exchange",
         "path": "art/scenes/transportation/states/monorail_window_controls_washed_exchange.png",
-        "status": "approved",
-        "sha256": "b870b7f780989ffe2cc93d88ffe9dba4c3251ab02c2b73ed039b6bade9db3f7a",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "b870b7f780989ffe2cc93d88ffe9dba4c3251ab02c2b73ed039b6bade9db3f7a"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_window_controls#washed_residential",
         "path": "art/scenes/transportation/states/monorail_window_controls_washed_residential.png",
-        "status": "approved",
-        "sha256": "092232cc663c96590e72f8bd63327a18a7eeaa0e5f8b2ee2fccae77da88485ba",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "092232cc663c96590e72f8bd63327a18a7eeaa0e5f8b2ee2fccae77da88485ba"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_window_controls#washed_riverside",
         "path": "art/scenes/transportation/states/monorail_window_controls_washed_riverside.png",
-        "status": "approved",
-        "sha256": "73ba40f4e1d3b60804c26e5aa55ed80ad2941a1fa04dbddb95bc10978d2e6002",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "73ba40f4e1d3b60804c26e5aa55ed80ad2941a1fa04dbddb95bc10978d2e6002"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/municipal_bus#ride",
         "path": "art/scenes/transportation/states/municipal_bus_ride.png",
-        "status": "approved",
-        "sha256": "389bb6169aa3c52c1ca791a69ab5614d55a48de4ce4f0d116ac79efc140f6d3e",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "389bb6169aa3c52c1ca791a69ab5614d55a48de4ce4f0d116ac79efc140f6d3e"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_capsule#loaded",
         "path": "art/scenes/transportation/states/pneumatic_capsule_loaded.png",
-        "status": "approved",
-        "sha256": "1731ef6671840e8ec9150bd843e36531ba3f9034c545e580417d4e3f65eef7d0",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "1731ef6671840e8ec9150bd843e36531ba3f9034c545e580417d4e3f65eef7d0"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_dispatch#returned",
         "path": "art/scenes/transportation/states/pneumatic_dispatch_returned.png",
-        "status": "approved",
-        "sha256": "4629d45a582e9805de88e6188529829bff33bf61deb7af9fbc6d4b44780e6f9b",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "4629d45a582e9805de88e6188529829bff33bf61deb7af9fbc6d4b44780e6f9b"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_interior#inverted_halted",
         "path": "art/scenes/transportation/states/pneumatic_interior_inverted_halted.png",
-        "status": "approved",
-        "sha256": "1f0f182e2b2a0122eb47ee472f2fd4bd48ce5c5b1a59fff751af59a3bbe39079",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "1f0f182e2b2a0122eb47ee472f2fd4bd48ce5c5b1a59fff751af59a3bbe39079"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_interior#obstruction",
         "path": "art/scenes/transportation/states/pneumatic_interior_obstruction.png",
-        "status": "approved",
-        "sha256": "c5264a9eb609d91c43d5851910b65073e7fe566df9bc8abf12b279af2e7da4b6",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "c5264a9eb609d91c43d5851910b65073e7fe566df9bc8abf12b279af2e7da4b6"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_interior#open_inverted",
         "path": "art/scenes/transportation/states/pneumatic_interior_open_inverted.png",
-        "status": "approved",
-        "sha256": "8bcb34d425e28715473e379d991ce5b66757b2c96cac6fd47d79e75e13ea0fb3",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "8bcb34d425e28715473e379d991ce5b66757b2c96cac6fd47d79e75e13ea0fb3"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_interior#open_upright",
         "path": "art/scenes/transportation/states/pneumatic_interior_open_upright.png",
-        "status": "approved",
-        "sha256": "da27365eef6df4942b03202f66bfd8ab5fa9b57ab7e990734641b8bc90d51d1b",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "da27365eef6df4942b03202f66bfd8ab5fa9b57ab7e990734641b8bc90d51d1b"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_interior#travelling",
         "path": "art/scenes/transportation/states/pneumatic_interior_travelling.png",
-        "status": "approved",
-        "sha256": "41c45d18da740797bfe89bdf3f0ac8cfc22a7d142f628007c3258b9a2b6dc19e",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "41c45d18da740797bfe89bdf3f0ac8cfc22a7d142f628007c3258b9a2b6dc19e"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_map#exchange_highlight",
         "path": "art/scenes/transportation/states/pneumatic_map_exchange_highlight.png",
-        "status": "approved",
-        "sha256": "40262cf2c27bd566bb930f971605dac52fa398dfb4bfa18af5b49450dbf18217",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "40262cf2c27bd566bb930f971605dac52fa398dfb4bfa18af5b49450dbf18217"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_map#residential_highlight",
         "path": "art/scenes/transportation/states/pneumatic_map_residential_highlight.png",
-        "status": "approved",
-        "sha256": "6307de9482a0919898015f61a3c1fc59e0f0a780bd9226c6c58b0baa59226c25",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "6307de9482a0919898015f61a3c1fc59e0f0a780bd9226c6c58b0baa59226c25"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_receiving#residential",
         "path": "art/scenes/transportation/residential_collection_point.png",
         "status": "reused",
-        "sha256": "6906f4cf507473c71758ebab0aa8cf3bc47741b6822cfb32a36df18239c03f33",
-        "binding": "art/transportation.provenance.json"
+        "sha256": "6906f4cf507473c71758ebab0aa8cf3bc47741b6822cfb32a36df18239c03f33"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_receiving_demo#open",
         "path": "art/scenes/transportation/states/pneumatic_receiving_demo_open.png",
-        "status": "approved",
-        "sha256": "054d1d70c09737f7f0d1ac15424d033e82f2838e17287b113296d06570ff51f5",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "054d1d70c09737f7f0d1ac15424d033e82f2838e17287b113296d06570ff51f5"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/promenade#economy",
         "path": "art/scenes/transportation/states/promenade_economy.png",
-        "status": "approved",
-        "sha256": "841444aa3dffff7da841e8d5765d3d860bc90c7e4baa2b2b7398bb263c52fca7",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "841444aa3dffff7da841e8d5765d3d860bc90c7e4baa2b2b7398bb263c52fca7"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/public_convenience_display#cutaway",
         "path": "art/scenes/transportation/states/public_convenience_display_cutaway.png",
-        "status": "approved",
-        "sha256": "5225f5f0d278d9f6aa67ab91e18023b818d34e191f8a6f56c7fbc86a27306016",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "5225f5f0d278d9f6aa67ab91e18023b818d34e191f8a6f56c7fbc86a27306016"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/residential_collection_point#outside",
         "path": "art/scenes/transportation/states/residential_collection_point_outside.png",
-        "status": "approved",
-        "sha256": "20bdfb2e185e092dc4b2534e54bcf5ab5e5fae0376cfaa0bbd500f07ee2f6967",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "20bdfb2e185e092dc4b2534e54bcf5ab5e5fae0376cfaa0bbd500f07ee2f6967"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/sidewalk_controls#economy",
         "path": "art/scenes/transportation/states/sidewalk_controls_economy.png",
-        "status": "approved",
-        "sha256": "073b68e30240b0b6e331e6c4b29a6bc7b89846072cca05213b9d072cca9bb149",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "073b68e30240b0b6e331e6c4b29a6bc7b89846072cca05213b9d072cca9bb149"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/sidewalk_controls#equalized",
         "path": "art/scenes/transportation/states/sidewalk_controls_equalized.png",
-        "status": "approved",
-        "sha256": "1eca157670b8e695e23a8ba46bb3ee832eea434ef1dc1746586f22f94b799b64",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "1eca157670b8e695e23a8ba46bb3ee832eea434ef1dc1746586f22f94b799b64"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/sidewalk_controls#locked",
         "path": "art/scenes/transportation/states/sidewalk_controls_locked.png",
-        "status": "approved",
-        "sha256": "ad04f6d6bce4e03765b8cea36876375b608e123413ba078a2724b42fd18f9e64",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "ad04f6d6bce4e03765b8cea36876375b608e123413ba078a2724b42fd18f9e64"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/sidewalks#economy",
         "path": "art/scenes/transportation/states/promenade_economy.png",
         "status": "reused",
-        "sha256": "841444aa3dffff7da841e8d5765d3d860bc90c7e4baa2b2b7398bb263c52fca7",
-        "binding": "art/transportation.provenance.json"
+        "sha256": "841444aa3dffff7da841e8d5765d3d860bc90c7e4baa2b2b7398bb263c52fca7"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/taxi_driver#head_rotated",
         "path": "art/scenes/transportation/states/taxi_driver_head_rotated.png",
-        "status": "approved",
-        "sha256": "166a0b9829769aa9bd6bdf7aef329887bcd8c718acdd51a2e16962e29adce840",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "166a0b9829769aa9bd6bdf7aef329887bcd8c718acdd51a2e16962e29adce840"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/taxi_interior#arrival_rearward",
         "path": "art/scenes/transportation/states/taxi_interior_arrival_rearward.png",
-        "status": "approved",
-        "sha256": "c11bb28343d9b9233be87fbaae3459c195cdded21141defe8e42ad438fefe921",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "c11bb28343d9b9233be87fbaae3459c195cdded21141defe8e42ad438fefe921"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/taxi_interior#loop_landmarks",
         "path": "art/scenes/transportation/states/taxi_interior_loop_landmarks.png",
-        "status": "approved",
-        "sha256": "e4ea5c9feaa0aee67f13ec450c5aea4d43defa670fc2c61dab6816609c889b72",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "e4ea5c9feaa0aee67f13ec450c5aea4d43defa670fc2c61dab6816609c889b72"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/transportation_exchange#pneumatic_receiving",
         "path": "art/scenes/transportation/states/transportation_exchange_pneumatic_receiving.png",
-        "status": "approved",
-        "sha256": "58cef4f27fc6d9e2f9705aa1391b8863a03881fa0ded7cd364c4b83bd9242bb0",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "58cef4f27fc6d9e2f9705aa1391b8863a03881fa0ded7cd364c4b83bd9242bb0"
       },
       {
         "kind": "scene",
@@ -4353,505 +4189,442 @@
         "kind": "scene",
         "id": "transportation/auto_approach",
         "path": "art/scenes/transportation/auto_approach.png",
-        "status": "approved",
-        "sha256": "89f1047d022d23c563ba888acd847f62f8bde7dafb99aed7576337ef1bb709e7",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "89f1047d022d23c563ba888acd847f62f8bde7dafb99aed7576337ef1bb709e7"
       },
       {
         "kind": "scene",
         "id": "transportation/automobile",
         "path": "art/scenes/transportation/automobile.png",
-        "status": "approved",
-        "sha256": "167e158abd4b645dbe61829e5f5651294d493d6d9377843dc66cfbc07e47341d",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "167e158abd4b645dbe61829e5f5651294d493d6d9377843dc66cfbc07e47341d"
       },
       {
         "kind": "scene",
         "id": "transportation/baggage_carousel",
         "path": "art/scenes/transportation/baggage_carousel.png",
-        "status": "approved",
-        "sha256": "0525ff0b60363e4757552b99f20fd19504408e506ac9b47d3cbdc54cbaf14fe3",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "0525ff0b60363e4757552b99f20fd19504408e506ac9b47d3cbdc54cbaf14fe3"
       },
       {
         "kind": "scene",
         "id": "transportation/baggage_exhibit",
         "path": "art/scenes/transportation/baggage_exhibit.png",
-        "status": "approved",
-        "sha256": "7c914a6764125ab5d55d950484eeeb5c0b4009524761ce206cc6eef5e0a99e8a",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "7c914a6764125ab5d55d950484eeeb5c0b4009524761ce206cc6eef5e0a99e8a"
       },
       {
         "kind": "scene",
         "id": "transportation/baggage_intake",
         "path": "art/scenes/transportation/baggage_intake.png",
-        "status": "approved",
-        "sha256": "9bb54ab62aa2c3da9fe1a6869b6231f6c11fa6b8e5a12fa6f7ea53e0904ca00d",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "9bb54ab62aa2c3da9fe1a6869b6231f6c11fa6b8e5a12fa6f7ea53e0904ca00d"
       },
       {
         "kind": "scene",
         "id": "transportation/baggage_loading",
         "path": "art/scenes/transportation/baggage_loading.png",
-        "status": "approved",
-        "sha256": "950e4fc64341ac915d482a0dca9a0db12de9c5f3dc2f3df62750eea7f2e35602",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "950e4fc64341ac915d482a0dca9a0db12de9c5f3dc2f3df62750eea7f2e35602"
       },
       {
         "kind": "scene",
         "id": "transportation/baggage_sorting",
         "path": "art/scenes/transportation/baggage_sorting.png",
-        "status": "approved",
-        "sha256": "51145c5afb01f66d7edf42dfd2346e89255e90def7de5bbd1cea6aeb259789cb",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "51145c5afb01f66d7edf42dfd2346e89255e90def7de5bbd1cea6aeb259789cb"
       },
       {
         "kind": "scene",
         "id": "transportation/baggage_vehicle",
         "path": "art/scenes/transportation/baggage_vehicle.png",
-        "status": "approved",
-        "sha256": "788b5b504e07a1938998ec56da21550662235033be3fe685595ec9748179c35f",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "788b5b504e07a1938998ec56da21550662235033be3fe685595ec9748179c35f"
       },
       {
         "kind": "scene",
         "id": "transportation/baggage_wrapping",
         "path": "art/scenes/transportation/baggage_wrapping.png",
-        "status": "approved",
-        "sha256": "524d51c82094a8070b6a778da0c96d1e19ba14451c4d384587b55cea92a193f2",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "524d51c82094a8070b6a778da0c96d1e19ba14451c4d384587b55cea92a193f2"
       },
       {
         "kind": "scene",
         "id": "transportation/business_sidewalk",
         "path": "art/scenes/transportation/business_sidewalk.png",
-        "status": "approved",
-        "sha256": "148c14f829660de6a0eecd6c17212ed6146c5883ca63f7779bacb68088c43a56",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "148c14f829660de6a0eecd6c17212ed6146c5883ca63f7779bacb68088c43a56"
       },
       {
         "kind": "scene",
         "id": "transportation/car_interior",
         "path": "art/scenes/transportation/car_interior.png",
-        "status": "approved",
-        "sha256": "9039d089fc246ee708d5828a439f0e22c5dbe49f7db18b0ca9802e6f8f6236a9",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "9039d089fc246ee708d5828a439f0e22c5dbe49f7db18b0ca9802e6f8f6236a9"
       },
       {
         "kind": "scene",
         "id": "transportation/car_suspension",
         "path": "art/scenes/transportation/car_suspension.png",
-        "status": "approved",
-        "sha256": "8e319bbedd3d6990989db7b7300819964dd73a089fdddf37e94e9f48859424ab",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "8e319bbedd3d6990989db7b7300819964dd73a089fdddf37e94e9f48859424ab"
       },
       {
         "kind": "scene",
         "id": "transportation/car_toilet",
         "path": "art/scenes/transportation/car_toilet.png",
-        "status": "approved",
-        "sha256": "15f27674d9e8e5a6a3b150f8b93550b3e8b5861808cb62495fff4fbf16f68440",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "15f27674d9e8e5a6a3b150f8b93550b3e8b5861808cb62495fff4fbf16f68440"
       },
       {
         "kind": "scene",
         "id": "transportation/car_toilet_hazard",
         "path": "art/scenes/transportation/car_toilet_hazard.png",
-        "status": "approved",
-        "sha256": "d29aa6adb316c0b5c55d1ce4c9fd56d3c7b74bd65adcda714922498b8b94f581",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "d29aa6adb316c0b5c55d1ce4c9fd56d3c7b74bd65adcda714922498b8b94f581"
       },
       {
         "kind": "scene",
         "id": "transportation/central_parcel_office",
         "path": "art/scenes/transportation/central_parcel_office.png",
-        "status": "approved",
-        "sha256": "0d4532da1bbc0118d01c585f9f3af989871d2785dc18601809b15d82702688a4",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "0d4532da1bbc0118d01c585f9f3af989871d2785dc18601809b15d82702688a4"
       },
       {
         "kind": "scene",
         "id": "transportation/central_parcel_street",
         "path": "art/scenes/transportation/central_parcel_street.png",
-        "status": "approved",
-        "sha256": "081eed7f42c6f04813052d36c7b63c6a147710c92fef3d35c946367e55ad36f9",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "081eed7f42c6f04813052d36c7b63c6a147710c92fef3d35c946367e55ad36f9"
       },
       {
         "kind": "scene",
         "id": "transportation/city_center_road",
         "path": "art/scenes/transportation/city_center_road.png",
-        "status": "approved",
-        "sha256": "9a8d06408154f014134c7b4dbc592286707e9dd75c688f13e1dea140e0214fe6",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "9a8d06408154f014134c7b4dbc592286707e9dd75c688f13e1dea140e0214fe6"
       },
       {
         "kind": "scene",
         "id": "transportation/concourse",
         "path": "art/scenes/transportation/concourse.png",
-        "status": "approved",
-        "sha256": "9aa56823095d5df4cb3bc79d30e9b9f69cbc62794e9ab4d0cc73e501dc15d50b",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "9aa56823095d5df4cb3bc79d30e9b9f69cbc62794e9ab4d0cc73e501dc15d50b"
       },
       {
         "kind": "scene",
         "id": "transportation/departures_board",
         "path": "art/scenes/transportation/departures_board.png",
-        "status": "approved",
-        "sha256": "f3acf8fcd7d2aa4854c0d260ec62e678ab7f834c092260d4568bc36806ff7b15",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "f3acf8fcd7d2aa4854c0d260ec62e678ab7f834c092260d4568bc36806ff7b15"
       },
       {
         "kind": "scene",
         "id": "transportation/departures_panel",
         "path": "art/scenes/transportation/departures_panel.png",
-        "status": "approved",
-        "sha256": "83e6d509f40b2b4f0ff5b067044f5f4db48947492c4a2221e02835829a1d9dd6",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "83e6d509f40b2b4f0ff5b067044f5f4db48947492c4a2221e02835829a1d9dd6"
       },
       {
         "kind": "scene",
         "id": "transportation/exchange_restroom",
         "path": "art/scenes/transportation/exchange_restroom.png",
-        "status": "approved",
-        "sha256": "3a6cd6087d33faabb2349afd0136ab8f3617c3a2b906a19f33376f8d784ff9c8",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "3a6cd6087d33faabb2349afd0136ab8f3617c3a2b906a19f33376f8d784ff9c8"
       },
       {
         "kind": "scene",
         "id": "transportation/executive_entrance",
         "path": "art/scenes/transportation/executive_entrance.png",
-        "status": "approved",
-        "sha256": "801eadb4df9ed072ceb17c1684b4d7f49c9433d81b5ba80608ebed5cfb2e75d4",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "801eadb4df9ed072ceb17c1684b4d7f49c9433d81b5ba80608ebed5cfb2e75d4"
       },
       {
         "kind": "scene",
         "id": "transportation/executive_sidewalk",
         "path": "art/scenes/transportation/executive_sidewalk.png",
-        "status": "approved",
-        "sha256": "72d3eadd1c4846e6f4915a37f0678d33339746043df7286a1b7a766feb55267c",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "72d3eadd1c4846e6f4915a37f0678d33339746043df7286a1b7a766feb55267c"
       },
       {
         "kind": "scene",
         "id": "transportation/exterior",
         "path": "art/scenes/transportation/exterior.png",
-        "status": "approved",
-        "sha256": "c793dc306f1507e3c474b5796fc088491a58b8f1b7e57de76e886e0ad77439b1",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "c793dc306f1507e3c474b5796fc088491a58b8f1b7e57de76e886e0ad77439b1"
       },
       {
         "kind": "scene",
         "id": "transportation/information_desk",
         "path": "art/scenes/transportation/concourse.png",
         "status": "reused",
-        "sha256": "9aa56823095d5df4cb3bc79d30e9b9f69cbc62794e9ab4d0cc73e501dc15d50b",
-        "binding": "art/transportation.provenance.json"
+        "sha256": "9aa56823095d5df4cb3bc79d30e9b9f69cbc62794e9ab4d0cc73e501dc15d50b"
       },
       {
         "kind": "scene",
         "id": "transportation/leisurely_sidewalk",
         "path": "art/scenes/transportation/leisurely_sidewalk.png",
-        "status": "approved",
-        "sha256": "743ff3da76d589e0cf8d76d8d93d5d6d2bf1490efbc9509e7b91e0c5b002fea5",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "743ff3da76d589e0cf8d76d8d93d5d6d2bf1490efbc9509e7b91e0c5b002fea5"
       },
       {
         "kind": "scene",
         "id": "transportation/lost_property",
         "path": "art/scenes/transportation/lost_property.png",
-        "status": "approved",
-        "sha256": "b9a66a12703ffec48a1738d5debec87f0d12a317be3c88179e270dac059c865e",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "b9a66a12703ffec48a1738d5debec87f0d12a317be3c88179e270dac059c865e"
       },
       {
         "kind": "scene",
         "id": "transportation/manual_walkway",
         "path": "art/scenes/transportation/manual_walkway.png",
-        "status": "approved",
-        "sha256": "9d1c581efcb257e9991b104941cb8984cfda4bd0d2d50514c5382638aaa4b0ba",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "9d1c581efcb257e9991b104941cb8984cfda4bd0d2d50514c5382638aaa4b0ba"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_booth",
         "path": "art/scenes/transportation/monorail_booth.png",
-        "status": "approved",
-        "sha256": "01ecaf86107de26d42c2ca337158bebd7aa40833415541156bc9ea1f382cdce3",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "01ecaf86107de26d42c2ca337158bebd7aa40833415541156bc9ea1f382cdce3"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_chamber",
         "path": "art/scenes/transportation/monorail_chamber.png",
-        "status": "approved",
-        "sha256": "4e3e2a430666ebc310c1029f551da6b03f56f82fb97d65e720f47c5396b4193a",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "4e3e2a430666ebc310c1029f551da6b03f56f82fb97d65e720f47c5396b4193a"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_door",
         "path": "art/scenes/transportation/monorail_door.png",
-        "status": "approved",
-        "sha256": "4e702075915d4dfa1a48f7b3aedfba2c366b3a346ff28cb662a8d143e3c3aff8",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "4e702075915d4dfa1a48f7b3aedfba2c366b3a346ff28cb662a8d143e3c3aff8"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_exterior",
         "path": "art/scenes/transportation/monorail_exterior.png",
-        "status": "approved",
-        "sha256": "5a3e5a760b96f646160d1c7ee22711ec9c7cde03bebebf0b6a89762d47664df6",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "5a3e5a760b96f646160d1c7ee22711ec9c7cde03bebebf0b6a89762d47664df6"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_interior",
         "path": "art/scenes/transportation/monorail_interior.png",
-        "status": "approved",
-        "sha256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_map",
         "path": "art/scenes/transportation/monorail_map.png",
-        "status": "approved",
-        "sha256": "aa7891fd748b482f8872622e95c9982b94465da68c5ff1081d718ffd8413e78c",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "aa7891fd748b482f8872622e95c9982b94465da68c5ff1081d718ffd8413e78c"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_motion_assembly",
         "path": "art/scenes/transportation/monorail_motion_assembly.png",
-        "status": "approved",
-        "sha256": "1ee5597d1b3e11cc9dfb5809bbab980cc0d75c85a58c11e193f25299577cdb2d",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "1ee5597d1b3e11cc9dfb5809bbab980cc0d75c85a58c11e193f25299577cdb2d"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_pressure_hazard",
         "path": "art/scenes/transportation/monorail_pressure_hazard.png",
-        "status": "approved",
-        "sha256": "a095d1e0439882b18d9cc0507d4e97df4a0a095e7c77b1eb711a58ae3e713336",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "a095d1e0439882b18d9cc0507d4e97df4a0a095e7c77b1eb711a58ae3e713336"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_receiving",
         "path": "art/scenes/transportation/monorail_receiving.png",
-        "status": "approved",
-        "sha256": "5df8f73c850a82c44ceb718c7b701701e3769f8be7c7b2e60eb417fec8115f74",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "5df8f73c850a82c44ceb718c7b701701e3769f8be7c7b2e60eb417fec8115f74"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_underplatform",
         "path": "art/scenes/transportation/monorail_underplatform.png",
-        "status": "approved",
-        "sha256": "87bef03dec3a9c50301993f72161105f17abf05bd25a33d717eafd6a240ac6bb",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "87bef03dec3a9c50301993f72161105f17abf05bd25a33d717eafd6a240ac6bb"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_video",
         "path": "art/scenes/transportation/monorail_video.png",
-        "status": "approved",
-        "sha256": "0673b70c8fae76b0523aa11d06538996f8841905180529eef1e7f6116a8c579f",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "0673b70c8fae76b0523aa11d06538996f8841905180529eef1e7f6116a8c579f"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_window_controls",
         "path": "art/scenes/transportation/monorail_window_controls.png",
-        "status": "approved",
-        "sha256": "4aa7e0b04768556d12bcba0f3429f5edaf5af6bafbb30afa2639183e6c386f1e",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "4aa7e0b04768556d12bcba0f3429f5edaf5af6bafbb30afa2639183e6c386f1e"
       },
       {
         "kind": "scene",
         "id": "transportation/municipal_bus",
         "path": "art/scenes/transportation/municipal_bus.png",
-        "status": "approved",
-        "sha256": "b1bc66c0360e9c483e419a8a76b72e95fc6e30198c2cb3827dd3eae2ee8d2877",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "b1bc66c0360e9c483e419a8a76b72e95fc6e30198c2cb3827dd3eae2ee8d2877"
       },
       {
         "kind": "scene",
         "id": "transportation/original_bus_stop",
         "path": "art/scenes/transportation/original_bus_stop.png",
-        "status": "approved",
-        "sha256": "6e8b028d7a5835eff6bff7ea17eb18efacbe00d79a1123d2f1603a40a58e98fe",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "6e8b028d7a5835eff6bff7ea17eb18efacbe00d79a1123d2f1603a40a58e98fe"
       },
       {
         "kind": "scene",
         "id": "transportation/pedestrian_footpath",
         "path": "art/scenes/transportation/pedestrian_footpath.png",
-        "status": "approved",
-        "sha256": "f1d882750584f63619660b483fd660fe3762e78bb27e75c0a8a4eb1cf724d477",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "f1d882750584f63619660b483fd660fe3762e78bb27e75c0a8a4eb1cf724d477"
       },
       {
         "kind": "scene",
         "id": "transportation/pneumatic_capsule",
         "path": "art/scenes/transportation/pneumatic_capsule.png",
-        "status": "approved",
-        "sha256": "5339018ee4db6b22f827b1a7e2728ad7ee8f3fa2cf224b50403ebef80766b020",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "5339018ee4db6b22f827b1a7e2728ad7ee8f3fa2cf224b50403ebef80766b020"
       },
       {
         "kind": "scene",
         "id": "transportation/pneumatic_dispatch",
         "path": "art/scenes/transportation/pneumatic_dispatch.png",
-        "status": "approved",
-        "sha256": "fc6f83ec3d21b1855a3da7066ed86577273910ff1b5102f4978611d149b0e87b",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "fc6f83ec3d21b1855a3da7066ed86577273910ff1b5102f4978611d149b0e87b"
       },
       {
         "kind": "scene",
         "id": "transportation/pneumatic_exterior",
         "path": "art/scenes/transportation/pneumatic_exterior.png",
-        "status": "approved",
-        "sha256": "1412423f40f472393ae760cbea47baa1c58491bfbe507b249340570e3f6bc76a",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "1412423f40f472393ae760cbea47baa1c58491bfbe507b249340570e3f6bc76a"
       },
       {
         "kind": "scene",
         "id": "transportation/pneumatic_interior",
         "path": "art/scenes/transportation/pneumatic_interior.png",
-        "status": "approved",
-        "sha256": "842835f406b06c89331cb0c27b2133fc72a785d2024a90705ae983b429a8d4fc",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "842835f406b06c89331cb0c27b2133fc72a785d2024a90705ae983b429a8d4fc"
       },
       {
         "kind": "scene",
         "id": "transportation/pneumatic_map",
         "path": "art/scenes/transportation/pneumatic_map.png",
-        "status": "approved",
-        "sha256": "c7ee49e8f90905a3807d52a1e69b082ed934f77c838971ab5ad4f97f520a8691",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "c7ee49e8f90905a3807d52a1e69b082ed934f77c838971ab5ad4f97f520a8691"
       },
       {
         "kind": "scene",
         "id": "transportation/pneumatic_receiving",
         "path": "art/scenes/transportation/states/transportation_exchange_pneumatic_receiving.png",
         "status": "reused",
-        "sha256": "58cef4f27fc6d9e2f9705aa1391b8863a03881fa0ded7cd364c4b83bd9242bb0",
-        "binding": "art/transportation.provenance.json"
+        "sha256": "58cef4f27fc6d9e2f9705aa1391b8863a03881fa0ded7cd364c4b83bd9242bb0"
       },
       {
         "kind": "scene",
         "id": "transportation/pneumatic_receiving_demo",
         "path": "art/scenes/transportation/pneumatic_receiving_demo.png",
-        "status": "approved",
-        "sha256": "3bb7b099f08f6d817f1d69bae59072d2c9e70c9e050a9327fa0ea576ff953b8a",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "3bb7b099f08f6d817f1d69bae59072d2c9e70c9e050a9327fa0ea576ff953b8a"
       },
       {
         "kind": "scene",
         "id": "transportation/promenade",
         "path": "art/scenes/transportation/promenade.png",
-        "status": "approved",
-        "sha256": "72f5503550ad0cb724daf43d404e749be5d3e356f1de40cb395b3d9c64b05718",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "72f5503550ad0cb724daf43d404e749be5d3e356f1de40cb395b3d9c64b05718"
       },
       {
         "kind": "scene",
         "id": "transportation/public_convenience_display",
         "path": "art/scenes/transportation/public_convenience_display.png",
-        "status": "approved",
-        "sha256": "a700df514bf466c0b51b59c7f443049a56e9c22cf00de19856f9f5ca4286163b",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "a700df514bf466c0b51b59c7f443049a56e9c22cf00de19856f9f5ca4286163b"
       },
       {
         "kind": "scene",
         "id": "transportation/residential_collection_point",
         "path": "art/scenes/transportation/residential_collection_point.png",
-        "status": "approved",
-        "sha256": "6906f4cf507473c71758ebab0aa8cf3bc47741b6822cfb32a36df18239c03f33",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "6906f4cf507473c71758ebab0aa8cf3bc47741b6822cfb32a36df18239c03f33"
       },
       {
         "kind": "scene",
         "id": "transportation/residential_street",
         "path": "art/scenes/transportation/residential_street.png",
-        "status": "approved",
-        "sha256": "f4bb8e33c40c9b8c9cd18ec2c5ac8c50fcebb3d43ae9dbb97467f883672294b4",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "f4bb8e33c40c9b8c9cd18ec2c5ac8c50fcebb3d43ae9dbb97467f883672294b4"
       },
       {
         "kind": "scene",
         "id": "transportation/sidewalk_controls",
         "path": "art/scenes/transportation/sidewalk_controls.png",
-        "status": "approved",
-        "sha256": "9a2dd89762ee00f719e7d720d8959af028b1e262bbf0dd2073bb250d559034f7",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "9a2dd89762ee00f719e7d720d8959af028b1e262bbf0dd2073bb250d559034f7"
       },
       {
         "kind": "scene",
         "id": "transportation/sidewalks",
         "path": "art/scenes/transportation/promenade.png",
         "status": "reused",
-        "sha256": "72f5503550ad0cb724daf43d404e749be5d3e356f1de40cb395b3d9c64b05718",
-        "binding": "art/transportation.provenance.json"
+        "sha256": "72f5503550ad0cb724daf43d404e749be5d3e356f1de40cb395b3d9c64b05718"
       },
       {
         "kind": "scene",
         "id": "transportation/street_furniture",
         "path": "art/scenes/transportation/street_furniture.png",
-        "status": "approved",
-        "sha256": "291ee218402bfdd80544866633897955013307724682a785b9658149cb7c6d8c",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "291ee218402bfdd80544866633897955013307724682a785b9658149cb7c6d8c"
       },
       {
         "kind": "scene",
         "id": "transportation/taxi_driver",
         "path": "art/scenes/transportation/taxi_driver.png",
-        "status": "approved",
-        "sha256": "64338f428aa821130e5089e131862ee1a1bad5ce76026b01daedcafd6025a8b5",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "64338f428aa821130e5089e131862ee1a1bad5ce76026b01daedcafd6025a8b5"
       },
       {
         "kind": "scene",
         "id": "transportation/taxi_interior",
         "path": "art/scenes/transportation/taxi_interior.png",
-        "status": "approved",
-        "sha256": "e6e9ed1ffa5b22ae2030e9e23d7471d06e2ffe75fb96a831153917b155a24c88",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "e6e9ed1ffa5b22ae2030e9e23d7471d06e2ffe75fb96a831153917b155a24c88"
       },
       {
         "kind": "scene",
         "id": "transportation/taxi_stand",
         "path": "art/scenes/transportation/taxi_stand.png",
-        "status": "approved",
-        "sha256": "8329a136fa7d74294d010dca9e16501f51c148a91bc71f592a3e9227eaadc261",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "8329a136fa7d74294d010dca9e16501f51c148a91bc71f592a3e9227eaadc261"
       },
       {
         "kind": "scene",
         "id": "transportation/temporary_bus_stop",
         "path": "art/scenes/transportation/temporary_bus_stop.png",
-        "status": "approved",
-        "sha256": "967a3e517476ca4767a2b88ca6feb2224d0d286a8c72780dbd6a7bc6cb6ff6b6",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "967a3e517476ca4767a2b88ca6feb2224d0d286a8c72780dbd6a7bc6cb6ff6b6"
       },
       {
         "kind": "scene",
         "id": "transportation/traffic_control",
         "path": "art/scenes/transportation/traffic_control.png",
-        "status": "approved",
-        "sha256": "829d86377a61a75a62a7f3cb12eb6132fa97f26788773ad84e90996d57cb6f0b",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "829d86377a61a75a62a7f3cb12eb6132fa97f26788773ad84e90996d57cb6f0b"
       },
       {
         "kind": "scene",
         "id": "transportation/transportation_exchange",
         "path": "art/scenes/transportation/transportation_exchange.png",
-        "status": "approved",
-        "sha256": "a04daf18fcd91026fc43e836ae629e54c800b41a76efd0ffd5f2867fe89d7fa3",
-        "binding": "art/transportation.provenance.json"
+        "status": "integrated",
+        "sha256": "a04daf18fcd91026fc43e836ae629e54c800b41a76efd0ffd5f2867fe89d7fa3"
       },
       {
         "kind": "scene",
