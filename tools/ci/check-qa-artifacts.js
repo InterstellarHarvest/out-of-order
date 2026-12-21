@@ -13,11 +13,16 @@
 //     visual-review run (boolean input, default false);
 //   - no artifact uploads a whole folder (only named files or *.png globs);
 //   - each suite's screenshot folders and results files equal what its own source writes, so a new
-//     suite or folder that is not uploaded and indexed fails here.
+//     suite or folder that is not uploaded and indexed fails here;
+//   - browser shards (game issue #43): every browser suite is in exactly one shard of tools/ci/browser-shards.js and
+//     its step runs only in that shard; manual chromium runs only Chromium; every suite takes its browsers from
+//     game/qa/qa-browsers.js, which refuses unknown or empty names.
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const IDX = require('./qa-artifact-index.js');
+const SH = require('./browser-shards.js');
+const qaBrowsers = require('../../game/qa/qa-browsers.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const WF = '.github/workflows/qa.yml';
@@ -52,7 +57,7 @@ function steps(jobLines) {
     return {
       name: get('name'), id: get('id'), if: get('if'), uses: get('uses'), run: get('run'),
       runBlock: (/^\s+run: \|\n((?:\s{10}.*\n?)+)/m.exec(body) || [])[1] || '',
-      artifact: (/^\s+name: (\S+)\s*$/m.exec(body.split('\n').filter(x => /^\s{10}name:/.test(x)).join('\n')) || [])[1] || null,
+      artifact: (/^\s+name: (.+?)\s*$/m.exec(body.split('\n').filter(x => /^\s{10}name:/.test(x)).join('\n')) || [])[1] || null,
       retention: (/^\s+retention-days: (\d+)/m.exec(body) || [])[1] || null,
       paths: pathBlock ? pathBlock[1].split('\n').map(s => s.trim()).filter(Boolean) : null,
       body
@@ -60,11 +65,11 @@ function steps(jobLines) {
   });
 }
 const J = jobs();
-check('workflow has the content and browsers jobs', J.content && J.browsers, Object.keys(J));
-const content = steps(J.content || []), browsers = steps(J.browsers || []);
+check('workflow has the scope, content and browsers jobs', J.scope && J.content && J.browsers, Object.keys(J));
+const scopeJob = steps(J.scope || []), content = steps(J.content || []), browsers = steps(J.browsers || []);
 const uploads = [...content, ...browsers].filter(s => s.uses && s.uses.startsWith('actions/upload-artifact@'));
-const checkouts = [content, browsers].map(group => group.find(s => s.uses === 'actions/checkout@v4'));
-check('both jobs use full-history partial clone for historical art source byte checks',
+const checkouts = [scopeJob, content, browsers].map(group => group.find(s => s.uses === 'actions/checkout@v4'));
+check('every job uses a full-history partial clone (historical art source byte checks, changed-scope diffs)',
   checkouts.every(s => s && /fetch-depth: 0/.test(s.body) && /filter: blob:none/.test(s.body)));
 
 // --- Retention and folder uploads on every artifact. ----------------------------------------------
@@ -77,9 +82,11 @@ for (const u of uploads) {
   }
 }
 const byName = Object.fromEntries(uploads.map(u => [u.artifact, u]));
-check('artifacts are exactly qa-content, qa-browsers-summary, qa-browsers-failure-screenshots, qa-browsers-screenshots',
-  same(Object.keys(byName), ['qa-content', 'qa-browsers-summary', 'qa-browsers-failure-screenshots', 'qa-browsers-screenshots']), Object.keys(byName));
-const qc = byName['qa-content'], qs = byName['qa-browsers-summary'], qf = byName['qa-browsers-failure-screenshots'], qp = byName['qa-browsers-screenshots'];
+// One set of browser artifacts per shard: names must be unique within a run, so each carries the shard (game issue #43).
+const PER_SHARD = '-${{ matrix.artifact }}';
+check('artifacts are exactly qa-content and, per browser shard, qa-browsers-summary, qa-browsers-failure-screenshots, qa-browsers-screenshots',
+  same(Object.keys(byName), ['qa-content', 'qa-browsers-summary' + PER_SHARD, 'qa-browsers-failure-screenshots' + PER_SHARD, 'qa-browsers-screenshots' + PER_SHARD]), Object.keys(byName));
+const qc = byName['qa-content'], qs = byName['qa-browsers-summary' + PER_SHARD], qf = byName['qa-browsers-failure-screenshots' + PER_SHARD], qp = byName['qa-browsers-screenshots' + PER_SHARD];
 check('qa-content: every run, 7 days', qc && qc.if === 'always()' && qc.retention === '7', qc && [qc.if, qc.retention]);
 check('qa-browsers-summary: every run, 7 days', qs && qs.if === 'always()' && qs.retention === '7', qs && [qs.if, qs.retention]);
 const VISUAL = "github.event_name == 'workflow_dispatch' && inputs.visual_review";
@@ -91,7 +98,7 @@ check('the three browser uploads are the last steps of the browsers job (they se
   browsers.length >= 3 && same(browsers.slice(-3), [qs, qf, qp]));
 
 // --- Nothing can hide a test failure. -------------------------------------------------------------
-const coe = [...content, ...browsers].filter(s => /^\s+continue-on-error:/m.test(s.body));
+const coe = [...scopeJob, ...content, ...browsers].filter(s => /^\s+continue-on-error:/m.test(s.body));
 const coeAllowed = s => uploads.includes(s) || s.run === 'node tools/story-sync/sync.js status';
 check('continue-on-error only on uploads and the informational drift report', coe.every(coeAllowed), coe.filter(s => !coeAllowed(s)).map(s => s.name));
 const PW_IF = "(success() || failure()) && steps.pw.outcome == 'success'";
@@ -99,7 +106,8 @@ for (const suite of IDX.SUITES) {
   const st = browsers.find(s => s.id === suite.id);
   const cmd = st ? (st.run !== '|' ? st.run : st.runBlock) : '';
   check(`QA step ${suite.id}: present, runs ${suite.script}`, st && cmd.includes('node ' + suite.script), st && cmd);
-  check(`QA step ${suite.id}: run condition unchanged`, st && (st.if === null || st.if === PW_IF), st && st.if);
+  // Runs after any earlier suite's failure, once Playwright installed, and only in the shard that owns it (game issue #43).
+  check(`QA step ${suite.id}: run condition unchanged, gated to its shard`, st && st.if === PW_IF + " && contains(matrix.suites, ' " + suite.id + " ')", st && st.if);
   // The exit code of the suite is the step's result: no "|| true", "; exit 0" or similar, except the
   // layout lab, whose 8 known failures are then gated by exact name in the same step.
   const lines = cmd.split('\n').map(l => l.trim()).filter(Boolean);
@@ -129,25 +137,65 @@ check('pull_request and push to main ignore documentation-only changes (docs/105
 check('workflow_dispatch has a scope input: quick | chromium | full, default quick',
   /\n      scope:\n        description: .*\n        type: choice\n        options: \[quick, chromium, full\]\n        default: quick\n/.test(text));
 const SKIP_IF = "    if: github.event_name != 'pull_request' || !github.event.pull_request.draft";
-check('content job skips only draft PRs (exact condition)',
-  (J.content || []).filter(l => /^    if:/.test(l)).length === 1 && (J.content || []).includes(SKIP_IF), (J.content || []).filter(l => /^    if:/.test(l)));
-check('content exposes changed-scope browser_full to the browser job',
-  (J.content || []).includes('    outputs:') && (J.content || []).includes('      browser_full: ${{ steps.scope.outputs.browser_full }}'));
+for (const job of ['scope', 'content']) {
+  check(`${job} job skips only draft PRs (exact condition)`,
+    (J[job] || []).filter(l => /^    if:/.test(l)).length === 1 && (J[job] || []).includes(SKIP_IF), (J[job] || []).filter(l => /^    if:/.test(l)));
+}
+check('content waits only for the scope job (it runs beside the browser shards; game issue #43)', (J.content || []).includes('    needs: scope'));
+check('scope exposes story_import, browser_full and the browser shards',
+  (J.scope || []).includes('    outputs:') && ['story_import: ${{ steps.scope.outputs.story_import }}', 'browser_full: ${{ steps.scope.outputs.browser_full }}', 'shards: ${{ steps.shards.outputs.shards }}']
+    .every(o => (J.scope || []).includes('      ' + o)));
 const BROWSER_IF = `    if: >-
       (github.event_name == 'pull_request' && !github.event.pull_request.draft &&
-       (needs.content.outputs.browser_full == 'true' || contains(github.event.pull_request.labels.*.name, 'full-browser-qa')))
+       (needs.scope.outputs.browser_full == 'true' || contains(github.event.pull_request.labels.*.name, 'full-browser-qa')))
       || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v'))
       || (github.event_name == 'workflow_dispatch' && inputs.scope != 'quick')`;
 check('browsers run only for sensitive PRs, full-browser-qa label, version tags or manual chromium/full',
-  (J.browsers || []).includes('    needs: content') && (J.browsers || []).join('\n').includes(BROWSER_IF) &&
+  (J.browsers || []).includes('    needs: scope') && (J.browsers || []).join('\n').includes(BROWSER_IF) &&
   (J.browsers || []).filter(l => /^    if:/.test(l)).length === 1);
-// The complete two-browser run needs more than 45 minutes on GitHub's runner (docs/105 section 2): a job timeout must
-// never silently drop the last suites (run 45313464297 lost M2 reception, polish lab and layout lab at 45).
-check('browser job allows the complete Chromium + Firefox run (timeout-minutes >= 105; docs/105, docs/108)',
-  (J.browsers || []).some(l => /^    timeout-minutes: (\d+)$/.test(l) && Number(l.match(/(\d+)$/)[1]) >= 105), (J.browsers || []).filter(l => /timeout-minutes/.test(l)));
-check('browser job picks Chromium-only only for manual chromium; automated/full uses both browsers',
-  (J.browsers || []).includes("      QA_BROWSERS: ${{ github.event_name == 'workflow_dispatch' && inputs.scope == 'chromium' && 'chromium' || 'chromium,firefox' }}")
-  && /playwright" install --with-deps \$\{QA_BROWSERS\/\/,\/ \}/.test((J.browsers || []).join('\n')));
+// Browser shards (game issue #43, docs/105 section 6). The one job that ran every suite in both browsers grew past its
+// 105-minute limit with Chapter 7 (run 50868981877 lost 12 suites). Each shard is a job of its own with the same limit,
+// sized by tools/ci/browser-shards.js so a timeout can never silently drop suites again.
+const BJ = (J.browsers || []).join('\n');
+check('browser jobs are the shard matrix from the scope job, and one failing shard does not cancel the others',
+  BJ.includes('    strategy:\n      fail-fast: false\n      matrix: ${{ fromJSON(needs.scope.outputs.shards) }}\n') && BJ.includes('    name: browsers ${{ matrix.name }}\n'));
+check(`each browser job allows ${SH.TIMEOUT} minutes (tools/ci/browser-shards.js TIMEOUT)`,
+  (J.browsers || []).filter(l => /^    timeout-minutes:/.test(l)).join() === '    timeout-minutes: ' + SH.TIMEOUT, (J.browsers || []).filter(l => /timeout-minutes/.test(l)));
+for (const sh of SH.SHARDS) check(`shard ${sh.name}: estimate ${SH.minutes(sh).toFixed(1)} min within the ${SH.SHARD_BUDGET}-minute budget (limit ${SH.TIMEOUT})`, SH.minutes(sh) <= SH.SHARD_BUDGET && SH.SHARD_BUDGET < SH.TIMEOUT);
+const owner = {};
+for (const sh of SH.SHARDS) for (const [id] of sh.suites) (owner[id] = owner[id] || []).push(sh.name);
+check('every browser suite is in exactly one shard, and every shard suite is a browser suite',
+  IDX.SUITES.every(x => (owner[x.id] || []).length === 1) && Object.keys(owner).every(id => IDX.SUITES.some(x => x.id === id)),
+  { unassigned: IDX.SUITES.filter(x => !owner[x.id]).map(x => x.id), twice: Object.keys(owner).filter(id => owner[id].length > 1), unknown: Object.keys(owner).filter(id => !IDX.SUITES.some(x => x.id === id)) });
+check('each browser job runs only its shard\'s browsers (QA_BROWSERS = matrix.browsers) and installs only those',
+  (J.browsers || []).includes('      QA_BROWSERS: ${{ matrix.browsers }}') && /playwright" install --with-deps \$\{QA_BROWSERS\/\/,\/ \}/.test(BJ));
+const shardsStep = scopeJob.find(s => s.id === 'shards');
+check('the shard matrix is Chromium only for manual chromium; automated and full runs use both browsers',
+  shardsStep && shardsStep.run === `node tools/ci/browser-shards.js "\${{ github.event_name == 'workflow_dispatch' && inputs.scope == 'chromium' && 'chromium' || 'chromium,firefox' }}"`, shardsStep && shardsStep.run);
+{
+  const chromium = SH.matrix('chromium').include, full = SH.matrix('chromium,firefox').include;
+  const suitesIn = (m, b) => m.filter(e => e.browsers.split(',').includes(b)).flatMap(e => e.suites.trim().split(' '));
+  check('scope=chromium: no job selects Firefox, and every suite runs in Chromium', chromium.every(e => e.browsers === 'chromium') && same(suitesIn(chromium, 'chromium'), IDX.SUITES.map(x => x.id)), chromium.map(e => e.name));
+  check('scope=full: every suite runs in Chromium and in Firefox, once each', same(suitesIn(full, 'chromium'), IDX.SUITES.map(x => x.id)) && same(suitesIn(full, 'firefox'), IDX.SUITES.map(x => x.id)), full.map(e => e.name));
+  check('scope=full: one browser per job, except the layout lab\'s cross-browser shard', full.every(e => e.browsers.split(',').length === 1 || e.suites === ' layout_lab '), full.map(e => e.name + ':' + e.browsers));
+  check('shard matrix names and artifact suffixes are unique', new Set(full.map(e => e.name)).size === full.length && new Set(full.map(e => e.artifact)).size === full.length && full.every(e => /^[\w-]+$/.test(e.artifact)));
+}
+// The browser selector (game/qa/qa-browsers.js): one contract for every suite (game issue #43).
+{
+  const sel = (v) => { try { return qaBrowsers(v); } catch (e) { return 'throws'; } };
+  check('QA_BROWSERS=chromium selects Chromium only', JSON.stringify(sel({ QA_BROWSERS: 'chromium' })) === '["chromium"]');
+  check('QA_BROWSERS=firefox selects Firefox only', JSON.stringify(sel({ QA_BROWSERS: 'firefox' })) === '["firefox"]');
+  check('QA_BROWSERS=chromium,firefox selects both', JSON.stringify(sel({ QA_BROWSERS: 'chromium,firefox' })) === '["chromium","firefox"]');
+  check('QA_BROWSERS unset or empty: the documented default, both browsers', JSON.stringify(sel({})) === '["chromium","firefox"]' && JSON.stringify(sel({ QA_BROWSERS: '' })) === '["chromium","firefox"]');
+  check('legacy BROWSERS is read when QA_BROWSERS is unset', JSON.stringify(sel({ BROWSERS: 'firefox' })) === '["firefox"]');
+  for (const bad of ['webkit', 'chromium,', 'Chromium', 'chromium firefox', 'chromium,chromium', ','])
+    check(`QA_BROWSERS="${bad}" fails explicitly`, sel({ QA_BROWSERS: bad }) === 'throws');
+  for (const suite of IDX.SUITES) {
+    const src = fs.readFileSync(path.join(ROOT, suite.script), 'utf8').split('\n').filter(l => !/^\s*\/\//.test(l)).join('\n');
+    check(`${suite.id}: browsers come from game/qa/qa-browsers.js, never hard-coded or read from the environment directly`,
+      /require\('[./]*(?:game\/qa\/)?qa-browsers\.js'\)\(\)/.test(src) && !/process\.env\.(?:QA_)?BROWSERS/.test(src) && !/\[\s*'chromium'\s*,\s*'firefox'\s*\]/.test(src));
+  }
+}
 const scopeRules = require('./changed-scope.js');
 const scopeCases = [
   { files: ['docs/105_CI_MINUTES_POLICY.md'], import: false, browser: false },
@@ -158,6 +206,7 @@ const scopeCases = [
   { files: ['art/scenes/pavilion_reboot/arrival.png'], import: false, browser: true },
   { files: ['tools/layout-lab/js/stage.js'], import: false, browser: true },
   { files: ['tools/story-import/import.js'], import: true, browser: true },
+  { files: ['game/qa/qa-browsers.js'], import: false, browser: true },
   { files: ['.github/workflows/other.yml'], import: false, browser: false }
 ];
 for (const c of scopeCases) {
@@ -165,11 +214,10 @@ for (const c of scopeCases) {
   check(`changed-scope ${c.files[0]} (import=${c.import}, browser=${c.browser})`,
     actual.story_import === c.import && actual.browser_full === c.browser, actual);
 }
-const contentSteps = steps(J.content || []);
-const scopeStep = contentSteps.find(s => s.id === 'scope'), siStep = contentSteps.find(s => s.run === 'node game/qa/validate_story_import.js');
-check('the story-import acceptance suite runs exactly when changed-scope says so, or on a manual chromium/full run',
-  scopeStep && /^node tools\/ci\/changed-scope\.js /.test(scopeStep.run) && siStep && contentSteps.indexOf(scopeStep) < contentSteps.indexOf(siStep)
-  && siStep.if === "(github.event_name != 'workflow_dispatch' && steps.scope.outputs.story_import == 'true') || (github.event_name == 'workflow_dispatch' && inputs.scope != 'quick')",
+const scopeStep = scopeJob.find(s => s.id === 'scope'), siStep = content.find(s => s.run === 'node game/qa/validate_story_import.js');
+check('the story-import acceptance suite runs exactly when changed-scope (scope job) says so, or on a manual chromium/full run',
+  scopeStep && /^node tools\/ci\/changed-scope\.js /.test(scopeStep.run) && siStep
+  && siStep.if === "(github.event_name != 'workflow_dispatch' && needs.scope.outputs.story_import == 'true') || (github.event_name == 'workflow_dispatch' && inputs.scope != 'quick')",
   siStep && siStep.if);
 
 const idxStep = browsers.find(s => s.run === 'node tools/ci/qa-artifact-index.js');
@@ -178,7 +226,8 @@ check('artifact index runs on every run before the uploads, with job status, vis
   !/continue-on-error/.test(idxStep.body) &&
   /JOB_STATUS: \$\{\{ job\.status \}\}/.test(idxStep.body) &&
   /VISUAL_REVIEW: \$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.visual_review \}\}/.test(idxStep.body) &&
-  /STEP_OUTCOMES: \$\{\{ toJSON\(steps\) \}\}/.test(idxStep.body));
+  /STEP_OUTCOMES: \$\{\{ toJSON\(steps\) \}\}/.test(idxStep.body) &&
+  /SHARD: \$\{\{ matrix\.name \}\}/.test(idxStep.body) && /SHARD_SUITES: \$\{\{ matrix\.suites \}\}/.test(idxStep.body));
 const ignore = fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8');
 check('.gitignore covers the index and the staging folder', /^game\/qa\/ci_artifact_index_\*\.json$/m.test(ignore) && new RegExp('^' + IDX.STAGE + '/$', 'm').test(ignore));
 

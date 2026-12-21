@@ -51,7 +51,7 @@ const server = http.createServer((req, res) => {
   const pickups = Object.keys(START).filter((k) => /^ch6-inv-/.test(k) && !/^ch6-inv-(all-four|cabinet)/.test(k));
   const allFour = Object.keys(START).filter((k) => /^ch6-inv-all-four-/.test(k));
   if (pickups.length !== 11 || allFour.length !== 4) throw new Error('review starts: expected 11 pickup and 4 all-four starts, got ' + pickups.length + ' / ' + allFour.length);
-  for (const B of (process.env.QA_BROWSERS || 'chromium,firefox').split(',')) {
+  for (const B of require('./qa-browsers.js')()) {
     const browser = await pw[B].launch();
     const errs = [];
     const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });

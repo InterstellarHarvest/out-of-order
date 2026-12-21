@@ -80,7 +80,7 @@ const look = (page) => page.evaluate(() => {
 (async () => {
   const server = await startServer();
   const url = 'http://127.0.0.1:' + server.address().port + '/game/index.html';
-  for (const name of ['chromium', 'firefox']) {
+  for (const name of require('./qa-browsers.js')()) {
     const browser = await playwright[name].launch();
     const context = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
     // Track the scene aperture's lowest opacity between looks (a fade would dip below 1).

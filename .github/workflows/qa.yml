@@ -1,10 +1,15 @@
-# Game QA (docs/84 section 7; minutes policy docs/105). Two jobs:
+# Game QA (docs/84 section 7; minutes policy docs/105). Three jobs:
+#   scope     seconds: which expensive checks the change needs (tools/ci/changed-scope.js) and the browser shards
+#             (tools/ci/browser-shards.js). The content job and the browser shards both wait only for it, so they
+#             run at the same time (game issue #43).
 #   content   Node only, ~5 min: the storyboard import (built + compared with the committed file), the
 #             storyboard sync, the glyph ink table, the rules, both route validators, the chapter art and
 #             route validators and the static asset checks. The story-import acceptance suite (~15-19 min)
 #             runs only when the change can affect the importer (tools/ci/changed-scope.js) and on manual
 #             chromium/full runs.
-#   browsers  Playwright, headless Linux: every browser suite. AUTOMATIC on non-draft PRs affecting
+#   browsers  Playwright, headless Linux: every browser suite, split into parallel shards (game issue #43,
+#             docs/105 section 6): each shard runs a few suites in ONE browser on its own runner (the layout lab
+#             runs with every selected browser in one shard, to compare them). AUTOMATIC on non-draft PRs affecting
 #             game, story, art, runtime labs or QA; also on release tags (v*) or a PR labeled
 #             full-browser-qa. Manual chromium/full runs remain available. Regular main pushes
 #             rely on the PR gate instead of paying for a second full browser run.
@@ -15,20 +20,21 @@
 #   documentation-only change (docs/**, *.md, *.tsv)    nothing
 #   draft pull request                                  nothing
 #   non-draft routine PR / push to main                 content job (quick)
-#   gameplay/art/story PR or PR labeled full-browser-qa both jobs, Chromium + Firefox
-#   push of version tag v*                              both jobs, Chromium + Firefox
+#   gameplay/art/story PR or PR labeled full-browser-qa both jobs, Chromium + Firefox shards
+#   push of version tag v*                              both jobs, Chromium + Firefox shards
 #   Actions > QA > Run workflow, scope quick            content job (quick)
-#   ... scope chromium                                  everything, browsers in Chromium only
-#   ... scope full                                      everything, Chromium and Firefox
+#   ... scope chromium                                  everything, browser shards in Chromium only
+#   ... scope full                                      everything, Chromium and Firefox shards
 # The free local gate is tools/ci/run-local-qa.js; browser results must pass before major PR merges.
 # CI environment limits are recorded in docs/84 section 7.2 (no Safari/WebKit by owner rule, Linux
 # runners only, timing-sensitive checks are the first suspects in a one-off failure).
 #
 # Artifacts (docs/100). The browser screenshots are about 300 MB per run, so:
 #   qa-content                       content-job JSON results          every run       7 days
-#   qa-browsers-summary              browser JSON results + index      every run       7 days
-#   qa-browsers-failure-screenshots  PNGs of the FAILED suites only    failed run      1 day
-#   qa-browsers-screenshots          every PNG of every suite          visual review   1 day
+#   qa-browsers-summary-<shard>              browser JSON results + index      every run       7 days
+#   qa-browsers-failure-screenshots-<shard>  PNGs of the FAILED suites only    failed run      1 day
+#   qa-browsers-screenshots-<shard>          every PNG of every suite          visual review   1 day
+# (one of each per browser shard, named by the shard: artifact names must be unique within a run).
 # A manual visual-review run: Actions > QA > Run workflow, choose the branch, scope chromium or full,
 # tick visual_review (gh workflow run qa.yml --ref <branch> -f scope=full -f visual_review=true).
 # Upload steps are continue-on-error, so a refused upload can neither fail a passing run nor pass a
@@ -52,7 +58,7 @@ on:
         type: boolean
         default: false
       scope:
-        description: 'quick = the content checks only (~5 min); chromium = everything, browsers in Chromium only (~35 min); full = everything in Chromium and Firefox (~90 min)'
+        description: 'quick = the content checks only (~5 min); chromium = everything, browser shards in Chromium only; full = everything in Chromium and Firefox shards (the longest shard ~45 min)'
         type: choice
         options: [quick, chromium, full]
         default: quick
@@ -65,12 +71,36 @@ permissions:
   contents: read
 
 jobs:
-  content:
+  scope:
     # Draft PRs run nothing (docs/100 section 9, docs/105).
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     outputs:
+      story_import: ${{ steps.scope.outputs.story_import }}
       browser_full: ${{ steps.scope.outputs.browser_full }}
+      shards: ${{ steps.shards.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Which expensive checks this change needs (docs/105)
+        id: scope
+        run: node tools/ci/changed-scope.js "${{ github.event.pull_request.base.sha || github.event.before }}" "${{ github.sha }}"
+      # Manual chromium runs only the Chromium shards; everything else runs Chromium and Firefox (game issue #43).
+      - name: Browser QA shards (game issue #43)
+        id: shards
+        run: node tools/ci/browser-shards.js "${{ github.event_name == 'workflow_dispatch' && inputs.scope == 'chromium' && 'chromium' || 'chromium,firefox' }}"
+
+  content:
+    needs: scope
+    # Draft PRs run nothing (docs/100 section 9, docs/105).
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
     # The story-import acceptance suite re-walks every reachable state per case (~15-19 min); it runs when
     # the change can affect the importer (tools/ci/changed-scope.js) and on every manual chromium/full run.
     # docs/114: Chapter 6's witness walk adds ~30 s to each of its ~54 builds (~33 min locally; the whole job ~36 min on
@@ -92,9 +122,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Which expensive checks this change needs (docs/105)
-        id: scope
-        run: node tools/ci/changed-scope.js "${{ github.event.pull_request.base.sha || github.event.before }}" "${{ github.sha }}"
       # --verify builds story/ (the full import + reachability walk, as --check did) and compares the result
       # with the committed file: a build error or a stale/hand-edited file both fail here.
       - name: Generated story is up to date with story/ (builds it; not stale, not hand-edited)
@@ -117,7 +144,7 @@ jobs:
       - name: Rules (story engine, fixtures, mutants)
         run: node game/qa/validate_story.js
       - name: Story import acceptance (incl. Focus A, dice checks, content independence)
-        if: (github.event_name != 'workflow_dispatch' && steps.scope.outputs.story_import == 'true') || (github.event_name == 'workflow_dispatch' && inputs.scope != 'quick')
+        if: (github.event_name != 'workflow_dispatch' && needs.scope.outputs.story_import == 'true') || (github.event_name == 'workflow_dispatch' && inputs.scope != 'quick')
         run: node game/qa/validate_story_import.js
       - name: Biology Park routes (engine; every Chapter 2 node and check outcome, gating, antidotes)
         run: node game/qa/validate_ch02_routes.js
@@ -179,23 +206,25 @@ jobs:
     # Run both browsers before gameplay-sensitive PR merges, on release tags, or when a PR owner
     # explicitly requests full-browser-qa. Routine main pushes do not duplicate the PR run.
     # Manual chromium/full runs remain available (docs/105).
-    needs: content
+    needs: scope
     if: >-
       (github.event_name == 'pull_request' && !github.event.pull_request.draft &&
-       (needs.content.outputs.browser_full == 'true' || contains(github.event.pull_request.labels.*.name, 'full-browser-qa')))
+       (needs.scope.outputs.browser_full == 'true' || contains(github.event.pull_request.labels.*.name, 'full-browser-qa')))
       || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v'))
       || (github.event_name == 'workflow_dispatch' && inputs.scope != 'quick')
+    # One job per shard (tools/ci/browser-shards.js; game issue #43, docs/105 section 6). The single job ran every suite in
+    # Chromium then Firefox; with Chapter 7 it needed over three hours and its 105-minute limit cut it off inside Chapter 4
+    # (run 50868981877, 12 suites never run). Each shard now runs a few suites in one browser at the same time as the others;
+    # the longest (Chapter 7, one browser) is ~45 minutes. A shard that fails does not stop the others (fail-fast: false).
+    name: browsers ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.scope.outputs.shards) }}
     runs-on: ubuntu-24.04
-    # Both browsers measured on GitHub's runner 2026-11-24 (run 45313464297): Playwright install ~12 min, then the
-    # suites ~32 min through Chapter 3 alone; at 45 minutes the job was cut off before M2 reception, polish lab and
-    # layout lab (as was main's run 45262294661). 75 left room for the complete Chromium + Firefox run until
-    # game issue #32 (docs/108): run 47198139594 reached Chapter 4 at 54 minutes (install ~6, earlier suites ~48)
-    # and was cut off 21 minutes into it. Chapter 4 now plays 26 redesign moments per browser (~25 min locally),
-    # and ~11 minutes of suites follow it, so the complete run is ~90 minutes. 105 leaves room for it.
-    timeout-minutes: 105
+    timeout-minutes: 90
     env:
       PLAYWRIGHT_VERSION: 1.59.1
-      QA_BROWSERS: ${{ github.event_name == 'workflow_dispatch' && inputs.scope == 'chromium' && 'chromium' || 'chromium,firefox' }}
+      QA_BROWSERS: ${{ matrix.browsers }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -215,86 +244,87 @@ jobs:
           echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
       - name: Assets (in the browser)
         id: assets_browser
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' assets_browser ')
         run: node game/qa/validate_assets.js --browser
       - name: Imported story in the browser (Narrative B, dialogue, Focus A, dice checks, saves, draft stamp)
         id: story
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' story ')
         run: node game/qa/run_story_qa.js
       - name: House of Tomorrow full branch acceptance (actual Prologue inventory, 9 routes in two browsers)
         id: ch01_routes
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch01_routes ')
         run: node game/qa/run_ch01_routes_qa.js
       - name: Chapter 1 production art in the game (album pages, storage, pedestal, RETURNS, House views; pixels vs source; reloads)
         id: ch01_art
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch01_art ')
         run: node game/qa/run_ch01_art_qa.js
       - name: Rest Assured death presentation proof (feature-gated; geometry, A1 parity, backdrop, isolation, cause selection)
         id: end_presentation
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' end_presentation ')
         run: node game/qa/run_end_presentation_qa.js
       - name: Death controls in the game (RETRY / CHECKPOINT / EXIT, reloads, save compatibility, two browsers)
         id: death_controls
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' death_controls ')
         run: node game/qa/run_death_controls_qa.js
       - name: Chapter 2 production art in the game (scenes, conversations, Focus A, items, death popups; pixels vs source; docs/102)
         id: ch02_art
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch02_art ')
         run: node game/qa/run_ch02_art_qa.js
       - name: Biology Park full routes + Scene Pickup Inspector (House hand-offs, antidote kits, two browsers)
         id: ch02_routes
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch02_routes ')
         run: node game/qa/run_ch02_routes_qa.js
       - name: Chapter 3 Pavilion in the game (Chapter 2 hand-off, every scene + conversation pair pixel-compared, SHOW / USE, dice, incidental voices, '%', reload, endings; docs/104)
         id: ch03
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch03 ')
         run: node game/qa/run_ch03_qa.js
       - name: Chapter 4 + Form 27B-6 printer in the game (Chapter 3 hand-off, printer at every boundary incl. skip / reload / reduced motion / scale, INSPECT, timed conditional art, four fatal popups, CHECKPOINT; game issue #27)
         id: ch04
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch04 ')
         run: node game/qa/run_ch04_qa.js
       - name: Form 27B-6 artwork preloading (game issue #31; slowed, cut-off and held paper downloads, no-cache, reload, skip while loading and once shown, new game on the menu painting, two boundaries in one page, reduced motion)
         id: printer_preload
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' printer_preload ')
         run: node game/qa/run_printer_preload_qa.js
       - name: Locked cards in the game (real states in Prologue-to-Chapter-5 play; disabled, unfocusable, inert, after the open cards; game issue #29)
         id: locked_cards
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' locked_cards ')
         run: node game/qa/run_locked_cards_qa.js
       - name: Main menu in the game (first launch, NEW GAME -> Prologue printer, CONTINUE, overwrite confirmation, unreadable save, keyboard, reduced motion, reload, ?nomenu / ?new; game issue #37)
         id: main_menu
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' main_menu ')
         run: node game/qa/run_main_menu_qa.js
       - name: Chapter 5 in the game (Chapter 4 -> 5 printer from all three park exits and the route opening, no replay on reload / RETRY / CHECKPOINT, every review moment's scene at exact 4x, B31 aftermath timing, twelve death popups at 2x, inventory scrolling, SHOUT "SIT!". card, glyph fallback, silent SHOW; docs/109)
         id: ch05
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch05 ')
         run: node game/qa/run_ch05_qa.js
       - name: Chapter 6 in the game (Chapter 5 -> 6 printer from all five endings and the arrival variant, no replay on reload / RETRY / CHECKPOINT, every review moment's layers = the engine's selection and the approved PNGs at 4x / 1x, every Chapter 6 image covered, silent gestures, seven death popups at 2x, departures, middle dot; docs/114)
         id: ch06
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch06 ')
         run: node game/qa/run_ch06_qa.js
       - name: Chapter 6 inventory enhancement in the game (each pickup adds its item once with the ITEM RECEIVED notice and survives a reload; six visible slots, scrolling to every held item, the approved slot and inspect art, READ on the printed items, all four held at every departure; docs/115)
         id: ch06_inventory
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch06_inventory ')
         run: node game/qa/run_ch06_inventory_qa.js
       - name: Chapter 7 in the game (Chapter 6 -> 7 printer from all four departures with the route and belongings openings, the four Chapter 6 collectibles carried and resumed, no replay on reload / RETRY / CHECKPOINT, every review moment's layers = the engine's selection and the approved PNGs at 4x / 1x incl. conditional regions and typed beats, every Chapter 7 image covered, gestures, pickups and inspect art, eight death popups at 2x, the surviving exit, glyph fallbacks; docs/116)
         id: ch07
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch07 ')
         run: node game/qa/run_ch07_qa.js
       - name: Presentation capabilities in the game (text-led scene held without a fade, voice-led dialogue on Narrative B with labels, reload; storyboard docs/137)
         id: presentation
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' presentation ')
         run: node game/qa/run_presentation_qa.js
       - name: M2 reception game (regression fixture, ?story=reception)
         id: m2_reception
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' m2_reception ')
         run: node game/qa/run_qa.js
       - name: Polish lab
         id: polish_lab
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' polish_lab ')
         run: node tools/m2-reception-polish-lab/qa/run_qa.js
       - name: Layout lab (only the 8 known failures allowed)
         id: layout_lab
-        if: (success() || failure()) && steps.pw.outcome == 'success'
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' layout_lab ')
         run: |
           rm -f tools/layout-lab/qa/qa_results.json
           node tools/layout-lab/qa/run_qa.js || true
@@ -309,13 +339,15 @@ jobs:
           JOB_STATUS: ${{ job.status }}
           VISUAL_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.visual_review }}
           STEP_OUTCOMES: ${{ toJSON(steps) }}
+          SHARD: ${{ matrix.name }}
+          SHARD_SUITES: ${{ matrix.suites }}
         run: node tools/ci/qa-artifact-index.js
       - name: Results summary (every run, 7 days)
         if: always()
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: qa-browsers-summary
+          name: qa-browsers-summary-${{ matrix.artifact }}
           retention-days: 7
           path: |
             game/qa/ci_artifact_index_browsers.json
@@ -345,7 +377,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: qa-browsers-failure-screenshots
+          name: qa-browsers-failure-screenshots-${{ matrix.artifact }}
           retention-days: 1
           # PNGs are already compressed; zipping them again only costs time.
           compression-level: 0
@@ -357,7 +389,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: qa-browsers-screenshots
+          name: qa-browsers-screenshots-${{ matrix.artifact }}
           retention-days: 1
           compression-level: 0
           path: |

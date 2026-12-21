@@ -2230,7 +2230,7 @@ async function compareBrowsers(base, a, b) {
   const base = `http://127.0.0.1:${server.address().port}`;
   const defaults = {};
   const versions = {};
-  const names = (process.env.QA_BROWSERS || 'chromium,firefox').split(',');
+  const names = require('../../../game/qa/qa-browsers.js')();
   for (const name of names) {
     const b = await playwright[name].launch();
     versions[name] = b.version();
@@ -2239,7 +2239,8 @@ async function compareBrowsers(base, a, b) {
     await fileSmoke(name);
     await shippedDefaults(name, base);
   }
-  await retinaCheck(base);
+  // The 2x-display check is a Chromium one (deviceScaleFactor): run when Chromium is selected (game issue #43).
+  if (names.includes('chromium')) await retinaCheck(base);
   const crossBrowser = defaults.firefox && defaults.chromium ? await compareBrowsers(base, defaults.chromium, defaults.firefox) : null;
   if (crossBrowser) check('both', 'Chromium and Firefox agree within 1 colour level', crossBrowser.maxChannelDelta <= 1, crossBrowser);
   server.close();
