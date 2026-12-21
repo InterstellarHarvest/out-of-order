@@ -56,7 +56,7 @@ Asked during the work. The owner chose the recommended option each time.
 | An ending reached only by a recorded route counts as reached (56/56) | `game/js/rules.js` |
 | A reused scene state is bound by the provenance of the file it reuses, like a reused record | `tools/story-sync/sync.js` |
 | Chapter 7 is consumed (allowlist, lock) | `tools/story-sync/config.json` |
-| **Stage fix (`9e6a38b`, found by `run_ch07_qa`).** `G.image(key)` is one decoded element per image, and every layer attached that element, so one image could not be on stage twice. Chapter 7 is the first chapter to draw one image twice at once: the car suspension's closed curtain is 23 rectangles of one reference, and only the last was drawn; a reference that is a region in one state and the whole frame in the next (`mono_arrival_open_*`) lost its frame when the old region was removed, so the monorail arrival showed no frame. A layer whose element is already on stage now gets its own `<img>` of the same file (same `src`; no pixel made). In Chapters 1–6 every conditional reference holds in one layer at a time (checked over their `artStates`), so their drawing is unchanged | `game/js/stage.js` |
+| **Stage fix (`9d759c2`, found by `run_ch07_qa`).** `G.image(key)` is one decoded element per image, and every layer attached that element, so one image could not be on stage twice. Chapter 7 is the first chapter to draw one image twice at once: the car suspension's closed curtain is 23 rectangles of one reference, and only the last was drawn; a reference that is a region in one state and the whole frame in the next (`mono_arrival_open_*`) lost its frame when the old region was removed, so the monorail arrival showed no frame. A layer whose element is already on stage now gets its own `<img>` of the same file (same `src`; no pixel made). In Chapters 1–6 every conditional reference holds in one layer at a time (checked over their `artStates`), so their drawing is unchanged | `game/js/stage.js` |
 
 ## 4. Art and provenance
 
@@ -188,23 +188,31 @@ Every other suite has identical inputs to its last run, so it was not repeated (
 
 **Run on the final code (2026-12-20/21):**
 
-- **Commits.** `16fb72d` is the final code:
-  - `78b5d66` (the node suites ran here);
-  - `9e6a38b`: the `stage.js` fix;
-  - `16fb72d`: the review starts follow the engine's full-frame priority (section 9). Only Chapter 7 starts and the builder and `validate_ch07` changed.
-- **Node suites rerun after.** `validate_assets` and `validate_story` (read `stage.js`) at `9e6a38b`, and `validate_ch07` at `16fb72d`. The other node suites read only earlier starts, which are byte-identical.
-- **Browser suites.** `run_ch07_qa` and `run_locked_cards_qa` ran at `16fb72d`. The other browser suites ran at `9e6a38b`: they read no Chapter 7 start.
+- **The review starts on disk.** The starts are written across `review-starts.generated.js` and numbered parts, each at most 45 MB (`tools/review/review-starts.js`). With Chapter 7's 261 saves, one file would be 142 MB, and GitHub refuses any file over 100 MB.
+  - Each save carries its whole transcript and restore points (about 365 KB per Chapter 7 start), so the size is real.
+  - `load()` gives every suite the same object as the single file did: same 470 starts, same order.
+  - `review-starts.generated.js` writes the parts' `<script>` tags in a page, so the review page is unchanged.
+  - The suites below ran on the single file, before the five unpushed commits were rewritten with the split. The split changes only how the starts are read. Checked after it:
+    - `load()` equals the tested file;
+    - the review page lists all 470 starts in the same 41 sections, in Chromium and Firefox, with no errors;
+    - the six node suites that read the starts were rerun at `5f4b15c` with the same results: `validate_ch07` 767, `validate_ch06` 389, `validate_ch06_inventory` 233, `validate_ch05` 270, `validate_ch04_redesign` 533, `validate_locked_cards` 13.
+- **Commits.** `922f515` is the final code:
+  - `5baead1` (the node suites ran here);
+  - `9d759c2`: the `stage.js` fix;
+  - `922f515`: the review starts follow the engine's full-frame priority (section 9). Only Chapter 7 starts and the builder and `validate_ch07` changed.
+- **Node suites rerun after.** `validate_assets` and `validate_story` (read `stage.js`) at `9d759c2`, and `validate_ch07` at `922f515`. The other node suites read only earlier starts, which are byte-identical.
+- **Browser suites.** `run_ch07_qa` and `run_locked_cards_qa` ran at `922f515`. The other browser suites ran at `9d759c2`: they read no Chapter 7 start.
 
 | Suite | Result |
 |---|---|
-| **`validate_ch07.js` (new), at `16fb72d`** | **767/767**: intake 171, conditional 74, registry 7, build 241, narrative 4, rulings 6, earlier 11, bridge 32, continuity 9, starts 11, inventory 42, deaths 18, exit 4, walk 3, saves 134 |
-| **`run_ch07_qa.js` (new), Chromium + Firefox** | **1260/1260 at `16fb72d`** (Chromium + Firefox, 90 min): printer 30, art 562, continuity 4, noreplay 6, play 496, inventory 112, exit 6, glyph 4, fatal 32, coverage 6, console 2. An earlier run at `9e6a38b` lost its Firefox browser mid-run ("Target page, context or browser has been closed") after a power cut. A Firefox-only rerun finished every check without a crash |
+| **`validate_ch07.js` (new), at `922f515`** | **767/767**: intake 171, conditional 74, registry 7, build 241, narrative 4, rulings 6, earlier 11, bridge 32, continuity 9, starts 11, inventory 42, deaths 18, exit 4, walk 3, saves 134 |
+| **`run_ch07_qa.js` (new), Chromium + Firefox** | **1260/1260 at `922f515`** (Chromium + Firefox, 90 min): printer 30, art 562, continuity 4, noreplay 6, play 496, inventory 112, exit 6, glyph 4, fatal 32, coverage 6, console 2. An earlier run at `9d759c2` lost its Firefox browser mid-run ("Target page, context or browser has been closed") after a power cut. A Firefox-only rerun finished every check without a crash |
 | `validate_ch06` / `validate_ch06_inventory` / `validate_ch05` / `validate_ch04_redesign` / `validate_locked_cards` (read the review starts) | 389/389, 233/233, 270/270, 533/533, 13/13 |
-| `validate_assets`, `validate_story` (read `stage.js`), at `9e6a38b` | 62/62, 191/191 |
+| `validate_assets`, `validate_story` (read `stage.js`), at `9d759c2` | 62/62, 191/191 |
 | `run_ch06_qa.js` (skips the new `ch6-end-*` bridges) | 373/374 in the full run, both browsers. The one failure: a Chromium death popup read its cloned image before decode (`nw` 0) while four heavy jobs shared the machine. That code is unchanged since main. Rerun on its own: death popups 28/28 in both browsers |
 | `run_story_qa.js` (every chapter in the game, after the stage fix) | 144/144 |
-| `run_locked_cards_qa.js` (walks from every start) | 147/147 at `16fb72d` (also 147/147 at `9e6a38b`) |
-| `run_ch04_qa.js` (rebuilds every review start with `build-review-starts.js`, Chapter 7 included) | 224/224 at `9e6a38b` (4 h 07 min, of which the full rebuild is most). The rebuilt starts file was byte-identical to the committed one (`git status` clean after the run), so the full rebuild and `build-review-starts-ch07.js` alone agree |
+| `run_locked_cards_qa.js` (walks from every start) | 147/147 at `922f515` (also 147/147 at `9d759c2`) |
+| `run_ch04_qa.js` (rebuilds every review start with `build-review-starts.js`, Chapter 7 included) | 224/224 at `9d759c2` (4 h 07 min, of which the full rebuild is most). The rebuilt starts file was byte-identical to the committed one (`git status` clean after the run), so the full rebuild and `build-review-starts-ch07.js` alone agree |
 | CI artifact policy (`qa.yml` and the artifact index name the new suites) | 205/205 |
 | `import.js --verify`, `sync.js verify` | OK (content `f8690faf22d9`; `story/` = storyboard `fb7c632`) |
 | Storyboard at `9a030c3` (docs/158 + CI steps) | CI run 50719586492: success, incl. the three Chapter 7 suites |
@@ -212,9 +220,9 @@ Every other suite has identical inputs to its last run, so it was not repeated (
 **Negative controls:**
 - a one-byte change to an installed Chapter 7 PNG fails `validate_ch07` intake;
 - a Chapter 7 review save forged to hold a never-obtainable item fails `validate_ch07` continuity;
-- `run_ch07_qa` found the stage bug (section 3): before `9e6a38b`, the curtain and monorail-arrival starts failed their pixel checks in both browsers; after it, they pass.
-- `run_ch07_qa` failed coverage of the four plain washed monorail windows at `9e6a38b`, in both browsers. The starts stood where the stable-washed frame draws. Fixed in `16fb72d`, and `validate_ch07` now checks every artwork start's moment with `Rules.artAt` (it fails exactly those four starts on the `9e6a38b` file).
-- `run_ch07_qa` fails a moment whose stage is covered (the first build's executive-sidewalk start, which stood before a death; fixed in `78b5d66`).
+- `run_ch07_qa` found the stage bug (section 3): before `9d759c2`, the curtain and monorail-arrival starts failed their pixel checks in both browsers; after it, they pass.
+- `run_ch07_qa` failed coverage of the four plain washed monorail windows at `9d759c2`, in both browsers. The starts stood where the stable-washed frame draws. Fixed in `922f515`, and `validate_ch07` now checks every artwork start's moment with `Rules.artAt` (it fails exactly those four starts on the `9d759c2` file).
+- `run_ch07_qa` fails a moment whose stage is covered (the first build's executive-sidewalk start, which stood before a death; fixed in `5baead1`).
 
 **Not repeated (inputs identical since the run cited, apart from the guarded `stage.js` fix):**
 
