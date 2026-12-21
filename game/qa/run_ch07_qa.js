@@ -106,7 +106,7 @@ const server = http.createServer((req, res) => {
   const KEY = 'cyoa-save:' + box.REVIEW_STARTS.story;
   const SEED = '/__qa_seed__';
   const INFLIGHT = new WeakMap();
-  const browsers = (process.env.QA_BROWSERS || 'chromium,firefox').split(',');
+  const browsers = require('./qa-browsers.js')();
   for (const name of browsers) {
     // Silent (no audio in this game; every automated browser run is muted anyway).
     const browser = await pw[name].launch(name === 'chromium' ? { args: ['--mute-audio'] } : { firefoxUserPrefs: { 'media.volume_scale': '0.0' } });

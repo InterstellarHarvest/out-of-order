@@ -1625,7 +1625,7 @@ async function suite(name, base, requests) {
   const server = await startServer(requests);
   const base = `http://127.0.0.1:${server.address().port}`;
   const versions = {};
-  for (const name of (process.env.QA_BROWSERS || 'chromium,firefox').split(',')) {
+  for (const name of require('./qa-browsers.js')()) {
     try {
       versions[name] = await suite(name, base, requests);
     } catch (err) {

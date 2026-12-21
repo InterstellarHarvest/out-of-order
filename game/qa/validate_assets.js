@@ -340,7 +340,7 @@ async function browserSuite() {
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const base = 'http://127.0.0.1:' + server.address().port;
-  for (const name of (process.env.QA_BROWSERS || 'chromium,firefox').split(',')) {
+  for (const name of require('./qa-browsers.js')()) {
     const g = 'browser:' + name;
     let browser;
     try {

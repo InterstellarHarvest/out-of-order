@@ -464,7 +464,7 @@ async function suite(name, base) {
   staticChecks();
   const server = await startServer();
   const base = `http://127.0.0.1:${server.address().port}`;
-  for (const name of (process.env.QA_BROWSERS || 'chromium,firefox').split(',')) {
+  for (const name of require('../../../game/qa/qa-browsers.js')()) {
     try { await suite(name, base); } catch (e) { check(name, 'suite ran to completion', false, String(e.stack || e).split('\n').slice(0, 4).join(' | ')); }
   }
   server.close();

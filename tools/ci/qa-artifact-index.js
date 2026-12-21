@@ -20,6 +20,8 @@
 //   env JOB_STATUS     job.status at the time of the step (success | failure | cancelled)
 //   env VISUAL_REVIEW  'true' on a manual visual-review run
 //   env STEP_OUTCOMES  toJSON(steps): { <step id>: { outcome, conclusion } }
+//   env SHARD          the browser shard this job is (tools/ci/browser-shards.js; game issue #43)
+//   env SHARD_SUITES   the shard's suite ids, space-separated; the index covers only these (unset: every suite)
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -86,8 +88,19 @@ function origin(rel, abs, committed) {
   return fs.statSync(abs).mtimeMs > CHECKOUT_MS + 1000 ? 'rewritten-identical' : 'untouched-committed-copy';
 }
 
+// The suites of this job's shard (every suite when SHARD_SUITES is unset, e.g. a local run).
+function shardSuites() {
+  const ids = (process.env.SHARD_SUITES || '').trim().split(/\s+/).filter(Boolean);
+  if (!ids.length) return SUITES;
+  const unknown = ids.filter(id => !SUITES.some(s => s.id === id));
+  if (unknown.length) throw new Error('SHARD_SUITES names unknown suites: ' + unknown.join(', '));
+  return SUITES.filter(s => ids.includes(s.id));
+}
+
 function main() {
   const committed = committedBlobs();
+  const MINE = shardSuites();
+  const RESULTS = MINE.flatMap(s => s.results), SCREENSHOTS = MINE.flatMap(s => s.screenshots);
   let steps = {};
   try { steps = JSON.parse(process.env.STEP_OUTCOMES || '{}') || {}; } catch (_) { steps = {}; }
   const outcomeOf = id => (steps[id] && steps[id].outcome) || 'not-run';
@@ -115,7 +128,7 @@ function main() {
 
   const status = process.env.JOB_STATUS || 'unknown';
   const visual = process.env.VISUAL_REVIEW === 'true';
-  const suites = SUITES.map(s => ({ id: s.id, script: s.script, outcome: outcomeOf(s.id), screenshots: s.screenshots }));
+  const suites = MINE.map(s => ({ id: s.id, script: s.script, outcome: outcomeOf(s.id), screenshots: s.screenshots }));
   const failedSuites = suites.filter(s => s.outcome === 'failure');
   // Any failed step of the job, QA or not (e.g. the Playwright install), for the record.
   const failedSteps = Object.entries(steps).filter(([, v]) => v && v.outcome === 'failure').map(([k]) => k);
@@ -143,6 +156,7 @@ function main() {
   const index = {
     schema: 'cyoa-ci-artifact-index-v2',
     job: 'browsers',
+    shard: process.env.SHARD || null,
     sha: process.env.GITHUB_SHA || null,
     run: process.env.GITHUB_RUN_ID ? { id: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT || null } : null,
     jobStatusAtIndex: status,
@@ -164,7 +178,7 @@ function main() {
 
   const mb = n => (n / 1e6).toFixed(1) + ' MB';
   const lines = [
-    '### QA artifacts',
+    '### QA artifacts' + (process.env.SHARD ? ' (shard ' + process.env.SHARD + ')' : ''),
     '',
     `Screenshots produced: **${index.totals.screenshots}** files, ${mb(index.totals.screenshotBytes)}. Uploaded: ${upload}` +
       (staged ? ` — ${staged} files, ${mb(stagedBytes)}, kept 1 day.` : visual ? ', kept 1 day.' : '.') +

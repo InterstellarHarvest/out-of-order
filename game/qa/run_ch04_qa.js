@@ -25,16 +25,25 @@ const fs = require('fs');
 const http = require('http');
 const path = require('path');
 const vm = require('vm');
-const { execFileSync } = require('child_process');
 const { createRequire } = require('module');
 const ROOT = path.resolve(__dirname, '../..');
 let pw;
 try { pw = createRequire(__filename)('playwright'); } catch (_) { console.error('Playwright required; set NODE_PATH to its installation directory'); process.exit(2); }
 const OUT = path.join(__dirname, 'ch04_screenshots');
 fs.mkdirSync(OUT, { recursive: true });
-execFileSync(process.execPath, [path.join(ROOT, 'tools/review/build-review-starts.js')], { stdio: 'ignore' });
+// The committed review starts (tools/review/build-review-starts.js), as every later chapter suite uses them. The content
+// job proves them genuine playthroughs of this content (validate_ch04_redesign.js, validate_ch05/06/07.js). This suite
+// used to rebuild them first, which since Chapter 7 cost ~25 minutes on CI and rewrote committed files (game issue #43);
+// starts built for other content still fail the suite here.
 const box = {};
 box.REVIEW_STARTS = require(path.join(ROOT, 'tools/review/review-starts.js')).load(); // the file and its parts
+{
+  const { story } = require(path.join(ROOT, 'game/content/story.generated.js'));
+  if (box.REVIEW_STARTS.story !== story.id || box.REVIEW_STARTS.version !== story.version) {
+    console.error('FAIL the review starts are built for ' + box.REVIEW_STARTS.story + ' v' + box.REVIEW_STARTS.version + ', the game is ' + story.id + ' v' + story.version + ': run node tools/review/build-review-starts.js');
+    process.exit(1);
+  }
+}
 const START = Object.fromEntries(box.REVIEW_STARTS.starts.map((s) => [s.id, s]));
 const results = [];
 function check(browser, scenario, name, ok, detail) {
@@ -90,7 +99,7 @@ const server = http.createServer((req, res) => {
   const KEY = 'cyoa-save:' + box.REVIEW_STARTS.story;
   const SEED = '/__qa_seed__';
   const INFLIGHT = new WeakMap();
-  for (const name of ['chromium', 'firefox']) {
+  for (const name of require('./qa-browsers.js')()) {
     const browser = await pw[name].launch();
     const errs = [];
     const page0 = async (opts) => {

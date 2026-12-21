@@ -87,7 +87,7 @@ const server = http.createServer((req, res) => {
   const KEY = 'cyoa-save:' + box.REVIEW_STARTS.story;
   const SEED = '/__qa_seed__';
   const INFLIGHT = new WeakMap();
-  const browsers = (process.env.QA_BROWSERS || 'chromium,firefox').split(',');
+  const browsers = require('./qa-browsers.js')();
   for (const name of browsers) {
     const browser = await pw[name].launch();
     const errs = [];

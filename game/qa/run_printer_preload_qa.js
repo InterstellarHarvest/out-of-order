@@ -107,7 +107,7 @@ const paperLog = (since) => net.log.filter((e) => e.url === PAPER && e.at >= sin
   const KEY = 'cyoa-save:' + box.REVIEW_STARTS.story;
   const SEED = '/__qa_seed__';
   const INFLIGHT = new WeakMap();
-  const browsers = (process.env.QA_BROWSERS || 'chromium,firefox').split(',');
+  const browsers = require('./qa-browsers.js')();
   for (const name of browsers) {
     // A new browser process for every scenario: Firefox keeps decoded images in a process-wide cache that outlives a
     // context, so an earlier scenario's paper would otherwise stand in for one this scenario cuts off.

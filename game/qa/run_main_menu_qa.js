@@ -59,7 +59,7 @@ const server = http.createServer((req, res) => {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const BASE = 'http://127.0.0.1:' + server.address().port;
   const KEY = 'cyoa-save:' + box.REVIEW_STARTS.story;
-  for (const name of (process.env.QA_BROWSERS || 'chromium,firefox').split(',')) {
+  for (const name of require('./qa-browsers.js')()) {
     const browser = await pw[name].launch();
     const B = name;
     const errs = [];

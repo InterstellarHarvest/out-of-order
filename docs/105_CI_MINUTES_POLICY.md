@@ -125,3 +125,50 @@ Measured once: 717 s, against 1,132–1,149 s in the two previous full runs. The
 - Artifact retention (docs/100) is unchanged. The policy check now pins the new triggers, conditions, scopes, the partial-clone checkout and the browser job's time limit: 135 checks.
 - The negative control passes: `main`'s `qa.yml` (`3a8e07a`) fails 9 of the new rules.
 - **CYOA-storyboard** (public) is untouched. Its review workflow takes about 2.5 minutes per PR push, and Pages runs only on `main`.
+
+## 6. Browser shards (game issue #43, 2026-12-21)
+
+**Why.** The browser job ran every suite in Chromium, then Firefox, in one job. With Chapter 7 that needed over three
+hours. PR run 50868981877 (`b9a24ff`) reached its 105-minute limit 48 minutes into Chapter 4, and 12 suites (Chapter 7
+among them) never ran. Every Chapter 6 and 7 PR run since 2026-12-11 had been cut off the same way. Raising the limit
+again would only postpone this to the next chapter.
+
+**What changed.**
+- **A `scope` job** (seconds) now runs `changed-scope.js` and `tools/ci/browser-shards.js`. The content job and the
+  browser shards wait only for it, so they run at the same time. Before, the browsers waited for the content job
+  (~80 minutes when the story-import suite runs).
+- **The browser job is a matrix of shards** (`browser-shards.js`). Each shard runs a few suites in **one** browser on
+  its own runner. The layout lab is the exception: it compares Chromium with Firefox in one process, so its shard runs
+  with every selected browser. `fail-fast: false`: a failing shard does not cancel the others.
+
+  | Shard | Suites | Estimate per browser |
+  |---|---|---|
+  | `ch00-ch03` | assets, story, Chapter 1 routes and art, end presentation, death controls, Chapter 2 art and routes, Chapter 3 | ~28 min |
+  | `ch04-ch05` | Chapter 4, printer preload, locked cards, main menu, Chapter 5, presentation, M2 reception, polish lab | ~30 min |
+  | `ch06` | Chapter 6, Chapter 6 inventory | ~33 min |
+  | `ch07` | Chapter 7 | ~45 min |
+  | `labs` | layout lab (both browsers together) | ~6 min |
+
+  Each job's limit is 90 minutes. A full run is 9 jobs; a manual `chromium` run is 5, none of which installs Firefox.
+- **Artifacts** are per shard (`qa-browsers-summary-<shard>` and so on), because artifact names must be unique within a
+  run. Retention and conditions are unchanged. Each shard's index covers only its own suites.
+- **One browser selector.** Every browser suite takes its browsers from `game/qa/qa-browsers.js`. Unset or empty means
+  both browsers, the documented default; `BROWSERS` is still read. An unknown name, an empty item (`chromium,`) or a
+  repeat fails the suite. Chapter 4 and the presentation suite still hard-coded both browsers, which is why the manual
+  Chromium-only run 47756633556 failed them at launch: a Chromium-only shard would hit the same failure. The layout
+  lab's 2x-display check is a Chromium check and now runs only when Chromium is selected.
+- **Chapter 4 no longer rebuilds the review starts.** It now loads the committed starts like every later chapter suite,
+  and fails if they were built for other content. The content job's chapter validators already prove the starts are
+  genuine playthroughs. The rebuild had grown to ~25 minutes of CI time with Chapter 7, and it rewrote committed files
+  in local runs.
+
+**Guarded by `check-qa-artifacts.js`:**
+- every browser suite is in exactly one shard, and its step runs only in that shard;
+- `scope=chromium` gives no job Firefox, and `scope=full` runs every suite once in each browser;
+- each shard's estimate stays within a 60-minute budget (limit 90);
+- the matrix comes from the scope job and `fail-fast` is off;
+- the selector's accepted and refused values;
+- no suite hard-codes its browsers or reads the variable directly.
+
+Eleven negative controls each fail the check. `run-local-qa.js` is unchanged: locally every suite still runs in one
+process, in the browsers of its mode.
