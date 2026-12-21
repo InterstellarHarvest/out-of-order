@@ -269,7 +269,7 @@ for (const id of Object.keys(SAVES).filter((k) => /^ch5-end-/.test(k))) {
   check(g, 'every state this suite\'s real playthroughs reach (' + REACHED.length + ') holds each item at most once, and only with its flag set', REACHED.length > 100 && bad.length === 0, bad.length);
   let migrated = 0, badSaves = [];
   for (const [id, raw] of Object.entries(SAVES)) { const m = Rules.migrate(story, raw); if (!m.ok) continue; migrated++; if (!ok(m.state)) badSaves.push(id); }
-  const box = {}; require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'tools/review/review-starts.generated.js'), 'utf8'), { window: box });
+  const box = {}; box.REVIEW_STARTS = require(path.join(ROOT, 'tools/review/review-starts.js')).load(); // the file and its parts
   const RS = box.REVIEW_STARTS.starts.filter((x) => /^ch6-/.test(x.id));
   let rsOk = 0, rsHold = 0, allFour = 0;
   for (const x of RS) { const m = Rules.migrate(story, x.save); if (!m.ok) { badSaves.push(x.id + ' (' + m.reason + ')'); continue; } rsOk++; if (ITEMS.some((i) => m.state.inventory.includes(i))) rsHold++; if (!ok(m.state)) badSaves.push(x.id);

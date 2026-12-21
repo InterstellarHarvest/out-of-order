@@ -441,7 +441,7 @@ async function suite(name, base) {
   // service_gate_exit and ch6_exit_public_walkway (tools/review/review-starts.generated.js; real rules, real dice).
   {
     const rbox = {};
-    require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'tools/review/review-starts.generated.js'), 'utf8'), { window: rbox });
+    rbox.REVIEW_STARTS = require(path.join(ROOT, 'tools/review/review-starts.js')).load(); // the file and its parts
     const startAt = async (id) => {
       const start = rbox.REVIEW_STARTS.starts.find((x) => x.id === id);
       await page.evaluate((sv) => localStorage.setItem('cyoa-save:the-acceptable-error', sv), start.save);

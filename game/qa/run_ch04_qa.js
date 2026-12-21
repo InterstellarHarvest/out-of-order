@@ -34,7 +34,7 @@ const OUT = path.join(__dirname, 'ch04_screenshots');
 fs.mkdirSync(OUT, { recursive: true });
 execFileSync(process.execPath, [path.join(ROOT, 'tools/review/build-review-starts.js')], { stdio: 'ignore' });
 const box = {};
-vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'tools/review/review-starts.generated.js'), 'utf8'), { window: box });
+box.REVIEW_STARTS = require(path.join(ROOT, 'tools/review/review-starts.js')).load(); // the file and its parts
 const START = Object.fromEntries(box.REVIEW_STARTS.starts.map((s) => [s.id, s]));
 const results = [];
 function check(browser, scenario, name, ok, detail) {

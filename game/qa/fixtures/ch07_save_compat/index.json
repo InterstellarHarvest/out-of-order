@@ -1,0 +1,501 @@
+{
+ "about": "Real saves written by game main 8687001 (the last main before Chapter 7; tools/review/review-starts.generated.js there: real playthroughs, real dice): every review start that stands inside Chapter 6 (123 of its 209; earlier-chapter saves stay covered by ch03-ch06 save fixtures), as {id: save} in main-saves.json.gz (sha256 of the uncompressed JSON below). validate_ch07.js migrates every one into the Chapter 7 build at the same node with its inventory, item marks, flags and checks; the Chapter 6 departure saves then cross the real bridge into Chapter 7 carrying everything (docs/116 section 8). Regenerate: never (a fixture is what main wrote).",
+ "main": "86870011cfd5a1f547cc30e49b53a5a81ff3f89f",
+ "version": 165651456,
+ "count": 123,
+ "sha256": "8f750a873c06ee1e4e6a3d1b046c364970e26fc193c6f07c9e99c5653e71cca5",
+ "saves": {
+  "ch6-focus-restroom-passage-doorway": {
+   "node": "chapter-06:ch6_wc_boundary",
+   "group": "Chapter 6 Focus A (real playthroughs)"
+  },
+  "ch6-focus-refill-restaurant-table-mechanism": {
+   "node": "chapter-06:ch6_refill_boundary",
+   "group": "Chapter 6 Focus A (real playthroughs)"
+  },
+  "ch6-focus-beverage-promenade-dispenser": {
+   "node": "chapter-06:ch6_beverage_boundary",
+   "group": "Chapter 6 Focus A (real playthroughs)"
+  },
+  "ch6-focus-food-expo-nutritional-analyser": {
+   "node": "chapter-06:ch6_food_expo_boundary",
+   "group": "Chapter 6 Focus A (real playthroughs)"
+  },
+  "ch6-focus-food-expo-six-second-dinner": {
+   "node": "chapter-06:ch6_food_dinner",
+   "group": "Chapter 6 Focus A (real playthroughs)"
+  },
+  "ch6-focus-digestive-demonstration-cutaway-toilet": {
+   "node": "chapter-06:ch6_demo_boundary",
+   "group": "Chapter 6 Focus A (real playthroughs)"
+  },
+  "ch6-focus-public-cooking-exhibition-pudding-mould": {
+   "node": "chapter-06:ch6_cooking_demo",
+   "group": "Chapter 6 Focus A (real playthroughs)"
+  },
+  "ch6-focus-delivery-entrance-crockery-intake": {
+   "node": "chapter-06:ch6_delivery_boundary",
+   "group": "Chapter 6 Focus A (real playthroughs)"
+  },
+  "ch6-focus-industrial-scullery-washer": {
+   "node": "chapter-06:ch6_dish_return_boundary",
+   "group": "Chapter 6 Focus A (real playthroughs)"
+  },
+  "ch6-focus-industrial-scullery-pressure-cabinet": {
+   "node": "chapter-06:ch6_scullery_walkway",
+   "group": "Chapter 6 Focus A (real playthroughs)"
+  },
+  "ch6-focus-banquet-hall-reception-machine": {
+   "node": "chapter-06:ch6_banquet_boundary",
+   "group": "Chapter 6 Focus A (real playthroughs)"
+  },
+  "ch6-focus-distribution-hall-delivery-machine": {
+   "node": "chapter-06:ch6_dispatch_boundary",
+   "group": "Chapter 6 Focus A (real playthroughs)"
+  },
+  "ch6-focus-distribution-hall-packing-counter": {
+   "node": "chapter-06:ch6_dispatch_boundary",
+   "group": "Chapter 6 Focus A (real playthroughs)"
+  },
+  "ch6-speaker-catering-supervisor": {
+   "node": "chapter-06:ch6_tray_intercept",
+   "group": "Chapter 6 conversations (real playthroughs)"
+  },
+  "ch6-speaker-restroom-attendant": {
+   "node": "chapter-06:ch6_wc_boundary",
+   "group": "Chapter 6 conversations (real playthroughs)"
+  },
+  "ch6-speaker-diner": {
+   "node": "chapter-06:ch6_refill_boundary",
+   "group": "Chapter 6 conversations (real playthroughs)"
+  },
+  "ch6-speaker-beverage-representative": {
+   "node": "chapter-06:ch6_beverage_boundary",
+   "group": "Chapter 6 conversations (real playthroughs)"
+  },
+  "ch6-speaker-food-presenter": {
+   "node": "chapter-06:ch6_food_dinner",
+   "group": "Chapter 6 conversations (real playthroughs)"
+  },
+  "ch6-speaker-digestive-demonstrator": {
+   "node": "chapter-06:ch6_demo_boundary",
+   "group": "Chapter 6 conversations (real playthroughs)"
+  },
+  "ch6-state-entrance-tray-extended": {
+   "node": "chapter-06:ch6_arrival",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-cafeteria-trolley": {
+   "node": "chapter-06:ch6_tray_choice",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-cafeteria-trolley-blocked": {
+   "node": "chapter-06:ch6_tray_race",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-cafeteria-soup-spill": {
+   "node": "chapter-06:ch6_tray_race",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-restroom-passage-queue": {
+   "node": "chapter-06:ch6_dish_return_boundary",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-restroom-passage-auxiliary": {
+   "node": "chapter-06:ch6_pressure_restore",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-beverage-promenade-institutional-torrent": {
+   "node": "chapter-06:ch6_beverage_institutional",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-beverage-promenade-family": {
+   "node": "chapter-06:ch6_beverage_family",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-beverage-promenade-institutional-off": {
+   "node": "chapter-06:ch6_beverage_institutional_safe",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-dish-return-diverted": {
+   "node": "chapter-06:ch6_wc_repaired",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-refill-restaurant-diner-departed": {
+   "node": "chapter-06:ch6_refill_solved",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-banquet-hall-broken-crockery": {
+   "node": "chapter-06:ch6_banquet_cloth_setup",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-banquet-hall-bare-wood": {
+   "node": "chapter-06:ch6_banquet_cloth_setup",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-banquet-hall-pudding": {
+   "node": "chapter-06:ch6_backstage_passage",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-banquet-hall-registered": {
+   "node": "chapter-06:ch6_banquet_reception",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-food-expo-dinner-expanded": {
+   "node": "chapter-06:ch6_food_dinner_focus",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-food-expo-dinner-slumped": {
+   "node": "chapter-06:ch6_food_dinner_watch",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-food-expo-dinner-deflated": {
+   "node": "chapter-06:ch6_food_dinner_commit",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-public-cooking-exhibition-saved": {
+   "node": "chapter-06:ch6_pudding_rescue",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-public-cooking-exhibition-spilled": {
+   "node": "chapter-06:ch6_cooking_demo",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-backstage-passage-authorized-access": {
+   "node": "chapter-06:ch6_backstage_passage",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-industrial-scullery-standby": {
+   "node": "chapter-06:ch6_pressure_cabinet",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-industrial-scullery-maintenance-landing": {
+   "node": "chapter-06:ch6_dish_return_boundary",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-industrial-scullery-maintenance-landing-standby": {
+   "node": "chapter-06:ch6_pressure_restore",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-distribution-hall-label-printed": {
+   "node": "chapter-06:ch6_dispatch_address",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-state-service-exit-departure": {
+   "node": "chapter-06:ch6_service_exit_boundary",
+   "group": "Chapter 6 scene states (real playthroughs)"
+  },
+  "ch6-scene-exterior": {
+   "node": "chapter-06:ch6_arrival",
+   "group": "Chapter 6 scenes (real playthroughs)"
+  },
+  "ch6-scene-cafeteria": {
+   "node": "chapter-06:ch6_tray_choice",
+   "group": "Chapter 6 scenes (real playthroughs)"
+  },
+  "ch6-scene-restroom-passage": {
+   "node": "chapter-06:ch6_wc_passage",
+   "group": "Chapter 6 scenes (real playthroughs)"
+  },
+  "ch6-scene-delivery-entrance": {
+   "node": "chapter-06:ch6_arrival",
+   "group": "Chapter 6 scenes (real playthroughs)"
+  },
+  "ch6-scene-beverage-promenade": {
+   "node": "chapter-06:ch6_exterior",
+   "group": "Chapter 6 scenes (real playthroughs)"
+  },
+  "ch6-scene-dish-return": {
+   "node": "chapter-06:ch6_delivery_boundary",
+   "group": "Chapter 6 scenes (real playthroughs)"
+  },
+  "ch6-scene-refill-restaurant": {
+   "node": "chapter-06:ch6_banquet_boundary",
+   "group": "Chapter 6 scenes (real playthroughs)"
+  },
+  "ch6-scene-banquet-hall": {
+   "node": "chapter-06:ch6_dispatch_boundary",
+   "group": "Chapter 6 scenes (real playthroughs)"
+  },
+  "ch6-scene-food-expo": {
+   "node": "chapter-06:ch6_beverage_sign",
+   "group": "Chapter 6 scenes (real playthroughs)"
+  },
+  "ch6-scene-digestive-demonstration": {
+   "node": "chapter-06:ch6_cooking_demo",
+   "group": "Chapter 6 scenes (real playthroughs)"
+  },
+  "ch6-scene-public-cooking-exhibition": {
+   "node": "chapter-06:ch6_backstage_passage",
+   "group": "Chapter 6 scenes (real playthroughs)"
+  },
+  "ch6-scene-backstage-passage": {
+   "node": "chapter-06:ch6_dish_return_boundary",
+   "group": "Chapter 6 scenes (real playthroughs)"
+  },
+  "ch6-scene-industrial-scullery": {
+   "node": "chapter-06:ch6_pressure_cabinet",
+   "group": "Chapter 6 scenes (real playthroughs)"
+  },
+  "ch6-scene-distribution-hall": {
+   "node": "chapter-06:ch6_delivery_boundary",
+   "group": "Chapter 6 scenes (real playthroughs)"
+  },
+  "ch6-scene-public-exit": {
+   "node": "chapter-06:ch6_banquet_perimeter",
+   "group": "Chapter 6 scenes (real playthroughs)"
+  },
+  "ch6-scene-dispatch-yard": {
+   "node": "chapter-06:ch6_dispatch_boundary",
+   "group": "Chapter 6 scenes (real playthroughs)"
+  },
+  "ch6-scene-service-exit": {
+   "node": "chapter-06:ch6_scullery_walkway",
+   "group": "Chapter 6 scenes (real playthroughs)"
+  },
+  "ch6-focus-state-washer-standby": {
+   "node": "chapter-06:ch6_dish_return_boundary",
+   "group": "Chapter 6 conditional Focus art (real playthroughs)"
+  },
+  "ch6-focus-state-pressure-cabinet-handle-installed": {
+   "node": "chapter-06:ch6_pressure_handle_step",
+   "group": "Chapter 6 conditional Focus art (real playthroughs)"
+  },
+  "ch6-focus-state-pressure-cabinet-handwasher-priority": {
+   "node": "chapter-06:ch6_scullery_walkway",
+   "group": "Chapter 6 conditional Focus art (real playthroughs)"
+  },
+  "ch6-focus-state-pressure-cabinet-handle-removed": {
+   "node": "chapter-06:ch6_scullery_walkway",
+   "group": "Chapter 6 conditional Focus art (real playthroughs)"
+  },
+  "ch6-focus-state-reception-registered-1": {
+   "node": "chapter-06:ch6_banquet_table",
+   "group": "Chapter 6 conditional Focus art (real playthroughs)"
+  },
+  "ch6-focus-state-reception-registered-2": {
+   "node": "chapter-06:ch6_banquet_table",
+   "group": "Chapter 6 conditional Focus art (real playthroughs)"
+  },
+  "ch6-focus-state-reception-registered-4": {
+   "node": "chapter-06:ch6_banquet_table",
+   "group": "Chapter 6 conditional Focus art (real playthroughs)"
+  },
+  "ch6-focus-state-delivery-terminal-printed": {
+   "node": "chapter-06:ch6_dispatch_boundary",
+   "group": "Chapter 6 conditional Focus art (real playthroughs)"
+  },
+  "ch6-show-expo-examiner-badge-wc-explain": {
+   "node": "chapter-06:ch6_wc_explain",
+   "group": "Chapter 6 silent SHOW / USE (real playthroughs)"
+  },
+  "ch6-show-expo-examiner-badge-wc-compromise": {
+   "node": "chapter-06:ch6_wc_compromise",
+   "group": "Chapter 6 silent SHOW / USE (real playthroughs)"
+  },
+  "ch6-show-park-maintenance-cloth-wc-compromise": {
+   "node": "chapter-06:ch6_wc_compromise",
+   "group": "Chapter 6 silent SHOW / USE (real playthroughs)"
+  },
+  "ch6-use-wc-key-wc-revisit": {
+   "node": "chapter-06:ch6_wc_revisit",
+   "group": "Chapter 6 silent SHOW / USE (real playthroughs)"
+  },
+  "ch6-show-expo-examiner-badge-wc-rule": {
+   "node": "chapter-06:ch6_wc_rule",
+   "group": "Chapter 6 silent SHOW / USE (real playthroughs)"
+  },
+  "ch6-show-park-maintenance-cloth-wc-wash-elsewhere": {
+   "node": "chapter-06:ch6_wc_wash_elsewhere",
+   "group": "Chapter 6 silent SHOW / USE (real playthroughs)"
+  },
+  "ch6-use-red-stapler-refill-table": {
+   "node": "chapter-06:ch6_refill_table",
+   "group": "Chapter 6 silent SHOW / USE (real playthroughs)"
+  },
+  "ch6-show-desk-plant-beverage-rep": {
+   "node": "chapter-06:ch6_beverage_rep",
+   "group": "Chapter 6 silent SHOW / USE (real playthroughs)"
+  },
+  "ch6-use-desk-plant-beverage-rep": {
+   "node": "chapter-06:ch6_beverage_rep",
+   "group": "Chapter 6 silent SHOW / USE (real playthroughs)"
+  },
+  "ch6-show-expo-examiner-badge-wc-cloth": {
+   "node": "chapter-06:ch6_wc_cloth",
+   "group": "Chapter 6 from the full-kit arrival profile (item no review playthrough carries)"
+  },
+  "ch6-use-rubber-band-ball-food-analyser": {
+   "node": "chapter-06:ch6_food_analyser",
+   "group": "Chapter 6 silent SHOW / USE (real playthroughs)"
+  },
+  "ch6-use-broken-property-bits-food-analyser": {
+   "node": "chapter-06:ch6_food_analyser",
+   "group": "Chapter 6 from the full-kit arrival profile (item no review playthrough carries)"
+  },
+  "ch6-show-acting-director-badge-food-presenter": {
+   "node": "chapter-06:ch6_food_presenter",
+   "group": "Chapter 6 from the full-kit arrival profile (item no review playthrough carries)"
+  },
+  "ch6-show-certified-seed-canister-food-presenter": {
+   "node": "chapter-06:ch6_food_presenter",
+   "group": "Chapter 6 from the full-kit arrival profile (item no review playthrough carries)"
+  },
+  "ch6-use-ch5-foam-release-cartridge-food-dinner-commit": {
+   "node": "chapter-06:ch6_food_dinner_commit",
+   "group": "Chapter 6 silent SHOW / USE (real playthroughs)"
+  },
+  "ch6-use-park-boathook-pudding-rescue": {
+   "node": "chapter-06:ch6_pudding_rescue",
+   "group": "Chapter 6 silent SHOW / USE (real playthroughs)"
+  },
+  "ch6-show-pavilion-temporary-staff-pass-backstage-passage": {
+   "node": "chapter-06:ch6_backstage_passage",
+   "group": "Chapter 6 from the full-kit arrival profile (item no review playthrough carries)"
+  },
+  "ch6-show-expo-examiner-badge-backstage-passage": {
+   "node": "chapter-06:ch6_backstage_passage",
+   "group": "Chapter 6 silent SHOW / USE (real playthroughs)"
+  },
+  "ch6-show-pavilion-temporary-staff-pass-delivery-intake": {
+   "node": "chapter-06:ch6_delivery_intake",
+   "group": "Chapter 6 from the full-kit arrival profile (item no review playthrough carries)"
+  },
+  "ch6-use-park-boathook-pressure-cabinet": {
+   "node": "chapter-06:ch6_pressure_cabinet",
+   "group": "Chapter 6 silent SHOW / USE (real playthroughs)"
+  },
+  "ch6-show-family-portrait-photo-banquet-reception": {
+   "node": "chapter-06:ch6_banquet_reception",
+   "group": "Chapter 6 from the full-kit arrival profile (item no review playthrough carries)"
+  },
+  "ch6-show-wedding-ring-lot31-banquet-reception": {
+   "node": "chapter-06:ch6_banquet_reception",
+   "group": "Chapter 6 from the full-kit arrival profile (item no review playthrough carries)"
+  },
+  "ch6-use-park-teaspoon-dispatch-address": {
+   "node": "chapter-06:ch6_dispatch_address",
+   "group": "Chapter 6 silent SHOW / USE (real playthroughs)"
+  },
+  "ch6-use-park-maintenance-cloth-dispatch-self-commit": {
+   "node": "chapter-06:ch6_dispatch_self_commit",
+   "group": "Chapter 6 silent SHOW / USE (real playthroughs)"
+  },
+  "ch6-use-park-boathook-dispatch-unwrapped": {
+   "node": "chapter-06:ch6_dispatch_unwrapped",
+   "group": "Chapter 6 silent SHOW / USE (real playthroughs)"
+  },
+  "ch6-show-pavilion-temporary-staff-pass-dispatch-loading": {
+   "node": "chapter-06:ch6_dispatch_loading",
+   "group": "Chapter 6 from the full-kit arrival profile (item no review playthrough carries)"
+  },
+  "ch6-fatal-beverage-institutional": {
+   "node": "chapter-06:ch6_beverage_institutional_cup",
+   "group": "Chapter 6 fatal endings (real playthroughs)"
+  },
+  "ch6-fatal-food-dinner": {
+   "node": "chapter-06:ch6_food_dinner_commit",
+   "group": "Chapter 6 fatal endings (real playthroughs)"
+  },
+  "ch6-fatal-pudding": {
+   "node": "chapter-06:ch6_pudding_rescue",
+   "group": "Chapter 6 fatal endings (real playthroughs)"
+  },
+  "ch6-fatal-digestive-toilet": {
+   "node": "chapter-06:ch6_digestive_toilet_attempt",
+   "group": "Chapter 6 fatal endings (real playthroughs)"
+  },
+  "ch6-fatal-scullery-tray": {
+   "node": "chapter-06:ch6_scullery_tray",
+   "group": "Chapter 6 fatal endings (real playthroughs)"
+  },
+  "ch6-fatal-banquet-cross": {
+   "node": "chapter-06:ch6_banquet_cross_setup",
+   "group": "Chapter 6 fatal endings (real playthroughs)"
+  },
+  "ch6-fatal-dispatch-self": {
+   "node": "chapter-06:ch6_dispatch_self_commit",
+   "group": "Chapter 6 fatal endings (real playthroughs)"
+  },
+  "ch6-exit-public-walkway": {
+   "node": "chapter-06:ch6_public_exit_boundary",
+   "group": "Chapter 6 surviving departures (real playthroughs)"
+  },
+  "ch6-exit-exhibition-side": {
+   "node": "chapter-06:ch6_exhibition_exit_approach",
+   "group": "Chapter 6 surviving departures (real playthroughs)"
+  },
+  "ch6-exit-staff-passage": {
+   "node": "chapter-06:ch6_service_exit_boundary",
+   "group": "Chapter 6 surviving departures (real playthroughs)"
+  },
+  "ch6-exit-dispatch-road": {
+   "node": "chapter-06:ch6_dispatch_exit_boundary",
+   "group": "Chapter 6 surviving departures (real playthroughs)"
+  },
+  "ch6-inv-digestive-ball-at-digestive-toilet": {
+   "node": "chapter-06:ch6_digestive_toilet",
+   "group": "Chapter 6 inventory enhancement (real playthroughs, docs/115)"
+  },
+  "ch6-inv-digestive-ball-at-digestive-watch": {
+   "node": "chapter-06:ch6_digestive_watch",
+   "group": "Chapter 6 inventory enhancement (real playthroughs, docs/115)"
+  },
+  "ch6-inv-food-emergency-dinner-at-food-presenter": {
+   "node": "chapter-06:ch6_food_presenter",
+   "group": "Chapter 6 inventory enhancement (real playthroughs, docs/115)"
+  },
+  "ch6-inv-pressure-handle-keep-at-pressure-cabinet": {
+   "node": "chapter-06:ch6_pressure_cabinet",
+   "group": "Chapter 6 inventory enhancement (real playthroughs, docs/115)"
+  },
+  "ch6-inv-pressure-handle-keep-at-pressure-restore": {
+   "node": "chapter-06:ch6_pressure_restore",
+   "group": "Chapter 6 inventory enhancement (real playthroughs, docs/115)"
+  },
+  "ch6-inv-banquet-voucher-at-banquet-reception": {
+   "node": "chapter-06:ch6_banquet_reception",
+   "group": "Chapter 6 inventory enhancement (real playthroughs, docs/115)"
+  },
+  "ch6-inv-banquet-voucher-at-banquet-one": {
+   "node": "chapter-06:ch6_banquet_one",
+   "group": "Chapter 6 inventory enhancement (real playthroughs, docs/115)"
+  },
+  "ch6-inv-banquet-voucher-at-banquet-two": {
+   "node": "chapter-06:ch6_banquet_two",
+   "group": "Chapter 6 inventory enhancement (real playthroughs, docs/115)"
+  },
+  "ch6-inv-banquet-voucher-at-banquet-four": {
+   "node": "chapter-06:ch6_banquet_four",
+   "group": "Chapter 6 inventory enhancement (real playthroughs, docs/115)"
+  },
+  "ch6-inv-banquet-voucher-at-banquet-photo": {
+   "node": "chapter-06:ch6_banquet_photo",
+   "group": "Chapter 6 from the full-kit arrival profile (item no review playthrough carries)"
+  },
+  "ch6-inv-banquet-voucher-at-banquet-ring": {
+   "node": "chapter-06:ch6_banquet_ring",
+   "group": "Chapter 6 from the full-kit arrival profile (item no review playthrough carries)"
+  },
+  "ch6-inv-cabinet-handle-kept": {
+   "node": "chapter-06:ch6_scullery_walkway",
+   "group": "Chapter 6 inventory enhancement (real playthroughs, docs/115)"
+  },
+  "ch6-inv-all-four-public-walkway": {
+   "node": "chapter-06:ch6_public_exit_boundary",
+   "group": "Chapter 6 inventory enhancement (real playthroughs, docs/115)"
+  },
+  "ch6-inv-all-four-exhibition-side": {
+   "node": "chapter-06:ch6_exhibition_exit_approach",
+   "group": "Chapter 6 inventory enhancement (real playthroughs, docs/115)"
+  },
+  "ch6-inv-all-four-staff-passage": {
+   "node": "chapter-06:ch6_service_exit_boundary",
+   "group": "Chapter 6 inventory enhancement (real playthroughs, docs/115)"
+  },
+  "ch6-inv-all-four-dispatch-road": {
+   "node": "chapter-06:ch6_dispatch_exit_boundary",
+   "group": "Chapter 6 inventory enhancement (real playthroughs, docs/115)"
+  }
+ }
+}

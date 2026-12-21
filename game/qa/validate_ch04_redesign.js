@@ -330,7 +330,7 @@ for (const a of CR.aliases) {
 
 // 6. Real routes ------------------------------------------------------------------------------------
 const box = {};
-vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'tools/review/review-starts.generated.js'), 'utf8'), { window: box });
+box.REVIEW_STARTS = require(path.join(ROOT, 'tools/review/review-starts.js')).load(); // the file and its parts
 check('routes', 'the review starts are built for this content', box.REVIEW_STARTS.version === story.version);
 const START = Object.fromEntries(box.REVIEW_STARTS.starts.map((s) => [s.id, s]));
 // [start, the node it must arrive at, settled frame, pre-beat frame (if timed)]

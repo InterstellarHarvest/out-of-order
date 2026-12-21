@@ -30,7 +30,7 @@ try { pw = createRequire(__filename)('playwright'); } catch (_) { console.error(
 const OUT = path.join(__dirname, 'ch06_screenshots');
 fs.mkdirSync(OUT, { recursive: true });
 const box = {};
-vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'tools/review/review-starts.generated.js'), 'utf8'), { window: box });
+box.REVIEW_STARTS = require(path.join(ROOT, 'tools/review/review-starts.js')).load(); // the file and its parts
 const START = Object.fromEntries(box.REVIEW_STARTS.starts.map((s) => [s.id, s]));
 const { story } = require('../content/story.generated.js');
 const N = story.chapters['chapter-06'].nodes;
@@ -215,7 +215,8 @@ const server = http.createServer((req, res) => {
     }
 
     // art + gestures + departures ---------------------------------------------------------------------------
-    const moments = Object.keys(START).filter((k) => /^ch6-/.test(k) && !/^ch6-fatal-/.test(k));
+    // ch6-end-* (docs/116) stand on the surviving departures themselves, for the Chapter 7 bridge: run_ch07_qa.js plays them.
+    const moments = Object.keys(START).filter((k) => /^ch6-/.test(k) && !/^ch6-fatal-/.test(k) && !/^ch6-end-/.test(k));
     for (const id of moments) {
       await load(page, id); await settle(page);
       const s = START[id], inp = s.next;

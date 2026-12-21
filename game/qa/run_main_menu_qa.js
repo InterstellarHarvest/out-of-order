@@ -37,7 +37,7 @@ try { pw = createRequire(__filename)('playwright'); } catch (_) { console.error(
 const OUT = path.join(__dirname, 'main_menu_screenshots');
 fs.mkdirSync(OUT, { recursive: true });
 const box = {};
-vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'tools/review/review-starts.generated.js'), 'utf8'), { window: box });
+box.REVIEW_STARTS = require(path.join(ROOT, 'tools/review/review-starts.js')).load(); // the file and its parts
 const START = Object.fromEntries(box.REVIEW_STARTS.starts.map((s) => [s.id, s]));
 const MAN = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/ui/main_menu/manifest.json'), 'utf8'));
 const results = [];
