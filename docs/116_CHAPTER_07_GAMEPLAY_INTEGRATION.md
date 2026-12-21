@@ -6,6 +6,8 @@
 
 **Not authorized:** merging either PR, publishing the storyboard, deploying the public game, starting Chapter 8. This is the review package.
 
+**Status (2026-12-21): merged and reconciled** after the owner's approval (section 14). The public game is not deployed; Chapter 8 has not begun.
+
 **Branches:**
 - **Game:** `agent/ch07-gameplay-integration-20261219`, draft PR #49, from `main` `86870011cfd5a1f547cc30e49b53a5a81ff3f89f`.
 - **Storyboard:** `integration/ch07-gameplay-20261219`, draft PR #97, from `main` `dea106f` (the PR #96 merge). Its record is storyboard docs/158.
@@ -297,3 +299,98 @@ Every committed step copies the whole state (`Tx` → `clone`, a JSON round trip
 - issue #50 (state-copy performance);
 - issue #42 (Firefox M2 race);
 - issue #43 (browsers job cap).
+
+## 14. Merge and artwork reconciliation (2026-12-21)
+
+**Owner approval (2026-12-21):** Chapter 7 — Going Nowhere is approved for merge and reconciliation. The approval covers:
+- the gameplay integration;
+- all the artwork and the fatalities;
+- all 19 cast display names (section 4).
+
+Accepted candidates: storyboard #97 `9a030c3`, game #49 `32d80bc`, content `f8690faf22d9`. The approval asks for:
+- the normal merges and the Chapter 6 reconciliation procedure;
+- the public storyboard published after validation;
+- the five result-cue images kept as an approved, deferred engine enhancement;
+- issues #50, #42 and #43 kept for a separate engine maintenance phase.
+
+**Not authorized:** deploying the public game, Chapter 8 production, or unrelated engine changes.
+
+**Approval receipts:**
+- the art and narrative approval: storyboard `30793533`, `OWNER_APPROVAL_RECEIPT.json`, 2026-12-19;
+- the owner rulings 1–5 (section 1);
+- the merge approval of 2026-12-21 (above).
+
+**1. Storyboard #97.**
+- Before the merge: head `9a030c3`; CI run 50719586492 succeeded.
+- Merged normally as storyboard `main` **`424c22ae80f4845f43cfab55528da92b74133ef1`** (parents `dea106f` + `9a030c3`; tree = `9a030c3`).
+- Pages publish of `424c22a`: success.
+
+**2. Game #49.**
+- `136314d` re-pins to `424c22a`: revision stamps only (lock revision, death runtime header); content `f8690faf22d9` unchanged. `validate_ch07`'s `LOCK_PIN` and `validate_ch04_redesign`'s projection pin moved to the merge.
+- Checks at `136314d`:
+  - every `qa.yml` content step, **25/25**: story import 109/109 (4,558 s), `validate_ch07` 767/767, every earlier validator, `sync.js verify --online` against `424c22a`;
+  - `run_ch07_qa` **1260/1260** in Chromium and Firefox.
+- Merged normally as game `main` **`0d1011b67dd4edbe7c254b481d29244ce8200c05`** (parents `8687001` + `136314d`; tree = `136314d`).
+
+**3. Storyboard reconciliation** (PR #98, `integration/ch07-art-reconciliation-20261221`; storyboard docs/158 section 6). Its commits:
+- **Step A.** The 166 records take their `suggestedFilename` as `assetPath`, each verified byte for byte against the file in game `main` `0d1011b`. The previews move to their production paths: 161 R100 renames; the five reuses share their target's file.
+- **Deaths.** The eight death records' `selectedSource` is the game file; the death export is regenerated.
+- **Publish.** `sync.js publish` from game `main` `0d1011b`, run on a checkout of the local `main` branch:
+  - 161 records are `integrated`; the five reuses stay `reused`;
+  - `story/game-integration.json` names `0d1011b`: 574 images + 95 conditional references;
+  - the death export's eight statuses are `integrated`.
+- **Manifest.** The installation manifest's destinations follow the moved previews (`ch7-art-integration --check` OK).
+- **Chapter 6 inventory register.** `integratedByGame` is re-stamped to the build the report now names (its rule since docs/157 section 7).
+- **QA.** `qa-ch7-artwork` accepts approved or reused with no path, or the record at its path as the report proves. It now also requires the SHA-256. Negative controls each fail.
+
+Verification of PR #98:
+- every `storyboard-review.yml` step passed locally (Chromium + Firefox);
+- PR CI passed (run 50847634664);
+- merged normally as storyboard `main` **`b9d4a8e65bf99a760166d7c3a1d592c4b3588c5f`** (parents `424c22a` + `fa8bc8c`; tree = `fa8bc8c`);
+- **Pages publish of `b9d4a8e`: success.** The live site serves all 161 distinct Chapter 7 previews byte-identical at their production paths; its `game-integration.json` names `0d1011b`; the old `pending-integration` paths are gone (404).
+
+**4. Game reconciliation** (`agent/ch07-art-reconciliation-20261221`, from `0d1011b`).
+
+`2e6fafa` runs `sync.js pull --rev b9d4a8e`, drops `art/transportation.provenance.json` from `pendingArtBindings` (the key is gone: no pending binding remains in any chapter), and records `RECONCILED` in that file. Re-imported:
+- content `f8690faf22d9` unchanged;
+- the 158 Chapter 7 story images are built from their canonical paths with no binding (153 integrated, 5 reused);
+- the eight death screens left `build.art` (the death runtime shows them, integrated), as for Chapters 1, 2, 4, 5 and 6;
+- build sources 17 -> 16;
+- no PNG changed;
+- the 64 bound conditional references and the five unbound result cues are unchanged.
+
+**QA pins moved to the reconciled state.** No check was removed; each now asserts the reconciled form:
+
+| Suite | Pin now asserts |
+|---|---|
+| `validate_ch07` | intake integrated (or reused) at the path; no pending binding; lock `b9d4a8e`; build unbound; deaths integrated, out of `build.art` |
+| `validate_story_import` | 16 sources; Chapter 7's 153 integrated + 5 reused, unbound; no death screen in `build.art`; the 28-image Prologue partition excludes Chapter 7; the integrated total adds its 153 |
+| `validate_ch03`, `validate_ch05`, `validate_ch06` | no pending binding; Chapter 7's provenance reconciled |
+| `qa-sync` | Chapter 7 deaths integrated and unbound |
+| `validate_ch04_redesign` | projection pin `b9d4a8e` |
+
+Checks at `2e6fafa`:
+
+| Check | Result |
+|---|---|
+| The content job (every `qa.yml` content step) | **25/25** |
+| Story import (in it) | **109/109** (4,489 s) |
+| `validate_ch07` | 767/767 |
+| Chapters 3 / 4 / 5 / 6 / 6 inventory | 453 / 533 / 270 / 389 / 233 |
+| `sync.js verify` and `verify --online` | in sync with `b9d4a8e` |
+| `qa-sync` | pass |
+| The Chapter 7 browser suite | **1260/1260** (Chromium + Firefox) |
+| PNGs changed | none |
+| Game `main` QA run 50845094769 (`0d1011b`) | content success; browsers skipped on a push by design |
+
+**5. Pins after the reconciliation PR merges:**
+- game `story/canon.lock.json` -> storyboard `b9d4a8e`;
+- storyboard `story/game-integration.json` -> game `main` `0d1011b`, the commit it was published from. The reconciliation changes no image, so no republish is needed.
+
+Both repositories are then fully synchronized. Production artwork paths, the death exports and provenance are reconciled, and no temporary binding remains.
+
+**Preserved for later (not done here):**
+- **Result-cue art (owner ruling 4).** The five result-cue images stay installed, verified and unbound in `art/transportation.conditional-art.json`: an approved, deferred engine enhancement (result-beat art support).
+- **Engine maintenance phase:** #50 (per-step state copying), #42 (Firefox M2 reception race) and #43 (browsers job over its cap). Recommended order: section 11a and the closeout report.
+- **Not authorized:** the public game is not deployed, and Chapter 8 production has not begun.
+

@@ -103,8 +103,8 @@ function png(buf) { return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), d
   // reconciled too (docs/115 section 9).
   const INV = J('art/catering.inventory.provenance.json');
   check(g, 'no Chapter 5 image is bound pending integration (Chapter 5 reconciled; Chapter 6 too since docs/114 section 14, and its inventory enhancement\'s eight items:ch6_* images since docs/115 section 9: no pending binding remains)',
-    // Chapter 7 (docs/116) is bound pending integration until its reconciliation; its file binds none of these images.
-    same(SET.pendingArtBindings || [], ['art/transportation.provenance.json']) && J('art/transportation.provenance.json').images.every((i) => !PROV.images.some((x) => x.path === i.path) && !INV.images.some((x) => x.path === i.path))
+    // Chapter 7 (docs/116) is reconciled too (docs/116 section 14); its file names none of these images.
+    !('pendingArtBindings' in SET) && J('art/transportation.provenance.json').images.every((i) => !PROV.images.some((x) => x.path === i.path) && !INV.images.some((x) => x.path === i.path))
     && INV.images.length === 8 && INV.images.every((i) => /^items:ch6_[a-z_]+#(slot|inspect)$/.test(i.key) && !PROV.images.some((x) => x.path === i.path))
     && J('art/catering.provenance.json').images.every((i) => !PROV.images.some((x) => x.path === i.path)));
   check(g, 'the five Chapter 5 items are consumed (none left unconsumed)', CH5_ITEMS.every((i) => story.items[i]) && CH5_ITEMS.every((i) => !LOCK.notConsumed.items.includes(i)));
