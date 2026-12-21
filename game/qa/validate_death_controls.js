@@ -302,7 +302,8 @@ const { CHAIR, STAPLER_CHAIR } = T;
   // -> bea45c5aea02 (Chapter 6 inventory enhancement, docs/115: four collectibles, their pickups and art demands, by intentional canon pull)
   // -> 6e9db3978df2 (its owner-approved art: eight item images bound pending integration, the handle-removed cabinet; production profile)
   // -> 9dfa3ff17ede (option B, owner decision 2026-12-12: the acquisition cards gated by their flags only).
-  check(g, 'generated story unchanged (content 9dfa3ff17ede); the validator never sees attempt or points', gen.build.contentHash.slice(0, 12) === '9dfa3ff17ede');
+  // -> f8690faf22d9 (Chapter 7 integration, docs/116: the Chapter 6 -> 7 hand-off, Chapter 7 and its art, by intentional canon pull).
+  check(g, 'generated story unchanged (content f8690faf22d9); the validator never sees attempt or points', gen.build.contentHash.slice(0, 12) === 'f8690faf22d9');
   const src = fs.readFileSync(path.join(__dirname, '../js/rules.js'), 'utf8');
   check(g, 'step() reads attempt only for the roll namespace; nothing in step() writes it', (src.match(/\.attempt = /g) || []).length === 3 && /s\.attempt = \(state\.attempt \|\| 0\) \+ 1/.test(src));
 }

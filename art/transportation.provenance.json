@@ -1,0 +1,3727 @@
+{
+  "schema": "cyoa-art-provenance-v1",
+  "handoff": "Out of Order Chapter 7 (Going Nowhere) gameplay integration (owner approval 2026-12-19, storyboard OWNER_APPROVAL_RECEIPT.json; game docs/116). The approved Chapter 7 artwork: the locked manifest docs/chapter-07/artwork/integration-handoff/CH7_APPROVED_ART_BINDINGS.json (approval commit 30793533ef889bb1b71a0015725ffee72c3f98a3), registered as 166 approved records by tools/sync/ch7-art-integration.mjs on storyboard integration/ch07-gameplay-20261219 (storyboard docs/158), read at storyboard c325308624d511033fa981ee63e46cf896cfd6bc.",
+  "binding": "PENDING INTEGRATION (docs/104 section 3; game docs/116): every record stays approved with assetPath null on the storyboard; story/runtime-settings.json pendingArtBindings lists this file, and the importer binds each record to its own suggestedFilename only while the first SHA-256 its canonical notes name equals sha256. Owner-resolved reuses (alsoKeys) name the same file and bytes as their target. After merge, the reconciliation (sync.js publish, storyboard integration) sets the canonical paths and this file leaves pendingArtBindings.",
+  "sourceRepo": "InterstellarHarvest/CYOA-storyboard",
+  "copied": "byte-for-byte from the git blob of each registered selection (git show <revision>:<registered path>); no decode, re-encode, resize, sharpening or metadata change. Each equals the Chapter 7 installation manifest sha256 and git blob, the storyboard artwork-preview sha256, the first SHA-256 in its approval notes, and the approved-manifest catalog entry of its review source.",
+  "images": [
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/exterior",
+      "path": "art/scenes/transportation/exterior.png",
+      "sha256": "c793dc306f1507e3c474b5796fc088491a58b8f1b7e57de76e886e0ad77439b1",
+      "gitBlob": "bdbca4d9fd05fa012eab7cf1c633ea56e7e1142b",
+      "bytes": 52567,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "0842d88fa77f702e4958cbfadc9d3ccc7d9c5096",
+        "path": "docs/chapter-07/artwork/review/batch-a/A01_exterior_v01_314x206.png",
+        "gitBlob": "bdbca4d9fd05fa012eab7cf1c633ea56e7e1142b"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/exterior.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/concourse",
+      "path": "art/scenes/transportation/concourse.png",
+      "sha256": "9aa56823095d5df4cb3bc79d30e9b9f69cbc62794e9ab4d0cc73e501dc15d50b",
+      "gitBlob": "c765653cc8c6835d0f2f9486e3e49bb4488f359d",
+      "bytes": 55858,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "e67abc8b3b3c57b29c56b10c32526f3f87a3096e",
+        "path": "docs/chapter-07/artwork/review/batch-a/A02_concourse_v02_314x206.png",
+        "gitBlob": "c765653cc8c6835d0f2f9486e3e49bb4488f359d"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/concourse.png"
+      },
+      "alsoKeys": [
+        "scenes:transportation/information_desk"
+      ]
+    },
+    {
+      "kind": "portrait-background",
+      "key": "scenes:transportation/information_desk#portraitBackground",
+      "path": "art/scenes/transportation/information_desk_portrait_background.png",
+      "sha256": "6c4f9a5059b809866a4cad3d6bcf942bb2e8e9e8204b67b1a3d735d09b6b667d",
+      "gitBlob": "2629dba3fcfcd796c307e5080c972c96b8134887",
+      "bytes": 117256,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "0842d88fa77f702e4958cbfadc9d3ccc7d9c5096",
+        "path": "docs/chapter-07/artwork/review/batch-a/P01a_information_desk_bg_v01_564x278.png",
+        "gitBlob": "2629dba3fcfcd796c307e5080c972c96b8134887"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/information_desk/portraitBackground.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/departures_board",
+      "path": "art/scenes/transportation/departures_board.png",
+      "sha256": "f3acf8fcd7d2aa4854c0d260ec62e678ab7f834c092260d4568bc36806ff7b15",
+      "gitBlob": "19602f9c631fd119de17ca3f06d5dc6c8d524ce7",
+      "bytes": 45254,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "0842d88fa77f702e4958cbfadc9d3ccc7d9c5096",
+        "path": "docs/chapter-07/artwork/review/batch-a/A04a_departures_demo_v01_314x206.png",
+        "gitBlob": "19602f9c631fd119de17ca3f06d5dc6c8d524ce7"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/departures_board.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/departures_board#states:actual",
+      "path": "art/scenes/transportation/states/departures_board_actual.png",
+      "sha256": "1f2a0b8df3a8292e7ddcc931b310605831d635c7534368d0450d0195febd71ee",
+      "gitBlob": "70c9a26a76939553a87547aa0f68f37e6f133fac",
+      "bytes": 45319,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "0842d88fa77f702e4958cbfadc9d3ccc7d9c5096",
+        "path": "docs/chapter-07/artwork/review/batch-a/A04b_departures_actual_v01_314x206.png",
+        "gitBlob": "70c9a26a76939553a87547aa0f68f37e6f133fac"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/departures_board/states/actual.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/departures_panel",
+      "path": "art/scenes/transportation/departures_panel.png",
+      "sha256": "83e6d509f40b2b4f0ff5b067044f5f4db48947492c4a2221e02835829a1d9dd6",
+      "gitBlob": "9c5e66af24857c72105eda94602270827b8565e2",
+      "bytes": 64169,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "e67abc8b3b3c57b29c56b10c32526f3f87a3096e",
+        "path": "docs/chapter-07/artwork/review/batch-a/A05a_panel_screwdriver_present_v02_314x206.png",
+        "gitBlob": "9c5e66af24857c72105eda94602270827b8565e2"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/departures_panel.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/departures_panel#states:screwdriver_removed",
+      "path": "art/scenes/transportation/states/departures_panel_screwdriver_removed.png",
+      "sha256": "8ab8d63fab0e791baffa2d9ad52982b52803bae4fe0d45787c25e5dcd654bbea",
+      "gitBlob": "4c496d440b0bcc398cfc399cdf541b6d3e2c86ba",
+      "bytes": 64072,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "0842d88fa77f702e4958cbfadc9d3ccc7d9c5096",
+        "path": "docs/chapter-07/artwork/review/batch-a/A05b_panel_screwdriver_absent_v01_314x206.png",
+        "gitBlob": "4c496d440b0bcc398cfc399cdf541b6d3e2c86ba"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/departures_panel/states/screwdriver_removed.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/departures_panel#states:selector_actual",
+      "path": "art/scenes/transportation/states/departures_panel_selector_actual.png",
+      "sha256": "a46e0344eecd2467caac1ac15d770f3981fc8e46f61887e070ec972d171a463d",
+      "gitBlob": "ab4a9fd965607a247232621f70fe0c861ac39147",
+      "bytes": 64142,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4f7b3375c4a8080eca7f02b53f43476dda2fee4b",
+        "path": "docs/chapter-07/artwork/review/batch-a/followup/A05c_panel_actual_screwdriver_present_v01_314x206.png",
+        "gitBlob": "ab4a9fd965607a247232621f70fe0c861ac39147"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/departures_panel/states/selector_actual.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/departures_panel#states:selector_actual_screwdriver_removed",
+      "path": "art/scenes/transportation/states/departures_panel_selector_actual_screwdriver_removed.png",
+      "sha256": "91260050ea6af18111babad8df10e8112fa2a854c10671127a7344a92ec53287",
+      "gitBlob": "a0e28a0c2a21e6961a537a95989b56b14c3b091d",
+      "bytes": 64046,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4f7b3375c4a8080eca7f02b53f43476dda2fee4b",
+        "path": "docs/chapter-07/artwork/review/batch-a/followup/A05d_panel_actual_screwdriver_absent_v01_314x206.png",
+        "gitBlob": "a0e28a0c2a21e6961a537a95989b56b14c3b091d"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/departures_panel/states/selector_actual_screwdriver_removed.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/promenade",
+      "path": "art/scenes/transportation/promenade.png",
+      "sha256": "72f5503550ad0cb724daf43d404e749be5d3e356f1de40cb395b3d9c64b05718",
+      "gitBlob": "75900bc0ba85ded16daf8f7c898eee77dff1c2d2",
+      "bytes": 130809,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "30d4a37d00eda17f6915d5d0f67becb3b130d2da",
+        "path": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B01_promenade_v03_314x206.png",
+        "gitBlob": "75900bc0ba85ded16daf8f7c898eee77dff1c2d2"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/promenade.png"
+      },
+      "alsoKeys": [
+        "scenes:transportation/sidewalks"
+      ]
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/promenade#states:economy",
+      "path": "art/scenes/transportation/states/promenade_economy.png",
+      "sha256": "841444aa3dffff7da841e8d5765d3d860bc90c7e4baa2b2b7398bb263c52fca7",
+      "gitBlob": "79f4bc5eb65adcca4c6ef051c5c871c529e30f1b",
+      "bytes": 130929,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "30d4a37d00eda17f6915d5d0f67becb3b130d2da",
+        "path": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B01b_promenade_economy_v03_314x206.png",
+        "gitBlob": "79f4bc5eb65adcca4c6ef051c5c871c529e30f1b"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/promenade/states/economy.png"
+      },
+      "alsoKeys": [
+        "scenes:transportation/sidewalks#states:economy"
+      ]
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/leisurely_sidewalk",
+      "path": "art/scenes/transportation/leisurely_sidewalk.png",
+      "sha256": "743ff3da76d589e0cf8d76d8d93d5d6d2bf1490efbc9509e7b91e0c5b002fea5",
+      "gitBlob": "cbe61eaa6980a269322a4f169b12efe49ff1b124",
+      "bytes": 128883,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "30d4a37d00eda17f6915d5d0f67becb3b130d2da",
+        "path": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B03_leisurely_sidewalk_v03_314x206.png",
+        "gitBlob": "cbe61eaa6980a269322a4f169b12efe49ff1b124"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/leisurely_sidewalk.png"
+      }
+    },
+    {
+      "kind": "portrait-background",
+      "key": "scenes:transportation/leisurely_sidewalk#portraitBackground",
+      "path": "art/scenes/transportation/leisurely_sidewalk_portrait_background.png",
+      "sha256": "3dbc453c8f185cd6fd9764f50213c4348bc35fa43fb36192831d933af7b2a22c",
+      "gitBlob": "442ca287abd03b906b79e2946ef1df58ed4ee5b4",
+      "bytes": 240189,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5ba13d6a5b4d13f15ebc415a5c303b7e2e65be6c",
+        "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02a_leisurely_gentleman_bg_v02_564x278.png",
+        "gitBlob": "442ca287abd03b906b79e2946ef1df58ed4ee5b4"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/leisurely_sidewalk/portraitBackground.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/business_sidewalk",
+      "path": "art/scenes/transportation/business_sidewalk.png",
+      "sha256": "148c14f829660de6a0eecd6c17212ed6146c5883ca63f7779bacb68088c43a56",
+      "gitBlob": "79a801f1d3c15ac5687822f73850ce1afc15543e",
+      "bytes": 121079,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "30d4a37d00eda17f6915d5d0f67becb3b130d2da",
+        "path": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B04_business_sidewalk_v03_314x206.png",
+        "gitBlob": "79a801f1d3c15ac5687822f73850ce1afc15543e"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/business_sidewalk.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/business_sidewalk#states:fedora_absent",
+      "path": "art/scenes/transportation/states/business_sidewalk_fedora_absent.png",
+      "sha256": "2812c6065256b6dce1578592a1a1c1896dea42cabe4d74e87aaf73f8e0d9a623",
+      "gitBlob": "2f62860c1eef3152a42da332a10489599c0c2b64",
+      "bytes": 120406,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "30d4a37d00eda17f6915d5d0f67becb3b130d2da",
+        "path": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B04b_business_sidewalk_fedora_absent_v03_314x206.png",
+        "gitBlob": "2f62860c1eef3152a42da332a10489599c0c2b64"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/business_sidewalk/states/fedora_absent.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/executive_entrance",
+      "path": "art/scenes/transportation/executive_entrance.png",
+      "sha256": "801eadb4df9ed072ceb17c1684b4d7f49c9433d81b5ba80608ebed5cfb2e75d4",
+      "gitBlob": "323c67af58c63678080d2170a570edf36ff0a369",
+      "bytes": 123380,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "30d4a37d00eda17f6915d5d0f67becb3b130d2da",
+        "path": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B05_executive_boarding_v03_314x206.png",
+        "gitBlob": "323c67af58c63678080d2170a570edf36ff0a369"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/executive_entrance.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/executive_sidewalk",
+      "path": "art/scenes/transportation/executive_sidewalk.png",
+      "sha256": "72d3eadd1c4846e6f4915a37f0678d33339746043df7286a1b7a766feb55267c",
+      "gitBlob": "382fd5b636a32dcc80b84630151443ce191efbbd",
+      "bytes": 123137,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "30d4a37d00eda17f6915d5d0f67becb3b130d2da",
+        "path": "docs/chapter-07/artwork/review/batch-b1/car-color-v03/B06_executive_sidewalk_v03_314x206.png",
+        "gitBlob": "382fd5b636a32dcc80b84630151443ce191efbbd"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/executive_sidewalk.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/executive_sidewalk#states:stopped",
+      "path": "art/scenes/transportation/states/executive_sidewalk_stopped.png",
+      "sha256": "11e7162873d7b6d14167a2d3cb1ab1b3874b3d3d1d2cf2f4206e27e9d51dca7e",
+      "gitBlob": "2c57b5a2021e40aad95c8b0a80d498885a9dc083",
+      "bytes": 123624,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "6cf4e0016565cf77eadbb92696a6c77857bad89d",
+        "path": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B06_stopped_v03_314x206.png",
+        "gitBlob": "2c57b5a2021e40aad95c8b0a80d498885a9dc083"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/executive_sidewalk/states/stopped.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/sidewalk_controls",
+      "path": "art/scenes/transportation/sidewalk_controls.png",
+      "sha256": "9a2dd89762ee00f719e7d720d8959af028b1e262bbf0dd2073bb250d559034f7",
+      "gitBlob": "10e9bacf77c0993e9a21bec8dfc50f0868432348",
+      "bytes": 127428,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "6cf4e0016565cf77eadbb92696a6c77857bad89d",
+        "path": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_control_cabinet_v03_314x206.png",
+        "gitBlob": "10e9bacf77c0993e9a21bec8dfc50f0868432348"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/sidewalk_controls.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/sidewalk_controls#states:economy",
+      "path": "art/scenes/transportation/states/sidewalk_controls_economy.png",
+      "sha256": "073b68e30240b0b6e331e6c4b29a6bc7b89846072cca05213b9d072cca9bb149",
+      "gitBlob": "ef6a466b6d04fefd248a648df3efffa90efb1d85",
+      "bytes": 126536,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "6cf4e0016565cf77eadbb92696a6c77857bad89d",
+        "path": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_economy_v03_314x206.png",
+        "gitBlob": "ef6a466b6d04fefd248a648df3efffa90efb1d85"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/sidewalk_controls/states/economy.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/sidewalk_controls#states:equalized",
+      "path": "art/scenes/transportation/states/sidewalk_controls_equalized.png",
+      "sha256": "1eca157670b8e695e23a8ba46bb3ee832eea434ef1dc1746586f22f94b799b64",
+      "gitBlob": "e4f30cf8bec0ed60f56adf3a8558517336328f27",
+      "bytes": 127319,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "6cf4e0016565cf77eadbb92696a6c77857bad89d",
+        "path": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_equalized_v03_314x206.png",
+        "gitBlob": "e4f30cf8bec0ed60f56adf3a8558517336328f27"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/sidewalk_controls/states/equalized.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/sidewalk_controls#states:locked",
+      "path": "art/scenes/transportation/states/sidewalk_controls_locked.png",
+      "sha256": "ad04f6d6bce4e03765b8cea36876375b608e123413ba078a2724b42fd18f9e64",
+      "gitBlob": "22e5864a7a1555095c0fa961e7f71dfa745ec911",
+      "bytes": 120175,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "6cf4e0016565cf77eadbb92696a6c77857bad89d",
+        "path": "docs/chapter-07/artwork/review/batch-b2/targeted-v03/B07_locked_v03_314x206.png",
+        "gitBlob": "22e5864a7a1555095c0fa961e7f71dfa745ec911"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/sidewalk_controls/states/locked.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/manual_walkway",
+      "path": "art/scenes/transportation/manual_walkway.png",
+      "sha256": "9d1c581efcb257e9991b104941cb8984cfda4bd0d2d50514c5382638aaa4b0ba",
+      "gitBlob": "e38ec65c9fa6f52004de8d63d063db00924e8c61",
+      "bytes": 134263,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "c84cb785a135f493e1adbb7a3819d85daf74945a",
+        "path": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B08_manual_walkway_v02_314x206.png",
+        "gitBlob": "e38ec65c9fa6f52004de8d63d063db00924e8c61"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/manual_walkway.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/auto_approach",
+      "path": "art/scenes/transportation/auto_approach.png",
+      "sha256": "89f1047d022d23c563ba888acd847f62f8bde7dafb99aed7576337ef1bb709e7",
+      "gitBlob": "a04b9dec0a02574469a0532488348692861f8767",
+      "bytes": 134550,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "c84cb785a135f493e1adbb7a3819d85daf74945a",
+        "path": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B09_auto_approach_v02_314x206.png",
+        "gitBlob": "a04b9dec0a02574469a0532488348692861f8767"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/auto_approach.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/lost_property",
+      "path": "art/scenes/transportation/lost_property.png",
+      "sha256": "b9a66a12703ffec48a1738d5debec87f0d12a317be3c88179e270dac059c865e",
+      "gitBlob": "12d498e53df2d4708287a1650704929e1c5525f1",
+      "bytes": 122399,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "c84cb785a135f493e1adbb7a3819d85daf74945a",
+        "path": "docs/chapter-07/artwork/review/batch-b2/environments-v02/B10_lost_property_v02_314x206.png",
+        "gitBlob": "12d498e53df2d4708287a1650704929e1c5525f1"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/lost_property.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/automobile",
+      "path": "art/scenes/transportation/automobile.png",
+      "sha256": "167e158abd4b645dbe61829e5f5651294d493d6d9377843dc66cfbc07e47341d",
+      "gitBlob": "1f6080833c22b4ca200272d172c579cbea9a9fb3",
+      "bytes": 127429,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4fd824441dabb562d4850cda294fd2ad3e99d37f",
+        "path": "docs/chapter-07/artwork/review/batch-c1/C01_automobile_v01_314x206.png",
+        "gitBlob": "1f6080833c22b4ca200272d172c579cbea9a9fb3"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/automobile.png"
+      }
+    },
+    {
+      "kind": "portrait-background",
+      "key": "scenes:transportation/automobile#portraitBackground",
+      "path": "art/scenes/transportation/automobile_portrait_background.png",
+      "sha256": "7faa3bf51beff0e6cf1736e5f2316b70d6f698c83b545f8da3ed559fb6d0a066",
+      "gitBlob": "de69d72b25e1eae02079117332c6b10cbbed738b",
+      "bytes": 191157,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "360b888ef822c940f8bf491bf179beabce015c46",
+        "path": "docs/chapter-07/artwork/review/salesman-portrait/P03a_salesman_bg_v01_564x278.png",
+        "gitBlob": "de69d72b25e1eae02079117332c6b10cbbed738b"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/automobile/portraitBackground.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/automobile#states:door_open",
+      "path": "art/scenes/transportation/states/automobile_door_open.png",
+      "sha256": "f37ca40a6f5fe1ee529b8a44128cd2c45367116c924f7d5e33963e2aeb2edcf3",
+      "gitBlob": "46833d01c8ad48ceede7fdbfe4080c46df5ee89b",
+      "bytes": 128829,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4fd824441dabb562d4850cda294fd2ad3e99d37f",
+        "path": "docs/chapter-07/artwork/review/batch-c1/C01b_automobile_door_open_v01_314x206.png",
+        "gitBlob": "46833d01c8ad48ceede7fdbfe4080c46df5ee89b"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/automobile/states/door_open.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/car_interior",
+      "path": "art/scenes/transportation/car_interior.png",
+      "sha256": "9039d089fc246ee708d5828a439f0e22c5dbe49f7db18b0ca9802e6f8f6236a9",
+      "gitBlob": "8ab77890539df9a62688af09c555d34a6b72bc69",
+      "bytes": 75235,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "54f53471181d87cb19e8a4b9147f97c188771c37",
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C02_car_interior_v05_end_panel_sage_candidate_314x206.png",
+        "gitBlob": "8ab77890539df9a62688af09c555d34a6b72bc69"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/car_interior.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/car_toilet",
+      "path": "art/scenes/transportation/car_toilet.png",
+      "sha256": "15f27674d9e8e5a6a3b150f8b93550b3e8b5861808cb62495fff4fbf16f68440",
+      "gitBlob": "561e6746ccba51b188113f08fd49290e5e2d5154",
+      "bytes": 76744,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "54f53471181d87cb19e8a4b9147f97c188771c37",
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/revisions/C03_toilet_reveal_v02_end_panel_sage_candidate_314x206.png",
+        "gitBlob": "561e6746ccba51b188113f08fd49290e5e2d5154"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/car_toilet.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/car_toilet#states:underseat",
+      "path": "art/scenes/transportation/states/car_toilet_underseat.png",
+      "sha256": "b29a8ac79dd12408f6854d9b94342b12c1af90a48fca166d0f982000fd2b6cd0",
+      "gitBlob": "e0c694d42a6c19bca9475dc1dae83cd2385b09cb",
+      "bytes": 61388,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4f3d2239873ff763c4be434230917bd7db5805fa",
+        "path": "docs/chapter-07/artwork/review/c03-c04-consistency/C03e_underseat_mechanism_v02_end_panel_314x206.png",
+        "gitBlob": "e0c694d42a6c19bca9475dc1dae83cd2385b09cb"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/car_toilet/states/underseat.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/car_toilet_hazard",
+      "path": "art/scenes/transportation/car_toilet_hazard.png",
+      "sha256": "d29aa6adb316c0b5c55d1ce4c9fd56d3c7b74bd65adcda714922498b8b94f581",
+      "gitBlob": "6105491e72a19da5ce9a168d38b20ac3958c69ec",
+      "bytes": 77888,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04a_automatic_sanitation_v02_end_panel_sage_calibrated_314x206.png",
+        "gitBlob": "6105491e72a19da5ce9a168d38b20ac3958c69ec"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/car_toilet_hazard.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/car_toilet_hazard#states:purge_warning",
+      "path": "art/scenes/transportation/states/car_toilet_hazard_purge_warning.png",
+      "sha256": "5db1de62cb563b58947da845ebfc06ce96e4a3a23d2b79ed2232c77315170a86",
+      "gitBlob": "4d0d94e2a4d9ea95d89136f40e7115eddc4a7782",
+      "bytes": 77163,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04b_purge_warning_v02_end_panel_sage_calibrated_314x206.png",
+        "gitBlob": "4d0d94e2a4d9ea95d89136f40e7115eddc4a7782"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/car_toilet_hazard/states/purge_warning.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/car_toilet_hazard#states:purge_obstruction",
+      "path": "art/scenes/transportation/states/car_toilet_hazard_purge_obstruction.png",
+      "sha256": "4fac8cf13fc556c7dc155336aa66f0ec00ca05643567707dec83b4177350c0e6",
+      "gitBlob": "4a7b92d68e788cd4c4296d4d2c9dc7fd3bad9352",
+      "bytes": 77296,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C04c_purge_obstruction_v02_end_panel_sage_calibrated_314x206.png",
+        "gitBlob": "4a7b92d68e788cd4c4296d4d2c9dc7fd3bad9352"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/car_toilet_hazard/states/purge_obstruction.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/car_suspension",
+      "path": "art/scenes/transportation/car_suspension.png",
+      "sha256": "8e319bbedd3d6990989db7b7300819964dd73a089fdddf37e94e9f48859424ab",
+      "gitBlob": "ed1148eaa029a6e5dc3e9d0592201cea63745914",
+      "bytes": 74118,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05a_suspension_lowered_v01_sage_calibrated_314x206.png",
+        "gitBlob": "ed1148eaa029a6e5dc3e9d0592201cea63745914"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/car_suspension.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/car_suspension#states:right_raised",
+      "path": "art/scenes/transportation/states/car_suspension_right_raised.png",
+      "sha256": "2eabff463b3ab67ceeaf2c28777dc64bccc53e64d60872b7353705fae7866e65",
+      "gitBlob": "a44474f0339ccf86389d8fcf98dd4081b4b69619",
+      "bytes": 74147,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05c_suspension_right_raised_v01_sage_calibrated_314x206.png",
+        "gitBlob": "a44474f0339ccf86389d8fcf98dd4081b4b69619"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/car_suspension/states/right_raised.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/car_suspension#states:left_raised",
+      "path": "art/scenes/transportation/states/car_suspension_left_raised.png",
+      "sha256": "cc4f27fa3ff6c914ed4e44f7b7cc6f475564e35e5c212c5875d75f8fb06245e1",
+      "gitBlob": "dc54363e736a01b3259c350f44eba9149bad7393",
+      "bytes": 72931,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "52b70d80abc9af93003a63e22ff1fc882eeac5ae",
+        "path": "docs/chapter-07/artwork/review/approved-material-palette-audit/dependent-revisions/C05b_suspension_left_raised_v01_sage_calibrated_314x206.png",
+        "gitBlob": "dc54363e736a01b3259c350f44eba9149bad7393"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/car_suspension/states/left_raised.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/taxi_stand",
+      "path": "art/scenes/transportation/taxi_stand.png",
+      "sha256": "8329a136fa7d74294d010dca9e16501f51c148a91bc71f592a3e9227eaadc261",
+      "gitBlob": "c4f84449ecb6f9f9cb2612f4ebcd1cfb4e34afa1",
+      "bytes": 78257,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "dcef36b9e25d716569b968f76f9a0a908b241cc8",
+        "path": "docs/chapter-07/artwork/review/taxi-stand-pilot/D01_taxi_stand_v01_314x206.png",
+        "gitBlob": "c4f84449ecb6f9f9cb2612f4ebcd1cfb4e34afa1"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/taxi_stand.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/taxi_driver",
+      "path": "art/scenes/transportation/taxi_driver.png",
+      "sha256": "64338f428aa821130e5089e131862ee1a1bad5ce76026b01daedcafd6025a8b5",
+      "gitBlob": "50c7b66783e10d10fd81c8b0db07783a2db6ef29",
+      "bytes": 88825,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "811fffb76bfbf2f5f72016e9fe94c883f2d2e145",
+        "path": "docs/chapter-07/artwork/review/taxi-driver-pilot/D02a_driver_greeting_v01_314x206.png",
+        "gitBlob": "50c7b66783e10d10fd81c8b0db07783a2db6ef29"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/taxi_driver.png"
+      }
+    },
+    {
+      "kind": "portrait-background",
+      "key": "scenes:transportation/taxi_driver#portraitBackground",
+      "path": "art/scenes/transportation/taxi_driver_portrait_background.png",
+      "sha256": "baf7a3d463a4e1e98fa63a199a706e24cae6a4be26bf5c354442a405b50df652",
+      "gitBlob": "8eef9a004f4b81f40a7acd183c491bdfd6eaeda0",
+      "bytes": 151614,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "f5fb235e51057087c926609d8d8e88192c638c37",
+        "path": "docs/chapter-07/artwork/review/taxi-driver-portrait/P05a_ModelC_bg_v01_564x278.png",
+        "gitBlob": "8eef9a004f4b81f40a7acd183c491bdfd6eaeda0"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/taxi_driver/portraitBackground.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/taxi_driver#states:head_rotated",
+      "path": "art/scenes/transportation/states/taxi_driver_head_rotated.png",
+      "sha256": "166a0b9829769aa9bd6bdf7aef329887bcd8c718acdd51a2e16962e29adce840",
+      "gitBlob": "67c7e0d7afea33e2c51209807cc55b52efba3b9a",
+      "bytes": 88297,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "811fffb76bfbf2f5f72016e9fe94c883f2d2e145",
+        "path": "docs/chapter-07/artwork/review/taxi-driver-pilot/D02b_driver_head_turned_v01_314x206.png",
+        "gitBlob": "67c7e0d7afea33e2c51209807cc55b52efba3b9a"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/taxi_driver/states/head_rotated.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/taxi_interior",
+      "path": "art/scenes/transportation/taxi_interior.png",
+      "sha256": "e6e9ed1ffa5b22ae2030e9e23d7471d06e2ffe75fb96a831153917b155a24c88",
+      "gitBlob": "4c7809a97a11c1023178a1507598cc0f78d6ed3b",
+      "bytes": 76243,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "695a4437efb26ddbf8492d871fe5ecb371b92905",
+        "path": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03a_taxi_head_forward_v02_314x206.png",
+        "gitBlob": "4c7809a97a11c1023178a1507598cc0f78d6ed3b"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/taxi_interior.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/taxi_interior#states:loop_landmarks",
+      "path": "art/scenes/transportation/states/taxi_interior_loop_landmarks.png",
+      "sha256": "e4ea5c9feaa0aee67f13ec450c5aea4d43defa670fc2c61dab6816609c889b72",
+      "gitBlob": "ff14df11077284e29419ab7f66b087005494f3d2",
+      "bytes": 76790,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "695a4437efb26ddbf8492d871fe5ecb371b92905",
+        "path": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03c_loop_landmarks_forward_v02_314x206.png",
+        "gitBlob": "ff14df11077284e29419ab7f66b087005494f3d2"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/taxi_interior/states/loop_landmarks.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/taxi_interior#states:arrival_rearward",
+      "path": "art/scenes/transportation/states/taxi_interior_arrival_rearward.png",
+      "sha256": "c11bb28343d9b9233be87fbaae3459c195cdded21141defe8e42ad438fefe921",
+      "gitBlob": "bc1bffa63ac3be3acb8b4cbe61e400a8ccac8c8f",
+      "bytes": 76068,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "695a4437efb26ddbf8492d871fe5ecb371b92905",
+        "path": "docs/chapter-07/artwork/review/taxi-rear-cabin/v02/D03f_arrival_door_open_rearward_v02_314x206.png",
+        "gitBlob": "bc1bffa63ac3be3acb8b4cbe61e400a8ccac8c8f"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/taxi_interior/states/arrival_rearward.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/monorail_exterior",
+      "path": "art/scenes/transportation/monorail_exterior.png",
+      "sha256": "5a3e5a760b96f646160d1c7ee22711ec9c7cde03bebebf0b6a89762d47664df6",
+      "gitBlob": "d8502d74dc9779f2c5b105cf082211c0caaaa8df",
+      "bytes": 53086,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+        "path": "docs/chapter-07/artwork/review/typography-calibration/e01/E01_monorail_station_v03_regular_stems_314x206.png",
+        "gitBlob": "d8502d74dc9779f2c5b105cf082211c0caaaa8df"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_exterior.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/monorail_booth",
+      "path": "art/scenes/transportation/monorail_booth.png",
+      "sha256": "01ecaf86107de26d42c2ca337158bebd7aa40833415541156bc9ea1f382cdce3",
+      "gitBlob": "0c7319c97b51e9903cf7cca83ca8299fd64f5b43",
+      "bytes": 52420,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "17043412b315e04fc4ea714549be3c277ec8b599",
+        "path": "docs/chapter-07/artwork/review/monorail-station-pilot/E02_monorail_booth_v01_314x206.png",
+        "gitBlob": "0c7319c97b51e9903cf7cca83ca8299fd64f5b43"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_booth.png"
+      }
+    },
+    {
+      "kind": "portrait-background",
+      "key": "scenes:transportation/monorail_booth#portraitBackground",
+      "path": "art/scenes/transportation/monorail_booth_portrait_background.png",
+      "sha256": "a8319690a434914e9f0e7059cb84ebc9433fb5879f72d89e6efcaddb04842e92",
+      "gitBlob": "3ccb5f597ee28ec2d3732619ce718454c87120e7",
+      "bytes": 123990,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "7873ff0aa3d46627a1fd6e756cc89958e519463d",
+        "path": "docs/chapter-07/artwork/review/monorail-attendant-portrait/P06a_monorail_attendant_bg_v01_564x278.png",
+        "gitBlob": "3ccb5f597ee28ec2d3732619ce718454c87120e7"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_booth/portraitBackground.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/monorail_map",
+      "path": "art/scenes/transportation/monorail_map.png",
+      "sha256": "aa7891fd748b482f8872622e95c9982b94465da68c5ff1081d718ffd8413e78c",
+      "gitBlob": "906e248a3968b9530914ee59e60412f1c10a44a5",
+      "bytes": 21329,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "daa366b7e69e74fe8933f02c33f0180b6cb6f54c",
+        "path": "docs/chapter-07/artwork/review/monorail-route-map/E03a_monorail_map_v01_314x206.png",
+        "gitBlob": "906e248a3968b9530914ee59e60412f1c10a44a5"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_map.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_map#states:city_highlight",
+      "path": "art/scenes/transportation/states/monorail_map_city_highlight.png",
+      "sha256": "923b5e4abd3fdc2602ed35d8f46877fda4b3006c7e9ca3fa0e5a9835a55e6ad9",
+      "gitBlob": "3882ccef238155474cde1398f33012618b6954aa",
+      "bytes": 21425,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "daa366b7e69e74fe8933f02c33f0180b6cb6f54c",
+        "path": "docs/chapter-07/artwork/review/monorail-route-map/E03b_city_preview_v01_314x206.png",
+        "gitBlob": "3882ccef238155474cde1398f33012618b6954aa"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_map/states/city_highlight.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_map#states:residential_highlight",
+      "path": "art/scenes/transportation/states/monorail_map_residential_highlight.png",
+      "sha256": "90be164d64511e28ac92965c06601b37fb6de0c77b6d679b6b90d28ce8cdbb00",
+      "gitBlob": "83f49903a51c43bb649ef1035f23a50bf0d10dfe",
+      "bytes": 21517,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "daa366b7e69e74fe8933f02c33f0180b6cb6f54c",
+        "path": "docs/chapter-07/artwork/review/monorail-route-map/E03c_residential_preview_v01_314x206.png",
+        "gitBlob": "83f49903a51c43bb649ef1035f23a50bf0d10dfe"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_map/states/residential_highlight.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_map#states:exchange_highlight",
+      "path": "art/scenes/transportation/states/monorail_map_exchange_highlight.png",
+      "sha256": "a2bdf06e2945c64c4faa7f637cb673faff19eecb0838cccdba1cdb5c9ca545b0",
+      "gitBlob": "f19c31533eeb70f1f0fb0d3ba2bff8cc92431a8f",
+      "bytes": 21478,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "daa366b7e69e74fe8933f02c33f0180b6cb6f54c",
+        "path": "docs/chapter-07/artwork/review/monorail-route-map/E03d_exchange_preview_v01_314x206.png",
+        "gitBlob": "f19c31533eeb70f1f0fb0d3ba2bff8cc92431a8f"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_map/states/exchange_highlight.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_map#states:riverside_highlight",
+      "path": "art/scenes/transportation/states/monorail_map_riverside_highlight.png",
+      "sha256": "6e8bbe6d8e25f0b3c500741d1f903e47fafecec3521fb60f2c6e9a2b3fe55255",
+      "gitBlob": "04ef9b9cf9991e9ce8d9d348a7d8eaf9e486d395",
+      "bytes": 21422,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "daa366b7e69e74fe8933f02c33f0180b6cb6f54c",
+        "path": "docs/chapter-07/artwork/review/monorail-route-map/E03e_riverside_preview_v01_314x206.png",
+        "gitBlob": "04ef9b9cf9991e9ce8d9d348a7d8eaf9e486d395"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_map/states/riverside_highlight.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/monorail_underplatform",
+      "path": "art/scenes/transportation/monorail_underplatform.png",
+      "sha256": "87bef03dec3a9c50301993f72161105f17abf05bd25a33d717eafd6a240ac6bb",
+      "gitBlob": "26d0308b2d7e989b7a58ca80f2c9cb302f3525b6",
+      "bytes": 50038,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "35014a28550bef31016900c8ecbb8734a5c7fe04",
+        "path": "docs/chapter-07/artwork/review/monorail-pressure/E04a_underplatform_normal_v01_314x206.png",
+        "gitBlob": "26d0308b2d7e989b7a58ca80f2c9cb302f3525b6"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_underplatform.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_underplatform#states:pressure_increased",
+      "path": "art/scenes/transportation/states/monorail_underplatform_pressure_increased.png",
+      "sha256": "d6fe8f2a72ad95e9f940f0ae90e6c7bc94f1006343e0402dc65ccd7991f44172",
+      "gitBlob": "5e8f18541aca52933504f6ae7d97bf0f1863e9f2",
+      "bytes": 50134,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "35014a28550bef31016900c8ecbb8734a5c7fe04",
+        "path": "docs/chapter-07/artwork/review/monorail-pressure/E04b_pressure_increased_v01_314x206.png",
+        "gitBlob": "5e8f18541aca52933504f6ae7d97bf0f1863e9f2"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_underplatform/states/pressure_increased.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_underplatform#states:pressure_decreased",
+      "path": "art/scenes/transportation/states/monorail_underplatform_pressure_decreased.png",
+      "sha256": "b5e7bac7a16932ada1c8ffbedeaafa476320e6b3dcf7e8ce1df179abc7fe773e",
+      "gitBlob": "7e6cdaea3f66e349aae57a570bb8ac479b75ef5f",
+      "bytes": 50146,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "35014a28550bef31016900c8ecbb8734a5c7fe04",
+        "path": "docs/chapter-07/artwork/review/monorail-pressure/E04c_pressure_decreased_v01_314x206.png",
+        "gitBlob": "7e6cdaea3f66e349aae57a570bb8ac479b75ef5f"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_underplatform/states/pressure_decreased.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/monorail_interior",
+      "path": "art/scenes/transportation/monorail_interior.png",
+      "sha256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112",
+      "gitBlob": "7865d6e380041910ddd6349075765393f8029cf6",
+      "bytes": 67140,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "99c7892d1f14e6edf870d20a2e1660e462e7b21d",
+        "path": "docs/chapter-07/artwork/review/monorail-carriage/E05a_city_clean_v01_314x206.png",
+        "gitBlob": "7865d6e380041910ddd6349075765393f8029cf6"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_interior.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_interior#states:clean_residential",
+      "path": "art/scenes/transportation/states/monorail_interior_clean_residential.png",
+      "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34",
+      "gitBlob": "3d39c6cca481c97ea61a5c5f54b834743207c671",
+      "bytes": 64497,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "99c7892d1f14e6edf870d20a2e1660e462e7b21d",
+        "path": "docs/chapter-07/artwork/review/monorail-carriage/E05b_residential_clean_v01_314x206.png",
+        "gitBlob": "3d39c6cca481c97ea61a5c5f54b834743207c671"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/clean_residential.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_interior#states:clean_exchange",
+      "path": "art/scenes/transportation/states/monorail_interior_clean_exchange.png",
+      "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647",
+      "gitBlob": "47ac91ac38fc881d292d684f9e275fa9d9c69edd",
+      "bytes": 64775,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "99c7892d1f14e6edf870d20a2e1660e462e7b21d",
+        "path": "docs/chapter-07/artwork/review/monorail-carriage/E05c_exchange_clean_v01_314x206.png",
+        "gitBlob": "47ac91ac38fc881d292d684f9e275fa9d9c69edd"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/clean_exchange.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_interior#states:clean_riverside",
+      "path": "art/scenes/transportation/states/monorail_interior_clean_riverside.png",
+      "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957",
+      "gitBlob": "37e1fc83a2a38a1c042919a8d9af180391557942",
+      "bytes": 64675,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "99c7892d1f14e6edf870d20a2e1660e462e7b21d",
+        "path": "docs/chapter-07/artwork/review/monorail-carriage/E05d_riverside_clean_v01_314x206.png",
+        "gitBlob": "37e1fc83a2a38a1c042919a8d9af180391557942"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/clean_riverside.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_interior#states:scanlines_city",
+      "path": "art/scenes/transportation/states/monorail_interior_scanlines_city.png",
+      "sha256": "4593876aeb7c8d91890ac45c1a01d261ea3e286144fcd4691cccae76b14e460c",
+      "gitBlob": "4b1a0b39bc327e9a1e1abda86ba17ae3336048e5",
+      "bytes": 67267,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+        "path": "docs/chapter-07/artwork/review/monorail-display/E05e_city_scanlines_v01_314x206.png",
+        "gitBlob": "4b1a0b39bc327e9a1e1abda86ba17ae3336048e5"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/scanlines_city.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_interior#states:scanlines_residential",
+      "path": "art/scenes/transportation/states/monorail_interior_scanlines_residential.png",
+      "sha256": "2990c1f2295a972640fce2809e3c77c6b47fb284fcc0ed16e35602f20199d268",
+      "gitBlob": "baa8a9cb7d49fb25a30bf43cc9406897614b02bf",
+      "bytes": 64391,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+        "path": "docs/chapter-07/artwork/review/monorail-display/E05e_residential_scanlines_v01_314x206.png",
+        "gitBlob": "baa8a9cb7d49fb25a30bf43cc9406897614b02bf"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/scanlines_residential.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_interior#states:scanlines_exchange",
+      "path": "art/scenes/transportation/states/monorail_interior_scanlines_exchange.png",
+      "sha256": "8f807fcc2b8a1c8ee3bc6b6a7fbfc1d82e5450cfd76a224640bdbdbc576ee07b",
+      "gitBlob": "4476e5e0a4007caebef1d0575bde545f6da51ab9",
+      "bytes": 65002,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+        "path": "docs/chapter-07/artwork/review/monorail-display/E05e_exchange_scanlines_v01_314x206.png",
+        "gitBlob": "4476e5e0a4007caebef1d0575bde545f6da51ab9"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/scanlines_exchange.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_interior#states:scanlines_riverside",
+      "path": "art/scenes/transportation/states/monorail_interior_scanlines_riverside.png",
+      "sha256": "17ba7732c9dd198e9068dc854c36651492cbc6d64d9a53997355d06eddf7aa25",
+      "gitBlob": "3f9f8a98701e5553ec35ce8b1f11a59d4b954530",
+      "bytes": 64738,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+        "path": "docs/chapter-07/artwork/review/monorail-display/E05e_riverside_scanlines_v01_314x206.png",
+        "gitBlob": "3f9f8a98701e5553ec35ce8b1f11a59d4b954530"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/scanlines_riverside.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_interior#states:rolling_city",
+      "path": "art/scenes/transportation/states/monorail_interior_rolling_city.png",
+      "sha256": "c539d3efc0b8c6f3b09bb0d619161ae8dfb9ade08a65e699b92c3d8cf874a660",
+      "gitBlob": "fea573d7c1cc68538bf790501a9e674316f03bba",
+      "bytes": 65966,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+        "path": "docs/chapter-07/artwork/review/monorail-display/E05f_city_rolling_v01_314x206.png",
+        "gitBlob": "fea573d7c1cc68538bf790501a9e674316f03bba"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/rolling_city.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_interior#states:rolling_residential",
+      "path": "art/scenes/transportation/states/monorail_interior_rolling_residential.png",
+      "sha256": "08b8e19cfe43446b2b119f8142a8393060e14749adfd9bf41644b15960faa47b",
+      "gitBlob": "a2e3f8a034052602ac57eb11c64cdff67e6278ae",
+      "bytes": 63670,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+        "path": "docs/chapter-07/artwork/review/monorail-display/E05f_residential_rolling_v01_314x206.png",
+        "gitBlob": "a2e3f8a034052602ac57eb11c64cdff67e6278ae"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/rolling_residential.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_interior#states:rolling_exchange",
+      "path": "art/scenes/transportation/states/monorail_interior_rolling_exchange.png",
+      "sha256": "53fcd7ad2cef5ecce50718079528b972c2eec321500556d4fa1f62f0326c237c",
+      "gitBlob": "3cbfdd9705acefa8cd1de99d60a3636443eb6105",
+      "bytes": 63374,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+        "path": "docs/chapter-07/artwork/review/monorail-display/E05f_exchange_rolling_v01_314x206.png",
+        "gitBlob": "3cbfdd9705acefa8cd1de99d60a3636443eb6105"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/rolling_exchange.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_interior#states:rolling_riverside",
+      "path": "art/scenes/transportation/states/monorail_interior_rolling_riverside.png",
+      "sha256": "eee2ebdd48867fcf0305a0061cf7db3a5e1ff5a242a239b910f631ef12ea2934",
+      "gitBlob": "fd5640221769dffab04444021a6bad882c6aeaf3",
+      "bytes": 63492,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "ca4c2876337a950bd7b0f3efee8b76f106f3b768",
+        "path": "docs/chapter-07/artwork/review/monorail-display/E05f_riverside_rolling_v01_314x206.png",
+        "gitBlob": "fd5640221769dffab04444021a6bad882c6aeaf3"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_interior/states/rolling_riverside.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/monorail_window_controls",
+      "path": "art/scenes/transportation/monorail_window_controls.png",
+      "sha256": "4aa7e0b04768556d12bcba0f3429f5edaf5af6bafbb30afa2639183e6c386f1e",
+      "gitBlob": "11feb0a964fae02e6a6c36a7a82d476a4f61a025",
+      "bytes": 50943,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+        "path": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_city_rolling_v02_regular_stems_314x206.png",
+        "gitBlob": "11feb0a964fae02e6a6c36a7a82d476a4f61a025"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_window_controls.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_window_controls#states:rolling_residential",
+      "path": "art/scenes/transportation/states/monorail_window_controls_rolling_residential.png",
+      "sha256": "5961d0cfac042a7bc601cbcf8fb00395d8ff9b40f82fd0e35e48b11b68dc673c",
+      "gitBlob": "968041d71027515f4a52ec49a02284cd7bbd4403",
+      "bytes": 51534,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+        "path": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_residential_rolling_v02_regular_stems_314x206.png",
+        "gitBlob": "968041d71027515f4a52ec49a02284cd7bbd4403"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_window_controls/states/rolling_residential.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_window_controls#states:rolling_exchange",
+      "path": "art/scenes/transportation/states/monorail_window_controls_rolling_exchange.png",
+      "sha256": "2d4480c15223d2511377343df222920d6f355de09c60b9ef18051ce805f903f2",
+      "gitBlob": "1dd49663e60df6004835178e8cbff43b8ca0b956",
+      "bytes": 50339,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+        "path": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_exchange_rolling_v02_regular_stems_314x206.png",
+        "gitBlob": "1dd49663e60df6004835178e8cbff43b8ca0b956"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_window_controls/states/rolling_exchange.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_window_controls#states:rolling_riverside",
+      "path": "art/scenes/transportation/states/monorail_window_controls_rolling_riverside.png",
+      "sha256": "988b062385a9f04fb6267fcef6231eff7d4094cf260f3a719f844a64252c1ff5",
+      "gitBlob": "a22e3563c869664754c0a991a9cc03bde4e29fa7",
+      "bytes": 53327,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+        "path": "docs/chapter-07/artwork/review/typography-calibration/e06/E06a_riverside_rolling_v02_regular_stems_314x206.png",
+        "gitBlob": "a22e3563c869664754c0a991a9cc03bde4e29fa7"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_window_controls/states/rolling_riverside.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_window_controls#states:washed_city",
+      "path": "art/scenes/transportation/states/monorail_window_controls_washed_city.png",
+      "sha256": "f60618b7ad1d108274171d3aa9ba9ab88b1485d8671954f12d6bc94b3da82c0a",
+      "gitBlob": "14a76985355a6ac103890f04711d32e9447572f4",
+      "bytes": 43632,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+        "path": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_city_washed_v02_regular_stems_314x206.png",
+        "gitBlob": "14a76985355a6ac103890f04711d32e9447572f4"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_window_controls/states/washed_city.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_window_controls#states:washed_residential",
+      "path": "art/scenes/transportation/states/monorail_window_controls_washed_residential.png",
+      "sha256": "092232cc663c96590e72f8bd63327a18a7eeaa0e5f8b2ee2fccae77da88485ba",
+      "gitBlob": "fde3548f5939b0a45886359bcdd91d62b97fcf74",
+      "bytes": 44523,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+        "path": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_residential_washed_v02_regular_stems_314x206.png",
+        "gitBlob": "fde3548f5939b0a45886359bcdd91d62b97fcf74"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_window_controls/states/washed_residential.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_window_controls#states:washed_exchange",
+      "path": "art/scenes/transportation/states/monorail_window_controls_washed_exchange.png",
+      "sha256": "b870b7f780989ffe2cc93d88ffe9dba4c3251ab02c2b73ed039b6bade9db3f7a",
+      "gitBlob": "26ab219be2cd930e421d659dfea2e48f766e38c1",
+      "bytes": 44790,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+        "path": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_exchange_washed_v02_regular_stems_314x206.png",
+        "gitBlob": "26ab219be2cd930e421d659dfea2e48f766e38c1"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_window_controls/states/washed_exchange.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_window_controls#states:washed_riverside",
+      "path": "art/scenes/transportation/states/monorail_window_controls_washed_riverside.png",
+      "sha256": "73ba40f4e1d3b60804c26e5aa55ed80ad2941a1fa04dbddb95bc10978d2e6002",
+      "gitBlob": "e2e191cd7eafd8626add3f5b96b48e51583c95d5",
+      "bytes": 45103,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+        "path": "docs/chapter-07/artwork/review/typography-calibration/e06/E06b_riverside_washed_v02_regular_stems_314x206.png",
+        "gitBlob": "e2e191cd7eafd8626add3f5b96b48e51583c95d5"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_window_controls/states/washed_riverside.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/monorail_pressure_hazard",
+      "path": "art/scenes/transportation/monorail_pressure_hazard.png",
+      "sha256": "a095d1e0439882b18d9cc0507d4e97df4a0a095e7c77b1eb711a58ae3e713336",
+      "gitBlob": "51416395917074f03b5356d6642c52b77a98be64",
+      "bytes": 64539,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "57b015bfa63d1d586aeb5cb86297382cb43d0d39",
+        "path": "docs/chapter-07/artwork/review/monorail-hazard/E07a_increased_city_rolling_v01_314x206.png",
+        "gitBlob": "51416395917074f03b5356d6642c52b77a98be64"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_pressure_hazard.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_pressure_hazard#states:decreased",
+      "path": "art/scenes/transportation/states/monorail_pressure_hazard_decreased.png",
+      "sha256": "848590e9ea5027afd0745ee00d6e4748cb7fc1ac37e4da69685747ae51ab0244",
+      "gitBlob": "3a372eded649e3a59eed713148b50c4a2ff37255",
+      "bytes": 62338,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "57b015bfa63d1d586aeb5cb86297382cb43d0d39",
+        "path": "docs/chapter-07/artwork/review/monorail-hazard/E07b_decreased_city_rolling_v01_314x206.png",
+        "gitBlob": "3a372eded649e3a59eed713148b50c4a2ff37255"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_pressure_hazard/states/decreased.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/monorail_motion_assembly",
+      "path": "art/scenes/transportation/monorail_motion_assembly.png",
+      "sha256": "1ee5597d1b3e11cc9dfb5809bbab980cc0d75c85a58c11e193f25299577cdb2d",
+      "gitBlob": "d608b0e7b51ca13cb5d4e20d9ded8d74a1707931",
+      "bytes": 56929,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+        "path": "docs/chapter-07/artwork/review/final-consistency-revisions/E08a_motion_run_v02_plaque_spacing_314x206.png",
+        "gitBlob": "d608b0e7b51ca13cb5d4e20d9ded8d74a1707931"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_motion_assembly.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_motion_assembly#states:stopped",
+      "path": "art/scenes/transportation/states/monorail_motion_assembly_stopped.png",
+      "sha256": "02e1e292c41826ce49c1a4de16f22fc502fd03fd8bbde866276b592cda17bf47",
+      "gitBlob": "a9c5851394218108ca95f9c983e7bb1849af0e96",
+      "bytes": 56925,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+        "path": "docs/chapter-07/artwork/review/final-consistency-revisions/E08b_motion_stop_v02_plaque_spacing_314x206.png",
+        "gitBlob": "a9c5851394218108ca95f9c983e7bb1849af0e96"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_motion_assembly/states/stopped.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/monorail_door",
+      "path": "art/scenes/transportation/monorail_door.png",
+      "sha256": "4e702075915d4dfa1a48f7b3aedfba2c366b3a346ff28cb662a8d143e3c3aff8",
+      "gitBlob": "6923997fd6951dee077030951816e78cc48092ad",
+      "bytes": 38263,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+        "path": "docs/chapter-07/artwork/review/typography-calibration/e09/E09a_door_closed_v02_regular_stems_314x206.png",
+        "gitBlob": "6923997fd6951dee077030951816e78cc48092ad"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_door.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_door#states:ajar",
+      "path": "art/scenes/transportation/states/monorail_door_ajar.png",
+      "sha256": "ddd5db72a140a2b1e002385b49f3ac5f28eeee26bb8849e73fed44f5858aeb40",
+      "gitBlob": "1bb41b20d2ffc29fe45ad43fe8ad0c363b203c23",
+      "bytes": 40832,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+        "path": "docs/chapter-07/artwork/review/typography-calibration/e09/E09b_door_ajar_v02_regular_stems_314x206.png",
+        "gitBlob": "1bb41b20d2ffc29fe45ad43fe8ad0c363b203c23"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_door/states/ajar.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/monorail_chamber",
+      "path": "art/scenes/transportation/monorail_chamber.png",
+      "sha256": "4e3e2a430666ebc310c1029f551da6b03f56f82fb97d65e720f47c5396b4193a",
+      "gitBlob": "700589fce0977381e2291ac74dc86219c72078f2",
+      "bytes": 66341,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "c9abda859af4a96d99cc16fe3f0ad37a3f4a1487",
+        "path": "docs/chapter-07/artwork/review/monorail-chamber/E10b_chamber_leaning_v01_314x206.png",
+        "gitBlob": "700589fce0977381e2291ac74dc86219c72078f2"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_chamber.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/monorail_chamber#states:level",
+      "path": "art/scenes/transportation/states/monorail_chamber_level.png",
+      "sha256": "c200deaa4d696be3fc3d5a78073fb578f1ed86d1939859212df2a3a152011a9b",
+      "gitBlob": "eadd3d0ad8ac81c4791684b239b42d38ae093f1b",
+      "bytes": 61811,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "c9abda859af4a96d99cc16fe3f0ad37a3f4a1487",
+        "path": "docs/chapter-07/artwork/review/monorail-chamber/E10a_chamber_level_v01_314x206.png",
+        "gitBlob": "eadd3d0ad8ac81c4791684b239b42d38ae093f1b"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_chamber/states/level.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/monorail_video",
+      "path": "art/scenes/transportation/monorail_video.png",
+      "sha256": "0673b70c8fae76b0523aa11d06538996f8841905180529eef1e7f6116a8c579f",
+      "gitBlob": "839c2f6045f846a2171fe013da5d562f5de1c86d",
+      "bytes": 64568,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "c1a55916ba58f3c7a4afaea22e2089141ed2962b",
+        "path": "docs/chapter-07/artwork/review/monorail-video/E11_video_cabinet_v01_314x206.png",
+        "gitBlob": "839c2f6045f846a2171fe013da5d562f5de1c86d"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_video.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/monorail_receiving",
+      "path": "art/scenes/transportation/monorail_receiving.png",
+      "sha256": "5df8f73c850a82c44ceb718c7b701701e3769f8be7c7b2e60eb417fec8115f74",
+      "gitBlob": "aa7387db3c7a02ecb69461d5866d2a769af11b9b",
+      "bytes": 73520,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "d58dae26b1668efe3c209ffc7e170ecd03fd3878",
+        "path": "docs/chapter-07/artwork/review/typography-calibration/e12/E12_receiving_v02_regular_stems_314x206.png",
+        "gitBlob": "aa7387db3c7a02ecb69461d5866d2a769af11b9b"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/monorail_receiving.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/pneumatic_exterior",
+      "path": "art/scenes/transportation/pneumatic_exterior.png",
+      "sha256": "1412423f40f472393ae760cbea47baa1c58491bfbe507b249340570e3f6bc76a",
+      "gitBlob": "59d4ec44589a267b5bb94cc9086bbe70cc9e6df0",
+      "bytes": 58391,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4616cbf16557b7c5726ece2b172bf004bee19447",
+        "path": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F01_pneumatic_exterior_v02_plaque_alignment_314x206.png",
+        "gitBlob": "59d4ec44589a267b5bb94cc9086bbe70cc9e6df0"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_exterior.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/pneumatic_dispatch",
+      "path": "art/scenes/transportation/pneumatic_dispatch.png",
+      "sha256": "fc6f83ec3d21b1855a3da7066ed86577273910ff1b5102f4978611d149b0e87b",
+      "gitBlob": "f86f4d8bbfbee225e650adcf1761dea3eae7a004",
+      "bytes": 74819,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4616cbf16557b7c5726ece2b172bf004bee19447",
+        "path": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F02a_dispatch_v02_plaque_alignment_314x206.png",
+        "gitBlob": "f86f4d8bbfbee225e650adcf1761dea3eae7a004"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_dispatch.png"
+      }
+    },
+    {
+      "kind": "portrait-background",
+      "key": "scenes:transportation/pneumatic_dispatch#portraitBackground",
+      "path": "art/scenes/transportation/pneumatic_dispatch_portrait_background.png",
+      "sha256": "a98b478e8de0d96d12658ce2d7e9a5441874a216db617059bd2633b0c89a164b",
+      "gitBlob": "f8d022ee7be55c418d842877a984d5e68185926e",
+      "bytes": 153214,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+        "path": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/P07a_dispatch_attendant_bg_v01_564x278.png",
+        "gitBlob": "f8d022ee7be55c418d842877a984d5e68185926e"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_dispatch/portraitBackground.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/pneumatic_dispatch#states:returned",
+      "path": "art/scenes/transportation/states/pneumatic_dispatch_returned.png",
+      "sha256": "4629d45a582e9805de88e6188529829bff33bf61deb7af9fbc6d4b44780e6f9b",
+      "gitBlob": "d59c6b9c38b0cb9edf700c68bc1ae9e967abacda",
+      "bytes": 59712,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4616cbf16557b7c5726ece2b172bf004bee19447",
+        "path": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F02b_returned_POV_v02_plaque_alignment_314x206.png",
+        "gitBlob": "d59c6b9c38b0cb9edf700c68bc1ae9e967abacda"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_dispatch/states/returned.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/pneumatic_capsule",
+      "path": "art/scenes/transportation/pneumatic_capsule.png",
+      "sha256": "5339018ee4db6b22f827b1a7e2728ad7ee8f3fa2cf224b50403ebef80766b020",
+      "gitBlob": "1767a317c0a4053332ff3eb66cd7307b73e5c582",
+      "bytes": 72190,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4616cbf16557b7c5726ece2b172bf004bee19447",
+        "path": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F03a_capsule_inspection_v02_plaque_alignment_314x206.png",
+        "gitBlob": "1767a317c0a4053332ff3eb66cd7307b73e5c582"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_capsule.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/pneumatic_capsule#states:loaded",
+      "path": "art/scenes/transportation/states/pneumatic_capsule_loaded.png",
+      "sha256": "1731ef6671840e8ec9150bd843e36531ba3f9034c545e580417d4e3f65eef7d0",
+      "gitBlob": "df3814a540e890e35bf1d62a7f2cd78d4d8368e0",
+      "bytes": 58223,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4616cbf16557b7c5726ece2b172bf004bee19447",
+        "path": "docs/chapter-07/artwork/review/pneumatic-perspective-calibration/F03b_capsule_loaded_POV_v02_plaque_alignment_314x206.png",
+        "gitBlob": "df3814a540e890e35bf1d62a7f2cd78d4d8368e0"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_capsule/states/loaded.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/pneumatic_receiving_demo",
+      "path": "art/scenes/transportation/pneumatic_receiving_demo.png",
+      "sha256": "3bb7b099f08f6d817f1d69bae59072d2c9e70c9e050a9327fa0ea576ff953b8a",
+      "gitBlob": "70c719490b20adb03919cd4f01f6473e74e071c3",
+      "bytes": 63422,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5868d90910b93919195bf9a0f70e35476dd1a0d2",
+        "path": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F04b_demo_delivered_closed_v01_314x206.png",
+        "gitBlob": "70c719490b20adb03919cd4f01f6473e74e071c3"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_receiving_demo.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/pneumatic_receiving_demo#states:open",
+      "path": "art/scenes/transportation/states/pneumatic_receiving_demo_open.png",
+      "sha256": "054d1d70c09737f7f0d1ac15424d033e82f2838e17287b113296d06570ff51f5",
+      "gitBlob": "d26b516c3ca9222c8fc43bb690344d8420a30315",
+      "bytes": 71331,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5868d90910b93919195bf9a0f70e35476dd1a0d2",
+        "path": "docs/chapter-07/artwork/review/pneumatic-dispatch-capsule/F04c_demo_capsule_open_v01_314x206.png",
+        "gitBlob": "d26b516c3ca9222c8fc43bb690344d8420a30315"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_receiving_demo/states/open.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/pneumatic_map",
+      "path": "art/scenes/transportation/pneumatic_map.png",
+      "sha256": "c7ee49e8f90905a3807d52a1e69b082ed934f77c838971ab5ad4f97f520a8691",
+      "gitBlob": "35a34ac42e33e81278451b456b851241fbf1f37b",
+      "bytes": 44136,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+        "path": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F05a_pneumatic_map_v01_314x206.png",
+        "gitBlob": "35a34ac42e33e81278451b456b851241fbf1f37b"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_map.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/pneumatic_map#states:residential_highlight",
+      "path": "art/scenes/transportation/states/pneumatic_map_residential_highlight.png",
+      "sha256": "6307de9482a0919898015f61a3c1fc59e0f0a780bd9226c6c58b0baa59226c25",
+      "gitBlob": "3f313331dc8d9928a67ca12e503b9b0fb85ec310",
+      "bytes": 44181,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+        "path": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F05b_residential_highlight_v01_314x206.png",
+        "gitBlob": "3f313331dc8d9928a67ca12e503b9b0fb85ec310"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_map/states/residential_highlight.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/pneumatic_map#states:exchange_highlight",
+      "path": "art/scenes/transportation/states/pneumatic_map_exchange_highlight.png",
+      "sha256": "40262cf2c27bd566bb930f971605dac52fa398dfb4bfa18af5b49450dbf18217",
+      "gitBlob": "b115b4c9cf8ab7be5a7097bbc7f900f01bf00c92",
+      "bytes": 44238,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+        "path": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F05c_exchange_highlight_v01_314x206.png",
+        "gitBlob": "b115b4c9cf8ab7be5a7097bbc7f900f01bf00c92"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_map/states/exchange_highlight.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/pneumatic_interior",
+      "path": "art/scenes/transportation/pneumatic_interior.png",
+      "sha256": "842835f406b06c89331cb0c27b2133fc72a785d2024a90705ae983b429a8d4fc",
+      "gitBlob": "11ec17799c49db928b2ca43fec3b86517d76aa6d",
+      "bytes": 47512,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+        "path": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06a_capsule_await_amber_v01_314x206.png",
+        "gitBlob": "11ec17799c49db928b2ca43fec3b86517d76aa6d"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_interior.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/pneumatic_interior#states:travelling",
+      "path": "art/scenes/transportation/states/pneumatic_interior_travelling.png",
+      "sha256": "41c45d18da740797bfe89bdf3f0ac8cfc22a7d142f628007c3258b9a2b6dc19e",
+      "gitBlob": "cbabeeac54cd663bdef87c91c82ea1137c898eaa",
+      "bytes": 47603,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+        "path": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06b_capsule_travelling_green_v01_314x206.png",
+        "gitBlob": "cbabeeac54cd663bdef87c91c82ea1137c898eaa"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_interior/states/travelling.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/pneumatic_interior#states:obstruction",
+      "path": "art/scenes/transportation/states/pneumatic_interior_obstruction.png",
+      "sha256": "c5264a9eb609d91c43d5851910b65073e7fe566df9bc8abf12b279af2e7da4b6",
+      "gitBlob": "2748f551305cb7e7db1c3c8fcf24433226dfd07b",
+      "bytes": 47757,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+        "path": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06c_vent_obstruction_v01_314x206.png",
+        "gitBlob": "2748f551305cb7e7db1c3c8fcf24433226dfd07b"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_interior/states/obstruction.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/pneumatic_interior#states:inverted_halted",
+      "path": "art/scenes/transportation/states/pneumatic_interior_inverted_halted.png",
+      "sha256": "1f0f182e2b2a0122eb47ee472f2fd4bd48ce5c5b1a59fff751af59a3bbe39079",
+      "gitBlob": "5465327ed5eb1609c2bc44a88e5f5130f2a39bf0",
+      "bytes": 57679,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+        "path": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06d_capsule_inverted_arrival_amber_v01_314x206.png",
+        "gitBlob": "5465327ed5eb1609c2bc44a88e5f5130f2a39bf0"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_interior/states/inverted_halted.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/pneumatic_interior#states:open_upright",
+      "path": "art/scenes/transportation/states/pneumatic_interior_open_upright.png",
+      "sha256": "da27365eef6df4942b03202f66bfd8ab5fa9b57ab7e990734641b8bc90d51d1b",
+      "gitBlob": "146de8861d678ec1c8e58dbc78e627e88e3aff29",
+      "bytes": 44720,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+        "path": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06f_capsule_acknowledged_open_v01_314x206.png",
+        "gitBlob": "146de8861d678ec1c8e58dbc78e627e88e3aff29"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_interior/states/open_upright.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/pneumatic_interior#states:open_inverted",
+      "path": "art/scenes/transportation/states/pneumatic_interior_open_inverted.png",
+      "sha256": "8bcb34d425e28715473e379d991ce5b66757b2c96cac6fd47d79e75e13ea0fb3",
+      "gitBlob": "c32fcf08b70ab91338ba8e05866fbad28f8b212b",
+      "bytes": 58878,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "f882584a9d31a2ba743d928f1f266522a175c7a1",
+        "path": "docs/chapter-07/artwork/review/pneumatic-dispatch-map-journey/F06g_capsule_inverted_acknowledged_open_v01_314x206.png",
+        "gitBlob": "c32fcf08b70ab91338ba8e05866fbad28f8b212b"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_interior/states/open_inverted.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/transportation_exchange#states:pneumatic_receiving",
+      "path": "art/scenes/transportation/states/transportation_exchange_pneumatic_receiving.png",
+      "sha256": "58cef4f27fc6d9e2f9705aa1391b8863a03881fa0ded7cd364c4b83bd9242bb0",
+      "gitBlob": "6977a298ebb99017468638e7876fce6f7d20d90d",
+      "bytes": 72723,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5347b24dcf07e4623ada49c426266d49203a0fcc",
+        "path": "docs/chapter-07/artwork/review/pneumatic-destinations/I01b_exchange_pneumatic_receiving_v01_314x206.png",
+        "gitBlob": "6977a298ebb99017468638e7876fce6f7d20d90d"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_receiving.png"
+      },
+      "alsoKeys": [
+        "scenes:transportation/pneumatic_receiving"
+      ]
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/residential_collection_point",
+      "path": "art/scenes/transportation/residential_collection_point.png",
+      "sha256": "6906f4cf507473c71758ebab0aa8cf3bc47741b6822cfb32a36df18239c03f33",
+      "gitBlob": "d1fd5a3df6b4a1861f85b08a20b0cd520fad8eac",
+      "bytes": 61998,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5347b24dcf07e4623ada49c426266d49203a0fcc",
+        "path": "docs/chapter-07/artwork/review/pneumatic-destinations/F08a_residential_collection_v01_314x206.png",
+        "gitBlob": "d1fd5a3df6b4a1861f85b08a20b0cd520fad8eac"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pneumatic_receiving/states/residential.png"
+      },
+      "alsoKeys": [
+        "scenes:transportation/pneumatic_receiving#states:residential"
+      ]
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/residential_collection_point#states:outside",
+      "path": "art/scenes/transportation/states/residential_collection_point_outside.png",
+      "sha256": "20bdfb2e185e092dc4b2534e54bcf5ab5e5fae0376cfaa0bbd500f07ee2f6967",
+      "gitBlob": "95f07c41ada33ed689c0d7c9bfb58575fecc5721",
+      "bytes": 61696,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5347b24dcf07e4623ada49c426266d49203a0fcc",
+        "path": "docs/chapter-07/artwork/review/pneumatic-destinations/F08b_residential_collection_outside_v01_314x206.png",
+        "gitBlob": "95f07c41ada33ed689c0d7c9bfb58575fecc5721"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/residential_collection_point/states/outside.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/central_parcel_office",
+      "path": "art/scenes/transportation/central_parcel_office.png",
+      "sha256": "0d4532da1bbc0118d01c585f9f3af989871d2785dc18601809b15d82702688a4",
+      "gitBlob": "893dd72fdf0665837385fcbb921722beaafc4d11",
+      "bytes": 74788,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+        "path": "docs/chapter-07/artwork/review/final-consistency-revisions/F09_central_parcel_office_v03_title_spacing_314x206.png",
+        "gitBlob": "893dd72fdf0665837385fcbb921722beaafc4d11"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/central_parcel_office.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/baggage_exhibit",
+      "path": "art/scenes/transportation/baggage_exhibit.png",
+      "sha256": "7c914a6764125ab5d55d950484eeeb5c0b4009524761ce206cc6eef5e0a99e8a",
+      "gitBlob": "7f63192e1b30a61af312d402c3e3d731699f7e48",
+      "bytes": 72464,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "20492bf1c59e395a24df925535a7ebc13cd2ba92",
+        "path": "docs/chapter-07/artwork/review/baggage-material-calibration/G01_baggage_exhibit_v02_material_ramps_314x206.png",
+        "gitBlob": "7f63192e1b30a61af312d402c3e3d731699f7e48"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/baggage_exhibit.png"
+      }
+    },
+    {
+      "kind": "portrait-background",
+      "key": "scenes:transportation/baggage_exhibit#portraitBackground",
+      "path": "art/scenes/transportation/baggage_exhibit_portrait_background.png",
+      "sha256": "5de0dbaade2c883f0b1d11e7779930b900462c0baf71a67ea9da87e199cfa169",
+      "gitBlob": "91a6b5ce3d8eff934c57d18919e8c25779711dae",
+      "bytes": 144270,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "20492bf1c59e395a24df925535a7ebc13cd2ba92",
+        "path": "docs/chapter-07/artwork/review/baggage-material-calibration/P08a_baggage_attendant_bg_v02_material_ramps_564x278.png",
+        "gitBlob": "91a6b5ce3d8eff934c57d18919e8c25779711dae"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/baggage_exhibit/portraitBackground.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/baggage_intake",
+      "path": "art/scenes/transportation/baggage_intake.png",
+      "sha256": "9bb54ab62aa2c3da9fe1a6869b6231f6c11fa6b8e5a12fa6f7ea53e0904ca00d",
+      "gitBlob": "bd1b07e429fd88adb77800b6add3c34890bb0b69",
+      "bytes": 67563,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+        "path": "docs/chapter-07/artwork/review/final-consistency-revisions/G02a_intake_demo_ready_v02_material_ramps_spacing_314x206.png",
+        "gitBlob": "bd1b07e429fd88adb77800b6add3c34890bb0b69"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/baggage_intake.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/baggage_intake#states:demo_sent",
+      "path": "art/scenes/transportation/states/baggage_intake_demo_sent.png",
+      "sha256": "abccd6f64a23ab01c138047214e790d42e60e8db8732eddd36801b0647f7e9b9",
+      "gitBlob": "3107860b9949b368487eda49f20e2baac809d7fc",
+      "bytes": 67096,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+        "path": "docs/chapter-07/artwork/review/final-consistency-revisions/G02b_intake_demo_sent_v02_reuse_spacing_314x206.png",
+        "gitBlob": "3107860b9949b368487eda49f20e2baac809d7fc"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/baggage_intake/states/demo_sent.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/baggage_carousel",
+      "path": "art/scenes/transportation/baggage_carousel.png",
+      "sha256": "0525ff0b60363e4757552b99f20fd19504408e506ac9b47d3cbdc54cbaf14fe3",
+      "gitBlob": "4991ae3a8c6741663ba100e99be82b61875db7d2",
+      "bytes": 76262,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "20492bf1c59e395a24df925535a7ebc13cd2ba92",
+        "path": "docs/chapter-07/artwork/review/baggage-material-calibration/G03a_collection_carousel_v02_material_ramps_314x206.png",
+        "gitBlob": "4991ae3a8c6741663ba100e99be82b61875db7d2"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/baggage_carousel.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/baggage_carousel#states:demo_returned",
+      "path": "art/scenes/transportation/states/baggage_carousel_demo_returned.png",
+      "sha256": "63fe00b241733c346a8ab19c4576ee42da602ea7ea9897e9be0d5c1907624bd6",
+      "gitBlob": "009ee84b3dcbb2fd86bd54f5eedef74e65adf6a7",
+      "bytes": 76647,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "20492bf1c59e395a24df925535a7ebc13cd2ba92",
+        "path": "docs/chapter-07/artwork/review/baggage-material-calibration/G03b_carousel_demo_returned_v02_material_ramps_314x206.png",
+        "gitBlob": "009ee84b3dcbb2fd86bd54f5eedef74e65adf6a7"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/baggage_carousel/states/demo_returned.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/baggage_sorting",
+      "path": "art/scenes/transportation/baggage_sorting.png",
+      "sha256": "51145c5afb01f66d7edf42dfd2346e89255e90def7de5bbd1cea6aeb259789cb",
+      "gitBlob": "841e118f3118d31ba16ee93c71ac6edb67bb4c27",
+      "bytes": 86681,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "20492bf1c59e395a24df925535a7ebc13cd2ba92",
+        "path": "docs/chapter-07/artwork/review/baggage-material-calibration/G04_industrial_baggage_sorting_v02_material_ramps_314x206.png",
+        "gitBlob": "841e118f3118d31ba16ee93c71ac6edb67bb4c27"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/baggage_sorting.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/baggage_wrapping",
+      "path": "art/scenes/transportation/baggage_wrapping.png",
+      "sha256": "524d51c82094a8070b6a778da0c96d1e19ba14451c4d384587b55cea92a193f2",
+      "gitBlob": "2d8297bf3b4b6c77e7663f8a52a0ef8041bb752c",
+      "bytes": 65581,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4d03e1c9d23ce274cdfb211b41b4aa3366aea196",
+        "path": "docs/chapter-07/artwork/review/baggage-outbound/G05_wrapping_drums_v01_314x206.png",
+        "gitBlob": "2d8297bf3b4b6c77e7663f8a52a0ef8041bb752c"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/baggage_wrapping.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/baggage_loading",
+      "path": "art/scenes/transportation/baggage_loading.png",
+      "sha256": "950e4fc64341ac915d482a0dca9a0db12de9c5f3dc2f3df62750eea7f2e35602",
+      "gitBlob": "da52f6bbaae07ea2347144d7bd1d691ef8e2cffa",
+      "bytes": 76730,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "e61985703a85aa32479edc21e8c749b955569b7e",
+        "path": "docs/chapter-07/artwork/review/baggage-attendant-outline/G06_loading_platform_v02_natural_npc_edges_314x206.png",
+        "gitBlob": "da52f6bbaae07ea2347144d7bd1d691ef8e2cffa"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/baggage_loading.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/baggage_vehicle",
+      "path": "art/scenes/transportation/baggage_vehicle.png",
+      "sha256": "788b5b504e07a1938998ec56da21550662235033be3fe685595ec9748179c35f",
+      "gitBlob": "c17e79b536e83c7482a4bedc297da53e18f8bb1a",
+      "bytes": 48419,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4d03e1c9d23ce274cdfb211b41b4aa3366aea196",
+        "path": "docs/chapter-07/artwork/review/baggage-outbound/G07_baggage_vehicle_POV_v01_314x206.png",
+        "gitBlob": "c17e79b536e83c7482a4bedc297da53e18f8bb1a"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/baggage_vehicle.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/city_center_road",
+      "path": "art/scenes/transportation/city_center_road.png",
+      "sha256": "9a8d06408154f014134c7b4dbc592286707e9dd75c688f13e1dea140e0214fe6",
+      "gitBlob": "d20e1355515e3a159ddf2fd7245969171a31673d",
+      "bytes": 58460,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "6309ffb13e67a294ce4888f35618f052552a1694",
+        "path": "docs/chapter-07/artwork/review/street-route/H01_city_center_road_v01_314x206.png",
+        "gitBlob": "d20e1355515e3a159ddf2fd7245969171a31673d"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/city_center_road.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/traffic_control",
+      "path": "art/scenes/transportation/traffic_control.png",
+      "sha256": "829d86377a61a75a62a7f3cb12eb6132fa97f26788773ad84e90996d57cb6f0b",
+      "gitBlob": "47cfe64b68dc9c1b3b05ed8f302a1054aebdbf58",
+      "bytes": 60160,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "6309ffb13e67a294ce4888f35618f052552a1694",
+        "path": "docs/chapter-07/artwork/review/street-route/H02_traffic_control_v01_314x206.png",
+        "gitBlob": "47cfe64b68dc9c1b3b05ed8f302a1054aebdbf58"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/traffic_control.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/pedestrian_footpath",
+      "path": "art/scenes/transportation/pedestrian_footpath.png",
+      "sha256": "f1d882750584f63619660b483fd660fe3762e78bb27e75c0a8a4eb1cf724d477",
+      "gitBlob": "051718ed55f6e3e36b44f3a84f92cc8ba23d91f9",
+      "bytes": 69114,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "6309ffb13e67a294ce4888f35618f052552a1694",
+        "path": "docs/chapter-07/artwork/review/street-route/H03_pedestrian_footpath_v01_314x206.png",
+        "gitBlob": "051718ed55f6e3e36b44f3a84f92cc8ba23d91f9"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/pedestrian_footpath.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/original_bus_stop",
+      "path": "art/scenes/transportation/original_bus_stop.png",
+      "sha256": "6e8b028d7a5835eff6bff7ea17eb18efacbe00d79a1123d2f1603a40a58e98fe",
+      "gitBlob": "e932e356fa9a27b011aba9e91e0024d4348c6aea",
+      "bytes": 54003,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "6309ffb13e67a294ce4888f35618f052552a1694",
+        "path": "docs/chapter-07/artwork/review/street-route/H04_original_bus_stop_v01_314x206.png",
+        "gitBlob": "e932e356fa9a27b011aba9e91e0024d4348c6aea"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/original_bus_stop.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/street_furniture",
+      "path": "art/scenes/transportation/street_furniture.png",
+      "sha256": "291ee218402bfdd80544866633897955013307724682a785b9658149cb7c6d8c",
+      "gitBlob": "0f1b05569c40640bcab54de7215e17c66ced5aea",
+      "bytes": 66078,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "44ff70e42b0c4e9c515cc95fc17f2d7416831568",
+        "path": "docs/chapter-07/artwork/review/street-furniture-calibration/H05_street_furniture_v02_material_npc_314x206.png",
+        "gitBlob": "0f1b05569c40640bcab54de7215e17c66ced5aea"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/street_furniture.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/public_convenience_display",
+      "path": "art/scenes/transportation/public_convenience_display.png",
+      "sha256": "a700df514bf466c0b51b59c7f443049a56e9c22cf00de19856f9f5ca4286163b",
+      "gitBlob": "f1e8e339e2f5fb76ce1bc1f9873c04ae4c1e196d",
+      "bytes": 58131,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "d0a133734ec3cf6843cc27b94739a126faac6348",
+        "path": "docs/chapter-07/artwork/review/municipal-bus/H06a_public_convenience_closed_v01_314x206.png",
+        "gitBlob": "f1e8e339e2f5fb76ce1bc1f9873c04ae4c1e196d"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/public_convenience_display.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/public_convenience_display#states:cutaway",
+      "path": "art/scenes/transportation/states/public_convenience_display_cutaway.png",
+      "sha256": "5225f5f0d278d9f6aa67ab91e18023b818d34e191f8a6f56c7fbc86a27306016",
+      "gitBlob": "a44f57295780db7fe57e98b96de444ae566d6039",
+      "bytes": 63423,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "d0a133734ec3cf6843cc27b94739a126faac6348",
+        "path": "docs/chapter-07/artwork/review/municipal-bus/H06b_public_convenience_cutaway_v01_314x206.png",
+        "gitBlob": "a44f57295780db7fe57e98b96de444ae566d6039"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/public_convenience_display/states/cutaway.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/temporary_bus_stop",
+      "path": "art/scenes/transportation/temporary_bus_stop.png",
+      "sha256": "967a3e517476ca4767a2b88ca6feb2224d0d286a8c72780dbd6a7bc6cb6ff6b6",
+      "gitBlob": "7fc128a895292c03094658fd5b8ce06595ac6bb9",
+      "bytes": 54537,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "d0a133734ec3cf6843cc27b94739a126faac6348",
+        "path": "docs/chapter-07/artwork/review/municipal-bus/H07_temporary_bus_stop_v01_314x206.png",
+        "gitBlob": "7fc128a895292c03094658fd5b8ce06595ac6bb9"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/temporary_bus_stop.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/municipal_bus",
+      "path": "art/scenes/transportation/municipal_bus.png",
+      "sha256": "b1bc66c0360e9c483e419a8a76b72e95fc6e30198c2cb3827dd3eae2ee8d2877",
+      "gitBlob": "18269404013c35c85d131bddeeb6b583d28deafa",
+      "bytes": 52938,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "6fb43a4405b7a6d08ea09f0459399b00ee9b316f",
+        "path": "docs/chapter-07/artwork/review/municipal-bus-simplified/H08a_municipal_bus_boarding_v03_simplified_314x206.png",
+        "gitBlob": "18269404013c35c85d131bddeeb6b583d28deafa"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/municipal_bus.png"
+      }
+    },
+    {
+      "kind": "portrait-background",
+      "key": "scenes:transportation/municipal_bus#portraitBackground",
+      "path": "art/scenes/transportation/municipal_bus_portrait_background.png",
+      "sha256": "bea6fc268171ce18fcc63f51a51331a3064bac76ee809070d80da768ed3ef2cf",
+      "gitBlob": "acd3bad7de2d346ed33a0b4161ec7f194811a21d",
+      "bytes": 81790,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5c1cace87ea7198e332ad8816e326eed9db798ea",
+        "path": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08a_bus_driver_bg_v01_564x278.png",
+        "gitBlob": "acd3bad7de2d346ed33a0b4161ec7f194811a21d"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/municipal_bus/portraitBackground.png"
+      }
+    },
+    {
+      "kind": "scene-replace",
+      "key": "scenes:transportation/municipal_bus#states:ride",
+      "path": "art/scenes/transportation/states/municipal_bus_ride.png",
+      "sha256": "389bb6169aa3c52c1ca791a69ab5614d55a48de4ce4f0d116ac79efc140f6d3e",
+      "gitBlob": "f35e917e2de4b4c56a6b6091a1644a5725291421",
+      "bytes": 61195,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "6fb43a4405b7a6d08ea09f0459399b00ee9b316f",
+        "path": "docs/chapter-07/artwork/review/municipal-bus-simplified/H08b_municipal_bus_ride_v03_simplified_314x206.png",
+        "gitBlob": "f35e917e2de4b4c56a6b6091a1644a5725291421"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/municipal_bus/states/ride.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/transportation_exchange",
+      "path": "art/scenes/transportation/transportation_exchange.png",
+      "sha256": "a04daf18fcd91026fc43e836ae629e54c800b41a76efd0ffd5f2867fe89d7fa3",
+      "gitBlob": "011d1136bf5b54e38372cfa7d977057f3f3f6632",
+      "bytes": 61658,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5347b24dcf07e4623ada49c426266d49203a0fcc",
+        "path": "docs/chapter-07/artwork/review/pneumatic-destinations/I01a_transportation_exchange_v01_314x206.png",
+        "gitBlob": "011d1136bf5b54e38372cfa7d977057f3f3f6632"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/transportation_exchange.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/exchange_restroom",
+      "path": "art/scenes/transportation/exchange_restroom.png",
+      "sha256": "3a6cd6087d33faabb2349afd0136ab8f3617c3a2b906a19f33376f8d784ff9c8",
+      "gitBlob": "a0205548e620504bb74c870fef7f7aabe9d70977",
+      "bytes": 56954,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5347b24dcf07e4623ada49c426266d49203a0fcc",
+        "path": "docs/chapter-07/artwork/review/pneumatic-destinations/I02_exchange_restroom_closed_v01_314x206.png",
+        "gitBlob": "a0205548e620504bb74c870fef7f7aabe9d70977"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/exchange_restroom.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/central_parcel_street",
+      "path": "art/scenes/transportation/central_parcel_street.png",
+      "sha256": "081eed7f42c6f04813052d36c7b63c6a147710c92fef3d35c946367e55ad36f9",
+      "gitBlob": "a9aeb5ad9d1cdc1e483009c84786b61eefdfbfe9",
+      "bytes": 54510,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "c716bac7dfed6d13eaa26f51ba698292a30537e2",
+        "path": "docs/chapter-07/artwork/review/parcel-visual-calibration/I03_central_parcel_street_v02_vehicles_signs_314x206.png",
+        "gitBlob": "a9aeb5ad9d1cdc1e483009c84786b61eefdfbfe9"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/central_parcel_street.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:transportation/residential_street",
+      "path": "art/scenes/transportation/residential_street.png",
+      "sha256": "f4bb8e33c40c9b8c9cd18ec2c5ac8c50fcebb3d43ae9dbb97467f883672294b4",
+      "gitBlob": "915a3de28a32c46e96c22e3ff0dd0c67dd5d2a4f",
+      "bytes": 68987,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5347b24dcf07e4623ada49c426266d49203a0fcc",
+        "path": "docs/chapter-07/artwork/review/pneumatic-destinations/I04_residential_street_v01_314x206.png",
+        "gitBlob": "915a3de28a32c46e96c22e3ff0dd0c67dd5d2a4f"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/scenes/transportation/residential_street.png"
+      }
+    },
+    {
+      "kind": "portrait-pose",
+      "key": "portraits:ch7_information_attendant:default",
+      "path": "art/portraits/transportation/ch7_information_attendant.png",
+      "sha256": "9fdc4da92d0578548c5d9be67b25656e9044fbc66716ed711793707a4351ca40",
+      "gitBlob": "0d2b7dde2710a158b4ca1015ad547a0149dc29fa",
+      "bytes": 78666,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "0842d88fa77f702e4958cbfadc9d3ccc7d9c5096",
+        "path": "docs/chapter-07/artwork/review/batch-a/P01b_information_attendant_fg_v01_564x278.png",
+        "gitBlob": "0d2b7dde2710a158b4ca1015ad547a0149dc29fa"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/portraits/ch7_information_attendant/default.png"
+      }
+    },
+    {
+      "kind": "portrait-pose",
+      "key": "portraits:ch7_elderly_gentleman:default",
+      "path": "art/portraits/transportation/ch7_elderly_gentleman.png",
+      "sha256": "77d2c24e9852450fa998f38b41e4167bffc25dceda4d7576e38a3263f61c65ff",
+      "gitBlob": "413d7d0dc0ce88e485a8d61d206e77f5b2cf40c0",
+      "bytes": 81859,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5ba13d6a5b4d13f15ebc415a5c303b7e2e65be6c",
+        "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/P02b_leisurely_gentleman_fg_v02_564x278.png",
+        "gitBlob": "413d7d0dc0ce88e485a8d61d206e77f5b2cf40c0"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/portraits/ch7_elderly_gentleman/default.png"
+      }
+    },
+    {
+      "kind": "portrait-pose",
+      "key": "portraits:ch7_car_salesman:default",
+      "path": "art/portraits/transportation/ch7_car_salesman.png",
+      "sha256": "04600037445350214784d7c94daaad8fb1e63421799c09789edac072610f2425",
+      "gitBlob": "b5269dd758d0463047586af2cada6bd0a0bfbfe4",
+      "bytes": 73954,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "360b888ef822c940f8bf491bf179beabce015c46",
+        "path": "docs/chapter-07/artwork/review/salesman-portrait/P03b_salesman_fg_v01_564x278.png",
+        "gitBlob": "b5269dd758d0463047586af2cada6bd0a0bfbfe4"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/portraits/ch7_car_salesman/default.png"
+      }
+    },
+    {
+      "kind": "portrait-pose",
+      "key": "portraits:ch7_taxi_driver:default",
+      "path": "art/portraits/transportation/ch7_taxi_driver.png",
+      "sha256": "8b9c9918936ae43eb9d6075dac0155c6ed1ee471ca604acd387fbe866f99a361",
+      "gitBlob": "36be9fa614adaf512a67ceb0618f3ae0546df693",
+      "bytes": 55152,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "f5fb235e51057087c926609d8d8e88192c638c37",
+        "path": "docs/chapter-07/artwork/review/taxi-driver-portrait/P05b_ModelC_fg_v01_564x278.png",
+        "gitBlob": "36be9fa614adaf512a67ceb0618f3ae0546df693"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/portraits/ch7_taxi_driver/default.png"
+      }
+    },
+    {
+      "kind": "portrait-pose",
+      "key": "portraits:ch7_monorail_attendant:default",
+      "path": "art/portraits/transportation/ch7_monorail_attendant.png",
+      "sha256": "2a39b003f0013bc0c4cc6134d92844d20fb94ecc3c0eefc2577d1acc7d184cfc",
+      "gitBlob": "3fbb664a6d6697bb03d9f762cc8165b4f73fa2d1",
+      "bytes": 49606,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+        "path": "docs/chapter-07/artwork/review/final-consistency-revisions/P06_foreground_natural_edges_v02_564x278.png",
+        "gitBlob": "3fbb664a6d6697bb03d9f762cc8165b4f73fa2d1"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/portraits/ch7_monorail_attendant/default.png"
+      }
+    },
+    {
+      "kind": "portrait-pose",
+      "key": "portraits:ch7_pneumatic_attendant:default",
+      "path": "art/portraits/transportation/ch7_pneumatic_attendant.png",
+      "sha256": "72926b482ed0a761069d0b8f41c8e9702c83c7d8549fa750c939c479adbd2a16",
+      "gitBlob": "54639f23a9f2ea36305e322b392d394f609d678b",
+      "bytes": 38585,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+        "path": "docs/chapter-07/artwork/review/final-consistency-revisions/P07_foreground_natural_edges_v02_564x278.png",
+        "gitBlob": "54639f23a9f2ea36305e322b392d394f609d678b"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/portraits/ch7_pneumatic_attendant/default.png"
+      }
+    },
+    {
+      "kind": "portrait-pose",
+      "key": "portraits:ch7_baggage_attendant:default",
+      "path": "art/portraits/transportation/ch7_baggage_attendant.png",
+      "sha256": "58b7aa2a6db7d74b8f8e3daabc7ac76230b9620d7afec0f6e4897ef920a596e9",
+      "gitBlob": "22d35584be0b6f27e0c86aa07dcb0fea9e37b7ea",
+      "bytes": 38107,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+        "path": "docs/chapter-07/artwork/review/final-consistency-revisions/P08_foreground_natural_edges_v02_564x278.png",
+        "gitBlob": "22d35584be0b6f27e0c86aa07dcb0fea9e37b7ea"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/portraits/ch7_baggage_attendant/default.png"
+      }
+    },
+    {
+      "kind": "portrait-pose",
+      "key": "portraits:ch7_bus_driver:default",
+      "path": "art/portraits/transportation/ch7_bus_driver.png",
+      "sha256": "2b902bb641452059114b9a10399fe4d8b63d9710911d736ecd66a8d5cd13caaa",
+      "gitBlob": "ccd803e68335bddd308378ee067ef60b27aff03c",
+      "bytes": 49421,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5c1cace87ea7198e332ad8816e326eed9db798ea",
+        "path": "docs/chapter-07/artwork/review/municipal-bus-driver-portrait/P08b_bus_driver_fg_v01_564x278.png",
+        "gitBlob": "ccd803e68335bddd308378ee067ef60b27aff03c"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/portraits/ch7_bus_driver/default.png"
+      }
+    },
+    {
+      "kind": "portrait-view",
+      "key": "portraits:ch7_automatic_chauffeur:default#views:transportation/car_interior",
+      "path": "art/portraits/transportation/ch7_automatic_chauffeur_car_interior.png",
+      "sha256": "28d645c3d0a79fa3f55a755dcdc68897fae35c4843db9c1cfa56ccec354b3d6d",
+      "gitBlob": "ac43cb36479fff5fbb9fbe115a7c7f5ca1e56a4e",
+      "bytes": 35546,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5d3af8798888c6105977cd59806e09704e03d79a",
+        "path": "docs/chapter-07/artwork/review/automatic-chauffeur/P04_automatic_chauffeur_v01_564x278.png",
+        "gitBlob": "ac43cb36479fff5fbb9fbe115a7c7f5ca1e56a4e"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/portraits/ch7_automatic_chauffeur/default/views/transportation/car_interior.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:transportation/car_toilet/convenience",
+      "path": "art/focus/transportation/car_toilet/convenience.png",
+      "sha256": "fbd7c884e131574c7d98030d2123c201122334ff47a1569a5f3b4b84757c6a41",
+      "gitBlob": "7f686e65a7aa700eb7b87df3d36eecd6a0b59b02",
+      "bytes": 95077,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "058a4ca29c9dd0b68a7c3d3709342edf2466b56b",
+        "path": "docs/chapter-07/artwork/review/convenience-focus/F01_convenience_focus_v01_564x278.png",
+        "gitBlob": "7f686e65a7aa700eb7b87df3d36eecd6a0b59b02"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/focus/transportation/car_toilet/convenience.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:transportation/taxi_map",
+      "path": "art/focus/transportation/taxi_map.png",
+      "sha256": "90bffcc7dd73bac600c58ee61b3ddc7e3c8403ad0d4055251cf4aa27346f0ac7",
+      "gitBlob": "c0ace57c52d6b9daff72c70548d0ccde4a405839",
+      "bytes": 73091,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "950829154661ed47e8fa0b0f97bc3144c4667084",
+        "path": "docs/chapter-07/artwork/review/taxi-map-focus/F03a_taxi_map_authorized_v01_564x278.png",
+        "gitBlob": "c0ace57c52d6b9daff72c70548d0ccde4a405839"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/focus/transportation/taxi_map.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:transportation/taxi_driver",
+      "path": "art/focus/transportation/taxi_driver.png",
+      "sha256": "0cdf79f9c690ebbb55abee1e73a9d2b2e23ac2beca48b64a970cadec70b83c95",
+      "gitBlob": "8e269e11f17d36b393eeda03c17c38b64768f97c",
+      "bytes": 164497,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "0b20cf2ae3da79ac2d228e02849e0bfdda479d45",
+        "path": "docs/chapter-07/artwork/review/taxi-driver-focus/F02a_ModelC_identification_v02_small_badge_564x278.png",
+        "gitBlob": "8e269e11f17d36b393eeda03c17c38b64768f97c"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/focus/transportation/taxi_driver.png"
+      }
+    },
+    {
+      "kind": "item-slot",
+      "key": "items:ch7_single_journey_ticket#slot",
+      "path": "art/items/transportation/ch7_single_journey_ticket_slot.png",
+      "sha256": "24025fa61d0a171dd1688081144750820e3068425cbd30db53ca918389445b36",
+      "gitBlob": "388c0167f99fa56f838b1cdfc2919e80b4ee2c2b",
+      "bytes": 3594,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "0842d88fa77f702e4958cbfadc9d3ccc7d9c5096",
+        "path": "docs/chapter-07/artwork/review/batch-a/I01a_single_journey_ticket_slot_v01_96x96.png",
+        "gitBlob": "388c0167f99fa56f838b1cdfc2919e80b4ee2c2b"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/items/ch7_single_journey_ticket/slot.png"
+      }
+    },
+    {
+      "kind": "item-inspect",
+      "key": "items:ch7_single_journey_ticket#inspect",
+      "path": "art/items/transportation/ch7_single_journey_ticket_inspect.png",
+      "sha256": "c8e8bf78cfcd89fc2350b1eb6d5dac6bcf6edfdf16a3b6c9c4a32d19d843c978",
+      "gitBlob": "b3dfb57f58cc10414d76e8be649d26644ad7fceb",
+      "bytes": 226773,
+      "width": 565,
+      "height": 451,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "0842d88fa77f702e4958cbfadc9d3ccc7d9c5096",
+        "path": "docs/chapter-07/artwork/review/batch-a/I01b_single_journey_ticket_inspect_v01_565x451.png",
+        "gitBlob": "b3dfb57f58cc10414d76e8be649d26644ad7fceb"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/items/ch7_single_journey_ticket/inspect.png"
+      }
+    },
+    {
+      "kind": "item-slot",
+      "key": "items:ch7_route27_timetable#slot",
+      "path": "art/items/transportation/ch7_route27_timetable_slot.png",
+      "sha256": "dc8851ee9ff12470d2ef2d37d7966aa8b3560add28f5559edf008a6be8e6c240",
+      "gitBlob": "4e7561ddef7a17fdd8f0bb4d20a09f8306b7c036",
+      "bytes": 4154,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4f7b3375c4a8080eca7f02b53f43476dda2fee4b",
+        "path": "docs/chapter-07/artwork/review/batch-a/followup/I02a_route27_timetable_slot_v01_96x96.png",
+        "gitBlob": "4e7561ddef7a17fdd8f0bb4d20a09f8306b7c036"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/items/ch7_route27_timetable/slot.png"
+      }
+    },
+    {
+      "kind": "item-inspect",
+      "key": "items:ch7_route27_timetable#inspect",
+      "path": "art/items/transportation/ch7_route27_timetable_inspect.png",
+      "sha256": "6edead17674798b45410359b499cd4fbe68e6236990c8b361d6d6092cc3db000",
+      "gitBlob": "0ad509beff340117a2af6c969a28ef984b0558c0",
+      "bytes": 289865,
+      "width": 565,
+      "height": 451,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4f7b3375c4a8080eca7f02b53f43476dda2fee4b",
+        "path": "docs/chapter-07/artwork/review/batch-a/followup/I02b_route27_timetable_inspect_v01_565x451.png",
+        "gitBlob": "0ad509beff340117a2af6c969a28ef984b0558c0"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/items/ch7_route27_timetable/inspect.png"
+      }
+    },
+    {
+      "kind": "item-slot",
+      "key": "items:ch7_flathead_screwdriver#slot",
+      "path": "art/items/transportation/ch7_flathead_screwdriver_slot.png",
+      "sha256": "fd60eeb49e4e652ad751b35b5b5104691437a620d86687cb410d3c7c763980db",
+      "gitBlob": "e4dd2584afe49ba1552d8b005df8c7e42f2eb87a",
+      "bytes": 2275,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4f7b3375c4a8080eca7f02b53f43476dda2fee4b",
+        "path": "docs/chapter-07/artwork/review/batch-a/followup/I03a_flathead_screwdriver_slot_v01_96x96.png",
+        "gitBlob": "e4dd2584afe49ba1552d8b005df8c7e42f2eb87a"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/items/ch7_flathead_screwdriver/slot.png"
+      }
+    },
+    {
+      "kind": "item-inspect",
+      "key": "items:ch7_flathead_screwdriver#inspect",
+      "path": "art/items/transportation/ch7_flathead_screwdriver_inspect.png",
+      "sha256": "84a45794994274a438a5a03161fc274a12b36bf1eaf02f7bfcdbc7d19ba73fde",
+      "gitBlob": "914d07c6ae39e09ba88d622aa85a65fae63f7ff8",
+      "bytes": 107211,
+      "width": 565,
+      "height": 451,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4f7b3375c4a8080eca7f02b53f43476dda2fee4b",
+        "path": "docs/chapter-07/artwork/review/batch-a/followup/I03b_flathead_screwdriver_inspect_v01_565x451.png",
+        "gitBlob": "914d07c6ae39e09ba88d622aa85a65fae63f7ff8"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/items/ch7_flathead_screwdriver/inspect.png"
+      }
+    },
+    {
+      "kind": "item-slot",
+      "key": "items:ch7_brown_fedora#slot",
+      "path": "art/items/transportation/ch7_brown_fedora_slot.png",
+      "sha256": "b614f3c1c0290529c4f08b2bb7ddf5dc877672ccb73233d2bf2186b6c8eebc71",
+      "gitBlob": "a65659df455e201ead7ca66bbfaca8bbac45f78c",
+      "bytes": 5308,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5ba13d6a5b4d13f15ebc415a5c303b7e2e65be6c",
+        "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I04a_brown_fedora_slot_v01_96x96.png",
+        "gitBlob": "a65659df455e201ead7ca66bbfaca8bbac45f78c"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/items/ch7_brown_fedora/slot.png"
+      }
+    },
+    {
+      "kind": "item-inspect",
+      "key": "items:ch7_brown_fedora#inspect",
+      "path": "art/items/transportation/ch7_brown_fedora_inspect.png",
+      "sha256": "567554deed4bde6f3b5a35f2d9444a074595cc7ff500e3e213ff3b21f9cdadcd",
+      "gitBlob": "ddfc22ec44bad9770b4da2992bcfe204cce3a909",
+      "bytes": 114997,
+      "width": 565,
+      "height": 451,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5ba13d6a5b4d13f15ebc415a5c303b7e2e65be6c",
+        "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I04b_brown_fedora_inspect_v02_565x451.png",
+        "gitBlob": "ddfc22ec44bad9770b4da2992bcfe204cce3a909"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/items/ch7_brown_fedora/inspect.png"
+      }
+    },
+    {
+      "kind": "item-slot",
+      "key": "items:ch7_pocket_periscope#slot",
+      "path": "art/items/transportation/ch7_pocket_periscope_slot.png",
+      "sha256": "5e4625afca9e2874cb67c4fbeb8a0aed690247061b4a1f70cfff07ef7b075cb6",
+      "gitBlob": "cab56bf2230dc027906c3ea7d1b8ac1d73b736cd",
+      "bytes": 5343,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5ba13d6a5b4d13f15ebc415a5c303b7e2e65be6c",
+        "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I05a_pocket_periscope_slot_v01_96x96.png",
+        "gitBlob": "cab56bf2230dc027906c3ea7d1b8ac1d73b736cd"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/items/ch7_pocket_periscope/slot.png"
+      }
+    },
+    {
+      "kind": "item-inspect",
+      "key": "items:ch7_pocket_periscope#inspect",
+      "path": "art/items/transportation/ch7_pocket_periscope_inspect.png",
+      "sha256": "bb6f1ecdefb042a41422df15b6129d3e4e5e28ad5d51ac39937595f7089ced53",
+      "gitBlob": "a5e1421c75de9edb1505f8c6f3bc683c3a8926f3",
+      "bytes": 92240,
+      "width": 565,
+      "height": 451,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "2339458d591e56c12148ee5ff56e176c6d4edf42",
+        "path": "docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I05b_pocket_periscope_inspect_v03_565x451.png",
+        "gitBlob": "a5e1421c75de9edb1505f8c6f3bc683c3a8926f3"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/items/ch7_pocket_periscope/inspect.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:transportation/ch7_executive_speed",
+      "path": "art/deaths/ch7_executive_speed.png",
+      "sha256": "f2f08940b188f695a081af675415aea3563721a81280526199493e4de77fc216",
+      "gitBlob": "fa5b406fb4cc7a10791a7ae733de90ec5e654dae",
+      "bytes": 79691,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5c1cace87ea7198e332ad8816e326eed9db798ea",
+        "path": "docs/chapter-07/artwork/review/fatalities-j1/J01_executive_speed_v01_314x206.png",
+        "gitBlob": "fa5b406fb4cc7a10791a7ae733de90ec5e654dae"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/deathScreens/transportation/ch7_executive_speed.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:transportation/ch7_return_service",
+      "path": "art/deaths/ch7_return_service.png",
+      "sha256": "81c5fc4157eb36d145e22c683c94a77c74faf4b3da32a9430d5eda4b74a92be9",
+      "gitBlob": "79136f2e993aeac8039f4b2e755b19e7e997dbfd",
+      "bytes": 56780,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "5c1cace87ea7198e332ad8816e326eed9db798ea",
+        "path": "docs/chapter-07/artwork/review/fatalities-j1/J02_return_service_v01_314x206.png",
+        "gitBlob": "79136f2e993aeac8039f4b2e755b19e7e997dbfd"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/deathScreens/transportation/ch7_return_service.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:transportation/ch7_display_model_only",
+      "path": "art/deaths/ch7_display_model_only.png",
+      "sha256": "ba07a939baee313d51382a8569c7e4f2c47b4ea9f5a6e2a561d4934d69a73160",
+      "gitBlob": "2b019bae510c0a2046cc78bfc1a1616db9681c77",
+      "bytes": 84402,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+        "path": "docs/chapter-07/artwork/review/final-consistency-revisions/J03_display_model_only_v02_plaque_spacing_314x206.png",
+        "gitBlob": "2b019bae510c0a2046cc78bfc1a1616db9681c77"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/deathScreens/transportation/ch7_display_model_only.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:transportation/ch7_personal_convenience",
+      "path": "art/deaths/ch7_personal_convenience.png",
+      "sha256": "6322bbcf3cd4375791752054ab050746972633d4d7ccff3b3c09c51992ee693c",
+      "gitBlob": "87057b566cd47b1c2c462f99b3f9f21315339a38",
+      "bytes": 80028,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+        "path": "docs/chapter-07/artwork/review/final-consistency-revisions/J04_afterstate_fixed_cabin_v02_314x206.png",
+        "gitBlob": "87057b566cd47b1c2c462f99b3f9f21315339a38"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/deathScreens/transportation/ch7_personal_convenience.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:transportation/ch7_flushed_with_success",
+      "path": "art/deaths/ch7_flushed_with_success.png",
+      "sha256": "723cd6839c973d8d7cae4183ba4403becfd7d44438b5801d03e439f73714a9f1",
+      "gitBlob": "ae82351f20cccb0d345577c1cacc43704f79ec3f",
+      "bytes": 77474,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329",
+        "path": "docs/chapter-07/artwork/review/final-consistency-revisions/J05_afterstate_fixed_cabin_v02_314x206.png",
+        "gitBlob": "ae82351f20cccb0d345577c1cacc43704f79ec3f"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/deathScreens/transportation/ch7_flushed_with_success.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:transportation/ch7_simulated_accident",
+      "path": "art/deaths/ch7_simulated_accident.png",
+      "sha256": "3f61dbae6e00454c4209cfe17a94f9b744bed04d12f2a739a4b40b664c44c34e",
+      "gitBlob": "ab659a3153aab8a6842908f20c8e4d00e6306fdb",
+      "bytes": 96881,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "8ca46ec8bf1f2aa18909c661698a5e6eaee3fdc6",
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/J06_simulated_accident_v01_314x206.png",
+        "gitBlob": "ab659a3153aab8a6842908f20c8e4d00e6306fdb"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/deathScreens/transportation/ch7_simulated_accident.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:transportation/damaged_in_transit",
+      "path": "art/deaths/damaged_in_transit.png",
+      "sha256": "7be8201a0d758ca70f21defe13f6ec27fd4ed034460c096a73d99dd990bf5451",
+      "gitBlob": "fb4d18ea05e04af83e4405fedd95e07b34270779",
+      "bytes": 65495,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "8ca46ec8bf1f2aa18909c661698a5e6eaee3fdc6",
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/J07_damaged_in_transit_v01_314x206.png",
+        "gitBlob": "fb4d18ea05e04af83e4405fedd95e07b34270779"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/deathScreens/transportation/damaged_in_transit.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:transportation/sealed_for_your_protection",
+      "path": "art/deaths/sealed_for_your_protection.png",
+      "sha256": "1375eb14fa90724a266a13eb4fe482d208b1e51158df67753a5fdd7295c5d8f2",
+      "gitBlob": "ee8ce00e35c5649056351bbf6f52fbdc96be2e0a",
+      "bytes": 60966,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch07-going-nowhere-review-20261216",
+        "commit": "8ca46ec8bf1f2aa18909c661698a5e6eaee3fdc6",
+        "path": "docs/chapter-07/artwork/review/fatalities-j2/J08_sealed_for_your_protection_v01_314x206.png",
+        "gitBlob": "ee8ce00e35c5649056351bbf6f52fbdc96be2e0a"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "c325308624d511033fa981ee63e46cf896cfd6bc",
+        "path": "assets/selected/pending-integration/deathScreens/transportation/sealed_for_your_protection.png"
+      }
+    }
+  ]
+}

@@ -185,10 +185,71 @@
     },
     "ch6_dispatch_recording": {
       "name": "RECORDING"
+    },
+    "ch7_information_attendant": {
+      "name": "INFORMATION ATTENDANT"
+    },
+    "ch7_elderly_gentleman": {
+      "name": "ELDERLY GENTLEMAN"
+    },
+    "ch7_car_salesman": {
+      "name": "CAR SALESMAN"
+    },
+    "ch7_automatic_chauffeur": {
+      "name": "AUTOMATIC CHAUFFEUR"
+    },
+    "ch7_taxi_driver": {
+      "name": "TAXI DRIVER"
+    },
+    "ch7_monorail_attendant": {
+      "name": "MONORAIL ATTENDANT"
+    },
+    "ch7_pneumatic_attendant": {
+      "name": "DISPATCH ATTENDANT"
+    },
+    "ch7_baggage_attendant": {
+      "name": "BAGGAGE ATTENDANT"
+    },
+    "ch7_bus_driver": {
+      "name": "BUS DRIVER"
+    },
+    "ch7_sidewalk_attendant": {
+      "name": "MAINTENANCE ATTENDANT"
+    },
+    "ch7_manual_demonstrator": {
+      "name": "ATTENDANT"
+    },
+    "ch7_lost_property_attendant": {
+      "name": "ATTENDANT"
+    },
+    "ch7_monorail_announcement": {
+      "name": "ANNOUNCEMENT"
+    },
+    "ch7_pneumatic_announcement": {
+      "name": "ANNOUNCEMENT"
+    },
+    "ch7_parcel_clerk": {
+      "name": "CLERK"
+    },
+    "ch7_baggage_announcement": {
+      "name": "ANNOUNCEMENT"
+    },
+    "ch7_loading_attendant": {
+      "name": "ATTENDANT"
+    },
+    "ch7_traffic_control": {
+      "name": "SPEAKER"
+    },
+    "ch7_street_furniture_attendant": {
+      "name": "ATTENDANT"
     }
   },
   "conditionalArt": [
     "art/grand_bellevue.conditional-art.json",
-    "art/catering.conditional-art.json"
+    "art/catering.conditional-art.json",
+    "art/transportation.conditional-art.json"
+  ],
+  "pendingArtBindings": [
+    "art/transportation.provenance.json"
   ]
 }

@@ -26,7 +26,7 @@ const { story } = require('../content/story.generated.js');
 const OUT = path.join(__dirname, 'locked_cards_screenshots');
 fs.mkdirSync(OUT, { recursive: true });
 const box = {};
-vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'tools/review/review-starts.generated.js'), 'utf8'), { window: box });
+box.REVIEW_STARTS = require(path.join(ROOT, 'tools/review/review-starts.js')).load(); // the file and its parts
 const results = [];
 function check(browser, scenario, name, ok, detail) {
   results.push({ browser, scenario, name, ok: !!ok });

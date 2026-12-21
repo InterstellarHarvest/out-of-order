@@ -13,7 +13,7 @@
 //   coverage    every one of the 76 records' story images and the 7 bound Focus alternates was shown and compared
 //   gestures    the seven silent SHOW / USE gestures: no echo, the destination narrates them
 //   fatal       each of the seven deaths: its popup with its approved art at exact 2x (628x412), RETRY, CHECKPOINT, EXIT
-//   departures  the four surviving departures end with BEGIN AGAIN only (no Chapter 7)
+//   departures  the four surviving departures end with one CONTINUE into Chapter 7 (docs/116)
 //   glyph       the facilities sign BREAKFAST · LUNCHEON · DINNER is presented (dash fallback) with no error
 //   console     no page or console errors
 //   NODE_PATH=<playwright install> node game/qa/run_ch06_qa.js
@@ -30,7 +30,7 @@ try { pw = createRequire(__filename)('playwright'); } catch (_) { console.error(
 const OUT = path.join(__dirname, 'ch06_screenshots');
 fs.mkdirSync(OUT, { recursive: true });
 const box = {};
-vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'tools/review/review-starts.generated.js'), 'utf8'), { window: box });
+box.REVIEW_STARTS = require(path.join(ROOT, 'tools/review/review-starts.js')).load(); // the file and its parts
 const START = Object.fromEntries(box.REVIEW_STARTS.starts.map((s) => [s.id, s]));
 const { story } = require('../content/story.generated.js');
 const N = story.chapters['chapter-06'].nodes;
@@ -215,7 +215,8 @@ const server = http.createServer((req, res) => {
     }
 
     // art + gestures + departures ---------------------------------------------------------------------------
-    const moments = Object.keys(START).filter((k) => /^ch6-/.test(k) && !/^ch6-fatal-/.test(k));
+    // ch6-end-* (docs/116) stand on the surviving departures themselves, for the Chapter 7 bridge: run_ch07_qa.js plays them.
+    const moments = Object.keys(START).filter((k) => /^ch6-/.test(k) && !/^ch6-fatal-/.test(k) && !/^ch6-end-/.test(k));
     for (const id of moments) {
       await load(page, id); await settle(page);
       const s = START[id], inp = s.next;
@@ -233,7 +234,8 @@ const server = http.createServer((req, res) => {
       if (/^ch6-exit-/.test(id)) {
         const cards = await page.evaluate(() => window.CYOA_GAME.ui.cards.map((c) => ({ id: c.id, kind: c.kind, text: c.text })));
         const node = await page.evaluate(() => window.CYOA_GAME.state.node);
-        check(B, 'departures', id + ': ' + node + ' is a surviving ending offering only BEGIN AGAIN (no Chapter 7)', N[node] && N[node].end && cards.length === 1 && cards[0].kind === 'system' && /BEGIN AGAIN/.test(cards[0].text), { node, cards });
+        // docs/116: the departures hand off into Chapter 7 (BEGIN AGAIN only until Chapter 7 existed).
+        check(B, 'departures', id + ': ' + node + ' is a surviving ending offering exactly one CONTINUE into Chapter 7', N[node] && N[node].end && cards.length === 1 && cards[0].kind === 'continue' && cards[0].id === 'continue_to_chapter_07_' + node && /CONTINUE/.test(cards[0].text), { node, cards });
       }
       await page.screenshot({ path: path.join(OUT, B + '-' + id + '.png') });
     }

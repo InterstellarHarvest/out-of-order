@@ -172,8 +172,9 @@ const CH4_REG_STATUS = 'integrated';
 // The Chapter 6 inventory enhancement's pending binding (docs/115: exactly its eight item images) is reconciled too
 // (docs/115 section 9).
 const INV_PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/catering.inventory.provenance.json'), 'utf8'));
-check('registry', 'story/runtime-settings.json lists no pending binding; the Pavilion, Staff Pass, Chapter 4, Chapter 6 and Chapter 6 inventory (its eight items:ch6_* images, docs/115) provenance files record the reconciliation',
-  !('pendingArtBindings' in SETTINGS) && INV_PROV.images.length === 8 && INV_PROV.images.every((i) => /^items:ch6_[a-z_]+#(slot|inspect)$/.test(i.key))
+// Chapter 7 (docs/116) is bound pending integration until its own reconciliation: its file is the only pending binding.
+check('registry', 'story/runtime-settings.json lists only Chapter 7\'s pending binding (docs/116); the Pavilion, Staff Pass, Chapter 4, Chapter 6 and Chapter 6 inventory (its eight items:ch6_* images, docs/115) provenance files record the reconciliation',
+  JSON.stringify(SETTINGS.pendingArtBindings || []) === JSON.stringify(['art/transportation.provenance.json']) && INV_PROV.images.length === 8 && INV_PROV.images.every((i) => /^items:ch6_[a-z_]+#(slot|inspect)$/.test(i.key))
   && [PROV, PASS_PROV, CH4_PROV, JSON.parse(fs.readFileSync(path.join(ROOT, 'art/catering.provenance.json'), 'utf8')), INV_PROV].every((p) => /^RECONCILED/.test(p.binding || '')), SETTINGS.pendingArtBindings);
 const firstSha = (rec) => { const m = /SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(rec.notes || '')); return m && m[1]; };
 const builtArt = new Map(build.art.map((a) => [a.path, a]));
@@ -220,13 +221,16 @@ for (const sid of ['pavilion_attendant', 'pavilion_presenter']) {
     && bgScenes.every((s) => p.backgrounds[s] === byKey.get('scenes:' + s + '#portraitBackground').path), p && p.backgrounds);
 }
 check('bindings', 'the build has no DEV PLACEHOLDER: production profile, every image in build.art exists', story.profile === 'production' && build.art.every((a) => fs.existsSync(path.join(ROOT, a.path))), story.profile);
+// Owner ruling 3 of 2026-12-19 (docs/116): Chapter 7's belongings tally names legacy items nothing can give; the build keeps
+// them as name-only `unobtainable` entries (no art, never given, never held).
+const LEGACY_UNOBTAINABLE = (id) => { const it = story.items[id]; return !!it && it.unobtainable === true && !it.slotArt && !it.inspectArt; };
 const built = new Set(build.art.map((a) => a.path));
 check('bindings', 'all 29 pinned images are in the build (none installed unused)', PROV.images.every((r) => built.has(r.path)), PROV.images.filter((r) => !built.has(r.path)).map((r) => r.path));
 // Public docs/153 (Nate, 2026-11-26): the one Chapter 3 item is the existing Temporary Staff Pass, granted at the
 // appointment, with its two approved images bound (96x96 slot 662ecb2c, 565x451 inspect 527e17af).
 const PASS = story.items.pavilion_temporary_staff_pass;
 check('bindings', 'Chapter 3 needs no Focus A or death art (docs/111); its only item is the approved Temporary Staff Pass with its two approved images, built from their production paths (no pending binding)',
-  !Object.values(CH3.nodes).some((n) => n.mode === 'focus' || n.focus) && same(Object.keys(story.items).filter((id) => /^pavilion_/.test(id)), ['pavilion_temporary_staff_pass'])
+  !Object.values(CH3.nodes).some((n) => n.mode === 'focus' || n.focus) && same(Object.keys(story.items).filter((id) => /^pavilion_/.test(id) && !LEGACY_UNOBTAINABLE(id)), ['pavilion_temporary_staff_pass'])
   && !!PASS && PASS.slotArt === 'art/items/pavilion/pavilion_temporary_staff_pass_slot.png' && PASS.inspectArt === 'art/items/pavilion/pavilion_temporary_staff_pass_inspect.png'
   && build.art.some((a) => a.path === PASS.slotArt && a.sha256 === '662ecb2c15b0b70afd5e6a14a73dadab6090fc2f4c75a389f9f5a96ba06b59b5' && !a.binding && a.status === CH4_REG_STATUS)
   && build.art.some((a) => a.path === PASS.inspectArt && a.sha256 === '527e17af4a27971d2d729441f8a74d097c5442df93f0161dc841d81ee1788e41' && !a.binding && a.status === CH4_REG_STATUS)
@@ -469,10 +473,10 @@ const back = Rules.restore(story, env);
 check('saves', 'a Chapter 3 save restores exactly (node, inventory, flags, transcript)', back.ok && same(back.state, mid), back.reason);
 
 // 11. Scope ------------------------------------------------------------------------------------------
-check('scope', 'no legacy pavilion/* scene, Registrar portrait or legacy Chapter 3 item is used (the Temporary Staff Pass is the approved re-grant, public docs/153)', !Object.keys(A.scenes).some((s) => /^pavilion\//.test(s)) && !A.portraits.registrar
-  && !Object.keys(story.items).some((id) => (/^pavilion_/.test(id) && id !== 'pavilion_temporary_staff_pass') || id === 'certificate_fulfilled_requirements'));
+check('scope', 'no legacy pavilion/* scene, Registrar portrait or legacy Chapter 3 item is used (the Temporary Staff Pass is the approved re-grant, public docs/153; Chapter 7 only names the legacy items as never-held, docs/116)', !Object.keys(A.scenes).some((s) => /^pavilion\//.test(s)) && !A.portraits.registrar
+  && !Object.keys(story.items).some((id) => ((/^pavilion_/.test(id) && id !== 'pavilion_temporary_staff_pass') || id === 'certificate_fulfilled_requirements') && !LEGACY_UNOBTAINABLE(id)));
 check('scope', 'no Chapter 3 death presentation (canonical export or runtime)', !DEATHS.entries.some((e) => /^chapter-03:/.test(e.id)) && !J('story/death-presentations.export.json').entries.some((e) => /^chapter-03:/.test(e.id)));
-check('scope', 'consumed chapters are exactly Prologue and Chapters 1-6 (Chapter 4 since game issue #27, Chapter 5 since docs/109, Chapter 6 since docs/114)', same(LOCK.chapters, ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05', 'chapter-06']) && same(build.chapters.map((c) => c.id), LOCK.chapters));
+check('scope', 'consumed chapters are exactly Prologue and Chapters 1-7 (Chapter 4 since game issue #27, Chapter 5 since docs/109, Chapter 6 since docs/114, Chapter 7 since docs/116)', same(LOCK.chapters, ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05', 'chapter-06', 'chapter-07']) && same(build.chapters.map((c) => c.id), LOCK.chapters));
 
 const failed = results.filter((r) => !r.ok);
 const by = {};

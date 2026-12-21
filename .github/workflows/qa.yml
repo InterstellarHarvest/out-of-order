@@ -78,7 +78,10 @@ jobs:
     # docs/115: the Chapter 6 inventory enhancement's pickups are gated by their acquisition flags only (owner option B), so
     # the items stay out of the witness key and the time is docs/114's again (story import 33.3 min locally); the limit
     # stays 75 minutes. No check is skipped or weakened.
-    timeout-minutes: 75
+    # docs/116: Chapter 7's flags ride in every walked state, so each of the ~54 builds and every rules step costs more: the
+    # story import takes ~71 min locally (was ~33), the whole job ~80 min, likely slower on a hosted runner. The limit moves
+    # 75 -> 120 minutes. No check is skipped or weakened.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -132,6 +135,8 @@ jobs:
         run: node game/qa/validate_ch06.js
       - name: Chapter 6 inventory enhancement in the engine (four collectibles from itemless arrivals over the real bridge, once only, all four through every departure, selector handle, voucher from all five registrations, 106 Chapter 6 saves of game main migrate and keep every pickup reachable; docs/115)
         run: node game/qa/validate_ch06_inventory.js
+      - name: Chapter 7 Going Nowhere (166 approved records / 161 PNGs vs provenance and the installation manifest, 69 conditional references and the proposal's states, five result cues unbound, registry, build bindings, counts, the five owner rulings, Chapters 0-5 unchanged and Chapter 6 only its hand-off, Chapter 6 -> 7 bridge and inventory continuity on real playthroughs, every review target, SHOW / USE and pickups, 8 deaths with RETRY / CHECKPOINT, the surviving exit, witness walk policy, 123 Chapter 6 saves of game main + Chapter 7 save / resume; docs/116)
+        run: node game/qa/validate_ch07.js
       - name: Locked cards (only item-gated or attempted actions, never story-state guards; refused by the rules; view is pure; owner cases from docs/123; game issue #29)
         run: node game/qa/validate_locked_cards.js
       - name: Main menu art and design lock (20 approved v06 files vs the manifest, design lock, menu code uses the manifest geometry and timing; game issue #37)
@@ -163,6 +168,7 @@ jobs:
             game/qa/ch05_results.json
             game/qa/ch06_results.json
             game/qa/ch06_inventory_results.json
+            game/qa/ch07_results.json
             game/qa/locked_cards_results.json
             game/qa/main_menu_results.json
             game/qa/death_controls_results.json
@@ -270,6 +276,10 @@ jobs:
         id: ch06_inventory
         if: (success() || failure()) && steps.pw.outcome == 'success'
         run: node game/qa/run_ch06_inventory_qa.js
+      - name: Chapter 7 in the game (Chapter 6 -> 7 printer from all four departures with the route and belongings openings, the four Chapter 6 collectibles carried and resumed, no replay on reload / RETRY / CHECKPOINT, every review moment's layers = the engine's selection and the approved PNGs at 4x / 1x incl. conditional regions and typed beats, every Chapter 7 image covered, gestures, pickups and inspect art, eight death popups at 2x, the surviving exit, glyph fallbacks; docs/116)
+        id: ch07
+        if: (success() || failure()) && steps.pw.outcome == 'success'
+        run: node game/qa/run_ch07_qa.js
       - name: Presentation capabilities in the game (text-led scene held without a fade, voice-led dialogue on Narrative B with labels, reload; storyboard docs/137)
         id: presentation
         if: (success() || failure()) && steps.pw.outcome == 'success'
@@ -321,6 +331,7 @@ jobs:
             game/qa/ch05_qa_results.json
             game/qa/ch06_qa_results.json
             game/qa/ch06_inventory_qa_results.json
+            game/qa/ch07_qa_results.json
             game/qa/printer_preload_qa_results.json
             game/qa/locked_cards_qa_results.json
             game/qa/main_menu_qa_results.json
@@ -363,6 +374,7 @@ jobs:
             game/qa/ch05_screenshots/*.png
             game/qa/ch06_screenshots/*.png
             game/qa/ch06_inventory_screenshots/*.png
+            game/qa/ch07_screenshots/*.png
             game/qa/printer_preload_screenshots/*.png
             game/qa/locked_cards_screenshots/*.png
             game/qa/main_menu_screenshots/*.png

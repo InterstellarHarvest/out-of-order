@@ -1653,7 +1653,7 @@
         else if (MARKS.indexOf(m) !== -1 || story.marks.indexOf(m) !== i) err('story', 'mark ' + m + ' is declared twice or is an engine mark');
       });
     }
-    init.inventory.forEach(function (id) { if (!items[id]) err('initialState', 'unknown item ' + id); });
+    init.inventory.forEach(function (id) { if (!items[id]) err('initialState', 'unknown item ' + id); else if (items[id].unobtainable) err('initialState', 'starts with the never-obtainable item ' + id); });
     // Check ids are unique across the whole story (every chapter, choice and SHOW/USE entry):
     // the roll and state.checks are keyed by id alone (docs/73 C2).
     var allChecks = checksOf(story);
@@ -1737,7 +1737,7 @@
           var v = e[k];
           if (EFFECT_KEYS_V2.indexOf(k) === -1) return err(w, 'unknown effect ' + k);
           if (k === 'set') Object.keys(v).forEach(function (f) { if (knownFlags.indexOf(f) === -1) err(w, 'sets unknown flag ' + f); });
-          if (k === 'give' || k === 'take') v.forEach(function (id) { if (!items[id]) err(w, 'unknown item ' + id); });
+          if (k === 'give' || k === 'take') v.forEach(function (id) { if (!items[id]) err(w, 'unknown item ' + id); else if (k === 'give' && items[id].unobtainable) err(w, 'gives the never-obtainable item ' + id); });
           if (k === 'mark') v.forEach(function (p) {
             if (!items[p[0]]) err(w, 'unknown item ' + p[0]);
             if (allMarks.indexOf(p[1]) === -1) err(w, 'unknown item mark ' + p[1]);
@@ -1903,6 +1903,14 @@
     Object.keys(items).forEach(function (id) {
       var it = items[id];
       var w = 'item ' + id;
+      // A never-obtainable item (Chapter 7, docs/116; owner ruling 3 of 2026-12-19): conditions may test it, nothing may
+      // give it (proved below and at the start inventory); it has no art and no description.
+      if (it.unobtainable !== undefined) {
+        onlyKeys(w, it, ['name', 'unobtainable']);
+        if (it.unobtainable !== true) err(w, 'unobtainable must be true');
+        text(w + ' name', it.name);
+        return;
+      }
       onlyKeys(w, it, ['name', 'slotArt', 'inspectArt', 'description', 'read', 'inspect']);
       text(w + ' name', it.name);
       plainField(w + ' description', it.description);
@@ -2014,6 +2022,7 @@
             if (typeof pickup.id !== 'string' || !/^[a-z0-9_]+$/.test(pickup.id)) err(w + ' scenePickup', 'id must be a stable lower-case identifier');
             text(w + ' scenePickup title', pickup.title);
             if (!items[pickup.item]) err(w + ' scenePickup', 'unregistered source-specific item ' + pickup.item);
+            else if (items[pickup.item].unobtainable) err(w + ' scenePickup', 'picks up the never-obtainable item ' + pickup.item);
             ['readChoice', 'useChoice', 'closeChoice'].forEach(function (key) {
               if (pickup[key] == null) {
                 if (key === 'closeChoice' || key === 'useChoice') err(w + ' scenePickup', key + ' must be declared');
@@ -2399,7 +2408,12 @@
           scanWrites(story.chapters[chId].nodes[id], acc);
           scanReads(artReads[sceneOf(story, chId, id)] || [], acc, chId, null);
           (artAt2[w] || []).forEach(function (c) { scanReads(c, acc, chId, null); });
-          localRead[w] = { flags: Object.assign({}, acc.flags), checks: Object.assign({}, acc.checks) };
+          // What this node itself reads of items and marks, without the story-wide reads (witnessLocalItems, docs/116).
+          var own = { flags: {}, checks: {}, nodes: {}, items: {}, marks: {} };
+          scanReads(story.chapters[chId].nodes[id], own, chId, null);
+          scanReads(artReads[sceneOf(story, chId, id)] || [], own, chId, null);
+          (artAt2[w] || []).forEach(function (c) { scanReads(c, own, chId, null); });
+          localRead[w] = { flags: Object.assign({}, acc.flags), checks: Object.assign({}, acc.checks), items: own.items, marks: own.marks, w: w };
           live[w] = acc;
         });
       });
@@ -2467,7 +2481,12 @@
     // proved statically instead (witnessProofs), and the walk reports what it does not prove.
     var witnessCh = {};
     (o.witnessChapters || []).forEach(function (c) { witnessCh[c] = true; });
-    var witnessExtra = { flags: {}, checks: {} };
+    // opts.witnessLocalItems (Chapter 7, docs/116): in these witness chapters the key keeps only the held items this node
+    // itself reads (plus, in later rounds, those the still-unwitnessed goals read), not every item something ahead reads.
+    // Chapter 7's belongings tally reads every item from three hubs, so 'read ahead' would key every inventory at every node.
+    var witnessLocalItems = {};
+    (o.witnessLocalItems || []).forEach(function (c) { witnessLocalItems[c] = true; });
+    var witnessExtra = { flags: {}, checks: {}, items: {} };
     var witnessRound = 0;
     var witnessIds = {};
     function witnessKey(s) {
@@ -2476,7 +2495,12 @@
       Object.keys(loc.flags).concat(Object.keys(witnessExtra.flags)).sort().forEach(function (f) { if (Object.prototype.hasOwnProperty.call(s.flags, f)) flags[f] = s.flags[f]; });
       var spent = s.taken.filter(function (t) { return t.at === w; }).map(function (t) { return t.at + ':' + (t.c || t.item + ':' + t.verb); })
         .filter(function (k) { return onceKeys[k]; }).sort();
-      return JSON.stringify(['witness', witnessRound, s.chapter, s.node, s.returnTo, flags, s.inventory.filter(function (id) { return L.items[id]; }).sort(), keyMarks(s, L), spent,
+      var localItems = !!witnessLocalItems[s.chapter];
+      var ahead = {};
+      var heldKey = localItems ? function (id) { return (loc.items && loc.items[id]) || ahead[id] || witnessExtra.items[id]; } : function (id) { return L.items[id]; };
+      // Local mode: the marks this node reads (item descriptions are noted for every state before a merge, in follow).
+      var marks = localItems ? Object.keys(s.items).sort().filter(function (k) { return (loc.items && loc.items[k]) || ahead[k] || witnessExtra.items[k]; }).map(function (k) { return [k, s.items[k].filter(function (m) { return (loc.marks && loc.marks[k + ':' + m]) || ahead[k] || witnessExtra.items[k]; }).sort()]; }).filter(function (e) { return e[1].length; }) : keyMarks(s, L);
+      return JSON.stringify(['witness', witnessRound, s.chapter, s.node, s.returnTo, flags, s.inventory.filter(heldKey).sort(), marks, spent,
         Object.keys(s.checks).filter(function (k) { return loc.checks[k] || witnessExtra.checks[k]; }).sort().map(function (k) { return [k, s.checks[k].ok]; })]);
     }
     function keyFor(s) { return witnessCh[s.chapter] ? witnessKey(s) : key(s); }
@@ -2543,6 +2567,7 @@
     var endAt = {}; // reachable states standing on an authored ending (end: true), by node
     var backless = {};
     var barrierExits = [];
+    var witnessRoundChapter = null;
     function follow(fromId, s) {
       // QA only (opts.barrierStop, with liveBarrier): a step into a barrier chapter is a finished exit, not walked (the
       // earlier chapters' own suites; the importer always walks the barrier chapter).
@@ -2551,6 +2576,10 @@
       // representative that does not hold an item nothing ahead reads; the item was still held here).
       s.inventory.forEach(function (id) { seen['item ' + id + ' description[' + variantIndex2(items[id].description, s) + ']'] = true; });
       (story.files || []).forEach(function (f, i) { if (holds(f.if, s)) seen['files[' + i + ']'] = true; });
+      // A witness round re-walks one witness chapter from its own roots (Chapter 7, docs/116): a step that leaves it (a
+      // Chapter 6 -> 7 CONTINUE) ends there. The chapter it enters is walked by its own rounds from the entries it was
+      // given in round 0; the step itself was observed (stepCore notes it before follow).
+      if (witnessRoundChapter && s.chapter !== witnessRoundChapter) return;
       var k = keyFor(s);
       if (split && walked[s.chapter]) throw REENTERED; // not a sequence: the single walk is used instead (below)
       var map = mapFor(s.chapter);
@@ -2593,6 +2622,7 @@
     // the first genuine entry the walk carried in with the same matching value (flags set, the held items and their marks
     // replaced). The storyboard's own Chapter 5 acceptance profiles: the barrier walk alone carries in only the genuine
     // representatives of the earlier chapters' merged states. Each becomes a root of the walk (nothing leads to it).
+    var namedEntries = {};
     function barrierEntries(ch) {
       var q = queues[ch];
       o.barrierEntries.filter(function (e) { return e.chapter === ch; }).forEach(function (e) {
@@ -2603,11 +2633,28 @@
         t.inventory = (e.inventory || []).slice();
         t.items = {};
         Object.keys(e.items || {}).forEach(function (id) { t.items[id] = e.items[id].slice(); });
+        // opts.barrierReArrive (Chapter 7, docs/116): the profile ARRIVES with what it carries. The chapter's start node is
+        // entered again on the overlaid state (its arrival effects, objective and text, observed as for any arrival), so the
+        // arrival's belongings tally and text are those of the profile's own inventory, not the genuine base's.
+        if (o.barrierReArrive && o.barrierReArrive.indexOf(ch) !== -1 && t.node === story.chapters[ch].start) {
+          var rtx = new Tx(story, t, seen, copyJson);
+          rtx.arrive();
+          t = bare(rtx.done(t.steps).state);
+        }
+        namedEntries[e.name] = copyJson(t);
         t.inventory.forEach(function (id) { seen['item ' + id + ' description[' + variantIndex2(items[id].description, t) + ']'] = true; });
         var k = keyFor(t), map = mapFor(ch);
-        if (map[k] === undefined) { map[k] = stateCount++; if (witnessCh[ch]) witnessIds[map[k]] = true; q.list.push({ id: map[k], state: t }); if (wantKeys && wantKeys[map[k]]) keyOfId[map[k]] = k; }
+        if (map[k] === undefined) {
+          map[k] = stateCount++; if (witnessCh[ch]) witnessIds[map[k]] = true;
+          // A re-arrived profile (docs/116) is queued before the genuine entries: where the coarse key merges states, the
+          // profile's carried items are the ones kept.
+          if (o.barrierReArrive && o.barrierReArrive.indexOf(ch) !== -1) q.list.splice(q.index + (profilesFirst[ch] = (profilesFirst[ch] || 0) + 1) - 1, 0, { id: map[k], state: t });
+          else q.list.push({ id: map[k], state: t });
+          if (wantKeys && wantKeys[map[k]]) keyOfId[map[k]] = k;
+        }
       });
     }
+    var profilesFirst = {};
     function walkStep(s, input) {
       return stepCore(story, s, input, { obs: seen, copy: copyJson }).state;
     }
@@ -2659,17 +2706,44 @@
           }
         });
       });
+      // Witness routes (replayed before the targeted rounds, so those only add what is still unwitnessed)
+      // (Chapter 7, docs/116): recorded real playthroughs (tools/story-import/ch07-witness-routes.json) that reach
+      // what the coarse walk cannot carry: long chains of state (a selector set before boarding, a second taxi ride). Each is
+      // replayed with real steps from its named arrival profile, check outcomes forced as recorded, observing every state as the
+      // walk does. A step that is not open where the route expects it is an error: a content change cannot silently skip it.
+      (o.witnessRoutes || []).forEach(function (r) {
+        var st = namedEntries[r.entry] ? copyJson(namedEntries[r.entry]) : null;
+        if (!st) { errors.push('witness route ' + r.name + ': no entry profile ' + r.entry); return; }
+        for (var i = 0; i < r.steps.length; i++) {
+          var stp = r.steps[i], where = at(st), n = here(story, st);
+          observeState(st);
+          var input = stp.choice !== undefined ? { choice: stp.choice } : { item: stp.item, verb: stp.verb };
+          var e = stp.choice !== undefined ? openChoices(story, st).filter(function (c) { return c.id === stp.choice; })[0] : openEntry(story, st, stp.item, stp.verb);
+          if (!e || n.end) { errors.push('witness route ' + r.name + ': step ' + (i + 1) + ' ' + JSON.stringify(stp) + ' is not open at ' + where); return; }
+          try { st = bare(stepCore(story, st, input, { obs: seen, copy: copyJson, force: stp.force }).state); }
+          catch (err) { errors.push('witness route ' + r.name + ': step ' + (i + 1) + ' at ' + where + ': ' + err.message); return; }
+        }
+        observeState(st);
+        if (r.end && at(st) !== r.end) errors.push('witness route ' + r.name + ' ends at ' + at(st) + ', not ' + r.end);
+      });
       // Round 1 walks on from the playthrough states (same coarse key). Then targeted rounds: the flags and checks that the
       // still-unwitnessed goals read join the key, and the chapter is walked again from its entries.
       for (var round = 1; round <= 1 + (o.witnessRounds === undefined ? 4 : o.witnessRounds); round++) {
-        var added = { flags: 0, checks: 0 };
-        if (round > 1) Object.keys(witnessCh).forEach(function (ch) {
-          var m = witnessMissing(ch);
-          Object.keys(m.flags).forEach(function (f) { if (!witnessExtra.flags[f]) { witnessExtra.flags[f] = true; added.flags++; } });
-          Object.keys(m.checks).forEach(function (c) { if (!witnessExtra.checks[c]) { witnessExtra.checks[c] = true; added.checks++; } });
-        });
+        var added = { flags: 0, checks: 0, items: 0 };
+        if (round > 1) {
+          // witnessLocalItems chapters (docs/116): first the items the still-unwitnessed goals read join the key; flags and
+          // checks only in a later round, for what is still unwitnessed then.
+          var itemsFirst = Object.keys(witnessCh).some(function (ch) { return witnessLocalItems[ch] && Object.keys(witnessMissing(ch).items || {}).some(function (it) { return !witnessExtra.items[it]; }); });
+          Object.keys(witnessCh).forEach(function (ch) {
+            var m = witnessMissing(ch);
+            if (witnessLocalItems[ch]) Object.keys(m.items || {}).forEach(function (it) { if (!witnessExtra.items[it]) { witnessExtra.items[it] = true; added.items++; } });
+            if (itemsFirst) return;
+            Object.keys(m.flags).forEach(function (f) { if (!witnessExtra.flags[f]) { witnessExtra.flags[f] = true; added.flags++; } });
+            Object.keys(m.checks).forEach(function (c) { if (!witnessExtra.checks[c]) { witnessExtra.checks[c] = true; added.checks++; } });
+          });
+        }
         var roots = round === 1 && Object.keys(extraRoots).some(function (ch) { return extraRoots[ch].length; });
-        if (round === 1 ? !roots : (!added.flags && !added.checks)) continue;
+        if (round === 1 ? !roots : (!added.flags && !added.checks && !added.items)) continue;
         witnessRound = round;
         before = roundStates();
         Object.keys(witnessCh).forEach(function (ch) {
@@ -2685,18 +2759,23 @@
             queues[ch].list.push({ id: maps[ch][k], state: t });
           });
           currentMap = ch;
+          witnessRoundChapter = ch;
           walkLoop();
+          witnessRoundChapter = null;
         });
-        witnessStats.rounds.push({ round: round, extraFlags: added.flags, extraChecks: added.checks, states: roundStates() - before });
+        witnessStats.rounds.push({ round: round, extraFlags: added.flags, extraChecks: added.checks, extraItems: added.items, states: roundStates() - before });
       }
+
       Object.keys(witnessCh).forEach(function (ch) { witnessProofs(ch); });
     }
     // The goals of a witness chapter not yet witnessed, and what their conditions read (flags, checks).
     function witnessMissing(ch) {
-      var acc = { flags: {}, checks: {} };
+      var acc = { flags: {}, checks: {}, items: {} };
       var reads = function (c) {
         Object.keys(c || {}).forEach(function (k) {
           var v = c[k];
+          if (k === 'has' || k === 'lacks') acc.items[v] = true;
+          else if ((k === 'item' || k === 'itemNot') && Array.isArray(v)) acc.items[v[0]] = true;
           if (k === 'flag' || k === 'notFlag') acc.flags[v] = true;
           else if (k === 'flagIs') acc.flags[v[0]] = true;
           else if (k === 'passed' || k === 'failed' || k === 'untried') acc.checks[v] = true;
@@ -2756,6 +2835,136 @@
     // An opener: moving into a non-narrative node from a narrative one records it, moving between non-narrative nodes keeps
     // it, entering a narrative node clears it, and a chapter is entered at its start; so with a narrative start every
     // non-narrative node always has an opener, one of the narrative nodes that lead into it through non-narrative nodes.
+    // Relational cover (Chapter 7, docs/116), for a node the two static patterns cannot prove. An over-approximating walk
+    // of the chapter keeps only a few variables exactly (the node's guard variables, then those of the guards and
+    // conditional effects it met as unknown); every other guard is 'maybe' (the edge is kept), every other effect leaves
+    // them alone, and an effect under a maybe condition is taken both ways. Started from the chapter's real entry states,
+    // it therefore reaches a superset of the valuations real play can have at the node. The node is proved when every such
+    // valuation has an input that is certainly open (its guard true on the kept variables, its check unresolved, its item
+    // held); and it can finish when, for every valuation, a certainly open input leads only to nodes that can finish.
+    function relationalCover(ch, id) {
+      var nodes = story.chapters[ch].nodes;
+      var inputsOf = function (nid) {
+        var n = nodes[nid], l = [];
+        n.choices.forEach(function (c) { if (!c.restart) l.push({ e: c }); });
+        ['show', 'use'].forEach(function (verb) { Object.keys(n[verb] || {}).forEach(function (it) { l.push({ e: n[verb][it], item: it }); }); });
+        return l;
+      };
+      var vars = {};
+      var condVars = function (c, into) {
+        Object.keys(c || {}).forEach(function (k) {
+          var v = c[k];
+          if (k === 'flag' || k === 'notFlag') into['f:' + v] = true;
+          else if (k === 'flagIs') into['f:' + v[0]] = true;
+          else if (k === 'has' || k === 'lacks') into['i:' + v] = true;
+          else if (k === 'passed' || k === 'failed' || k === 'untried') into['c:' + v] = true;
+        });
+      };
+      inputsOf(id).forEach(function (x) { condVars(x.e.if, vars); if (x.e.check) vars['c:' + x.e.check.id] = true; if (x.item) vars['i:' + x.item] = true; });
+      var fxList = function (fx) { return fx === undefined ? [] : Array.isArray(fx) ? fx : [fx]; };
+      var result = { vars: [], valuations: 0, cover: [], noDeadEnd: false };
+      for (var iter = 0; iter < 8; iter++) {
+        var keys = Object.keys(vars).sort(), idx = {};
+        keys.forEach(function (k, i) { idx[k] = i; });
+        if (keys.length > 14) { result.tooLarge = true; break; }
+        var ev = function (c, val, mv) { // 'T' | 'F' | 'M'; mv collects the unknown variables met
+          var r = 'T';
+          Object.keys(c || {}).forEach(function (k) {
+            if (r === 'F') return;
+            var v = c[k], key = null, out = 'M';
+            if (k === 'flag' || k === 'notFlag' || k === 'flagIs') {
+              key = 'f:' + (k === 'flagIs' ? v[0] : v);
+              if (idx[key] !== undefined) { var x = val[idx[key]]; out = k === 'flag' ? (x ? 'T' : 'F') : k === 'notFlag' ? (x ? 'F' : 'T') : (x === v[1] ? 'T' : 'F'); }
+            } else if (k === 'has' || k === 'lacks') {
+              key = 'i:' + v;
+              if (idx[key] !== undefined) out = (val[idx[key]] === (k === 'has')) ? 'T' : 'F';
+            } else if (k === 'passed' || k === 'failed' || k === 'untried') {
+              key = 'c:' + v;
+              if (idx[key] !== undefined) { var cv = val[idx[key]]; out = k === 'untried' ? (cv === null ? 'T' : 'F') : k === 'passed' ? (cv === true ? 'T' : 'F') : (cv === false ? 'T' : 'F'); }
+            }
+            if (out === 'M' && key && mv) mv.push(key);
+            if (out === 'F') r = 'F'; else if (out === 'M') r = 'M';
+          });
+          return r;
+        };
+        var applyFx = function (fx, vals, mv) {
+          fxList(fx).forEach(function (e) {
+            var next = [], keep = {};
+            var add = function (v) { var k = JSON.stringify(v); if (!keep[k]) { keep[k] = true; next.push(v); } };
+            vals.forEach(function (val) {
+              var w = val.slice(), changed = false;
+              Object.keys(e).forEach(function (k) {
+                if (k === 'set') Object.keys(e.set).forEach(function (f) { if (idx['f:' + f] !== undefined && w[idx['f:' + f]] !== e.set[f]) { w[idx['f:' + f]] = e.set[f]; changed = true; } });
+                if (k === 'give' || k === 'take') e[k].forEach(function (it) { if (idx['i:' + it] !== undefined && w[idx['i:' + it]] !== (k === 'give')) { w[idx['i:' + it]] = k === 'give'; changed = true; } });
+              });
+              if (!changed) { add(val); return; } // an effect that changes no kept variable leaves the valuation as it is
+              var c = ev(e.if, val, mv);
+              if (c !== 'F') add(w);
+              if (c !== 'T') add(val);
+            });
+            vals = next;
+          });
+          return vals;
+        };
+        var avail = function (x, val, mv) {
+          var a = ev(x.e.if, val, mv);
+          if (a === 'F') return 'F';
+          if (x.e.check) { var ck = 'c:' + x.e.check.id; if (idx[ck] === undefined) { if (mv) mv.push(ck); a = 'M'; } else if (val[idx[ck]] !== null) return 'F'; }
+          if (x.item) { var ik = 'i:' + x.item; if (idx[ik] === undefined) { if (mv) mv.push(ik); a = 'M'; } else if (!val[idx[ik]]) return 'F'; }
+          return a;
+        };
+        var outcomes = function (x, val, mv) {
+          var base = applyFx(x.e.effects, [val], mv), out = [];
+          var dests = x.e.check ? [['pass', x.e.pass], ['fail', x.e.fail]] : [[null, null]];
+          dests.forEach(function (d) {
+            var vs = base.map(function (v) { var w = v.slice(); if (x.e.check && idx['c:' + x.e.check.id] !== undefined) w[idx['c:' + x.e.check.id]] = d[0] === 'pass'; return w; });
+            if (d[1]) vs = applyFx(d[1].effects, vs, mv);
+            var dest = (d[1] && (d[1].to || d[1].chapter)) ? d[1] : x.e;
+            if (dest.chapter) { out.push([null, vs]); return; }
+            if (!dest.to) return;
+            out.push([dest.to, applyFx(nodes[dest.to].effects, vs, mv)]);
+          });
+          return out;
+        };
+        var info = Object.create(null), queue = [], atNode = [], LIMIT = 2000000, count = 0, over = false;
+        var push = function (nid, val, parent, mv) {
+          var k = nid + '|' + JSON.stringify(val);
+          if (info[k]) return;
+          if (++count > LIMIT) { over = true; return; }
+          info[k] = { p: parent, mv: mv };
+          queue.push([nid, val, k]);
+          if (nid === id) atNode.push([val, k]);
+        };
+        (witnessEntries[ch] || []).forEach(function (st) {
+          push(st.node, keys.map(function (k) { var t = k.slice(0, 2), n = k.slice(2); return t === 'f:' ? (st.flags[n] === undefined ? false : st.flags[n]) : t === 'i:' ? st.inventory.indexOf(n) !== -1 : (st.checks[n] ? st.checks[n].ok : null); }), null, []);
+        });
+        while (queue.length && !over) {
+          var cur = queue.pop(), nid = cur[0], val = cur[1];
+          if (nodes[nid].end) continue;
+          inputsOf(nid).forEach(function (x) {
+            var mv = [];
+            if (avail(x, val, mv) === 'F') return;
+            outcomes(x, val, mv).forEach(function (o2) { if (o2[0]) o2[1].forEach(function (v) { push(o2[0], v, cur[2], mv); }); });
+          });
+        }
+        if (over) { result.tooLarge = true; break; }
+        var failing = [];
+        var cover = atNode.map(function (pair) {
+          var opts = inputsOf(id).filter(function (x) { return avail(x, pair[0], null) === 'T'; }).map(function (x) { return outcomes(x, pair[0], null).map(function (o2) { return o2[0]; }); }).filter(function (t) { return t.length > 0; });
+          if (!opts.length) failing.push(pair[1]);
+          return opts;
+        });
+        result = { vars: keys, valuations: atNode.length, cover: cover, noDeadEnd: !failing.length };
+        if (!failing.length) break;
+        // Counterexample-guided refinement: the unknown variables met on the path to each failing valuation.
+        var added = 0;
+        failing.slice(0, 5).forEach(function (k) {
+          for (var c = info[k], guard = 0; c && guard < 10000; c = c.p ? info[c.p] : null, guard++) c.mv.forEach(function (v) { if (!vars[v]) { vars[v] = true; added++; } });
+        });
+        if (!added) break;
+      }
+      return result;
+    }
     function witnessProofs(ch) {
       var nodes = story.chapters[ch].nodes, startId = story.chapters[ch].start;
       var narr = function (id) { return nodes[id].mode === 'narrative'; };
@@ -2791,18 +3000,44 @@
       var finish = {};
       Object.keys(nodes).forEach(function (id) { if (nodes[id].end) finish[id] = true; });
       var ok = function (id, c) { return c.back ? Object.keys(openers[id]).every(function (x) { return finish[x]; }) : !!finish[c.to]; };
+      // Nodes the static patterns cannot prove get the relational cover (Chapter 7, docs/116).
+      var rel = {};
+      Object.keys(nodes).forEach(function (id) { if (!nodes[id].end && !groups(id).length) rel[id] = relationalCover(ch, id); });
+      var relFinish = function (id) {
+        var r = rel[id];
+        if (!r || !r.noDeadEnd) return false;
+        return r.cover.every(function (opts) { return opts.some(function (targets) { return targets.every(function (t) { return t === null || finish[t]; }); }); });
+      };
       for (var grew = true; grew;) {
         grew = false;
         Object.keys(nodes).forEach(function (id) {
           if (finish[id]) return;
-          if (groups(id).some(function (g) { return g.every(function (c) { return ok(id, c); }); })) { finish[id] = true; grew = true; }
+          if (groups(id).some(function (g) { return g.every(function (c) { return ok(id, c); }); })) { finish[id] = true; grew = true; return; }
+          if (relFinish(id)) { finish[id] = true; grew = true; }
         });
       }
-      var dead = Object.keys(nodes).filter(function (id) { return !nodes[id].end && !groups(id).length; });
+      var relational = Object.keys(rel).filter(function (id) { return rel[id] && rel[id].noDeadEnd; });
+      var dead = Object.keys(nodes).filter(function (id) { return !nodes[id].end && !groups(id).length && !(rel[id] && rel[id].noDeadEnd); });
       var stuck = Object.keys(nodes).filter(function (id) { return !finish[id]; });
       dead.forEach(function (id) { errors.push('witness chapter ' + ch + ': no dead-end proof at ' + id + ' (no card that is always open)'); });
       stuck.forEach(function (id) { errors.push('witness chapter ' + ch + ': cannot prove an ending is always reachable from ' + id); });
-      witnessStats.proofs.push({ chapter: ch, nodes: Object.keys(nodes).length, noDeadEnd: !dead.length, canFinish: !stuck.length });
+      var proof = { chapter: ch, nodes: Object.keys(nodes).length, noDeadEnd: !dead.length, canFinish: !stuck.length };
+      if (relational.length) proof.relational = relational.sort().map(function (id) { return { node: id, variables: rel[id].vars, valuations: rel[id].valuations }; });
+      witnessStats.proofs.push(proof);
+    }
+    // What the walk records for a state it stands on (also used by witness routes): its scene and conditional art, case
+    // files, and every card and SHOW / USE entry open there.
+    function observeState(s) {
+      var where = at(s), n = here(story, s);
+      seen['node ' + where] = true;
+      if (anyStates) { var sel = sceneStatesOf(story, s), sid = sceneOf(story, s.chapter, s.node); ['replace', 'overlay'].forEach(function (layer) { sel[layer].forEach(function (id) { seen['scene state ' + sid + '#' + id] = true; }); }); }
+      (story.files || []).forEach(function (f, i) { if (holds(f.if, s)) seen['files[' + i + ']'] = true; });
+      Object.keys(artStates).forEach(function (sk) { artStates[sk].forEach(function (st) { if (st.at.indexOf(where) !== -1 && (!st.if || holds(st.if, s))) seen['art state ' + sk + '#' + st.id] = true; }); });
+      openChoices(story, s).forEach(function (c) { used.choices[where + ':' + c.id] = true; });
+      // An ending reached only here (a recorded route) still counts as reached in the stats.
+      if (n.end) { endAt[where] = endAt[where] || []; return; }
+      s.inventory.forEach(function (id) { ['show', 'use'].forEach(function (verb) { if (openEntry(story, s, id, verb)) used.entries[where + ':' + verb + ':' + id] = true; }); });
+      s.inventory.forEach(function (id) { seen['item ' + id + ' description[' + variantIndex2(items[id].description, s) + ']'] = true; });
     }
     function walkLoop() {
     while ((current = nextState())) {
@@ -2916,7 +3151,7 @@
       assets.sceneStates[sid].forEach(function (st) { if (!seen['scene state ' + sid + '#' + st.id]) errors.push('scene state never shown: ' + sid + '#' + st.id); });
     });
     Object.keys(items).forEach(function (id) {
-      if (!Object.keys(seen).some(function (k) { return k.indexOf('item ' + id + ' description[') === 0; })) errors.push('item never held: ' + id);
+      if (!items[id].unobtainable && !Object.keys(seen).some(function (k) { return k.indexOf('item ' + id + ' description[') === 0; })) errors.push('item never held: ' + id);
     });
 
     // From every reachable state an authored ending (a node marked end: true) must still be

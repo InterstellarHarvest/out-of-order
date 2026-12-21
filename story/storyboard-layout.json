@@ -1246,6 +1246,262 @@
           }
         ]
       }
+    },
+    "chapter-07": {
+      "positions": {},
+      "layoutRevision": 2,
+      "timeline": {
+        "note": "All approved narrative checkpoints preserved; result text is shown on the originating choice. Art and gameplay integration deferred.",
+        "incidents": [
+          {
+            "id": "arrival",
+            "title": "Arrival and information desk",
+            "nodes": [
+              "ch7_arrival",
+              "ch7_exterior",
+              "ch7_concourse",
+              "ch7_information",
+              "ch7_info_home",
+              "ch7_info_bus"
+            ]
+          },
+          {
+            "id": "departures",
+            "title": "Departures board",
+            "nodes": [
+              "ch7_departures",
+              "ch7_departures_panel",
+              "ch7_board_selector"
+            ]
+          },
+          {
+            "id": "sidewalks",
+            "title": "Moving sidewalks and controls",
+            "nodes": [
+              "ch7_promenade",
+              "ch7_sidewalks",
+              "ch7_leisurely",
+              "ch7_leisurely_transfer",
+              "ch7_leisurely_gentleman",
+              "ch7_business",
+              "ch7_business_exec_transfer",
+              "ch7_business_hat",
+              "ch7_executive",
+              "ch7_exec_preparation",
+              "ch7_executive_ride",
+              "ch7_f01",
+              "ch7_f02",
+              "ch7_f03",
+              "ch7_exec_stop",
+              "ch7_sidewalk_cabinet",
+              "ch7_cabinet_equal",
+              "ch7_cabinet_locked_view"
+            ]
+          },
+          {
+            "id": "walk",
+            "title": "Manual transportation and lost property",
+            "nodes": [
+              "ch7_manual_walk",
+              "ch7_manual_ready",
+              "ch7_manual_reverse",
+              "ch7_manual_time",
+              "ch7_auto_approach",
+              "ch7_lost_property",
+              "ch7_lost_hat",
+              "ch7_unclaimed"
+            ]
+          },
+          {
+            "id": "automobile",
+            "title": "Demonstration automobile",
+            "nodes": [
+              "ch7_automobile",
+              "ch7_car_salesman",
+              "ch7_car_exterior_inspect",
+              "ch7_car_door",
+              "ch7_car_interior",
+              "ch7_car_chauffeur",
+              "ch7_car_chauffeur_inner",
+              "ch7_car_toilet",
+              "ch7_car_selector",
+              "ch7_car_mode",
+              "ch7_car_underseat",
+              "ch7_car_table",
+              "ch7_car_stationary_entertainment",
+              "ch7_car_privacy",
+              "ch7_car_board_toilet",
+              "ch7_car_board_opposite",
+              "ch7_car_first_road",
+              "ch7_car_toilet_motion",
+              "ch7_car_automatic",
+              "ch7_car_still_here",
+              "ch7_car_f04",
+              "ch7_car_manual",
+              "ch7_car_manual_empty",
+              "ch7_car_manual_flush",
+              "ch7_car_purge",
+              "ch7_car_purge_obstruction",
+              "ch7_car_f05",
+              "ch7_car_delayed",
+              "ch7_car_delayed_toilet",
+              "ch7_car_refreshments",
+              "ch7_car_voucher",
+              "ch7_car_entertainment",
+              "ch7_car_stop",
+              "ch7_car_emergency",
+              "ch7_car_suspension",
+              "ch7_car_suspension_inspect",
+              "ch7_car_decline_suspension",
+              "ch7_car_feet",
+              "ch7_car_finish",
+              "ch7_car_feedback"
+            ]
+          },
+          {
+            "id": "taxi",
+            "title": "Automatic Taxi Service",
+            "nodes": [
+              "ch7_taxi",
+              "ch7_taxi_driver",
+              "ch7_taxi_home",
+              "ch7_taxi_exception",
+              "ch7_taxi_city",
+              "ch7_taxi_fares",
+              "ch7_taxi_deferred",
+              "ch7_taxi_pay",
+              "ch7_taxi_fare_sign",
+              "ch7_taxi_ticket",
+              "ch7_taxi_save_ticket",
+              "ch7_taxi_map",
+              "ch7_taxi_inspect",
+              "ch7_taxi_neck",
+              "ch7_taxi_other",
+              "ch7_taxi_local",
+              "ch7_taxi_destination_confirm",
+              "ch7_taxi_ready",
+              "ch7_taxi_underway",
+              "ch7_taxi_anomaly",
+              "ch7_taxi_arrival",
+              "ch7_taxi_feedback_yes",
+              "ch7_taxi_feedback_eventual",
+              "ch7_taxi_feedback_home",
+              "ch7_taxi_feedback_silent"
+            ]
+          },
+          {
+            "id": "monorail",
+            "title": "Monorail of Tomorrow",
+            "nodes": [
+              "ch7_monorail",
+              "ch7_mono_booth",
+              "ch7_mono_map",
+              "ch7_mono_map_city",
+              "ch7_mono_map_residential",
+              "ch7_mono_map_exchange",
+              "ch7_mono_map_riverside",
+              "ch7_mono_structure",
+              "ch7_mono_pressure_dial",
+              "ch7_mono_select",
+              "ch7_mono_board",
+              "ch7_mono_depart",
+              "ch7_mono_scenery",
+              "ch7_mono_glitch",
+              "ch7_mono_controls",
+              "ch7_mono_hazard",
+              "ch7_mono_increased",
+              "ch7_mono_decreased",
+              "ch7_mono_rack_death",
+              "ch7_mono_wedge_death",
+              "ch7_f06",
+              "ch7_mono_panel",
+              "ch7_mono_assembly",
+              "ch7_mono_connections",
+              "ch7_mono_emergency",
+              "ch7_mono_door",
+              "ch7_mono_chamber",
+              "ch7_mono_video",
+              "ch7_mono_receiving",
+              "ch7_mono_arrival",
+              "ch7_mono_post"
+            ]
+          },
+          {
+            "id": "pneumatic",
+            "title": "Pneumatic Express",
+            "nodes": [
+              "ch7_pneumatic",
+              "ch7_pneumatic_dispatch",
+              "ch7_pneumatic_capsule",
+              "ch7_pneumatic_demo_arrival",
+              "ch7_pneumatic_map",
+              "ch7_pneumatic_map_residential",
+              "ch7_pneumatic_map_exchange",
+              "ch7_pneumatic_weigh",
+              "ch7_pneumatic_handling",
+              "ch7_pneumatic_loading",
+              "ch7_pneumatic_await",
+              "ch7_f07",
+              "ch7_pneumatic_impact_survive",
+              "ch7_pneumatic_obstruction",
+              "ch7_pneumatic_sort",
+              "ch7_pneumatic_verify",
+              "ch7_pneumatic_arrival",
+              "ch7_pneumatic_collected",
+              "ch7_pneumatic_destination_dispatch",
+              "ch7_pneumatic_returned",
+              "ch7_residential_collection",
+              "ch7_pneumatic_exchange",
+              "ch7_central_parcel"
+            ]
+          },
+          {
+            "id": "baggage",
+            "title": "Automatic Baggage Transportation",
+            "nodes": [
+              "ch7_baggage",
+              "ch7_baggage_attendant",
+              "ch7_baggage_intake",
+              "ch7_baggage_carousel",
+              "ch7_baggage_sorting",
+              "ch7_baggage_wrap",
+              "ch7_f08",
+              "ch7_baggage_loading",
+              "ch7_baggage_vehicle"
+            ]
+          },
+          {
+            "id": "exterior",
+            "title": "Road, pedestrian exit and municipal bus",
+            "nodes": [
+              "ch7_city_road",
+              "ch7_traffic_barrier",
+              "ch7_pedestrian_footpath",
+              "ch7_pedestrian_exit",
+              "ch7_street_furniture",
+              "ch7_street_furniture_toilet",
+              "ch7_street_toilet_cutaway",
+              "ch7_temporary_bus_stop",
+              "ch7_bus_boarding",
+              "ch7_bus_ticket",
+              "ch7_bus_deferred",
+              "ch7_bus_journey"
+            ]
+          },
+          {
+            "id": "ending",
+            "title": "Surviving approaches and neighborhood handoff",
+            "nodes": [
+              "ch7_exchange_arrival",
+              "ch7_exchange_restroom",
+              "ch7_exchange_depart",
+              "ch7_residential_exit",
+              "ch7_parcel_exit",
+              "ch7_final_exit"
+            ]
+          }
+        ]
+      }
     }
   }
 }

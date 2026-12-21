@@ -162,9 +162,14 @@ function convert(input, opts) {
     if (has(c, 'notFlag')) flag(c.notFlag);
     if (has(c, 'flagIs') && Array.isArray(c.flagIs)) flag(c.flagIs[0]);
   }
+  // Items some effect can give (Chapter 7, docs/116; owner ruling 3 of 2026-12-19): an item no consumed chapter can ever
+  // give, pick up or start with, and for which no art was ever selected, is built as { name, unobtainable: true } (no art, no
+  // description); Rules.validateStory proves nothing gives it. Never-obtainable items with selected art build as before.
+  const given = new Set();
   function scanEffects(fx) {
     (Array.isArray(fx) ? fx : fx ? [fx] : []).forEach((e) => {
       if (!obj(e)) return;
+      if (Array.isArray(e.give)) e.give.forEach((i) => typeof i === 'string' && given.add(i));
       scanCond(e.if);
       if (obj(e.set)) Object.keys(e.set).forEach(flag);
       if (Array.isArray(e.mark)) e.mark.forEach((m) => { if (Array.isArray(m) && typeof m[1] === 'string' && ENGINE_MARKS.indexOf(m[1]) === -1 && marksSet.indexOf(m[1]) === -1) marksSet.push(m[1]); });
@@ -263,12 +268,21 @@ function convert(input, opts) {
   // Items -------------------------------------------------------------------------------------
   const outItems = {};
   const artItems = obj(artwork.items) ? artwork.items : {};
+  Object.values(chapters).forEach((ch) => obj(ch) && obj(ch.nodes) && Object.values(ch.nodes).forEach((n) => { if (obj(n) && obj(n.scenePickup) && typeof n.scenePickup.item === 'string') given.add(n.scenePickup.item); }));
+  Object.keys(items).forEach((id) => { if (obj(items[id])) ['read', 'inspect'].forEach((k) => obj(items[id][k]) && scanEffects(items[id][k].effects)); });
+  const startInventory = obj(settings.initialState) && Array.isArray(settings.initialState.inventory) ? settings.initialState.inventory : [];
   Object.keys(items).forEach((id) => {
     const it = items[id];
     const w = 'item ' + id;
     if (!/^[a-z0-9_]+$/.test(id)) err(w, 'item id must be a lower-case id');
     if (!obj(it)) return err(w, 'must be an object');
     onlyKeys(w, it, ITEM_KEYS);
+    const artLess = !obj(artItems[id]) || ['slot', 'inspect'].every((v) => !obj(artItems[id][v]) || ['not-started', 'prompted', 'generated'].indexOf(artItems[id][v].status || 'not-started') !== -1);
+    if (!given.has(id) && startInventory.indexOf(id) === -1 && artLess) {
+      outItems[id] = { name: it.name, unobtainable: true };
+      info.push(w + ': never obtainable in this build (no consumed chapter gives it, no scene pickup, not in the start inventory) and no art was ever selected: built without art or description (owner ruling 3, docs/116)');
+      return;
+    }
     const rec = artItems[id] || {};
     const slot = artRecord('item-slot', id, rec.slot, w);
     const insp = artRecord('item-inspect', id, rec.inspect, w);

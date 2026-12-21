@@ -1,0 +1,3849 @@
+{
+ "schema": "cyoa-ch07-witness-routes-v1",
+ "about": "Chapter 7 witness routes (game docs/116): recorded real playthroughs replayed by the importer's validation walk (Rules.validateStory witnessRoutes) from a named arrival profile (ch07-arrival-profiles.json), check outcomes forced as recorded. They reach what the coarse witness walk cannot carry (long chains of state). Each step must be open where the route expects it.",
+ "routes": [
+  {
+   "name": "car-manual-flush-feedback",
+   "why": "Selector handle passes, MANUAL set before boarding; the manual branch, the rising water, the overflow at the suspension and in the salesman's toilet feedback.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_feedback",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "close"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "flush"
+    },
+    {
+     "choice": "move"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "remain"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "toilet"
+    }
+   ]
+  },
+  {
+   "name": "car-manual-empty",
+   "why": "The manual branch, asking for the receptacle to be emptied.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_delayed",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "empty"
+    },
+    {
+     "choice": "no"
+    }
+   ]
+  },
+  {
+   "name": "car-purge-confirmed-feedback",
+   "why": "PURGE set before boarding and confirmed; the purge reported in the toilet feedback.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_feedback",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "purge"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "purge"
+    },
+    {
+     "choice": "confirmed"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "remain"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "toilet"
+    }
+   ]
+  },
+  {
+   "name": "car-purge-obstruction-hold",
+   "why": "Ignoring the purge warning; holding on (FLUSHED WITH SUCCESS).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_f05",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "purge"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "purge"
+    },
+    {
+     "choice": "ignore"
+    },
+    {
+     "choice": "hold"
+    }
+   ]
+  },
+  {
+   "name": "car-purge-obstruction-escape-pass",
+   "why": "Escaping the obstruction removal.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_delayed",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "purge"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "purge"
+    },
+    {
+     "choice": "ignore"
+    },
+    {
+     "choice": "escape",
+     "force": "pass"
+    }
+   ]
+  },
+  {
+   "name": "car-purge-obstruction-escape-fail",
+   "why": "Failing to escape the obstruction removal.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_f05",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "purge"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "purge"
+    },
+    {
+     "choice": "ignore"
+    },
+    {
+     "choice": "escape",
+     "force": "fail"
+    }
+   ]
+  },
+  {
+   "name": "car-selector-handle-fail",
+   "why": "The selector handle refuses to turn.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_interior",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "fail"
+    }
+   ]
+  },
+  {
+   "name": "car-selector-screwdriver",
+   "why": "The screwdriver taken from the departures panel turns the selector; SELECT SANITATION MODE afterwards.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_mode",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "board"
+    },
+    {
+     "choice": "side"
+    },
+    {
+     "choice": "take"
+    },
+    {
+     "choice": "mechanism"
+    },
+    {
+     "choice": "screwdriver",
+     "force": "fail"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "screw",
+     "force": "pass"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "select"
+    }
+   ]
+  },
+  {
+   "name": "car-selector-screwdriver-fail",
+   "why": "The screwdriver slips.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_interior",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "board"
+    },
+    {
+     "choice": "side"
+    },
+    {
+     "choice": "take"
+    },
+    {
+     "choice": "mechanism"
+    },
+    {
+     "choice": "screwdriver",
+     "force": "fail"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "screw",
+     "force": "fail"
+    }
+   ]
+  },
+  {
+   "name": "car-automatic-handle-pass",
+   "why": "The detachable handle stops the automatic sanitation.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_delayed",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "automatic"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    }
+   ]
+  },
+  {
+   "name": "car-automatic-handle-fail",
+   "why": "The handle refuses to turn during automatic operation.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_f04",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "automatic"
+    },
+    {
+     "choice": "handle",
+     "force": "fail"
+    }
+   ]
+  },
+  {
+   "name": "periscope-underseat",
+   "why": "The pocket periscope reads the under-seat plate.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_underseat",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "lost"
+    },
+    {
+     "choice": "unclaimed"
+    },
+    {
+     "choice": "take"
+    },
+    {
+     "choice": "leave"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "under"
+    },
+    {
+     "choice": "periscope"
+    }
+   ]
+  },
+  {
+   "name": "periscope-taxi-neck",
+   "why": "The pocket periscope reads the driver's service instructions.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_taxi_inspect",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "lost"
+    },
+    {
+     "choice": "unclaimed"
+    },
+    {
+     "choice": "take"
+    },
+    {
+     "choice": "leave"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "taxi"
+    },
+    {
+     "choice": "approach"
+    },
+    {
+     "choice": "driver"
+    },
+    {
+     "choice": "back_head"
+    },
+    {
+     "choice": "periscope"
+    }
+   ]
+  },
+  {
+   "name": "fedora-boathook-test-surrender-revisit",
+   "why": "The fedora caught with the boathook, tested at the baggage intake, surrendered to lost property (shown on the table), and the Business lane revisited without it.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_business",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "sidewalks"
+    },
+    {
+     "choice": "business"
+    },
+    {
+     "choice": "hat"
+    },
+    {
+     "choice": "hook",
+     "force": "pass"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "baggage"
+    },
+    {
+     "choice": "intake"
+    },
+    {
+     "choice": "hat"
+    },
+    {
+     "choice": "away"
+    },
+    {
+     "choice": "leave"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "lost"
+    },
+    {
+     "choice": "fedora"
+    },
+    {
+     "choice": "leave"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "sidewalks"
+    },
+    {
+     "choice": "business"
+    }
+   ]
+  },
+  {
+   "name": "wooden-ball-lost-property",
+   "why": "The wooden ball sent down the Executive lane waits at lost property and is recovered.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_lost_property",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "sidewalks"
+    },
+    {
+     "choice": "executive"
+    },
+    {
+     "choice": "prepare"
+    },
+    {
+     "choice": "wood"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "board",
+     "force": "pass"
+    },
+    {
+     "choice": "rail",
+     "force": "pass"
+    },
+    {
+     "choice": "lost"
+    },
+    {
+     "choice": "wood"
+    }
+   ]
+  },
+  {
+   "name": "executive-economy-transfer",
+   "why": "ECONOMY MODE set at the cabinet; transferring to the Executive economy lane from Business.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_auto_approach",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "sidewalks"
+    },
+    {
+     "choice": "controls"
+    },
+    {
+     "choice": "reduce"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "business"
+    },
+    {
+     "choice": "transfer"
+    },
+    {
+     "choice": "economy"
+    }
+   ]
+  },
+  {
+   "name": "taxi-local-yes",
+   "why": "A ride to the pedestrian exit (local destination); answer yes; the local CONTINUE.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_pedestrian_exit",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "taxi"
+    },
+    {
+     "choice": "approach"
+    },
+    {
+     "choice": "other"
+    },
+    {
+     "choice": "pedestrian"
+    },
+    {
+     "choice": "yes"
+    },
+    {
+     "choice": "fare"
+    },
+    {
+     "choice": "deferred"
+    },
+    {
+     "choice": "pay"
+    },
+    {
+     "choice": "confirm_deferred"
+    },
+    {
+     "choice": "board_deferred"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "wait"
+    },
+    {
+     "choice": "yes"
+    },
+    {
+     "choice": "local"
+    }
+   ]
+  },
+  {
+   "name": "taxi-local-eventual",
+   "why": "A ride to the pedestrian exit (local destination); answer eventual; the local CONTINUE.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_pedestrian_exit",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "taxi"
+    },
+    {
+     "choice": "approach"
+    },
+    {
+     "choice": "other"
+    },
+    {
+     "choice": "pedestrian"
+    },
+    {
+     "choice": "yes"
+    },
+    {
+     "choice": "fare"
+    },
+    {
+     "choice": "deferred"
+    },
+    {
+     "choice": "pay"
+    },
+    {
+     "choice": "confirm_deferred"
+    },
+    {
+     "choice": "board_deferred"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "wait"
+    },
+    {
+     "choice": "eventual"
+    },
+    {
+     "choice": "local"
+    }
+   ]
+  },
+  {
+   "name": "taxi-local-leave",
+   "why": "A ride to the pedestrian exit (local destination); answer leave; the local CONTINUE.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_pedestrian_exit",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "taxi"
+    },
+    {
+     "choice": "approach"
+    },
+    {
+     "choice": "other"
+    },
+    {
+     "choice": "pedestrian"
+    },
+    {
+     "choice": "yes"
+    },
+    {
+     "choice": "fare"
+    },
+    {
+     "choice": "deferred"
+    },
+    {
+     "choice": "pay"
+    },
+    {
+     "choice": "confirm_deferred"
+    },
+    {
+     "choice": "board_deferred"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "wait"
+    },
+    {
+     "choice": "leave"
+    },
+    {
+     "choice": "local"
+    }
+   ]
+  },
+  {
+   "name": "taxi-recognized-location",
+   "why": "The service instruction read, then RETURN TO THE LAST RECOGNIZED LOCATION.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_taxi_arrival",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "taxi"
+    },
+    {
+     "choice": "approach"
+    },
+    {
+     "choice": "driver"
+    },
+    {
+     "choice": "back_head"
+    },
+    {
+     "choice": "straight"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "city"
+    },
+    {
+     "choice": "yes"
+    },
+    {
+     "choice": "fare"
+    },
+    {
+     "choice": "deferred"
+    },
+    {
+     "choice": "pay"
+    },
+    {
+     "choice": "confirm_deferred"
+    },
+    {
+     "choice": "board_deferred"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "recognized"
+    }
+   ]
+  },
+  {
+   "name": "taxi-second-ride-direct",
+   "why": "LET ME OUT HERE on a first ride, then a second ride, which goes directly.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_taxi_arrival",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "taxi"
+    },
+    {
+     "choice": "approach"
+    },
+    {
+     "choice": "city"
+    },
+    {
+     "choice": "yes"
+    },
+    {
+     "choice": "fare"
+    },
+    {
+     "choice": "deferred"
+    },
+    {
+     "choice": "pay"
+    },
+    {
+     "choice": "confirm_deferred"
+    },
+    {
+     "choice": "board_deferred"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "out"
+    },
+    {
+     "choice": "return"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "taxi"
+    },
+    {
+     "choice": "approach"
+    },
+    {
+     "choice": "home"
+    },
+    {
+     "choice": "yes"
+    },
+    {
+     "choice": "fare"
+    },
+    {
+     "choice": "deferred"
+    },
+    {
+     "choice": "pay"
+    },
+    {
+     "choice": "confirm_deferred"
+    },
+    {
+     "choice": "board_deferred"
+    },
+    {
+     "choice": "direct"
+    }
+   ]
+  },
+  {
+   "name": "monorail-boathook-escape",
+   "why": "The boathook catches the walkway railing while the motion system runs.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_mono_chamber",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "mono"
+    },
+    {
+     "choice": "platform"
+    },
+    {
+     "choice": "city"
+    },
+    {
+     "choice": "board"
+    },
+    {
+     "choice": "window"
+    },
+    {
+     "choice": "ignore"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "normal"
+    },
+    {
+     "choice": "emergency"
+    },
+    {
+     "choice": "pull"
+    },
+    {
+     "choice": "hook",
+     "force": "pass"
+    }
+   ]
+  },
+  {
+   "name": "monorail-decreased-stop-platform",
+   "why": "Pressure decreased, wedged in, motion switched off with the floor already struck, the platform examined.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_mono_chamber",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "mono"
+    },
+    {
+     "choice": "structure"
+    },
+    {
+     "choice": "machinery"
+    },
+    {
+     "choice": "decrease"
+    },
+    {
+     "choice": "platform"
+    },
+    {
+     "choice": "city"
+    },
+    {
+     "choice": "board"
+    },
+    {
+     "choice": "window"
+    },
+    {
+     "choice": "ignore"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "decreased"
+    },
+    {
+     "choice": "wedge",
+     "force": "pass"
+    },
+    {
+     "choice": "panel"
+    },
+    {
+     "choice": "connections"
+    },
+    {
+     "choice": "stop"
+    },
+    {
+     "choice": "emergency"
+    },
+    {
+     "choice": "pull"
+    },
+    {
+     "choice": "safe"
+    },
+    {
+     "choice": "platform"
+    }
+   ]
+  },
+  {
+   "name": "monorail-increased-platform",
+   "why": "Pressure increased, hanging from the rack, out through the door, the platform examined.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_mono_chamber",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "mono"
+    },
+    {
+     "choice": "structure"
+    },
+    {
+     "choice": "machinery"
+    },
+    {
+     "choice": "increase"
+    },
+    {
+     "choice": "platform"
+    },
+    {
+     "choice": "city"
+    },
+    {
+     "choice": "board"
+    },
+    {
+     "choice": "window"
+    },
+    {
+     "choice": "ignore"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "increased"
+    },
+    {
+     "choice": "rack",
+     "force": "pass"
+    },
+    {
+     "choice": "emergency"
+    },
+    {
+     "choice": "pull"
+    },
+    {
+     "choice": "step",
+     "force": "pass"
+    },
+    {
+     "choice": "platform"
+    }
+   ]
+  },
+  {
+   "name": "pneumatic-upright-move",
+   "why": "THIS WAY UP, loose belongings moved; the upright orientation runs.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_pneumatic_sort",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "pneumatic"
+    },
+    {
+     "choice": "map"
+    },
+    {
+     "choice": "residential"
+    },
+    {
+     "choice": "select"
+    },
+    {
+     "choice": "scale"
+    },
+    {
+     "choice": "upright"
+    },
+    {
+     "choice": "ready"
+    },
+    {
+     "choice": "brace",
+     "force": "pass"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "move"
+    }
+   ]
+  },
+  {
+   "name": "business-hat-boathook-fail",
+   "why": "The boathook misses the fedora.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_auto_approach",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "sidewalks"
+    },
+    {
+     "choice": "business"
+    },
+    {
+     "choice": "hat"
+    },
+    {
+     "choice": "hook",
+     "force": "fail"
+    }
+   ]
+  },
+  {
+   "name": "car-selector-use-handle-pass",
+   "why": "USE the detachable handle on the selector (the entry, not the card).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_mode",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "item": "ch6_detachable_selector_handle",
+     "verb": "use",
+     "force": "pass"
+    }
+   ]
+  },
+  {
+   "name": "car-selector-use-handle-fail",
+   "why": "USE the detachable handle on the selector; it refuses.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_interior",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "item": "ch6_detachable_selector_handle",
+     "verb": "use",
+     "force": "fail"
+    }
+   ]
+  },
+  {
+   "name": "car-selector-use-screwdriver-pass",
+   "why": "USE the screwdriver on the selector.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_mode",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "board"
+    },
+    {
+     "choice": "side"
+    },
+    {
+     "choice": "take"
+    },
+    {
+     "choice": "mechanism"
+    },
+    {
+     "choice": "screwdriver",
+     "force": "fail"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "item": "ch7_flathead_screwdriver",
+     "verb": "use",
+     "force": "pass"
+    }
+   ]
+  },
+  {
+   "name": "car-selector-use-screwdriver-fail",
+   "why": "USE the screwdriver on the selector; it slips.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_interior",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "board"
+    },
+    {
+     "choice": "side"
+    },
+    {
+     "choice": "take"
+    },
+    {
+     "choice": "mechanism"
+    },
+    {
+     "choice": "screwdriver",
+     "force": "fail"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "item": "ch7_flathead_screwdriver",
+     "verb": "use",
+     "force": "fail"
+    }
+   ]
+  },
+  {
+   "name": "monorail-use-boathook-pass",
+   "why": "USE the boathook at the ajar door.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_mono_chamber",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "mono"
+    },
+    {
+     "choice": "platform"
+    },
+    {
+     "choice": "city"
+    },
+    {
+     "choice": "board"
+    },
+    {
+     "choice": "window"
+    },
+    {
+     "choice": "ignore"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "normal"
+    },
+    {
+     "choice": "emergency"
+    },
+    {
+     "choice": "pull"
+    },
+    {
+     "item": "park_boathook",
+     "verb": "use",
+     "force": "pass"
+    }
+   ]
+  },
+  {
+   "name": "monorail-use-boathook-fail",
+   "why": "USE the boathook at the ajar door; the carriage moves.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_mono_arrival",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "mono"
+    },
+    {
+     "choice": "platform"
+    },
+    {
+     "choice": "city"
+    },
+    {
+     "choice": "board"
+    },
+    {
+     "choice": "window"
+    },
+    {
+     "choice": "ignore"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "normal"
+    },
+    {
+     "choice": "emergency"
+    },
+    {
+     "choice": "pull"
+    },
+    {
+     "item": "park_boathook",
+     "verb": "use",
+     "force": "fail"
+    }
+   ]
+  },
+  {
+   "name": "fedora-use-at-intake",
+   "why": "USE the fedora on the intake (the entry).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_baggage_intake",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "sidewalks"
+    },
+    {
+     "choice": "business"
+    },
+    {
+     "choice": "hat"
+    },
+    {
+     "choice": "hook",
+     "force": "pass"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "baggage"
+    },
+    {
+     "choice": "intake"
+    },
+    {
+     "item": "ch7_brown_fedora",
+     "verb": "use"
+    }
+   ]
+  },
+  {
+   "name": "car-manual-give-up",
+   "why": "GIVE UP in the manual branch.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_delayed",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "give_up"
+    }
+   ]
+  },
+  {
+   "name": "car-manual-empty-sigh",
+   "why": "*SIGH* at the full receptacle.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_delayed",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "empty"
+    },
+    {
+     "choice": "sigh"
+    }
+   ]
+  },
+  {
+   "name": "car-manual-flush-close",
+   "why": "Closing the cushion over the rising water.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_delayed",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "flush"
+    },
+    {
+     "choice": "close"
+    }
+   ]
+  },
+  {
+   "name": "car-manual-flush-deal",
+   "why": "DO SOMETHING ABOUT IT.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_delayed",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "flush"
+    },
+    {
+     "choice": "deal"
+    }
+   ]
+  },
+  {
+   "name": "car-purge-occupied",
+   "why": "THE AREA IS OCCUPIED.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_delayed",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "purge"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "purge"
+    },
+    {
+     "choice": "occupied"
+    }
+   ]
+  },
+  {
+   "name": "car-purge-lower",
+   "why": "Lowering the cushion at the purge warning.",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_delayed",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "purge"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "purge"
+    },
+    {
+     "choice": "lower"
+    }
+   ]
+  },
+  {
+   "name": "car-purge-obstruction-cancel",
+   "why": "CANCEL PURGE!",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_f05",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "purge"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "purge"
+    },
+    {
+     "choice": "ignore"
+    },
+    {
+     "choice": "cancel"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-overflowCurtain-remain",
+   "why": "Suspension response remain with the overflowCurtain state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "close"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "flush"
+    },
+    {
+     "choice": "move"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "remain"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-shirt-remain",
+   "why": "Suspension response remain with the shirt state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "refresh"
+    },
+    {
+     "choice": "sip",
+     "force": "fail"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "remain"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-overflowCurtain-sit",
+   "why": "Suspension response sit with the overflowCurtain state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "close"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "flush"
+    },
+    {
+     "choice": "move"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "sit"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-shirt-sit",
+   "why": "Suspension response sit with the shirt state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "refresh"
+    },
+    {
+     "choice": "sip",
+     "force": "fail"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "sit"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-overflowCurtain-changePass",
+   "why": "Suspension response changePass with the overflowCurtain state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "close"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "flush"
+    },
+    {
+     "choice": "move"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "change",
+     "force": "pass"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-shirt-changePass",
+   "why": "Suspension response changePass with the shirt state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "refresh"
+    },
+    {
+     "choice": "sip",
+     "force": "fail"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "change",
+     "force": "pass"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-overflowCurtain-changeFail",
+   "why": "Suspension response changeFail with the overflowCurtain state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "close"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "flush"
+    },
+    {
+     "choice": "move"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "change",
+     "force": "fail"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-shirt-changeFail",
+   "why": "Suspension response changeFail with the shirt state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "refresh"
+    },
+    {
+     "choice": "sip",
+     "force": "fail"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "change",
+     "force": "fail"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-overflowCurtain-declineYes",
+   "why": "Suspension response declineYes with the overflowCurtain state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "close"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "flush"
+    },
+    {
+     "choice": "move"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "decline"
+    },
+    {
+     "choice": "yes"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-shirt-declineYes",
+   "why": "Suspension response declineYes with the shirt state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "refresh"
+    },
+    {
+     "choice": "sip",
+     "force": "fail"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "decline"
+    },
+    {
+     "choice": "yes"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-overflowCurtain-declineNo",
+   "why": "Suspension response declineNo with the overflowCurtain state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "close"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "flush"
+    },
+    {
+     "choice": "move"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "decline"
+    },
+    {
+     "choice": "no"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-shirt-declineNo",
+   "why": "Suspension response declineNo with the shirt state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "refresh"
+    },
+    {
+     "choice": "sip",
+     "force": "fail"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "decline"
+    },
+    {
+     "choice": "no"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-overflowCurtain-lift",
+   "why": "Suspension response lift with the overflowCurtain state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "close"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "flush"
+    },
+    {
+     "choice": "move"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "feet"
+    },
+    {
+     "choice": "lift"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-shirt-lift",
+   "why": "Suspension response lift with the shirt state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "refresh"
+    },
+    {
+     "choice": "sip",
+     "force": "fail"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "feet"
+    },
+    {
+     "choice": "lift"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-overflowCurtain-resistPass",
+   "why": "Suspension response resistPass with the overflowCurtain state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "close"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "flush"
+    },
+    {
+     "choice": "move"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "feet"
+    },
+    {
+     "choice": "resist",
+     "force": "pass"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-shirt-resistPass",
+   "why": "Suspension response resistPass with the shirt state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "refresh"
+    },
+    {
+     "choice": "sip",
+     "force": "fail"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "feet"
+    },
+    {
+     "choice": "resist",
+     "force": "pass"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-overflowCurtain-resistFail",
+   "why": "Suspension response resistFail with the overflowCurtain state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "close"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "flush"
+    },
+    {
+     "choice": "move"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "feet"
+    },
+    {
+     "choice": "resist",
+     "force": "fail"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-shirt-resistFail",
+   "why": "Suspension response resistFail with the shirt state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "refresh"
+    },
+    {
+     "choice": "sip",
+     "force": "fail"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "feet"
+    },
+    {
+     "choice": "resist",
+     "force": "fail"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-overflowCurtain-stop",
+   "why": "Suspension response stop with the overflowCurtain state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "lower"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "close"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "manual"
+    },
+    {
+     "choice": "flush"
+    },
+    {
+     "choice": "move"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "feet"
+    },
+    {
+     "choice": "stop"
+    }
+   ]
+  },
+  {
+   "name": "car-suspension-shirt-stop",
+   "why": "Suspension response stop with the shirt state carried from the ride (its conditional runs).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_finish",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "toilet"
+    },
+    {
+     "choice": "launch"
+    },
+    {
+     "choice": "refresh"
+    },
+    {
+     "choice": "sip",
+     "force": "fail"
+    },
+    {
+     "choice": "surface"
+    },
+    {
+     "choice": "feet"
+    },
+    {
+     "choice": "stop"
+    }
+   ]
+  }
+ ]
+}

@@ -332,14 +332,24 @@
     var cls = spec && ART_CLASS[spec.cls];
     var img = G.image(key);
     if (!img) throw new Error('Art not decoded before the stage was built: ' + key);
+    var nat = [img.naturalWidth, img.naturalHeight];
+    // One decoded image is one element. Chapter 7 (docs/116) draws one approved image in two layers at once: several
+    // rectangles of one reference, or a reference that becomes the whole frame while its old region is still attached.
+    // Taking the element again would move it out of the other layer, so the new layer gets its own element showing the
+    // same decoded file (same URL, no pixel made). Earlier chapters never draw one image twice at once: unchanged.
+    if (img.parentNode) {
+      var copy = document.createElement('img');
+      copy.setAttribute('src', img.getAttribute('src'));
+      img = copy;
+    }
     img.id = id;
     img.className = 'layer art';
     img.alt = '';
     img.draggable = false;
     img.setAttribute('aria-hidden', 'true');
     // Whole-number scale of the file's own pixels.
-    img.width = img.naturalWidth * cls.scale;
-    img.height = img.naturalHeight * cls.scale;
+    img.width = nat[0] * cls.scale;
+    img.height = nat[1] * cls.scale;
     var off = cls.offset ? cls.offset() : [0, 0];
     place(img, off[0], off[1], img.width, img.height);
     parent.appendChild(img);

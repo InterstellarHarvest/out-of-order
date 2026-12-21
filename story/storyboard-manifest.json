@@ -41,6 +41,12 @@
       "title": "Chapter 6 — At Your Service",
       "file": "chapters/chapter-06.draft.json",
       "status": "draft"
+    },
+    {
+      "id": "chapter-07",
+      "title": "Chapter 7 — Going Nowhere",
+      "file": "chapters/chapter-07.draft.json",
+      "status": "draft"
     }
   ],
   "items": "items.draft.json",

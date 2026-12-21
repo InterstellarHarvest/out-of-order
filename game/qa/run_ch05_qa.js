@@ -30,7 +30,7 @@ try { pw = createRequire(__filename)('playwright'); } catch (_) { console.error(
 const OUT = path.join(__dirname, 'ch05_screenshots');
 fs.mkdirSync(OUT, { recursive: true });
 const box = {};
-vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'tools/review/review-starts.generated.js'), 'utf8'), { window: box });
+box.REVIEW_STARTS = require(path.join(ROOT, 'tools/review/review-starts.js')).load(); // the file and its parts
 const START = Object.fromEntries(box.REVIEW_STARTS.starts.map((s) => [s.id, s]));
 const { story } = require('../content/story.generated.js');
 const N = story.chapters['chapter-05'].nodes;
