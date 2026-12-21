@@ -383,6 +383,21 @@ const bucketOf = (n) => (n === 0 ? 'none' : n <= 3 ? 'light' : n <= 7 ? 'moderat
   const lands = (s) => Rules.step(story, restore(s.id).state, s.next).state.node;
   const onDeath = S7.filter((s) => !/^ch7-(fatal|show|use|take)-/.test(s.id) && FATAL.includes(lands(s)));
   check(g, 'no scene, state, artwork, Focus, conversation, exit or glyph start lands on a death (its popup would cover the stage)', onDeath.length === 0, onDeath.map((s) => s.id));
+  // Each artwork start's moment shows its reference by the engine's own selection (Rules.artAt) at some point while the node
+  // types (a state timed to a text beat shows for part of it), priority among whole-frame states included.
+  const draws = (s) => {
+    const ref = s.id.replace(/^ch7-art-/, ''), t = Rules.step(story, restore(s.id).state, s.next).state, here = CH + ':' + t.node;
+    const until = new Set(); Object.values(story.assets.artStates).forEach((l) => l.forEach((x) => { if (x.at.includes(here) && x.until !== undefined) until.add(x.until); }));
+    const sk = 'scene:' + (N[t.node].scene || C7.scene), L = story.assets.artStates[sk] || [];
+    // Every moment of the node's presentation: its beat lines (beat / until) in the order the text types them, the first j typed.
+    const body = JSON.stringify(N[t.node].text || '');
+    const order = [...until].concat(L.filter((x) => x.at.includes(here) && x.beat !== undefined).map((x) => x.beat)).filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => body.indexOf(a) - body.indexOf(b));
+    const moments = order.map((_, j) => (nk, text) => nk !== here || order.indexOf(text) < j).concat([() => true]);
+    return moments.some((m) => { const sel = Rules.artAt(story, t, m).scene;
+      return [sel.id].concat(sel.regions).filter(Boolean).some((id) => (L.find((x) => x.id === id) || {}).ref.replace(/_/g, '-') === ref); });
+  };
+  const notDrawn = S7.filter((s) => /^ch7-art-/.test(s.id) && !draws(s));
+  check(g, 'every conditional-artwork start\'s moment draws its reference by the engine\'s selection (priority included)', notDrawn.length === 0, notDrawn.map((s) => s.id));
   const prof = S7.filter((s) => s.profile);
   check(g, 'a start stands on the full-kit arrival profile only where no review playthrough carries an item it needs, and says so', prof.every((s) => s.profile === 'full-kit' && /^Chapter 7 from the full-kit arrival profile/.test(s.group) && /^FULL-KIT ARRIVAL PROFILE/.test(s.note)), prof.map((s) => s.id));
   console.log('  Chapter 7 starts: ' + S7.length + ' (' + prof.length + ' from the full-kit profile: ' + prof.map((s) => s.id).join(', ') + ')');

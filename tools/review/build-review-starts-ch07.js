@@ -167,6 +167,14 @@ module.exports = function ch07Starts({ story, Rules, prior, log }) {
   }
   // Conditional artwork (art/transportation.conditional-art.json): one start per approved reference, at a node where one of
   // its states holds by the flags (its text beats are timed in play: run_ch07_qa.js samples them as they are typed).
+  // A state shows where it holds and, if it replaces the whole frame, no earlier whole-frame state of the same surface that
+  // is not timed to a text beat holds there too (the engine draws the first: Rules.artAt). A beat-timed state shows while
+  // its words type; run_ch07_qa.js samples it.
+  const shows = (st, t) => {
+    const at = CH + ':' + t.node, L = story.assets.artStates[st.surface], k = L.findIndex((o) => o.id === st.id);
+    if (!st.at.includes(at) || (st.if && !Rules.holds(st.if, t))) return false;
+    return !!st.region || !L.slice(0, k).some((o) => !o.region && o.beat === undefined && o.until === undefined && o.at.includes(at) && (!o.if || Rules.holds(o.if, t)));
+  };
   const byRef = {};
   for (const [sk, list] of Object.entries(story.assets.artStates || {})) {
     if (!/transportation\//.test(sk)) continue;
@@ -177,7 +185,7 @@ module.exports = function ch07Starts({ story, Rules, prior, log }) {
     T.push({ id: 'ch7-art-' + ref.replace(/_/g, '-'), group: 'Chapter 7 conditional artwork (real playthroughs)', label: 'CH7 ART ' + big(ref),
       note: 'conditional reference ' + ref + ' (' + list.map((st) => st.id + ' at ' + st.at.map((a) => a.split(':')[1]).join('/') + (st.if ? ' if ' + JSON.stringify(st.if) : '') + (st.beat ? ' from "' + st.beat + '"' : '') + (st.until ? ' until "' + st.until + '"' : '')).join('; ') + ')',
       after: nodes, keep: [...new Set(list.flatMap((st) => condFlags(st.if)))], cond: list.length === 1 ? list[0].if : undefined,
-      hit: (b, i, t) => t.chapter === CH && !FATALS.has(t.node) && list.some((st) => st.at.includes(CH + ':' + t.node) && (!st.if || Rules.holds(st.if, t))) });
+      hit: (b, i, t) => t.chapter === CH && !FATALS.has(t.node) && list.some((st) => shows(st, t)) });
   }
   // Inventory: every card or entry (or one of its outcomes) that gives an item, standing where it is offered.
   const gives = (fx) => { const out = []; JSON.stringify(fx || {}, (k, v) => { if (k === 'give') [].concat(v).forEach((x) => out.push(x)); return v; }); return out; };

@@ -725,9 +725,9 @@ window.REVIEW_STARTS.starts.push(
    "id": "ch7-art-mono-washed-city",
    "group": "Chapter 7 conditional artwork (real playthroughs)",
    "label": "CH7 ART MONO WASHED CITY",
-   "note": "stands on ch7_mono_controls; HOLD_GRAY leads to it (conditional reference mono_washed_city (washed_city at ch7_mono_hazard/ch7_mono_panel if {\"flagIs\":[\"ch7_mono_destination\",\"city\"],\"flag\":\"ch7_mono_contrast_used\"})) · via ch6-inv-all-four-public-walkway",
+   "note": "stands on ch7_mono_controls; BACK leads to it (conditional reference mono_washed_city (washed_city at ch7_mono_hazard/ch7_mono_panel if {\"flagIs\":[\"ch7_mono_destination\",\"city\"],\"flag\":\"ch7_mono_contrast_used\"})) · via ch6-inv-all-four-public-walkway",
    "next": {
-    "choice": "hold_gray"
+    "choice": "back"
    },
    "seed": 2,
    "node": "chapter-07:ch7_mono_controls",
@@ -785,9 +785,9 @@ window.REVIEW_STARTS.starts.push(
    "id": "ch7-art-mono-washed-residential",
    "group": "Chapter 7 conditional artwork (real playthroughs)",
    "label": "CH7 ART MONO WASHED RESIDENTIAL",
-   "note": "stands on ch7_mono_controls; HOLD_GRAY leads to it (conditional reference mono_washed_residential (washed_residential at ch7_mono_hazard/ch7_mono_panel if {\"flagIs\":[\"ch7_mono_destination\",\"residential\"],\"flag\":\"ch7_mono_contrast_used\"})) · via ch6-inv-all-four-public-walkway",
+   "note": "stands on ch7_mono_controls; BACK leads to it (conditional reference mono_washed_residential (washed_residential at ch7_mono_hazard/ch7_mono_panel if {\"flagIs\":[\"ch7_mono_destination\",\"residential\"],\"flag\":\"ch7_mono_contrast_used\"})) · via ch6-inv-all-four-public-walkway",
    "next": {
-    "choice": "hold_gray"
+    "choice": "back"
    },
    "seed": 2,
    "node": "chapter-07:ch7_mono_controls",
@@ -857,9 +857,9 @@ window.REVIEW_STARTS.starts.push(
    "id": "ch7-art-mono-washed-exchange",
    "group": "Chapter 7 conditional artwork (real playthroughs)",
    "label": "CH7 ART MONO WASHED EXCHANGE",
-   "note": "stands on ch7_mono_controls; HOLD_GRAY leads to it (conditional reference mono_washed_exchange (washed_exchange at ch7_mono_hazard/ch7_mono_panel if {\"flagIs\":[\"ch7_mono_destination\",\"exchange\"],\"flag\":\"ch7_mono_contrast_used\"})) · via ch6-inv-all-four-public-walkway",
+   "note": "stands on ch7_mono_controls; BACK leads to it (conditional reference mono_washed_exchange (washed_exchange at ch7_mono_hazard/ch7_mono_panel if {\"flagIs\":[\"ch7_mono_destination\",\"exchange\"],\"flag\":\"ch7_mono_contrast_used\"})) · via ch6-inv-all-four-public-walkway",
    "next": {
-    "choice": "hold_gray"
+    "choice": "back"
    },
    "seed": 2,
    "node": "chapter-07:ch7_mono_controls",
@@ -929,9 +929,9 @@ window.REVIEW_STARTS.starts.push(
    "id": "ch7-art-mono-washed-riverside",
    "group": "Chapter 7 conditional artwork (real playthroughs)",
    "label": "CH7 ART MONO WASHED RIVERSIDE",
-   "note": "stands on ch7_mono_controls; HOLD_GRAY leads to it (conditional reference mono_washed_riverside (washed_riverside at ch7_mono_hazard/ch7_mono_panel if {\"flagIs\":[\"ch7_mono_destination\",\"riverside\"],\"flag\":\"ch7_mono_contrast_used\"})) · via ch6-inv-all-four-public-walkway",
+   "note": "stands on ch7_mono_controls; BACK leads to it (conditional reference mono_washed_riverside (washed_riverside at ch7_mono_hazard/ch7_mono_panel if {\"flagIs\":[\"ch7_mono_destination\",\"riverside\"],\"flag\":\"ch7_mono_contrast_used\"})) · via ch6-inv-all-four-public-walkway",
    "next": {
-    "choice": "hold_gray"
+    "choice": "back"
    },
    "seed": 2,
    "node": "chapter-07:ch7_mono_controls",
