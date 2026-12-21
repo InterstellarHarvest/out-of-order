@@ -47,7 +47,7 @@ const J = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 // Pins. Never edit to make a test pass.
-const LOCK_PIN = 'fb7c63248580a3e32c8cab9f73923252a50134d5'; // storyboard integration/ch07-gameplay-20261219: the last commit that changes story/
+const LOCK_PIN = '424c22ae80f4845f43cfab55528da92b74133ef1'; // storyboard main: the merge of PR #97 (parents dea106f + 9a030c3; story/ as fb7c632)
 const REGISTERED = 'c325308624d511033fa981ee63e46cf896cfd6bc'; // the storyboard revision the PNGs and conditional references were copied from
 const SHA_SET = 'c4c31403d853a7d1d407fdb25c46f56e2d79a3a01878c666c4881b49de6dfaae'; // sha256 of the 161 sorted SHA-256s of CH7_INSTALLATION_MANIFEST_20261219.json records
 const REF_SET = 'df06911c8bb6ea6aca3268c09d2fdb1dfc4faa3b2f99f93150ff3ccfad2d0ed6'; // sha256 of the 69 sorted SHA-256s of CH7_CONDITIONAL_ART_PROPOSAL_20261219.json references
@@ -164,7 +164,7 @@ const scanJson = (v, fn) => JSON.stringify(v, (k, x) => { fn(k, x); return x; })
   const g = 'registry', CFG = J('tools/story-sync/config.json'), SET = J('story/runtime-settings.json');
   const all = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05', 'chapter-06', 'chapter-07'];
   check(g, 'scope: Prologue + Chapters 1-7 in the allowlist, the lock and the build; nothing unconsumed', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
-  check(g, 'the projection is pinned to the storyboard integration branch ' + LOCK_PIN.slice(0, 7), LOCK.revision === LOCK_PIN, LOCK.revision);
+  check(g, 'the projection is pinned to storyboard main ' + LOCK_PIN.slice(0, 7), LOCK.revision === LOCK_PIN, LOCK.revision);
   check(g, 'Chapter 7 keeps its canonical title and opens at ch7_arrival', (build.chapters.find((c) => c.id === CH) || {}).title === 'Chapter 7 — Going Nowhere' && C7.title === 'Going Nowhere' && C7.start === 'ch7_arrival');
   check(g, 'the one pending binding is Chapter 7\'s; the conditional-art files are listed', same(SET.pendingArtBindings, [PROV_FILE]) && same(SET.conditionalArt, ['art/grand_bellevue.conditional-art.json', 'art/catering.conditional-art.json', COND_FILE]));
   check(g, '19 Chapter 7 cast display names (9 portrait titles, 10 voices from the text)', same(Object.fromEntries(Object.entries(story.cast).filter(([k]) => /^ch7_/.test(k)).map(([k, v]) => [k, v.name]).sort()), Object.fromEntries(Object.entries(CAST).sort())));
