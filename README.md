@@ -27,6 +27,10 @@ The contract also covers:
 - layered, animation-friendly NPC portraits.
 
 The inspiration from *Choose Your Own Adventure: House of Danger* concerns consequential choices, occasional chance, and useful acquired objects—not a deck-building, combat-card, or roguelike card-game interface.
+## Play it
+
+<https://interstellarharvest.github.io/out-of-order/> (main, Prologue through Chapter 7), or open `game/index.html` in a checkout: see [game/README.md](game/README.md).
+
 ## Repository layout
 
 ```

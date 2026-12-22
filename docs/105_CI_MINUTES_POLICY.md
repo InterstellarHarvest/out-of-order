@@ -214,3 +214,16 @@ round trip). The story-import suite had grown from ~33 to ~75 minutes, so the co
 
 The content job's limit returns to 75 minutes. `run_ch04_qa.js` already stopped rebuilding the review starts (section
 6), so issue #50's question about that rebuild is settled.
+
+## 8. The public game on Pages (2026-12-21)
+
+Owner-authorized: Chapter 7 playable on Pages. `.github/workflows/pages.yml` deploys `main` to <https://interstellarharvest.github.io/out-of-order/> after the QA workflow succeeds on a push to `main`, or when run by hand on `main`. It never runs for pull requests.
+
+- `tools/pages/site.js build` stages tracked files only: `game/` without `game/qa/`, `art/`, and `tools/layout-lab/data/lab_data.js` (about 60 MiB).
+- `tools/pages/site.js check` runs before upload:
+  - every art path the scripts name exists, with exact case;
+  - the root page reaches the main menu, and a new game starts;
+  - every chapter preloads, and every registered image decodes in Chromium;
+  - no request fails.
+- Negative controls: one deleted image, and one image with its name's case changed. Each fails five checks.
+- The job takes a few minutes and is free, because the repository is public. `tools/pages/` is outside `tools/ci/`, so changing it runs only the quick QA.

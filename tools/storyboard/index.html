@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Out of Order — local storyboard</title>
+<style>
+ body{font:16px/1.5 -apple-system,system-ui,sans-serif;background:#1b2128;color:#e2e8ee;display:grid;place-items:center;min-height:100vh;margin:0}
+ main{max-width:34rem;padding:2rem;text-align:center} code{background:#27333e;padding:.15em .45em;border-radius:4px}
+ a{color:#9fd3e0}
+</style>
+<main id="m"><p>Looking for the local storyboard server…</p></main>
+<script>
+// A web page cannot start a program, so this only checks whether the server is up.
+const url = "http://127.0.0.1:8765/tools/storyboard/";
+fetch(url, { mode: "no-cors", cache: "no-store" }).then(() => { location.replace(url); }, () => {
+  document.getElementById("m").innerHTML =
+    "<h1>Storyboard server is not running</h1>" +
+    "<p>Double-click <code>Storyboard.app</code> in this folder (no Terminal window). It starts the server and opens the viewer; quit the app to stop it.</p>" +
+    "<p>This page will open the viewer by itself once the server is up.</p>";
+  setInterval(() => fetch(url, { mode: "no-cors", cache: "no-store" }).then(() => location.replace(url), () => {}), 1500);
+});
+</script>

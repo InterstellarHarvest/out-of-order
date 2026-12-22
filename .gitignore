@@ -43,3 +43,7 @@ game/qa/main_menu_screenshots/
 # Presentation capabilities QA run output (storyboard docs/137): never committed
 game/qa/presentation_qa_results.json
 game/qa/presentation_screenshots/
+
+# Local viewing clone of the public storyboard (tools/storyboard/serve.js); never committed
+tools/storyboard/local/
+tools/storyboard/Storyboard.app/
