@@ -7,7 +7,7 @@ The storyboard viewer and its QA live only in the canonical public repository:
 
 ## Run it locally
 
-**One click:** double-click `tools/storyboard/Storyboard.app`: no Terminal window; it starts the server, opens the viewer and stays in the Dock until you quit it (quitting stops the server). The app is git-ignored; rebuild it after a fresh clone with `osacompile -s -o tools/storyboard/Storyboard.app tools/storyboard/Storyboard.applescript`. `Storyboard.command` does the same in a Terminal window. (`index.html` here redirects to the viewer once the server is up, or tells you to double-click the launcher: a web page cannot start a program itself.)
+**One click:** double-click `tools/storyboard/Storyboard.app`: no Terminal window; it updates the local copy to the latest public storyboard (or keeps the current copy when offline), starts the server, opens the viewer and stays in the Dock until you quit it (quitting stops the server). The app is git-ignored; rebuild it after a fresh clone with `osacompile -s -o tools/storyboard/Storyboard.app tools/storyboard/Storyboard.applescript`. `Storyboard.command` does the same in a Terminal window. (`index.html` here redirects to the viewer once the server is up, or tells you to double-click the launcher: a web page cannot start a program itself.)
 
 ```
 node tools/storyboard/serve.js            # clones the public repo into tools/storyboard/local/ on first run

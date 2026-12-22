@@ -1,0 +1,131 @@
+#!/usr/bin/env node
+// The public game's GitHub Pages site (.github/workflows/pages.yml).
+//
+//   node tools/pages/site.js build <dir>   stage the playable game into <dir> (emptied first)
+//   node tools/pages/site.js check <dir>   prove <dir> is complete: every art path the game names exists
+//                                          (exact case: Pages is case-sensitive), and in Chromium the game
+//                                          boots and decodes every registered image with no failed request
+//
+// The site is the game as it plays from a checkout: game/ (without game/qa/), art/ and the layout lab's
+// data bundle, at the same relative paths, plus a root page that opens game/index.html. Only tracked
+// files are staged (git ls-files), so local masters and QA output never reach the site. `check` needs
+// Playwright (NODE_PATH or a local install) with Chromium.
+'use strict';
+const fs = require('fs'), path = require('path'), http = require('http');
+const { execFileSync } = require('child_process');
+
+const ROOT = path.resolve(__dirname, '../..');
+const SOURCES = ['game', 'art', 'tools/layout-lab/data/lab_data.js'];
+const EXCLUDE = [/^game\/qa\//, /\.(md|tsv)$/i, /(^|\/)\.DS_Store$/];
+
+const ROOT_PAGE = `<!doctype html>
+<meta charset="utf-8">
+<title>Out of Order</title>
+<meta http-equiv="refresh" content="0; url=game/index.html">
+<link rel="canonical" href="game/index.html">
+<p><a href="game/index.html">Play Out of Order</a></p>
+`;
+
+function trackedFiles() {
+  return execFileSync('git', ['ls-files', '-z', '--', ...SOURCES], { cwd: ROOT, encoding: 'utf8' })
+    .split('\0').filter(Boolean).filter((f) => !EXCLUDE.some((re) => re.test(f)));
+}
+
+function build(dir) {
+  fs.rmSync(dir, { recursive: true, force: true });
+  let bytes = 0;
+  const files = trackedFiles();
+  for (const f of files) {
+    const to = path.join(dir, f);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.copyFileSync(path.join(ROOT, f), to);
+    bytes += fs.statSync(to).size;
+  }
+  fs.writeFileSync(path.join(dir, 'index.html'), ROOT_PAGE);
+  fs.writeFileSync(path.join(dir, '.nojekyll'), '');
+  console.log('staged ' + files.length + ' files, ' + (bytes / 1048576).toFixed(1) + ' MiB, into ' + dir);
+}
+
+// Every file under dir, as forward-slash paths relative to it (exact case, whatever the local file system).
+function listing(dir, rel = '', out = new Set()) {
+  for (const e of fs.readdirSync(path.join(dir, rel), { withFileTypes: true })) {
+    const r = rel ? rel + '/' + e.name : e.name;
+    if (e.isDirectory()) listing(dir, r, out); else out.add(r);
+  }
+  return out;
+}
+
+async function check(dir) {
+  dir = path.resolve(dir);
+  const have = listing(dir);
+  const fails = [];
+  const ok = (name, pass, detail) => { console.log((pass ? 'PASS ' : 'FAIL ') + name + (pass || detail === undefined ? '' : ': ' + JSON.stringify(detail).slice(0, 2000))); if (!pass) fails.push(name); };
+
+  // 1. Static: the art paths the game's scripts name.
+  const scripts = [...have].filter((f) => /^(game\/(content|js)\/[^/]+\.js|art\/.+\.js|tools\/layout-lab\/data\/lab_data\.js)$/.test(f));
+  const named = new Set();
+  for (const f of scripts) {
+    const src = fs.readFileSync(path.join(dir, f), 'utf8');
+    for (const m of src.matchAll(/["'`](?:\.\.\/)?(art\/[^"'`\s]+?\.(?:png|jpe?g|gif|webp))["'`]/g)) named.add(m[1]);
+  }
+  const missing = [...named].filter((p) => !have.has(p));
+  ok('every art path named by the game scripts is staged (' + named.size + ' paths, ' + scripts.length + ' scripts)', named.size > 0 && missing.length === 0, missing);
+  ok('no QA output, Markdown or masters staged', ![...have].some((f) => /^game\/qa\/|\.md$|(^|\/)(source|originals)\/|\.psd$/i.test(f)));
+  ok('root page opens the game', have.has('index.html') && have.has('game/index.html'));
+
+  // 2. Browser: serve the site under a sub-path, as Pages does, and boot it.
+  let chromium;
+  try { ({ chromium } = require('playwright')); } catch (e) { ok('Playwright available', false, e.message); return finish(fails); }
+  const BASE = '/out-of-order';
+  const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png' };
+  const server = http.createServer((req, res) => {
+    const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (!p.startsWith(BASE + '/')) return res.writeHead(404).end();
+    let rel = p.slice(BASE.length + 1) || 'index.html';
+    if (rel.endsWith('/')) rel += 'index.html';
+    if (!have.has(rel)) return res.writeHead(404).end();
+    res.writeHead(200, { 'Content-Type': MIME[path.extname(rel)] || 'application/octet-stream' }).end(fs.readFileSync(path.join(dir, rel)));
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  const browser = await chromium.launch({ args: ['--mute-audio'] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    const bad = [], errors = [];
+    page.on('response', (r) => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url().replace(origin, '')); });
+    page.on('requestfailed', (r) => bad.push('failed ' + r.url().replace(origin, '')));
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+
+    await page.goto(origin + BASE + '/');
+    await page.waitForFunction(() => document.body && document.body.dataset.ready, null, { timeout: 60000 });
+    ok('root page lands on the game, at its main menu', /\/game\/index\.html$/.test(new URL(page.url()).pathname) && await page.evaluate(() => document.body.dataset.ready) === 'menu', page.url());
+    await page.goto(origin + BASE + '/game/index.html?new');
+    await page.waitForFunction(() => document.body && document.body.dataset.ready && document.body.dataset.ready !== 'menu', null, { timeout: 60000 });
+    ok('a new game starts', await page.evaluate(() => document.body.dataset.ready) === 'true');
+
+    const r = await page.evaluate(async () => {
+      const G = window.CYOA_GAME, chapters = Object.keys((G.story && G.story.chapters) || {}), out = { chapters, chapterFailures: [], keys: Object.keys(G.ART).length };
+      for (const c of chapters) { try { await G.preloadChapter(c); } catch (e) { out.chapterFailures.push(c + ': ' + e.message + (e.failures ? ' ' + JSON.stringify(e.failures) : '')); } }
+      try { await G.preloadKeys(Object.keys(G.ART)); out.all = true; } catch (e) { out.all = e.message + (e.failures ? ' ' + JSON.stringify(e.failures) : ''); }
+      return out;
+    });
+    ok('every chapter preloads (' + r.chapters.join(', ') + ')', r.chapters.length > 0 && r.chapterFailures.length === 0, r.chapterFailures);
+    ok('every registered image decodes (' + r.keys + ' keys)', r.all === true, r.all);
+    ok('no failed request', bad.length === 0, bad);
+    ok('no script error', errors.length === 0, errors);
+  } finally {
+    await browser.close();
+    server.close();
+  }
+  return finish(fails);
+}
+
+function finish(fails) {
+  console.log(fails.length ? fails.length + ' check(s) failed' : 'site OK');
+  process.exitCode = fails.length ? 1 : 0;
+}
+
+const [cmd, dir] = process.argv.slice(2);
+if (!dir || !['build', 'check'].includes(cmd)) { console.error('usage: site.js build|check <dir>'); process.exit(2); }
+if (cmd === 'build') build(path.resolve(dir)); else check(dir).catch((e) => { console.error(e); process.exit(1); });

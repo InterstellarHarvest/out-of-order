@@ -5,7 +5,7 @@ property pidFile : "/tmp/out-of-order-storyboard.pid"
 
 on run
 	set here to POSIX path of (do shell script "dirname " & quoted form of POSIX path of (path to me))
-	set cmd to "cd " & quoted form of here & " && [ -s \"$HOME/.nvm/nvm.sh\" ] && . \"$HOME/.nvm/nvm.sh\" >/dev/null 2>&1; nohup node serve.js --open >/tmp/out-of-order-storyboard.log 2>&1 & echo $! > " & pidFile
+	set cmd to "cd " & quoted form of here & " && [ -s \"$HOME/.nvm/nvm.sh\" ] && . \"$HOME/.nvm/nvm.sh\" >/dev/null 2>&1; nohup node serve.js --update --open >/tmp/out-of-order-storyboard.log 2>&1 & echo $! > " & pidFile
 	do shell script "/bin/zsh -l -c " & quoted form of cmd
 end run
 

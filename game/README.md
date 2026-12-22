@@ -7,7 +7,9 @@ The checkpoint report (route graph, state, placeholders, QA, open decisions) is
 
 ## Play it
 
-Open `game/index.html` in Chrome or Firefox (double-click works; no server, install or build).
+Online: <https://interstellarharvest.github.io/out-of-order/> (main, Prologue through Chapter 7; it updates after QA passes on main: `.github/workflows/pages.yml`).
+
+Locally: open `game/index.html` in Chrome or Firefox (double-click works; no server, install or build).
 Keep it inside the repository: it loads the approved art and the layout lab's data by relative path.
 Or, from the repository root:
 

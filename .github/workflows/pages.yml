@@ -1,0 +1,62 @@
+# The public game on GitHub Pages: https://interstellarharvest.github.io/out-of-order/
+#
+# Owner-authorized 2026-12-21 (Nate: "I want ch7 to be playable on pages"). Deploys main only, and only
+# after the QA workflow has passed on that exact main commit; a docs-only push runs no QA and so deploys
+# nothing (the site has no docs). Manual runs deploy the current main.
+#
+# tools/pages/site.js stages the game as it plays from a checkout (game/ without game/qa/, art/, the layout
+# lab's data bundle) and checks the staged copy in Chromium before anything is uploaded.
+name: Pages
+
+on:
+  workflow_run:
+    workflows: [QA]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer main waits for the one in progress rather than cancelling it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      PLAYWRIGHT_VERSION: 1.59.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Stage the site
+        run: node tools/pages/site.js build "$RUNNER_TEMP/site"
+      - name: Install Playwright (Chromium)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+      - name: Check the staged site (every art path, boot, every chapter's images, no failed request)
+        run: node tools/pages/site.js check "$RUNNER_TEMP/site"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+      - id: deploy
+        uses: actions/deploy-pages@v4

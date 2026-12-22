@@ -3,6 +3,7 @@
 //
 //   node tools/storyboard/serve.js                 serve tools/storyboard/local/, cloning it first if missing
 //   node tools/storyboard/serve.js --update        fast-forward that clone to origin/main, then serve
+//                                                  (offline: serves the clone as it is, with a warning)
 //   node tools/storyboard/serve.js --from <dir>    serve an existing CYOA-storyboard checkout instead
 //   node tools/storyboard/serve.js --port 8766     default 8765 (127.0.0.1 only)
 //   node tools/storyboard/serve.js --open          also open the viewer in the browser (reuses a server already running on the port)
@@ -31,8 +32,12 @@ if (root) {
     cp.execFileSync('git', ['clone', '--depth', '1', REPO, root], { stdio: 'inherit' });
   } else if (opt('update')) {
     console.log('Updating tools/storyboard/local/ to origin/main ...');
-    git(root, ['fetch', '--depth', '1', 'origin', 'main']);
-    git(root, ['reset', '--hard', 'origin/main']);
+    try {
+      git(root, ['fetch', '--depth', '1', 'origin', 'main']);
+      git(root, ['reset', '--hard', 'origin/main']);
+    } catch (e) {
+      console.warn('Could not update (offline?): serving the copy already in tools/storyboard/local/.');
+    }
   }
 }
 const viewer = path.join(root, 'tools', 'storyboard', 'index.html');
