@@ -15,22 +15,47 @@
   function clone(v) {
     return JSON.parse(JSON.stringify(v));
   }
-  // The same result as clone() for JSON data (a state, built only from JSON and effects), without
-  // the text round trip: undefined object members and functions are dropped as JSON drops them.
-  // Used by the route validator, which copies a state for every transition it explores.
+  // The same result as clone(), the JSON round trip, without the text round trip (game issue #50: exactly, for any
+  // value): undefined, function and symbol members are dropped and the same in a list become null; NaN and the infinities
+  // become null and -0 becomes 0; a value with toJSON (a Date) and a BigInt go through the JSON round trip itself.
   function copyJson(v) {
-    if (v === null || typeof v !== 'object') return v;
+    if (v === null) return v;
+    var t = typeof v;
+    if (t === 'number') return v === 0 ? 0 : isFinite(v) ? v : null;
+    if (t !== 'object') return t === 'bigint' ? clone(v) : v;
+    if (typeof v.toJSON === 'function') return clone(v);
     if (Array.isArray(v)) {
       var a = new Array(v.length);
-      for (var i = 0; i < v.length; i++) a[i] = v[i] === undefined || typeof v[i] === 'function' ? null : copyJson(v[i]);
+      for (var i = 0; i < v.length; i++) { var y = v[i], ty = typeof y; a[i] = y === undefined || ty === 'function' || ty === 'symbol' ? null : copyJson(y); }
       return a;
     }
     var o = {};
     var ks = Object.keys(v);
     for (var j = 0; j < ks.length; j++) {
-      var x = v[ks[j]];
-      if (x !== undefined && typeof x !== 'function') o[ks[j]] = copyJson(x);
+      var x = v[ks[j]], tx = typeof x;
+      if (x !== undefined && tx !== 'function' && tx !== 'symbol') o[ks[j]] = copyJson(x);
     }
+    return o;
+  }
+
+  // A step's working copy of a state (game issue #50). Every field is copied as copyJson copies it, except the flags: the
+  // copy starts out SHARING the input's flags object, and the first effect that sets a flag (apply, 'set') copies the
+  // object before writing it. The flags are most of a state (608 of them with Chapter 7), and before this every step
+  // copied them; now only a step that sets a flag does. Its JSON is always exactly the JSON round trip's (copyJson). The
+  // rules write a state's flags nowhere else, so the input state is still never changed, and a shared flags object is
+  // never written in place. Code outside the rules that edits a state's flags must edit a copy (Rules.clone), as it
+  // always had to: a step result may share its flags with the state it was taken from.
+  var SHARED_FLAGS = typeof WeakSet === 'function' ? new WeakSet() : null;
+  function copyState(v) {
+    if (!SHARED_FLAGS || v === null || typeof v !== 'object' || Array.isArray(v) || typeof v.toJSON === 'function'
+      || v.flags === null || typeof v.flags !== 'object' || Array.isArray(v.flags) || typeof v.flags.toJSON === 'function') return copyJson(v);
+    var o = {};
+    var ks = Object.keys(v);
+    for (var j = 0; j < ks.length; j++) {
+      var x = v[ks[j]], tx = typeof x;
+      if (x !== undefined && tx !== 'function' && tx !== 'symbol') o[ks[j]] = ks[j] === 'flags' ? x : copyJson(x);
+    }
+    SHARED_FLAGS.add(o.flags);
     return o;
   }
 
@@ -77,7 +102,10 @@
     if (!effects) return;
     Object.keys(effects).forEach(function (k) {
       var v = effects[k];
-      if (k === 'set') Object.keys(v).forEach(function (f) { state.flags[f] = v[f]; });
+      if (k === 'set') {
+        if (SHARED_FLAGS && SHARED_FLAGS.has(state.flags)) state.flags = copyJson(state.flags); // copyState: copy on first write
+        Object.keys(v).forEach(function (f) { state.flags[f] = v[f]; });
+      }
       else if (k === 'give') v.forEach(function (id) { if (state.inventory.indexOf(id) === -1) state.inventory.push(id); });
       else if (k === 'take') v.forEach(function (id) { state.inventory = state.inventory.filter(function (x) { return x !== id; }); });
       else if (k === 'mark') v.forEach(function (pair) { mark(state, pair[0], pair[1]); });
@@ -1100,7 +1128,7 @@
   // destination, result, arrival, mark. Nothing outside the returned state is changed.
   function Tx(story, state, obs, copy) {
     this.story = story;
-    this.s = (copy || clone)(state);
+    this.s = (copy || copyState)(state);
     this.events = [];
     this.obs = obs || null;
     this.n = state.steps + 1;
@@ -2637,7 +2665,7 @@
         // entered again on the overlaid state (its arrival effects, objective and text, observed as for any arrival), so the
         // arrival's belongings tally and text are those of the profile's own inventory, not the genuine base's.
         if (o.barrierReArrive && o.barrierReArrive.indexOf(ch) !== -1 && t.node === story.chapters[ch].start) {
-          var rtx = new Tx(story, t, seen, copyJson);
+          var rtx = new Tx(story, t, seen, copyState);
           rtx.arrive();
           t = bare(rtx.done(t.steps).state);
         }
@@ -2656,15 +2684,15 @@
     }
     var profilesFirst = {};
     function walkStep(s, input) {
-      return stepCore(story, s, input, { obs: seen, copy: copyJson }).state;
+      return stepCore(story, s, input, { obs: seen, copy: copyState }).state;
     }
     // Every outcome an input can have here: one, or each possible outcome of its check.
     function walkAll(s, input, entry) {
       if (!entry.check) return [walkStep(s, input)];
       var p = chanceOf(entry.check, checkBonus(entry.check, s));
       var out = [];
-      if (p > 0) out.push(stepCore(story, s, input, { obs: seen, force: 'pass', copy: copyJson }).state);
-      if (p < 1) out.push(stepCore(story, s, input, { obs: seen, force: 'fail', copy: copyJson }).state);
+      if (p > 0) out.push(stepCore(story, s, input, { obs: seen, force: 'pass', copy: copyState }).state);
+      if (p < 1) out.push(stepCore(story, s, input, { obs: seen, force: 'fail', copy: copyState }).state);
       return out;
     }
     // Indexed FIFO traversal avoids repeated O(N) array shifts as authored stories grow.
@@ -2720,7 +2748,7 @@
           var input = stp.choice !== undefined ? { choice: stp.choice } : { item: stp.item, verb: stp.verb };
           var e = stp.choice !== undefined ? openChoices(story, st).filter(function (c) { return c.id === stp.choice; })[0] : openEntry(story, st, stp.item, stp.verb);
           if (!e || n.end) { errors.push('witness route ' + r.name + ': step ' + (i + 1) + ' ' + JSON.stringify(stp) + ' is not open at ' + where); return; }
-          try { st = bare(stepCore(story, st, input, { obs: seen, copy: copyJson, force: stp.force }).state); }
+          try { st = bare(stepCore(story, st, input, { obs: seen, copy: copyState, force: stp.force }).state); }
           catch (err) { errors.push('witness route ' + r.name + ': step ' + (i + 1) + ' at ' + where + ': ' + err.message); return; }
         }
         observeState(st);
@@ -3239,6 +3267,7 @@
     validate: validate,
     clone: clone,
     copyJson: copyJson,
+    copyState: copyState,
     // Story v2 (docs/72 S1, docs/74).
     STORY_SCHEMA: STORY_SCHEMA,
     STATE_VERSION: STATE_VERSION,

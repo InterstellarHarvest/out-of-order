@@ -111,7 +111,11 @@ jobs:
     # docs/116: Chapter 7's flags ride in every walked state, so each of the ~54 builds and every rules step costs more: the
     # story import takes ~71 min locally (was ~33), the whole job ~80 min, likely slower on a hosted runner. The limit moves
     # 75 -> 120 minutes. No check is skipped or weakened.
-    timeout-minutes: 120
+    # Game issue #50: a step now shares the state's flags until it sets one (game/js/rules.js copyState) instead of copying
+    # every flag each step, which was most of the walk's time. Measured locally the story import takes ~40 min (was ~75)
+    # and the whole job ~45 min, with every output byte-identical, so the limit returns to 75 minutes. No check is
+    # skipped or weakened.
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
         with:

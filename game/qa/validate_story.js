@@ -1047,6 +1047,40 @@ function seedFor(story, script, check, ok) {
   check(G, 'copyJson gives exactly what the JSON round trip gives (played states, and undefined / function members)',
     sample.length > 20 && sample.every((s) => same(Rules.copyJson(s), Rules.clone(s)) && JSON.stringify(Rules.copyJson(s)) === JSON.stringify(s))
     && JSON.stringify(Rules.copyJson(odd)) === JSON.stringify(Rules.clone(odd)), sample.length);
+  // Game issue #50: copyJson is the copy of every step, so it must equal the JSON round trip for any value.
+  const sym = Symbol('s');
+  const edge = { n: [NaN, Infinity, -Infinity, -0, 0, 1.5, -2], z: -0, nan: NaN, inf: Infinity, sym, f: () => 1, u: undefined, d: new Date(0),
+    l: [sym, () => 0, undefined, null, [undefined]], sparse: [1, , 3], deep: { a: { b: [{ c: -0, s: sym }] } } }; // eslint-disable-line no-sparse-arrays
+  edge[sym] = 'hidden';
+  const ce = Rules.copyJson(edge), je = Rules.clone(edge);
+  check(G, 'copyJson equals the JSON round trip for NaN, the infinities, -0, symbols, functions, undefined, a Date and a sparse list (game issue #50)',
+    JSON.stringify(ce) === JSON.stringify(je) && same(ce, je) && Object.is(ce.z, 0) && Object.is(ce.n[3], 0) && Object.is(ce.deep.a.b[0].c, 0)
+    && ce.nan === null && ce.l[0] === null && !('sym' in ce) && !('u' in ce) && typeof ce.d === 'string' && ce.sparse[1] === null, ce);
+  // copyState, every step's working copy (game issue #50): flags shared until a step sets one, then copied first.
+  check(G, 'copyState: the JSON of every played state\'s copy is exactly the JSON round trip; the flags object starts shared, nothing else is',
+    sample.every((s) => { const c = Rules.copyState(s); return JSON.stringify(c) === JSON.stringify(Rules.clone(s)) && c.flags === s.flags && c.transcript !== s.transcript && c.items !== s.items && c.taken !== s.taken; }));
+  let shared = 0, copied = 0, unchanged = true;
+  const snaps = [];
+  [fixture(), Rules.clone(ENDINGS)].forEach((st) => {
+    let s = Rules.begin(st, { seed: 'cow' }).state;
+    snaps.push([s, JSON.stringify(s)]);
+    for (let i = 0; i < 60; i++) {
+      const v = Rules.view(st, s);
+      if (v.end) break;
+      const card = v.cards.filter((c) => !c.id.startsWith('restart'))[i % Math.max(1, v.cards.length)] || v.cards[0];
+      if (!card) break;
+      const before = JSON.stringify(s);
+      const t = Rules.step(st, s, { choice: card.id }).state;
+      if (JSON.stringify(s) !== before) unchanged = false;
+      if (t.flags === s.flags) shared++; else copied++;
+      snaps.push([t, JSON.stringify(t)]);
+      s = t;
+    }
+  });
+  check(G, 'copy on write: a step never changes its input; a step that sets no flag shares the flags, one that sets a flag has its own',
+    unchanged && shared > 3 && copied > 0, { shared, copied });
+  check(G, 'copy on write: after the whole playthrough every earlier state is still exactly what its step returned (no later write leaked into it)',
+    snaps.length > 20 && snaps.every(([st, j]) => JSON.stringify(st) === j), snaps.length);
 }
 
 // ================================================================================================

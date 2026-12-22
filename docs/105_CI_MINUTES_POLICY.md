@@ -172,3 +172,45 @@ again would only postpone this to the next chapter.
 
 Eleven negative controls each fail the check. `run-local-qa.js` is unchanged: locally every suite still runs in one
 process, in the browsers of its mode.
+
+## 7. A cheaper state copy (game issue #50, 2026-12-21)
+
+**Why.** Every rules step copied the whole game state. Chapter 7 brought the flags to 608, most of a state. A CPU
+profile of one story build put 63% of its time in the copy (the importer's walk already used `copyJson`, not the JSON
+round trip). The story-import suite had grown from ~33 to ~75 minutes, so the content job's limit had moved from 75 to
+120 minutes.
+
+**What changed (`game/js/rules.js`).**
+- **`copyState`, every step's working copy.** It copies every field as before except the flags. The copy starts out
+  sharing the input's flags object. The first effect that sets a flag copies the object, then writes. A step that sets
+  no flag no longer copies them.
+  - The input state is still never changed, and no write reaches a shared flags object: the rules write flags only in
+    `apply`.
+  - Code outside the rules that edits a state's flags must edit a copy (`Rules.clone`). The QA suites already did.
+  - The game's own steps used the JSON round trip and now use this copy too.
+- **`copyJson` now equals the JSON round trip for any value:** NaN and the infinities become `null`, `-0` becomes `0`,
+  symbols are dropped, and a `Date` or a BigInt goes through JSON.
+
+**Proof of no change.**
+- The rules suite passes 195/195. It has four new checks:
+  - `copyJson` matches the JSON round trip on edge values;
+  - every played state's copy has the JSON round trip's JSON;
+  - a step never changes its input;
+  - after a whole playthrough every earlier state is exactly what its step returned.
+
+  Without the copy before a write, that last check and the reception walk both fail.
+- `import --verify`: same content hash `f8690faf22d9`.
+- The review starts rebuilt byte-identical.
+- The whole content job passes 25/25.
+
+**Measured on the development Mac.** The two long runs ran at the same time, so each time is an upper bound.
+
+| | Before | After |
+|---|---|---|
+| One story build (`import.js --verify`) | 120 s | 72–75 s |
+| Story-import acceptance suite | ~75 min | 40 min (2,408 s) |
+| Whole content job | ~80 min | 44.5 min |
+| Review-start rebuild (`build-review-starts.js`) | ~1 h 40 min | 33 min |
+
+The content job's limit returns to 75 minutes. `run_ch04_qa.js` already stopped rebuilding the review starts (section
+6), so issue #50's question about that rebuild is settled.
