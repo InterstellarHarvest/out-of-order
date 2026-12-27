@@ -247,6 +247,10 @@
   "conditionalArt": [
     "art/grand_bellevue.conditional-art.json",
     "art/catering.conditional-art.json",
-    "art/transportation.conditional-art.json"
+    "art/transportation.conditional-art.json",
+    "art/neighborhood.conditional-art.json"
+  ],
+  "pendingArtBindings": [
+    "art/neighborhood.provenance.json"
   ]
 }

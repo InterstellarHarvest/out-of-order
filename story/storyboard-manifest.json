@@ -47,6 +47,12 @@
       "title": "Chapter 7 — Going Nowhere",
       "file": "chapters/chapter-07.draft.json",
       "status": "draft"
+    },
+    {
+      "id": "chapter-08",
+      "title": "Chapter 8 — There Goes the Neighborhood",
+      "file": "chapters/chapter-08.draft.json",
+      "status": "draft"
     }
   ],
   "items": "items.draft.json",

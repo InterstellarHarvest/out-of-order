@@ -143,6 +143,14 @@ function ch07Routes(story) {
   if (!story.chapters['chapter-07']) return undefined;
   return JSON.parse(fs.readFileSync(path.join(__dirname, 'ch07-witness-routes.json'), 'utf8')).routes;
 }
+// Chapter 8's walk entries (docs/117): each Chapter 7 exit route, itemless and with the full kit (ch08-arrival-profiles.json). Chapter 8 never reads the
+// route, so the genuine entries merge into one; the profiles are all laid over it (its route: `base`).
+function ch08Entries(story) {
+  if (!story.chapters['chapter-08']) return [];
+  const acc = JSON.parse(fs.readFileSync(path.join(__dirname, 'ch08-arrival-profiles.json'), 'utf8'));
+  return acc.profiles.map((p) => ({ name: p.name, chapter: 'chapter-08', match: { flag: 'ch7_exit_route', value: acc.base },
+    flags: p.flags, inventory: p.inv, items: {} }));
+}
 // Chapters 6 and 7 are witness chapters (docs/114, docs/116): their independent hub sections cannot be walked exhaustively.
 const CH06_WITNESS = { chapters: ['chapter-06'], playthroughs: 60 };
 const CH07_WITNESS = { chapters: ['chapter-06', 'chapter-07'], playthroughs: 60 };
@@ -192,9 +200,12 @@ function build(opts) {
     // Chapter 7 (docs/116): a third barrier (its reads do not reach back into Chapters 0-6, walked exactly as before) and a
     // second witness chapter, entered from every genuine state carried in plus its eight arrival profiles.
     const witness = story.chapters['chapter-07'] ? CH07_WITNESS : story.chapters['chapter-06'] ? CH06_WITNESS : null;
-    const barrier = story.chapters['chapter-07'] ? ['chapter-05', 'chapter-06', 'chapter-07'] : witness ? ['chapter-05', 'chapter-06'] : ['chapter-05'];
+    // Chapter 8 (docs/117): a fourth barrier (its reads do not reach back into Chapters 0-7, walked exactly as before). It is small
+    // and converges after every incident, so like Chapter 5 it is walked exhaustively, from every genuine state carried in
+    // plus its arrival profiles: every reachable combination of its choices, items and check outcomes, not a witness walk.
+    const barrier = story.chapters['chapter-08'] ? ['chapter-05', 'chapter-06', 'chapter-07', 'chapter-08'] : story.chapters['chapter-07'] ? ['chapter-05', 'chapter-06', 'chapter-07'] : witness ? ['chapter-05', 'chapter-06'] : ['chapter-05'];
     const v = Rules.validateStory(story, charset, { routeMarks: true, liveKeys: true, chapterSplit: true,
-      liveBarrier: barrier, barrierEntries: ch05Entries(story).concat(ch06Entries(story), ch07Entries(story)),
+      liveBarrier: barrier, barrierEntries: ch05Entries(story).concat(ch06Entries(story), ch07Entries(story), ch08Entries(story)),
       witnessChapters: witness ? witness.chapters : undefined, witnessPlaythroughs: witness ? witness.playthroughs : undefined,
       witnessLocalItems: story.chapters['chapter-07'] ? ['chapter-07'] : undefined, barrierReArrive: story.chapters['chapter-07'] ? ['chapter-07'] : undefined,
       witnessRoutes: ch07Routes(story),

@@ -45775,10 +45775,10 @@
       ],
       "choices": [
         {
-          "id": "begin_again",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "continue_to_chapter_08_ch7_final_exit",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "chapter": "chapter-08"
         }
       ],
       "end": true
