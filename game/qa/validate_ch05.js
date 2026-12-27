@@ -96,15 +96,15 @@ function png(buf) { return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), d
 {
   const g = 'registry', CFG = J('tools/story-sync/config.json'), SET = J('story/runtime-settings.json');
   // Chapter 6 is consumed since docs/114 (validate_ch06.js).
-  const all = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05', 'chapter-06', 'chapter-07'];
-  check(g, 'scope: Prologue + Chapters 1-7 in the allowlist, the lock and the build (Chapter 6 since docs/114, Chapter 7 since docs/116); nothing unconsumed', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
+  const all = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05', 'chapter-06', 'chapter-07', 'chapter-08'];
+  check(g, 'scope: Prologue + Chapters 1-8 in the allowlist, the lock and the build (Chapter 6 since docs/114, Chapter 7 since docs/116, Chapter 8 since docs/117); nothing unconsumed', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
   check(g, 'Chapter 5 uses Nate-approved final title, without a provisional note', (build.chapters.find((c) => c.id === 'chapter-05') || {}).title === 'Chapter 5 — For Your Protection' && CH5.title === 'For Your Protection');
   // The Chapter 6 inventory enhancement's pending binding (docs/115: exactly its eight item images, none of Chapter 5's) is
   // reconciled too (docs/115 section 9).
   const INV = J('art/catering.inventory.provenance.json');
-  check(g, 'no Chapter 5 image is bound pending integration (Chapter 5 reconciled; Chapter 6 too since docs/114 section 14, and its inventory enhancement\'s eight items:ch6_* images since docs/115 section 9: no pending binding remains)',
+  check(g, 'no Chapter 5 image is bound pending integration (Chapter 5 reconciled; Chapter 6 too since docs/114 section 14, and its inventory enhancement\'s eight items:ch6_* images since docs/115 section 9; only Chapter 8\'s file is pending, docs/117)',
     // Chapter 7 (docs/116) is reconciled too (docs/116 section 14); its file names none of these images.
-    !('pendingArtBindings' in SET) && J('art/transportation.provenance.json').images.every((i) => !PROV.images.some((x) => x.path === i.path) && !INV.images.some((x) => x.path === i.path))
+    same(SET.pendingArtBindings || [], ['art/neighborhood.provenance.json']) && J('art/neighborhood.provenance.json').images.every((i) => !PROV.images.some((x) => x.path === i.path) && !INV.images.some((x) => x.path === i.path)) && J('art/transportation.provenance.json').images.every((i) => !PROV.images.some((x) => x.path === i.path) && !INV.images.some((x) => x.path === i.path))
     && INV.images.length === 8 && INV.images.every((i) => /^items:ch6_[a-z_]+#(slot|inspect)$/.test(i.key) && !PROV.images.some((x) => x.path === i.path))
     && J('art/catering.provenance.json').images.every((i) => !PROV.images.some((x) => x.path === i.path)));
   check(g, 'the five Chapter 5 items are consumed (none left unconsumed)', CH5_ITEMS.every((i) => story.items[i]) && CH5_ITEMS.every((i) => !LOCK.notConsumed.items.includes(i)));
@@ -218,11 +218,12 @@ const restore = (id) => { const m = Rules.migrate(story, START[id].save); if (!m
     && !JSON.parse(fs.readFileSync(path.join(ROOT, 'art/ui/sprites/fonts/locked_pixel_font_atlas.json'))).mapping['>']);
   const uses = [];
   Object.entries(story.chapters).forEach(([ch, c]) => Object.entries(c.nodes).forEach(([id, n]) => { if (/[>/]/.test(JSON.stringify({ t: n.text, c: n.choices.map((x) => [x.text, x.say, x.result]) }))) uses.push(ch + ':' + id); }));
-  // Chapter 7 (docs/116) uses the same signage separator, ' / ' between sign words, under the same ruling; no '>' there.
-  const ch7 = uses.filter((u) => u.startsWith('chapter-07:'));
-  const ch7Text = (id) => { const n = story.chapters['chapter-07'].nodes[id]; return JSON.stringify({ t: n.text, c: n.choices.map((x) => [x.text, x.say, x.result]) }); };
-  check(g, "the only text using '>' or '/' is the four Chapter 5 signage nodes and Chapter 7's sign separators (the fallback's whole scope)", same(uses.filter((u) => !u.startsWith('chapter-07:')).sort(), ['chapter-05:ch5_rest_lens', 'chapter-05:ch5_rest_rear_hatch', 'chapter-05:fence_building_service_room', 'chapter-05:fence_drainage'])
-    && ch7.length > 0 && ch7.every((u) => { const t = ch7Text(u.split(':')[1]); return !/>/.test(t) && !/[^ ]\/|\/[^ ]/.test(t); }), uses);
+  // Chapter 7 (docs/116) uses the same signage separator, ' / ' between sign words, under the same ruling; no '>' there. So does the bridge
+  // control's selector in Chapter 8 (docs/117), one node.
+  const later = uses.filter((u) => /^chapter-0[78]:/.test(u)), ch7 = later.filter((u) => u.startsWith('chapter-07:')), ch8 = later.filter((u) => u.startsWith('chapter-08:'));
+  const laterText = (u) => { const [ch, id] = u.split(':'), n = story.chapters[ch].nodes[id]; return JSON.stringify({ t: n.text, c: n.choices.map((x) => [x.text, x.say, x.result]) }); };
+  check(g, "the only text using '>' or '/' is the four Chapter 5 signage nodes, Chapter 7's sign separators and Chapter 8's bridge control (the fallback's whole scope)", same(uses.filter((u) => !later.includes(u)).sort(), ['chapter-05:ch5_rest_lens', 'chapter-05:ch5_rest_rear_hatch', 'chapter-05:fence_building_service_room', 'chapter-05:fence_drainage'])
+    && ch7.length > 0 && same(ch8, ['chapter-08:ch8_bridge_control']) && later.every((u) => { const t = laterText(u); return !/>/.test(t) && !/[^ ]\/|\/[^ ]/.test(t); }), uses);
 }
 
 // 7. Deaths, RETRY, CHECKPOINT ------------------------------------------------------------------------------------
@@ -253,10 +254,10 @@ const restore = (id) => { const m = Rules.migrate(story, START[id].save); if (!m
 {
   const g = 'walk', imp = fs.readFileSync(path.join(ROOT, 'tools/story-import/import.js'), 'utf8');
   // docs/114: Chapter 6 adds a second barrier and its own entries; Chapter 5's barrier and profiles are unchanged.
-  check(g, "the importer walks with the Chapter 5 barrier and the acceptance-profile entries (plus Chapter 6's, docs/114, and Chapter 7's, docs/116)", /const barrier = story\.chapters\['chapter-07'\] \? \['chapter-05', 'chapter-06', 'chapter-07'\] : witness \? \['chapter-05', 'chapter-06'\] : \['chapter-05'\];/.test(imp) && /liveBarrier: barrier, barrierEntries: ch05Entries\(story\)\.concat\(ch06Entries\(story\), ch07Entries\(story\)\)/.test(imp));
+  check(g, "the importer walks with the Chapter 5 barrier and the acceptance-profile entries (plus Chapter 6's, docs/114, Chapter 7's, docs/116, and Chapter 8's, docs/117)", /const barrier = story\.chapters\['chapter-08'\] \? \['chapter-05', 'chapter-06', 'chapter-07', 'chapter-08'\] : story\.chapters\['chapter-07'\] \? \['chapter-05', 'chapter-06', 'chapter-07'\] : witness \? \['chapter-05', 'chapter-06'\] : \['chapter-05'\];/.test(imp) && /liveBarrier: barrier, barrierEntries: ch05Entries\(story\)\.concat\(ch06Entries\(story\), ch07Entries\(story\), ch08Entries\(story\)\)/.test(imp));
   const prof = J('tools/story-import/ch05-acceptance-profiles.json').profiles;
   check(g, 'each acceptance profile names a Chapter 4 exit route, so it lays over a genuine entry of that exit', prof.every((p) => Object.values(EXITS).includes(p.flags.ch4_exit_route)));
-  check(g, 'the build was validated by that walk (its stats are in the build; 8 chapters and 56 endings since Chapter 7, docs/116)', build.stats && build.stats.chapters === 8 && build.stats.reachableStates > 100000 && build.stats.endingsReached === 56, build.stats);
+  check(g, 'the build was validated by that walk (its stats are in the build; 9 chapters and 61 endings since Chapter 8, docs/117)', build.stats && build.stats.chapters === 9 && build.stats.reachableStates > 100000 && build.stats.endingsReached === 61, build.stats);
 }
 
 // 9. Saves from game main -----------------------------------------------------------------------------------------

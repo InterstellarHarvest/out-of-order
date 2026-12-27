@@ -147,7 +147,7 @@
   "generated": {
     "game/content/death-presentations.generated.js": {
       "from": "story/death-presentations.export.json",
-      "sha256": "f08db939b06469a35c802aa608f6354ac8ae2a0dddbd02e139453b151598f398"
+      "sha256": "9669805e9f0b5dcc4e878f48d838dcbd3a7a28ac29d43b815d3a8eeb3a23e45f"
     }
   }
 }

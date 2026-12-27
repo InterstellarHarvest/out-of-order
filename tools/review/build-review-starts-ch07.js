@@ -434,8 +434,10 @@ if (require.main === module) {
   const RS = require('./review-starts.js');
   const R = RS.load();
   if (R.version !== story.version) throw new Error('review-starts.generated.js is for content ' + R.version + ', not ' + story.version + ': run build-review-starts.js (the earlier starts are stale)');
-  const prior = R.starts.filter((s) => !/^ch7-|^ch6-end-/.test(s.id));
+  const prior = R.starts.filter((s) => !/^ch7-|^ch6-end-|^ch8-/.test(s.id));
   const ch7 = module.exports({ story, Rules, prior });
-  RS.write({ story: story.id, version: story.version, starts: prior.concat(ch7) });
-  console.log('review starts: ' + prior.length + ' earlier kept, ' + ch7.length + ' Chapter 7');
+  // Chapter 8's starts continue the Chapter 7 ones: rebuilt with them (docs/117).
+  const ch8 = require('./build-review-starts-ch08.js')({ story, Rules, prior: prior.concat(ch7) });
+  RS.write({ story: story.id, version: story.version, starts: prior.concat(ch7, ch8) });
+  console.log('review starts: ' + prior.length + ' earlier kept, ' + ch7.length + ' Chapter 7, ' + ch8.length + ' Chapter 8');
 }

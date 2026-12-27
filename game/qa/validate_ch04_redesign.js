@@ -56,7 +56,7 @@ const CONT_RECEIPT_FILE = 'docs/108_ch04_continuity_owner_approval_receipt_20261
 const CONT_RECEIPT_BLOB = '69eb3837bf95426c0ee29e0bd583bd5c61316c5a'; // OWNER_APPROVAL_RECEIPT.json at CONT_STORYBOARD (and unchanged since)
 // Reconciliation (storyboard PR #86): game main d108834 (the PR #33 merge) published by sync.js publish; the merge is the pin.
 const STORYBOARD = '8beb057000abe11f890fa5843c1e08ed1259dbf8'; // storyboard main, the PR #86 merge (the Chapter 4 reconciliation)
-const CH5_STORYBOARD = 'b9d4a8e65bf99a760166d7c3a1d592c4b3588c5f'; // the pinned projection: storyboard main b9d4a8e, the merge of PR #98 (the Chapter 7 art reconciliation, docs/116 section 14) onto 424c22a; before it: storyboard main 424c22a, the merge of PR #97 (the Chapter 7 activation and art registration, game docs/116; story/ as fb7c632) onto dea106f; before it: storyboard integration/ch07-gameplay-20261219 fb7c632 (draft); before it: storyboard main e295e85, storyboard main e295e85, the merge of PR #95 (the Chapter 6 inventory art reconciliation, docs/115 section 9) onto 8c1546b, the merge of PR #94 (the Chapter 6 inventory enhancement with its owner-approved art, option B flag-only gates; docs/115; storyboard docs/157) onto main a89eb9b; before it: storyboard main a89eb9b, the merge of PR #93 (the Chapter 6 art reconciliation, docs/114 section 14) onto af6aeb9, the merge of PR #92 (the Chapter 6 activation, docs/114; storyboard docs/156) onto main 5e99640 (which contains 6ed9d51, the Chapter 5 final title, and 290721f, the #88 reconciliation); moves at re-pin
+const CH5_STORYBOARD = '6803174dcb52c2805591edd4cf8a0a5438f1f684'; // the pinned projection: storyboard integration/ch08-gameplay-20261227 6803174 (the Chapter 8 activation and art registration, game docs/117; draft, not merged); before it: storyboard main b9d4a8e, the merge of PR #98 (the Chapter 7 art reconciliation, docs/116 section 14) onto 424c22a; before it: storyboard main 424c22a, the merge of PR #97 (the Chapter 7 activation and art registration, game docs/116; story/ as fb7c632) onto dea106f; before it: storyboard integration/ch07-gameplay-20261219 fb7c632 (draft); before it: storyboard main e295e85, storyboard main e295e85, the merge of PR #95 (the Chapter 6 inventory art reconciliation, docs/115 section 9) onto 8c1546b, the merge of PR #94 (the Chapter 6 inventory enhancement with its owner-approved art, option B flag-only gates; docs/115; storyboard docs/157) onto main a89eb9b; before it: storyboard main a89eb9b, the merge of PR #93 (the Chapter 6 art reconciliation, docs/114 section 14) onto af6aeb9, the merge of PR #92 (the Chapter 6 activation, docs/114; storyboard docs/156) onto main 5e99640 (which contains 6ed9d51, the Chapter 5 final title, and 290721f, the #88 reconciliation); moves at re-pin
 // The classification the published game report fixes: shown by node selection = integrated (24 redesign states + 4 quiet
 // aliases); never node-selected = approved (6 unbound bases + 6 continuity frames, the latter shown only as game-owned references).
 const INTEGRATED = 28, APPROVED = 12;
@@ -418,6 +418,10 @@ const S = (function (st) {
   Object.keys(m.items).forEach((id) => { if (/^ch7_/.test(id) || m.items[id].unobtainable === true) delete m.items[id]; });
   drop(m.cast, /^ch7_/); drop(m.initialState.flags, /^ch7_/);
   drop(m.assets.scenes, /^transportation\//); drop(m.assets.portraits, /^ch7_/); drop(m.assets.sceneStates, /^transportation\//); drop(m.assets.focus, /^transportation\//);
+  // Chapter 8 (docs/117) the same way (validate_ch08 territory); it has no portrait, voice or scene state.
+  delete m.chapters['chapter-08'];
+  Object.keys(m.items).forEach((id) => { if (/^ch8_/.test(id)) delete m.items[id]; });
+  drop(m.initialState.flags, /^ch8_/); drop(m.assets.scenes, /^neighborhood\//); drop(m.assets.focus, /^neighborhood\//);
   return m;
 })(story);
 // The one approved narrative change (owner continuity approval): the florist wording. Revert exactly that phrase and the
@@ -438,16 +442,16 @@ check('unchanged', 'every other chapter\'s scene states are exactly game main f8
 // exactly game main's (ids, nodes, beats, after-rules: no timing advanced or moved).
 const backRef = Object.fromEntries(CR.conditional.map((e) => ['continuity_' + e.id, e.id]));
 // Chapter 6's own game-owned states (docs/114) are set aside like Chapter 5's; validate_ch06.js proves them.
-const keptAS = {}; Object.keys(artStateList).filter((k) => !/^scene:grand_bellevue\/(restroom|staff_lavatory|public_corridor)$/.test(k) && !/:catering\//.test(k) && !/:transportation\//.test(k)).forEach((k) => {
+const keptAS = {}; Object.keys(artStateList).filter((k) => !/^scene:grand_bellevue\/(restroom|staff_lavatory|public_corridor)$/.test(k) && !/:catering\//.test(k) && !/:(transportation|neighborhood)\//.test(k)).forEach((k) => {
   keptAS[k] = artStateList[k].map((st) => (backRef[st.ref] ? { ...st, ref: backRef[st.ref], path: OLD_PRESERVED[backRef[st.ref]] } : st));
 });
 check('unchanged', 'game-owned dispatch outside the restroom / staff lavatory / corridor scenes (lobby, Lot 61, boiler, portrait backgrounds, Focus A) is exactly game main f8bb064\'s, but for the continuity frames it shows', hashOf(keptAS) === MAIN_KEPT_ART_STATES);
 check('unchanged', 'the public corridor has no game-owned state left (the canonical flooded frame replaces the reference for the same node)', !artStateList['scene:grand_bellevue/public_corridor']);
 const CFG = J('tools/story-sync/config.json');
 // Chapter 5 is consumed since docs/109 (Nate's authorization, 2026-12-04); nothing beyond it.
-check('unchanged', 'playable scope is Prologue + Chapters 1-7 (Chapter 6 since docs/114, Chapter 7 since docs/116): the sync allowlist, the lock and the build; nothing beyond Chapter 7',
-  same(CFG.chapters, ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05', 'chapter-06', 'chapter-07']) && same(LOCK.chapters, CFG.chapters) && same(build.chapters.map((c) => c.id), CFG.chapters)
-  && same(LOCK.notConsumed.chapters, []) && !!story.chapters['chapter-07'] && !Object.keys(story.chapters).some((c) => /chapter-0[89]/.test(c)));
+check('unchanged', 'playable scope is Prologue + Chapters 1-8 (Chapter 6 since docs/114, Chapter 7 since docs/116, Chapter 8 since docs/117): the sync allowlist, the lock and the build; nothing beyond Chapter 8',
+  same(CFG.chapters, ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05', 'chapter-06', 'chapter-07', 'chapter-08']) && same(LOCK.chapters, CFG.chapters) && same(build.chapters.map((c) => c.id), CFG.chapters)
+  && same(LOCK.notConsumed.chapters, []) && !!story.chapters['chapter-08'] && !Object.keys(story.chapters).some((c) => /chapter-09/.test(c)));
 const DEATHS = require('../content/death-presentations.generated.js');
 check('unchanged', 'the death popups are the four Chapter 4 fatal vignettes (and earlier chapters\') and the twelve of Chapter 5', DEATHS.entries.filter((e) => /^chapter-04:/.test(e.id)).length === 4 && DEATHS.entries.filter((e) => /^chapter-05:/.test(e.id)).length === 12);
 

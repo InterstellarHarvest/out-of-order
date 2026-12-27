@@ -882,7 +882,16 @@
         "readyForGameplay": true,
         "artId": "neighborhood/ch8_surface_restored",
         "artStatus": "approved",
-        "art": null
+        "art": {
+          "path": "art/deaths/ch8_surface_restored.png",
+          "sha256": "758725c5bc7219e5266137b2b24c6c8bd3f34da2bf117e360456ee39f6b16e02",
+          "size": [
+            314,
+            206
+          ],
+          "scale": 2,
+          "binding": "pending-integration"
+        }
       },
       {
         "id": "chapter-08:ch8_f02",
@@ -897,7 +906,16 @@
         "readyForGameplay": true,
         "artId": "neighborhood/ch8_deposit_received",
         "artStatus": "approved",
-        "art": null
+        "art": {
+          "path": "art/deaths/ch8_deposit_received.png",
+          "sha256": "7d49b124e8449a874f08397242c319158b6803ea83fc64c99461904bb63da252",
+          "size": [
+            314,
+            206
+          ],
+          "scale": 2,
+          "binding": "pending-integration"
+        }
       },
       {
         "id": "chapter-08:ch8_f03",
@@ -912,7 +930,16 @@
         "readyForGameplay": true,
         "artId": "neighborhood/ch8_no_interruption",
         "artStatus": "approved",
-        "art": null
+        "art": {
+          "path": "art/deaths/ch8_no_interruption.png",
+          "sha256": "9124063f49d2b9d3d8cf8a0081d4c3b9249000cb54802e82f5ec77037ba63bc4",
+          "size": [
+            314,
+            206
+          ],
+          "scale": 2,
+          "binding": "pending-integration"
+        }
       },
       {
         "id": "chapter-08:ch8_f04",
@@ -927,7 +954,16 @@
         "readyForGameplay": true,
         "artId": "neighborhood/ch8_breaking_news",
         "artStatus": "approved",
-        "art": null
+        "art": {
+          "path": "art/deaths/ch8_breaking_news.png",
+          "sha256": "03dafe868e18e8969953ab034388b2fc1bd93d9277ff6d79d2d47c2d6e87034f",
+          "size": [
+            314,
+            206
+          ],
+          "scale": 2,
+          "binding": "pending-integration"
+        }
       }
     ]
   };
