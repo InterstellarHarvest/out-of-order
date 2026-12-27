@@ -173,10 +173,11 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   // docs/115: the Chapter 6 inventory pending binding (art/catering.inventory.provenance.json) was a source (15) until the
   // reconciliation (docs/115 section 9); no pending binding remains: 14.
   // docs/116: + chapter-07 and the Chapter 7 conditional-art dispatch = 16. Its pending binding (art/transportation.provenance.json)
-  // was a source (17) until the reconciliation (docs/116 section 14); no pending binding remains.
-  check(g, 'the build records content hash, version, schema and every source file hash (conditional art is a build source; no pending binding)', b.ok && /^[0-9a-f]{64}$/.test(b.meta.contentHash) && b.meta.version > 0
-    && b.meta.storySchema === 'cyoa-story-v2' && b.meta.sources.length === 16
-    && JSON.stringify(b.meta.sources.filter((s) => /^art\//.test(s.path)).map((s) => s.path).sort()) === JSON.stringify(['art/catering.conditional-art.json', 'art/grand_bellevue.conditional-art.json', 'art/transportation.conditional-art.json'])
+  // was a source (17) until the reconciliation (docs/116 section 14).
+  // docs/117: + chapter-08, its conditional-art dispatch and, until its reconciliation, its pending binding = 19.
+  check(g, 'the build records content hash, version, schema and every source file hash (conditional art is a build source; so is Chapter 8\'s pending binding, docs/117)', b.ok && /^[0-9a-f]{64}$/.test(b.meta.contentHash) && b.meta.version > 0
+    && b.meta.storySchema === 'cyoa-story-v2' && b.meta.sources.length === 19
+    && JSON.stringify(b.meta.sources.filter((s) => /^art\//.test(s.path)).map((s) => s.path).sort()) === JSON.stringify(['art/catering.conditional-art.json', 'art/grand_bellevue.conditional-art.json', 'art/neighborhood.conditional-art.json', 'art/neighborhood.provenance.json', 'art/transportation.conditional-art.json'])
     && b.meta.sources.every((s) => /^[0-9a-f]{64}$/.test(s.sha256) && /^[0-9a-f]{40}$/.test(s.gitBlob)));
   check(g, 'storyboard box positions (storyboard-layout.json) are never read', b.ok && !b.meta.sources.some((s) => /layout/.test(s.path)));
   // docs/92 adds the 28 bound Chapter 1 House images (the 29th, the default chair, is unbound).
@@ -346,11 +347,11 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   // docs/109: Chapter 5 is consumed as a draft too: it blocks the same way (draft status; its pending binding is gone since section 10).
   // docs/114: Chapter 6 is consumed as a draft too: it blocks by draft status (its pending binding is gone since section 14).
   // docs/116: Chapter 7 is consumed as a draft too: it blocks by draft status (its pending binding is gone since section 14).
-  // docs/117: Chapter 8 is consumed as a draft too, its artwork bound pending integration: it blocks by draft status.
-  check(g, 'with the first four chapters marked approved, no required artwork is missing; only Chapters 4, 5, 6, 7 and 8 (draft) block',
+  // docs/117: Chapter 8 is consumed as a draft too, its artwork bound pending integration: it blocks by both.
+  check(g, 'with the first four chapters marked approved, no required artwork is missing; only Chapters 4, 5, 6, 7 and 8 (draft) and Chapter 8\'s pending binding block',
     !has(noArt.report.errors, /missing required artwork/) && !has(noArt.report.errors, /chapter-0[0-3] is marked "draft"|prologue-00 is marked "draft"/)
     && has(noArt.report.errors, /chapter-04 is marked "draft"/) && has(noArt.report.errors, /chapter-05 is marked "draft"/) && has(noArt.report.errors, /chapter-06 is marked "draft"/) && has(noArt.report.errors, /chapter-07 is marked "draft"/) && has(noArt.report.errors, /chapter-08 is marked "draft"/)
-    && noArt.report.errors.every((e) => /chapter-0[45678] is marked "draft"/.test(e)), noArt.report.errors);
+    && noArt.report.errors.every((e) => /chapter-0[45678] is marked "draft"|bound pending integration \(art\/neighborhood\.provenance\.json\)|^pending art binding art\/neighborhood\.provenance\.json: deathScreens:neighborhood\/[a-z0-9_]+ is bound pending integration/.test(e)), noArt.report.errors);
   t.edit('artwork.draft.json', (j) => { j.scenes['biology_park/formal_entrance'].assetPath = null; });
   const gap = build({ from: t.dir, mode: 'approved' });
   check(g, 'an unproduced Biology Park scene still prevents an approved build (guard control)',

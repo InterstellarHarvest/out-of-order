@@ -175,7 +175,7 @@ const INV_PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/catering.invent
 // Chapter 7 (docs/116) is reconciled too (docs/116 section 14). Chapter 8 (docs/117) is bound pending integration until its own
 // reconciliation: its file is the only pending binding.
 check('registry', 'story/runtime-settings.json lists only Chapter 8\'s pending binding (docs/117); the Pavilion, Staff Pass, Chapter 4, Chapter 6, Chapter 6 inventory (its eight items:ch6_* images, docs/115) and Chapter 7 (docs/116) provenance files record the reconciliation',
-  same(SETTINGS.pendingArtBindings || [], ['art/neighborhood.provenance.json']) && INV_PROV.images.length === 8 && INV_PROV.images.every((i) => /^items:ch6_[a-z_]+#(slot|inspect)$/.test(i.key))
+  JSON.stringify(SETTINGS.pendingArtBindings || []) === JSON.stringify(['art/neighborhood.provenance.json']) && INV_PROV.images.length === 8 && INV_PROV.images.every((i) => /^items:ch6_[a-z_]+#(slot|inspect)$/.test(i.key))
   && [PROV, PASS_PROV, CH4_PROV, JSON.parse(fs.readFileSync(path.join(ROOT, 'art/catering.provenance.json'), 'utf8')), INV_PROV, JSON.parse(fs.readFileSync(path.join(ROOT, 'art/transportation.provenance.json'), 'utf8'))].every((p) => /^RECONCILED/.test(p.binding || '')), SETTINGS.pendingArtBindings);
 const firstSha = (rec) => { const m = /SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(rec.notes || '')); return m && m[1]; };
 const builtArt = new Map(build.art.map((a) => [a.path, a]));
