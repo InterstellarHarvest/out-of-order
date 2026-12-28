@@ -251,3 +251,33 @@ The owner has accepted items 1 to 3. None of these blocks the merge.
 3. **B04a with the token already spent** cannot be reached in play; it is proved on a constructed state only.
 4. **Some long signs in close-ups cross a page turn.** The close-up panel shows six lines at a time, as before. The most visible case is the repair window, where a wrapped sign line leaves "MATERIAL" at the top of the second page. Avoiding it would need a wording or engine change.
 5. **Older open items, unrelated to Chapter 8:** issue #42 (a Firefox timing race in the M2 fixture) and the layout lab's 8 known failures. Both exist on main.
+
+## 13. Merge and artwork reconciliation (2026-12-27)
+
+**Authorization:** on 2026-12-27 the owner approved merging storyboard PR #100 and game PR #55, including publication of the storyboard and deployment of Chapter 8 to the public game. The owner then approved the reconciliation (storyboard PR #101, this game PR #56) the same day. **Not authorized:** Chapter 9 production.
+
+- **Storyboard:** PR #100 merged as `main` `4e59bec00ab594b3275c7eeb5f0c156dd3a38a82` and published.
+- **Game:** PR #55 was re-pinned to `4e59bec` (revision stamps only) and merged as `main` `d109b73e4e6179db25985f2e2aa453bb18a13b1b`, with the same tree as its tested head `a756cbe` (CI run 52206153033, all 13 jobs).
+- **Deployment:** main's QA run 52212438885 passed, and Pages run 52215817184 deployed `d109b73`. All published files match that commit byte for byte.
+- **Storyboard reconciliation:** PR #101 merged as `main` `487209e2e2225934f88716878096caac67b61142` (parents `4e59bec` + `d0d3998`) and published by Pages run 52218403202; the live story files match it byte for byte.
+
+**This branch**, `agent/ch08-art-reconciliation-20261227` (from `d109b73`), follows the Chapter 7 precedent (docs/116 section 14):
+
+- **Pin:** `sync.js pull --rev 487209e2e2225934f88716878096caac67b61142`, the merge of storyboard PR [#101](https://github.com/InterstellarHarvest/CYOA-storyboard/pull/101). The branch was first tested on `8c953a4`, that PR's last `story/` commit; the re-pin moved only revision stamps. There the 38 records are `integrated` at their production paths, published from game main `d109b73`.
+- **Binding:** `story/runtime-settings.json` no longer has `pendingArtBindings`. `art/neighborhood.provenance.json` is marked RECONCILED and keeps its earlier text.
+- **Build:** content `4f7d5842133c` is unchanged and the built story object is identical to main's, so saves are unaffected. The 34 story images are built from their canonical paths with no binding. The four death screens leave `build.art` and reach the popup through the death runtime, as in earlier chapters. Build sources go from 19 to 18.
+- **Images:** no PNG changed. B04a stays a conditional reference.
+- **QA expectations** now assert the reconciled form in `validate_ch03`, `ch05`, `ch06`, `ch07`, `ch08`, `validate_story_import`, `qa-sync` and `validate_ch04_redesign`. No check was removed.
+
+| Check on this branch, rerun on the merged pin except where noted | Result |
+|---|---|
+| Content job (25 steps, all but the import suite, run in parallel) | all pass |
+| `validate_ch08`, `validate_ch07`, `validate_ch06`, `validate_ch05`, `validate_ch03` | 291/291, 767/767, 389/389, 270/270, 453/453 |
+| `qa-sync` | 33/33 |
+| Story import suite | 110/110 on `8c953a4` (12 sections, run in parallel); CI reruns it on the merged pin |
+| `run_ch08_qa` | Chromium 610/610, Firefox 610/610 |
+| `run_death_controls_qa`, `run_presentation_qa`, `run_end_presentation_qa` | 106/106, 28/28, pass on `8c953a4`; CI reruns them |
+
+**Preview banner.** The public game keeps its "DRAFT PLAYABLE PREVIEW - NOT APPROVED CANON" banner until final release preparation (owner's ruling, 2026-12-27).
+
+**Chapter 8 is complete.** Merging PR #56 redeploys the public game with the same story and images. Next is the Chapter 9 narrative, which starts outside the closed front door.

@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 // Chapter 8 - There Goes the Neighborhood gameplay integration (docs/117). Node only. Follows validate_ch07.js.
 //
-//   intake      the 38 approved Chapter 8 records installed byte for byte (art/neighborhood.provenance.json, the pending binding):
-//               SHA-256, git blob, size, native dimensions, colour type (item slots binary alpha); each canonical record approved,
-//               assetPath null, its notes naming the bytes first; exactly the owner-approved selection (39 files with B04a), no
+//   intake      the 38 approved Chapter 8 records installed byte for byte (art/neighborhood.provenance.json, reconciled in docs/117 section 13):
+//               SHA-256, git blob, size, native dimensions, colour type (item slots binary alpha); each canonical record integrated
+//               with assetPath = its path, its notes naming the bytes first; exactly the owner-approved selection (39 files with B04a), no
 //               superseded candidate (the service footway is v02) and no review enlargement
 //   conditional B04a, the emptied bottle return: bytes, the storyboard proposal's one state, and the engine's selection of it
 //               while ch8_service_token_taken is set, also once the token is spent
-//   registry    scope (Prologue + Chapters 1-8), the pinned projection, the one pending binding, the arrival profiles
-//   build       every record built at its suggested path and approved bytes, bound pending integration; the four deaths reach the
-//               death runtime; Chapter 7's residential street is used directly, never copied
+//   registry    scope (Prologue + Chapters 1-8), the pinned projection, no pending binding (reconciled), the arrival profiles
+//   build       every story image built from its canonical path at the approved bytes, integrated, unbound; the four deaths reach the
+//               death runtime with integrated art (out of build.art, as for the earlier chapters); Chapter 7's residential street is used directly, never copied
 //   narrative   60 nodes, 140 cards, 19 SHOW / USE, 10 checks, 4 fatal endings, the front door with BEGIN AGAIN; the approved popup
 //               copy, exactly; no Chapter 9, no home interior; the neighbor is never given a face or a cast entry
 //   earlier     Prologue - Chapter 7 equal game main's build; only ch7_final_exit changed (its CONTINUE into Chapter 8)
@@ -47,7 +47,10 @@ const J = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 // Pins. Never edit to make a test pass.
-const LOCK_PIN = '4e59bec00ab594b3275c7eeb5f0c156dd3a38a82'; // storyboard main, the merge of PR #100 (story/ as 20586a4 of its branch; docs/117)
+// Reconciled (docs/117 section 13): the storyboard gave each record its production assetPath and was published from game main d109b73 as
+// integrating the 38 records; the pending binding is gone. Before it: storyboard main
+// 4e59bec, the merge of PR #100 (story/ as 20586a4 of its branch).
+const LOCK_PIN = '487209e2e2225934f88716878096caac67b61142'; // storyboard main: the merge of PR #101, the Chapter 8 art reconciliation (story/ as 8c953a4 of its branch)
 const REGISTERED = '19aa3af918f32140cb9b6584225e7bb63ea7f458'; // the storyboard revision the PNGs were copied from
 const SHA_SET = '6ae42dd73b55d718b44e55dd385d9d63fa88a076a3ba156c40624f9c0b8aa3ce'; // sha256 of the 39 sorted native SHA-256s of CH8_APPROVED_ART_BINDINGS.json (approval 58ccbbf1)
 const WORDS_SHA = '64e0018be4700b1ac9a95d7aea7948e2c116e8a49bb18fa866168b663cd64a34'; // sha256 of story/chapters/chapter-08.draft.json before the sign paragraphs (game 65e8b1b): the owner-approved text
@@ -106,7 +109,7 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
 // 1. Intake ---------------------------------------------------------------------------------------------------------
 {
   const g = 'intake', imgs = PROV.images;
-  check(g, 'the provenance file records the 38 Chapter 8 files as their pending binding', PROV.schema === 'cyoa-art-provenance-v1' && imgs.length === 38 && /^PENDING INTEGRATION \(docs\/104 section 3; game docs\/117\)/.test(PROV.binding));
+  check(g, 'the provenance file records the 38 Chapter 8 files, reconciled (it began as their pending binding)', PROV.schema === 'cyoa-art-provenance-v1' && imgs.length === 38 && /^RECONCILED \(game docs\/117 section 13, 2026-12-27\)/.test(PROV.binding) && /Earlier, PENDING INTEGRATION \(docs\/104 section 3; game docs\/117\)/.test(PROV.binding));
   const byKind = {}; imgs.forEach((i) => { byKind[i.kind] = (byKind[i.kind] || 0) + 1; });
   check(g, 'by kind: 17 scenes, 11 Focus A, 3 item slots, 3 item inspections, 4 fatality aftermaths', same(Object.keys(KINDS).sort().map((k) => [k, byKind[k]]), Object.keys(KINDS).sort().map((k) => [k, KINDS[k]])), byKind);
   const shas = [...new Set(imgs.map((i) => i.sha256).concat(COND.references.map((r) => r.sha256)))].sort();
@@ -118,10 +121,10 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
   for (const i of imgs) {
     const f = path.join(ROOT, i.path), ok = fs.existsSync(f), buf = ok ? fs.readFileSync(f) : Buffer.alloc(0), p = ok ? png(buf) : {}, rec = record(i.key);
     const alpha = ok && ALPHA.includes(i.kind) ? alphaValues(buf) : null;
-    check(g, i.key + ': installed byte for byte at its suggested path, native ' + SIZE[i.kind].join('x') + (ALPHA.includes(i.kind) ? ' RGBA, binary alpha, no hidden colour' : ' opaque') + '; the record approved, assetPath null, its notes naming these bytes first',
+    check(g, i.key + ': installed byte for byte at its suggested path, native ' + SIZE[i.kind].join('x') + (ALPHA.includes(i.kind) ? ' RGBA, binary alpha, no hidden colour' : ' opaque') + '; the record integrated at this path, its notes naming these bytes first',
       ok && sha256(buf) === i.sha256 && gitBlob(buf) === i.gitBlob && buf.length === i.bytes && p.w === SIZE[i.kind][0] && p.h === SIZE[i.kind][1] && p.depth === 8 && p.w === i.width && p.h === i.height
       && (ALPHA.includes(i.kind) ? (p.type === 6 && alpha && same(alpha.vals, [0, 255]) && alpha.hidden === 0) : (p.type === 2 || (p.type === 3 && !p.trns)))
-      && rec && rec.status === 'approved' && rec.assetPath === null && rec.suggestedFilename === i.path && notedSha(rec) === i.sha256, { path: i.path, png: p, rec: rec && [rec.status, rec.assetPath, rec.suggestedFilename], alpha });
+      && rec && rec.status === 'integrated' && rec.assetPath === i.path && rec.suggestedFilename === i.path && notedSha(rec) === i.sha256, { path: i.path, png: p, rec: rec && [rec.status, rec.assetPath, rec.suggestedFilename], alpha });
   }
   const onDisk = [];
   const walkDir = (d) => fs.existsSync(path.join(ROOT, d)) && fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walkDir(d + '/' + e.name) : onDisk.push(d + '/' + e.name)));
@@ -152,7 +155,7 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
   check(g, 'scope: Prologue + Chapters 1-8 in the allowlist, the lock and the build; nothing unconsumed', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
   check(g, 'the projection is pinned to storyboard ' + LOCK_PIN.slice(0, 7), LOCK.revision === LOCK_PIN, LOCK.revision);
   check(g, 'Chapter 8 keeps its canonical title and opens at ch8_arrival', (build.chapters.find((c) => c.id === CH) || {}).title === 'Chapter 8 — There Goes the Neighborhood' && C8.title === 'There Goes the Neighborhood' && C8.start === 'ch8_arrival');
-  check(g, 'Chapter 8 is the only pending binding; its conditional-art file is listed last', same(SET.pendingArtBindings, [PROV_FILE]) && SET.conditionalArt.length === 4 && SET.conditionalArt[3] === COND_FILE);
+  check(g, 'no pending binding remains (Chapter 8 reconciled, docs/117 section 13); its conditional-art file is listed last', !('pendingArtBindings' in SET) && SET.conditionalArt.length === 4 && SET.conditionalArt[3] === COND_FILE);
   const prof = J('tools/story-import/ch08-arrival-profiles.json'), reads = new Set();
   scanJson(N, (k, v) => { if ((k === 'has' || k === 'lacks') && typeof v === 'string') reads.add(v); if ((k === 'show' || k === 'use') && v && typeof v === 'object' && !Array.isArray(v)) Object.keys(v).forEach((i) => reads.add(i)); });
   const kit = [...reads].filter((i) => !CH8_ITEMS.includes(i)).sort();
@@ -163,16 +166,20 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
 // 4. Build ------------------------------------------------------------------------------------------------------------
 {
   const g = 'build', mine = build.art.filter((a) => /neighborhood\/|\/ch8_/.test(a.path));
-  check(g, 'the build has the 38 records bound pending integration (34 story images, 4 death screens) and B04a as a conditional reference', mine.length === 39 && mine.filter((a) => a.conditional === COND_FILE).length === 1 && mine.filter((a) => a.binding === PROV_FILE && a.status === 'approved').length === 38, mine.length);
-  for (const i of PROV.images) check(g, i.key + ' is built at ' + i.path + ' at the approved bytes', build.art.some((a) => a.path === i.path && a.sha256 === i.sha256 && a.kind === i.kind && a.binding === PROV_FILE));
+  check(g, 'the build has the 34 story images (38 less the four deaths) integrated at their canonical paths, unbound, and B04a as a conditional reference; no binding remains in the build', mine.length === 35 && mine.filter((a) => a.conditional === COND_FILE).length === 1 && mine.filter((a) => !a.conditional && a.binding === undefined && a.status === 'integrated').length === 34 && build.art.every((a) => !a.binding), mine.length);
+  for (const i of PROV.images) {
+    const b = build.art.filter((a) => a.path === i.path);
+    if (i.kind === 'death-screen') check(g, i.key + ' left build.art (the death runtime shows it)', b.length === 0);
+    else check(g, i.key + ' is built from its canonical path (no binding) at the approved bytes, integrated', b.length && b.every((a) => a.sha256 === i.sha256 && a.kind === i.kind && a.binding === undefined && a.status === 'integrated'));
+  }
   const scenes = [...new Set(Object.values(N).map((n) => n.scene || C8.scene))].sort(), focus = [...new Set(Object.values(N).map((n) => n.focus).filter(Boolean))].sort();
   const keys = (g2) => PROV.images.filter((i) => i.key.indexOf(g2 + ':') === 0).map((i) => i.key.slice(g2.length + 1)).sort();
   check(g, 'the nodes use all 17 new scenes and Chapter 7\'s residential street, and all 11 Focus A', same(scenes, keys('scenes').concat([STREET]).sort()) && same(focus, keys('focus')), { scenes, focus });
   check(g, 'the residential street is Chapter 7\'s own file, used at ch8_arrival only', N.ch8_arrival.scene === STREET && story.assets.scenes[STREET] === 'art/scenes/' + STREET + '.png' && Object.keys(N).filter((id) => N[id].scene === STREET).length === 1 && !PROV.images.some((i) => /residential_street/.test(i.path)));
   check(g, 'the front door scene is the approved E03 frame (the Chapter 9 exterior reference), unchanged', /\/E03_/.test((PROV.images.find((i) => i.key === 'scenes:neighborhood/own_front_door') || { source: { path: '' } }).source.path));
-  check(g, 'the death runtime has the four popups, owner-approved, art pending integration at 314x206 x2', D8.length === 4 && D8.every((e) => {
+  check(g, 'the death runtime has the four popups, owner-approved, integrated art at its canonical art/deaths/ path at 314x206 x2', D8.length === 4 && D8.every((e) => {
     const i = PROV.images.find((x) => x.key === 'deathScreens:' + e.artId);
-    return i && e.popupStatus === 'owner-approved' && e.readyForGameplay === true && e.art && e.art.path === i.path && e.art.sha256 === i.sha256 && same(e.art.size, [314, 206]) && e.art.scale === 2 && e.art.binding === 'pending-integration' && e.artStatus === 'approved';
+    return i && e.popupStatus === 'owner-approved' && e.readyForGameplay === true && e.art && e.art.path === i.path && e.art.sha256 === i.sha256 && same(e.art.size, [314, 206]) && e.art.scale === 2 && e.art.binding === undefined && e.artStatus === 'integrated';
   }), D8);
   check(g, 'every image any Chapter 8 node, item or popup names exists', scenes.map((k) => story.assets.scenes[k]).concat(focus.map((k) => story.assets.focus[k]), CH8_ITEMS.flatMap((i) => [story.items[i].slotArt, story.items[i].inspectArt]), D8.map((e) => e.art && e.art.path)).every((p) => p && fs.existsSync(path.join(ROOT, p))));
   check(g, 'the build is the production profile', story.profile === 'production');

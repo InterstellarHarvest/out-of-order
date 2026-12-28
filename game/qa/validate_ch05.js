@@ -102,9 +102,9 @@ function png(buf) { return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), d
   // The Chapter 6 inventory enhancement's pending binding (docs/115: exactly its eight item images, none of Chapter 5's) is
   // reconciled too (docs/115 section 9).
   const INV = J('art/catering.inventory.provenance.json');
-  check(g, 'no Chapter 5 image is bound pending integration (Chapter 5 reconciled; Chapter 6 too since docs/114 section 14, and its inventory enhancement\'s eight items:ch6_* images since docs/115 section 9; only Chapter 8\'s file is pending, docs/117)',
-    // Chapter 7 (docs/116) is reconciled too (docs/116 section 14); its file names none of these images.
-    same(SET.pendingArtBindings || [], ['art/neighborhood.provenance.json']) && J('art/neighborhood.provenance.json').images.every((i) => !PROV.images.some((x) => x.path === i.path) && !INV.images.some((x) => x.path === i.path)) && J('art/transportation.provenance.json').images.every((i) => !PROV.images.some((x) => x.path === i.path) && !INV.images.some((x) => x.path === i.path))
+  check(g, 'no Chapter 5 image is bound pending integration (Chapter 5 reconciled; Chapter 6 too since docs/114 section 14, and its inventory enhancement\'s eight items:ch6_* images since docs/115 section 9: no pending binding remains)',
+    // Chapter 7 (docs/116 section 14) and Chapter 8 (docs/117 section 13) are reconciled too; their files name none of these images.
+    !('pendingArtBindings' in SET) && J('art/neighborhood.provenance.json').images.every((i) => !PROV.images.some((x) => x.path === i.path) && !INV.images.some((x) => x.path === i.path)) && J('art/transportation.provenance.json').images.every((i) => !PROV.images.some((x) => x.path === i.path) && !INV.images.some((x) => x.path === i.path))
     && INV.images.length === 8 && INV.images.every((i) => /^items:ch6_[a-z_]+#(slot|inspect)$/.test(i.key) && !PROV.images.some((x) => x.path === i.path))
     && J('art/catering.provenance.json').images.every((i) => !PROV.images.some((x) => x.path === i.path)));
   check(g, 'the five Chapter 5 items are consumed (none left unconsumed)', CH5_ITEMS.every((i) => story.items[i]) && CH5_ITEMS.every((i) => !LOCK.notConsumed.items.includes(i)));
