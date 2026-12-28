@@ -21,7 +21,7 @@ const SHOTS = path.join(__dirname, 'screenshots');
 const START_SHA = '5d42b524e8499c7ef3da724ba02f439c1cc660ff'; // main when M2 began
 const SHELL_PATH = 'art/ui/shell/layout-final.png';
 const SHELL_SHA256 = '79c891e1875b0a6f6cb2006cc2bffded5dbff1a762fd3d91f5ff0806febb9625';
-const PASS_PATH = 'art/items/bathroom_pass_slot.png';
+const PASS_PATH = 'art/items/Ch0_the_last_good_day/bathroom_pass_slot.png';
 // New owner art added on this branch, pinned by hash.
 const OWNER_ART = {
   // Owner re-export 2026-11-08 carrying the top-frame fix (was 4566079c...; alpha unchanged).
@@ -51,17 +51,17 @@ const MAINTENANCE = CLEANED.map((n) => `art/ui/sprites/choice_cards/${n}.png`).c
 // Approved reception production art (docs/56 approval, docs/57 integration), pinned by hash. These
 // are the ONLY files the art/ allowlist admits beyond OWNER_ART; anything else under art/ fails.
 const PRODUCTION_ART = {
-  'art/scenes/conference_hall/reception/reception_scene.png': 'fb010301d2df0c06d0cedaff6e35e60661e18764c9e5d9ed755ad78b0ac5fd53', // 314x206 RGB
+  'art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png': 'fb010301d2df0c06d0cedaff6e35e60661e18764c9e5d9ed755ad78b0ac5fd53', // 314x206 RGB
   // Revised 2026-11-07 (docs/59): tighter workstation framing; was 2f23075f... (docs/56/57).
-  'art/portraits/receptionist/reception_background.png': '16fe3a96d4304efdbd820981ae8d24039b176d30e28b6c0feee8b2baa08c3c74', // 564x278 RGB
+  'art/scenes/Ch0_the_last_good_day/conference_hall/reception_background.png': '16fe3a96d4304efdbd820981ae8d24039b176d30e28b6c0feee8b2baa08c3c74', // 564x278 RGB
   // Owner edit 2026-11-07 (docs/59 section 7): moved down 22 px to sit on the frame bottom; was 66c4f32a...
-  'art/portraits/receptionist/receptionist_idle.png': '761a45d4aa3037173684b815fde75d8d7a7694d541aff6d55dbd863f7e312e2d', // 564x278 RGBA
+  'art/portraits/Ch0_the_last_good_day/receptionist/receptionist_idle.png': '761a45d4aa3037173684b815fde75d8d7a7694d541aff6d55dbd863f7e312e2d', // 564x278 RGBA
   // receptionist_idle2/idle3: separate alternate NPC design candidates (docs/59 sections 7-8), NOT frames,
   // expressions or poses of receptionist_idle. Committed and pinned; never loaded by the game.
-  'art/portraits/receptionist/receptionist_idle2.png': '38488a228d237650c7b2fe7a0eb2cee74f1549cef63c1767376eb899b714ee35', // 564x278 RGBA
-  'art/portraits/receptionist/receptionist_idle3.png': '95ead2a6de3b28061b77775ea12cb9abf25035e76590b4ff33322abfe69e6376', // 564x278 RGBA
+  'art/portraits/Ch0_the_last_good_day/receptionist/receptionist_idle2.png': '38488a228d237650c7b2fe7a0eb2cee74f1549cef63c1767376eb899b714ee35', // 564x278 RGBA
+  'art/portraits/Ch0_the_last_good_day/receptionist/receptionist_idle3.png': '95ead2a6de3b28061b77775ea12cb9abf25035e76590b4ff33322abfe69e6376', // 564x278 RGBA
   // Inspector art pass (docs/58): FACILITIES KEY inspect art.
-  'art/items/bathroom_pass_inspect.png': '9c8527a3fd85cfeddc01ce4a85b74b04cb54063ffc30100be19497e73e7fa722', // 565x451 RGB
+  'art/items/Ch0_the_last_good_day/bathroom_pass_inspect.png': '9c8527a3fd85cfeddc01ce4a85b74b04cb54063ffc30100be19497e73e7fa722', // 565x451 RGB
   // Static inspector X (owner ruling 2026-11-07, docs/64): a surgical symmetric correction of the
   // retired inspect_close_up.png (8247d4b6...); inspect_close_up/_down are gone from the runtime.
   'art/ui/sprites/inspect_close.png': 'da492070f0fcd1f7acdf92f5822a73618c29f979997001b16718a52a4d2741d6', // 44x44 RGBA
@@ -92,8 +92,8 @@ const STORY_UI_ART = { ['art/ui/shell/' + NARRATIVE_OVERLAY.image]: NARRATIVE_OV
 // Chapter 3 (docs/104) pins the 29 Pavilion images the same way.
 // Chapter 4 + Temporary Staff Pass (game issue #27, docs/107) pin their 65 approved images, the 30 conditional / INSPECT
 // references (`references`) and the Form 27B-6 printer art + menu painting the same way.
-const PROVENANCE = ['art/house_of_tomorrow.provenance.json', 'art/house_of_tomorrow.batch_b.provenance.json', 'art/biology_park.provenance.json', 'art/deaths/rest_assured_voluntary.provenance.json',
-  'art/pavilion_reboot.provenance.json', 'art/grand_bellevue.provenance.json', 'art/items/pavilion/pavilion_temporary_staff_pass.provenance.json',
+const PROVENANCE = ['art/house_of_tomorrow.provenance.json', 'art/house_of_tomorrow.batch_b.provenance.json', 'art/biology_park.provenance.json', 'art/deaths/Ch1_house_of_tomorrow/rest_assured_voluntary.provenance.json',
+  'art/pavilion_reboot.provenance.json', 'art/grand_bellevue.provenance.json', 'art/items/Ch3_the_peoples_pavilion/pavilion_temporary_staff_pass.provenance.json',
   'art/grand_bellevue.conditional-art.json', 'art/ui/chapter_transition/provenance.json',
   // Chapter 5 (docs/109): its 83 approved records (66 distinct PNGs), bound pending integration, pinned the same way.
   'art/security_park.provenance.json',
@@ -107,6 +107,7 @@ const PROVENANCE = ['art/house_of_tomorrow.provenance.json', 'art/house_of_tomor
   'art/transportation.provenance.json', 'art/transportation.conditional-art.json',
   // Chapter 8 (docs/117): its 38 records (bound pending integration, reconciled in section 13) and its one conditional Focus reference (B04a), pinned the same way.
   'art/neighborhood.provenance.json', 'art/neighborhood.conditional-art.json'];
+const Layout = require('./art_layout.js'); // docs/118: earlier commits and receipts name the art by its path before the move
 const REDESIGN_RECEIPT = 'docs/108_ch04_storyboard_integration_receipt_20261201.json';
 // Game issue #37 (docs/113): the 19 approved v06 main-menu sprites are pinned by the menu manifest's own SHA-256s; the
 // manifest, its README and the design lock (taken byte-exact from the menu intake) are pinned by exact hash here.
@@ -116,21 +117,21 @@ const MENU_DATA = {
   'art/ui/main_menu/README.md': 'a679623d1b7c08344e7f4a4697cdef94b89aee9c4e3e037b6955127fdd87ebdb',
   'design/main_menu_out_of_order.lock.json': '42e20d7901f1546a30e8740caebafc80cd28ffa3a8ed742dceb609d3925aacca'
 };
-const STORY_UI_DATA = ['art/ui/shell/narrative-overlay.manifest.js'].concat(PROVENANCE);
+const STORY_UI_DATA = ['art/layout-map.json', /* docs/118, proved by validate_art_layout.js */ 'art/ui/shell/narrative-overlay.manifest.js'].concat(PROVENANCE);
 const PANEL_ART = 'art/ui/overlays/notes_files_panel.png'; // NOTES v1 (lab option only since Round 2)
 const FILES_PANEL = 'art/ui/overlays/files_panel.png';
 const NOTES_V2 = 'art/ui/overlays/notes_panel_v2.png'; // NOTES (production since Round 2, docs/82)
 const SLIP_ART = 'art/ui/overlays/item_received_slip.png';
 const NOTICE_RECT = [56, 730, 560, 116]; // owner-approved y 738 -> 730 (docs/62 §12)
 const NOTICE_ITEM = [14, 9]; // the 96x96 slot art inside the slip
-const INSPECT_ART = 'art/items/bathroom_pass_inspect.png';
+const INSPECT_ART = 'art/items/Ch0_the_last_good_day/bathroom_pass_inspect.png';
 const CLOSE_ART = 'art/ui/sprites/inspect_close.png';
 const RETIRED_X = ['art/ui/sprites/inspect_close_up.png', 'art/ui/sprites/inspect_close_down.png'];
 const INSPECT_RECT = [1331, 50, 565, 451]; // game/js/stage.js, unchanged
 const CLOSE_RECT = [1331 + 565 - 44 - 8, 50 + 8, 44, 44]; // the X, unchanged
-const SCENE_ART = 'art/scenes/conference_hall/reception/reception_scene.png';
-const BG_ART = 'art/portraits/receptionist/reception_background.png';
-const NPC_ART = 'art/portraits/receptionist/receptionist_idle.png';
+const SCENE_ART = 'art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png';
+const BG_ART = 'art/scenes/Ch0_the_last_good_day/conference_hall/reception_background.png';
+const NPC_ART = 'art/portraits/Ch0_the_last_good_day/receptionist/receptionist_idle.png';
 const OVERLAY_ART = 'art/ui/shell/item-overlay.png';
 // M1 surfaces the slice must not change: runtime art, design contracts and the lab. Mutable project
 // documentation (README, docs/) is governed by PMO review, not pinned to the M2 starting bytes.
@@ -246,7 +247,9 @@ function staticChecks() {
   // unrelated to M1. It now pins exactly the M1 runtime art, design contracts and lab (M1_PROTECTED).
   const changedSinceStart = git('diff', '--name-only', '--diff-filter=MDRTC', START_SHA, '--', ...M1_PROTECTED).split('\n').filter(Boolean);
   // The lab's own regenerated QA results and screenshots are output, not M1 source.
-  const outside = changedSinceStart.filter((f) => !MAINTENANCE.includes(f) && !/^tools\/layout-lab\/qa\/(qa_results\.json|screenshots\/)/.test(f));
+  // docs/118: art filed into a chapter folder counts as unchanged only while its bytes equal the M2 start's.
+  const onlyMoved = (f) => Layout.was(f) !== f && git('rev-parse', `${START_SHA}:${Layout.was(f)}`) === git('hash-object', f);
+  const outside = changedSinceStart.filter((f) => !MAINTENANCE.includes(f) && !onlyMoved(f) && !/^tools\/layout-lab\/qa\/(qa_results\.json|screenshots\/)/.test(f));
   check(b, 'M1 UI art, actions, items, design and lab are unchanged since M2 began, apart from the owner\'s recorded edits', outside.length === 0, outside);
   // The owner's item-inspector column overlay (docs/45 section 7) is pinned by hash and used
   // directly by the reception inspector. Remaining unapproved art is drawn as DEV placeholders.
@@ -265,7 +268,7 @@ function staticChecks() {
   PROVENANCE.forEach((f) => { const j = JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')); (j.images || j.references).forEach((r) => { provenanceArt[r.path] = r.sha256; }); });
   // Game issue #32 (docs/108): the 30 approved Chapter 4 redesign frames are pinned by the storyboard integration receipt,
   // including the 6 canonically unbound bases the build installs but does not show.
-  JSON.parse(fs.readFileSync(path.join(ROOT, REDESIGN_RECEIPT), 'utf8')).frames.forEach((r) => { provenanceArt[r.path] = r.sha256; });
+  JSON.parse(fs.readFileSync(path.join(ROOT, REDESIGN_RECEIPT), 'utf8')).frames.forEach((r) => { provenanceArt[Layout.now(r.path)] = r.sha256; });
   JSON.parse(fs.readFileSync(path.join(ROOT, MENU_MANIFEST), 'utf8')).files.forEach((r) => { provenanceArt['art/ui/main_menu/' + r.path] = r.sha256; });
   Object.keys(MENU_DATA).forEach((f) => { provenanceArt[f] = MENU_DATA[f]; });
   const pinnedByProvenance = (f) => f in provenanceArt && fs.existsSync(path.join(ROOT, f)) && sha256(fs.readFileSync(path.join(ROOT, f))) === provenanceArt[f];
@@ -290,7 +293,7 @@ function staticChecks() {
     npc.width === 564 && npc.height === 278 && npc.type === 6 && [...alphas].sort((x, y) => x - y).join() === '0,255' && pxAt(npc, 0, 0)[3] === 0 && hiddenRgb === 0,
     { size: [npc.width, npc.height], type: npc.type, alphas: [...alphas].slice(0, 6), hiddenRgb });
   for (const f of ['receptionist_idle2.png', 'receptionist_idle3.png']) {
-    const alt = png('art/portraits/receptionist/' + f), altAlpha = new Set();
+    const alt = png('art/portraits/Ch0_the_last_good_day/receptionist/' + f), altAlpha = new Set();
     let altHidden = 0;
     for (let i = 0; i < alt.width * alt.height; i++) {
       const a = alt.data[i * 4 + 3];
@@ -417,7 +420,7 @@ function staticChecks() {
   });
   check(b, 'all action glyphs match actions.json hashes', glyphBad.length === 0, glyphBad);
   check(b, 'bathroom pass slot art is byte-identical to the M2 start commit',
-    git('rev-parse', `${START_SHA}:${PASS_PATH}`) === git('hash-object', PASS_PATH));
+    git('rev-parse', `${START_SHA}:${Layout.was(PASS_PATH)}`) === git('hash-object', PASS_PATH));
   check(b, 'the locked geometry contract is unchanged', git('rev-parse', `${START_SHA}:design/ui_locked_component_contract_v1.json`)
     === git('hash-object', 'design/ui_locked_component_contract_v1.json'));
   const route = Rules.validate(content, Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'art/ui/sprites/fonts/locked_pixel_font_atlas.json'))).mapping));

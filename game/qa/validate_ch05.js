@@ -121,7 +121,7 @@ function png(buf) { return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), d
     check(g, i.key + ' is built from its canonical path (no binding) at the approved bytes, ' + STATUS(i), b && b.binding === undefined && b.sha256 === i.sha256 && b.status === STATUS(i));
   }
   const ss = (story.assets.sceneStates || {})['security_park/boathouse_restroom'];
-  check(g, 'B31: the collapse aftermath replaces the intact cubicle only at ch5_boathouse_collapse_aftermath', same(ss, [{ id: 'collapse_aftermath', layer: 'replace', path: 'art/scenes/security_park/boathouse_restroom/states/collapse_aftermath.png', at: ['chapter-05:ch5_boathouse_collapse_aftermath'] }]), ss);
+  check(g, 'B31: the collapse aftermath replaces the intact cubicle only at ch5_boathouse_collapse_aftermath', same(ss, [{ id: 'collapse_aftermath', layer: 'replace', path: 'art/scenes/Ch5_for_your_protection/boathouse/boathouse_restroom_collapse_aftermath.png', at: ['chapter-05:ch5_boathouse_collapse_aftermath'] }]), ss);
   check(g, 'B31: the far landing and the impact show the intact cubicle (no state there)', ['ch5_boathouse_far_landing', 'ch5_boathouse_toilet_collapse'].every((n) => N[n].scene === 'security_park/boathouse_restroom') && N.ch5_boathouse_collapse_aftermath.scene === 'security_park/boathouse_restroom');
   check(g, 'B31: the impact is narrated before the aftermath node (CONTINUE between them)', N.ch5_boathouse_toilet_collapse.choices.length === 1 && N.ch5_boathouse_toilet_collapse.choices[0].to === 'ch5_boathouse_collapse_aftermath');
   check(g, 'the two speakers have their portraits over their own conversation backgrounds', story.assets.portraits.park_keeper && story.assets.portraits.park_representative

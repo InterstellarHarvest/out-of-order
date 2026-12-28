@@ -28,6 +28,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const Layout = require('./art_layout.js'); // docs/118: earlier builds and receipts name the paths before the art/ move
 const vm = require('vm');
 const zlib = require('zlib');
 const crypto = require('crypto');
@@ -50,7 +51,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // Reconciled (docs/117 section 13): the storyboard gave each record its production assetPath and was published from game main d109b73 as
 // integrating the 38 records; the pending binding is gone. Before it: storyboard main
 // 4e59bec, the merge of PR #100 (story/ as 20586a4 of its branch).
-const LOCK_PIN = '487209e2e2225934f88716878096caac67b61142'; // storyboard main: the merge of PR #101, the Chapter 8 art reconciliation (story/ as 8c953a4 of its branch)
+const LOCK_PIN = '28b984b34d4ba008cb8d881a2a8efe3c5d8f8a20'; // storyboard main 28b984b, the merge of PR #102: art filed by chapter and location (docs/118); before it: storyboard main, the merge of PR #101, the Chapter 8 art reconciliation (story/ as 8c953a4 of its branch)
 const REGISTERED = '19aa3af918f32140cb9b6584225e7bb63ea7f458'; // the storyboard revision the PNGs were copied from
 const SHA_SET = '6ae42dd73b55d718b44e55dd385d9d63fa88a076a3ba156c40624f9c0b8aa3ce'; // sha256 of the 39 sorted native SHA-256s of CH8_APPROVED_ART_BINDINGS.json (approval 58ccbbf1)
 const WORDS_SHA = '64e0018be4700b1ac9a95d7aea7948e2c116e8a49bb18fa866168b663cd64a34'; // sha256 of story/chapters/chapter-08.draft.json before the sign paragraphs (game 65e8b1b): the owner-approved text
@@ -128,8 +129,7 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
   }
   const onDisk = [];
   const walkDir = (d) => fs.existsSync(path.join(ROOT, d)) && fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walkDir(d + '/' + e.name) : onDisk.push(d + '/' + e.name)));
-  ['art/scenes/neighborhood', 'art/focus/neighborhood', 'art/items/neighborhood'].forEach(walkDir);
-  fs.readdirSync(path.join(ROOT, 'art/deaths')).filter((f) => /^ch8_/.test(f)).forEach((f) => onDisk.push('art/deaths/' + f));
+  ['scenes', 'focus', 'items', 'deaths'].forEach((t) => walkDir('art/' + t + '/Ch8_there_goes_the_neighborhood'));
   check(g, 'the Chapter 8 art folders hold exactly the 39 approved files, nothing else', same(onDisk.sort(), imgs.map((i) => i.path).concat(COND.references.map((r) => r.path)).sort()), onDisk.length);
 }
 
@@ -175,7 +175,7 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
   const scenes = [...new Set(Object.values(N).map((n) => n.scene || C8.scene))].sort(), focus = [...new Set(Object.values(N).map((n) => n.focus).filter(Boolean))].sort();
   const keys = (g2) => PROV.images.filter((i) => i.key.indexOf(g2 + ':') === 0).map((i) => i.key.slice(g2.length + 1)).sort();
   check(g, 'the nodes use all 17 new scenes and Chapter 7\'s residential street, and all 11 Focus A', same(scenes, keys('scenes').concat([STREET]).sort()) && same(focus, keys('focus')), { scenes, focus });
-  check(g, 'the residential street is Chapter 7\'s own file, used at ch8_arrival only', N.ch8_arrival.scene === STREET && story.assets.scenes[STREET] === 'art/scenes/' + STREET + '.png' && Object.keys(N).filter((id) => N[id].scene === STREET).length === 1 && !PROV.images.some((i) => /residential_street/.test(i.path)));
+  check(g, 'the residential street is Chapter 7\'s own file, used at ch8_arrival only', N.ch8_arrival.scene === STREET && story.assets.scenes[STREET] === Layout.now('art/scenes/' + STREET + '.png') && Object.keys(N).filter((id) => N[id].scene === STREET).length === 1 && !PROV.images.some((i) => i.path === story.assets.scenes[STREET]));
   check(g, 'the front door scene is the approved E03 frame (the Chapter 9 exterior reference), unchanged', /\/E03_/.test((PROV.images.find((i) => i.key === 'scenes:neighborhood/own_front_door') || { source: { path: '' } }).source.path));
   check(g, 'the death runtime has the four popups, owner-approved, integrated art at its canonical art/deaths/ path at 314x206 x2', D8.length === 4 && D8.every((e) => {
     const i = PROV.images.find((x) => x.key === 'deathScreens:' + e.artId);
@@ -222,7 +222,7 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
 {
   const g = 'earlier';
   let main = null;
-  try { const b = { module: { exports: {} } }; vm.runInNewContext(execFileSync('git', ['show', MAIN + ':game/content/story.generated.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }), b); main = b.module.exports.story; } catch (e) { main = null; }
+  try { const b = { module: { exports: {} } }; vm.runInNewContext(execFileSync('git', ['show', MAIN + ':game/content/story.generated.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }), b); main = Layout.relocate(b.module.exports.story); } catch (e) { main = null; }
   check(g, 'game main ' + MAIN.slice(0, 7) + '\'s build is readable (git)', !!main);
   if (main) {
     check(g, 'Prologue and Chapters 1-6: every node identical to game main', Object.keys(main.chapters).filter((c) => c !== 'chapter-07').every((c) => same(story.chapters[c], main.chapters[c])));
@@ -237,7 +237,7 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
     check(g, 'initial flags only gain Chapter 8\'s (40)', Object.keys(f0).every((f) => same(f1[f], f0[f])) && add.length === 40 && add.every((f) => /^ch8_/.test(f)), add.length);
     // Every earlier art file, not only those the build names.
     const ls = (rev) => execFileSync('git', ['ls-tree', '-r', rev, 'art'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }).trim().split('\n').map((l) => l.split(/\s+/)).filter((x) => /\.png$/.test(x[3])).map((x) => [x[3], x[2]]);
-    const old = ls(MAIN), bad = old.filter(([p, blob]) => { const f = path.join(ROOT, p); return !fs.existsSync(f) || gitBlob(fs.readFileSync(f)) !== blob; });
+    const old = ls(MAIN), bad = old.filter(([p, blob]) => { const f = path.join(ROOT, Layout.now(p)); return !fs.existsSync(f) || gitBlob(fs.readFileSync(f)) !== blob; });
     check(g, 'every earlier approved PNG is byte for byte game main\'s (' + old.length + ' files)', old.length > 500 && bad.length === 0, bad.slice(0, 5));
   }
 }
@@ -357,7 +357,7 @@ const enter = (s) => Rules.step(story, s, { choice: Rules.view(story, s).cards[0
 // 11. Items ----------------------------------------------------------------------------------------------------------------------
 {
   const g = 'items';
-  for (const i of CH8_ITEMS) check(g, i + ': its approved slot and inspection art, name and description', story.items[i].slotArt === 'art/items/neighborhood/' + i + '_slot.png' && story.items[i].inspectArt === 'art/items/neighborhood/' + i + '_inspect.png' && story.items[i].name && story.items[i].description);
+  for (const i of CH8_ITEMS) check(g, i + ': its approved slot and inspection art, name and description', story.items[i].slotArt === 'art/items/Ch8_there_goes_the_neighborhood/' + i + '_slot.png' && story.items[i].inspectArt === 'art/items/Ch8_there_goes_the_neighborhood/' + i + '_inspect.png' && story.items[i].name && story.items[i].description);
   check(g, 'only the evening bulletin is read (READ marks it and changes its description); the token and washer have no READ', !!story.items[BULLETIN].read && !story.items[TOKEN].read && !story.items[WASHER].read && story.items[BULLETIN].description.length === 2);
   const tk = START['ch8-take-evening-bulletin-by-screw'], held = step(restore(tk.id).state, tk.next), v0 = Rules.describe(story, held, BULLETIN);
   let after = null; try { after = Rules.step(story, held, { item: BULLETIN, verb: 'read' }).state; } catch (e) { after = null; }

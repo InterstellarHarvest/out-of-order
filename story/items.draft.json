@@ -184,8 +184,8 @@
   },
   "wc_key": {
     "name": "FACILITIES KEY",
-    "slotArt": "art/items/bathroom_pass_slot.png",
-    "inspectArt": "art/items/bathroom_pass_inspect.png",
+    "slotArt": "art/items/Ch0_the_last_good_day/bathroom_pass_slot.png",
+    "inspectArt": "art/items/Ch0_the_last_good_day/bathroom_pass_inspect.png",
     "description": [
       {
         "if": {

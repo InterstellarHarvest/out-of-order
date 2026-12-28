@@ -8,7 +8,7 @@
     {
       "kind": "item-slot",
       "key": "items:ch6_educational_wooden_ball#slot",
-      "path": "art/items/catering/ch6_educational_wooden_ball_slot.png",
+      "path": "art/items/Ch6_at_your_service/ch6_educational_wooden_ball_slot.png",
       "sha256": "fa9eb6a2e0d42a5f6640c1ae0597d933640516fe9378d9f88d5d757ca51ec3e1",
       "gitBlob": "de7c7f117dcbac869a14cc3bc5c7ec228350566b",
       "bytes": 7701,
@@ -31,7 +31,7 @@
     {
       "kind": "item-inspect",
       "key": "items:ch6_educational_wooden_ball#inspect",
-      "path": "art/items/catering/ch6_educational_wooden_ball_inspect.png",
+      "path": "art/items/Ch6_at_your_service/ch6_educational_wooden_ball_inspect.png",
       "sha256": "028b2bd40ec1b50f7d406d8edbfd4997fe29b7e86d681ed03369716b926c8e2c",
       "gitBlob": "d27a6b262454495910d1552a663f5461e4e988e0",
       "bytes": 83290,
@@ -54,7 +54,7 @@
     {
       "kind": "item-slot",
       "key": "items:ch6_concentrated_emergency_dinner#slot",
-      "path": "art/items/catering/ch6_concentrated_emergency_dinner_slot.png",
+      "path": "art/items/Ch6_at_your_service/ch6_concentrated_emergency_dinner_slot.png",
       "sha256": "ed1bc651284b3a0cfb6a5e28decb7f6e2d24c9344a810896476b8124a81aa699",
       "gitBlob": "134acc3df04a8779693f6dcf38fac7db1febefe7",
       "bytes": 11578,
@@ -77,7 +77,7 @@
     {
       "kind": "item-inspect",
       "key": "items:ch6_concentrated_emergency_dinner#inspect",
-      "path": "art/items/catering/ch6_concentrated_emergency_dinner_inspect.png",
+      "path": "art/items/Ch6_at_your_service/ch6_concentrated_emergency_dinner_inspect.png",
       "sha256": "4da0ad8398596f5063e2d59c9a2f56b6137c08b0651772d24664457597a5bc43",
       "gitBlob": "452385f4e9dd146f7acc52ba42701ead16df21ec",
       "bytes": 184637,
@@ -100,7 +100,7 @@
     {
       "kind": "item-slot",
       "key": "items:ch6_detachable_selector_handle#slot",
-      "path": "art/items/catering/ch6_detachable_selector_handle_slot.png",
+      "path": "art/items/Ch6_at_your_service/ch6_detachable_selector_handle_slot.png",
       "sha256": "4181fac11bcfc417bc5a231d0e4df8cdc0fb1c1647fb90d4432e375e8f2cc837",
       "gitBlob": "714266f49ca5279a149bfe9db60cbf084137c745",
       "bytes": 5139,
@@ -123,7 +123,7 @@
     {
       "kind": "item-inspect",
       "key": "items:ch6_detachable_selector_handle#inspect",
-      "path": "art/items/catering/ch6_detachable_selector_handle_inspect.png",
+      "path": "art/items/Ch6_at_your_service/ch6_detachable_selector_handle_inspect.png",
       "sha256": "c91591a8b1497be2e5212d400b50f5e24222059f523387831c15589ae9d9625a",
       "gitBlob": "705e676ce94c28707269c00fa968943e39a7b2b8",
       "bytes": 57548,
@@ -146,7 +146,7 @@
     {
       "kind": "item-slot",
       "key": "items:ch6_complimentary_dinner_voucher#slot",
-      "path": "art/items/catering/ch6_complimentary_dinner_voucher_slot.png",
+      "path": "art/items/Ch6_at_your_service/ch6_complimentary_dinner_voucher_slot.png",
       "sha256": "7ccd9fb864b843ba8282b3938f39733ec851859656303fbcbcc591459fe85a5b",
       "gitBlob": "2e962e69b111753d81f8475574903c9c59cbc57c",
       "bytes": 660,
@@ -169,7 +169,7 @@
     {
       "kind": "item-inspect",
       "key": "items:ch6_complimentary_dinner_voucher#inspect",
-      "path": "art/items/catering/ch6_complimentary_dinner_voucher_inspect.png",
+      "path": "art/items/Ch6_at_your_service/ch6_complimentary_dinner_voucher_inspect.png",
       "sha256": "b945c29050eb7ddccc339d71eaf344ae2d40ac35630e7b5383b10a0f687f071b",
       "gitBlob": "2b4f251b053764341a3413ffc45ee021ca01c41a",
       "bytes": 139850,

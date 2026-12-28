@@ -264,7 +264,7 @@ const server = http.createServer((req, res) => {
     // coverage ----------------------------------------------------------------------------------------------
     // The entrance default never shows: its three narrative nodes always show the extended tray (the storyboard binding plan,
     // CH6_STORYBOARD_INTEGRATION section 5); validate_ch06 intake proves its bytes. Asserted here, not assumed.
-    const ENTRANCE = 'art/scenes/catering/entrance.png';
+    const ENTRANCE = 'art/scenes/Ch6_at_your_service/cafeteria/entrance.png';
     const entranceNodes = Object.keys(N).filter((id) => N[id].mode === 'narrative' && N[id].scene === 'catering/entrance');
     const tray = (story.assets.sceneStates['catering/entrance'] || []).find((st) => st.id === 'tray_extended');
     check(B, 'coverage', 'the entrance default is never on screen: every entrance narrative node always shows the extended tray', entranceNodes.length === 3 && tray && !tray.if && entranceNodes.every((id) => tray.at.includes('chapter-06:' + id)), entranceNodes);

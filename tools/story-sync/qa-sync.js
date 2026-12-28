@@ -73,7 +73,7 @@ try {
   // A minimal game checkout: the sync tool, the importer's field lists and the game-owned settings.
   // Every death image the game ships (Rest Assured; since docs/102 the five Chapter 2 deaths): the projection checks each
   // selected death file's provenance against the game copy, so the fixture game must hold them all.
-  const deathArt = fs.readdirSync(path.join(ROOT, 'art/deaths')).filter((f) => f.endsWith('.png')).map((f) => 'art/deaths/' + f);
+  const deathArt = fs.readdirSync(path.join(ROOT, 'art/deaths')).flatMap((d) => fs.readdirSync(path.join(ROOT, 'art/deaths', d)).filter((f) => f.endsWith('.png')).map((f) => 'art/deaths/' + d + '/' + f));
   // Game issue #27: any pending bindings the game still lists (none since the reconciliation, docs/107 section 11).
   const bindingFiles = J(ROOT, 'story/runtime-settings.json').pendingArtBindings || [];
   for (const p of ['tools/story-sync/sync.js', 'tools/story-sync/config.json', 'tools/story-import/convert.js', 'story/runtime-settings.json'].concat(deathArt, bindingFiles)) fs.cpSync(path.join(ROOT, p), path.join(GAME, p));
@@ -122,11 +122,11 @@ try {
   // since the reconciliation (docs/117 section 13) their integrated art comes from the canonical path at art/deaths/, with no binding.
   const CH8_DEATHS = ['ch8_f01', 'ch8_f02', 'ch8_f03', 'ch8_f04'].map((n) => 'chapter-08:' + n);
   assert.ok(!rt.entries.some((e) => /^chapter-0[39]:/.test(e.id)) && rt.entries.filter((e) => e.art).map((e) => e.id).join() === ['chapter-01:exit_chair_fatal,chapter-02:fatal_sorter,chapter-02:fatal_hopper,chapter-02:fatal_transformation,chapter-02:fatal_planting,chapter-02:fatal_roots,chapter-04:fatal_stall_final_occupancy,chapter-04:fatal_boiler_pressed_and_steamed,chapter-04:fatal_lot61_folded,chapter-04:fatal_bridal_made_to_measure'].concat(CH5_DEATHS, CH6_DEATHS, CH7_DEATHS, CH8_DEATHS).join()
-    && rt.entries.filter((e) => /^chapter-06:/.test(e.id)).every((e) => !e.art.binding && e.artStatus === 'integrated' && e.popupStatus === 'owner-approved' && /^art\/deaths\/[a-z_]+\.png$/.test(e.art.path) && /^[0-9a-f]{64}$/.test(e.art.sha256) && e.art.scale === 2)
-    && rt.entries.filter((e) => /^chapter-07:/.test(e.id)).every((e) => !e.art.binding && e.artStatus === 'integrated' && e.popupStatus === 'owner-approved' && /^art\/deaths\/[a-z0-9_]+\.png$/.test(e.art.path) && /^[0-9a-f]{64}$/.test(e.art.sha256) && e.art.scale === 2)
-    && rt.entries.filter((e) => /^chapter-08:/.test(e.id)).every((e) => !e.art.binding && e.artStatus === 'integrated' && e.popupStatus === 'owner-approved' && /^art\/deaths\/ch8_[a-z_]+\.png$/.test(e.art.path) && /^[0-9a-f]{64}$/.test(e.art.sha256) && e.art.scale === 2)
-    && rt.entries.filter((e) => /^chapter-04:/.test(e.id)).every((e) => !e.art.binding && /^art\/deaths\/[a-z_]+\.png$/.test(e.art.path) && /^[0-9a-f]{64}$/.test(e.art.sha256) && e.subtitle === undefined)
-    && rt.entries.filter((e) => /^chapter-05:/.test(e.id)).every((e) => !e.art.binding && e.artStatus === 'integrated' && /^art\/deaths\/[a-z_]+\.png$/.test(e.art.path) && /^[0-9a-f]{64}$/.test(e.art.sha256) && e.art.scale === 2 && e.subtitle === undefined), JSON.stringify(rt.entries.map((e) => [e.id, !!e.art])));
+    && rt.entries.filter((e) => /^chapter-06:/.test(e.id)).every((e) => !e.art.binding && e.artStatus === 'integrated' && e.popupStatus === 'owner-approved' && /^art\/deaths\/Ch6_at_your_service\/[a-z_]+\.png$/.test(e.art.path) && /^[0-9a-f]{64}$/.test(e.art.sha256) && e.art.scale === 2)
+    && rt.entries.filter((e) => /^chapter-07:/.test(e.id)).every((e) => !e.art.binding && e.artStatus === 'integrated' && e.popupStatus === 'owner-approved' && /^art\/deaths\/Ch7_going_nowhere\/[a-z0-9_]+\.png$/.test(e.art.path) && /^[0-9a-f]{64}$/.test(e.art.sha256) && e.art.scale === 2)
+    && rt.entries.filter((e) => /^chapter-08:/.test(e.id)).every((e) => !e.art.binding && e.artStatus === 'integrated' && e.popupStatus === 'owner-approved' && /^art\/deaths\/Ch8_there_goes_the_neighborhood\/ch8_[a-z_]+\.png$/.test(e.art.path) && /^[0-9a-f]{64}$/.test(e.art.sha256) && e.art.scale === 2)
+    && rt.entries.filter((e) => /^chapter-04:/.test(e.id)).every((e) => !e.art.binding && /^art\/deaths\/Ch4_something_old_something_sold\/[a-z_]+\.png$/.test(e.art.path) && /^[0-9a-f]{64}$/.test(e.art.sha256) && e.subtitle === undefined)
+    && rt.entries.filter((e) => /^chapter-05:/.test(e.id)).every((e) => !e.art.binding && e.artStatus === 'integrated' && /^art\/deaths\/Ch5_for_your_protection\/[a-z_]+\.png$/.test(e.art.path) && /^[0-9a-f]{64}$/.test(e.art.sha256) && e.art.scale === 2 && e.subtitle === undefined), JSON.stringify(rt.entries.map((e) => [e.id, !!e.art])));
   ok('death export: consumed chapters only (Chapter 9 stub excluded; Chapter 3 has no fatal ending), byte-identical to the real projection; runtime module pinned to the revision; only selected or bound approved art handed over');
   const gfile = path.join(GAME, 'game/content/death-presentations.generated.js'), gorig = fs.readFileSync(gfile);
   fs.writeFileSync(gfile, gorig.toString().replace('PERMANENTLY SATISFIED.', 'PERMANENTLY SATISFIED!'));

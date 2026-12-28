@@ -44,7 +44,7 @@ const PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/neighborhood.proven
 const COND = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/neighborhood.conditional-art.json'), 'utf8'));
 const DEATHS = require('../content/death-presentations.generated.js').entries;
 const TOKEN = 'ch8_local_service_token', BULLETIN = 'ch8_evening_bulletin', WASHER = 'ch8_household_washer', CH8_ITEMS = [TOKEN, BULLETIN, WASHER];
-const STREET = 'art/scenes/transportation/residential_street.png', B04A = COND.references[0].path;
+const STREET = 'art/scenes/Ch7_going_nowhere/street/residential_street.png', B04A = COND.references[0].path;
 const IDS = Object.keys(START).filter((k) => /^ch8-/.test(k)), BRIDGES = IDS.filter((k) => /^ch8-bridge-/.test(k)), FATALS = IDS.filter((k) => /^ch8-fatal-/.test(k));
 const WORKERS = Math.max(1, Number(process.env.QA_WORKERS || 3));
 // Where the engine says each start's next input goes (the browser must agree).

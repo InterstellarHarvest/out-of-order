@@ -24,6 +24,7 @@
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
+const Layout = require('./art_layout.js'); // docs/118: this suite names images by their path before the art/ move
 const vm = require('vm');
 const { createRequire } = require('module');
 const ROOT = path.resolve(__dirname, '../..');
@@ -270,8 +271,7 @@ const server = http.createServer((req, res) => {
 
     // redesign (game issue #32, docs/108) -----------------------------------------------------------------
     ({ ctx, page } = await page0({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 }));
-    const RD = 'art/scenes/grand_bellevue/states/';
-    const F = (s) => RD + s + '.png';
+    const F = (s) => Layout.now('art/scenes/grand_bellevue/states/' + s + '.png');
     // [start, pre-steps (CONTINUE from a Chapter 3 ending, then hotel_entry_dispatch), target node, settled, pre-beat, beat]
     const REDESIGN = [
       ['ch3-locomotion_fail', 2, 'entry_locomotion_fail', F('loading_lane_redesign_20261201_crew')],

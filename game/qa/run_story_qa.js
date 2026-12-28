@@ -327,7 +327,7 @@ async function suite(name, base) {
   // labelled DEV PLACEHOLDER canvas); PR #7: the approach is an unmarked single ivory door.
   check(b, 'HAND-OFF: the game enters House of Tomorrow authored arrival with its production arrival art', s.node === 'chapter-01:house_arrival'
     && s.scene === 'house_of_tomorrow/arrival' && s.sceneArt === 'scene:house_of_tomorrow/arrival'
-    && await page.evaluate(() => { const c = document.getElementById('sceneArt'); return c.tagName === 'IMG' && c.complete && c.naturalWidth === 314 && c.naturalHeight === 206 && c.width === 1256 && /house_of_tomorrow\/arrival\.png/.test(c.getAttribute('src') || c.src); })
+    && await page.evaluate(() => { const c = document.getElementById('sceneArt'); return c.tagName === 'IMG' && c.complete && c.naturalWidth === 314 && c.naturalHeight === 206 && c.width === 1256 && /Ch1_house_of_tomorrow\/foyer\/arrival\.png/.test(c.getAttribute('src') || c.src); })
     && /ivory door/.test(s.narration) && s.cards.some((c) => c.id === 'enter_show_home'), s);
   check(b, 'HAND-OFF: inventory, flags, item marks, resolved checks and seed are unchanged; House sets its own objective',
     ['flags', 'inventory', 'items', 'checks', 'seed'].every(same)

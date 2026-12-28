@@ -71,13 +71,13 @@ function readSources(fromDir, bindingsRoot) {
   // Pending-integration art bindings (docs/104 section 3): game-owned provenance files, repo-relative.
   const bindings = [];
   if (settings && settings.pendingArtBindings !== undefined) {
-    if (!Array.isArray(settings.pendingArtBindings) || settings.pendingArtBindings.some((f) => typeof f !== 'string' || !/^art\/[a-z0-9_./-]+\.provenance\.json$/.test(f))) errors.push('runtime-settings: pendingArtBindings must list art/*.provenance.json files');
+    if (!Array.isArray(settings.pendingArtBindings) || settings.pendingArtBindings.some((f) => typeof f !== 'string' || !/^art\/[A-Za-z0-9_./-]+\.provenance\.json$/.test(f))) errors.push('runtime-settings: pendingArtBindings must list art/*.provenance.json files');
     else settings.pendingArtBindings.forEach((f) => { const json = load(path.join(bindingsRoot || ROOT, f), 'pending art binding ' + f); if (json) bindings.push({ file: f, json }); });
   }
   // Conditional art (game issue #27): game-owned dispatch files, repo-relative.
   const conditionalArt = [];
   if (settings && settings.conditionalArt !== undefined) {
-    if (!Array.isArray(settings.conditionalArt) || settings.conditionalArt.some((f) => typeof f !== 'string' || !/^art\/[a-z0-9_./-]+\.conditional-art\.json$/.test(f))) errors.push('runtime-settings: conditionalArt must list art/*.conditional-art.json files');
+    if (!Array.isArray(settings.conditionalArt) || settings.conditionalArt.some((f) => typeof f !== 'string' || !/^art\/[A-Za-z0-9_./-]+\.conditional-art\.json$/.test(f))) errors.push('runtime-settings: conditionalArt must list art/*.conditional-art.json files');
     else settings.conditionalArt.forEach((f) => { const json = load(path.join(ROOT, f), 'conditional art ' + f); if (json) conditionalArt.push({ file: f, json }); });
   }
   const chapters = {};

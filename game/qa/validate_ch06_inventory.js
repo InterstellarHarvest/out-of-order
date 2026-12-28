@@ -28,6 +28,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const Layout = require('./art_layout.js'); // docs/118: earlier builds and receipts name the paths before the art/ move
 const zlib = require('zlib');
 const crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '../..');
@@ -91,7 +92,7 @@ const SAVES = JSON.parse(rawSaves.toString('utf8'));
   for (const id of ITEMS) {
     const it = story.items[id], P = PICK[id];
     check(g, id + ': in the build with its authored name, description and ' + (P.read ? 'READ' : 'no READ'), it && it.name === P.name && typeof it.description === 'string' && /^[A-Z]/.test(it.description) && !!it.read === P.read);
-    check(g, id + ': shows its owner-approved slot and inspect art (installed files; bytes proved by validate_ch06 inventory-art)', it && it.slotArt === 'art/items/catering/' + id + '_slot.png' && it.inspectArt === 'art/items/catering/' + id + '_inspect.png'
+    check(g, id + ': shows its owner-approved slot and inspect art (installed files; bytes proved by validate_ch06 inventory-art)', it && it.slotArt === 'art/items/Ch6_at_your_service/' + id + '_slot.png' && it.inspectArt === 'art/items/Ch6_at_your_service/' + id + '_inspect.png'
       && fs.existsSync(path.join(ROOT, it.slotArt)) && fs.existsSync(path.join(ROOT, it.inspectArt)));
   }
   // Owner ruling 3 of 2026-12-19 (docs/116): an item nothing ever gives is built artless and `unobtainable`.

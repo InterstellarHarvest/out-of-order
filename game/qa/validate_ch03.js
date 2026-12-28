@@ -163,7 +163,7 @@ const SETTINGS = J('story/runtime-settings.json');
 const REG_STATUS = 'integrated';
 // Game issue #27 reconciliation (docs/107 section 11): the Chapter 4 and Temporary Staff Pass bindings are gone too;
 // every provenance file that once bound records pending integration records its reconciliation.
-const PASS_PROV = J('art/items/pavilion/pavilion_temporary_staff_pass.provenance.json');
+const PASS_PROV = J('art/items/Ch3_the_peoples_pavilion/pavilion_temporary_staff_pass.provenance.json');
 const CH4_PROV = J('art/grand_bellevue.provenance.json');
 // Status of the reconciled Chapter 4 / Staff Pass records: approved at their paths (step A), integrated once published.
 const CH4_REG_STATUS = 'integrated';
@@ -181,7 +181,7 @@ const builtArt = new Map(build.art.map((a) => [a.path, a]));
 for (const [key, want] of Object.entries(APPROVED)) {
   const rec = record(key), r = byKey.get(key), b = r && builtArt.get(r.path);
   check('registry', key + ': canonical record ' + REG_STATUS + ' at its production assetPath ' + (r && r.path) + ' (= suggestedFilename), with the approved SHA-256 its notes name first; built from that path, no pending binding',
-    rec && r && rec.status === REG_STATUS && rec.assetPath === r.path && rec.suggestedFilename === r.path && /^art\/(scenes|portraits)\/pavilion_reboot\//.test(r.path)
+    rec && r && rec.status === REG_STATUS && rec.assetPath === r.path && rec.suggestedFilename === r.path && /^art\/(scenes|portraits)\/Ch3_the_peoples_pavilion\//.test(r.path)
     && firstSha(rec) === want && b && b.sha256 === want && !b.binding && b.status === REG_STATUS,
     rec && { status: rec.status, assetPath: rec.assetPath, firstSha: firstSha(rec), built: b });
 }
@@ -231,7 +231,7 @@ check('bindings', 'all 29 pinned images are in the build (none installed unused)
 const PASS = story.items.pavilion_temporary_staff_pass;
 check('bindings', 'Chapter 3 needs no Focus A or death art (docs/111); its only item is the approved Temporary Staff Pass with its two approved images, built from their production paths (no pending binding)',
   !Object.values(CH3.nodes).some((n) => n.mode === 'focus' || n.focus) && same(Object.keys(story.items).filter((id) => /^pavilion_/.test(id) && !LEGACY_UNOBTAINABLE(id)), ['pavilion_temporary_staff_pass'])
-  && !!PASS && PASS.slotArt === 'art/items/pavilion/pavilion_temporary_staff_pass_slot.png' && PASS.inspectArt === 'art/items/pavilion/pavilion_temporary_staff_pass_inspect.png'
+  && !!PASS && PASS.slotArt === 'art/items/Ch3_the_peoples_pavilion/pavilion_temporary_staff_pass_slot.png' && PASS.inspectArt === 'art/items/Ch3_the_peoples_pavilion/pavilion_temporary_staff_pass_inspect.png'
   && build.art.some((a) => a.path === PASS.slotArt && a.sha256 === '662ecb2c15b0b70afd5e6a14a73dadab6090fc2f4c75a389f9f5a96ba06b59b5' && !a.binding && a.status === CH4_REG_STATUS)
   && build.art.some((a) => a.path === PASS.inspectArt && a.sha256 === '527e17af4a27971d2d729441f8a74d097c5442df93f0161dc841d81ee1788e41' && !a.binding && a.status === CH4_REG_STATUS)
   && same(CH3.nodes.unauthorized_presenter.effects, { give: ['pavilion_temporary_staff_pass'] })

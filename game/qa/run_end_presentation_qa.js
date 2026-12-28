@@ -217,7 +217,7 @@ async function run(name, base) {
         inert: Array.from(document.getElementById('stage').children).filter((n) => n.id !== 'endPresentation').every((n) => n.inert), focus: document.activeElement && document.activeElement.closest('#endPresentation') ? document.activeElement.id : 'outside' };
     });
     C('art element: the native 314x206 image drawn at 312,205 as 628x412 (exact 2x), pixelated', JSON.stringify(dom.art) === '[312,205,628,412]' && dom.natural.join() === '314,206'
-      && /art\/deaths\/rest_assured_voluntary\.png$/.test(dom.src) && /pixelated|crisp-edges/.test(dom.rendering), dom);
+      && /art\/deaths\/Ch1_house_of_tomorrow\/rest_assured_voluntary\.png$/.test(dom.src) && /pixelated|crisp-edges/.test(dom.rendering), dom);
     const CE = EXPORT.entries.find((x) => x.id === 'chapter-01:exit_chair_fatal');
     C('title, subtitle and body are independent text canvases (never baked into the art) carrying the CANONICAL storyboard copy exactly',
       dom.entry === CE.id && dom.title === CE.title && dom.titleRendered === CE.title && dom.subtitle === CE.subtitle && dom.body.replace(/\n/g, ' ') === CE.body.join(' ')
@@ -454,7 +454,7 @@ async function run(name, base) {
         cause: window.CYOA_RULES.endCause(window.CYOA_GAME.story, window.CYOA_GAME.state) }));
       const opens = s.log.filter((x) => x.t === 'open');
       C('failed ' + checkId + ': the same ending opens the SAME canonical popup (entry, art, title, copy), once', s.node === 'chapter-01:exit_chair_fatal' && opens.length === 1 && s.entry === ENTRY.id
-        && /art\/deaths\/rest_assured_voluntary\.png$/.test(s.src) && s.title === ENTRY.title && s.body.replace(/\n/g, ' ') === ENTRY.body.join(' '), s);
+        && /art\/deaths\/Ch1_house_of_tomorrow\/rest_assured_voluntary\.png$/.test(s.src) && s.title === ENTRY.title && s.body.replace(/\n/g, ' ') === ENTRY.body.join(' '), s);
       C('failed ' + checkId + ': the real cause is kept (choice, check id, ok:false), distinct from voluntary acceptance', s.cause.choice === choice && s.cause.check === checkId && s.cause.ok === false
         && JSON.stringify(opens[0].cause) === JSON.stringify(s.cause), s.cause);
       C('failed ' + checkId + ': RETRY (back before this checked decision), CHECKPOINT and EXIT (the main menu) available', s.controls.join() === 'RETRY:true,CHECKPOINT:true,EXIT:true', s.controls);
@@ -540,7 +540,7 @@ function engineCauses() {
   // frame (docs/99) applied only until then. Each entry now hands the popup its own selected file and hash.
   const ch2Deaths = CANON.entries.filter((e) => /^chapter-02:/.test(e.id));
   check('node', g, 'Chapter 2 fatal entries carry their own selected art (native 314x206 at 2x, file sha256 = recorded); all six copies approved and ready; no Chapter 3 entry is consumed',
-    ch2Deaths.length === 5 && new Set(ch2Deaths.map((e) => e.art && e.art.path)).size === 5 && ch2Deaths.every((e) => e.art && /^art\/deaths\/[a-z_]+\.png$/.test(e.art.path)
+    ch2Deaths.length === 5 && new Set(ch2Deaths.map((e) => e.art && e.art.path)).size === 5 && ch2Deaths.every((e) => e.art && /^art\/deaths\/Ch2_biology_park\/[a-z_]+\.png$/.test(e.art.path)
       && JSON.stringify(e.art.size) === '[314,206]' && e.art.scale === 2 && fs.existsSync(path.join(ROOT, e.art.path))
       && require('crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT, e.art.path))).digest('hex') === e.art.sha256)
     && !CANON.entries.some((e) => /^chapter-03:/.test(e.id)) && CANON.entries.every((e) => e.popupStatus === 'owner-approved' && e.readyForGameplay === true));

@@ -68,7 +68,7 @@ const HOUSE_ALL = PROV.images.concat(PROV_B.images);
     // Overlays and the photo slot are transparent; scenes, views, pages and the inspect art opaque RGB.
     const wantAlpha = r.kind === 'item-slot' || (r.kind === 'scene-state' && !/#(album_removed|default_unrestrained)$/.test(r.id));
     check(g, r.path + ': ' + (wantAlpha ? 'RGBA (transparent layer)' : 'RGB (opaque)'), (ct === 'RGBA') === wantAlpha, ct);
-    check(g, r.path + ': production path (no review/, source/, originals/)', /^art\/[a-z0-9_./-]+\.png$/.test(r.path) && !/(^|\/)(review|source|originals)\//.test(r.path));
+    check(g, r.path + ': production path (no review/, source/, originals/)', /^art\/[A-Za-z0-9_./-]+\.png$/.test(r.path) && !/(^|\/)(review|source|originals)\//.test(r.path));
   });
   // Batch B: exactly the two owner-approved files, byte-exact from the pinned public review commit.
   check(g, 'Batch B: exactly the two owner-approved House views (lounge, dining v02) from the pinned storyboard review commit',
@@ -81,7 +81,7 @@ const HOUSE_ALL = PROV.images.concat(PROV_B.images);
     const w = b.readUInt32BE(16), h = b.readUInt32BE(20), ct = { 2: 'RGB', 6: 'RGBA' }[b[25]];
     check(g, r.path + ': owner-approved sha256, git blob, 564x278 opaque RGB, production path',
       sha256(b) === APPROVED_B[r.id] && sha256(b) === r.sha256 && gitBlob(b) === r.sourceGitBlob && b.length === r.bytes && w === 564 && h === 278 && ct === 'RGB'
-      && /^art\/portraits\/house\/(lounge|dining)_conversation\.png$/.test(r.path), { sha: sha256(b), w, h, ct });
+      && /^art\/portraits\/Ch1_house_of_tomorrow\/house\/(lounge|dining)_conversation\.png$/.test(r.path), { sha: sha256(b), w, h, ct });
   });
   // The pinned source itself, when this clone has the art commit (local review; CI may not).
   let have = false;
@@ -266,7 +266,7 @@ const restoreSame = (s) => {
   check(g, 'equipment_registered carries into Chapter 2', c2.chapter === 'chapter-02' && c2.flags.equipment_registered === true);
   const fatal = R.houseExit(story, 'chair_fatal', [...Array(400).keys()].find((k) => R.houseExit(story, 'chair_fatal', k + 1)) + 1);
   check(g, 'fatal chair: in-use chair scene, end node, BEGIN AGAIN only', fatal.node === 'exit_chair_fatal' && art(fatal) === 'house_of_tomorrow/chair||'
-    && story.assets.scenes['house_of_tomorrow/chair'] === 'art/scenes/house_of_tomorrow/chair.png' && view(fatal).end === true
+    && story.assets.scenes['house_of_tomorrow/chair'] === 'art/scenes/Ch1_house_of_tomorrow/living_quarters/chair.png' && view(fatal).end === true
     && view(fatal).cards.map((c) => c.id).join() === 'restart_chair_death');
   ['plant', 'martin', 'showroom', 'clean', 'registered'].forEach((k) => {
     let exit = null;

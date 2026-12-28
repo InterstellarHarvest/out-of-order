@@ -14,6 +14,7 @@
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
+const Layout = require('./art_layout.js'); // docs/118: this suite names images by their path before the art/ move
 const { createRequire } = require('module');
 const ROOT = path.resolve(__dirname, '../..');
 const Rules = require('../js/rules.js');
@@ -159,13 +160,13 @@ async function pixels(page, region, layers) {
     return { n, bad, W, H };
   }, { b64: shot.toString('base64'), layers, box });
 }
-const url = (p) => '/' + p;
+const url = (p) => '/' + Layout.now(p);
 const sceneLayers = (base, overlay) => [{ url: url(base), scale: 4, x: 0, y: 0 }].concat(overlay ? [{ url: url(overlay), scale: 4, x: 0, y: 0 }] : []);
 async function portraitLayers(page, file) {
   const off = await page.evaluate(() => [window.CYOA_GAME.TUNING.portrait.backgroundX, window.CYOA_GAME.TUNING.portrait.backgroundY]);
   return [{ url: url(file), scale: 1, x: off[0], y: off[1] }];
 }
-const ST = 'art/scenes/house_of_tomorrow/';
+const ST = (s) => Layout.now('art/scenes/house_of_tomorrow/' + s);
 
 async function run(name, base) {
   const browser = await pw[name].launch();
@@ -210,7 +211,7 @@ async function run(name, base) {
   await scenario('album', null, seedFor(null, ALBUM_PRE, 'portrait_print'), async ({ page, C, go, probe, shot, px, reload }) => {
     let a = await probe();
     C('arrival: single-door arrival scene, Narrative B (no portrait)', a.dom.scene === SC('arrival') && !a.dom.overlay && !a.dom.portraitShown, a.dom);
-    await px('arrival scene 4x', 'scene', sceneLayers(ST + 'arrival.png'));
+    await px('arrival scene 4x', 'scene', sceneLayers(ST('arrival.png')));
     await shot('01_arrival');
     await go(['enter_show_home']);
     a = await probe();
@@ -219,7 +220,7 @@ async function run(name, base) {
     a = await probe();
     C('welcome_home: House complete foyer view; no background or pose layer', a.mode === 'dialogue' && a.dom.view === 'portrait:house:view:house_of_tomorrow/foyer'
       && !a.dom.background && !a.dom.pose && a.dom.layers === 'complete' && a.dom.portraitShown, a.dom);
-    await px('House foyer conversation view 1:1', 'portrait', await portraitLayers(page, 'art/portraits/house/foyer_conversation.png'));
+    await px('House foyer conversation view 1:1', 'portrait', await portraitLayers(page, 'art/portraits/Ch1_house_of_tomorrow/house/foyer_conversation.png'));
     await shot('02_house_foyer_view');
     await go(ALBUM_PRE.slice(2));
     a = await probe();
@@ -243,7 +244,7 @@ async function run(name, base) {
       pages.push({ seg: a.segment, focus: a.dom.focus, scene: a.dom.scene, text: a.pageText });
       if (pages.length <= 3) {
         await px('album page ' + pages.length + ' close-up 1:1', 'portrait', [{ url: url('art/focus/house_of_tomorrow/album_page_' + (+a.segment + 1) + '.png'), scale: 1, x: 0, y: 0 }]);
-        await px('album-removed gallery 4x (page ' + pages.length + ')', 'scene', sceneLayers(ST + 'states/portrait_gallery_album_removed.png'));
+        await px('album-removed gallery 4x (page ' + pages.length + ')', 'scene', sceneLayers(ST('states/portrait_gallery_album_removed.png')));
         await shot('04_album_page_' + pages.length);
       }
       if (!cont) break;
@@ -259,7 +260,7 @@ async function run(name, base) {
     await go(['close_album']);
     a = await probe();
     C('close: identical gallery with the album restored immediately', a.node === 'chapter-01:portrait_print' && a.dom.scene === SC('portrait_gallery') && !a.dom.focus, a.dom);
-    await px('gallery restored 4x', 'scene', sceneLayers(ST + 'portrait_gallery.png'));
+    await px('gallery restored 4x', 'scene', sceneLayers(ST('portrait_gallery.png')));
     await shot('05_album_closed');
     // Repeat visit, then a reload in the middle of it.
     await take(page, 'inspect_album', true);
@@ -280,7 +281,7 @@ async function run(name, base) {
     a = await probe();
     C('gallery conversation: House complete gallery view over the normal gallery', a.dom.view === 'portrait:house:view:house_of_tomorrow/portrait_gallery'
       && a.dom.scene === SC('portrait_gallery') && !a.dom.background && !a.dom.pose, a.dom);
-    await px('House gallery conversation view 1:1', 'portrait', await portraitLayers(page, 'art/portraits/house/portrait_gallery_conversation.png'));
+    await px('House gallery conversation view 1:1', 'portrait', await portraitLayers(page, 'art/portraits/Ch1_house_of_tomorrow/house/portrait_gallery_conversation.png'));
     await shot('07_house_gallery_view');
     await go(P.showroom.path.slice(P.showroom.path.indexOf('let_house_change_subject')));
     a = await probe();
@@ -295,7 +296,7 @@ async function run(name, base) {
       let a = await probe();
       const want = 'scene:house_of_tomorrow/storage#stored_' + item;
       C('storage: exactly the ' + item + ' drawer overlay', a.dom.scene === SC('storage') && a.dom.overlay === want && a.overlays === 1 && !a.inv.includes(item), a);
-      await px('storage + ' + item + ' overlay 4x', 'scene', sceneLayers(ST + 'storage.png', ST + 'states/storage_stored_' + item + '.png'));
+      await px('storage + ' + item + ' overlay 4x', 'scene', sceneLayers(ST('storage.png'), ST('states/storage_stored_' + item + '.png')));
       await shot('stored');
       a = await reload();
       C('reload: the same drawer overlay', a.dom.overlay === want && a.overlays === 1, a.dom);
@@ -320,7 +321,7 @@ async function run(name, base) {
     let a = await probe();
     C('plant_adoption: rug-hatch pedestal v02 over the closed foyer while the plant is held', a.dom.scene === SC('foyer')
       && a.dom.overlay === 'scene:house_of_tomorrow/foyer#named_plant_pedestal' && a.inv.includes('desk_plant'), a);
-    await px('foyer + pedestal 4x', 'scene', sceneLayers(ST + 'foyer.png', ST + 'states/foyer_named_plant_pedestal.png'));
+    await px('foyer + pedestal 4x', 'scene', sceneLayers(ST('foyer.png'), ST('states/foyer_named_plant_pedestal.png')));
     await shot('pedestal');
     a = await reload();
     C('reload: pedestal again', a.dom.overlay === 'scene:house_of_tomorrow/foyer#named_plant_pedestal', a.dom);
@@ -328,7 +329,7 @@ async function run(name, base) {
     a = await probe();
     C('handover: plant gone once, resident registered, public exit with no pedestal', a.node === 'chapter-01:exit_named_plant' && !a.inv.includes('desk_plant')
       && a.flags.plant_registered_as_resident === true && a.dom.scene === SC('public_exit') && !a.dom.overlay, a);
-    await px('public exit (single door open) 4x', 'scene', sceneLayers(ST + 'public_exit.png'));
+    await px('public exit (single door open) 4x', 'scene', sceneLayers(ST('public_exit.png')));
     await shot('public_exit');
   });
 
@@ -338,13 +339,13 @@ async function run(name, base) {
     await go(P.registered.path.slice(0, P.registered.path.indexOf('enter_rest_assured') + 1));
     let a = await probe();
     C('chair_locked: in-use Rest Assured scene', a.node === 'chapter-01:chair_locked' && a.dom.scene === SC('chair') && !a.dom.overlay, a.dom);
-    await px('chair in use 4x', 'scene', sceneLayers(ST + 'chair.png'));
+    await px('chair in use 4x', 'scene', sceneLayers(ST('chair.png')));
     await shot('chair_locked');
     await go(P.registered.path.slice(P.registered.path.indexOf('enter_rest_assured') + 1));
     a = await probe();
     C('registered exit: RETURNS display over the equipment corridor', a.node === 'chapter-01:exit_service_registered' && a.flags.equipment_registered === true
       && a.dom.overlay === 'scene:house_of_tomorrow/utility_exit#returns_display', a);
-    await px('utility exit + RETURNS 4x', 'scene', sceneLayers(ST + 'utility_exit.png', ST + 'states/utility_exit_returns_display.png'));
+    await px('utility exit + RETURNS 4x', 'scene', sceneLayers(ST('utility_exit.png'), ST('states/utility_exit_returns_display.png')));
     await shot('returns');
     a = await reload();
     C('reload: RETURNS again', a.dom.overlay === 'scene:house_of_tomorrow/utility_exit#returns_display', a.dom);
@@ -354,7 +355,7 @@ async function run(name, base) {
     await go(P.clean.path);
     const a = await probe();
     C('clean exit: neutral display, no RETURNS', a.node === 'chapter-01:exit_service_clean' && !a.flags.equipment_registered && a.dom.scene === SC('utility_exit') && !a.dom.overlay, a);
-    await px('utility exit neutral 4x', 'scene', sceneLayers(ST + 'utility_exit.png'));
+    await px('utility exit neutral 4x', 'scene', sceneLayers(ST('utility_exit.png')));
     await shot('neutral');
   });
   await scenario('chair_fatal', null, exitSeed('chair_fatal'), async ({ C, go, probe, shot }) => {

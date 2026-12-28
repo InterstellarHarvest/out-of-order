@@ -203,7 +203,7 @@ const scopeCases = [
   { files: ['.github/workflows/qa.yml'], import: true, browser: true },
   { files: ['game/js/stage.js'], import: false, browser: true },
   { files: ['story/chapters/chapter-03.reboot-candidate.json'], import: true, browser: true },
-  { files: ['art/scenes/pavilion_reboot/arrival.png'], import: false, browser: true },
+  { files: ['art/scenes/Ch3_the_peoples_pavilion/arrival/arrival.png'], import: false, browser: true },
   { files: ['tools/layout-lab/js/stage.js'], import: false, browser: true },
   { files: ['tools/story-import/import.js'], import: true, browser: true },
   { files: ['game/qa/qa-browsers.js'], import: false, browser: true },
