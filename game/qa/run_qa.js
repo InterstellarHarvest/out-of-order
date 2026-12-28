@@ -290,7 +290,7 @@ function staticChecks() {
     npc.width === 564 && npc.height === 278 && npc.type === 6 && [...alphas].sort((x, y) => x - y).join() === '0,255' && pxAt(npc, 0, 0)[3] === 0 && hiddenRgb === 0,
     { size: [npc.width, npc.height], type: npc.type, alphas: [...alphas].slice(0, 6), hiddenRgb });
   for (const f of ['receptionist_idle2.png', 'receptionist_idle3.png']) {
-    const alt = png('art/portraits/receptionist/' + f), altAlpha = new Set();
+    const alt = png('art/portraits/Ch0_the_last_good_day/receptionist/' + f), altAlpha = new Set();
     let altHidden = 0;
     for (let i = 0; i < alt.width * alt.height; i++) {
       const a = alt.data[i * 4 + 3];

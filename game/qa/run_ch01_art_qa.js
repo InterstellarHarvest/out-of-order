@@ -160,7 +160,7 @@ async function pixels(page, region, layers) {
     return { n, bad, W, H };
   }, { b64: shot.toString('base64'), layers, box });
 }
-const url = (p) => '/' + p;
+const url = (p) => '/' + Layout.now(p);
 const sceneLayers = (base, overlay) => [{ url: url(base), scale: 4, x: 0, y: 0 }].concat(overlay ? [{ url: url(overlay), scale: 4, x: 0, y: 0 }] : []);
 async function portraitLayers(page, file) {
   const off = await page.evaluate(() => [window.CYOA_GAME.TUNING.portrait.backgroundX, window.CYOA_GAME.TUNING.portrait.backgroundY]);
