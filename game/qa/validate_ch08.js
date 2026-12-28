@@ -47,9 +47,10 @@ const J = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 // Pins. Never edit to make a test pass.
-const LOCK_PIN = '6803174dcb52c2805591edd4cf8a0a5438f1f684'; // storyboard integration/ch08-gameplay-20261227 (its last story/ commit); the merge SHA after the merge (docs/117)
+const LOCK_PIN = '20586a4108c6c67d243a45701b1fcf26a7607f8f'; // storyboard integration/ch08-gameplay-20261227 (its last story/ commit); the merge SHA after the merge (docs/117)
 const REGISTERED = '19aa3af918f32140cb9b6584225e7bb63ea7f458'; // the storyboard revision the PNGs were copied from
 const SHA_SET = '6ae42dd73b55d718b44e55dd385d9d63fa88a076a3ba156c40624f9c0b8aa3ce'; // sha256 of the 39 sorted native SHA-256s of CH8_APPROVED_ART_BINDINGS.json (approval 58ccbbf1)
+const WORDS_SHA = '64e0018be4700b1ac9a95d7aea7948e2c116e8a49bb18fa866168b663cd64a34'; // sha256 of story/chapters/chapter-08.draft.json before the sign paragraphs (game 65e8b1b): the owner-approved text
 const FOOTWAY_V02 = 'fad04a2b371257b895c336581da6ce27b7b86950c453bc2814540bc93bf85729'; // C02_service_footway_v02_314x206.png
 const B04A = '1dbc4d0f3c6a63916586b4ec3644968e6517e94c776f524a4b959acedb5e9c22';
 const MAIN = 'b7a1d00fbff8f4d27a8871b54aa9adb609c08916'; // game main before Chapter 8
@@ -193,6 +194,16 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
   check(g, 'the neighbor stays off screen: no conversation, no portrait, no Chapter 8 cast entry', nodes.every((n) => n.mode !== 'dialogue' && !n.speaker && !n.portrait) && !Object.keys(story.cast).some((k) => /^ch8_|neighbor/.test(k)) && !PROV.images.some((i) => /portrait/.test(i.kind)));
   const seen = new Set([C8.start]); for (const q = [C8.start]; q.length;) for (const e of actions(N[q.shift()])) for (const o of [e, e.pass, e.fail]) if (o && o.to && !seen.has(o.to)) { seen.add(o.to); q.push(o.to); }
   check(g, 'every node is linked from ch8_arrival and every link lands on a node', seen.size === 60 && [...seen].every((id) => N[id]));
+  // The sign paragraphs (owner's final typography correction, docs/117 section 5): a standalone sign is a run in capitals only,
+  // except machine speech in quotation marks and the chapter-end line.
+  const val = (r) => (typeof r === 'string' ? r : r.desc || ''), isSign = (s) => /[A-Z]/.test(s) && !/[a-z]/.test(s) && s.trim()[0] !== '"' && s !== 'END CHAPTER 8.', joined = []; let signs = 0;
+  const runsOf = (id, a) => { if (!Array.isArray(a)) return; const cond = a.map((r, i) => (r.if ? i : -1)).filter((i) => i >= 0); signs += a.filter((r) => isSign(val(r))).length;
+    for (let m = 0; m < 1 << cond.length; m++) { const s = a.filter((r, i) => !cond.includes(i) || (m >> cond.indexOf(i)) & 1).map(val);
+      for (let i = 1; i < s.length; i++) if ((isSign(s[i]) || isSign(s[i - 1])) && !/\n$/.test(s[i - 1]) && !/^\n/.test(s[i])) joined.push(id + ': ' + s[i - 1].slice(-30) + ' + ' + s[i].slice(0, 30)); } };
+  Object.entries(N).forEach(([id, n]) => { runsOf(id, n.text); actions(n).forEach((e) => [e, e.pass, e.fail].forEach((o) => o && runsOf(id, o.result))); });
+  check(g, 'every standalone sign (54) is its own paragraph, whichever conditional runs are shown', signs === 54 && joined.length === 0, { signs, joined: joined.slice(0, 5) });
+  const edges = JSON.stringify(J('story/chapters/chapter-08.draft.json'), (k, v) => (typeof v === 'string' ? v.replace(/^\n\n|\n\n$/g, '') : v), 2) + '\n';
+  check(g, 'without those blank lines the chapter is byte for byte the owner-approved text: no word, punctuation, capital, sign line break or logic changed', sha256(Buffer.from(edges)) === WORDS_SHA);
   const text = new Set(require(path.join(ROOT, 'tools/story-import/import.js')).drawable().text), bad = [];
   const strings = (id, v) => { if (typeof v === 'string') { for (const ch of v) if (!/\s/.test(ch) && !text.has(ch)) bad.push(id + ' ' + ch); } else if (Array.isArray(v)) v.forEach((x) => strings(id, x)); else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => { if (['desc', 'say', 'act', 'text', 'think', 'title', 'body', 'description', 'result', 'pass', 'fail', 'name', 'objective'].includes(k)) strings(id, x); }); };
   Object.entries(N).forEach(([id, n]) => { strings(id, n.text); strings(id, n.choices); ['show', 'use'].forEach((v) => Object.values(n[v] || {}).forEach((e) => strings(id, e))); });
@@ -228,6 +239,13 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
 const RS = require(path.join(ROOT, 'tools/review/review-starts.js')).load(), STARTS = RS.starts, START = Object.fromEntries(STARTS.map((s) => [s.id, s]));
 const S8 = STARTS.filter((s) => /^ch8-/.test(s.id)), BRIDGES = S8.filter((s) => /^ch8-bridge-/.test(s.id)), IN8 = S8.filter((s) => !/^ch8-bridge-/.test(s.id));
 const restore = (id) => { const m = Rules.migrate(story, START[id].save); if (!m.ok) throw new Error(id + ': ' + m.reason); return m; };
+// In play: a sign in the transcript is never drawn in one paragraph with other text (every start's next input, and the four full walks).
+{
+  const isSign = (t) => /[A-Z]/.test(t) && !/[a-z]/.test(t) && t[0] !== '"' && t !== 'END CHAPTER 8.', bad = []; let n = 0;
+  for (const s of STARTS.filter((x) => /^ch8-/.test(x.id))) { const s0 = restore(s.id).state; let s1 = s0; for (const i of s.next ? [s.next] : [{ choice: 'continue_to_chapter_08_ch7_final_exit' }].concat(s.route)) s1 = Rules.step(story, s1, i).state;
+    for (const e of s1.transcript.slice(s0.transcript.length)) { const t = e.runs.map((r) => r.text), q = t.filter(isSign); n += q.length; if (q.length && t.length > 1) bad.push(s.id + ': ' + t.join(' | ').slice(0, 120)); } }
+  check('narrative', 'in play, every sign is written to the transcript as its own paragraph', n > 100 && bad.length === 0, { n, bad: bad.slice(0, 5) });
+}
 const step = (s, inp) => Rules.step(story, s, inp).state;
 const enter = (s) => Rules.step(story, s, { choice: Rules.view(story, s).cards[0].id });
 

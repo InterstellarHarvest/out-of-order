@@ -15,6 +15,7 @@
 //               pixel the approved PNGs; the emptied bottle return (B04a) whenever the token has been taken, also after a reload
 //   coverage    every one of the 39 approved images, and the residential street, was on screen
 //   text        no card is cut off
+//   panel       the narration and close-up text: every sign its own paragraph, no line or paragraph beyond the panel, shown to its end
 //   inventory   each pickup's ITEM RECEIVED notice, approved slot and inspect art; READ on the evening bulletin; the full kit scrolls
 //   fatal       each fatality: its popup with its approved art at exact 2x (628x412), its approved copy, RETRY, CHECKPOINT, EXIT, the
 //               darkened frozen backdrop
@@ -35,6 +36,7 @@ const OUT = path.join(__dirname, 'ch08_screenshots');
 fs.mkdirSync(OUT, { recursive: true });
 const RS = require(path.join(ROOT, 'tools/review/review-starts.js')).load();
 const START = Object.fromEntries(RS.starts.map((s) => [s.id, s]));
+const N8 = require(path.join(ROOT, 'game/content/story.generated.js')).story.chapters['chapter-08'].nodes;
 const Rules = require('../js/rules.js');
 const { story } = require('../content/story.generated.js');
 const CH = 'chapter-08', C8 = story.chapters[CH], N = C8.nodes;
@@ -146,6 +148,20 @@ const server = http.createServer((req, res) => {
     const cardsFit = async (page, label) => {
       const cut = await page.evaluate(() => { const G = window.CYOA_GAME, c = G.ui.cards.map((x) => ({ id: x.id, text: x.text })); return G.layoutCards(c).map((l, i) => [c[i].text, l.overflowLines]).filter((x) => x[1] > 0); });
       check(B, 'text', label + ': no card is cut off', cut.length === 0, cut);
+    };
+    // The text panel (docs/117 section 5): each sign the node always shows is a paragraph of its own; no line is wider than the
+    // panel, no paragraph taller than it, and the last page of the passage is on show to its end (nothing cut off or left to scroll).
+    const signLines = (id) => { const n = N8[id]; return n ? [].concat(n.text).filter((r) => typeof r === 'string' && /[A-Z]/.test(r) && !/[a-z]/.test(r) && r.trim()[0] !== '"' && r !== 'END CHAPTER 8.').flatMap((r) => r.split('\n').filter(Boolean)) : []; };
+    const panelFits = async (page, label) => {
+      const node = await page.evaluate(() => window.CYOA_GAME.state.node);
+      const r = await page.evaluate((signs) => {
+        const G = window.CYOA_GAME, mode = G.surfaces.mode(), focus = mode === 'focus', t = focus ? G.TUNING.focus : G.TUNING.narrative, d = document.getElementById(focus ? 'focusDescription' : 'narration').dataset, c = document.getElementById(focus ? 'focusText' : 'narrationText');
+        const lh = G.text.lineHeight('dialogue'), cap = Math.max(1, Math.floor((t.safeBottom - (t.bottomMargin || 0) - t.y - lh) / t.lineHeight) + 1), paras = (d.text || '').split('\n');
+        const rows = paras.map((p) => G.text.wrap(p, t.width, 'dialogue')), total = rows.reduce((a, x) => a + x.length, 0) + rows.length - 1;
+        return { mode, cap, total, lines: +d.lines, missing: signs.filter((x) => !paras.includes(x)), wide: rows.flat().filter((x) => G.text.inkWidth(x, 'dialogue') > t.width), tall: focus ? [] : rows.filter((x) => x.length > cap).map((x) => x[0]),
+          inside: t.y + c.height <= t.safeBottom, end: focus ? +d.page === +d.pages - 1 && +d.pages === Math.ceil(total / cap) : +d.lines === total && total - +d.scroll <= cap };
+      }, signLines(node));
+      check(B, 'panel', label + ' (' + node + '): signs stand alone; the text fits its panel to the end', r.missing.length === 0 && r.wide.length === 0 && r.tall.length === 0 && r.inside && r.end, r);
     };
     const pageOn = async (page) => { for (let i = 0; i < 40 && await page.evaluate(() => window.CYOA_GAME.ui.cards.length === 1 && window.CYOA_GAME.ui.cards[0].id === '__continue'); i++) { await take(page, { choice: '__continue' }); await settle(page); } };
     // The engine's own selection for the presented state, as approved file paths, and what is on screen.
@@ -259,7 +275,9 @@ const server = http.createServer((req, res) => {
       check(B, 'exit', id + ': BEGIN AGAIN starts a new playthrough at the Prologue: empty inventory, no Chapter 8 flag, no printer', n.chapter === 'prologue-00' && n.inv.length === 0 && Object.keys(n.flags).filter((f) => /^ch8_/.test(f)).every((f) => JSON.stringify(n.flags[f]) === JSON.stringify(story.initialState.flags[f])), { node: n.node, inv: n.inv });
     });
 
-    const openPopup = async (p) => { for (let i = 0; i < 80 && !(await p.evaluate(() => window.CYOA_GAME.endPresentation.isOpen())); i++) { await p.keyboard.press('Enter'); await p.waitForTimeout(250); } };
+    const openPopup = async (p) => { for (let i = 0; i < 80 && !(await p.evaluate(() => window.CYOA_GAME.endPresentation.isOpen())); i++) { await p.keyboard.press('Enter'); await p.waitForTimeout(250); }
+      // Open, its picture may still be loading: wait for it (an image that never loads still fails, on its size below).
+      await p.waitForFunction(() => { const i = document.getElementById('endArt'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 10000 }).catch(() => {}); };
     // noreplay ---------------------------------------------------------------------------------------------------------
     jobs.push(async (page) => {
       await load(page, 'ch8-node-grocer'); await settle(page);
@@ -324,7 +342,8 @@ const server = http.createServer((req, res) => {
       await verifyArt(p, id, /^ch8-(node|state)-/.test(id));
       await cardsFit(p, id);
       await p.screenshot({ path: path.join(OUT, B + '-' + id + '.png') });
-      await pageOn(p); await cardsFit(p, id + ' (last page)');
+      if (B === 'chromium' && /^ch8-node-/.test(id)) for (let i = 2; i < 6 && await p.evaluate(() => window.CYOA_GAME.ui.cards.length === 1 && window.CYOA_GAME.ui.cards[0].id === '__continue'); i++) { await take(p, { choice: '__continue' }); await settle(p); await p.screenshot({ path: path.join(OUT, B + '-' + id + '-page' + i + '.png') }); }
+      await pageOn(p); await cardsFit(p, id + ' (last page)'); await panelFits(p, id);
       if (id === 'ch8-state-bottle-return-empty') {
         await imagesIdle(p); await p.reload(); await ready(p); await settle(p);
         const L = await verifyArt(p, id + ' reloaded');

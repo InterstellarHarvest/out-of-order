@@ -53,7 +53,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // is gone. Before it: storyboard main 424c22a, the merge of PR #97 (parents dea106f + 9a030c3; story/ as fb7c632).
 // docs/117: Chapter 8 integration, pinned to the storyboard review branch integration/ch08-gameplay-20261227 until its merge. Chapter 7
 // changed only at its exit (the hand-off into Chapter 8). Before it: storyboard main b9d4a8e, the merge of PR #98.
-const LOCK_PIN = '6803174dcb52c2805591edd4cf8a0a5438f1f684';
+const LOCK_PIN = '20586a4108c6c67d243a45701b1fcf26a7607f8f';
 const REGISTERED = 'c325308624d511033fa981ee63e46cf896cfd6bc'; // the storyboard revision the PNGs and conditional references were copied from
 const SHA_SET = 'c4c31403d853a7d1d407fdb25c46f56e2d79a3a01878c666c4881b49de6dfaae'; // sha256 of the 161 sorted SHA-256s of CH7_INSTALLATION_MANIFEST_20261219.json records
 const REF_SET = 'df06911c8bb6ea6aca3268c09d2fdb1dfc4faa3b2f99f93150ff3ccfad2d0ed6'; // sha256 of the 69 sorted SHA-256s of CH7_CONDITIONAL_ART_PROPOSAL_20261219.json references

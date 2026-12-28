@@ -7,8 +7,8 @@
     "channel": "preview",
     "story": "the-acceptable-error",
     "storySchema": "cyoa-story-v2",
-    "contentHash": "6609368f313a8f68d84bbf0b07a804226a49c3c49dc7a01d75bf9df16eed96d1",
-    "version": 106992489,
+    "contentHash": "4f7d5842133c0d08b32e8df3a05e840fd12d79ab6809cf96928dc0e590aeb6a9",
+    "version": 83350917,
     "sources": [
       {
         "path": "art/catering.conditional-art.json",
@@ -77,8 +77,8 @@
       },
       {
         "path": "story/chapters/chapter-08.draft.json",
-        "sha256": "64e0018be4700b1ac9a95d7aea7948e2c116e8a49bb18fa866168b663cd64a34",
-        "gitBlob": "c1ffaca7d5159e500a8ee0730cfb3b298be42532"
+        "sha256": "a68ec23b4d8cb4f0bc99bc82df1c8759e8a7f90d0426b3393511c9362a822f8b",
+        "gitBlob": "96a0a5b87f5f3a18254d1d51c3696c5b79a7ec84"
       },
       {
         "path": "story/chapters/prologue-00.draft.json",
@@ -5131,7 +5131,7 @@
   var STORY = {
     "schema": "cyoa-story-v2",
     "id": "the-acceptable-error",
-    "version": 106992489,
+    "version": 83350917,
     "profile": "production",
     "save": true,
     "start": "prologue-00",
@@ -85554,7 +85554,7 @@
             "text": [
               "The missing slab is in a remarkably tidy stack on the back of a municipal truck. So are all the ones in front of you.",
               "A compact machine is lifting the paving slabs, scrubbing them, and passing them onto the truck. Each one emerges sparkling clean.",
-              "PEDESTRIAN IMPROVEMENTS IN PROGRESS",
+              "\n\nPEDESTRIAN IMPROVEMENTS IN PROGRESS\n\n",
               "Your pavement ends at a shallow trench. There is a pedestrian crossing behind you. Beside the works, a familiar neighbor's garden gate stands ajar. The machine operates unattended. A yellow INFORMATION button sits beneath a small speaker grille."
             ],
             "choices": [
@@ -85663,10 +85663,10 @@
               "The machine's little metal teeth lift each slab onto a conveyor. A brush passes over it. Water spurts from two nozzles.",
               "The clean slab rolls out onto the truck.",
               "Three brass panels identify the stages.",
-              "REMOVE.\nCLEAN.\nSTACK.",
+              "\n\nREMOVE.\nCLEAN.\nSTACK.\n\n",
               "There is no fourth stage.",
               "A narrow steel loading plate spans part of the trench. It is level with the pavement at the beginning of each cycle, then rises with the next slab. A warning is stamped into its edge:",
-              "KEEP OFF LOADING PLATE."
+              "\n\nKEEP OFF LOADING PLATE."
             ],
             "choices": [
               {
@@ -86002,7 +86002,7 @@
             "scene": "neighborhood/neighbor_garden",
             "text": [
               "A strip of lawn glistens. An automatic sprinkler sweeps back and forth over the same patch of grass, including the path that leads to the other gate.",
-              "WATER CONSERVATION UNIT\nDOMESTIC SUPPLY TEMPORARILY SUSPENDED",
+              "\n\nWATER CONSERVATION UNIT\nDOMESTIC SUPPLY TEMPORARILY SUSPENDED\n\n",
               "A little indicator reads INSUFFICIENT MOISTURE.",
               "You watch a puddle form beneath it."
             ],
@@ -86235,7 +86235,7 @@
             "scene": "neighborhood/automatic_grocer",
             "text": [
               "The grocer's window contains an enormous bank of shelves mounted on little tracks. Behind the glass, boxes of crackers and tins of beans politely rearrange themselves.",
-              "SHOP WITHOUT CASH!\nYOUR PURCHASES CHARGED TO YOUR HOUSEHOLD ACCOUNT",
+              "\n\nSHOP WITHOUT CASH!\nYOUR PURCHASES CHARGED TO YOUR HOUSEHOLD ACCOUNT\n\n",
               "A small keyboard projects from the wall. At the end of the window, an automatic bottle-return machine takes up the space where the grocer used to keep his empty crates."
             ],
             "choices": [
@@ -86273,15 +86273,15 @@
             "text": [
               "You type in your address.",
               "The machine whirs. A little card rises behind the glass.",
-              "ADDRESS VERIFIED",
+              "\n\nADDRESS VERIFIED",
               {
-                "desc": "MUNICIPAL TRANSPORTATION CHARGE — PENDING",
+                "desc": "\n\nMUNICIPAL TRANSPORTATION CHARGE — PENDING",
                 "if": {
                   "flag": "ch7_bus_fare_recorded"
                 }
               },
-              "CHANGE OF EMPLOYMENT STATUS RECEIVED\nACCOUNT PURCHASES TEMPORARILY SUSPENDED",
-              "PURCHASE WITH CASH, OR TRY AGAIN WHEN YOUR NEW STATUS HAS BEEN ESTABLISHED.",
+              "\n\nCHANGE OF EMPLOYMENT STATUS RECEIVED\nACCOUNT PURCHASES TEMPORARILY SUSPENDED",
+              "\n\nPURCHASE WITH CASH, OR TRY AGAIN WHEN YOUR NEW STATUS HAS BEEN ESTABLISHED.\n\n",
               "You look for the cash slot.",
               "Above the keyboard is a notice: SHOP WITHOUT CASH!"
             ],
@@ -86300,7 +86300,7 @@
             "focus": "neighborhood/bottle_return",
             "text": [
               "A large circular opening in the wall is lined with rubber fingers. Behind them, a mechanical cradle collects empty bottles.",
-              "RETURNABLE CONTAINERS ONLY\nKEEP CLEAR OF INTAKE DURING COLLECTION",
+              "\n\nRETURNABLE CONTAINERS ONLY\nKEEP CLEAR OF INTAKE DURING COLLECTION\n\n",
               "A tiny metal cup beneath the opening would ordinarily dispense a refund.",
               {
                 "desc": "You glimpse a brass token lying on an inner ledge just beyond the opening. It appears to have missed the refund cup.",
@@ -86485,7 +86485,7 @@
             "scene": "neighborhood/automatic_grocer",
             "text": [
               "You examine the little brass token.",
-              "LOCAL SERVICES — ONE OPERATION\nNO CASH VALUE",
+              "\n\nLOCAL SERVICES — ONE OPERATION\nNO CASH VALUE\n\n",
               "You put it away. A perfectly circular piece of metal with a very limited promise attached to it may yet come in handy."
             ],
             "choices": [
@@ -86522,7 +86522,7 @@
             "text": [
               "The red post box has a perfectly ordinary letter slot.",
               "It also has a small glass document window, a keyboard and a much smaller slot marked FOR OFFICIAL REQUESTS.",
-              "MUNICIPAL POSTAL SERVICE\nAUTOMATIC FORWARDING AND DELIVERY INQUIRIES",
+              "\n\nMUNICIPAL POSTAL SERVICE\nAUTOMATIC FORWARDING AND DELIVERY INQUIRIES\n\n",
               "A notice explains that documents may be read without being posted.",
               {
                 "desc": "A small lamp beside the document window displays FORWARDING REQUEST REGISTERED.",
@@ -86572,7 +86572,7 @@
             "mode": "narrative",
             "scene": "neighborhood/local_shops",
             "text": [
-              "EXPOSITION PROPERTY CLAIM — DEPARTURE FIELD BLANK",
+              "EXPOSITION PROPERTY CLAIM — DEPARTURE FIELD BLANK\n\n",
               "A tiny lamp illuminates beneath REQUEST FORWARDING.",
               "You could ask for anything still held for your convenience to be sent to your home."
             ],
@@ -86605,7 +86605,7 @@
             "text": [
               "You type in your home address.",
               "The little display updates.",
-              "FORWARDING REQUEST REGISTERED\nDELIVERY SUBJECT TO PROPERTY BEING AVAILABLE.",
+              "\n\nFORWARDING REQUEST REGISTERED\nDELIVERY SUBJECT TO PROPERTY BEING AVAILABLE.\n\n",
               "For once, a machine has asked you where you would like something to go.",
               "You only wish it were as easy to send yourself."
             ],
@@ -86644,7 +86644,7 @@
               "A small metal pedestrian bridge has been installed over the trench. It lowers into position as you approach.",
               "A green lamp briefly illuminates.",
               "The bridge folds up again.",
-              "MUNICIPAL SERVICE CROSSING\nPEDESTRIAN PRIORITY EXCEPT DURING SERVICE OPERATIONS",
+              "\n\nMUNICIPAL SERVICE CROSSING\nPEDESTRIAN PRIORITY EXCEPT DURING SERVICE OPERATIONS\n\n",
               "A sign beside the railing points to a fixed footway around the end of the trench."
             ],
             "choices": [
@@ -86664,7 +86664,7 @@
                 "result": [
                   "The green lamp illuminates.",
                   "You take a step. Somewhere below the bridge a pipe knocks.",
-                  "SERVICE OPERATION IN PROGRESS",
+                  "\n\nSERVICE OPERATION IN PROGRESS\n\n",
                   "The bridge folds up again. You watch the sequence repeat. Apparently a good deal of service is being performed."
                 ]
               },
@@ -86694,7 +86694,7 @@
             "focus": "neighborhood/bridge_control",
             "text": [
               "A mechanical dial follows the bridge's movement.",
-              "AUTOMATIC — SERVICE / PEDESTRIAN",
+              "\n\nAUTOMATIC — SERVICE / PEDESTRIAN\n\n",
               "The indicator flicks between the two positions without much conviction.",
               "Beneath the dial is a brass token slot marked MANUAL PEDESTRIAN OPERATION — ONE SERVICE TOKEN.",
               "Beside it is a recessed square socket with a little label: SELECTOR HANDLE REMOVED FOR YOUR SAFETY."
@@ -86999,7 +86999,7 @@
             "focus": "neighborhood/service_indicators",
             "text": [
               "Behind the glass, four needles stand in green sectors.",
-              "HOT WATER — NORMAL\nCOLD WATER — NORMAL\nPUBLIC CONVENIENCES — NORMAL\nDOMESTIC CONVENIENCES — NORMAL",
+              "\n\nHOT WATER — NORMAL\nCOLD WATER — NORMAL\nPUBLIC CONVENIENCES — NORMAL\nDOMESTIC CONVENIENCES — NORMAL\n\n",
               "As you watch, something rattles through the pipe marked PUBLIC CONVENIENCES.",
               "Somebody, somewhere, appears to have been successful."
             ],
@@ -87113,8 +87113,8 @@
             "scene": "neighborhood/arrival_terminal",
             "text": [
               "A small illuminated cabinet stands beside the first garden wall.",
-              "WELCOME HOME",
-              "RESIDENTIAL RETURN RECORD\nPLEASE ENSURE THAT YOUR ARRIVAL HAS BEEN RECORDED",
+              "\n\nWELCOME HOME",
+              "\n\nRESIDENTIAL RETURN RECORD\nPLEASE ENSURE THAT YOUR ARRIVAL HAS BEEN RECORDED\n\n",
               "The cabinet has a keyboard, a document-reading window and a little screen. A diagram shows a happy person standing beside an equally happy-looking house."
             ],
             "choices": [
@@ -87143,7 +87143,7 @@
             "text": [
               "You type in your home address.",
               "A few mechanical relays click. The little screen lights up.",
-              "ADDRESS RECOGNIZED\nRESIDENTIAL ARRIVAL — COMPLETED\nPERSON: YOU — ORIGINAL",
+              "\n\nADDRESS RECOGNIZED\nRESIDENTIAL ARRIVAL — COMPLETED\nPERSON: YOU — ORIGINAL\n\n",
               "You look along the street. Your house is still ahead of you."
             ],
             "choices": [
@@ -87162,7 +87162,7 @@
                 },
                 "result": [
                   "The machine pauses.",
-                  "ARRIVAL STATUS IS DETERMINED FROM THE RESIDENTIAL RECORD.",
+                  "\n\nARRIVAL STATUS IS DETERMINED FROM THE RESIDENTIAL RECORD.\n\n",
                   "The three original lines reappear."
                 ]
               },
@@ -87191,9 +87191,9 @@
                 "to": "ch8_arrival_record",
                 "result": [
                   "The reader identifies your temporary examiner badge.",
-                  "OFFICE OF UNVERIFIED CONDITIONS — INQUIRY VIEW",
+                  "\n\nOFFICE OF UNVERIFIED CONDITIONS — INQUIRY VIEW\n\n",
                   "Three additional lines appear beneath the arrival record.",
-                  "SOURCE: EXISTING RESIDENTIAL RECORD\nINDEPENDENT VERIFICATION: NOT AVAILABLE\nRECORD STATUS: COMPLETE",
+                  "\n\nSOURCE: EXISTING RESIDENTIAL RECORD\nINDEPENDENT VERIFICATION: NOT AVAILABLE\nRECORD STATUS: COMPLETE\n\n",
                   "You study the three lines. They tell you very little about what actually happened."
                 ]
               },
@@ -87214,7 +87214,7 @@
                 "result": [
                   "You hold the complimentary family portrait against the window.",
                   "The machine examines the official stamp on the back rather than the photograph.",
-                  "HOUSEHOLD RECORD — COMPLIMENTARY COPY\nSOURCE: HOUSE OF TOMORROW\nRESIDENTIAL ADDRESS: NOT PROVIDED",
+                  "\n\nHOUSEHOLD RECORD — COMPLIMENTARY COPY\nSOURCE: HOUSE OF TOMORROW\nRESIDENTIAL ADDRESS: NOT PROVIDED\n\n",
                   "The reader releases the photograph.",
                   "You are relieved that someone, at least, knows where it came from."
                 ]
@@ -87235,7 +87235,7 @@
                 },
                 "result": [
                   "The terminal queries another department. A tiny progress lamp flickers.",
-                  "FORWARDING REQUEST: REGISTERED\nDELIVERY: NOT CONFIRMED.",
+                  "\n\nFORWARDING REQUEST: REGISTERED\nDELIVERY: NOT CONFIRMED.\n\n",
                   "At least it knows something you have actually done today."
                 ]
               },
@@ -87261,9 +87261,9 @@
                 "to": "ch8_arrival_record",
                 "result": [
                   "The reader identifies your temporary examiner badge.",
-                  "OFFICE OF UNVERIFIED CONDITIONS — INQUIRY VIEW",
+                  "\n\nOFFICE OF UNVERIFIED CONDITIONS — INQUIRY VIEW\n\n",
                   "Three additional lines appear beneath the arrival record.",
-                  "SOURCE: EXISTING RESIDENTIAL RECORD\nINDEPENDENT VERIFICATION: NOT AVAILABLE\nRECORD STATUS: COMPLETE",
+                  "\n\nSOURCE: EXISTING RESIDENTIAL RECORD\nINDEPENDENT VERIFICATION: NOT AVAILABLE\nRECORD STATUS: COMPLETE\n\n",
                   "You study the three lines. They tell you very little about what actually happened."
                 ]
               },
@@ -87282,7 +87282,7 @@
                 "result": [
                   "You hold the complimentary family portrait against the window.",
                   "The machine examines the official stamp on the back rather than the photograph.",
-                  "HOUSEHOLD RECORD — COMPLIMENTARY COPY\nSOURCE: HOUSE OF TOMORROW\nRESIDENTIAL ADDRESS: NOT PROVIDED",
+                  "\n\nHOUSEHOLD RECORD — COMPLIMENTARY COPY\nSOURCE: HOUSE OF TOMORROW\nRESIDENTIAL ADDRESS: NOT PROVIDED\n\n",
                   "The reader releases the photograph.",
                   "You are relieved that someone, at least, knows where it came from."
                 ]
@@ -87299,9 +87299,9 @@
             },
             "text": [
               "A little prompt appears.",
-              "ARE YOU DISPUTING A COMPLETED RESIDENTIAL ARRIVAL?",
+              "\n\nARE YOU DISPUTING A COMPLETED RESIDENTIAL ARRIVAL?\n\n",
               "You confirm.",
-              "ARRIVAL DISCREPANCY REGISTERED",
+              "\n\nARRIVAL DISCREPANCY REGISTERED\n\n",
               "The arrival record remains marked COMPLETED.",
               "A new line beneath it reads: CORRECTION REQUESTED.",
               "You have apparently managed to be in two administrative states at the same time."
@@ -87328,7 +87328,7 @@
               "A small newspaper delivery trolley has stopped at the curb.",
               "A mechanical arm swings toward a garden wall. There is a sharp burst of mechanical activity, followed by the sound of a newspaper landing in a little wire basket.",
               "The arm turns toward the next house.",
-              "EVENING BULLETIN\nTHE NEWS DELIVERED WHILE IT IS STILL NEWS",
+              "\n\nEVENING BULLETIN\nTHE NEWS DELIVERED WHILE IT IS STILL NEWS\n\n",
               "A notice on the side reads KEEP CLEAR OF DELIVERY ARC. Beneath the headline board, a folded complimentary sample is caught halfway out of its slot."
             ],
             "choices": [
@@ -87361,7 +87361,7 @@
             "focus": "neighborhood/news_headline",
             "text": [
               "HALF A MILLION BEGIN NEW LIFE OF LEISURE!",
-              "OUTPUT AT COMPANY FACILITIES UNCHANGED",
+              "\n\nOUTPUT AT COMPANY FACILITIES UNCHANGED\n\n",
               "The article describes the employees no longer required for company operations as having been released to spend more time at home.",
               "You are beginning to take the phrase rather literally."
             ],
@@ -87590,7 +87590,7 @@
             "text": [
               "You could catch the loose corner of the paper if you leaned around the side of the panel.",
               "The delivery arm swings past with another tightly rolled newspaper.",
-              "KEEP CLEAR OF DELIVERY ARC",
+              "\n\nKEEP CLEAR OF DELIVERY ARC\n\n",
               "You have already learnt what the headline says."
             ],
             "choices": [
@@ -87659,7 +87659,7 @@
             "scene": "neighborhood/newspaper_distributor",
             "text": [
               "The slot closes with a small metallic click.",
-              "NO COMPLIMENTARY COPIES AVAILABLE",
+              "\n\nNO COMPLIMENTARY COPIES AVAILABLE\n\n",
               "You already know most of what has happened today. In fact, you have been there for much of it."
             ],
             "choices": [
@@ -87712,7 +87712,7 @@
             "scene": "neighborhood/household_service_truck",
             "text": [
               "An unattended municipal truck has parked beside a row of dustbins.",
-              "COMBINED HOUSEHOLD REFUSE AND REPAIR SERVICE\nNOTHING WASTED",
+              "\n\nCOMBINED HOUSEHOLD REFUSE AND REPAIR SERVICE\nNOTHING WASTED\n\n",
               "One side of the truck has a neat little repair window. At the other, a mechanical collection arm is attempting to pick up a dustbin.",
               "A white mound of packing foam surrounds the bin. The arm retreats, dispenses a little more foam, and tries again.",
               "The bin and its increasingly substantial surroundings occupy most of the pavement. You can still walk around the truck along the opposite pavement."
@@ -87744,8 +87744,8 @@
             "focus": "neighborhood/repair_exchange",
             "text": [
               "The little window has a shallow inspection shelf and a drawer beneath it.",
-              "HOUSEHOLD REPAIR EXCHANGE\nDAMAGED ARTICLES ACCEPTED FOR RECOVERABLE MATERIAL",
-              "STANDARD REPLACEMENT COMPONENTS ISSUED SUBJECT TO MATERIAL VALUE",
+              "\n\nHOUSEHOLD REPAIR EXCHANGE\nDAMAGED ARTICLES ACCEPTED FOR RECOVERABLE MATERIAL",
+              "\n\nSTANDARD REPLACEMENT COMPONENTS ISSUED SUBJECT TO MATERIAL VALUE\n\n",
               "You notice that the replacement components are stored on one side of the machine, and whatever is accepted as material disappears into the other.",
               "It doesn't appear that the two ever meet."
             ],
@@ -87780,7 +87780,7 @@
                 "to": "ch8_repair_window",
                 "result": [
                   "You hold the Swangline stapler up to the inspection window. The machine reads the maker's name.",
-                  "ARTICLE TYPE: OFFICE EQUIPMENT\nOWNERSHIP: NOT ESTABLISHED\nREPAIR: NOT INDICATED",
+                  "\n\nARTICLE TYPE: OFFICE EQUIPMENT\nOWNERSHIP: NOT ESTABLISHED\nREPAIR: NOT INDICATED\n\n",
                   "It makes no attempt to take the stapler.",
                   "You would have been rather surprised if it had reached a conclusion after all these years."
                 ]
@@ -87831,7 +87831,7 @@
                 "to": "ch8_repair_window",
                 "result": [
                   "You hold the Swangline stapler up to the inspection window. The machine reads the maker's name.",
-                  "ARTICLE TYPE: OFFICE EQUIPMENT\nOWNERSHIP: NOT ESTABLISHED\nREPAIR: NOT INDICATED",
+                  "\n\nARTICLE TYPE: OFFICE EQUIPMENT\nOWNERSHIP: NOT ESTABLISHED\nREPAIR: NOT INDICATED\n\n",
                   "It makes no attempt to take the stapler.",
                   "You would have been rather surprised if it had reached a conclusion after all these years."
                 ]
@@ -87843,8 +87843,8 @@
             "scene": "neighborhood/household_service_truck",
             "text": [
               "The machine examines the fragments.",
-              "ORIGINAL ARTICLE: UNRECOGNIZABLE\nRECOVERABLE MATERIAL: SUFFICIENT",
-              "ONE STANDARD HOUSEHOLD REPAIR COMPONENT AVAILABLE",
+              "\n\nORIGINAL ARTICLE: UNRECOGNIZABLE\nRECOVERABLE MATERIAL: SUFFICIENT",
+              "\n\nONE STANDARD HOUSEHOLD REPAIR COMPONENT AVAILABLE\n\n",
               "A small illustration shows a rubber washer.",
               "The machine appears to be offering an exchange, rather than a repair."
             ],
@@ -87884,9 +87884,9 @@
             "text": [
               "You deposit the broken fragments in the drawer.",
               "A small paper packet drops into the collection cup.",
-              "STANDARD HOUSEHOLD REPAIR COMPONENT — RUBBER SEALING WASHER",
+              "\n\nSTANDARD HOUSEHOLD REPAIR COMPONENT — RUBBER SEALING WASHER\n\n",
               "A drawer closes. The display lights up.",
-              "REPAIR SUCCESSFULLY COMPLETED",
+              "\n\nREPAIR SUCCESSFULLY COMPLETED\n\n",
               "You examine the packet. At least this appears to be something you could use."
             ],
             "choices": [
@@ -87918,9 +87918,9 @@
               "A folded paper collection tag hangs from the bin on a wire clip. One face reads COLLECT. The other reads RETURN TO HOUSEHOLD.",
               "The fold has come loose. A draught from the truck opens it, then closes it again.",
               "A little scanner passes over the tag.",
-              "COLLECT",
-              "RETURN TO HOUSEHOLD",
-              "COLLECT",
+              "\n\nCOLLECT",
+              "\n\nRETURN TO HOUSEHOLD",
+              "\n\nCOLLECT\n\n",
               "A nozzle deposits another dollop of foam beside the wheel."
             ],
             "choices": [
@@ -87940,7 +87940,7 @@
                 "result": [
                   "You fold the tag so COLLECT is visible. You take your hand away as the arm starts another cycle.",
                   "The tag springs open.",
-                  "RETURN TO HOUSEHOLD",
+                  "\n\nRETURN TO HOUSEHOLD\n\n",
                   "Another little spurt of foam lands beside the bin."
                 ]
               },
@@ -87962,7 +87962,7 @@
                 "result": [
                   "You refold the two sides of the tag and staple the paper edges together, leaving COLLECT visible.",
                   "The scanner passes over the tag.",
-                  "COLLECTION INSTRUCTIONS CONFIRMED",
+                  "\n\nCOLLECTION INSTRUCTIONS CONFIRMED\n\n",
                   "The arm lifts the bin and the foam around it in one piece.",
                   "You have finally found a perfectly ordinary reason to carry a stapler."
                 ]
@@ -88035,7 +88035,7 @@
                 "result": [
                   "You refold the two sides of the tag and staple the paper edges together, leaving COLLECT visible.",
                   "The scanner passes over the tag.",
-                  "COLLECTION INSTRUCTIONS CONFIRMED",
+                  "\n\nCOLLECTION INSTRUCTIONS CONFIRMED\n\n",
                   "The arm lifts the bin and the foam around it in one piece.",
                   "You have finally found a perfectly ordinary reason to carry a stapler."
                 ]
@@ -88106,7 +88106,7 @@
                 "result": [
                   "You fold the paper around the tag and secure it under the clip with COLLECT visible.",
                   "The scanner passes over it.",
-                  "COLLECTION INSTRUCTIONS CONFIRMED",
+                  "\n\nCOLLECTION INSTRUCTIONS CONFIRMED\n\n",
                   "The arm lifts the bin and its surroundings, along with the evening bulletin."
                 ]
               },
@@ -88207,7 +88207,7 @@
               "At the last bend in the pavement stands a municipal streetlamp.",
               "It is getting dark. The lamp isn't lit.",
               "A small control box on the side of the post bears a rather reassuring sign.",
-              "ON-DEMAND STREET LIGHTING\nLIGHT ONLY WHERE NEEDED",
+              "\n\nON-DEMAND STREET LIGHTING\nLIGHT ONLY WHERE NEEDED\n\n",
               "Below it is an illuminated arrow pointing to a hand lever. There is still enough daylight to see the pavement."
             ],
             "choices": [
@@ -88236,7 +88236,7 @@
             "focus": "neighborhood/lighting_control",
             "text": [
               "The flat end of a spring-loaded lever protrudes from the little control box. A metal guard runs beneath it.",
-              "KEEP LEVER DEPRESSED FOR DURATION OF JOURNEY",
+              "\n\nKEEP LEVER DEPRESSED FOR DURATION OF JOURNEY\n\n",
               "A smaller panel reads AUTOMATIC CUT-OFF AFTER ONE MINUTE.",
               "You look at the lever. You look at the stretch of pavement it is supposed to illuminate."
             ],
