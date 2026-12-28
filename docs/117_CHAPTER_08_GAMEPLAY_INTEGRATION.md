@@ -4,14 +4,14 @@
 
 **Authorization:** owner, 2026-12-27. The Chapter 8 narrative, the artwork and its final revisions, all four fatality popup messages and gameplay integration on review branches are owner-approved (storyboard `58ccbbf1`, `OWNER_APPROVAL_RECEIPT.json`; art source `80d03010`).
 
-**Review outcome:** Chapter 8 PMO review complete, 2026-12-27: approved subject to one final typography correction, the sign paragraphs of section 5. It is applied here.
+**Review outcome:** Chapter 8 PMO review complete, 2026-12-27: approved subject to one final typography correction, the sign paragraphs of section 5. It is applied here. **Merge and deployment authorized by the owner, 2026-12-27:** storyboard PR #100, then this PR, which deploys the public game.
 
-**Not authorized:** merging either PR, deploying either repository, starting Chapter 9. This is the review package.
+**Not authorized:** starting Chapter 9. The artwork reconciliation PRs (section 11, step 4) need separate approval.
 
 **Branches:**
 - **Game:** `agent/ch08-gameplay-integration-20261227`, from `main` `b7a1d00`.
 - **Storyboard:** `integration/ch08-gameplay-20261227`, from `main` `eb54bafb`. Its record is storyboard docs/159.
-- **Pin:** the game pins storyboard **`20586a4108c6c67d243a45701b1fcf26a7607f8f`**, the last commit there that changes `story/`. At merge the game is re-pinned to the storyboard merge commit (section 11), never to a review SHA.
+- **Pin:** the game pins storyboard **`4e59bec00ab594b3275c7eeb5f0c156dd3a38a82`**, the merge commit of PR #100 on its `main`. Its `story/` is identical to the reviewed `20586a4`, so only revision stamps changed here.
 - **Content:** `f8690faf22d9` (main) → **`4f7d5842133c`** (version 83350917).
 
 **Result:** 60 nodes, 39 approved native files, 3 items, 4 fatalities and 10 hidden checks are playable from Chapter 7's exit to the closed front door. No engine file changed: `game/js/` is identical to main. No owner ruling was needed.
@@ -54,7 +54,7 @@ No approved wording changed. The later sign paragraphs (section 5) add blank lin
 | Its artwork is bound pending integration | `story/runtime-settings.json`, `art/neighborhood.provenance.json` |
 | B04a's state | `art/neighborhood.conditional-art.json` |
 
-`story/` and `game/content/` are generated: `sync.js pull --rev 20586a4`, then `import.js`. No generated file was edited by hand.
+`story/` and `game/content/` are generated: `sync.js pull --rev 4e59bec`, then `import.js`. No generated file was edited by hand.
 
 **The pending binding is temporary by design.** Each record stays `approved` with `assetPath` null on the storyboard until the game merge exists. The importer binds a record only while the first SHA-256 its canonical notes name equals the installed file. Section 11 removes it.
 

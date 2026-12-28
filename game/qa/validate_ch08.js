@@ -47,7 +47,7 @@ const J = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 // Pins. Never edit to make a test pass.
-const LOCK_PIN = '20586a4108c6c67d243a45701b1fcf26a7607f8f'; // storyboard integration/ch08-gameplay-20261227 (its last story/ commit); the merge SHA after the merge (docs/117)
+const LOCK_PIN = '4e59bec00ab594b3275c7eeb5f0c156dd3a38a82'; // storyboard main, the merge of PR #100 (story/ as 20586a4 of its branch; docs/117)
 const REGISTERED = '19aa3af918f32140cb9b6584225e7bb63ea7f458'; // the storyboard revision the PNGs were copied from
 const SHA_SET = '6ae42dd73b55d718b44e55dd385d9d63fa88a076a3ba156c40624f9c0b8aa3ce'; // sha256 of the 39 sorted native SHA-256s of CH8_APPROVED_ART_BINDINGS.json (approval 58ccbbf1)
 const WORDS_SHA = '64e0018be4700b1ac9a95d7aea7948e2c116e8a49bb18fa866168b663cd64a34'; // sha256 of story/chapters/chapter-08.draft.json before the sign paragraphs (game 65e8b1b): the owner-approved text
