@@ -4,13 +4,15 @@
 
 **Authorization:** owner, 2026-12-27. The Chapter 8 narrative, the artwork and its final revisions, all four fatality popup messages and gameplay integration on review branches are owner-approved (storyboard `58ccbbf1`, `OWNER_APPROVAL_RECEIPT.json`; art source `80d03010`).
 
+**Review outcome:** Chapter 8 PMO review complete, 2026-12-27: approved subject to one final typography correction, the sign paragraphs of section 5. It is applied here.
+
 **Not authorized:** merging either PR, deploying either repository, starting Chapter 9. This is the review package.
 
 **Branches:**
 - **Game:** `agent/ch08-gameplay-integration-20261227`, from `main` `b7a1d00`.
 - **Storyboard:** `integration/ch08-gameplay-20261227`, from `main` `eb54bafb`. Its record is storyboard docs/159.
-- **Pin:** the game pins storyboard **`6803174dcb52c2805591edd4cf8a0a5438f1f684`**, the last commit there that changes `story/`. At merge the game is re-pinned to the storyboard merge commit (section 11), never to a review SHA.
-- **Content:** `f8690faf22d9` (main) → **`6609368f313a`** (version 106992489).
+- **Pin:** the game pins storyboard **`20586a4108c6c67d243a45701b1fcf26a7607f8f`**, the last commit there that changes `story/`. At merge the game is re-pinned to the storyboard merge commit (section 11), never to a review SHA.
+- **Content:** `f8690faf22d9` (main) → **`4f7d5842133c`** (version 83350917).
 
 **Result:** 60 nodes, 39 approved native files, 3 items, 4 fatalities and 10 hidden checks are playable from Chapter 7's exit to the closed front door. No engine file changed: `game/js/` is identical to main. No owner ruling was needed.
 
@@ -41,7 +43,7 @@ Storyboard docs/159 has the detail. Two things changed in chapter files, both re
 - `ch7_final_exit`'s one BEGIN AGAIN became one CONTINUE into Chapter 8; its narration is unchanged;
 - Chapter 8's metadata is activated and its four popup statuses went from `draft` to `owner-approved`.
 
-No approved story text changed.
+No approved wording changed. The later sign paragraphs (section 5) add blank lines only.
 
 ## 3. Sync and importer
 
@@ -52,7 +54,7 @@ No approved story text changed.
 | Its artwork is bound pending integration | `story/runtime-settings.json`, `art/neighborhood.provenance.json` |
 | B04a's state | `art/neighborhood.conditional-art.json` |
 
-`story/` and `game/content/` are generated: `sync.js pull --rev 6803174`, then `import.js`. No generated file was edited by hand.
+`story/` and `game/content/` are generated: `sync.js pull --rev 20586a4`, then `import.js`. No generated file was edited by hand.
 
 **The pending binding is temporary by design.** Each record stays `approved` with `assetPath` null on the storyboard until the game merge exists. The importer binds a record only while the first SHA-256 its canonical notes name equals the installed file. Section 11 removes it.
 
@@ -119,6 +121,12 @@ Every file is a byte-for-byte copy of its approved native PNG. `validate_ch08` c
 - **Popup copy** equals the approval receipt, character for character.
 - **Prologue to Chapter 7** equal game main's build, except `ch7_final_exit`'s one card.
 
+**Sign paragraphs (final typography correction).** Every standalone sign or display text now has its own paragraph: 54 signs, 53 edited runs, in 28 nodes. That covers the 21 places the review named, and the same treatment in action results.
+- **Source:** storyboard `20586a4`. Only blank lines at the edges of the sign runs were added. Without them the chapter file is byte for byte the approved text; `validate_ch08` proves it by hash.
+- **Kept as written:** line breaks inside a sign, inline mentions of a sign within a sentence, machine speech in quotation marks (`ch8_pavement_information`), and the END CHAPTER 8. line.
+- **Fit:** no line or paragraph is larger than its panel. The narration panel holds 16 lines and the close-up panel 6; longer passages use the existing CONTINUE pages. Because of the added blank lines, one narration passage (`ch8_utility_crossing`) and eight close-up passages now take one more page.
+- **Page turns in close-ups:** that panel breaks every six lines, as before, so some long signs continue on the next page. The engine was not changed.
+
 | Hidden d6 check | Needs | Pass | Fail |
 |---|---|---|---|
 | `ch8_pavement_plate` | 4, +1 if timed | `ch8_pavement_success` | SURFACE RESTORED |
@@ -184,30 +192,33 @@ SURFACE RESTORED, DEPOSIT RECEIVED, NO INTERRUPTION TO SERVICES and BREAKING NEW
 
 All runs were local: macOS, Node 20.20.2, Chromium + Firefox, muted. No paid CI was used; CI skips draft PRs.
 
-| Suite | Result |
+| Rerun on the corrected text (content `4f7d5842133c`) | Result |
 |---|---|
-| **`run_ch08_qa` (new)** | **Chromium 513/513, Firefox 513/513** |
-| **`validate_ch08` (new)** | **288/288** |
+| **`run_ch08_qa` (new)** | **Chromium 610/610, Firefox 610/610** |
+| **`validate_ch08` (new)** | **291/291** |
 | `run_ch07_qa` | 1260/1260 (630 per browser) |
-| `run_ch06_qa`, `run_ch06_inventory_qa` | 374/374, 166/166 |
-| `run_ch05_qa`, `run_ch04_qa`, `run_ch03_qa` | 130/130, 224/224, 248/248 |
-| `run_ch02_routes_qa`, `run_ch02_art_qa` | 346/346, 224/224 |
-| `run_ch01_routes_qa`, `run_ch01_art_qa` | 154/154, 164/164 |
+| `run_ch04_qa` | 224/224 |
 | `run_story_qa`, `run_death_controls_qa`, `run_locked_cards_qa` | 148/148, 106/106, 147/147 |
 | `run_printer_preload_qa`, `run_main_menu_qa`, `run_presentation_qa` | 60/60, 64/64, 28/28 |
 | `run_end_presentation_qa`, `validate_assets` with browsers | pass, 100/100 |
-| M2 reception fixture, polish lab | 528/528, 143/143 |
-| Layout lab | only its 8 known failures, as on main |
-| `validate_ch07`, `validate_ch06`, Chapter 6 inventory | 767/767, 389/389, 233/233 |
-| `validate_ch05`, Chapter 4 redesign, `validate_ch03` | 270/270, 533/533, 453/453 |
-| Chapter 2 art and routes, Chapter 1 art | 326/326, 157/157, 261/261 |
-| Story, routes, main menu, death controls, presentation | 195/195, 49/49, 20/20, 45/45, 33/33 |
-| Assets, artifact policy | 62/62, 262/262 |
+| Every other content suite in `qa.yml` (24 steps) | all pass |
 | Story import suite | 110/110 |
 | Import, `sync.js verify`, `verify --online`, storyboard drift | pass |
+| Review starts: full rebuild compared with the committed files | byte-identical, all 5 files |
+
+| Passed on `6609368f313a`, not repeated | Result |
+|---|---|
+| `run_ch06_qa`, `run_ch06_inventory_qa` | 374/374, 166/166 |
+| `run_ch05_qa`, `run_ch03_qa` | 130/130, 248/248 |
+| `run_ch02_routes_qa`, `run_ch02_art_qa` | 346/346, 224/224 |
+| `run_ch01_routes_qa`, `run_ch01_art_qa` | 154/154, 164/164 |
+| M2 reception fixture, polish lab | 528/528, 143/143 |
+| Layout lab | only its 8 known failures, as on main |
 
 - **Negative controls.** In a throwaway copy, one changed byte in C02, one in B04a, one changed popup word and a changed END CHAPTER 8. were each caught by the check meant for it, and nothing else failed.
-- **No failure had to be compared with main.** The only failing checks are the layout lab's 8 known ones, which are listed by name in the repository.
+- **Why some suites were not repeated.** They play Prologue to Chapter 6 or fixtures that do not use the story. The correction changes only Chapter 8 text, and no engine file or image changed.
+- **One timing miss, fixed in the suite.** In the first run on the corrected text, Chromium's check of one death popup read its picture's size before the picture had loaded. The pixel comparison of that same popup passed. The suite now waits for the picture; the size and pixel checks are unchanged.
+- **New checks for the sign paragraphs.** Signs stand alone in the authored text, in the transcript and on screen. No line or paragraph is larger than its panel, and each passage is shown to its end.
 - **How the runs were split.** Independent suites, browsers and importer sections ran at the same time. No check was skipped or shortened for speed.
 - **Updated expectations in older suites.** Chapter 7's exit now leads into Chapter 8, and chapter lists, totals and pins include Chapter 8. No check was removed. Two named exceptions were added, in the form earlier chapters use: the card id `control` in the engine-vocabulary check, and `/` in `ch8_bridge_control`'s text in the glyph check.
 
@@ -220,12 +231,12 @@ All runs were local: macOS, Node 20.20.2, Chromium + Firefox, muted. No paid CI 
    - **Chapter 8 inventory**, **hidden rolls** (each check, passing and failing) and **fatal endings**.
 3. Each start stands one input before its moment, and its note names that input. Nine starts use the full-kit arrival profile, because no genuine review playthrough carries that item; they say so.
 4. To play from the beginning, open `/game/index.html`.
-5. Screenshots: branch [`review/ch08-gameplay-captures-20261227`](https://github.com/InterstellarHarvest/out-of-order/tree/review/ch08-gameplay-captures-20261227), screenshots only, never merged.
+5. Screenshots: branch [`review/ch08-gameplay-captures-20261227`](https://github.com/InterstellarHarvest/out-of-order/tree/review/ch08-gameplay-captures-20261227), screenshots only, never merged. Section 8 shows the sign paragraphs.
 
 ## 11. Merge and reconciliation (after the owner's approval)
 
 1. Merge the storyboard PR normally (never squash or rebase). Its `main` publishes to Pages.
-2. Re-pin this branch to the storyboard merge commit: `node tools/story-sync/sync.js pull --rev <merge>`. Only revision stamps may change; the content hash stays `6609368f313a`. Move the suites' storyboard pins, then rerun the content job and `run_ch08_qa.js`.
+2. Re-pin this branch to the storyboard merge commit: `node tools/story-sync/sync.js pull --rev <merge>`. Only revision stamps may change; the content hash stays `4f7d5842133c`. Move the suites' storyboard pins, then rerun the content job and `run_ch08_qa.js`.
 3. Merge the game PR normally. **This deploys the public game**, so it needs the owner's explicit go-ahead.
 4. Reconcile in separate PRs, as for Chapters 5–7:
    - storyboard: `assetPath` = `suggestedFilename` for the 38 records; the four death sources and the death export; `sync.js publish --storyboard` from the merged game commit;
@@ -233,10 +244,10 @@ All runs were local: macOS, Node 20.20.2, Chromium + Firefox, muted. No paid CI 
 
 ## 12. Remaining issues
 
-None of these blocks review. Items 1 and 2 are owner decisions; nothing was changed for them.
+The owner has accepted items 1 to 3. None of these blocks the merge.
 
-1. **Sign text runs into the narration.** Capitalized sign wording and the sentence after it share a line, for example "SHOP WITHOUT CASH!" followed directly by the household account text. It happens in 21 places and matches Chapter 7's approved signs. A line break would be a whitespace-only story edit, made on the storyboard.
-2. **Some scenes stay the same after an action.** The news sample is still in its slot once taken, and the service truck and refuse bin do not change. This follows the approved artwork plan, whose only extra variant is B04a.
-3. **`/` draws as `-`** in the bridge control's text. This is the existing glyph ruling, as in Chapter 5.
-4. **B04a with the token already spent** cannot be reached in play; it is proved on a constructed state only.
+1. **Some scenes stay the same after an action.** The news sample is still in its slot once taken, and the service truck and refuse bin do not change. This follows the approved artwork plan, whose only extra variant is B04a.
+2. **`/` draws as `-`** in the bridge control's text. This is the existing glyph ruling, as in Chapter 5.
+3. **B04a with the token already spent** cannot be reached in play; it is proved on a constructed state only.
+4. **Some long signs in close-ups cross a page turn.** The close-up panel shows six lines at a time, as before. The most visible case is the repair window, where a wrapped sign line leaves "MATERIAL" at the top of the second page. Avoiding it would need a wording or engine change.
 5. **Older open items, unrelated to Chapter 8:** issue #42 (a Firefox timing race in the M2 fixture) and the layout lab's 8 known failures. Both exist on main.
