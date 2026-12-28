@@ -107,6 +107,7 @@ const PROVENANCE = ['art/house_of_tomorrow.provenance.json', 'art/house_of_tomor
   'art/transportation.provenance.json', 'art/transportation.conditional-art.json',
   // Chapter 8 (docs/117): its 38 records (bound pending integration, reconciled in section 13) and its one conditional Focus reference (B04a), pinned the same way.
   'art/neighborhood.provenance.json', 'art/neighborhood.conditional-art.json'];
+const Layout = require('./art_layout.js'); // docs/118: earlier commits and receipts name the art by its path before the move
 const REDESIGN_RECEIPT = 'docs/108_ch04_storyboard_integration_receipt_20261201.json';
 // Game issue #37 (docs/113): the 19 approved v06 main-menu sprites are pinned by the menu manifest's own SHA-256s; the
 // manifest, its README and the design lock (taken byte-exact from the menu intake) are pinned by exact hash here.
@@ -116,7 +117,7 @@ const MENU_DATA = {
   'art/ui/main_menu/README.md': 'a679623d1b7c08344e7f4a4697cdef94b89aee9c4e3e037b6955127fdd87ebdb',
   'design/main_menu_out_of_order.lock.json': '42e20d7901f1546a30e8740caebafc80cd28ffa3a8ed742dceb609d3925aacca'
 };
-const STORY_UI_DATA = ['art/ui/shell/narrative-overlay.manifest.js'].concat(PROVENANCE);
+const STORY_UI_DATA = ['art/layout-map.json', /* docs/118, proved by validate_art_layout.js */ 'art/ui/shell/narrative-overlay.manifest.js'].concat(PROVENANCE);
 const PANEL_ART = 'art/ui/overlays/notes_files_panel.png'; // NOTES v1 (lab option only since Round 2)
 const FILES_PANEL = 'art/ui/overlays/files_panel.png';
 const NOTES_V2 = 'art/ui/overlays/notes_panel_v2.png'; // NOTES (production since Round 2, docs/82)
@@ -246,7 +247,9 @@ function staticChecks() {
   // unrelated to M1. It now pins exactly the M1 runtime art, design contracts and lab (M1_PROTECTED).
   const changedSinceStart = git('diff', '--name-only', '--diff-filter=MDRTC', START_SHA, '--', ...M1_PROTECTED).split('\n').filter(Boolean);
   // The lab's own regenerated QA results and screenshots are output, not M1 source.
-  const outside = changedSinceStart.filter((f) => !MAINTENANCE.includes(f) && !/^tools\/layout-lab\/qa\/(qa_results\.json|screenshots\/)/.test(f));
+  // docs/118: art filed into a chapter folder counts as unchanged only while its bytes equal the M2 start's.
+  const onlyMoved = (f) => Layout.was(f) !== f && git('rev-parse', `${START_SHA}:${Layout.was(f)}`) === git('hash-object', f);
+  const outside = changedSinceStart.filter((f) => !MAINTENANCE.includes(f) && !onlyMoved(f) && !/^tools\/layout-lab\/qa\/(qa_results\.json|screenshots\/)/.test(f));
   check(b, 'M1 UI art, actions, items, design and lab are unchanged since M2 began, apart from the owner\'s recorded edits', outside.length === 0, outside);
   // The owner's item-inspector column overlay (docs/45 section 7) is pinned by hash and used
   // directly by the reception inspector. Remaining unapproved art is drawn as DEV placeholders.
@@ -265,7 +268,7 @@ function staticChecks() {
   PROVENANCE.forEach((f) => { const j = JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')); (j.images || j.references).forEach((r) => { provenanceArt[r.path] = r.sha256; }); });
   // Game issue #32 (docs/108): the 30 approved Chapter 4 redesign frames are pinned by the storyboard integration receipt,
   // including the 6 canonically unbound bases the build installs but does not show.
-  JSON.parse(fs.readFileSync(path.join(ROOT, REDESIGN_RECEIPT), 'utf8')).frames.forEach((r) => { provenanceArt[r.path] = r.sha256; });
+  JSON.parse(fs.readFileSync(path.join(ROOT, REDESIGN_RECEIPT), 'utf8')).frames.forEach((r) => { provenanceArt[Layout.now(r.path)] = r.sha256; });
   JSON.parse(fs.readFileSync(path.join(ROOT, MENU_MANIFEST), 'utf8')).files.forEach((r) => { provenanceArt['art/ui/main_menu/' + r.path] = r.sha256; });
   Object.keys(MENU_DATA).forEach((f) => { provenanceArt[f] = MENU_DATA[f]; });
   const pinnedByProvenance = (f) => f in provenanceArt && fs.existsSync(path.join(ROOT, f)) && sha256(fs.readFileSync(path.join(ROOT, f))) === provenanceArt[f];
@@ -417,7 +420,7 @@ function staticChecks() {
   });
   check(b, 'all action glyphs match actions.json hashes', glyphBad.length === 0, glyphBad);
   check(b, 'bathroom pass slot art is byte-identical to the M2 start commit',
-    git('rev-parse', `${START_SHA}:${PASS_PATH}`) === git('hash-object', PASS_PATH));
+    git('rev-parse', `${START_SHA}:${Layout.was(PASS_PATH)}`) === git('hash-object', PASS_PATH));
   check(b, 'the locked geometry contract is unchanged', git('rev-parse', `${START_SHA}:design/ui_locked_component_contract_v1.json`)
     === git('hash-object', 'design/ui_locked_component_contract_v1.json'));
   const route = Rules.validate(content, Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'art/ui/sprites/fonts/locked_pixel_font_atlas.json'))).mapping));
