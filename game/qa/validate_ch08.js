@@ -51,7 +51,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // Reconciled (docs/117 section 13): the storyboard gave each record its production assetPath and was published from game main d109b73 as
 // integrating the 38 records; the pending binding is gone. Before it: storyboard main
 // 4e59bec, the merge of PR #100 (story/ as 20586a4 of its branch).
-const LOCK_PIN = '2854ba6a6a7c36b20ce33f5084da685ad58cd3cb'; // storyboard integration/art-chapter-folders-20261227, art filed by chapter and location (docs/118); before it: storyboard main, the merge of PR #101, the Chapter 8 art reconciliation (story/ as 8c953a4 of its branch)
+const LOCK_PIN = '575dac4b8afce339f3a0be62dfaa199ce8046a0c'; // storyboard integration/art-chapter-folders-20261227, art filed by chapter and location (docs/118); before it: storyboard main, the merge of PR #101, the Chapter 8 art reconciliation (story/ as 8c953a4 of its branch)
 const REGISTERED = '19aa3af918f32140cb9b6584225e7bb63ea7f458'; // the storyboard revision the PNGs were copied from
 const SHA_SET = '6ae42dd73b55d718b44e55dd385d9d63fa88a076a3ba156c40624f9c0b8aa3ce'; // sha256 of the 39 sorted native SHA-256s of CH8_APPROVED_ART_BINDINGS.json (approval 58ccbbf1)
 const WORDS_SHA = '64e0018be4700b1ac9a95d7aea7948e2c116e8a49bb18fa866168b663cd64a34'; // sha256 of story/chapters/chapter-08.draft.json before the sign paragraphs (game 65e8b1b): the owner-approved text
