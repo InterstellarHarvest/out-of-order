@@ -55,12 +55,12 @@ then open <http://localhost:8137/game/index.html>.
   weight, physical presses, the no-hover rule) is ported from `tools/layout-lab/js/`. The lab is not
   modified and keeps its own QA.
 - **Art** is only approved files:
-  - the shell, the 29-sprite package, the fonts, the action glyphs and `art/items/bathroom_pass_slot.png`;
+  - the shell, the 29-sprite package, the fonts, the action glyphs and `art/items/Ch0_the_last_good_day/bathroom_pass_slot.png`;
   - the approved reception art (docs/56, docs/57), on separate layers:
-    - the scene `art/scenes/conference_hall/reception/reception_scene.png`, 314×206 shown at 4×;
-    - the portrait background `art/portraits/receptionist/reception_background.png`, 564×278 at 1×;
-    - the receptionist `art/portraits/receptionist/receptionist_idle.png`, 564×278 at 1×.
-  - the inspector art (docs/58): `art/items/bathroom_pass_inspect.png`, and the one static X `art/ui/sprites/inspect_close.png` (docs/64; the UP/DOWN pair is retired);
+    - the scene `art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png`, 314×206 shown at 4×;
+    - the portrait background `art/scenes/Ch0_the_last_good_day/conference_hall/reception_background.png`, 564×278 at 1×;
+    - the receptionist `art/portraits/Ch0_the_last_good_day/receptionist/receptionist_idle.png`, 564×278 at 1×.
+  - the inspector art (docs/58): `art/items/Ch0_the_last_good_day/bathroom_pass_inspect.png`, and the one static X `art/ui/sprites/inspect_close.png` (docs/64; the UP/DOWN pair is retired);
   - the NOTES panel `art/ui/overlays/notes_panel_v2.png` (docs/63; production since Round 2, docs/82; the earlier `notes_files_panel.png` stays as the polish lab's v1 option), the FILES panel `art/ui/overlays/files_panel.png` (docs/63) and the item-received slip `art/ui/overlays/item_received_slip.png` (docs/61; 500 ms fade-in since Round 2).
 
   The tooltip box is CSS (docs/61). The only remaining placeholders are development safety paths (`js/placeholders.js`): QA-only slot art, and the inspect-art fallback for an item whose `inspectArt` is null.

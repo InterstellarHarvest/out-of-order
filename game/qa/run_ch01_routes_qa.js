@@ -231,7 +231,7 @@ async function run(browserName,base){
         check(browserName,spec.name,'text/photo brief keeps the protagonist faceless (head out of frame)',
           /YOUR HEAD IS OUT OF FRAME/.test(photo.description) && /FORWARD-FACING SHOES/.test(photo.description)
           && /Your head is entirely out of frame/.test(portraitNode.text)
-          && photo.slotArt==='art/items/family_portrait_photo_slot.png' && photo.inspectArt==='art/items/family_portrait_photo_inspect.png');
+          && photo.slotArt==='art/items/Ch1_house_of_tomorrow/family_portrait_photo_slot.png' && photo.inspectArt==='art/items/Ch1_house_of_tomorrow/family_portrait_photo_inspect.png');
       }
       await shot(page,browserName+'_'+spec.name);
       check(browserName,spec.name,'no browser or console errors',errors.length===0,errors);

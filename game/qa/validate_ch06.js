@@ -27,6 +27,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const Layout = require('./art_layout.js'); // docs/118: earlier builds and receipts name the paths before the art/ move
 const vm = require('vm');
 const zlib = require('zlib');
 const crypto = require('crypto');
@@ -159,7 +160,7 @@ function alphaValues(buf) {
     const b = byPath.get(i.path);
     check(g, i.key + ': built from its canonical path, integrated, unbound', b && !b.binding && b.sha256 === i.sha256 && b.status === 'integrated');
   }
-  for (const id of CH6_ITEMS) check(g, id + ': the item shows its approved slot and inspect art', story.items[id] && story.items[id].slotArt === 'art/items/catering/' + id + '_slot.png' && story.items[id].inspectArt === 'art/items/catering/' + id + '_inspect.png');
+  for (const id of CH6_ITEMS) check(g, id + ': the item shows its approved slot and inspect art', story.items[id] && story.items[id].slotArt === 'art/items/Ch6_at_your_service/' + id + '_slot.png' && story.items[id].inspectArt === 'art/items/Ch6_at_your_service/' + id + '_inspect.png');
   check(g, 'the build is the production profile (no DEV PLACEHOLDER art)', story.profile === 'production');
 }
 
@@ -171,7 +172,7 @@ function alphaValues(buf) {
     && refs.every((r) => r.surface === 'focus' && /^catering\//.test(r.base) && ART.focus[r.base] && /^tools\/prologue-art-lab\/assets\/approved\/conditional-production-references\/chapter-06\//.test(r.source.path))
     && orig.every((r) => r.source.revision === REGISTERED));
   check(g, 'the handle-removed cabinet: the owner-approved E06 v01 (review commit ' + HANDLE_REMOVED.review.slice(0, 7) + '), registered at the enhancement revision, a state of the cabinet Focus', enh.length === 1 && enh[0].sha256 === HANDLE_REMOVED.sha256 && enh[0].source.revision === REGISTERED_AT
-    && enh[0].source.review.commit === HANDLE_REMOVED.review && enh[0].base === 'catering/industrial_scullery/pressure_cabinet' && enh[0].path === 'art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_removed.png' && !enh[0].unbound);
+    && enh[0].source.review.commit === HANDLE_REMOVED.review && enh[0].base === 'catering/industrial_scullery/pressure_cabinet' && enh[0].path === 'art/focus/Ch6_at_your_service/scullery/pressure_cabinet_handle_removed.png' && !enh[0].unbound);
   for (const r of refs) {
     const f = path.join(ROOT, r.path), ok = fs.existsSync(f), buf = ok ? fs.readFileSync(f) : Buffer.alloc(0), p = ok ? png(buf) : {};
     check(g, r.id + ': byte for byte at ' + r.path + ', 564x278 opaque', ok && sha256(buf) === r.sha256 && gitBlob(buf) === r.gitBlob && p.w === 564 && p.h === 278 && (p.type === 2 || (p.type === 3 && !p.trns)));
@@ -259,7 +260,7 @@ function alphaValues(buf) {
 {
   const g = 'earlier';
   let main = null;
-  try { const box = { module: { exports: {} } }; vm.runInNewContext(execFileSync('git', ['show', MAIN + ':game/content/story.generated.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }), box); main = box.module.exports.story; } catch (e) { main = null; }
+  try { const box = { module: { exports: {} } }; vm.runInNewContext(execFileSync('git', ['show', MAIN + ':game/content/story.generated.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }), box); main = Layout.relocate(box.module.exports.story); } catch (e) { main = null; }
   check(g, 'game main ' + MAIN.slice(0, 7) + '\'s build is readable (git)', !!main);
   if (main) {
     const earlier = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04'];

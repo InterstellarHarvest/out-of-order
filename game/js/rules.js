@@ -525,11 +525,11 @@
     cast: 'receptionist',
     title: 'RECEPTION',
     assets: {
-      scenes: { 'conference_hall/reception': 'art/scenes/conference_hall/reception/reception_scene.png' },
+      scenes: { 'conference_hall/reception': 'art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png' },
       portraits: {
         receptionist: {
-          backgrounds: { reception: 'art/portraits/receptionist/reception_background.png' },
-          poses: { idle: 'art/portraits/receptionist/receptionist_idle.png' },
+          backgrounds: { reception: 'art/scenes/Ch0_the_last_good_day/conference_hall/reception_background.png' },
+          poses: { idle: 'art/portraits/Ch0_the_last_good_day/receptionist/receptionist_idle.png' },
           background: 'reception',
           pose: 'idle'
         }

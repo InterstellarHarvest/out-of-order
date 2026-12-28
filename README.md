@@ -41,9 +41,13 @@ art/
     sprites/                      the package's sprites (choice_cards, controls, fonts, inventory)
     fonts/                        chosen baked faces, with licences/
   actions/                        final 96x96 action-button sprites, named by action; actions.json
-  items/                          inventory items: <item>_slot.png (96x96) and <item>_inspect.png
-  portraits/                      later
-  scenes/<location>/<scene>/      later, e.g. conference_hall/reception (chapter folders may come)
+  scenes/ChN_<title>/<location>/  story images, by chapter, then by place (docs/118); each place holds its
+                                  base image, its states and its conversation backgrounds
+  focus/ChN_<title>/<location>/   close-ups, with the same place names
+  portraits/ChN_<title>/<who>/    characters
+  items/ChN_<title>/              <item>_slot.png (96x96) and <item>_inspect.png, in the chapter that first gives the item
+  deaths/ChN_<title>/             fatal endings
+  layout-map.json                 where each image was before the folders were organised by chapter
 tools/layout-lab/                 the placement lab; open index.html locally (see its README)
 docs/  design/                    design notes, decisions, contracts
 ```

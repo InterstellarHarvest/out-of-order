@@ -10,7 +10,7 @@
       "id": "bottle_return_empty",
       "surface": "focus",
       "base": "neighborhood/bottle_return",
-      "path": "art/focus/neighborhood/bottle_return/states/bottle_return_empty.png",
+      "path": "art/focus/Ch8_there_goes_the_neighborhood/shops/bottle_return_empty.png",
       "sha256": "1dbc4d0f3c6a63916586b4ec3644968e6517e94c776f524a4b959acedb5e9c22",
       "gitBlob": "8168ee1edaf7778acad24422f811ca9ce070f16a",
       "width": 564,

@@ -202,7 +202,7 @@ const server = http.createServer((req, res) => {
       }
       await page.screenshot({ path: path.join(OUT, B + '-' + id + '.png') });
       if (id === 'ch5-boathouse-collapse') {
-        const intact = sceneFile('security_park/boathouse_restroom'), after = 'art/scenes/security_park/boathouse_restroom/states/collapse_aftermath.png';
+        const intact = sceneFile('security_park/boathouse_restroom'), after = 'art/scenes/Ch5_for_your_protection/boathouse/boathouse_restroom_collapse_aftermath.png';
         check(B, 'b31', 'the impact node shows the intact cubicle throughout; the aftermath never appears before its own node', node === 'ch5_boathouse_toilet_collapse' && samples.filter((x) => x.node === 'ch5_boathouse_toilet_collapse').every((x) => x.path === intact), [...new Set(samples.map((x) => x.node + ' ' + x.path))]);
         await take(page, { choice: await page.evaluate(() => window.CYOA_GAME.ui.cards[0].id) }); await settle(page); await pageOn(page);
         const px = await pixels(page, 'scene', [{ url: '/' + after, scale: 4, x: 0, y: 0 }]);

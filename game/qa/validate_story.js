@@ -126,8 +126,8 @@ function seedFor(story, script, check, ok) {
   // game/qa/validate_assets.js checks the registry, the files and the browser's use of them.
   const stage = fs.readFileSync(path.join(ROOT, 'game/js/stage.js'), 'utf8');
   const p = story.assets.portraits.receptionist;
-  const drawn = ['art/scenes/conference_hall/reception/reception_scene.png', 'art/portraits/receptionist/reception_background.png',
-    'art/portraits/receptionist/receptionist_idle.png'];
+  const drawn = ['art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png', 'art/scenes/Ch0_the_last_good_day/conference_hall/reception_background.png',
+    'art/portraits/Ch0_the_last_good_day/receptionist/receptionist_idle.png'];
   check(G, 'fromV1 registers exactly the art the game draws (scene, portrait background, receptionist), and stage.js holds no second copy',
     same(drawn, [story.assets.scenes['conference_hall/reception'], p.backgrounds[p.background], p.poses[p.pose]])
     && !/art\/(scenes|portraits|items)\//.test(stage) && !/RECEPTION_ART/.test(stage) && /G\.artRegistry = function \(story\)/.test(stage),

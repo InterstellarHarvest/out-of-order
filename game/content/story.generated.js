@@ -7,33 +7,33 @@
     "channel": "preview",
     "story": "the-acceptable-error",
     "storySchema": "cyoa-story-v2",
-    "contentHash": "4f7d5842133c0d08b32e8df3a05e840fd12d79ab6809cf96928dc0e590aeb6a9",
-    "version": 83350917,
+    "contentHash": "6917da6d3c78ac26b40543ade4fb91ab7b95c22c9d3a83544ce04a9fa159416c",
+    "version": 110198183,
     "sources": [
       {
         "path": "art/catering.conditional-art.json",
-        "sha256": "d3c2fb23846f6f9f9e88ef6827167b40e6c4ed8adf069fbfdaa543b1df971b48",
-        "gitBlob": "0a842fcf0eb879ae4e2e28b9df6182f7d44cd78d"
+        "sha256": "2c5b66d86a792c188c01d3817e99be6f51e54a873fed2f78103d2204720b59b4",
+        "gitBlob": "fb028e3b76e915750ea8409395d2eb879af08a27"
       },
       {
         "path": "art/grand_bellevue.conditional-art.json",
-        "sha256": "0e1f196b610d90db95546b75c5f1c3364b7c2c9ede9469b39a4a5372cc686846",
-        "gitBlob": "eaa23c8cd74f506454d85f562f24db04ebbbe044"
+        "sha256": "c8849e1f6ca0155dd4e5e2a2d2d6e64c0effbbabb14d5288bfbecd18614bd1ec",
+        "gitBlob": "749951807f29d67d6a3068d36fbee387fe411305"
       },
       {
         "path": "art/neighborhood.conditional-art.json",
-        "sha256": "8446237033e6d4bad9a78c3b4cd047de91e99f38401c93c94d15bff515323925",
-        "gitBlob": "278a6cc379c23a643525cc0fff75d8785e7adebe"
+        "sha256": "e156b142cf828dd8de5ce42083c9fd52598e308328d3a997f919aab2e269748b",
+        "gitBlob": "e87b60d9d2f23165b87aa976fc28dd9f485ec169"
       },
       {
         "path": "art/transportation.conditional-art.json",
-        "sha256": "06adf99eea815ec5c839974f7537b7f17354a2bade39c9abb7ca61b5ded4e183",
-        "gitBlob": "44ddcbe1585072bcf1251b5b6133f28fd8966e3c"
+        "sha256": "9264f0e4889dba3a8cdd0db4b2e2db075b5b9b123eea519d0c52e9a665bff117",
+        "gitBlob": "d8fcae53565f2b3617a97cd955a693888eb5da4b"
       },
       {
         "path": "story/artwork.draft.json",
-        "sha256": "0d56a5f0602e5938c6adeecfd9d1e3f4f988bc620e5b7cf46893f2534b5e6732",
-        "gitBlob": "15c2fab334763f75c40fb34b13b1061d3e060b79"
+        "sha256": "a16792ebf9de1001f171ead44d0d3a258f48a4435d181e63fc9da1e21fa34436",
+        "gitBlob": "d78d5cea695bd5b9018376f919e74e31b9c6d195"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
@@ -82,13 +82,13 @@
       },
       {
         "path": "story/death-presentations.export.json",
-        "sha256": "2f78080898ee15a5ca0fc1d7bbcad34004c1e0c25345676815416f51e0f43031",
-        "gitBlob": "88af7bc340413f127da4645d083fd0c32cd2cfde"
+        "sha256": "5efeab2fbba36c18801d09504aadbadb353f45a7d534f56c62da1efb9605f336",
+        "gitBlob": "c1bae7b68648c58cc303764842c41980697f761c"
       },
       {
         "path": "story/items.draft.json",
-        "sha256": "b91b1520d09fd957c9cd9bfb0ccb3c447be96143d67fd64e5b240bd0106afd59",
-        "gitBlob": "be8f1602b6b1ee8cc100b6260447e99f30273a8f"
+        "sha256": "3c6fd56200485316aeb91a67de68b3fdfdd6729680c912ff1a70f119ac557a0f",
+        "gitBlob": "16eecdd39f188b78bcd2d138bbf04870808960e1"
       },
       {
         "path": "story/runtime-settings.json",
@@ -153,7 +153,7 @@
       {
         "kind": "background-reference",
         "id": "boiler_inspection_hold_close",
-        "path": "art/portraits/grand_bellevue/backgrounds/states/boiler_inspection_hold_close.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/boiler_inspection_hold_close.png",
         "status": "approved",
         "sha256": "01e200de1f21d56328dc876166bcc77ecd0bd43ba8ab7fee556f514bfcb2af0f",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -161,7 +161,7 @@
       {
         "kind": "background-reference",
         "id": "boiler_relieved_close",
-        "path": "art/portraits/grand_bellevue/backgrounds/states/boiler_relieved_close.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/boiler_relieved_close.png",
         "status": "approved",
         "sha256": "25b3b3bf50e84fe62510b43cda9072e976ad4c316eea8223ed04a0668d784692",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -169,7 +169,7 @@
       {
         "kind": "background-reference",
         "id": "boiler_staff_access_close",
-        "path": "art/portraits/grand_bellevue/backgrounds/states/boiler_staff_access_close.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/boiler_staff_access_close.png",
         "status": "approved",
         "sha256": "fb67d5ae76b4f91de9995ed6095e396b769e688bbcc3f9e8931ae4a8ec56b7ea",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -177,7 +177,7 @@
       {
         "kind": "background-reference",
         "id": "restroom_active_leak_close",
-        "path": "art/portraits/grand_bellevue/backgrounds/states/restroom_active_leak_close.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_active_leak_close.png",
         "status": "approved",
         "sha256": "35a8f8297da89038a0a7b30596363bfa6ad86e3edc6b02bf0efb360a4dc3a46a",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -185,7 +185,7 @@
       {
         "kind": "background-reference",
         "id": "staff_lavatory_cleared_close",
-        "path": "art/portraits/grand_bellevue/backgrounds/states/staff_lavatory_cleared_close.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory_cleared_close.png",
         "status": "approved",
         "sha256": "7eb87b07f2f1390e2e2d278c3f757d66db1e0afd8bcf716821bf9c324eeeb668",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -193,7 +193,7 @@
       {
         "kind": "background-reference",
         "id": "staff_lavatory_permit_close",
-        "path": "art/portraits/grand_bellevue/backgrounds/states/staff_lavatory_permit_close.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory_permit_close.png",
         "status": "approved",
         "sha256": "2bd720955c229d775d9b5f55ecb2bea4b74670c1e00517231e2d771d58e82831",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -201,7 +201,7 @@
       {
         "kind": "background-reference",
         "id": "threshold_rubber_band_fender",
-        "path": "art/portraits/grand_bellevue/backgrounds/states/threshold_rubber_band_fender.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/service_passage/threshold_rubber_band_fender_portrait_background.png",
         "status": "approved",
         "sha256": "7c4261a915e62c91f394942eac5fe7c0e6f5fc847fcc68b248494cf76c0c850b",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -209,7 +209,7 @@
       {
         "kind": "background-reference",
         "id": "threshold_water_emerging",
-        "path": "art/portraits/grand_bellevue/backgrounds/states/threshold_water_emerging.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/service_passage/threshold_water_emerging_portrait_background.png",
         "status": "approved",
         "sha256": "b5b1b1d0cc775cc02cfb61447efe12950fe78ca3e6184602b07c42dac9cb6f65",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -217,7 +217,7 @@
       {
         "kind": "background-reference",
         "id": "threshold_wheel_mounted",
-        "path": "art/portraits/grand_bellevue/backgrounds/states/threshold_wheel_mounted.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/service_passage/threshold_wheel_mounted_portrait_background.png",
         "status": "approved",
         "sha256": "ba0e7961134a632a522331f57945dd7889f9ae158a27a67e1cadc16cbdf1afc9",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -225,7 +225,7 @@
       {
         "kind": "background-reference",
         "id": "threshold_wheel_removed",
-        "path": "art/portraits/grand_bellevue/backgrounds/states/threshold_wheel_removed.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/service_passage/threshold_wheel_removed_portrait_background.png",
         "status": "approved",
         "sha256": "cc9d19c2413df5b017b72592e3d5c676a84ad0ad91c354093a0a9e0199233e7d",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -233,7 +233,7 @@
       {
         "kind": "focus-reference",
         "id": "bottle_return_empty",
-        "path": "art/focus/neighborhood/bottle_return/states/bottle_return_empty.png",
+        "path": "art/focus/Ch8_there_goes_the_neighborhood/shops/bottle_return_empty.png",
         "status": "approved",
         "sha256": "1dbc4d0f3c6a63916586b4ec3644968e6517e94c776f524a4b959acedb5e9c22",
         "conditional": "art/neighborhood.conditional-art.json"
@@ -241,7 +241,7 @@
       {
         "kind": "focus-reference",
         "id": "chair_seam_open",
-        "path": "art/focus/grand_bellevue/auction_floor/chair_armrest/states/chair_seam_open.png",
+        "path": "art/focus/Ch4_something_old_something_sold/lobby/chair_seam_open.png",
         "status": "approved",
         "sha256": "a90e705303261114f882f0f270c195716f1a6e6b7384f6792373bc650c9b204c",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -249,7 +249,7 @@
       {
         "kind": "focus-reference",
         "id": "collection_ring_slipped",
-        "path": "art/focus/grand_bellevue/collection_stairs/chair_armrest/states/collection_ring_slipped.png",
+        "path": "art/focus/Ch4_something_old_something_sold/service_passage/collection_ring_slipped.png",
         "status": "approved",
         "sha256": "afc5ba21cf2b472a762538ee9bbeb8ae571f64e27815d36a3849fd9ba5dd6846",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -257,7 +257,7 @@
       {
         "kind": "focus-reference",
         "id": "delivery_terminal_printed",
-        "path": "art/focus/catering/distribution_hall/delivery_machine/states/delivery_terminal_printed.png",
+        "path": "art/focus/Ch6_at_your_service/distribution_hall/delivery_terminal_printed.png",
         "status": "approved",
         "sha256": "29ce58c67a7ee2763c6ec34050674621a5c030c9af9d6b64b2518e242725a262",
         "conditional": "art/catering.conditional-art.json"
@@ -265,7 +265,7 @@
       {
         "kind": "focus-reference",
         "id": "pressure_cabinet_handle_installed",
-        "path": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_installed.png",
+        "path": "art/focus/Ch6_at_your_service/scullery/pressure_cabinet_handle_installed.png",
         "status": "approved",
         "sha256": "56ff93f208ed47bfd7029b6d1cde81fd0579d7394035381711e979927876f722",
         "conditional": "art/catering.conditional-art.json"
@@ -273,7 +273,7 @@
       {
         "kind": "focus-reference",
         "id": "pressure_cabinet_handle_removed",
-        "path": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_removed.png",
+        "path": "art/focus/Ch6_at_your_service/scullery/pressure_cabinet_handle_removed.png",
         "status": "approved",
         "sha256": "efd0b92728208771d65762262c47f6a181784adc1079138ec8ea439e4c3a915e",
         "conditional": "art/catering.conditional-art.json"
@@ -281,7 +281,7 @@
       {
         "kind": "focus-reference",
         "id": "pressure_cabinet_handwasher_priority",
-        "path": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handwasher_priority.png",
+        "path": "art/focus/Ch6_at_your_service/scullery/pressure_cabinet_handwasher_priority.png",
         "status": "approved",
         "sha256": "e91bb23397996fcc8d7df2632306b3f50147c06f59481d6f8d99557b94374d0d",
         "conditional": "art/catering.conditional-art.json"
@@ -289,7 +289,7 @@
       {
         "kind": "focus-reference",
         "id": "reception_registered_1",
-        "path": "art/focus/catering/banquet_hall/reception_machine/states/reception_registered_1.png",
+        "path": "art/focus/Ch6_at_your_service/banquet_hall/reception_registered_1.png",
         "status": "approved",
         "sha256": "cda0bd058718e9c654245834836ee3f7df1215875f02d2559c02c9fe421d4ac1",
         "conditional": "art/catering.conditional-art.json"
@@ -297,7 +297,7 @@
       {
         "kind": "focus-reference",
         "id": "reception_registered_2",
-        "path": "art/focus/catering/banquet_hall/reception_machine/states/reception_registered_2.png",
+        "path": "art/focus/Ch6_at_your_service/banquet_hall/reception_registered_2.png",
         "status": "approved",
         "sha256": "b32b58f052f9bec2aeee7dfba5d4b632e260a14c77c3ab8ebc57201d63ae5f9c",
         "conditional": "art/catering.conditional-art.json"
@@ -305,7 +305,7 @@
       {
         "kind": "focus-reference",
         "id": "reception_registered_4",
-        "path": "art/focus/catering/banquet_hall/reception_machine/states/reception_registered_4.png",
+        "path": "art/focus/Ch6_at_your_service/banquet_hall/reception_registered_4.png",
         "status": "approved",
         "sha256": "285210cbd9c0adb9c6f9efdabab4a49dc4c25288185153da2e88bb14f323d022",
         "conditional": "art/catering.conditional-art.json"
@@ -313,7 +313,7 @@
       {
         "kind": "focus-reference",
         "id": "washer_standby",
-        "path": "art/focus/catering/industrial_scullery/washer/states/washer_standby.png",
+        "path": "art/focus/Ch6_at_your_service/scullery/washer_standby.png",
         "status": "approved",
         "sha256": "7fea4407ae3715fe48e741f3605990cfe1dee0c75e48c3667507df738529857c",
         "conditional": "art/catering.conditional-art.json"
@@ -321,294 +321,294 @@
       {
         "kind": "focus",
         "id": "biology_park/agricultural_customs/exposure_dispenser_open",
-        "path": "art/focus/biology_park/exposure_dispenser_open.png",
+        "path": "art/focus/Ch2_biology_park/customs/exposure_dispenser_open.png",
         "status": "integrated",
         "sha256": "c57ec1054693cd9e379a91d68cd315d3c0be05b3ab50d098a864dc957615ba4b"
       },
       {
         "kind": "focus",
         "id": "biology_park/maintenance_exit/decontamination_kit_open",
-        "path": "art/focus/biology_park/decontamination_kit_open.png",
+        "path": "art/focus/Ch2_biology_park/maintenance/decontamination_kit_open.png",
         "status": "integrated",
         "sha256": "d14ff669e3fb5f03e8c755a232a80f7064c6d7064a471255174b019a1ff42de8"
       },
       {
         "kind": "focus",
         "id": "biology_park/public_exit/aid_box_open",
-        "path": "art/focus/biology_park/aid_box_open.png",
+        "path": "art/focus/Ch2_biology_park/customs/aid_box_open.png",
         "status": "integrated",
         "sha256": "706686f3d0186b0c5e71fad428bb99e8715ec5a6faa5b4af4e629cc1e067b229"
       },
       {
         "kind": "focus",
         "id": "catering/banquet_hall/reception_machine",
-        "path": "art/focus/catering/banquet_hall/reception_machine.png",
+        "path": "art/focus/Ch6_at_your_service/banquet_hall/reception_machine.png",
         "status": "integrated",
         "sha256": "25bcd3633ed40fc0c769320cbbdf57a92472ef3f1825f60fbc8deecae3e3e126"
       },
       {
         "kind": "focus",
         "id": "catering/beverage_promenade/dispenser",
-        "path": "art/focus/catering/beverage_promenade/dispenser.png",
+        "path": "art/focus/Ch6_at_your_service/beverage_promenade/beverage_dispenser.png",
         "status": "integrated",
         "sha256": "2b1223c6ec2581a9ccbe2a048fe6e1376b32bf630da8b23988b00b398c17c13c"
       },
       {
         "kind": "focus",
         "id": "catering/delivery_entrance/crockery_intake",
-        "path": "art/focus/catering/delivery_entrance/crockery_intake.png",
+        "path": "art/focus/Ch6_at_your_service/cafeteria/crockery_intake.png",
         "status": "integrated",
         "sha256": "7423ca971d9519b671f92d1e96331dbe5cb4d3bb551c2c8ba4ba8381a4dbcd91"
       },
       {
         "kind": "focus",
         "id": "catering/digestive_demonstration/cutaway_toilet",
-        "path": "art/focus/catering/digestive_demonstration/cutaway_toilet.png",
+        "path": "art/focus/Ch6_at_your_service/food_expo/cutaway_toilet.png",
         "status": "integrated",
         "sha256": "30eb91905d325f1cc23e3ce87c24e98dcde48df4bda39b60b2fbabafe178c898"
       },
       {
         "kind": "focus",
         "id": "catering/distribution_hall/delivery_machine",
-        "path": "art/focus/catering/distribution_hall/delivery_machine.png",
+        "path": "art/focus/Ch6_at_your_service/distribution_hall/delivery_machine.png",
         "status": "integrated",
         "sha256": "e675f06b46ae0905e3e81cd47a7bd39811d4f4dee726fd0d2451d2670d76a087"
       },
       {
         "kind": "focus",
         "id": "catering/distribution_hall/packing_counter",
-        "path": "art/focus/catering/distribution_hall/packing_counter.png",
+        "path": "art/focus/Ch6_at_your_service/distribution_hall/packing_counter.png",
         "status": "integrated",
         "sha256": "dac4ec8523aaf2db0a8081326c875bfb3e312aef918efc6bf90344890c3cee9d"
       },
       {
         "kind": "focus",
         "id": "catering/food_expo/nutritional_analyser",
-        "path": "art/focus/catering/food_expo/nutritional_analyser.png",
+        "path": "art/focus/Ch6_at_your_service/food_expo/nutritional_analyser.png",
         "status": "integrated",
         "sha256": "b6f8c8bada998492a465671cafa78d8b5a267d292d5c7a49ab4bf39581e0aaa0"
       },
       {
         "kind": "focus",
         "id": "catering/food_expo/six_second_dinner",
-        "path": "art/focus/catering/food_expo/six_second_dinner.png",
+        "path": "art/focus/Ch6_at_your_service/food_expo/six_second_dinner.png",
         "status": "integrated",
         "sha256": "52070f2401610339522094d44c650a1469464b4dd9faf59122f28f5992bc690e"
       },
       {
         "kind": "focus",
         "id": "catering/industrial_scullery/pressure_cabinet",
-        "path": "art/focus/catering/industrial_scullery/pressure_cabinet.png",
+        "path": "art/focus/Ch6_at_your_service/scullery/pressure_cabinet.png",
         "status": "integrated",
         "sha256": "cf070e0e97127bee08a920c1a878d626d9b2d38efc6fc671d5d66b6e277aadcb"
       },
       {
         "kind": "focus",
         "id": "catering/industrial_scullery/washer",
-        "path": "art/focus/catering/industrial_scullery/washer.png",
+        "path": "art/focus/Ch6_at_your_service/scullery/washer.png",
         "status": "integrated",
         "sha256": "b85020dc862200861c35e3ea73441ce3cc8f32e3fbb9dc8f1167d4789168aa80"
       },
       {
         "kind": "focus",
         "id": "catering/public_cooking_exhibition/pudding_mould",
-        "path": "art/focus/catering/public_cooking_exhibition/pudding_mould.png",
+        "path": "art/focus/Ch6_at_your_service/food_expo/pudding_mould.png",
         "status": "integrated",
         "sha256": "cfb322024352df4593d383d7e6a0645b68e6c70ab91aafe4ac625eec98153326"
       },
       {
         "kind": "focus",
         "id": "catering/refill_restaurant/table_mechanism",
-        "path": "art/focus/catering/refill_restaurant/table_mechanism.png",
+        "path": "art/focus/Ch6_at_your_service/refill_restaurant/refill_table_mechanism.png",
         "status": "integrated",
         "sha256": "3708b34b293a9b40eca002c05247511d261acf3608c4c083928c5d8bb4808a93"
       },
       {
         "kind": "focus",
         "id": "catering/restroom_passage/doorway",
-        "path": "art/focus/catering/restroom_passage/doorway.png",
+        "path": "art/focus/Ch6_at_your_service/restroom_passage/restroom_doorway.png",
         "status": "integrated",
         "sha256": "e37810f3e1f118d02ea4b3d4e1dbfa37dbe851ed31785dfc4265103c5bd007ed"
       },
       {
         "kind": "focus",
         "id": "grand_bellevue/auction_floor/chair_armrest",
-        "path": "art/focus/grand_bellevue/auction_floor/chair_armrest.png",
+        "path": "art/focus/Ch4_something_old_something_sold/lobby/auction_chair_armrest.png",
         "status": "integrated",
         "sha256": "facb4981ccef1f270f200346333ce108a9db7679fb383982d4704e8b65fa0fc7"
       },
       {
         "kind": "focus",
         "id": "grand_bellevue/autofit_gown",
-        "path": "art/focus/grand_bellevue/autofit_gown.png",
+        "path": "art/focus/Ch4_something_old_something_sold/bridal_suite/autofit_gown.png",
         "status": "integrated",
         "sha256": "0e1a0d3cd73c087416a7e9a2502ae263a597f7da77476e4cd0219dd504d48095"
       },
       {
         "kind": "focus",
         "id": "grand_bellevue/bridal_privacy_panel",
-        "path": "art/focus/grand_bellevue/bridal_privacy_panel.png",
+        "path": "art/focus/Ch4_something_old_something_sold/bridal_suite/bridal_privacy_panel.png",
         "status": "integrated",
         "sha256": "d4c260fb9b4c55e647cecb58bb6fed196f9f056fd3cf291f1862889ff8035520"
       },
       {
         "kind": "focus",
         "id": "grand_bellevue/collection_stairs/chair_armrest",
-        "path": "art/focus/grand_bellevue/collection_stairs/chair_armrest.png",
+        "path": "art/focus/Ch4_something_old_something_sold/service_passage/collection_chair_armrest.png",
         "status": "integrated",
         "sha256": "68bbf32b040a984201dfb0f5b83b1315cf391848848500b1e7ee97819a5f5645"
       },
       {
         "kind": "focus",
         "id": "grand_bellevue/maintenance/water_isolator",
-        "path": "art/focus/grand_bellevue/maintenance/water_isolator.png",
+        "path": "art/focus/Ch4_something_old_something_sold/service_passage/water_isolator.png",
         "status": "integrated",
         "sha256": "723bb38b569aa15f0520ce5c042fd9a9d30c0eed9a93e537e610a621573fe43f"
       },
       {
         "kind": "focus",
         "id": "grand_bellevue/restroom/lot_14_receipt",
-        "path": "art/focus/grand_bellevue/restroom/lot_14_receipt.png",
+        "path": "art/focus/Ch4_something_old_something_sold/restroom/lot_14_receipt.png",
         "status": "integrated",
         "sha256": "af9f7b03eacfe54721e52217b265b7fcdc852b0eb7cf1d0cd1fd7e7f1eef85d3"
       },
       {
         "kind": "focus",
         "id": "grand_bellevue/restroom/master_isolator",
-        "path": "art/focus/grand_bellevue/restroom/master_isolator.png",
+        "path": "art/focus/Ch4_something_old_something_sold/restroom/master_isolator.png",
         "status": "integrated",
         "sha256": "ba494521a177b397cc9db901e83046fccc83afcfcebca890b23a0656be042153"
       },
       {
         "kind": "focus",
         "id": "grand_bellevue/three_seashells",
-        "path": "art/focus/grand_bellevue/three_seashells.png",
+        "path": "art/focus/Ch4_something_old_something_sold/bridal_suite/three_seashells.png",
         "status": "integrated",
         "sha256": "70f35ae3853883b4fe15293ae5e6fd5ede1e721ab54946d2bc7499ce94ac04c6"
       },
       {
         "kind": "focus",
         "id": "house_of_tomorrow/portrait_gallery/album:page:1",
-        "path": "art/focus/house_of_tomorrow/album_page_1.png",
+        "path": "art/focus/Ch1_house_of_tomorrow/portrait_gallery/album_page_1.png",
         "status": "integrated",
         "sha256": "c789a17a2e2ee45a7db07cd9e2aa0a4457dabe68dd88901aaf254f168a100ba7"
       },
       {
         "kind": "focus",
         "id": "house_of_tomorrow/portrait_gallery/album:page:2",
-        "path": "art/focus/house_of_tomorrow/album_page_2.png",
+        "path": "art/focus/Ch1_house_of_tomorrow/portrait_gallery/album_page_2.png",
         "status": "integrated",
         "sha256": "fcf0dcc0e10dfaa7cce3bf6a5b58687255681430811c551519edc883fa27c7a5"
       },
       {
         "kind": "focus",
         "id": "house_of_tomorrow/portrait_gallery/album:page:3",
-        "path": "art/focus/house_of_tomorrow/album_page_3.png",
+        "path": "art/focus/Ch1_house_of_tomorrow/portrait_gallery/album_page_3.png",
         "status": "integrated",
         "sha256": "579c0b2e14589e7c3ada53ddf1c5bc984f209170c48619b18336e883b97616ad"
       },
       {
         "kind": "focus",
         "id": "neighborhood/bottle_return",
-        "path": "art/focus/neighborhood/bottle_return.png",
+        "path": "art/focus/Ch8_there_goes_the_neighborhood/shops/bottle_return.png",
         "status": "integrated",
         "sha256": "5d3a4a8fe61ec958552bc44dec708e178da00cecc801c52af591805d055c82e5"
       },
       {
         "kind": "focus",
         "id": "neighborhood/bridge_control",
-        "path": "art/focus/neighborhood/bridge_control.png",
+        "path": "art/focus/Ch8_there_goes_the_neighborhood/utility_crossing/bridge_control.png",
         "status": "integrated",
         "sha256": "99a050d28e193df89949c6355912b63475d2c9b246dec7d40768c9f77e5de88a"
       },
       {
         "kind": "focus",
         "id": "neighborhood/irrigation_detector",
-        "path": "art/focus/neighborhood/irrigation_detector.png",
+        "path": "art/focus/Ch8_there_goes_the_neighborhood/neighbor_garden/irrigation_detector.png",
         "status": "integrated",
         "sha256": "1fd4a0727b43517361be850c24f96218e933ef53f887f7dab39658c61ab633ff"
       },
       {
         "kind": "focus",
         "id": "neighborhood/lighting_control",
-        "path": "art/focus/neighborhood/lighting_control.png",
+        "path": "art/focus/Ch8_there_goes_the_neighborhood/residential_street/lighting_control.png",
         "status": "integrated",
         "sha256": "582d0e550aa70e8a1496ab78001e547475b482d805832081a888b5fa48ed5295"
       },
       {
         "kind": "focus",
         "id": "neighborhood/news_headline",
-        "path": "art/focus/neighborhood/news_headline.png",
+        "path": "art/focus/Ch8_there_goes_the_neighborhood/shops/news_headline.png",
         "status": "integrated",
         "sha256": "b532dd7647f0e04a3e8aabb522ab1e053cd1d378bb232b19fe9321cd1ef4fb55"
       },
       {
         "kind": "focus",
         "id": "neighborhood/news_sample",
-        "path": "art/focus/neighborhood/news_sample.png",
+        "path": "art/focus/Ch8_there_goes_the_neighborhood/shops/news_sample.png",
         "status": "integrated",
         "sha256": "13756be12bcfaaa66ac34244d57ebeef3b7fd19a9b0a97cfcc1a89d8b9366b96"
       },
       {
         "kind": "focus",
         "id": "neighborhood/pavement_reconditioner",
-        "path": "art/focus/neighborhood/pavement_reconditioner.png",
+        "path": "art/focus/Ch8_there_goes_the_neighborhood/pavement_works/pavement_reconditioner.png",
         "status": "integrated",
         "sha256": "bec3d2754f24185ef9b4bab25cfc44de36f2676e37fe4d2d2c8eae82f494b76d"
       },
       {
         "kind": "focus",
         "id": "neighborhood/post_box",
-        "path": "art/focus/neighborhood/post_box.png",
+        "path": "art/focus/Ch8_there_goes_the_neighborhood/shops/post_box.png",
         "status": "integrated",
         "sha256": "e9fb1a64441ac06543019409e34b80b47b7c3db8a6e9c35ee2e002bc9e2836fd"
       },
       {
         "kind": "focus",
         "id": "neighborhood/refuse_label",
-        "path": "art/focus/neighborhood/refuse_label.png",
+        "path": "art/focus/Ch8_there_goes_the_neighborhood/residential_street/refuse_label.png",
         "status": "integrated",
         "sha256": "fe3a3a3475caeb2415d6befdd88a98c0541952473d11c73ff72a2352f0382bf1"
       },
       {
         "kind": "focus",
         "id": "neighborhood/repair_exchange",
-        "path": "art/focus/neighborhood/repair_exchange.png",
+        "path": "art/focus/Ch8_there_goes_the_neighborhood/residential_street/repair_exchange.png",
         "status": "integrated",
         "sha256": "cfa9cc3c91c546b9a1f3f4ea9f1366d162b58e9483d301d5a92b4f7acfe6b0a4"
       },
       {
         "kind": "focus",
         "id": "neighborhood/service_indicators",
-        "path": "art/focus/neighborhood/service_indicators.png",
+        "path": "art/focus/Ch8_there_goes_the_neighborhood/utility_crossing/service_indicators.png",
         "status": "integrated",
         "sha256": "e86c4ef0a5777c912a5ffd1c526c8a825685f1efbb708fd469bfacea2456d804"
       },
       {
         "kind": "focus",
         "id": "transportation/car_toilet/convenience",
-        "path": "art/focus/transportation/car_toilet/convenience.png",
+        "path": "art/focus/Ch7_going_nowhere/car/car_toilet_convenience.png",
         "status": "integrated",
         "sha256": "fbd7c884e131574c7d98030d2123c201122334ff47a1569a5f3b4b84757c6a41"
       },
       {
         "kind": "focus",
         "id": "transportation/taxi_driver",
-        "path": "art/focus/transportation/taxi_driver.png",
+        "path": "art/focus/Ch7_going_nowhere/taxi/taxi_driver.png",
         "status": "integrated",
         "sha256": "0cdf79f9c690ebbb55abee1e73a9d2b2e23ac2beca48b64a970cadec70b83c95"
       },
       {
         "kind": "focus",
         "id": "transportation/taxi_map",
-        "path": "art/focus/transportation/taxi_map.png",
+        "path": "art/focus/Ch7_going_nowhere/taxi/taxi_map.png",
         "status": "integrated",
         "sha256": "90bffcc7dd73bac600c58ee61b3ddc7e3c8403ad0d4055251cf4aa27346f0ac7"
       },
       {
         "kind": "inspect-reference",
         "id": "bridal_panel_inspect_locked",
-        "path": "art/focus/grand_bellevue/bridal_privacy_panel/inspect/locked.png",
+        "path": "art/focus/Ch4_something_old_something_sold/bridal_suite/bridal_privacy_panel_inspect_locked.png",
         "status": "approved",
         "sha256": "b571f3215be27ab7e86bdb67530a86d33e20ed6a0638842f88227fdbc06ec0e3",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -616,1197 +616,1197 @@
       {
         "kind": "item-inspect",
         "id": "acting_director_badge",
-        "path": "art/items/acting_director_badge_inspect.png",
+        "path": "art/items/Ch2_biology_park/acting_director_badge_inspect.png",
         "status": "integrated",
         "sha256": "a6a21d330139af8013d46f80dec7ad278d800d0b1b01c217fb0abd29d9544f3d"
       },
       {
         "kind": "item-inspect",
         "id": "botanical_antidote_customs",
-        "path": "art/items/botanical_antidote_customs_inspect.png",
+        "path": "art/items/Ch2_biology_park/botanical_antidote_customs_inspect.png",
         "status": "integrated",
         "sha256": "35da940d24401a6964243179ec7c5d336ad3677fd31dce0ef368de63cecc42cc"
       },
       {
         "kind": "item-inspect",
         "id": "botanical_antidote_maintenance",
-        "path": "art/items/botanical_antidote_maintenance_inspect.png",
+        "path": "art/items/Ch2_biology_park/botanical_antidote_maintenance_inspect.png",
         "status": "integrated",
         "sha256": "f59a324d74a3a7bd772858a858f9bad95809fbdf83fa16f876563f1a20493c88"
       },
       {
         "kind": "item-inspect",
         "id": "botanical_antidote_public",
-        "path": "art/items/botanical_antidote_public_inspect.png",
+        "path": "art/items/Ch2_biology_park/botanical_antidote_public_inspect.png",
         "status": "integrated",
         "sha256": "4e9b94d727195d532f8dfaf2b85b07abc43c5170a11a34604317ce4453b4a0e9"
       },
       {
         "kind": "item-inspect",
         "id": "broken_property_bits",
-        "path": "art/items/security_park/broken_property_bits_inspect.png",
+        "path": "art/items/Ch5_for_your_protection/broken_property_bits_inspect.png",
         "status": "integrated",
         "sha256": "a0d39395d0cdb97c4e1cb31387b758e5301b5cfe2b2fd308663e1578053ac418"
       },
       {
         "kind": "item-inspect",
         "id": "certified_seed_canister",
-        "path": "art/items/certified_seed_canister_inspect.png",
+        "path": "art/items/Ch2_biology_park/certified_seed_canister_inspect.png",
         "status": "integrated",
         "sha256": "958cdf2442ed5412efc14f8c9f9f65c90f64f702e3de452be80e3a8e172ed9f7"
       },
       {
         "kind": "item-inspect",
         "id": "ch5_foam_release_cartridge",
-        "path": "art/items/security_park/ch5_foam_release_cartridge_inspect.png",
+        "path": "art/items/Ch5_for_your_protection/ch5_foam_release_cartridge_inspect.png",
         "status": "integrated",
         "sha256": "04a93f28ced339eb5f3d28500cbc51ea7dbf68cafc988884a6c4924d6d4f11fa"
       },
       {
         "kind": "item-inspect",
         "id": "ch6_complimentary_dinner_voucher",
-        "path": "art/items/catering/ch6_complimentary_dinner_voucher_inspect.png",
+        "path": "art/items/Ch6_at_your_service/ch6_complimentary_dinner_voucher_inspect.png",
         "status": "integrated",
         "sha256": "b945c29050eb7ddccc339d71eaf344ae2d40ac35630e7b5383b10a0f687f071b"
       },
       {
         "kind": "item-inspect",
         "id": "ch6_concentrated_emergency_dinner",
-        "path": "art/items/catering/ch6_concentrated_emergency_dinner_inspect.png",
+        "path": "art/items/Ch6_at_your_service/ch6_concentrated_emergency_dinner_inspect.png",
         "status": "integrated",
         "sha256": "4da0ad8398596f5063e2d59c9a2f56b6137c08b0651772d24664457597a5bc43"
       },
       {
         "kind": "item-inspect",
         "id": "ch6_detachable_selector_handle",
-        "path": "art/items/catering/ch6_detachable_selector_handle_inspect.png",
+        "path": "art/items/Ch6_at_your_service/ch6_detachable_selector_handle_inspect.png",
         "status": "integrated",
         "sha256": "c91591a8b1497be2e5212d400b50f5e24222059f523387831c15589ae9d9625a"
       },
       {
         "kind": "item-inspect",
         "id": "ch6_educational_wooden_ball",
-        "path": "art/items/catering/ch6_educational_wooden_ball_inspect.png",
+        "path": "art/items/Ch6_at_your_service/ch6_educational_wooden_ball_inspect.png",
         "status": "integrated",
         "sha256": "028b2bd40ec1b50f7d406d8edbfd4997fe29b7e86d681ed03369716b926c8e2c"
       },
       {
         "kind": "item-inspect",
         "id": "ch7_brown_fedora",
-        "path": "art/items/transportation/ch7_brown_fedora_inspect.png",
+        "path": "art/items/Ch7_going_nowhere/ch7_brown_fedora_inspect.png",
         "status": "integrated",
         "sha256": "567554deed4bde6f3b5a35f2d9444a074595cc7ff500e3e213ff3b21f9cdadcd"
       },
       {
         "kind": "item-inspect",
         "id": "ch7_flathead_screwdriver",
-        "path": "art/items/transportation/ch7_flathead_screwdriver_inspect.png",
+        "path": "art/items/Ch7_going_nowhere/ch7_flathead_screwdriver_inspect.png",
         "status": "integrated",
         "sha256": "84a45794994274a438a5a03161fc274a12b36bf1eaf02f7bfcdbc7d19ba73fde"
       },
       {
         "kind": "item-inspect",
         "id": "ch7_pocket_periscope",
-        "path": "art/items/transportation/ch7_pocket_periscope_inspect.png",
+        "path": "art/items/Ch7_going_nowhere/ch7_pocket_periscope_inspect.png",
         "status": "integrated",
         "sha256": "bb6f1ecdefb042a41422df15b6129d3e4e5e28ad5d51ac39937595f7089ced53"
       },
       {
         "kind": "item-inspect",
         "id": "ch7_route27_timetable",
-        "path": "art/items/transportation/ch7_route27_timetable_inspect.png",
+        "path": "art/items/Ch7_going_nowhere/ch7_route27_timetable_inspect.png",
         "status": "integrated",
         "sha256": "6edead17674798b45410359b499cd4fbe68e6236990c8b361d6d6092cc3db000"
       },
       {
         "kind": "item-inspect",
         "id": "ch7_single_journey_ticket",
-        "path": "art/items/transportation/ch7_single_journey_ticket_inspect.png",
+        "path": "art/items/Ch7_going_nowhere/ch7_single_journey_ticket_inspect.png",
         "status": "integrated",
         "sha256": "c8e8bf78cfcd89fc2350b1eb6d5dac6bcf6edfdf16a3b6c9c4a32d19d843c978"
       },
       {
         "kind": "item-inspect",
         "id": "ch8_evening_bulletin",
-        "path": "art/items/neighborhood/ch8_evening_bulletin_inspect.png",
+        "path": "art/items/Ch8_there_goes_the_neighborhood/ch8_evening_bulletin_inspect.png",
         "status": "integrated",
         "sha256": "7d19c34b6c78a86be8a26aace32e8b33494ebf0e940b45636c7b9dd5a3af64e7"
       },
       {
         "kind": "item-inspect",
         "id": "ch8_household_washer",
-        "path": "art/items/neighborhood/ch8_household_washer_inspect.png",
+        "path": "art/items/Ch8_there_goes_the_neighborhood/ch8_household_washer_inspect.png",
         "status": "integrated",
         "sha256": "a96c29d10dbb4ed84dd8f3aa2cb60235a079b52834c247bb487f2f85416d9fad"
       },
       {
         "kind": "item-inspect",
         "id": "ch8_local_service_token",
-        "path": "art/items/neighborhood/ch8_local_service_token_inspect.png",
+        "path": "art/items/Ch8_there_goes_the_neighborhood/ch8_local_service_token_inspect.png",
         "status": "integrated",
         "sha256": "692c35387934e55a37d476f8dee9dd45293a41d51b16b71ed735bd0ca1f5bb56"
       },
       {
         "kind": "item-inspect",
         "id": "desk_plant",
-        "path": "art/items/small_desk_plant_inspect.png",
+        "path": "art/items/Ch1_house_of_tomorrow/small_desk_plant_inspect.png",
         "status": "integrated",
         "sha256": "6880670a68a2baa48fe23afc22972a7be9197799ebbf454079d7127731a6eee7"
       },
       {
         "kind": "item-inspect",
         "id": "effects_box_empty",
-        "path": "art/items/effects_box_empty_inspect.png",
+        "path": "art/items/Ch0_the_last_good_day/effects_box_empty_inspect.png",
         "status": "integrated",
         "sha256": "36e79a570d7881c346cb3856c7dedda1725ec5f9f1c10883dd803df7fe63d8d1"
       },
       {
         "kind": "item-inspect",
         "id": "effects_box_full",
-        "path": "art/items/effects_box_full_inspect.png",
+        "path": "art/items/Ch0_the_last_good_day/effects_box_full_inspect.png",
         "status": "integrated",
         "sha256": "e769176b79af3a09836c8f9ec4edc901a76a8308d4ca725ad78fa6723b29f1c8"
       },
       {
         "kind": "item-inspect",
         "id": "expo_examiner_badge",
-        "path": "art/items/expo_examiner_badge_inspect.png",
+        "path": "art/items/Ch0_the_last_good_day/expo_examiner_badge_inspect.png",
         "status": "integrated",
         "sha256": "bcbfbf9415eae2e9e1bcdc85eef0dc67a25524ededeb9bb2f3494c3f80b639ea"
       },
       {
         "kind": "item-inspect",
         "id": "family_portrait_photo",
-        "path": "art/items/family_portrait_photo_inspect.png",
+        "path": "art/items/Ch1_house_of_tomorrow/family_portrait_photo_inspect.png",
         "status": "integrated",
         "sha256": "cf9cebc88a5e320d1f3cba3626477c8919c2e418f9c43923691cee5a05ba86d3"
       },
       {
         "kind": "item-inspect",
         "id": "lot_53_dispute_ticket",
-        "path": "art/items/grand_bellevue/lot_53_dispute_ticket_inspect.png",
+        "path": "art/items/Ch4_something_old_something_sold/lot_53_dispute_ticket_inspect.png",
         "status": "integrated",
         "sha256": "493004874154a0037559aa3eb4393eb60d73fac4977577699245eb9154393eed"
       },
       {
         "kind": "item-inspect",
         "id": "park_boathook",
-        "path": "art/items/security_park/park_boathook_inspect.png",
+        "path": "art/items/Ch5_for_your_protection/park_boathook_inspect.png",
         "status": "integrated",
         "sha256": "c7756d84fc744b102952f4cacbeec321fe276c44d08b649fba7e83baa579a2c2"
       },
       {
         "kind": "item-inspect",
         "id": "park_maintenance_cloth",
-        "path": "art/items/security_park/park_maintenance_cloth_inspect.png",
+        "path": "art/items/Ch5_for_your_protection/park_maintenance_cloth_inspect.png",
         "status": "integrated",
         "sha256": "d9280b393c7d308158e4ef2c8bdd687548f4022ac5432ed99515a5f79f02b403"
       },
       {
         "kind": "item-inspect",
         "id": "park_teaspoon",
-        "path": "art/items/security_park/park_teaspoon_inspect.png",
+        "path": "art/items/Ch5_for_your_protection/park_teaspoon_inspect.png",
         "status": "integrated",
         "sha256": "19d9432132d203779007f55d17f939899666a39ca684159ba0c250bfd3aea432"
       },
       {
         "kind": "item-inspect",
         "id": "pavilion_temporary_staff_pass",
-        "path": "art/items/pavilion/pavilion_temporary_staff_pass_inspect.png",
+        "path": "art/items/Ch3_the_peoples_pavilion/pavilion_temporary_staff_pass_inspect.png",
         "status": "integrated",
         "sha256": "527e17af4a27971d2d729441f8a74d097c5442df93f0161dc841d81ee1788e41"
       },
       {
         "kind": "item-inspect",
         "id": "property_claim_ticket",
-        "path": "art/items/property_claim_ticket_inspect.png",
+        "path": "art/items/Ch0_the_last_good_day/property_claim_ticket_inspect.png",
         "status": "integrated",
         "sha256": "0a5fd54ed4075b0e49f59b95d50f90dc0ce79408e46e9b67336a8a86c7a93d93"
       },
       {
         "kind": "item-inspect",
         "id": "red_stapler",
-        "path": "art/items/red_swangline_stapler_inspect.png",
+        "path": "art/items/Ch1_house_of_tomorrow/red_swangline_stapler_inspect.png",
         "status": "integrated",
         "sha256": "ed7301377c1a6a3f8ae66dbcc3f4c95a5b9666bd4d999aa62fd111bd29e05120"
       },
       {
         "kind": "item-inspect",
         "id": "rubber_band_ball",
-        "path": "art/items/rubber_band_ball_inspect.png",
+        "path": "art/items/Ch1_house_of_tomorrow/rubber_band_ball_inspect.png",
         "status": "integrated",
         "sha256": "5c6d633de86e5228c3066e7564a87b438d6366ff4956f57ac03437d67749e1b9"
       },
       {
         "kind": "item-inspect",
         "id": "termination_notice",
-        "path": "art/items/termination_notice_inspect.png",
+        "path": "art/items/Ch0_the_last_good_day/termination_notice_inspect.png",
         "status": "integrated",
         "sha256": "3c9db0db0b20e65f94303dcf6e1953819ffbd8e2dd44523ce6ddc8303417b8e6"
       },
       {
         "kind": "item-inspect",
         "id": "timing_clicker",
-        "path": "art/items/applause_timing_clicker_inspect.png",
+        "path": "art/items/Ch1_house_of_tomorrow/applause_timing_clicker_inspect.png",
         "status": "integrated",
         "sha256": "d446f2a2ffe7f8730ae071fe74a784bb7c70dbe85e92810224ada4fa2bb3b820"
       },
       {
         "kind": "item-inspect",
         "id": "wc_key",
-        "path": "art/items/bathroom_pass_inspect.png",
+        "path": "art/items/Ch0_the_last_good_day/bathroom_pass_inspect.png",
         "status": "reused",
         "sha256": "9c8527a3fd85cfeddc01ce4a85b74b04cb54063ffc30100be19497e73e7fa722"
       },
       {
         "kind": "item-inspect",
         "id": "wedding_ring_lot31",
-        "path": "art/items/grand_bellevue/wedding_ring_lot31_inspect.png",
+        "path": "art/items/Ch4_something_old_something_sold/wedding_ring_lot31_inspect.png",
         "status": "integrated",
         "sha256": "298d8e45f371f7cc3f95e14928cf153fbe1af50f1bfac941a569c4f844a067e8"
       },
       {
         "kind": "item-slot",
         "id": "acting_director_badge",
-        "path": "art/items/acting_director_badge_slot.png",
+        "path": "art/items/Ch2_biology_park/acting_director_badge_slot.png",
         "status": "integrated",
         "sha256": "a09dae0d8201b6062c51e4f5cc99c1e49b77240b400e7dbf5107bb805bf56c44"
       },
       {
         "kind": "item-slot",
         "id": "botanical_antidote_customs",
-        "path": "art/items/botanical_antidote_customs_slot.png",
+        "path": "art/items/Ch2_biology_park/botanical_antidote_customs_slot.png",
         "status": "integrated",
         "sha256": "da857214a1bf850dbae043d32afa63db2423e57eafe3462186d0d685b9610e19"
       },
       {
         "kind": "item-slot",
         "id": "botanical_antidote_maintenance",
-        "path": "art/items/botanical_antidote_maintenance_slot.png",
+        "path": "art/items/Ch2_biology_park/botanical_antidote_maintenance_slot.png",
         "status": "integrated",
         "sha256": "ca1b9ea48ab96d0e2e98171d551a2af50ca95f345c4c9659a483783fb2e213b1"
       },
       {
         "kind": "item-slot",
         "id": "botanical_antidote_public",
-        "path": "art/items/botanical_antidote_public_slot.png",
+        "path": "art/items/Ch2_biology_park/botanical_antidote_public_slot.png",
         "status": "integrated",
         "sha256": "d9b51dc71af033bb01e24fc7fa27bea611144312c5ac10a594e532e10aac4961"
       },
       {
         "kind": "item-slot",
         "id": "broken_property_bits",
-        "path": "art/items/security_park/broken_property_bits_slot.png",
+        "path": "art/items/Ch5_for_your_protection/broken_property_bits_slot.png",
         "status": "integrated",
         "sha256": "21fcac935f677de0936777d2ef4d66dd70d3b32ab2fb349b83255f6e7714e557"
       },
       {
         "kind": "item-slot",
         "id": "certified_seed_canister",
-        "path": "art/items/certified_seed_canister_slot.png",
+        "path": "art/items/Ch2_biology_park/certified_seed_canister_slot.png",
         "status": "integrated",
         "sha256": "0256464ebb925f1b34fef0a4bc6df7af262289ab9eaa57cea0a7520ffea17998"
       },
       {
         "kind": "item-slot",
         "id": "ch5_foam_release_cartridge",
-        "path": "art/items/security_park/ch5_foam_release_cartridge_slot.png",
+        "path": "art/items/Ch5_for_your_protection/ch5_foam_release_cartridge_slot.png",
         "status": "integrated",
         "sha256": "94ad796e4f2a758cc4fddce8c170368726f4a6cd809aad6e0667b2310886975b"
       },
       {
         "kind": "item-slot",
         "id": "ch6_complimentary_dinner_voucher",
-        "path": "art/items/catering/ch6_complimentary_dinner_voucher_slot.png",
+        "path": "art/items/Ch6_at_your_service/ch6_complimentary_dinner_voucher_slot.png",
         "status": "integrated",
         "sha256": "7ccd9fb864b843ba8282b3938f39733ec851859656303fbcbcc591459fe85a5b"
       },
       {
         "kind": "item-slot",
         "id": "ch6_concentrated_emergency_dinner",
-        "path": "art/items/catering/ch6_concentrated_emergency_dinner_slot.png",
+        "path": "art/items/Ch6_at_your_service/ch6_concentrated_emergency_dinner_slot.png",
         "status": "integrated",
         "sha256": "ed1bc651284b3a0cfb6a5e28decb7f6e2d24c9344a810896476b8124a81aa699"
       },
       {
         "kind": "item-slot",
         "id": "ch6_detachable_selector_handle",
-        "path": "art/items/catering/ch6_detachable_selector_handle_slot.png",
+        "path": "art/items/Ch6_at_your_service/ch6_detachable_selector_handle_slot.png",
         "status": "integrated",
         "sha256": "4181fac11bcfc417bc5a231d0e4df8cdc0fb1c1647fb90d4432e375e8f2cc837"
       },
       {
         "kind": "item-slot",
         "id": "ch6_educational_wooden_ball",
-        "path": "art/items/catering/ch6_educational_wooden_ball_slot.png",
+        "path": "art/items/Ch6_at_your_service/ch6_educational_wooden_ball_slot.png",
         "status": "integrated",
         "sha256": "fa9eb6a2e0d42a5f6640c1ae0597d933640516fe9378d9f88d5d757ca51ec3e1"
       },
       {
         "kind": "item-slot",
         "id": "ch7_brown_fedora",
-        "path": "art/items/transportation/ch7_brown_fedora_slot.png",
+        "path": "art/items/Ch7_going_nowhere/ch7_brown_fedora_slot.png",
         "status": "integrated",
         "sha256": "b614f3c1c0290529c4f08b2bb7ddf5dc877672ccb73233d2bf2186b6c8eebc71"
       },
       {
         "kind": "item-slot",
         "id": "ch7_flathead_screwdriver",
-        "path": "art/items/transportation/ch7_flathead_screwdriver_slot.png",
+        "path": "art/items/Ch7_going_nowhere/ch7_flathead_screwdriver_slot.png",
         "status": "integrated",
         "sha256": "fd60eeb49e4e652ad751b35b5b5104691437a620d86687cb410d3c7c763980db"
       },
       {
         "kind": "item-slot",
         "id": "ch7_pocket_periscope",
-        "path": "art/items/transportation/ch7_pocket_periscope_slot.png",
+        "path": "art/items/Ch7_going_nowhere/ch7_pocket_periscope_slot.png",
         "status": "integrated",
         "sha256": "5e4625afca9e2874cb67c4fbeb8a0aed690247061b4a1f70cfff07ef7b075cb6"
       },
       {
         "kind": "item-slot",
         "id": "ch7_route27_timetable",
-        "path": "art/items/transportation/ch7_route27_timetable_slot.png",
+        "path": "art/items/Ch7_going_nowhere/ch7_route27_timetable_slot.png",
         "status": "integrated",
         "sha256": "dc8851ee9ff12470d2ef2d37d7966aa8b3560add28f5559edf008a6be8e6c240"
       },
       {
         "kind": "item-slot",
         "id": "ch7_single_journey_ticket",
-        "path": "art/items/transportation/ch7_single_journey_ticket_slot.png",
+        "path": "art/items/Ch7_going_nowhere/ch7_single_journey_ticket_slot.png",
         "status": "integrated",
         "sha256": "24025fa61d0a171dd1688081144750820e3068425cbd30db53ca918389445b36"
       },
       {
         "kind": "item-slot",
         "id": "ch8_evening_bulletin",
-        "path": "art/items/neighborhood/ch8_evening_bulletin_slot.png",
+        "path": "art/items/Ch8_there_goes_the_neighborhood/ch8_evening_bulletin_slot.png",
         "status": "integrated",
         "sha256": "e62b6b62c9b11a9d64aa4a79ffe5acb89fac4129693b1ebcb301fafd0c2ef384"
       },
       {
         "kind": "item-slot",
         "id": "ch8_household_washer",
-        "path": "art/items/neighborhood/ch8_household_washer_slot.png",
+        "path": "art/items/Ch8_there_goes_the_neighborhood/ch8_household_washer_slot.png",
         "status": "integrated",
         "sha256": "b2691ee17762f05d85c7512b6ae946e6f2738e0db19a41e14d440eb4cba750e5"
       },
       {
         "kind": "item-slot",
         "id": "ch8_local_service_token",
-        "path": "art/items/neighborhood/ch8_local_service_token_slot.png",
+        "path": "art/items/Ch8_there_goes_the_neighborhood/ch8_local_service_token_slot.png",
         "status": "integrated",
         "sha256": "0a312c82a9d7049a5703025af613df1891d5a0721409997e1c205a3902641151"
       },
       {
         "kind": "item-slot",
         "id": "desk_plant",
-        "path": "art/items/small_desk_plant_slot.png",
+        "path": "art/items/Ch1_house_of_tomorrow/small_desk_plant_slot.png",
         "status": "integrated",
         "sha256": "76cb99324daa32d21d4928f3f9fdaf30e0790568ffce0fa725d01830b606b664"
       },
       {
         "kind": "item-slot",
         "id": "effects_box_empty",
-        "path": "art/items/effects_box_empty_slot.png",
+        "path": "art/items/Ch0_the_last_good_day/effects_box_empty_slot.png",
         "status": "integrated",
         "sha256": "7220e9ffb8d7f008423fb14b02cf1d34f16be27974372ca7200cb5453ce2eca3"
       },
       {
         "kind": "item-slot",
         "id": "effects_box_full",
-        "path": "art/items/effects_box_full_slot.png",
+        "path": "art/items/Ch0_the_last_good_day/effects_box_full_slot.png",
         "status": "integrated",
         "sha256": "305910393abcaa0f2449e68087d95c69b8b6ed4728fced579511e5955417499c"
       },
       {
         "kind": "item-slot",
         "id": "expo_examiner_badge",
-        "path": "art/items/expo_examiner_badge_slot.png",
+        "path": "art/items/Ch0_the_last_good_day/expo_examiner_badge_slot.png",
         "status": "integrated",
         "sha256": "7347b7afd9b2509fa59270b9ef2db901429c50466a0a617c1ff324843721fa79"
       },
       {
         "kind": "item-slot",
         "id": "family_portrait_photo",
-        "path": "art/items/family_portrait_photo_slot.png",
+        "path": "art/items/Ch1_house_of_tomorrow/family_portrait_photo_slot.png",
         "status": "integrated",
         "sha256": "7e1e0b42f5def951dcc17095df0f5951ddfee5b16b916080681442d97d50f50c"
       },
       {
         "kind": "item-slot",
         "id": "lot_53_dispute_ticket",
-        "path": "art/items/grand_bellevue/lot_53_dispute_ticket_slot.png",
+        "path": "art/items/Ch4_something_old_something_sold/lot_53_dispute_ticket_slot.png",
         "status": "integrated",
         "sha256": "21543ddb40788ee4f994601b37397caa3173a082b851e569cccf79484c9741cd"
       },
       {
         "kind": "item-slot",
         "id": "park_boathook",
-        "path": "art/items/security_park/park_boathook_slot.png",
+        "path": "art/items/Ch5_for_your_protection/park_boathook_slot.png",
         "status": "integrated",
         "sha256": "e5ea0d7e038cf6b18bbda02b055d81a5f8061668af0af28ed5b3e1398fa765e9"
       },
       {
         "kind": "item-slot",
         "id": "park_maintenance_cloth",
-        "path": "art/items/security_park/park_maintenance_cloth_slot.png",
+        "path": "art/items/Ch5_for_your_protection/park_maintenance_cloth_slot.png",
         "status": "integrated",
         "sha256": "9423f32dfe9e5dd440b973511b5c4593937ac82ee54968d4586211bb438edfdd"
       },
       {
         "kind": "item-slot",
         "id": "park_teaspoon",
-        "path": "art/items/security_park/park_teaspoon_slot.png",
+        "path": "art/items/Ch5_for_your_protection/park_teaspoon_slot.png",
         "status": "integrated",
         "sha256": "3eea5b31d3f518bb1cb8fcb9a8db1fc20fac0441fbb4cf7b0e71e01b91b3692a"
       },
       {
         "kind": "item-slot",
         "id": "pavilion_temporary_staff_pass",
-        "path": "art/items/pavilion/pavilion_temporary_staff_pass_slot.png",
+        "path": "art/items/Ch3_the_peoples_pavilion/pavilion_temporary_staff_pass_slot.png",
         "status": "integrated",
         "sha256": "662ecb2c15b0b70afd5e6a14a73dadab6090fc2f4c75a389f9f5a96ba06b59b5"
       },
       {
         "kind": "item-slot",
         "id": "property_claim_ticket",
-        "path": "art/items/property_claim_ticket_slot.png",
+        "path": "art/items/Ch0_the_last_good_day/property_claim_ticket_slot.png",
         "status": "integrated",
         "sha256": "eb4271ebc35819234474cab43ee11106648eb1ec3d385efc5814e77fce6b035a"
       },
       {
         "kind": "item-slot",
         "id": "red_stapler",
-        "path": "art/items/red_swangline_stapler_slot.png",
+        "path": "art/items/Ch1_house_of_tomorrow/red_swangline_stapler_slot.png",
         "status": "integrated",
         "sha256": "af9069cab87b4f6b795b1219e76c6b013e9d5b95e2d69bead19318e93e495c8a"
       },
       {
         "kind": "item-slot",
         "id": "rubber_band_ball",
-        "path": "art/items/rubber_band_ball_slot.png",
+        "path": "art/items/Ch1_house_of_tomorrow/rubber_band_ball_slot.png",
         "status": "integrated",
         "sha256": "0622df62fee751dc31c910858b58b69d695db582b385ef122bebca8d3eaad85c"
       },
       {
         "kind": "item-slot",
         "id": "termination_notice",
-        "path": "art/items/termination_notice_slot.png",
+        "path": "art/items/Ch0_the_last_good_day/termination_notice_slot.png",
         "status": "integrated",
         "sha256": "07afd75514d2a6c2ec16239408160e01c129acc9111faa0a961cd85b509a4a91"
       },
       {
         "kind": "item-slot",
         "id": "timing_clicker",
-        "path": "art/items/applause_timing_clicker_slot.png",
+        "path": "art/items/Ch1_house_of_tomorrow/applause_timing_clicker_slot.png",
         "status": "integrated",
         "sha256": "ff82fcc93ab37ad4639ad3a7826cbfb2d2f18de9668ac5107238589eb2d52ea8"
       },
       {
         "kind": "item-slot",
         "id": "wc_key",
-        "path": "art/items/bathroom_pass_slot.png",
+        "path": "art/items/Ch0_the_last_good_day/bathroom_pass_slot.png",
         "status": "reused",
         "sha256": "5ad9b6f94328d645173b4f0476f4bdde0bac07d4415ab2c7afcba36e8494355d"
       },
       {
         "kind": "item-slot",
         "id": "wedding_ring_lot31",
-        "path": "art/items/grand_bellevue/wedding_ring_lot31_slot.png",
+        "path": "art/items/Ch4_something_old_something_sold/wedding_ring_lot31_slot.png",
         "status": "integrated",
         "sha256": "e3a1d25cf2343302a6df8c660341879fa1e6a90f43629ac0706e50d2ba3e1ebe"
       },
       {
         "kind": "portrait-background",
         "id": "biology_park/concourse_crash",
-        "path": "art/portraits/courtesy_conductor/concourse_crash_background.png",
+        "path": "art/scenes/Ch2_biology_park/concourse/concourse_crash_background.png",
         "status": "integrated",
         "sha256": "9f8f3d19d44a6433ef70391118a616d7dd6c8626f43eccda48d55af8fdd1cd80"
       },
       {
         "kind": "portrait-background",
         "id": "biology_park/groundskeeper",
-        "path": "art/portraits/groundskeeper/groundskeeper_background.png",
+        "path": "art/scenes/Ch2_biology_park/planting/groundskeeper_background.png",
         "status": "integrated",
         "sha256": "c96f40c20412bff3ea42238d190c85558959b37a9120eec9858182c980f11f68"
       },
       {
         "kind": "portrait-background",
         "id": "catering/beverage_promenade",
-        "path": "art/scenes/catering/beverage_promenade_portrait_background.png",
+        "path": "art/scenes/Ch6_at_your_service/beverage_promenade/beverage_promenade_portrait_background.png",
         "status": "integrated",
         "sha256": "c858ea75adccac4ee4406cdc373a952006d6683523b0008efb096ec31ff16441"
       },
       {
         "kind": "portrait-background",
         "id": "catering/cafeteria",
-        "path": "art/scenes/catering/cafeteria_portrait_background.png",
+        "path": "art/scenes/Ch6_at_your_service/cafeteria/cafeteria_portrait_background.png",
         "status": "integrated",
         "sha256": "0ef7b6b03fbbed5bf5310f817c6d7f77029214b7105f04c4ac903ea15904be8e"
       },
       {
         "kind": "portrait-background",
         "id": "catering/digestive_demonstration",
-        "path": "art/scenes/catering/digestive_demonstration_portrait_background.png",
+        "path": "art/scenes/Ch6_at_your_service/food_expo/digestive_demonstration_portrait_background.png",
         "status": "integrated",
         "sha256": "6b4b9a0b2609765d232d73926b04a5a4821e7e23b880e7ca32cd16a9b5bfcb6c"
       },
       {
         "kind": "portrait-background",
         "id": "catering/food_expo",
-        "path": "art/scenes/catering/food_expo_portrait_background.png",
+        "path": "art/scenes/Ch6_at_your_service/food_expo/food_expo_portrait_background.png",
         "status": "integrated",
         "sha256": "6bd5b98ebe0d435f4535cc790411b6e0b3fe3913f779c7b7ae4c6623d0e5fc43"
       },
       {
         "kind": "portrait-background",
         "id": "catering/refill_restaurant",
-        "path": "art/scenes/catering/refill_restaurant_portrait_background.png",
+        "path": "art/scenes/Ch6_at_your_service/refill_restaurant/refill_restaurant_portrait_background.png",
         "status": "integrated",
         "sha256": "46f413da75453053ba1cc2a9dd8a3573825f36e5c6250dca650265b2bad90844"
       },
       {
         "kind": "portrait-background",
         "id": "catering/restroom_passage",
-        "path": "art/scenes/catering/restroom_passage_portrait_background.png",
+        "path": "art/scenes/Ch6_at_your_service/restroom_passage/restroom_passage_portrait_background.png",
         "status": "integrated",
         "sha256": "93d3ffc2d494452dc40e9b5759edce46d084ac848273cf995aac7bb07c383024"
       },
       {
         "kind": "portrait-background",
         "id": "exposition/reception",
-        "path": "art/portraits/receptionist/reception_background.png",
+        "path": "art/scenes/Ch0_the_last_good_day/conference_hall/reception_background.png",
         "status": "reused",
         "sha256": "16fe3a96d4304efdbd820981ae8d24039b176d30e28b6c0feee8b2baa08c3c74"
       },
       {
         "kind": "portrait-background",
         "id": "grand_bellevue/ballroom",
-        "path": "art/portraits/grand_bellevue/backgrounds/ballroom.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/ballroom/ballroom_portrait_background.png",
         "status": "integrated",
         "sha256": "cc9d19c2413df5b017b72592e3d5c676a84ad0ad91c354093a0a9e0199233e7d"
       },
       {
         "kind": "portrait-background",
         "id": "grand_bellevue/boiler_room",
-        "path": "art/portraits/grand_bellevue/backgrounds/boiler_room.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/boiler_room_portrait_background.png",
         "status": "integrated",
         "sha256": "5cf871e30bce74f86343546653f22352981eeb559592c0162ef98ff32cf63034"
       },
       {
         "kind": "portrait-background",
         "id": "grand_bellevue/loading_dock",
-        "path": "art/portraits/grand_bellevue/backgrounds/loading_dock.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/loading/loading_dock_portrait_background.png",
         "status": "integrated",
         "sha256": "27f69050b10d3e10121f7f2c2860db1418504b00d3848daabde420485b9bcc1f"
       },
       {
         "kind": "portrait-background",
         "id": "grand_bellevue/lobby",
-        "path": "art/portraits/grand_bellevue/backgrounds/lobby.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/lobby/lobby_portrait_background.png",
         "status": "integrated",
         "sha256": "b2f11966c5b598b1869803f35eb38d00006f346c40a563118c4bdb0eacadf77f"
       },
       {
         "kind": "portrait-background",
         "id": "grand_bellevue/maintenance",
-        "path": "art/portraits/grand_bellevue/backgrounds/maintenance.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/service_passage/maintenance_portrait_background.png",
         "status": "integrated",
         "sha256": "0836e7de87767563257424d071217098b5b4c5b056f30318e868737573d7364b"
       },
       {
         "kind": "portrait-background",
         "id": "grand_bellevue/restroom",
-        "path": "art/portraits/grand_bellevue/backgrounds/restroom.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_portrait_background.png",
         "status": "integrated",
         "sha256": "77325aca0d3c61d5b6d1980232fb11fa55156454a26659c6887c4d726a82c377"
       },
       {
         "kind": "portrait-background",
         "id": "grand_bellevue/service_passage",
-        "path": "art/portraits/grand_bellevue/backgrounds/service_passage.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/service_passage/service_passage_portrait_background.png",
         "status": "integrated",
         "sha256": "b3c41ce02b3812d7ee3829bdd39e556fc648f730094d781ce19680c2a6ce6721"
       },
       {
         "kind": "portrait-background",
         "id": "grand_bellevue/staff_lavatory",
-        "path": "art/portraits/grand_bellevue/backgrounds/staff_lavatory.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory_portrait_background.png",
         "status": "integrated",
         "sha256": "a8ba232710e12784d7103b9882a3c6e8286e8cca89bd29fe7abbfab90b6d2b94"
       },
       {
         "kind": "portrait-background",
         "id": "pavilion_reboot/courtesy_stage",
-        "path": "art/portraits/pavilion_reboot/backgrounds/courtesy_stage.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/stages/courtesy_stage_portrait_background.png",
         "status": "integrated",
         "sha256": "b0786ebd4147c6b0e6441838c725751a794db04fa9bcce4341aa1a3a7f1e7623"
       },
       {
         "kind": "portrait-background",
         "id": "pavilion_reboot/human_verification_stage",
-        "path": "art/portraits/pavilion_reboot/backgrounds/human_verification_stage.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/stages/human_verification_stage_portrait_background.png",
         "status": "integrated",
         "sha256": "d09e2a7cf13c6382cd8d726a8852f32cfe359651f4c6c9538f4f7825d41844ef"
       },
       {
         "kind": "portrait-background",
         "id": "pavilion_reboot/record_printer",
-        "path": "art/portraits/pavilion_reboot/backgrounds/record_printer.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/restroom/record_printer_portrait_background.png",
         "status": "integrated",
         "sha256": "46e79ce63fb0bda0af2695393a92c9c7ae064edddedbab0e0f4a5f6e9ad01473"
       },
       {
         "kind": "portrait-background",
         "id": "pavilion_reboot/record_scanner",
-        "path": "art/portraits/pavilion_reboot/backgrounds/record_scanner.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/restroom/record_scanner_portrait_background.png",
         "status": "integrated",
         "sha256": "9099383613c587c3e2e10bcc33d839f75d2aaf685f20de7e47acc21e04c877ea"
       },
       {
         "kind": "portrait-background",
         "id": "pavilion_reboot/restroom_entrance",
-        "path": "art/portraits/pavilion_reboot/backgrounds/restroom_entrance.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/restroom/restroom_entrance_portrait_background.png",
         "status": "integrated",
         "sha256": "e4967d1f0e4bc2497fb0ce6e59891d1a25a2e1854b8bf395515cd8d0cc4b5260"
       },
       {
         "kind": "portrait-background",
         "id": "pavilion_reboot/service_exit",
-        "path": "art/portraits/pavilion_reboot/backgrounds/service_exit.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/backstage/service_exit_portrait_background.png",
         "status": "integrated",
         "sha256": "241bfb8e817cf7c42508c218c188a1ac2706bad2e5f577484ce10a359b9a88e9"
       },
       {
         "kind": "portrait-background",
         "id": "pavilion_reboot/surprise_stage",
-        "path": "art/portraits/pavilion_reboot/backgrounds/surprise_stage.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/stages/surprise_stage_portrait_background.png",
         "status": "integrated",
         "sha256": "90f29651222b62bca461c0c33f09092290b374fd0cf10094c40267202515e255"
       },
       {
         "kind": "portrait-background",
         "id": "pavilion_reboot/urgency_stage",
-        "path": "art/portraits/pavilion_reboot/backgrounds/urgency_stage.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/stages/urgency_stage_portrait_background.png",
         "status": "integrated",
         "sha256": "7d89b7d7c2ee22e6b324076ce988b3e5520e84be5b4068e79fe8d759ab529714"
       },
       {
         "kind": "portrait-background",
         "id": "security_park/keeper_hut",
-        "path": "art/scenes/security_park/keeper_hut_portrait_background.png",
+        "path": "art/scenes/Ch5_for_your_protection/lake/keeper_hut_portrait_background.png",
         "status": "integrated",
         "sha256": "a53a14805b9251bcf5a2833b30dcebd33d649640fc2124cc23b0706a9cd99332"
       },
       {
         "kind": "portrait-background",
         "id": "security_park/pavilion_stand",
-        "path": "art/scenes/security_park/pavilion_stand_portrait_background.png",
+        "path": "art/scenes/Ch5_for_your_protection/pavilion/pavilion_stand_portrait_background.png",
         "status": "integrated",
         "sha256": "65416210a2f977b5d5e7c5de3191edc90f2d2446d72b5c812fe0806a56644b66"
       },
       {
         "kind": "portrait-background",
         "id": "transportation/automobile",
-        "path": "art/scenes/transportation/automobile_portrait_background.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/automobile_portrait_background.png",
         "status": "integrated",
         "sha256": "7faa3bf51beff0e6cf1736e5f2316b70d6f698c83b545f8da3ed559fb6d0a066"
       },
       {
         "kind": "portrait-background",
         "id": "transportation/baggage_exhibit",
-        "path": "art/scenes/transportation/baggage_exhibit_portrait_background.png",
+        "path": "art/scenes/Ch7_going_nowhere/baggage/baggage_exhibit_portrait_background.png",
         "status": "integrated",
         "sha256": "5de0dbaade2c883f0b1d11e7779930b900462c0baf71a67ea9da87e199cfa169"
       },
       {
         "kind": "portrait-background",
         "id": "transportation/information_desk",
-        "path": "art/scenes/transportation/information_desk_portrait_background.png",
+        "path": "art/scenes/Ch7_going_nowhere/concourse/information_desk_portrait_background.png",
         "status": "integrated",
         "sha256": "6c4f9a5059b809866a4cad3d6bcf942bb2e8e9e8204b67b1a3d735d09b6b667d"
       },
       {
         "kind": "portrait-background",
         "id": "transportation/leisurely_sidewalk",
-        "path": "art/scenes/transportation/leisurely_sidewalk_portrait_background.png",
+        "path": "art/scenes/Ch7_going_nowhere/sidewalks/leisurely_sidewalk_portrait_background.png",
         "status": "integrated",
         "sha256": "3dbc453c8f185cd6fd9764f50213c4348bc35fa43fb36192831d933af7b2a22c"
       },
       {
         "kind": "portrait-background",
         "id": "transportation/monorail_booth",
-        "path": "art/scenes/transportation/monorail_booth_portrait_background.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_booth_portrait_background.png",
         "status": "integrated",
         "sha256": "a8319690a434914e9f0e7059cb84ebc9433fb5879f72d89e6efcaddb04842e92"
       },
       {
         "kind": "portrait-background",
         "id": "transportation/municipal_bus",
-        "path": "art/scenes/transportation/municipal_bus_portrait_background.png",
+        "path": "art/scenes/Ch7_going_nowhere/bus/municipal_bus_portrait_background.png",
         "status": "integrated",
         "sha256": "bea6fc268171ce18fcc63f51a51331a3064bac76ee809070d80da768ed3ef2cf"
       },
       {
         "kind": "portrait-background",
         "id": "transportation/pneumatic_dispatch",
-        "path": "art/scenes/transportation/pneumatic_dispatch_portrait_background.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_dispatch_portrait_background.png",
         "status": "integrated",
         "sha256": "a98b478e8de0d96d12658ce2d7e9a5441874a216db617059bd2633b0c89a164b"
       },
       {
         "kind": "portrait-background",
         "id": "transportation/taxi_driver",
-        "path": "art/scenes/transportation/taxi_driver_portrait_background.png",
+        "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_driver_portrait_background.png",
         "status": "integrated",
         "sha256": "baf7a3d463a4e1e98fa63a199a706e24cae6a4be26bf5c354442a405b50df652"
       },
       {
         "kind": "portrait-background",
         "id": "workplace/corridor",
-        "path": "art/portraits/termination_drone/corridor_background.png",
+        "path": "art/scenes/Ch0_the_last_good_day/workplace/corridor_background.png",
         "status": "integrated",
         "sha256": "84f1f05525b38d44903b7fdefd571e3c44e5948cbe8060e2a15435ed1735a1dd"
       },
       {
         "kind": "portrait-pose",
         "id": "ch6_beverage_representative:default",
-        "path": "art/portraits/catering/ch6_beverage_representative.png",
+        "path": "art/portraits/Ch6_at_your_service/beverage_representative/ch6_beverage_representative.png",
         "status": "integrated",
         "sha256": "64ec76a66a6a62d437805f7cb451499998165561405b2b5b72ac1309587c6ef7"
       },
       {
         "kind": "portrait-pose",
         "id": "ch6_catering_supervisor:default",
-        "path": "art/portraits/catering/ch6_catering_supervisor.png",
+        "path": "art/portraits/Ch6_at_your_service/catering_supervisor/ch6_catering_supervisor.png",
         "status": "integrated",
         "sha256": "c38c574c795f92ddadd6a11e50a1bb10e570590d8439a8f00dadc96c8bb23c6c"
       },
       {
         "kind": "portrait-pose",
         "id": "ch6_digestive_demonstrator:default",
-        "path": "art/portraits/catering/ch6_digestive_demonstrator.png",
+        "path": "art/portraits/Ch6_at_your_service/digestive_demonstrator/ch6_digestive_demonstrator.png",
         "status": "integrated",
         "sha256": "455d750fd094fe7a0a74618fa121103994d71162ebfe0b00ec83d09183cf76d1"
       },
       {
         "kind": "portrait-pose",
         "id": "ch6_diner:default",
-        "path": "art/portraits/catering/ch6_diner.png",
+        "path": "art/portraits/Ch6_at_your_service/diner/ch6_diner.png",
         "status": "integrated",
         "sha256": "f306c04b54c3852a413e5b68a035343576e38d3afd9ba7272dd01d655573a853"
       },
       {
         "kind": "portrait-pose",
         "id": "ch6_food_presenter:default",
-        "path": "art/portraits/catering/ch6_food_presenter.png",
+        "path": "art/portraits/Ch6_at_your_service/food_presenter/ch6_food_presenter.png",
         "status": "integrated",
         "sha256": "70fd63542a5794f18a6e863335d18cc05f744f7b6acad2616659837ccd27b440"
       },
       {
         "kind": "portrait-pose",
         "id": "ch6_restroom_attendant:default",
-        "path": "art/portraits/catering/ch6_restroom_attendant.png",
+        "path": "art/portraits/Ch6_at_your_service/restroom_attendant/ch6_restroom_attendant.png",
         "status": "integrated",
         "sha256": "d513cb276f7b87b4fa5ed1114002e876d1ac47895c19ff478ebf6cfcb4f3c7a2"
       },
       {
         "kind": "portrait-pose",
         "id": "ch7_baggage_attendant:default",
-        "path": "art/portraits/transportation/ch7_baggage_attendant.png",
+        "path": "art/portraits/Ch7_going_nowhere/baggage_attendant/ch7_baggage_attendant.png",
         "status": "integrated",
         "sha256": "58b7aa2a6db7d74b8f8e3daabc7ac76230b9620d7afec0f6e4897ef920a596e9"
       },
       {
         "kind": "portrait-pose",
         "id": "ch7_bus_driver:default",
-        "path": "art/portraits/transportation/ch7_bus_driver.png",
+        "path": "art/portraits/Ch7_going_nowhere/bus_driver/ch7_bus_driver.png",
         "status": "integrated",
         "sha256": "2b902bb641452059114b9a10399fe4d8b63d9710911d736ecd66a8d5cd13caaa"
       },
       {
         "kind": "portrait-pose",
         "id": "ch7_car_salesman:default",
-        "path": "art/portraits/transportation/ch7_car_salesman.png",
+        "path": "art/portraits/Ch7_going_nowhere/car_salesman/ch7_car_salesman.png",
         "status": "integrated",
         "sha256": "04600037445350214784d7c94daaad8fb1e63421799c09789edac072610f2425"
       },
       {
         "kind": "portrait-pose",
         "id": "ch7_elderly_gentleman:default",
-        "path": "art/portraits/transportation/ch7_elderly_gentleman.png",
+        "path": "art/portraits/Ch7_going_nowhere/elderly_gentleman/ch7_elderly_gentleman.png",
         "status": "integrated",
         "sha256": "77d2c24e9852450fa998f38b41e4167bffc25dceda4d7576e38a3263f61c65ff"
       },
       {
         "kind": "portrait-pose",
         "id": "ch7_information_attendant:default",
-        "path": "art/portraits/transportation/ch7_information_attendant.png",
+        "path": "art/portraits/Ch7_going_nowhere/information_attendant/ch7_information_attendant.png",
         "status": "integrated",
         "sha256": "9fdc4da92d0578548c5d9be67b25656e9044fbc66716ed711793707a4351ca40"
       },
       {
         "kind": "portrait-pose",
         "id": "ch7_monorail_attendant:default",
-        "path": "art/portraits/transportation/ch7_monorail_attendant.png",
+        "path": "art/portraits/Ch7_going_nowhere/monorail_attendant/ch7_monorail_attendant.png",
         "status": "integrated",
         "sha256": "2a39b003f0013bc0c4cc6134d92844d20fb94ecc3c0eefc2577d1acc7d184cfc"
       },
       {
         "kind": "portrait-pose",
         "id": "ch7_pneumatic_attendant:default",
-        "path": "art/portraits/transportation/ch7_pneumatic_attendant.png",
+        "path": "art/portraits/Ch7_going_nowhere/pneumatic_attendant/ch7_pneumatic_attendant.png",
         "status": "integrated",
         "sha256": "72926b482ed0a761069d0b8f41c8e9702c83c7d8549fa750c939c479adbd2a16"
       },
       {
         "kind": "portrait-pose",
         "id": "ch7_taxi_driver:default",
-        "path": "art/portraits/transportation/ch7_taxi_driver.png",
+        "path": "art/portraits/Ch7_going_nowhere/taxi_driver/ch7_taxi_driver.png",
         "status": "integrated",
         "sha256": "8b9c9918936ae43eb9d6075dac0155c6ed1ee471ca604acd387fbe866f99a361"
       },
       {
         "kind": "portrait-pose",
         "id": "courtesy_conductor:talking",
-        "path": "art/portraits/courtesy_conductor/courtesy_conductor_talking.png",
+        "path": "art/portraits/Ch2_biology_park/courtesy_conductor/courtesy_conductor_talking.png",
         "status": "integrated",
         "sha256": "8c6601db91d262f5a6b362609b878589025cb924c15c0753df268d4f84592e4d"
       },
       {
         "kind": "portrait-pose",
         "id": "groundskeeper:idle",
-        "path": "art/portraits/groundskeeper/groundskeeper_idle.png",
+        "path": "art/portraits/Ch2_biology_park/groundskeeper/groundskeeper_idle.png",
         "status": "integrated",
         "sha256": "afc7055ffe4b60f3efc4cb3747bc21fee61275f937cdefa1c1794f4b02adb402"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_auction_clerk:precise",
-        "path": "art/portraits/grand_bellevue/hotel_auction_clerk/precise.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_auction_clerk/precise.png",
         "status": "integrated",
         "sha256": "e8fae3f87ede6b59411e82d8d9c36429c5859bbf539cb8452e0d4017e95ffe0a"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_auctioneer:delighted",
-        "path": "art/portraits/grand_bellevue/hotel_auctioneer/delighted.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_auctioneer/delighted.png",
         "status": "integrated",
         "sha256": "1d1121394a9a628116f8d110ba122159c0ae32894414b9bec4ec641e662f84e4"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_auctioneer:disappointed",
-        "path": "art/portraits/grand_bellevue/hotel_auctioneer/disappointed.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_auctioneer/disappointed.png",
         "status": "integrated",
         "sha256": "07ebaa5a00f4119855a9b6ba319ce3614b2b3c710243857f7756b08022cb33fc"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_auctioneer:showman",
-        "path": "art/portraits/grand_bellevue/hotel_auctioneer/showman.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_auctioneer/showman.png",
         "status": "integrated",
         "sha256": "231baf25ffd00511144693927354e73f42cae4f052964a9db0a99323689a0d78"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_boiler_engineer:careful",
-        "path": "art/portraits/grand_bellevue/hotel_boiler_engineer/careful.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_boiler_engineer/careful.png",
         "status": "integrated",
         "sha256": "f5291b027540cb41898fd2032ea3462723269fd319ebe156b3a2e2a80acc9067"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_boiler_engineer:defeated",
-        "path": "art/portraits/grand_bellevue/hotel_boiler_engineer/defeated.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_boiler_engineer/defeated.png",
         "status": "integrated",
         "sha256": "4ed315b347d1aa8c976d4b8c78322eaa5fd064d24e525923ac7c830c0ec8267d"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_boiler_engineer:pleased",
-        "path": "art/portraits/grand_bellevue/hotel_boiler_engineer/pleased.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_boiler_engineer/pleased.png",
         "status": "integrated",
         "sha256": "77ae105216f93d7c889716c00cce3abcf7b2f1323e47171095ff9cc4a8792730"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_bride:determined",
-        "path": "art/portraits/grand_bellevue/hotel_bride/determined.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_bride/determined.png",
         "status": "integrated",
         "sha256": "301d2fe0ccfd8eb7324ee9dffa4711f98aa0ee2e4d53378b43794eca240277ee"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_bride:grateful",
-        "path": "art/portraits/grand_bellevue/hotel_bride/grateful.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_bride/grateful.png",
         "status": "integrated",
         "sha256": "afde2e43b85a3b364ae532fcceb9c0d558249fb9d476072b4df261c6de4f8577"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_bride:helpful",
-        "path": "art/portraits/grand_bellevue/hotel_bride/helpful.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_bride/helpful.png",
         "status": "integrated",
         "sha256": "2e4baeb93b73894f09267f64dd5d16b81ecb2470ba202651b881309d86919e5b"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_commodore_bixby:delighted",
-        "path": "art/portraits/grand_bellevue/hotel_commodore_bixby/delighted.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_commodore_bixby/delighted.png",
         "status": "integrated",
         "sha256": "44f81292dc520eeabc6864c21449fb033db4891702c6102634b126b344ee05b8"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_groom:nervous",
-        "path": "art/portraits/grand_bellevue/hotel_groom/nervous.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_groom/nervous.png",
         "status": "integrated",
         "sha256": "dd4d497088f3264a04d7182245b176e65cd9a3e5c5f04e7be872adc4cc52352a"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_groom:relieved",
-        "path": "art/portraits/grand_bellevue/hotel_groom/relieved.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_groom/relieved.png",
         "status": "integrated",
         "sha256": "19d8d42ff06b02020d5bdb3ddba33d9f47eb6222bb0c59e635d43bd5bf21691c"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_plumber:worried",
-        "path": "art/portraits/grand_bellevue/hotel_plumber/worried.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_plumber/worried.png",
         "status": "integrated",
         "sha256": "cedd81713cbd5ee4bb0a97d869a62c395a1b34ea04ba276fa5ac21c01d5de65d"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_plumber_assistant:pleased",
-        "path": "art/portraits/grand_bellevue/hotel_plumber_assistant/pleased.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_plumber_assistant/pleased.png",
         "status": "integrated",
         "sha256": "ac47c23105b70af92b970682b72c266726ddbe9a75e182bdf6a71869568d6eea"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_porter:alarmed",
-        "path": "art/portraits/grand_bellevue/hotel_porter/alarmed.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_porter/alarmed.png",
         "status": "integrated",
         "sha256": "19653d7cb5e1a04cc87c195b551d9533f7bb5aac0f8a5842c45fa56ba4d85061"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_porter:businesslike",
-        "path": "art/portraits/grand_bellevue/hotel_porter/businesslike.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_porter/businesslike.png",
         "status": "integrated",
         "sha256": "863bffb11ce70970dd8f18a2e6188e7835092c4c8218c6f0a74b487ad26e89eb"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_porter:practical",
-        "path": "art/portraits/grand_bellevue/hotel_porter/practical.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_porter/practical.png",
         "status": "integrated",
         "sha256": "646386199bfad2bd77e73bb3137dfac9c5b8effa85e324e906208ae48a62c11e"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_porter:uncertain",
-        "path": "art/portraits/grand_bellevue/hotel_porter/uncertain.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_porter/uncertain.png",
         "status": "integrated",
         "sha256": "25d6ac8823dff67881c076c2405e50c7229375ab98bb5e4324511b2f7033f77d"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_salvage_foreman:annoyed",
-        "path": "art/portraits/grand_bellevue/hotel_salvage_foreman/annoyed.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_salvage_foreman/annoyed.png",
         "status": "integrated",
         "sha256": "d394c5c3617f1da66eb6957d8eb2d8594e018e558b30efe0e5eef6d43f095aad"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_wedding_assistant:apologetic",
-        "path": "art/portraits/grand_bellevue/hotel_wedding_assistant/apologetic.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_wedding_assistant/apologetic.png",
         "status": "integrated",
         "sha256": "f3b61e1ba4f2ebc98b9b9a70b88a969784314e1501ac9c33cce2c88573df00ad"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_wedding_assistant:busy",
-        "path": "art/portraits/grand_bellevue/hotel_wedding_assistant/busy.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_wedding_assistant/busy.png",
         "status": "integrated",
         "sha256": "0b1551cdfd6a744e5d61961dc7e9c679fd9519cc0877297b1bb08f25288c3515"
       },
       {
         "kind": "portrait-pose",
         "id": "hotel_wedding_organizer:urgent",
-        "path": "art/portraits/grand_bellevue/hotel_wedding_organizer/urgent.png",
+        "path": "art/portraits/Ch4_something_old_something_sold/hotel_wedding_organizer/urgent.png",
         "status": "integrated",
         "sha256": "ffb2444306854dc07373de096ff27e3328b8fe88bd0fe7e2e727a4b6f4127f76"
       },
       {
         "kind": "portrait-pose",
         "id": "park_keeper:default",
-        "path": "art/portraits/security_park/park_keeper.png",
+        "path": "art/portraits/Ch5_for_your_protection/park_keeper/park_keeper.png",
         "status": "integrated",
         "sha256": "26d6aec17f9b3c0b1e1421a9cbbc6f9164eb54789bb64392c20098f2fcb1f7e6"
       },
       {
         "kind": "portrait-pose",
         "id": "park_representative:default",
-        "path": "art/portraits/security_park/park_representative.png",
+        "path": "art/portraits/Ch5_for_your_protection/park_representative/park_representative.png",
         "status": "integrated",
         "sha256": "6d9db73f856229ffb5d226a141c5f3bbb139d1169f243da7694e190cc250f68a"
       },
       {
         "kind": "portrait-pose",
         "id": "pavilion_attendant:alarmed",
-        "path": "art/portraits/pavilion_reboot/pavilion_attendant/alarmed.png",
+        "path": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/alarmed.png",
         "status": "integrated",
         "sha256": "51c2556b865ede1a997977c66e4f79cc1c0b271334a35aba36ef73555d40a43f"
       },
       {
         "kind": "portrait-pose",
         "id": "pavilion_attendant:idle",
-        "path": "art/portraits/pavilion_reboot/pavilion_attendant/idle.png",
+        "path": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/idle.png",
         "status": "integrated",
         "sha256": "28fdf5523454ea2ccdb397bd4d7006fc1fb8f04109046b7646361692422c3ef2"
       },
       {
         "kind": "portrait-pose",
         "id": "pavilion_attendant:quiet",
-        "path": "art/portraits/pavilion_reboot/pavilion_attendant/quiet.png",
+        "path": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/quiet.png",
         "status": "integrated",
         "sha256": "7f00208a3a96628f18fd23f079913dcb706e0e220db081d4cb438107f15bdf90"
       },
       {
         "kind": "portrait-pose",
         "id": "pavilion_presenter:alarmed",
-        "path": "art/portraits/pavilion_reboot/pavilion_presenter/alarmed.png",
+        "path": "art/portraits/Ch3_the_peoples_pavilion/pavilion_presenter/alarmed.png",
         "status": "integrated",
         "sha256": "4bc10c1b0ceb997d0ae51831f4368a60d35b74a59f8c1e24f1772553d638b887"
       },
       {
         "kind": "portrait-pose",
         "id": "pavilion_presenter:excited",
-        "path": "art/portraits/pavilion_reboot/pavilion_presenter/excited.png",
+        "path": "art/portraits/Ch3_the_peoples_pavilion/pavilion_presenter/excited.png",
         "status": "integrated",
         "sha256": "d5aafddc9792a9e294b5f8793cef4d3c629354911a732a64a4976e1ed9acdd95"
       },
       {
         "kind": "portrait-pose",
         "id": "pavilion_presenter:idle",
-        "path": "art/portraits/pavilion_reboot/pavilion_presenter/idle.png",
+        "path": "art/portraits/Ch3_the_peoples_pavilion/pavilion_presenter/idle.png",
         "status": "integrated",
         "sha256": "da33e42a723c8f1a5fe82a2ecaa5cd1e22281caa3ee4abc26db8e81569cd6784"
       },
       {
         "kind": "portrait-pose",
         "id": "pavilion_presenter:relieved",
-        "path": "art/portraits/pavilion_reboot/pavilion_presenter/relieved.png",
+        "path": "art/portraits/Ch3_the_peoples_pavilion/pavilion_presenter/relieved.png",
         "status": "integrated",
         "sha256": "29a349c7bcdfe32d2885709dc91977beb7e3869d2461913cfd89afdacebbda9b"
       },
       {
         "kind": "portrait-pose",
         "id": "receptionist:default",
-        "path": "art/portraits/receptionist/receptionist_idle.png",
+        "path": "art/portraits/Ch0_the_last_good_day/receptionist/receptionist_idle.png",
         "status": "reused",
         "sha256": "761a45d4aa3037173684b815fde75d8d7a7694d541aff6d55dbd863f7e312e2d"
       },
       {
         "kind": "portrait-pose",
         "id": "termination_drone:paper_extended",
-        "path": "art/portraits/termination_drone/drone_paper_extended.png",
+        "path": "art/portraits/Ch0_the_last_good_day/termination_drone/drone_paper_extended.png",
         "status": "integrated",
         "sha256": "b30aae55a254394cf83437e6bcf7ac3d7701379dac1a5999c4381f3854069ca2"
       },
       {
         "kind": "portrait-pose",
         "id": "termination_drone:slot_closed",
-        "path": "art/portraits/termination_drone/drone_slot_closed.png",
+        "path": "art/portraits/Ch0_the_last_good_day/termination_drone/drone_slot_closed.png",
         "status": "integrated",
         "sha256": "3f3de8d333a4ab2784f54a9c01da662908601a69227d348b731f28fa6f8b1867"
       },
       {
         "kind": "portrait-view",
         "id": "ch7_automatic_chauffeur@transportation/car_interior",
-        "path": "art/portraits/transportation/ch7_automatic_chauffeur_car_interior.png",
+        "path": "art/portraits/Ch7_going_nowhere/automatic_chauffeur/ch7_automatic_chauffeur_car_interior.png",
         "status": "integrated",
         "sha256": "28d645c3d0a79fa3f55a755dcdc68897fae35c4843db9c1cfa56ccec354b3d6d"
       },
       {
         "kind": "portrait-view",
         "id": "house@house_of_tomorrow/dining",
-        "path": "art/portraits/house/dining_conversation.png",
+        "path": "art/portraits/Ch1_house_of_tomorrow/house/dining_conversation.png",
         "status": "integrated",
         "sha256": "33d7ed46c679bfbf9708edf84608cdf256a1eb22a213b55dd57825b9b6ec1f7a"
       },
       {
         "kind": "portrait-view",
         "id": "house@house_of_tomorrow/foyer",
-        "path": "art/portraits/house/foyer_conversation.png",
+        "path": "art/portraits/Ch1_house_of_tomorrow/house/foyer_conversation.png",
         "status": "integrated",
         "sha256": "a77eb0a6ca2479cf5e6490a08e14616e73ef57a15e3340b5fe2af7da159781d0"
       },
       {
         "kind": "portrait-view",
         "id": "house@house_of_tomorrow/lounge",
-        "path": "art/portraits/house/lounge_conversation.png",
+        "path": "art/portraits/Ch1_house_of_tomorrow/house/lounge_conversation.png",
         "status": "integrated",
         "sha256": "a3d55c565d98fa92a8829100e3f0d255b72ff2963b30dd505be687df3a358bbb"
       },
       {
         "kind": "portrait-view",
         "id": "house@house_of_tomorrow/portrait_gallery",
-        "path": "art/portraits/house/portrait_gallery_conversation.png",
+        "path": "art/portraits/Ch1_house_of_tomorrow/house/portrait_gallery_conversation.png",
         "status": "integrated",
         "sha256": "a365560b66e6d4bbb1f865214768a20dfb6bed2a870bd62ab31ce2c5b9f66f4d"
       },
       {
         "kind": "scene-overlay",
         "id": "house_of_tomorrow/foyer#named_plant_pedestal",
-        "path": "art/scenes/house_of_tomorrow/states/foyer_named_plant_pedestal.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/foyer/foyer_named_plant_pedestal.png",
         "status": "integrated",
         "sha256": "e1c42ce00d5fe2ad95d98f74529abb3796be4e2be8ecd9f023844851afa4b4d2"
       },
       {
         "kind": "scene-overlay",
         "id": "house_of_tomorrow/storage#stored_desk_plant",
-        "path": "art/scenes/house_of_tomorrow/states/storage_stored_desk_plant.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/storage/storage_stored_desk_plant.png",
         "status": "integrated",
         "sha256": "867019e15581bed769bf34421ef7259dfa11d651aa36313b73ee69f888d1336c"
       },
       {
         "kind": "scene-overlay",
         "id": "house_of_tomorrow/storage#stored_red_stapler",
-        "path": "art/scenes/house_of_tomorrow/states/storage_stored_red_stapler.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/storage/storage_stored_red_stapler.png",
         "status": "integrated",
         "sha256": "d524b3eee63fd3c5f1f2613d834926c53575528c4e3595d9e2e9611c8763bea9"
       },
       {
         "kind": "scene-overlay",
         "id": "house_of_tomorrow/storage#stored_rubber_band_ball",
-        "path": "art/scenes/house_of_tomorrow/states/storage_stored_rubber_band_ball.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/storage/storage_stored_rubber_band_ball.png",
         "status": "integrated",
         "sha256": "00f4926835332c59378719306c01a26385567125ef25e4220dcc6ad5a8c2dccc"
       },
       {
         "kind": "scene-overlay",
         "id": "house_of_tomorrow/storage#stored_timing_clicker",
-        "path": "art/scenes/house_of_tomorrow/states/storage_stored_timing_clicker.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/storage/storage_stored_timing_clicker.png",
         "status": "integrated",
         "sha256": "22660a4ea50b2f8bdbf0a7ed1f30b48110503a2625660c3a7f4209f7aa7ca9a6"
       },
       {
         "kind": "scene-overlay",
         "id": "house_of_tomorrow/utility_exit#returns_display",
-        "path": "art/scenes/house_of_tomorrow/states/utility_exit_returns_display.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/utility_exit/utility_exit_returns_display.png",
         "status": "integrated",
         "sha256": "a6df04106deb0da8fb62600b05b3ee9d9a24bc1cf39d008b7b60bfaa63fd9c30"
       },
       {
         "kind": "scene-reference",
         "id": "cabin_available_lamp",
-        "path": "art/scenes/transportation/conditional/cabin_available_lamp.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/cabin_available_lamp.png",
         "status": "approved",
         "sha256": "a3d35d2a0b8f19c601b91d33f9f001c9531e229eebff8652c8f42f5409ec5d81",
         "conditional": "art/transportation.conditional-art.json"
@@ -1814,7 +1814,7 @@
       {
         "kind": "scene-reference",
         "id": "cabin_coffee_spilled",
-        "path": "art/scenes/transportation/conditional/cabin_coffee_spilled.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/cabin_coffee_spilled.png",
         "status": "approved",
         "sha256": "6cdd2396785f02bb90fe1d768a3fc40e088a7b0e0fac183ebd4686ce07e8984f",
         "conditional": "art/transportation.conditional-art.json"
@@ -1822,7 +1822,7 @@
       {
         "kind": "scene-reference",
         "id": "cabin_coffee_spilled_on_car_suspension",
-        "path": "art/scenes/transportation/conditional/cabin_coffee_spilled.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/cabin_coffee_spilled.png",
         "status": "approved",
         "sha256": "6cdd2396785f02bb90fe1d768a3fc40e088a7b0e0fac183ebd4686ce07e8984f",
         "conditional": "art/transportation.conditional-art.json"
@@ -1830,7 +1830,7 @@
       {
         "kind": "scene-reference",
         "id": "cabin_cup",
-        "path": "art/scenes/transportation/conditional/cabin_cup.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/cabin_cup.png",
         "status": "approved",
         "sha256": "2129cc9d6c7bde6bd95e7c858d83ab381d0da5ffb912afb4e697ac9d2e88d4c6",
         "conditional": "art/transportation.conditional-art.json"
@@ -1838,7 +1838,7 @@
       {
         "kind": "scene-reference",
         "id": "cabin_cup_covered",
-        "path": "art/scenes/transportation/conditional/cabin_cup_covered.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/cabin_cup_covered.png",
         "status": "approved",
         "sha256": "3d2fb633acca75950cada1e1b2686439b04be2917680586c165e59ce769c00a2",
         "conditional": "art/transportation.conditional-art.json"
@@ -1846,7 +1846,7 @@
       {
         "kind": "scene-reference",
         "id": "cabin_cup_covered_on_car_suspension",
-        "path": "art/scenes/transportation/conditional/cabin_cup_covered.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/cabin_cup_covered.png",
         "status": "approved",
         "sha256": "3d2fb633acca75950cada1e1b2686439b04be2917680586c165e59ce769c00a2",
         "conditional": "art/transportation.conditional-art.json"
@@ -1854,7 +1854,7 @@
       {
         "kind": "scene-reference",
         "id": "cabin_cup_on_car_suspension",
-        "path": "art/scenes/transportation/conditional/cabin_cup.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/cabin_cup.png",
         "status": "approved",
         "sha256": "2129cc9d6c7bde6bd95e7c858d83ab381d0da5ffb912afb4e697ac9d2e88d4c6",
         "conditional": "art/transportation.conditional-art.json"
@@ -1862,7 +1862,7 @@
       {
         "kind": "scene-reference",
         "id": "cabin_curtain_closed",
-        "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
         "status": "approved",
         "sha256": "3fbedf0f84416e36097f7f7c004aac1a7e049e6d61e182395d86e1080fa42cf5",
         "conditional": "art/transportation.conditional-art.json"
@@ -1870,7 +1870,7 @@
       {
         "kind": "scene-reference",
         "id": "cabin_curtain_closed_on_car_suspension",
-        "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
         "status": "approved",
         "sha256": "3fbedf0f84416e36097f7f7c004aac1a7e049e6d61e182395d86e1080fa42cf5",
         "conditional": "art/transportation.conditional-art.json"
@@ -1878,7 +1878,7 @@
       {
         "kind": "scene-reference",
         "id": "cabin_window_cobbles",
-        "path": "art/scenes/transportation/conditional/cabin_window_cobbles.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/cabin_window_cobbles.png",
         "status": "approved",
         "sha256": "bf17f59466a2e1f9a3dde6d5465e270d56f1047d1e9602648741bac4f6798c91",
         "conditional": "art/transportation.conditional-art.json"
@@ -1886,7 +1886,7 @@
       {
         "kind": "scene-reference",
         "id": "cabin_window_cobbles_on_car_toilet",
-        "path": "art/scenes/transportation/conditional/cabin_window_cobbles.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/cabin_window_cobbles.png",
         "status": "approved",
         "sha256": "bf17f59466a2e1f9a3dde6d5465e270d56f1047d1e9602648741bac4f6798c91",
         "conditional": "art/transportation.conditional-art.json"
@@ -1894,7 +1894,7 @@
       {
         "kind": "scene-reference",
         "id": "cabin_window_cobbles_on_car_toilet_hazard",
-        "path": "art/scenes/transportation/conditional/cabin_window_cobbles.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/cabin_window_cobbles.png",
         "status": "approved",
         "sha256": "bf17f59466a2e1f9a3dde6d5465e270d56f1047d1e9602648741bac4f6798c91",
         "conditional": "art/transportation.conditional-art.json"
@@ -1902,7 +1902,7 @@
       {
         "kind": "scene-reference",
         "id": "cabin_window_ideal_road",
-        "path": "art/scenes/transportation/conditional/cabin_window_ideal_road.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/cabin_window_ideal_road.png",
         "status": "approved",
         "sha256": "56c07096252f2ee9d429ba723884405eeddacecc0562100e51612fa03591afe1",
         "conditional": "art/transportation.conditional-art.json"
@@ -1910,7 +1910,7 @@
       {
         "kind": "scene-reference",
         "id": "cabin_window_ideal_road_on_car_toilet",
-        "path": "art/scenes/transportation/conditional/cabin_window_ideal_road.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/cabin_window_ideal_road.png",
         "status": "approved",
         "sha256": "56c07096252f2ee9d429ba723884405eeddacecc0562100e51612fa03591afe1",
         "conditional": "art/transportation.conditional-art.json"
@@ -1918,7 +1918,7 @@
       {
         "kind": "scene-reference",
         "id": "capsule_travelling_inverted",
-        "path": "art/scenes/transportation/conditional/capsule_travelling_inverted.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/capsule_travelling_inverted.png",
         "status": "approved",
         "sha256": "f87712616833696e811721edec83d1a7a5be6bd345151550daecb7c03977a73d",
         "conditional": "art/transportation.conditional-art.json"
@@ -1926,7 +1926,7 @@
       {
         "kind": "scene-reference",
         "id": "continuity_boiler_inspection_hold",
-        "path": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_inspection_hold.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/continuity_20261202_boiler_inspection_hold.png",
         "status": "approved",
         "sha256": "48f6faaacea36efc4cbc75d51de118895b4818a9a5ead36cdf1f9186b5a3e7d9",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -1934,7 +1934,7 @@
       {
         "kind": "scene-reference",
         "id": "continuity_boiler_relieved",
-        "path": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_relieved.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/continuity_20261202_boiler_relieved.png",
         "status": "approved",
         "sha256": "1ac0d1efaa1ce56e2447bfb7015a8cee70110b0d253e477f3bf9f8a6c3de06ab",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -1942,7 +1942,7 @@
       {
         "kind": "scene-reference",
         "id": "continuity_boiler_staff_access",
-        "path": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_staff_access.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/continuity_20261202_boiler_staff_access.png",
         "status": "approved",
         "sha256": "bfd19066902d941d4664da778a2aefdc9035fda273d75f5d73ceab4a93895774",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -1950,7 +1950,7 @@
       {
         "kind": "scene-reference",
         "id": "continuity_lobby_doors_removed",
-        "path": "art/scenes/grand_bellevue/states/continuity_20261202_lobby_doors_removed.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/lobby/continuity_20261202_lobby_doors_removed.png",
         "status": "approved",
         "sha256": "d37822bbe31bf687f20b0c230f7f1a73f959fd23172f557008cca0b561a69f90",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -1958,7 +1958,7 @@
       {
         "kind": "scene-reference",
         "id": "continuity_lot61_open",
-        "path": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_open.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/lobby/continuity_20261202_lot61_open.png",
         "status": "approved",
         "sha256": "a9f71f350eb0b7b0e8f135be8c11f9432eaf4c7f295a3164ec6a4ec158e856fd",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -1966,7 +1966,7 @@
       {
         "kind": "scene-reference",
         "id": "continuity_lot61_packed",
-        "path": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_packed.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/lobby/continuity_20261202_lot61_packed.png",
         "status": "approved",
         "sha256": "c931e3e9e7c1960d18b340acb910b5bb13a2a9af43a4aa69ae11b5c64861c855",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -1974,7 +1974,7 @@
       {
         "kind": "scene-reference",
         "id": "controls_dark",
-        "path": "art/scenes/transportation/conditional/controls_dark.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/controls_dark.png",
         "status": "approved",
         "sha256": "89e28bca9c4b39869205234d843c7a64750b21051cbaee94bf60d4ca3f010141",
         "conditional": "art/transportation.conditional-art.json"
@@ -1982,7 +1982,7 @@
       {
         "kind": "scene-reference",
         "id": "lost_property_fedora",
-        "path": "art/scenes/transportation/conditional/lost_property_fedora.png",
+        "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_fedora.png",
         "status": "approved",
         "sha256": "f79ab5f97a190e5c34c21ba0b4f817bafdba019e4a566b5a2c0f5e862f55f1ec",
         "conditional": "art/transportation.conditional-art.json"
@@ -1990,7 +1990,7 @@
       {
         "kind": "scene-reference",
         "id": "lost_property_periscope_taken",
-        "path": "art/scenes/transportation/conditional/lost_property_periscope_taken.png",
+        "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_periscope_taken.png",
         "status": "approved",
         "sha256": "2e8f45289864604c3646d4e9367e55a8e53a18f57c62007f24ce4ba3c8614a4b",
         "conditional": "art/transportation.conditional-art.json"
@@ -1998,7 +1998,7 @@
       {
         "kind": "scene-reference",
         "id": "lost_property_wood",
-        "path": "art/scenes/transportation/conditional/lost_property_wood.png",
+        "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_wood.png",
         "status": "approved",
         "sha256": "414dd2bbcb6324854dcdf4894d8a00c1b8febd4487c330db4e39c6d316f6b06d",
         "conditional": "art/transportation.conditional-art.json"
@@ -2006,7 +2006,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_arrival_open_dark",
-        "path": "art/scenes/transportation/conditional/mono_arrival_open_dark.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_dark.png",
         "status": "approved",
         "sha256": "751ac7d7d81b223db07dd8149086e703b617540678f3b584deada2587592ad61",
         "conditional": "art/transportation.conditional-art.json"
@@ -2014,7 +2014,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_arrival_open_disabled",
-        "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
         "status": "approved",
         "sha256": "56a002b15b2cd1581ec9bf83848cf32f82f62e7abb9690e418461b365249682f",
         "conditional": "art/transportation.conditional-art.json"
@@ -2022,7 +2022,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_arrival_open_visible",
-        "path": "art/scenes/transportation/conditional/mono_arrival_open_visible.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_visible.png",
         "status": "approved",
         "sha256": "5d3d41f2db05530b921ebf719bc227ac03d15db0533f3099b573f4113fbe017c",
         "conditional": "art/transportation.conditional-art.json"
@@ -2030,7 +2030,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_arrival_open_washed",
-        "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
         "status": "approved",
         "sha256": "0423bf6dba6a57c7cb3733c9b2d5d46e3999f9f3c98094b1ef66e90de86563fe",
         "conditional": "art/transportation.conditional-art.json"
@@ -2038,7 +2038,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_arrival_playback_closed",
-        "path": "art/scenes/transportation/conditional/mono_arrival_playback_closed.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_playback_closed.png",
         "status": "approved",
         "sha256": "601fa73180b2600af5dfe7d9d77d9568fbe5323fa8255058b8eb6909ce4f9dfb",
         "conditional": "art/transportation.conditional-art.json"
@@ -2046,7 +2046,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_boarding_open",
-        "path": "art/scenes/transportation/conditional/mono_boarding_open.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_boarding_open.png",
         "status": "approved",
         "sha256": "802432fa4839a248f5809fb8c0fbf81c90fda14372f195b46a4fc4397edabbc9",
         "conditional": "art/transportation.conditional-art.json"
@@ -2054,7 +2054,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_dark_city",
-        "path": "art/scenes/transportation/conditional/mono_dark_city.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_dark_city.png",
         "status": "approved",
         "sha256": "ab27731c6bccb8d9cd1bddde810e4bf6b926b121c25b8209824b5f8d1e980cbf",
         "conditional": "art/transportation.conditional-art.json"
@@ -2062,7 +2062,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_dark_exchange",
-        "path": "art/scenes/transportation/conditional/mono_dark_exchange.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_dark_exchange.png",
         "status": "approved",
         "sha256": "04aa4148fee4872eb36854a97957c3b38ff3041f5e61e7035b88364a9db172bc",
         "conditional": "art/transportation.conditional-art.json"
@@ -2070,7 +2070,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_dark_residential",
-        "path": "art/scenes/transportation/conditional/mono_dark_residential.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_dark_residential.png",
         "status": "approved",
         "sha256": "d8057b15099435d9160845211eee5c7ad279e7405ca3f8f3118a3c88c989e4a4",
         "conditional": "art/transportation.conditional-art.json"
@@ -2078,7 +2078,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_dark_riverside",
-        "path": "art/scenes/transportation/conditional/mono_dark_riverside.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_dark_riverside.png",
         "status": "approved",
         "sha256": "a372daa60edc73c01b4dedac9e3dc8f31e1ec4b3e27bf401c208e66e1a38f15d",
         "conditional": "art/transportation.conditional-art.json"
@@ -2086,7 +2086,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_disabled_city",
-        "path": "art/scenes/transportation/conditional/mono_disabled_city.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_disabled_city.png",
         "status": "approved",
         "sha256": "9c20190eab9820796c3ec96f9326f74891553c2c198556ece4a6ad03464fa023",
         "conditional": "art/transportation.conditional-art.json"
@@ -2094,7 +2094,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_disabled_exchange",
-        "path": "art/scenes/transportation/conditional/mono_disabled_exchange.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_disabled_exchange.png",
         "status": "approved",
         "sha256": "e17ff7c836a831f29388618738523c00f0318561b5ee4a3a72b2904fbeefb915",
         "conditional": "art/transportation.conditional-art.json"
@@ -2102,7 +2102,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_disabled_residential",
-        "path": "art/scenes/transportation/conditional/mono_disabled_residential.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_disabled_residential.png",
         "status": "approved",
         "sha256": "76a72895d2457513c6f6ce6b4c4e67fec9b2ece18d2960a8ed77ff65c885fa4c",
         "conditional": "art/transportation.conditional-art.json"
@@ -2110,7 +2110,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_disabled_riverside",
-        "path": "art/scenes/transportation/conditional/mono_disabled_riverside.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_disabled_riverside.png",
         "status": "approved",
         "sha256": "9dfc88e89ce323387be36f0544145a86b37af715d6ecfcfbc62a4f2d82daea64",
         "conditional": "art/transportation.conditional-art.json"
@@ -2118,7 +2118,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_panel_detached",
-        "path": "art/scenes/transportation/conditional/mono_panel_detached.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_panel_detached.png",
         "status": "approved",
         "sha256": "6a27d5e273aeaa7e067cbce7b0869705424ca566e76192a91470ae76d8b5a3b3",
         "conditional": "art/transportation.conditional-art.json"
@@ -2126,7 +2126,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_panel_hanging",
-        "path": "art/scenes/transportation/conditional/mono_panel_hanging.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_panel_hanging.png",
         "status": "approved",
         "sha256": "ac7a0eb24986cbf45e30651bacacd93d0847373b165925d7aa6ab41aaae8b78e",
         "conditional": "art/transportation.conditional-art.json"
@@ -2134,7 +2134,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_panel_loose",
-        "path": "art/scenes/transportation/conditional/mono_panel_loose.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_panel_loose.png",
         "status": "approved",
         "sha256": "a13f731ab063dd47946fb684f6add9c73bb5e032284de8f545a23a376167a13c",
         "conditional": "art/transportation.conditional-art.json"
@@ -2142,7 +2142,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_predeparture_closed",
-        "path": "art/scenes/transportation/conditional/mono_predeparture_closed.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_predeparture_closed.png",
         "status": "approved",
         "sha256": "cd8a70778ba7f130c5014fc20ecaf73aba6214d8d1c8b9c008cc939fb42e9bfa",
         "conditional": "art/transportation.conditional-art.json"
@@ -2150,7 +2150,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_stable_city",
-        "path": "art/scenes/transportation/conditional/mono_stable_city.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_city.png",
         "status": "approved",
         "sha256": "e866a24853eb69eb0b34fd4e55fd78119f972f0a54a506e5a034de8761ad042b",
         "conditional": "art/transportation.conditional-art.json"
@@ -2158,7 +2158,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_stable_exchange",
-        "path": "art/scenes/transportation/conditional/mono_stable_exchange.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_exchange.png",
         "status": "approved",
         "sha256": "95f7ae77ad74f7d34810777937a4018e0ea0ed640be5f2e7db665ed9229d60c0",
         "conditional": "art/transportation.conditional-art.json"
@@ -2166,7 +2166,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_stable_residential",
-        "path": "art/scenes/transportation/conditional/mono_stable_residential.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_residential.png",
         "status": "approved",
         "sha256": "fad09fb5b7a8bae2bc5d62eff624d1d21995cf4f39436757b93060aeee781828",
         "conditional": "art/transportation.conditional-art.json"
@@ -2174,7 +2174,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_stable_riverside",
-        "path": "art/scenes/transportation/conditional/mono_stable_riverside.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_riverside.png",
         "status": "approved",
         "sha256": "bc84ecdcace087117e5e304390bd8a88689cf2f42e1e3abcb03e5f80ef491d77",
         "conditional": "art/transportation.conditional-art.json"
@@ -2182,7 +2182,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_stable_washed_city",
-        "path": "art/scenes/transportation/conditional/mono_stable_washed_city.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_washed_city.png",
         "status": "approved",
         "sha256": "ec256be96a5351f165c576547f899d620cff27db4a23194d73cbcc1081d462f7",
         "conditional": "art/transportation.conditional-art.json"
@@ -2190,7 +2190,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_stable_washed_exchange",
-        "path": "art/scenes/transportation/conditional/mono_stable_washed_exchange.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_washed_exchange.png",
         "status": "approved",
         "sha256": "ecca5af12e37cf7935fa744a92e3663318dbddf52ee30c9679c8b5a57b974b4b",
         "conditional": "art/transportation.conditional-art.json"
@@ -2198,7 +2198,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_stable_washed_residential",
-        "path": "art/scenes/transportation/conditional/mono_stable_washed_residential.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_washed_residential.png",
         "status": "approved",
         "sha256": "a84b64d154282d728854e5353b6e98c0a7def8e0eca612e6b0e579958df85c21",
         "conditional": "art/transportation.conditional-art.json"
@@ -2206,7 +2206,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_stable_washed_riverside",
-        "path": "art/scenes/transportation/conditional/mono_stable_washed_riverside.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_washed_riverside.png",
         "status": "approved",
         "sha256": "cbdff2ed44f0fad5a223eaa0f1c83c51b534bbbaa017edba29ec273bb395338b",
         "conditional": "art/transportation.conditional-art.json"
@@ -2214,7 +2214,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_washed_city",
-        "path": "art/scenes/transportation/conditional/mono_washed_city.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_washed_city.png",
         "status": "approved",
         "sha256": "8cc0c4cfed70423b5f9296cf9f5c66b58d7fd30a81ef5ccb59738a32597edd08",
         "conditional": "art/transportation.conditional-art.json"
@@ -2222,7 +2222,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_washed_exchange",
-        "path": "art/scenes/transportation/conditional/mono_washed_exchange.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_washed_exchange.png",
         "status": "approved",
         "sha256": "31ade7471dde1162e839f4b72f37dee2e796db8cd8c9708f6783d5546c1a10b3",
         "conditional": "art/transportation.conditional-art.json"
@@ -2230,7 +2230,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_washed_residential",
-        "path": "art/scenes/transportation/conditional/mono_washed_residential.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_washed_residential.png",
         "status": "approved",
         "sha256": "31096cf145dbfc6f2439e4dc01dff95f802828a91c9a313d8f7d633da317169a",
         "conditional": "art/transportation.conditional-art.json"
@@ -2238,7 +2238,7 @@
       {
         "kind": "scene-reference",
         "id": "mono_washed_riverside",
-        "path": "art/scenes/transportation/conditional/mono_washed_riverside.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/mono_washed_riverside.png",
         "status": "approved",
         "sha256": "40eb7a20aacb7bb4a52e26701c98de1f4e8890811129c0c936ad0212ba807f70",
         "conditional": "art/transportation.conditional-art.json"
@@ -2246,7 +2246,7 @@
       {
         "kind": "scene-reference",
         "id": "rec_car_suspension",
-        "path": "art/scenes/transportation/car_suspension.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/car_suspension.png",
         "status": "approved",
         "sha256": "8e319bbedd3d6990989db7b7300819964dd73a089fdddf37e94e9f48859424ab",
         "conditional": "art/transportation.conditional-art.json"
@@ -2254,7 +2254,7 @@
       {
         "kind": "scene-reference",
         "id": "rec_car_suspension__left_raised",
-        "path": "art/scenes/transportation/states/car_suspension_left_raised.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/car_suspension_left_raised.png",
         "status": "approved",
         "sha256": "cc4f27fa3ff6c914ed4e44f7b7cc6f475564e35e5c212c5875d75f8fb06245e1",
         "conditional": "art/transportation.conditional-art.json"
@@ -2262,7 +2262,7 @@
       {
         "kind": "scene-reference",
         "id": "rec_car_suspension__right_raised",
-        "path": "art/scenes/transportation/states/car_suspension_right_raised.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/car_suspension_right_raised.png",
         "status": "approved",
         "sha256": "2eabff463b3ab67ceeaf2c28777dc64bccc53e64d60872b7353705fae7866e65",
         "conditional": "art/transportation.conditional-art.json"
@@ -2270,7 +2270,7 @@
       {
         "kind": "scene-reference",
         "id": "rec_monorail_interior__clean_exchange",
-        "path": "art/scenes/transportation/states/monorail_interior_clean_exchange.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_clean_exchange.png",
         "status": "approved",
         "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647",
         "conditional": "art/transportation.conditional-art.json"
@@ -2278,7 +2278,7 @@
       {
         "kind": "scene-reference",
         "id": "rec_monorail_interior__clean_residential",
-        "path": "art/scenes/transportation/states/monorail_interior_clean_residential.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_clean_residential.png",
         "status": "approved",
         "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34",
         "conditional": "art/transportation.conditional-art.json"
@@ -2286,7 +2286,7 @@
       {
         "kind": "scene-reference",
         "id": "rec_monorail_interior__clean_riverside",
-        "path": "art/scenes/transportation/states/monorail_interior_clean_riverside.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_clean_riverside.png",
         "status": "approved",
         "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957",
         "conditional": "art/transportation.conditional-art.json"
@@ -2294,7 +2294,7 @@
       {
         "kind": "scene-reference",
         "id": "rec_pneumatic_interior",
-        "path": "art/scenes/transportation/pneumatic_interior.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior.png",
         "status": "approved",
         "sha256": "842835f406b06c89331cb0c27b2133fc72a785d2024a90705ae983b429a8d4fc",
         "conditional": "art/transportation.conditional-art.json"
@@ -2302,7 +2302,7 @@
       {
         "kind": "scene-reference",
         "id": "rec_pneumatic_interior__travelling",
-        "path": "art/scenes/transportation/states/pneumatic_interior_travelling.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior_travelling.png",
         "status": "approved",
         "sha256": "41c45d18da740797bfe89bdf3f0ac8cfc22a7d142f628007c3258b9a2b6dc19e",
         "conditional": "art/transportation.conditional-art.json"
@@ -2310,7 +2310,7 @@
       {
         "kind": "scene-reference",
         "id": "rec_taxi_interior",
-        "path": "art/scenes/transportation/taxi_interior.png",
+        "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_interior.png",
         "status": "approved",
         "sha256": "e6e9ed1ffa5b22ae2030e9e23d7471d06e2ffe75fb96a831153917b155a24c88",
         "conditional": "art/transportation.conditional-art.json"
@@ -2318,7 +2318,7 @@
       {
         "kind": "scene-reference",
         "id": "restroom_redesign_active_jet",
-        "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_active_jet.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_redesign_20261201_active_jet.png",
         "status": "approved",
         "sha256": "86e56ab0b3eef95bbe2b6ca860f4cf0ff78ab69b9aeadc960d98df08a944287d",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -2326,7 +2326,7 @@
       {
         "kind": "scene-reference",
         "id": "restroom_redesign_crane",
-        "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_crane.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_redesign_20261201_crane.png",
         "status": "approved",
         "sha256": "5775df40ff44d8bb4f03dc956cb42697891cce317f1859ed769e2b5777e7c822",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -2334,7 +2334,7 @@
       {
         "kind": "scene-reference",
         "id": "staff_lavatory_redesign_base",
-        "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_base.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory_redesign_20261201_base.png",
         "status": "approved",
         "sha256": "6205b609e561bade91a885bd8bad2275c230fd78f7de0c35d1575a1c6ddeb016",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -2342,7 +2342,7 @@
       {
         "kind": "scene-reference",
         "id": "staff_lavatory_redesign_sold",
-        "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_sold.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory_redesign_20261201_sold.png",
         "status": "approved",
         "sha256": "abf24393c02ceec54eb952bd3097a4127c7b5b9f6a4844703f7901cd45912572",
         "conditional": "art/grand_bellevue.conditional-art.json"
@@ -2350,7 +2350,7 @@
       {
         "kind": "scene-reference",
         "id": "taxi_arrival_forward",
-        "path": "art/scenes/transportation/conditional/taxi_arrival_forward.png",
+        "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_arrival_forward.png",
         "status": "approved",
         "sha256": "375df09e300734a2c1cca83fbba80935046b38e0d7f33da3e47aff3d52db9e33",
         "conditional": "art/transportation.conditional-art.json"
@@ -2358,7 +2358,7 @@
       {
         "kind": "scene-reference",
         "id": "taxi_head_rearward_road",
-        "path": "art/scenes/transportation/conditional/taxi_head_rearward_road.png",
+        "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_head_rearward_road.png",
         "status": "approved",
         "sha256": "d74f16c794e1fee65e9acc2bdfec564828d0e0d3c5cb12b830f065c332528db6",
         "conditional": "art/transportation.conditional-art.json"
@@ -2366,7 +2366,7 @@
       {
         "kind": "scene-reference",
         "id": "toilet_available_lamp",
-        "path": "art/scenes/transportation/conditional/toilet_available_lamp.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/toilet_available_lamp.png",
         "status": "approved",
         "sha256": "da8e07540b099d7a369e2bf97a4ea4c9e05968bffe00e6542d0db5eb7d48eaa5",
         "conditional": "art/transportation.conditional-art.json"
@@ -2374,7 +2374,7 @@
       {
         "kind": "scene-reference",
         "id": "toilet_rising_water",
-        "path": "art/scenes/transportation/conditional/toilet_rising_water.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/toilet_rising_water.png",
         "status": "approved",
         "sha256": "7502bd789354c612bfaf08600667f5b01846d3f085c82663e7b658787a797376",
         "conditional": "art/transportation.conditional-art.json"
@@ -2382,7 +2382,7 @@
       {
         "kind": "scene-reference",
         "id": "toilet_selector_manual",
-        "path": "art/scenes/transportation/conditional/toilet_selector_manual.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/toilet_selector_manual.png",
         "status": "approved",
         "sha256": "3565993a4078ba9d015ad163aaef0bca21b5d55149f1ae9363c757cc7a424014",
         "conditional": "art/transportation.conditional-art.json"
@@ -2390,7 +2390,7 @@
       {
         "kind": "scene-reference",
         "id": "toilet_selector_purge",
-        "path": "art/scenes/transportation/conditional/toilet_selector_purge.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/toilet_selector_purge.png",
         "status": "approved",
         "sha256": "7c50afcfd27ca50b0e49c029b62979bbedc6037241dc0e4b1f9335b1f03dfdbb",
         "conditional": "art/transportation.conditional-art.json"
@@ -2398,2513 +2398,2513 @@
       {
         "kind": "scene-replace",
         "id": "catering/backstage_passage#authorized_access",
-        "path": "art/scenes/catering/states/backstage_passage_authorized_access.png",
+        "path": "art/scenes/Ch6_at_your_service/scullery/backstage_passage_authorized_access.png",
         "status": "integrated",
         "sha256": "2305591db027b05153e723cdf77d49c549ce154d498c844282b2779751129ea9"
       },
       {
         "kind": "scene-replace",
         "id": "catering/banquet_hall#bare_wood",
-        "path": "art/scenes/catering/states/banquet_hall_bare_wood.png",
+        "path": "art/scenes/Ch6_at_your_service/banquet_hall/banquet_hall_bare_wood.png",
         "status": "integrated",
         "sha256": "0a1c0e2404f989bf5195d02e744280ea7d0bb5954685b561c06795d855a78c88"
       },
       {
         "kind": "scene-replace",
         "id": "catering/banquet_hall#broken_crockery",
-        "path": "art/scenes/catering/states/banquet_hall_broken_crockery.png",
+        "path": "art/scenes/Ch6_at_your_service/banquet_hall/banquet_hall_broken_crockery.png",
         "status": "integrated",
         "sha256": "449052305ee84aeb2c4ab89099a1893c3ff9031b10b74c5b5e7f3a06e21f0b7a"
       },
       {
         "kind": "scene-replace",
         "id": "catering/banquet_hall#pudding",
-        "path": "art/scenes/catering/states/banquet_hall_pudding.png",
+        "path": "art/scenes/Ch6_at_your_service/banquet_hall/banquet_hall_pudding.png",
         "status": "integrated",
         "sha256": "95191dd45b0f9b0ea5e64f6ee2609a47b7f2a864378250e4a4b4844db8f58abf"
       },
       {
         "kind": "scene-replace",
         "id": "catering/banquet_hall#registered",
-        "path": "art/scenes/catering/states/banquet_hall_registered.png",
+        "path": "art/scenes/Ch6_at_your_service/banquet_hall/banquet_hall_registered.png",
         "status": "integrated",
         "sha256": "90b7aee8966c768201dfee4d5cece8ad4d90095697b6ad1ee93654efe1695532"
       },
       {
         "kind": "scene-replace",
         "id": "catering/beverage_promenade#family",
-        "path": "art/scenes/catering/states/beverage_promenade_family.png",
+        "path": "art/scenes/Ch6_at_your_service/beverage_promenade/beverage_promenade_family.png",
         "status": "integrated",
         "sha256": "c71fdd6d5f3470cf48bb1025e1040f229cf2cd27195a78fc80aa97c18408c0f6"
       },
       {
         "kind": "scene-replace",
         "id": "catering/beverage_promenade#institutional_off",
-        "path": "art/scenes/catering/states/beverage_promenade_institutional_off.png",
+        "path": "art/scenes/Ch6_at_your_service/beverage_promenade/beverage_promenade_institutional_off.png",
         "status": "integrated",
         "sha256": "ea0050b76ecec563feb76489298839c9b51cb8c1d8f4bff092d08eb3ecb20fe8"
       },
       {
         "kind": "scene-replace",
         "id": "catering/beverage_promenade#institutional_torrent",
-        "path": "art/scenes/catering/states/beverage_promenade_institutional_torrent.png",
+        "path": "art/scenes/Ch6_at_your_service/beverage_promenade/beverage_promenade_institutional_torrent.png",
         "status": "integrated",
         "sha256": "879c88f47ad785a76d68e773aeb4f76c08977471817ee7005178d5bd38a7b892"
       },
       {
         "kind": "scene-replace",
         "id": "catering/cafeteria#soup_spill",
-        "path": "art/scenes/catering/states/cafeteria_soup_spill.png",
+        "path": "art/scenes/Ch6_at_your_service/cafeteria/cafeteria_soup_spill.png",
         "status": "integrated",
         "sha256": "96dca73854d1864d717e2a1f12c4b8a5e3cefc73ed96b76b2bbbd408dfe6a261"
       },
       {
         "kind": "scene-replace",
         "id": "catering/cafeteria#trolley",
-        "path": "art/scenes/catering/states/cafeteria_trolley.png",
+        "path": "art/scenes/Ch6_at_your_service/cafeteria/cafeteria_trolley.png",
         "status": "integrated",
         "sha256": "18385041c8c77e0ea0a70ccf54831dabc6e2469b4fc7827e232ee05a3d170607"
       },
       {
         "kind": "scene-replace",
         "id": "catering/cafeteria#trolley_blocked",
-        "path": "art/scenes/catering/states/cafeteria_trolley_blocked.png",
+        "path": "art/scenes/Ch6_at_your_service/cafeteria/cafeteria_trolley_blocked.png",
         "status": "integrated",
         "sha256": "53f6989ec839ff26956c7ab9a2894097d546e7307981500f8b276a265529e6df"
       },
       {
         "kind": "scene-replace",
         "id": "catering/dish_return#diverted",
-        "path": "art/scenes/catering/states/dish_return_diverted.png",
+        "path": "art/scenes/Ch6_at_your_service/cafeteria/dish_return_diverted.png",
         "status": "integrated",
         "sha256": "9c88956397119f6210f0564847a2801bf3174f007b95a9aae04aaf03a7317daf"
       },
       {
         "kind": "scene-replace",
         "id": "catering/distribution_hall#label_printed",
-        "path": "art/scenes/catering/states/distribution_hall_label_printed.png",
+        "path": "art/scenes/Ch6_at_your_service/distribution_hall/distribution_hall_label_printed.png",
         "status": "integrated",
         "sha256": "94766fbc24c4d967a97eb5afac0f9cc02eb71dd51b1908a41db1024a09ee79be"
       },
       {
         "kind": "scene-replace",
         "id": "catering/entrance#tray_extended",
-        "path": "art/scenes/catering/states/entrance_tray_extended.png",
+        "path": "art/scenes/Ch6_at_your_service/cafeteria/entrance_tray_extended.png",
         "status": "integrated",
         "sha256": "6d9e21cddf97b85120e4e6391265dff7038c49be5af6c5953eb941ace6da319c"
       },
       {
         "kind": "scene-replace",
         "id": "catering/food_expo#dinner_deflated",
-        "path": "art/scenes/catering/states/food_expo_dinner_deflated.png",
+        "path": "art/scenes/Ch6_at_your_service/food_expo/food_expo_dinner_deflated.png",
         "status": "integrated",
         "sha256": "82ccad9e456bcfb99fb7351e024c9a88c14b8dd40c0c830327011b7d467735b8"
       },
       {
         "kind": "scene-replace",
         "id": "catering/food_expo#dinner_expanded",
-        "path": "art/scenes/catering/states/food_expo_dinner_expanded.png",
+        "path": "art/scenes/Ch6_at_your_service/food_expo/food_expo_dinner_expanded.png",
         "status": "integrated",
         "sha256": "f23e47fa15f968a97ce00dcceae69319d5153cf7d759abd2f6f212ed5b31326d"
       },
       {
         "kind": "scene-replace",
         "id": "catering/food_expo#dinner_slumped",
-        "path": "art/scenes/catering/states/food_expo_dinner_slumped.png",
+        "path": "art/scenes/Ch6_at_your_service/food_expo/food_expo_dinner_slumped.png",
         "status": "integrated",
         "sha256": "3afab82085682d155d6b33623b485732107da54b53e7d735edafc096bf80db16"
       },
       {
         "kind": "scene-replace",
         "id": "catering/industrial_scullery#maintenance_landing",
-        "path": "art/scenes/catering/states/industrial_scullery_maintenance_landing.png",
+        "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing.png",
         "status": "integrated",
         "sha256": "89011168661208c0b7ebf8cf92e5104fa9598369832fe249e5c5d7f0dc97f5cb"
       },
       {
         "kind": "scene-replace",
         "id": "catering/industrial_scullery#maintenance_landing_standby",
-        "path": "art/scenes/catering/states/industrial_scullery_maintenance_landing_standby.png",
+        "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing_standby.png",
         "status": "integrated",
         "sha256": "4e350ab0e3cb2ce33ed47a95cbf583bf6172f7430b912459045eadf0c79a2afb"
       },
       {
         "kind": "scene-replace",
         "id": "catering/industrial_scullery#standby",
-        "path": "art/scenes/catering/states/industrial_scullery_standby.png",
+        "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_standby.png",
         "status": "integrated",
         "sha256": "443694289d0d5440c302fb22f2cb499cfda4518cc6f14516f4fcf08c0a6d4c0f"
       },
       {
         "kind": "scene-replace",
         "id": "catering/public_cooking_exhibition#saved",
-        "path": "art/scenes/catering/states/public_cooking_exhibition_saved.png",
+        "path": "art/scenes/Ch6_at_your_service/food_expo/public_cooking_exhibition_saved.png",
         "status": "integrated",
         "sha256": "dc5acd5be138d2593348015b0b1032d6da97b5b2f95ca778dc3241b1d267702a"
       },
       {
         "kind": "scene-replace",
         "id": "catering/public_cooking_exhibition#spilled",
-        "path": "art/scenes/catering/states/public_cooking_exhibition_spilled.png",
+        "path": "art/scenes/Ch6_at_your_service/food_expo/public_cooking_exhibition_spilled.png",
         "status": "integrated",
         "sha256": "1e8f3670d966ee4b4e1a316da8d14198eb1c0f133c52fa3889b7523e766404b0"
       },
       {
         "kind": "scene-replace",
         "id": "catering/refill_restaurant#diner_departed",
-        "path": "art/scenes/catering/states/refill_restaurant_diner_departed.png",
+        "path": "art/scenes/Ch6_at_your_service/refill_restaurant/refill_restaurant_diner_departed.png",
         "status": "integrated",
         "sha256": "a05cbc6c073ebd623221f7d6ea72f9ccd599c2f1a92b6ac4ae1af6f1be802fdc"
       },
       {
         "kind": "scene-replace",
         "id": "catering/restroom_passage#auxiliary",
-        "path": "art/scenes/catering/states/restroom_passage_auxiliary.png",
+        "path": "art/scenes/Ch6_at_your_service/restroom_passage/restroom_passage_auxiliary.png",
         "status": "integrated",
         "sha256": "31e7704a9a64fd33b7b6f580f7ecfc8d7296fc025c72031753afa3ff80ae24e4"
       },
       {
         "kind": "scene-replace",
         "id": "catering/restroom_passage#queue",
-        "path": "art/scenes/catering/states/restroom_passage_queue.png",
+        "path": "art/scenes/Ch6_at_your_service/restroom_passage/restroom_passage_queue.png",
         "status": "integrated",
         "sha256": "f859c60d202bb4f47eb369d89e2898b31b7722f1ef36210aea6fe74d2454edb6"
       },
       {
         "kind": "scene-replace",
         "id": "catering/service_exit#departure",
-        "path": "art/scenes/catering/states/service_exit_departure.png",
+        "path": "art/scenes/Ch6_at_your_service/distribution_hall/service_exit_departure.png",
         "status": "integrated",
         "sha256": "1ca66ad4a79b4c692f3aad4d64785b35506b99c2f3d76a10acc0353b1d32ad87"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/ballroom#redesign_20261201_organizer_florist",
-        "path": "art/scenes/grand_bellevue/states/ballroom_redesign_20261201_organizer_florist.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/ballroom/ballroom_redesign_20261201_organizer_florist.png",
         "status": "integrated",
         "sha256": "2c3e9df85a7c375abf93433f2daef15a645f4d7444450d45a82bc2195e376aaf"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/boiler_access#redesign_20261201_base",
-        "path": "art/scenes/grand_bellevue/states/boiler_access_redesign_20261201_base.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/boiler_access_redesign_20261201_base.png",
         "status": "integrated",
         "sha256": "01bc60ee2176cde40de964d4e1054e738c90d2a1f4de987a57e7b92fd2e2e0b7"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/boiler_room#redesign_20261201_base",
-        "path": "art/scenes/grand_bellevue/states/boiler_room_redesign_20261201_base.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/boiler_room_redesign_20261201_base.png",
         "status": "integrated",
         "sha256": "ba6faf8bb5b93fad0c24429a5d2730dd3483e3f427bc37baadef3bd22381796f"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/bridal_corridor#continuity_20261202_quiet",
-        "path": "art/scenes/grand_bellevue/states/bridal_corridor_continuity_20261202_quiet.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/service_passage/bridal_corridor_continuity_20261202_quiet.png",
         "status": "integrated",
         "sha256": "39691a57e5d12dc4b2e5980c06b55754e77bc25232280593d7a7706e72350b8b"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/bridal_dressing_room#redesign_20261201_base",
-        "path": "art/scenes/grand_bellevue/states/bridal_dressing_room_redesign_20261201_base.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/bridal_suite/bridal_dressing_room_redesign_20261201_base.png",
         "status": "integrated",
         "sha256": "6838b99be2afb3ae909cc041e796b649bf24cc158ad2f229ad62c170ea60ede4"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/bridal_lavatory#redesign_20261201_base",
-        "path": "art/scenes/grand_bellevue/states/bridal_lavatory_redesign_20261201_base.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/bridal_suite/bridal_lavatory_redesign_20261201_base.png",
         "status": "integrated",
         "sha256": "dd319695373e354bd2574c8a72c1980f15012508efadf35cab6f58a7c4a00e09"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/freight_lift#continuity_20261202_quiet",
-        "path": "art/scenes/grand_bellevue/states/freight_lift_continuity_20261202_quiet.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/upper_salvage/freight_lift_continuity_20261202_quiet.png",
         "status": "integrated",
         "sha256": "8014af6a3cfe8fc916d716c11e65f2b20127f448ec9e5335e13cef5116e63830"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/loading_dock#redesign_20261201_cake",
-        "path": "art/scenes/grand_bellevue/states/loading_dock_redesign_20261201_cake.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/loading/loading_dock_redesign_20261201_cake.png",
         "status": "integrated",
         "sha256": "cd4787b8e3597a9550a34af690e2f3a750cc8773351d17dd314493a643eca531"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/loading_lane#redesign_20261201_crew",
-        "path": "art/scenes/grand_bellevue/states/loading_lane_redesign_20261201_crew.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/loading/loading_lane_redesign_20261201_crew.png",
         "status": "integrated",
         "sha256": "980b6e8d308095569c319787eba8d8ca221fc76049ce927e5d1dd4e3155d92fa"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/lobby#redesign_20261201_base",
-        "path": "art/scenes/grand_bellevue/states/lobby_redesign_20261201_base.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/lobby/lobby_redesign_20261201_base.png",
         "status": "integrated",
         "sha256": "c30f9b549dc0ae3756291a1ce2c6f67c83398cb1514426cbf6997a3bb456323d"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/maintenance#redesign_20261201_base",
-        "path": "art/scenes/grand_bellevue/states/maintenance_redesign_20261201_base.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/service_passage/maintenance_redesign_20261201_base.png",
         "status": "integrated",
         "sha256": "0296fb20dfe9fe266facfb6e8318043163cea1b9b840daf798485685353eba6d"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/public_corridor#redesign_20261201_base",
-        "path": "art/scenes/grand_bellevue/states/public_corridor_redesign_20261201_base.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/public_corridor/public_corridor_redesign_20261201_base.png",
         "status": "integrated",
         "sha256": "b1b0d299fb1e82de6ba007e1747e07fac798b3058a665f0836dbcfe3a04a2ca9"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/public_corridor#redesign_20261201_flooded",
-        "path": "art/scenes/grand_bellevue/states/public_corridor_redesign_20261201_flooded.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/public_corridor/public_corridor_redesign_20261201_flooded.png",
         "status": "integrated",
         "sha256": "f114c280c50b794fc922c03178332693bf297dbd1b0b1789ed59f89a0f2a99e5"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/refreshment_table#continuity_20261202_quiet",
-        "path": "art/scenes/grand_bellevue/states/refreshment_table_continuity_20261202_quiet.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/ballroom/refreshment_table_continuity_20261202_quiet.png",
         "status": "integrated",
         "sha256": "8a9319c2d4509a2839f57d04e2e706ccddfce9f49aaae515b26d0a7beb5effb6"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/restroom#redesign_20261201_active_jet",
-        "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_active_jet.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_redesign_20261201_active_jet.png",
         "status": "integrated",
         "sha256": "86e56ab0b3eef95bbe2b6ca860f4cf0ff78ab69b9aeadc960d98df08a944287d"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/restroom#redesign_20261201_contained",
-        "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_contained.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_redesign_20261201_contained.png",
         "status": "integrated",
         "sha256": "841378293610080795a136362966d26ed4632a4ee8fca051dbb8e00b43bcb8c7"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/restroom#redesign_20261201_crane",
-        "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_crane.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_redesign_20261201_crane.png",
         "status": "integrated",
         "sha256": "5775df40ff44d8bb4f03dc956cb42697891cce317f1859ed769e2b5777e7c822"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/restroom#redesign_20261201_flooded_eddie",
-        "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_flooded_eddie.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_redesign_20261201_flooded_eddie.png",
         "status": "integrated",
         "sha256": "cf8c55fb0b6e90c41b4f1b62c7df63cc96d856d8b4807dfcd3c0ff25e5d2ea76"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/service_alley#redesign_20261201_delivery",
-        "path": "art/scenes/grand_bellevue/states/service_alley_redesign_20261201_delivery.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/loading/service_alley_redesign_20261201_delivery.png",
         "status": "integrated",
         "sha256": "04e08f415eed4a342d2bb9056f8e2044c276e69ed55f0e0f5bd16702b2ecd4f9"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/service_alley#redesign_20261201_sofa",
-        "path": "art/scenes/grand_bellevue/states/service_alley_redesign_20261201_sofa.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/loading/service_alley_redesign_20261201_sofa.png",
         "status": "integrated",
         "sha256": "c83cb3a5cb1efd48b9cf170ebd7d0fd3c8e5bf37203463270149c546fa00e572"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/service_passage#redesign_20261201_base",
-        "path": "art/scenes/grand_bellevue/states/service_passage_redesign_20261201_base.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/service_passage/service_passage_redesign_20261201_base.png",
         "status": "integrated",
         "sha256": "39691a57e5d12dc4b2e5980c06b55754e77bc25232280593d7a7706e72350b8b"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/service_passage#redesign_20261201_porter_chair",
-        "path": "art/scenes/grand_bellevue/states/service_passage_redesign_20261201_porter_chair.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/service_passage/service_passage_redesign_20261201_porter_chair.png",
         "status": "integrated",
         "sha256": "67c77316984f366774c316010bbf89f87e2c8c2e950cfc8373ee26e65d1877c0"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/service_stairs#redesign_20261201_base",
-        "path": "art/scenes/grand_bellevue/states/service_stairs_redesign_20261201_base.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/service_passage/service_stairs_redesign_20261201_base.png",
         "status": "integrated",
         "sha256": "3e0801139d73534b0d07027e0057d392591b4c9994532014636439dae488ba79"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/staff_lavatory#redesign_20261201_base",
-        "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_base.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory_redesign_20261201_base.png",
         "status": "integrated",
         "sha256": "6205b609e561bade91a885bd8bad2275c230fd78f7de0c35d1575a1c6ddeb016"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/staff_lavatory#redesign_20261201_permit",
-        "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_permit.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory_redesign_20261201_permit.png",
         "status": "integrated",
         "sha256": "0ca027deb47eea7b5c2da1c8ac73897d7d1cc1489376891fd50c78d19a2dc0d6"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/staff_lavatory#redesign_20261201_sold",
-        "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_sold.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory_redesign_20261201_sold.png",
         "status": "integrated",
         "sha256": "abf24393c02ceec54eb952bd3097a4127c7b5b9f6a4844703f7901cd45912572"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/upper_salvage#redesign_20261201_clerk",
-        "path": "art/scenes/grand_bellevue/states/upper_salvage_redesign_20261201_clerk.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/upper_salvage/upper_salvage_redesign_20261201_clerk.png",
         "status": "integrated",
         "sha256": "4764c97c41c858d82b61051ebc6f33e87d4e3a24b9b58a9a32d4d0bb7d590060"
       },
       {
         "kind": "scene-replace",
         "id": "grand_bellevue/wedding_entry#continuity_20261202_quiet",
-        "path": "art/scenes/grand_bellevue/states/wedding_entry_continuity_20261202_quiet.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/ballroom/wedding_entry_continuity_20261202_quiet.png",
         "status": "integrated",
         "sha256": "8a9319c2d4509a2839f57d04e2e706ccddfce9f49aaae515b26d0a7beb5effb6"
       },
       {
         "kind": "scene-replace",
         "id": "house_of_tomorrow/portrait_gallery#album_removed",
-        "path": "art/scenes/house_of_tomorrow/states/portrait_gallery_album_removed.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/portrait_gallery/portrait_gallery_album_removed.png",
         "status": "integrated",
         "sha256": "96c1b1ced5a3897b6caa51b98ad85b38030bce539ec25f21d38e628ebd362fdd"
       },
       {
         "kind": "scene-replace",
         "id": "security_park/boathouse_restroom#collapse_aftermath",
-        "path": "art/scenes/security_park/boathouse_restroom/states/collapse_aftermath.png",
+        "path": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_restroom_collapse_aftermath.png",
         "status": "integrated",
         "sha256": "745a52d583ef75208b21dd650501cb1661b9624cbe82d2bbffda53730bb66a06"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/automobile#door_open",
-        "path": "art/scenes/transportation/states/automobile_door_open.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/automobile_door_open.png",
         "status": "integrated",
         "sha256": "f37ca40a6f5fe1ee529b8a44128cd2c45367116c924f7d5e33963e2aeb2edcf3"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/baggage_carousel#demo_returned",
-        "path": "art/scenes/transportation/states/baggage_carousel_demo_returned.png",
+        "path": "art/scenes/Ch7_going_nowhere/baggage/baggage_carousel_demo_returned.png",
         "status": "integrated",
         "sha256": "63fe00b241733c346a8ab19c4576ee42da602ea7ea9897e9be0d5c1907624bd6"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/baggage_intake#demo_sent",
-        "path": "art/scenes/transportation/states/baggage_intake_demo_sent.png",
+        "path": "art/scenes/Ch7_going_nowhere/baggage/baggage_intake_demo_sent.png",
         "status": "integrated",
         "sha256": "abccd6f64a23ab01c138047214e790d42e60e8db8732eddd36801b0647f7e9b9"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/business_sidewalk#fedora_absent",
-        "path": "art/scenes/transportation/states/business_sidewalk_fedora_absent.png",
+        "path": "art/scenes/Ch7_going_nowhere/sidewalks/business_sidewalk_fedora_absent.png",
         "status": "integrated",
         "sha256": "2812c6065256b6dce1578592a1a1c1896dea42cabe4d74e87aaf73f8e0d9a623"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/car_suspension#left_raised",
-        "path": "art/scenes/transportation/states/car_suspension_left_raised.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/car_suspension_left_raised.png",
         "status": "integrated",
         "sha256": "cc4f27fa3ff6c914ed4e44f7b7cc6f475564e35e5c212c5875d75f8fb06245e1"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/car_suspension#right_raised",
-        "path": "art/scenes/transportation/states/car_suspension_right_raised.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/car_suspension_right_raised.png",
         "status": "integrated",
         "sha256": "2eabff463b3ab67ceeaf2c28777dc64bccc53e64d60872b7353705fae7866e65"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/car_toilet#underseat",
-        "path": "art/scenes/transportation/states/car_toilet_underseat.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/car_toilet_underseat.png",
         "status": "integrated",
         "sha256": "b29a8ac79dd12408f6854d9b94342b12c1af90a48fca166d0f982000fd2b6cd0"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/car_toilet_hazard#purge_obstruction",
-        "path": "art/scenes/transportation/states/car_toilet_hazard_purge_obstruction.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/car_toilet_hazard_purge_obstruction.png",
         "status": "integrated",
         "sha256": "4fac8cf13fc556c7dc155336aa66f0ec00ca05643567707dec83b4177350c0e6"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/car_toilet_hazard#purge_warning",
-        "path": "art/scenes/transportation/states/car_toilet_hazard_purge_warning.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/car_toilet_hazard_purge_warning.png",
         "status": "integrated",
         "sha256": "5db1de62cb563b58947da845ebfc06ce96e4a3a23d2b79ed2232c77315170a86"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/departures_board#actual",
-        "path": "art/scenes/transportation/states/departures_board_actual.png",
+        "path": "art/scenes/Ch7_going_nowhere/concourse/departures_board_actual.png",
         "status": "integrated",
         "sha256": "1f2a0b8df3a8292e7ddcc931b310605831d635c7534368d0450d0195febd71ee"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/departures_panel#screwdriver_removed",
-        "path": "art/scenes/transportation/states/departures_panel_screwdriver_removed.png",
+        "path": "art/scenes/Ch7_going_nowhere/concourse/departures_panel_screwdriver_removed.png",
         "status": "integrated",
         "sha256": "8ab8d63fab0e791baffa2d9ad52982b52803bae4fe0d45787c25e5dcd654bbea"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/departures_panel#selector_actual",
-        "path": "art/scenes/transportation/states/departures_panel_selector_actual.png",
+        "path": "art/scenes/Ch7_going_nowhere/concourse/departures_panel_selector_actual.png",
         "status": "integrated",
         "sha256": "a46e0344eecd2467caac1ac15d770f3981fc8e46f61887e070ec972d171a463d"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/departures_panel#selector_actual_screwdriver_removed",
-        "path": "art/scenes/transportation/states/departures_panel_selector_actual_screwdriver_removed.png",
+        "path": "art/scenes/Ch7_going_nowhere/concourse/departures_panel_selector_actual_screwdriver_removed.png",
         "status": "integrated",
         "sha256": "91260050ea6af18111babad8df10e8112fa2a854c10671127a7344a92ec53287"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/executive_sidewalk#stopped",
-        "path": "art/scenes/transportation/states/executive_sidewalk_stopped.png",
+        "path": "art/scenes/Ch7_going_nowhere/sidewalks/executive_sidewalk_stopped.png",
         "status": "integrated",
         "sha256": "11e7162873d7b6d14167a2d3cb1ab1b3874b3d3d1d2cf2f4206e27e9d51dca7e"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_chamber#level",
-        "path": "art/scenes/transportation/states/monorail_chamber_level.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_chamber_level.png",
         "status": "integrated",
         "sha256": "c200deaa4d696be3fc3d5a78073fb578f1ed86d1939859212df2a3a152011a9b"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_door#ajar",
-        "path": "art/scenes/transportation/states/monorail_door_ajar.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_door_ajar.png",
         "status": "integrated",
         "sha256": "ddd5db72a140a2b1e002385b49f3ac5f28eeee26bb8849e73fed44f5858aeb40"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#clean_exchange",
-        "path": "art/scenes/transportation/states/monorail_interior_clean_exchange.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_clean_exchange.png",
         "status": "integrated",
         "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#clean_residential",
-        "path": "art/scenes/transportation/states/monorail_interior_clean_residential.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_clean_residential.png",
         "status": "integrated",
         "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#clean_riverside",
-        "path": "art/scenes/transportation/states/monorail_interior_clean_riverside.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_clean_riverside.png",
         "status": "integrated",
         "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#rolling_city",
-        "path": "art/scenes/transportation/states/monorail_interior_rolling_city.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_rolling_city.png",
         "status": "integrated",
         "sha256": "c539d3efc0b8c6f3b09bb0d619161ae8dfb9ade08a65e699b92c3d8cf874a660"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#rolling_exchange",
-        "path": "art/scenes/transportation/states/monorail_interior_rolling_exchange.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_rolling_exchange.png",
         "status": "integrated",
         "sha256": "53fcd7ad2cef5ecce50718079528b972c2eec321500556d4fa1f62f0326c237c"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#rolling_residential",
-        "path": "art/scenes/transportation/states/monorail_interior_rolling_residential.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_rolling_residential.png",
         "status": "integrated",
         "sha256": "08b8e19cfe43446b2b119f8142a8393060e14749adfd9bf41644b15960faa47b"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#rolling_riverside",
-        "path": "art/scenes/transportation/states/monorail_interior_rolling_riverside.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_rolling_riverside.png",
         "status": "integrated",
         "sha256": "eee2ebdd48867fcf0305a0061cf7db3a5e1ff5a242a239b910f631ef12ea2934"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#scanlines_city",
-        "path": "art/scenes/transportation/states/monorail_interior_scanlines_city.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_scanlines_city.png",
         "status": "integrated",
         "sha256": "4593876aeb7c8d91890ac45c1a01d261ea3e286144fcd4691cccae76b14e460c"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#scanlines_exchange",
-        "path": "art/scenes/transportation/states/monorail_interior_scanlines_exchange.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_scanlines_exchange.png",
         "status": "integrated",
         "sha256": "8f807fcc2b8a1c8ee3bc6b6a7fbfc1d82e5450cfd76a224640bdbdbc576ee07b"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#scanlines_residential",
-        "path": "art/scenes/transportation/states/monorail_interior_scanlines_residential.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_scanlines_residential.png",
         "status": "integrated",
         "sha256": "2990c1f2295a972640fce2809e3c77c6b47fb284fcc0ed16e35602f20199d268"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_interior#scanlines_riverside",
-        "path": "art/scenes/transportation/states/monorail_interior_scanlines_riverside.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_scanlines_riverside.png",
         "status": "integrated",
         "sha256": "17ba7732c9dd198e9068dc854c36651492cbc6d64d9a53997355d06eddf7aa25"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_map#city_highlight",
-        "path": "art/scenes/transportation/states/monorail_map_city_highlight.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_map_city_highlight.png",
         "status": "integrated",
         "sha256": "923b5e4abd3fdc2602ed35d8f46877fda4b3006c7e9ca3fa0e5a9835a55e6ad9"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_map#exchange_highlight",
-        "path": "art/scenes/transportation/states/monorail_map_exchange_highlight.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_map_exchange_highlight.png",
         "status": "integrated",
         "sha256": "a2bdf06e2945c64c4faa7f637cb673faff19eecb0838cccdba1cdb5c9ca545b0"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_map#residential_highlight",
-        "path": "art/scenes/transportation/states/monorail_map_residential_highlight.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_map_residential_highlight.png",
         "status": "integrated",
         "sha256": "90be164d64511e28ac92965c06601b37fb6de0c77b6d679b6b90d28ce8cdbb00"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_map#riverside_highlight",
-        "path": "art/scenes/transportation/states/monorail_map_riverside_highlight.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_map_riverside_highlight.png",
         "status": "integrated",
         "sha256": "6e8bbe6d8e25f0b3c500741d1f903e47fafecec3521fb60f2c6e9a2b3fe55255"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_motion_assembly#stopped",
-        "path": "art/scenes/transportation/states/monorail_motion_assembly_stopped.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_motion_assembly_stopped.png",
         "status": "integrated",
         "sha256": "02e1e292c41826ce49c1a4de16f22fc502fd03fd8bbde866276b592cda17bf47"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_pressure_hazard#decreased",
-        "path": "art/scenes/transportation/states/monorail_pressure_hazard_decreased.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_pressure_hazard_decreased.png",
         "status": "integrated",
         "sha256": "848590e9ea5027afd0745ee00d6e4748cb7fc1ac37e4da69685747ae51ab0244"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_underplatform#pressure_decreased",
-        "path": "art/scenes/transportation/states/monorail_underplatform_pressure_decreased.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_underplatform_pressure_decreased.png",
         "status": "integrated",
         "sha256": "b5e7bac7a16932ada1c8ffbedeaafa476320e6b3dcf7e8ce1df179abc7fe773e"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_underplatform#pressure_increased",
-        "path": "art/scenes/transportation/states/monorail_underplatform_pressure_increased.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_underplatform_pressure_increased.png",
         "status": "integrated",
         "sha256": "d6fe8f2a72ad95e9f940f0ae90e6c7bc94f1006343e0402dc65ccd7991f44172"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_window_controls#rolling_exchange",
-        "path": "art/scenes/transportation/states/monorail_window_controls_rolling_exchange.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_window_controls_rolling_exchange.png",
         "status": "integrated",
         "sha256": "2d4480c15223d2511377343df222920d6f355de09c60b9ef18051ce805f903f2"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_window_controls#rolling_residential",
-        "path": "art/scenes/transportation/states/monorail_window_controls_rolling_residential.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_window_controls_rolling_residential.png",
         "status": "integrated",
         "sha256": "5961d0cfac042a7bc601cbcf8fb00395d8ff9b40f82fd0e35e48b11b68dc673c"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_window_controls#rolling_riverside",
-        "path": "art/scenes/transportation/states/monorail_window_controls_rolling_riverside.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_window_controls_rolling_riverside.png",
         "status": "integrated",
         "sha256": "988b062385a9f04fb6267fcef6231eff7d4094cf260f3a719f844a64252c1ff5"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_window_controls#washed_city",
-        "path": "art/scenes/transportation/states/monorail_window_controls_washed_city.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_window_controls_washed_city.png",
         "status": "integrated",
         "sha256": "f60618b7ad1d108274171d3aa9ba9ab88b1485d8671954f12d6bc94b3da82c0a"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_window_controls#washed_exchange",
-        "path": "art/scenes/transportation/states/monorail_window_controls_washed_exchange.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_window_controls_washed_exchange.png",
         "status": "integrated",
         "sha256": "b870b7f780989ffe2cc93d88ffe9dba4c3251ab02c2b73ed039b6bade9db3f7a"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_window_controls#washed_residential",
-        "path": "art/scenes/transportation/states/monorail_window_controls_washed_residential.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_window_controls_washed_residential.png",
         "status": "integrated",
         "sha256": "092232cc663c96590e72f8bd63327a18a7eeaa0e5f8b2ee2fccae77da88485ba"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/monorail_window_controls#washed_riverside",
-        "path": "art/scenes/transportation/states/monorail_window_controls_washed_riverside.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_window_controls_washed_riverside.png",
         "status": "integrated",
         "sha256": "73ba40f4e1d3b60804c26e5aa55ed80ad2941a1fa04dbddb95bc10978d2e6002"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/municipal_bus#ride",
-        "path": "art/scenes/transportation/states/municipal_bus_ride.png",
+        "path": "art/scenes/Ch7_going_nowhere/bus/municipal_bus_ride.png",
         "status": "integrated",
         "sha256": "389bb6169aa3c52c1ca791a69ab5614d55a48de4ce4f0d116ac79efc140f6d3e"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_capsule#loaded",
-        "path": "art/scenes/transportation/states/pneumatic_capsule_loaded.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_capsule_loaded.png",
         "status": "integrated",
         "sha256": "1731ef6671840e8ec9150bd843e36531ba3f9034c545e580417d4e3f65eef7d0"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_dispatch#returned",
-        "path": "art/scenes/transportation/states/pneumatic_dispatch_returned.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_dispatch_returned.png",
         "status": "integrated",
         "sha256": "4629d45a582e9805de88e6188529829bff33bf61deb7af9fbc6d4b44780e6f9b"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_interior#inverted_halted",
-        "path": "art/scenes/transportation/states/pneumatic_interior_inverted_halted.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior_inverted_halted.png",
         "status": "integrated",
         "sha256": "1f0f182e2b2a0122eb47ee472f2fd4bd48ce5c5b1a59fff751af59a3bbe39079"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_interior#obstruction",
-        "path": "art/scenes/transportation/states/pneumatic_interior_obstruction.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior_obstruction.png",
         "status": "integrated",
         "sha256": "c5264a9eb609d91c43d5851910b65073e7fe566df9bc8abf12b279af2e7da4b6"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_interior#open_inverted",
-        "path": "art/scenes/transportation/states/pneumatic_interior_open_inverted.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior_open_inverted.png",
         "status": "integrated",
         "sha256": "8bcb34d425e28715473e379d991ce5b66757b2c96cac6fd47d79e75e13ea0fb3"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_interior#open_upright",
-        "path": "art/scenes/transportation/states/pneumatic_interior_open_upright.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior_open_upright.png",
         "status": "integrated",
         "sha256": "da27365eef6df4942b03202f66bfd8ab5fa9b57ab7e990734641b8bc90d51d1b"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_interior#travelling",
-        "path": "art/scenes/transportation/states/pneumatic_interior_travelling.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior_travelling.png",
         "status": "integrated",
         "sha256": "41c45d18da740797bfe89bdf3f0ac8cfc22a7d142f628007c3258b9a2b6dc19e"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_map#exchange_highlight",
-        "path": "art/scenes/transportation/states/pneumatic_map_exchange_highlight.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_map_exchange_highlight.png",
         "status": "integrated",
         "sha256": "40262cf2c27bd566bb930f971605dac52fa398dfb4bfa18af5b49450dbf18217"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_map#residential_highlight",
-        "path": "art/scenes/transportation/states/pneumatic_map_residential_highlight.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_map_residential_highlight.png",
         "status": "integrated",
         "sha256": "6307de9482a0919898015f61a3c1fc59e0f0a780bd9226c6c58b0baa59226c25"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_receiving#residential",
-        "path": "art/scenes/transportation/residential_collection_point.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/residential_collection_point.png",
         "status": "reused",
         "sha256": "6906f4cf507473c71758ebab0aa8cf3bc47741b6822cfb32a36df18239c03f33"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/pneumatic_receiving_demo#open",
-        "path": "art/scenes/transportation/states/pneumatic_receiving_demo_open.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_receiving_demo_open.png",
         "status": "integrated",
         "sha256": "054d1d70c09737f7f0d1ac15424d033e82f2838e17287b113296d06570ff51f5"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/promenade#economy",
-        "path": "art/scenes/transportation/states/promenade_economy.png",
+        "path": "art/scenes/Ch7_going_nowhere/sidewalks/promenade_economy.png",
         "status": "integrated",
         "sha256": "841444aa3dffff7da841e8d5765d3d860bc90c7e4baa2b2b7398bb263c52fca7"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/public_convenience_display#cutaway",
-        "path": "art/scenes/transportation/states/public_convenience_display_cutaway.png",
+        "path": "art/scenes/Ch7_going_nowhere/street/public_convenience_display_cutaway.png",
         "status": "integrated",
         "sha256": "5225f5f0d278d9f6aa67ab91e18023b818d34e191f8a6f56c7fbc86a27306016"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/residential_collection_point#outside",
-        "path": "art/scenes/transportation/states/residential_collection_point_outside.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/residential_collection_point_outside.png",
         "status": "integrated",
         "sha256": "20bdfb2e185e092dc4b2534e54bcf5ab5e5fae0376cfaa0bbd500f07ee2f6967"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/sidewalk_controls#economy",
-        "path": "art/scenes/transportation/states/sidewalk_controls_economy.png",
+        "path": "art/scenes/Ch7_going_nowhere/sidewalks/sidewalk_controls_economy.png",
         "status": "integrated",
         "sha256": "073b68e30240b0b6e331e6c4b29a6bc7b89846072cca05213b9d072cca9bb149"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/sidewalk_controls#equalized",
-        "path": "art/scenes/transportation/states/sidewalk_controls_equalized.png",
+        "path": "art/scenes/Ch7_going_nowhere/sidewalks/sidewalk_controls_equalized.png",
         "status": "integrated",
         "sha256": "1eca157670b8e695e23a8ba46bb3ee832eea434ef1dc1746586f22f94b799b64"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/sidewalk_controls#locked",
-        "path": "art/scenes/transportation/states/sidewalk_controls_locked.png",
+        "path": "art/scenes/Ch7_going_nowhere/sidewalks/sidewalk_controls_locked.png",
         "status": "integrated",
         "sha256": "ad04f6d6bce4e03765b8cea36876375b608e123413ba078a2724b42fd18f9e64"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/sidewalks#economy",
-        "path": "art/scenes/transportation/states/promenade_economy.png",
+        "path": "art/scenes/Ch7_going_nowhere/sidewalks/promenade_economy.png",
         "status": "reused",
         "sha256": "841444aa3dffff7da841e8d5765d3d860bc90c7e4baa2b2b7398bb263c52fca7"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/taxi_driver#head_rotated",
-        "path": "art/scenes/transportation/states/taxi_driver_head_rotated.png",
+        "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_driver_head_rotated.png",
         "status": "integrated",
         "sha256": "166a0b9829769aa9bd6bdf7aef329887bcd8c718acdd51a2e16962e29adce840"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/taxi_interior#arrival_rearward",
-        "path": "art/scenes/transportation/states/taxi_interior_arrival_rearward.png",
+        "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_interior_arrival_rearward.png",
         "status": "integrated",
         "sha256": "c11bb28343d9b9233be87fbaae3459c195cdded21141defe8e42ad438fefe921"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/taxi_interior#loop_landmarks",
-        "path": "art/scenes/transportation/states/taxi_interior_loop_landmarks.png",
+        "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_interior_loop_landmarks.png",
         "status": "integrated",
         "sha256": "e4ea5c9feaa0aee67f13ec450c5aea4d43defa670fc2c61dab6816609c889b72"
       },
       {
         "kind": "scene-replace",
         "id": "transportation/transportation_exchange#pneumatic_receiving",
-        "path": "art/scenes/transportation/states/transportation_exchange_pneumatic_receiving.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/transportation_exchange_pneumatic_receiving.png",
         "status": "integrated",
         "sha256": "58cef4f27fc6d9e2f9705aa1391b8863a03881fa0ded7cd364c4b83bd9242bb0"
       },
       {
         "kind": "scene",
         "id": "biology_park/abandoned_station",
-        "path": "art/scenes/biology_park/abandoned_station.png",
+        "path": "art/scenes/Ch2_biology_park/tram/abandoned_station.png",
         "status": "integrated",
         "sha256": "c9f78d96427d5fce0d1bde3651b90f09fd8d3380a65542378273c2fd1aa803f7"
       },
       {
         "kind": "scene",
         "id": "biology_park/agricultural_customs",
-        "path": "art/scenes/biology_park/agricultural_customs.png",
+        "path": "art/scenes/Ch2_biology_park/customs/agricultural_customs.png",
         "status": "integrated",
         "sha256": "9bc80696f31efacdbba2babd95abfe460a9fb6158ad8b674299a91744403cdef"
       },
       {
         "kind": "scene",
         "id": "biology_park/authorization_archive",
-        "path": "art/scenes/biology_park/authorization_archive.png",
+        "path": "art/scenes/Ch2_biology_park/control_tower/authorization_archive.png",
         "status": "integrated",
         "sha256": "cf56a225b9341ac24c654562e002e4d45d5c56be36aa7f4d3f40f045bebc79ec"
       },
       {
         "kind": "scene",
         "id": "biology_park/central_flower",
-        "path": "art/scenes/biology_park/central_flower.png",
+        "path": "art/scenes/Ch2_biology_park/gardens/central_flower.png",
         "status": "integrated",
         "sha256": "68698aea02b19bbc9fedca48b978be1c2329ca136c140084b2396dfafe4f8e58"
       },
       {
         "kind": "scene",
         "id": "biology_park/concourse_crash",
-        "path": "art/scenes/biology_park/concourse_crash.png",
+        "path": "art/scenes/Ch2_biology_park/concourse/concourse_crash.png",
         "status": "integrated",
         "sha256": "50552704840db6220eff3d588bb4a974d51edcd32a816717803f73b6d97d11f8"
       },
       {
         "kind": "scene",
         "id": "biology_park/control_tower",
-        "path": "art/scenes/biology_park/control_tower.png",
+        "path": "art/scenes/Ch2_biology_park/control_tower/control_tower.png",
         "status": "integrated",
         "sha256": "fde023d3741641aa0f376ad1ac65508de3aeef84a05a8be0defecb3f4603daca"
       },
       {
         "kind": "scene",
         "id": "biology_park/conveniences_bureau",
-        "path": "art/scenes/biology_park/conveniences_bureau.png",
+        "path": "art/scenes/Ch2_biology_park/entrance/conveniences_bureau.png",
         "status": "integrated",
         "sha256": "90e2e936ca828ff429da78d86c5e694b083d7ea5909d56ab26a107ef0a1c9676"
       },
       {
         "kind": "scene",
         "id": "biology_park/damaged_walkway",
-        "path": "art/scenes/biology_park/damaged_walkway.png",
+        "path": "art/scenes/Ch2_biology_park/gardens/damaged_walkway.png",
         "status": "integrated",
         "sha256": "8ca919bedda4f414a7bfac7bfc1f0003f8531e7fcee36ce8f2873db0985af642"
       },
       {
         "kind": "scene",
         "id": "biology_park/exposition_concourse",
-        "path": "art/scenes/biology_park/exposition_concourse.png",
+        "path": "art/scenes/Ch2_biology_park/concourse/exposition_concourse.png",
         "status": "integrated",
         "sha256": "8d7f81908f9d65d2c24c042ea928b3a2d3f7497580b217e9fec673591ba575e3"
       },
       {
         "kind": "scene",
         "id": "biology_park/formal_entrance",
-        "path": "art/scenes/biology_park/formal_entrance.png",
+        "path": "art/scenes/Ch2_biology_park/entrance/formal_entrance.png",
         "status": "integrated",
         "sha256": "d1a55f75863a7e2a3b854566638128064b998c5d6a83659399e4ad53ce66f2e9"
       },
       {
         "kind": "scene",
         "id": "biology_park/groundskeeper",
-        "path": "art/scenes/biology_park/groundskeeper.png",
+        "path": "art/scenes/Ch2_biology_park/planting/groundskeeper.png",
         "status": "integrated",
         "sha256": "5f3ff412dff5b710bfbbe7a33c6f4b4de0ee815208b7854c393b546212371e95"
       },
       {
         "kind": "scene",
         "id": "biology_park/jungle_junction",
-        "path": "art/scenes/biology_park/jungle_junction.png",
+        "path": "art/scenes/Ch2_biology_park/gardens/jungle_junction.png",
         "status": "integrated",
         "sha256": "0161d0a7132bf1656a5037e6ec2812e62220c9853e4ed251176c161086fed003"
       },
       {
         "kind": "scene",
         "id": "biology_park/lower_irrigation",
-        "path": "art/scenes/biology_park/lower_irrigation.png",
+        "path": "art/scenes/Ch2_biology_park/maintenance/lower_irrigation.png",
         "status": "integrated",
         "sha256": "8f0df4ad7cbdd73182e5266bb253a8f415c2fbb4536fe908eff544b2902182a8"
       },
       {
         "kind": "scene",
         "id": "biology_park/maintenance_exit",
-        "path": "art/scenes/biology_park/maintenance_exit.png",
+        "path": "art/scenes/Ch2_biology_park/maintenance/maintenance_exit.png",
         "status": "integrated",
         "sha256": "1417e2700c2d6bf29ef937dc4924e11cfcbdcee65f6daf1ef3710ddd2caed7c7"
       },
       {
         "kind": "scene",
         "id": "biology_park/moving_forest",
-        "path": "art/scenes/biology_park/moving_forest.png",
+        "path": "art/scenes/Ch2_biology_park/gardens/moving_forest.png",
         "status": "integrated",
         "sha256": "5a1f61ab9c8a1c7fac129683df09da9bae48a0f22adb9012d98183e0d10f5c81"
       },
       {
         "kind": "scene",
         "id": "biology_park/overgrown_tram",
-        "path": "art/scenes/biology_park/overgrown_tram.png",
+        "path": "art/scenes/Ch2_biology_park/tram/overgrown_tram.png",
         "status": "integrated",
         "sha256": "d4c381642d2d54e6341fd82121ddcf5caef11029fa37c16d221edd5173d470c7"
       },
       {
         "kind": "scene",
         "id": "biology_park/planting_hopper",
-        "path": "art/scenes/biology_park/planting_hopper.png",
+        "path": "art/scenes/Ch2_biology_park/planting/planting_hopper.png",
         "status": "integrated",
         "sha256": "5ab29aef160eb59a0d34465782d165c042b6ad8131ac04ad87215b03c33deb3b"
       },
       {
         "kind": "scene",
         "id": "biology_park/planting_machine",
-        "path": "art/scenes/biology_park/planting_machine.png",
+        "path": "art/scenes/Ch2_biology_park/planting/planting_machine.png",
         "status": "integrated",
         "sha256": "047282bbf1e5189645e5784d9b30278cb5b641a708eeed50f43945017d9b78da"
       },
       {
         "kind": "scene",
         "id": "biology_park/public_exit",
-        "path": "art/scenes/biology_park/public_exit.png",
+        "path": "art/scenes/Ch2_biology_park/customs/public_exit.png",
         "status": "integrated",
         "sha256": "e47576d21610f3d5f2d85027192e37197cf317ffdabdbe72977bd971ec9a97aa"
       },
       {
         "kind": "scene",
         "id": "biology_park/reserve_siding",
-        "path": "art/scenes/biology_park/reserve_siding.png",
+        "path": "art/scenes/Ch2_biology_park/tram/reserve_siding.png",
         "status": "integrated",
         "sha256": "c54cc60a878faaf91edc7e642fb9c854a963bb455a86d6d724d6f2f483e7ae2e"
       },
       {
         "kind": "scene",
         "id": "biology_park/reserve_tram",
-        "path": "art/scenes/biology_park/reserve_tram.png",
+        "path": "art/scenes/Ch2_biology_park/tram/reserve_tram.png",
         "status": "integrated",
         "sha256": "e17c2d8fd7b569404248d86028b7a7ca4164a3856f36f261654bc941a13a7eaf"
       },
       {
         "kind": "scene",
         "id": "biology_park/sensor_gallery",
-        "path": "art/scenes/biology_park/sensor_gallery.png",
+        "path": "art/scenes/Ch2_biology_park/control_tower/sensor_gallery.png",
         "status": "integrated",
         "sha256": "b2f23c8d015c1f45af200733ba28201627c6d10102dcd9e34b92230c32683a7c"
       },
       {
         "kind": "scene",
         "id": "biology_park/service_entry",
-        "path": "art/scenes/biology_park/service_entry.png",
+        "path": "art/scenes/Ch2_biology_park/maintenance/service_entry.png",
         "status": "integrated",
         "sha256": "c25a49a72a96df1dc1379dad8ebd445af2f6c8b6adf75705cb52e8800195135c"
       },
       {
         "kind": "scene",
         "id": "biology_park/sorting_conveyor",
-        "path": "art/scenes/biology_park/sorting_conveyor.png",
+        "path": "art/scenes/Ch2_biology_park/planting/sorting_conveyor.png",
         "status": "integrated",
         "sha256": "fe26ce88586bc207a50c8a9ccc9bcb3ddf30dac1bfd1f9e2468abfdae0167e3b"
       },
       {
         "kind": "scene",
         "id": "biology_park/spore_garden",
-        "path": "art/scenes/biology_park/spore_garden.png",
+        "path": "art/scenes/Ch2_biology_park/gardens/spore_garden.png",
         "status": "integrated",
         "sha256": "aded321d36cf2ea9c50d3d696230fe2a1606f181ff8fc0d1f2f7bffb92af4ed3"
       },
       {
         "kind": "scene",
         "id": "biology_park/tour_tram",
-        "path": "art/scenes/biology_park/tour_tram.png",
+        "path": "art/scenes/Ch2_biology_park/tram/tour_tram.png",
         "status": "integrated",
         "sha256": "fd2b01dbff9db37a79b5a1519b0adc5be3ce8e60c425d7bfb039a5a2194f6d57"
       },
       {
         "kind": "scene",
         "id": "biology_park/translator_machine",
-        "path": "art/scenes/biology_park/translator_machine.png",
+        "path": "art/scenes/Ch2_biology_park/gardens/translator_machine.png",
         "status": "integrated",
         "sha256": "ff5704d99d027ea8a86e78b228102826bcceec03b5ae1ba583200a99822e95a3"
       },
       {
         "kind": "scene",
         "id": "biology_park/waste_chute",
-        "path": "art/scenes/biology_park/waste_chute.png",
+        "path": "art/scenes/Ch2_biology_park/planting/waste_chute.png",
         "status": "integrated",
         "sha256": "fa2f9021a7c33f6ff188eff438ef4abec35d9ba0d1a77d805cd2ceb98bbaf498"
       },
       {
         "kind": "scene",
         "id": "catering/backstage_passage",
-        "path": "art/scenes/catering/backstage_passage.png",
+        "path": "art/scenes/Ch6_at_your_service/scullery/backstage_passage.png",
         "status": "integrated",
         "sha256": "d936bcc43a97dc648ddf3f1f63bb813f3a5036d96a84853a3302a694ae4c0d53"
       },
       {
         "kind": "scene",
         "id": "catering/banquet_hall",
-        "path": "art/scenes/catering/banquet_hall.png",
+        "path": "art/scenes/Ch6_at_your_service/banquet_hall/banquet_hall.png",
         "status": "integrated",
         "sha256": "0d23931c00875143f4dc8f8ffa634491c678a50359efba77dec18f053992733a"
       },
       {
         "kind": "scene",
         "id": "catering/beverage_promenade",
-        "path": "art/scenes/catering/beverage_promenade.png",
+        "path": "art/scenes/Ch6_at_your_service/beverage_promenade/beverage_promenade.png",
         "status": "integrated",
         "sha256": "77400a15e3b19d2c3ccf75e3c13ba805497bca870e59c6de06321ebf62d6281b"
       },
       {
         "kind": "scene",
         "id": "catering/cafeteria",
-        "path": "art/scenes/catering/cafeteria.png",
+        "path": "art/scenes/Ch6_at_your_service/cafeteria/cafeteria.png",
         "status": "integrated",
         "sha256": "385eb789b4923611a6c0b7d48f685d6e9b8f3c0cde1e8d07121b5a51bef44815"
       },
       {
         "kind": "scene",
         "id": "catering/delivery_entrance",
-        "path": "art/scenes/catering/delivery_entrance.png",
+        "path": "art/scenes/Ch6_at_your_service/cafeteria/delivery_entrance.png",
         "status": "integrated",
         "sha256": "0962fa3d33b30456224f39450f4f1163042150df632e567d8197bea993b99073"
       },
       {
         "kind": "scene",
         "id": "catering/digestive_demonstration",
-        "path": "art/scenes/catering/digestive_demonstration.png",
+        "path": "art/scenes/Ch6_at_your_service/food_expo/digestive_demonstration.png",
         "status": "integrated",
         "sha256": "4d9692c27537dec22531e3ad6c134b904ade4cfe104536a72bafc56058337745"
       },
       {
         "kind": "scene",
         "id": "catering/dish_return",
-        "path": "art/scenes/catering/dish_return.png",
+        "path": "art/scenes/Ch6_at_your_service/cafeteria/dish_return.png",
         "status": "integrated",
         "sha256": "8b02e137b2187cc210443d7ad0cd59cd2b9de81566cf56cf4138e2cc3a319834"
       },
       {
         "kind": "scene",
         "id": "catering/dispatch_yard",
-        "path": "art/scenes/catering/dispatch_yard.png",
+        "path": "art/scenes/Ch6_at_your_service/distribution_hall/dispatch_yard.png",
         "status": "integrated",
         "sha256": "0679fd4a846d5ea03ba8c6b56e206bc41f0e3a8e956103d22b7781205bfe8147"
       },
       {
         "kind": "scene",
         "id": "catering/distribution_hall",
-        "path": "art/scenes/catering/distribution_hall.png",
+        "path": "art/scenes/Ch6_at_your_service/distribution_hall/distribution_hall.png",
         "status": "integrated",
         "sha256": "f38f883b316f34010cda254bb121d758877c118c0c7c2a45656f53e5fae28a5e"
       },
       {
         "kind": "scene",
         "id": "catering/entrance",
-        "path": "art/scenes/catering/entrance.png",
+        "path": "art/scenes/Ch6_at_your_service/cafeteria/entrance.png",
         "status": "integrated",
         "sha256": "820fc28355db4a079fb734eb652ca396218cb4200f62e3690eb7d4bafaebe51e"
       },
       {
         "kind": "scene",
         "id": "catering/exterior",
-        "path": "art/scenes/catering/exterior.png",
+        "path": "art/scenes/Ch6_at_your_service/cafeteria/exterior.png",
         "status": "integrated",
         "sha256": "464113cdb17b9330debf86eee5dbdb2fc3019ff650985bd328cf0548cb4f526f"
       },
       {
         "kind": "scene",
         "id": "catering/food_expo",
-        "path": "art/scenes/catering/food_expo.png",
+        "path": "art/scenes/Ch6_at_your_service/food_expo/food_expo.png",
         "status": "integrated",
         "sha256": "bcc6c449eaf439f7527b4b5f12abcbca3a20c8004d701e7dad67819ea96b4737"
       },
       {
         "kind": "scene",
         "id": "catering/industrial_scullery",
-        "path": "art/scenes/catering/industrial_scullery.png",
+        "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery.png",
         "status": "integrated",
         "sha256": "d71ae23fb68162959a8024c2e05f7de4e5c011dee9133d22aeb594959dc80d71"
       },
       {
         "kind": "scene",
         "id": "catering/public_cooking_exhibition",
-        "path": "art/scenes/catering/public_cooking_exhibition.png",
+        "path": "art/scenes/Ch6_at_your_service/food_expo/public_cooking_exhibition.png",
         "status": "integrated",
         "sha256": "f9dcba07dfec99df28fa2adf67ea66347d8dd05cfa20a2945cca8ce50fe329b5"
       },
       {
         "kind": "scene",
         "id": "catering/public_exit",
-        "path": "art/scenes/catering/public_exit.png",
+        "path": "art/scenes/Ch6_at_your_service/banquet_hall/public_exit.png",
         "status": "integrated",
         "sha256": "b2f50d2ea8cba0a6982a293ea958e8d05e271e3f2b2bb9cfd7ed09e1ba705f13"
       },
       {
         "kind": "scene",
         "id": "catering/refill_restaurant",
-        "path": "art/scenes/catering/refill_restaurant.png",
+        "path": "art/scenes/Ch6_at_your_service/refill_restaurant/refill_restaurant.png",
         "status": "integrated",
         "sha256": "b713b3f4a6f768fde264195fd87011fc22e2231d1a8471771b8dcb04a291cd3a"
       },
       {
         "kind": "scene",
         "id": "catering/restroom_passage",
-        "path": "art/scenes/catering/restroom_passage.png",
+        "path": "art/scenes/Ch6_at_your_service/restroom_passage/restroom_passage.png",
         "status": "integrated",
         "sha256": "1d1d748bf4c3abac2e866cb7decbcee3e3ba73ed532cef1a6ef08818a48f7f75"
       },
       {
         "kind": "scene",
         "id": "catering/service_exit",
-        "path": "art/scenes/catering/service_exit.png",
+        "path": "art/scenes/Ch6_at_your_service/distribution_hall/service_exit.png",
         "status": "integrated",
         "sha256": "f0716b83fa4c36da4ab305393fdbabfdca55121a79f68f4c258e57a97a4a8099"
       },
       {
         "kind": "scene",
         "id": "exposition/entrance",
-        "path": "art/scenes/exposition/continuity-v03/entrance.png",
+        "path": "art/scenes/Ch0_the_last_good_day/exposition/entrance.png",
         "status": "integrated",
         "sha256": "2b9930eee02e44ba954f53551f0330bf5e27b318dd7491e5be16c702358d7bd6"
       },
       {
         "kind": "scene",
         "id": "exposition/facilities_corridor",
-        "path": "art/scenes/exposition/continuity-v03/facilities-corridor.png",
+        "path": "art/scenes/Ch0_the_last_good_day/exposition/facilities-corridor.png",
         "status": "integrated",
         "sha256": "c0b8663dbbb1146539c7713c7c8725c47675e3576a774054bb741b5509a49833"
       },
       {
         "kind": "scene",
         "id": "exposition/property_intake",
-        "path": "art/scenes/exposition/continuity-v02/property-intake.png",
+        "path": "art/scenes/Ch0_the_last_good_day/exposition/property-intake.png",
         "status": "integrated",
         "sha256": "2162f0abea7c3c2bc75871941b6663e9c7501cdd5b98612adfc966ffdecb7137"
       },
       {
         "kind": "scene",
         "id": "exposition/reception",
-        "path": "art/scenes/conference_hall/reception/reception_scene.png",
+        "path": "art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png",
         "status": "reused",
         "sha256": "fb010301d2df0c06d0cedaff6e35e60661e18764c9e5d9ed755ad78b0ac5fd53"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/ballroom",
-        "path": "art/scenes/grand_bellevue/ballroom.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/ballroom/ballroom.png",
         "status": "integrated",
         "sha256": "76a290b0f7419927440e0635638183b89a7844b03bc9cec065bc08827dec713c"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/boiler_access",
-        "path": "art/scenes/grand_bellevue/boiler_access.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/boiler_access.png",
         "status": "integrated",
         "sha256": "c7e5eb215898ee1f6128cf321d1f295f3c6896e4764131bd0995c5ce36c2c93f"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/boiler_room",
-        "path": "art/scenes/grand_bellevue/boiler_room.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/boiler_room.png",
         "status": "integrated",
         "sha256": "c4441ea36243bf1b6161359b4d5d3956b70e612a293bd144f7fef107e29e121c"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/bridal_corridor",
-        "path": "art/scenes/grand_bellevue/service_passage.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/service_passage/service_passage.png",
         "status": "reused",
         "sha256": "a5d416c47786a070c3a6acfdba91e2f7756cea4418f39425fea23511608220f9"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/bridal_dressing_room",
-        "path": "art/scenes/grand_bellevue/bridal_dressing_room.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/bridal_suite/bridal_dressing_room.png",
         "status": "integrated",
         "sha256": "f2718d729a28138a88cf51b6ef3c511bdf6d7de0d500654d975b1ab0249bdf49"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/bridal_lavatory",
-        "path": "art/scenes/grand_bellevue/bridal_lavatory.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/bridal_suite/bridal_lavatory.png",
         "status": "integrated",
         "sha256": "85fb565d8c2f79525a95ada44a9f9e3c05e2cee374712e520488c88153ee7480"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/freight_lift",
-        "path": "art/scenes/grand_bellevue/upper_salvage.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/upper_salvage/upper_salvage.png",
         "status": "reused",
         "sha256": "1030e04f9b32d2c0fc4394e9f00a4a70ba162db1c9eeed4f2772068cf9ce3207"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/loading_dock",
-        "path": "art/scenes/grand_bellevue/loading_dock.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/loading/loading_dock.png",
         "status": "integrated",
         "sha256": "a867a114d2286b382acc756eb8e803bec87b66790a24ce3498603cb9bd21c79c"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/loading_lane",
-        "path": "art/scenes/grand_bellevue/loading_lane.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/loading/loading_lane.png",
         "status": "integrated",
         "sha256": "9cd7d2e916770097425c990a43b1d9ecffe36bad2ec050b4b73964c440299de6"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/lobby",
-        "path": "art/scenes/grand_bellevue/lobby.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/lobby/lobby.png",
         "status": "integrated",
         "sha256": "582bcd51de937e5fe124160a8beb74b4ee469f52eeb6d9d0d38b918cfb0d6be0"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/maintenance",
-        "path": "art/scenes/grand_bellevue/maintenance.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/service_passage/maintenance.png",
         "status": "integrated",
         "sha256": "e069dbb75908fde2cb51867cd137bdac43301bd38ac8c72a3d266a1e400059c0"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/public_corridor",
-        "path": "art/scenes/grand_bellevue/public_corridor.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/public_corridor/public_corridor.png",
         "status": "integrated",
         "sha256": "86da5123204f65c43ed23f418fe0edcf987dbdb3d000821367c36c8f30c390ec"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/refreshment_table",
-        "path": "art/scenes/grand_bellevue/ballroom.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/ballroom/ballroom.png",
         "status": "reused",
         "sha256": "76a290b0f7419927440e0635638183b89a7844b03bc9cec065bc08827dec713c"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/restroom",
-        "path": "art/scenes/grand_bellevue/restroom.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom.png",
         "status": "integrated",
         "sha256": "83cf1f0df4d130f24c53c931cae83fd92abef8fdc7e8f80359c5657ce051ce06"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/service_alley",
-        "path": "art/scenes/grand_bellevue/service_alley.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/loading/service_alley.png",
         "status": "integrated",
         "sha256": "aee362709a49a3234dcc8a17f2624de27b64f4da2b4b5a27265a98820241c54a"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/service_passage",
-        "path": "art/scenes/grand_bellevue/service_passage.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/service_passage/service_passage.png",
         "status": "integrated",
         "sha256": "a5d416c47786a070c3a6acfdba91e2f7756cea4418f39425fea23511608220f9"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/service_stairs",
-        "path": "art/scenes/grand_bellevue/service_stairs.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/service_passage/service_stairs.png",
         "status": "integrated",
         "sha256": "b4d6fb424c8f608cac816c10d59f9eab570a36b4ab9bc0fc9b921a781ee64166"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/staff_lavatory",
-        "path": "art/scenes/grand_bellevue/staff_lavatory.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory.png",
         "status": "integrated",
         "sha256": "84f52f2d8458a82c8d479d628f20eda67b6e78162be4658f89db674ddf6acad3"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/upper_salvage",
-        "path": "art/scenes/grand_bellevue/upper_salvage.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/upper_salvage/upper_salvage.png",
         "status": "integrated",
         "sha256": "1030e04f9b32d2c0fc4394e9f00a4a70ba162db1c9eeed4f2772068cf9ce3207"
       },
       {
         "kind": "scene",
         "id": "grand_bellevue/wedding_entry",
-        "path": "art/scenes/grand_bellevue/ballroom.png",
+        "path": "art/scenes/Ch4_something_old_something_sold/ballroom/ballroom.png",
         "status": "reused",
         "sha256": "76a290b0f7419927440e0635638183b89a7844b03bc9cec065bc08827dec713c"
       },
       {
         "kind": "scene",
         "id": "house_of_tomorrow/arrival",
-        "path": "art/scenes/house_of_tomorrow/arrival.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/foyer/arrival.png",
         "status": "integrated",
         "sha256": "7029c0e66b06a784447313a0e06e831ad4f5c48260ed809da195d3810b57dcde"
       },
       {
         "kind": "scene",
         "id": "house_of_tomorrow/bathroom",
-        "path": "art/scenes/house_of_tomorrow/bathroom.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/living_quarters/bathroom.png",
         "status": "integrated",
         "sha256": "418061f623770ec40a6a708083ad3a797b3cfc43c6e9b461ecb95799cc5267fc"
       },
       {
         "kind": "scene",
         "id": "house_of_tomorrow/bedroom",
-        "path": "art/scenes/house_of_tomorrow/bedroom.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/living_quarters/bedroom.png",
         "status": "integrated",
         "sha256": "792f7930e572ee91f49e7015cbcfd9625e8896ce40faca6d0992621a57217df4"
       },
       {
         "kind": "scene",
         "id": "house_of_tomorrow/chair",
-        "path": "art/scenes/house_of_tomorrow/chair.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/living_quarters/chair.png",
         "status": "integrated",
         "sha256": "5cef601a39f2aa3ec8f37da6a0c6d9dcc99702b26821e68f64385d33a3ebff1b"
       },
       {
         "kind": "scene",
         "id": "house_of_tomorrow/dining",
-        "path": "art/scenes/house_of_tomorrow/dining.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/living_quarters/dining.png",
         "status": "integrated",
         "sha256": "2bd4f7b2127e7af45894224b8d04a128663357d99cba115a8ac4b80fb1c3761d"
       },
       {
         "kind": "scene",
         "id": "house_of_tomorrow/foyer",
-        "path": "art/scenes/house_of_tomorrow/foyer.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/foyer/foyer.png",
         "status": "integrated",
         "sha256": "9e4ea0bc781dbb7cf40d90d71ebce661d244c45bf5892c45ea6e420c9b329607"
       },
       {
         "kind": "scene",
         "id": "house_of_tomorrow/lounge",
-        "path": "art/scenes/house_of_tomorrow/lounge.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/living_quarters/lounge.png",
         "status": "integrated",
         "sha256": "9dc600a286bc585a5fb8fc1a5bf85cca31a06ea4f42f4b83057f3845242b92f8"
       },
       {
         "kind": "scene",
         "id": "house_of_tomorrow/maintenance",
-        "path": "art/scenes/house_of_tomorrow/maintenance.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/maintenance/maintenance.png",
         "status": "integrated",
         "sha256": "cd575f82b52796a7393f144ad3234a637cd4ef6a5742e872dd2be8f047318efd"
       },
       {
         "kind": "scene",
         "id": "house_of_tomorrow/passage",
-        "path": "art/scenes/house_of_tomorrow/passage.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/maintenance/passage.png",
         "status": "integrated",
         "sha256": "acdacefbaeac9649737286d909e3ee859e768d7319bfeee6001d8a97aae0fbcd"
       },
       {
         "kind": "scene",
         "id": "house_of_tomorrow/portrait_gallery",
-        "path": "art/scenes/house_of_tomorrow/portrait_gallery.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/portrait_gallery/portrait_gallery.png",
         "status": "integrated",
         "sha256": "7fd52ebec4008005af452880aa0c54df97aad75b97d5e28c9f8d4c6bd8605c8d"
       },
       {
         "kind": "scene",
         "id": "house_of_tomorrow/public_exit",
-        "path": "art/scenes/house_of_tomorrow/public_exit.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/utility_exit/public_exit.png",
         "status": "integrated",
         "sha256": "0ad83a23a5ee0a52ccd2e53e00c19727f8f51153eb666143714646686f97d034"
       },
       {
         "kind": "scene",
         "id": "house_of_tomorrow/service_hatch",
-        "path": "art/scenes/house_of_tomorrow/service_hatch.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/maintenance/service_hatch.png",
         "status": "integrated",
         "sha256": "1f978f6fe2334ce4c5af8a48fc2322a79b74899fb504935c0e948b3bc8f50580"
       },
       {
         "kind": "scene",
         "id": "house_of_tomorrow/storage",
-        "path": "art/scenes/house_of_tomorrow/storage.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/storage/storage.png",
         "status": "integrated",
         "sha256": "635307df628fcdaad921a1901d668eebb75af6875ffbbb4d0ace89c3219eb11d"
       },
       {
         "kind": "scene",
         "id": "house_of_tomorrow/utility_exit",
-        "path": "art/scenes/house_of_tomorrow/utility_exit.png",
+        "path": "art/scenes/Ch1_house_of_tomorrow/utility_exit/utility_exit.png",
         "status": "integrated",
         "sha256": "907b962a20485b4c96cd4acae253311484c71e6689d625aad04f2d88f45104de"
       },
       {
         "kind": "scene",
         "id": "neighborhood/arrival_terminal",
-        "path": "art/scenes/neighborhood/arrival_terminal.png",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/arrival_terminal.png",
         "status": "integrated",
         "sha256": "4158003a1d495b5a29b510a65f3377270e1e1a373eb6e08f3f115f9fe512d180"
       },
       {
         "kind": "scene",
         "id": "neighborhood/automatic_grocer",
-        "path": "art/scenes/neighborhood/automatic_grocer.png",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/shops/automatic_grocer.png",
         "status": "integrated",
         "sha256": "dac54d3f01d339faed1d81615995d82d6e4ce7d1dff9615d1c6133f5a2421baf"
       },
       {
         "kind": "scene",
         "id": "neighborhood/household_service_truck",
-        "path": "art/scenes/neighborhood/household_service_truck.png",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/household_service_truck.png",
         "status": "integrated",
         "sha256": "3c101690f357dfe4437def466393ad02799764c17c6b5cf45fa80a491c5e1347"
       },
       {
         "kind": "scene",
         "id": "neighborhood/last_houses",
-        "path": "art/scenes/neighborhood/last_houses.png",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/own_street/last_houses.png",
         "status": "integrated",
         "sha256": "ea96185e68ac8825019799299589bfd63a2d12ca79e80f9a528d2fed81f41fd2"
       },
       {
         "kind": "scene",
         "id": "neighborhood/local_shops",
-        "path": "art/scenes/neighborhood/local_shops.png",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/shops/local_shops.png",
         "status": "integrated",
         "sha256": "5ce7a239d4338b196d7d1346af736d6396721582689fc7c1d3397db5a8ca1399"
       },
       {
         "kind": "scene",
         "id": "neighborhood/neighbor_garden",
-        "path": "art/scenes/neighborhood/neighbor_garden.png",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/neighbor_garden/neighbor_garden.png",
         "status": "integrated",
         "sha256": "d8db8b3230d01965399b571190deb2fc4cad217c67a59707a604cfc962318fb1"
       },
       {
         "kind": "scene",
         "id": "neighborhood/neighbor_gate",
-        "path": "art/scenes/neighborhood/neighbor_gate.png",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/neighbor_garden/neighbor_gate.png",
         "status": "integrated",
         "sha256": "06a602af533b690e5eded13299b84966ee28fbe1dbf64feb7c135fb26a25d35e"
       },
       {
         "kind": "scene",
         "id": "neighborhood/newspaper_distributor",
-        "path": "art/scenes/neighborhood/newspaper_distributor.png",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/shops/newspaper_distributor.png",
         "status": "integrated",
         "sha256": "d0343f66812f815e962922b5ea0ea62149bd2f479099f808ad9901313c34bbc5"
       },
       {
         "kind": "scene",
         "id": "neighborhood/next_block",
-        "path": "art/scenes/neighborhood/next_block.png",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/utility_crossing/next_block.png",
         "status": "integrated",
         "sha256": "7da5ac2f51ea773626220fde4305e6649a5df096e9ca33fdc71c4df89fbe7567"
       },
       {
         "kind": "scene",
         "id": "neighborhood/own_front_door",
-        "path": "art/scenes/neighborhood/own_front_door.png",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/own_street/own_front_door.png",
         "status": "integrated",
         "sha256": "f650100fd1b02258d15db04b40edcffb332422afadd386afdb195a387aff4b72"
       },
       {
         "kind": "scene",
         "id": "neighborhood/pavement_works",
-        "path": "art/scenes/neighborhood/pavement_works.png",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/pavement_works/pavement_works.png",
         "status": "integrated",
         "sha256": "0deccde40b47d12113c3eaef41361f34505ccec711d29049d5e62119dcb61d67"
       },
       {
         "kind": "scene",
         "id": "neighborhood/pedestrian_crossing",
-        "path": "art/scenes/neighborhood/pedestrian_crossing.png",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/pavement_works/pedestrian_crossing.png",
         "status": "integrated",
         "sha256": "f6c75dd2364e80dd0cc6df9e755b938204db1736a66fc7777d8d081008d8fe8c"
       },
       {
         "kind": "scene",
         "id": "neighborhood/residential_houses",
-        "path": "art/scenes/neighborhood/residential_houses.png",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/residential_houses.png",
         "status": "integrated",
         "sha256": "39a062c71ce254b2415b321612d7855fbad7c7b3be4d65656128309dc2638e7d"
       },
       {
         "kind": "scene",
         "id": "neighborhood/residential_lane",
-        "path": "art/scenes/neighborhood/residential_lane.png",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/residential_lane.png",
         "status": "integrated",
         "sha256": "6dc8ae290bb01cf6e020b93c618aba61cb9c89e6408c2c41a0c75a9deb7ded5a"
       },
       {
         "kind": "scene",
         "id": "neighborhood/service_footway",
-        "path": "art/scenes/neighborhood/service_footway.png",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/utility_crossing/service_footway.png",
         "status": "integrated",
         "sha256": "fad04a2b371257b895c336581da6ce27b7b86950c453bc2814540bc93bf85729"
       },
       {
         "kind": "scene",
         "id": "neighborhood/street_lighting",
-        "path": "art/scenes/neighborhood/street_lighting.png",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/street_lighting.png",
         "status": "integrated",
         "sha256": "0b22992c16344b684fd6eccae00636acb851714ed0d54695e5785084fb0edc45"
       },
       {
         "kind": "scene",
         "id": "neighborhood/utility_crossing",
-        "path": "art/scenes/neighborhood/utility_crossing.png",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/utility_crossing/utility_crossing.png",
         "status": "integrated",
         "sha256": "0f1f9e00dd4ab9a572b779a9a2045f6c9d9c728490a5b26e0494b7324d469143"
       },
       {
         "kind": "scene",
         "id": "pavilion_reboot/arrival",
-        "path": "art/scenes/pavilion_reboot/arrival.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/arrival/arrival.png",
         "status": "integrated",
         "sha256": "37d0b189fda18ad6659b0fae1f214145acd4ec67595c5e5a520917d6a7cbd478"
       },
       {
         "kind": "scene",
         "id": "pavilion_reboot/backstage",
-        "path": "art/scenes/pavilion_reboot/backstage.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/backstage/backstage.png",
         "status": "integrated",
         "sha256": "aa90896023a59454887e9b3bd5b1745cb8b95a5d9737829119abddd9176f4889"
       },
       {
         "kind": "scene",
         "id": "pavilion_reboot/courtesy_stage",
-        "path": "art/scenes/pavilion_reboot/courtesy_stage.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/stages/courtesy_stage.png",
         "status": "integrated",
         "sha256": "0b413a7b9a669365f114fda8765a242fc3ce00fc9c1ea3bd535c7a2b3d1cdb98"
       },
       {
         "kind": "scene",
         "id": "pavilion_reboot/exit_vestibule",
-        "path": "art/scenes/pavilion_reboot/exit_vestibule.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/exit/exit_vestibule.png",
         "status": "integrated",
         "sha256": "cc2d2ce27e1e2cbf609fcae2210d3c46c57b749e8850be2219ad6de7f7f807c8"
       },
       {
         "kind": "scene",
         "id": "pavilion_reboot/exterior_exit",
-        "path": "art/scenes/pavilion_reboot/exterior_exit.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/exit/exterior_exit.png",
         "status": "integrated",
         "sha256": "76b3232f685fd392f981f0c846382e3ddccd61ed94d44e09ea1bc5cf032c3e8a"
       },
       {
         "kind": "scene",
         "id": "pavilion_reboot/human_verification_stage",
-        "path": "art/scenes/pavilion_reboot/human_verification_stage.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/stages/human_verification_stage.png",
         "status": "integrated",
         "sha256": "8df7e5dd2fffb17449fd43f4d9e7df167d75347efc53b0bde1771fd6d8d001ca"
       },
       {
         "kind": "scene",
         "id": "pavilion_reboot/locomotion_stage",
-        "path": "art/scenes/pavilion_reboot/locomotion_stage.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/stages/locomotion_stage.png",
         "status": "integrated",
         "sha256": "be99d790754951bcbcd1c26b94a94ff4e84280f5385735951b0f024b322e13c5"
       },
       {
         "kind": "scene",
         "id": "pavilion_reboot/paper_emergency",
-        "path": "art/scenes/pavilion_reboot/paper_emergency.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/restroom/paper_emergency.png",
         "status": "integrated",
         "sha256": "93a48082124600b1afeb45e5ea54856bf253e858e55111295e9d9c26919bc978"
       },
       {
         "kind": "scene",
         "id": "pavilion_reboot/record_printer",
-        "path": "art/scenes/pavilion_reboot/record_printer.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/restroom/record_printer.png",
         "status": "integrated",
         "sha256": "1f80f8f17359c07fd24c74741be72bfa6ad941da67bb1622931e3b429bb0a722"
       },
       {
         "kind": "scene",
         "id": "pavilion_reboot/record_scanner",
-        "path": "art/scenes/pavilion_reboot/record_scanner.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/restroom/record_scanner.png",
         "status": "integrated",
         "sha256": "4afe7d0b1898c1e29443d45aba20614b14951bbf91c40e9508a62dc607fcd1b3"
       },
       {
         "kind": "scene",
         "id": "pavilion_reboot/restroom_entrance",
-        "path": "art/scenes/pavilion_reboot/restroom_entrance.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/restroom/restroom_entrance.png",
         "status": "integrated",
         "sha256": "117dd9d00b6c9d32b4b153f71aaf51c2546ade70b803d45a748728f8d1a1f8b4"
       },
       {
         "kind": "scene",
         "id": "pavilion_reboot/service_exit",
-        "path": "art/scenes/pavilion_reboot/service_exit.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/backstage/service_exit.png",
         "status": "integrated",
         "sha256": "4a736b2d7b5fd7dea50fe9d93fe36e7465674ce0b8e38e7f2d6517fca73df392"
       },
       {
         "kind": "scene",
         "id": "pavilion_reboot/surprise_stage",
-        "path": "art/scenes/pavilion_reboot/surprise_stage.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/stages/surprise_stage.png",
         "status": "integrated",
         "sha256": "8a85f438b734930985140851d38d2d691c8326e71d1aae7891e37b453a03412d"
       },
       {
         "kind": "scene",
         "id": "pavilion_reboot/urgency_stage",
-        "path": "art/scenes/pavilion_reboot/urgency_stage.png",
+        "path": "art/scenes/Ch3_the_peoples_pavilion/stages/urgency_stage.png",
         "status": "integrated",
         "sha256": "368134fe2363134d3b63e7a7eae3a7b71b393a9d59484c4b3c456296239a7d2c"
       },
       {
         "kind": "scene",
         "id": "security_park/anti_loitering_walkway",
-        "path": "art/scenes/security_park/anti_loitering_walkway.png",
+        "path": "art/scenes/Ch5_for_your_protection/park_paths/anti_loitering_walkway.png",
         "status": "integrated",
         "sha256": "0f0242be6bd814cdf281353bc01a03fb58b2d472c8df6f9451baa36d724a29a4"
       },
       {
         "kind": "scene",
         "id": "security_park/behind_the_stands",
-        "path": "art/scenes/security_park/behind_the_stands.png",
+        "path": "art/scenes/Ch5_for_your_protection/pavilion/behind_the_stands.png",
         "status": "integrated",
         "sha256": "1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2"
       },
       {
         "kind": "scene",
         "id": "security_park/boathouse_collection_bay",
-        "path": "art/scenes/security_park/boathouse_collection_bay.png",
+        "path": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_collection_bay.png",
         "status": "reused",
         "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa"
       },
       {
         "kind": "scene",
         "id": "security_park/boathouse_far_bank",
-        "path": "art/scenes/security_park/boathouse_far_bank.png",
+        "path": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_far_bank.png",
         "status": "integrated",
         "sha256": "cd5c666ebf882c56b6513915f496844649cca69c1ff96a986ff4e784ac00e422"
       },
       {
         "kind": "scene",
         "id": "security_park/boathouse_restroom",
-        "path": "art/scenes/security_park/boathouse_restroom.png",
+        "path": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_restroom.png",
         "status": "integrated",
         "sha256": "eea023b05a612a5ae6aac468fcc62f255190b70efe4831e1cfa55655d1af4f6e"
       },
       {
         "kind": "scene",
         "id": "security_park/boathouse_storage",
-        "path": "art/scenes/security_park/boathouse_storage.png",
+        "path": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_storage.png",
         "status": "integrated",
         "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa"
       },
       {
         "kind": "scene",
         "id": "security_park/boathouse_storage_cage",
-        "path": "art/scenes/security_park/boathouse_storage_cage.png",
+        "path": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_storage_cage.png",
         "status": "reused",
         "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa"
       },
       {
         "kind": "scene",
         "id": "security_park/boundary_walk",
-        "path": "art/scenes/security_park/boundary_walk.png",
+        "path": "art/scenes/Ch5_for_your_protection/park_paths/boundary_walk.png",
         "status": "integrated",
         "sha256": "781c35023fc6605520001b931efdf7b5250849a9d2f817ff58c60667bd7cf089"
       },
       {
         "kind": "scene",
         "id": "security_park/brick_restroom_front",
-        "path": "art/scenes/security_park/brick_restroom_front.png",
+        "path": "art/scenes/Ch5_for_your_protection/brick_restroom/brick_restroom_front.png",
         "status": "integrated",
         "sha256": "107aaeb6c682369c20d15aec62322e6742b9deb693925598eb175197f963d9af"
       },
       {
         "kind": "scene",
         "id": "security_park/brick_restroom_interior",
-        "path": "art/scenes/security_park/brick_restroom_interior.png",
+        "path": "art/scenes/Ch5_for_your_protection/brick_restroom/brick_restroom_interior.png",
         "status": "reused",
         "sha256": "107aaeb6c682369c20d15aec62322e6742b9deb693925598eb175197f963d9af"
       },
       {
         "kind": "scene",
         "id": "security_park/brick_restroom_rear",
-        "path": "art/scenes/security_park/brick_restroom_rear.png",
+        "path": "art/scenes/Ch5_for_your_protection/brick_restroom/brick_restroom_rear.png",
         "status": "integrated",
         "sha256": "1e4d3a2d90a049291b8278b6b09f6493bfe75e6b28874f5ee3440ebe6925e772"
       },
       {
         "kind": "scene",
         "id": "security_park/canal_towpath",
-        "path": "art/scenes/security_park/canal_towpath.png",
+        "path": "art/scenes/Ch5_for_your_protection/lake/canal_towpath.png",
         "status": "integrated",
         "sha256": "53e4f8f1d8fca026b55f31f506b4173f068253cd815f3f76933709e04c7cf9bc"
       },
       {
         "kind": "scene",
         "id": "security_park/control_cabinet",
-        "path": "art/scenes/security_park/control_cabinet.png",
+        "path": "art/scenes/Ch5_for_your_protection/pavilion/control_cabinet.png",
         "status": "reused",
         "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0"
       },
       {
         "kind": "scene",
         "id": "security_park/control_hut",
-        "path": "art/scenes/security_park/control_hut.png",
+        "path": "art/scenes/Ch5_for_your_protection/pavilion/control_hut.png",
         "status": "integrated",
         "sha256": "34dea570911acb55d181da6f841fdec2afcedb6727cdc55306efddd5ec8444c8"
       },
       {
         "kind": "scene",
         "id": "security_park/cordon_lawn",
-        "path": "art/scenes/security_park/cordon_lawn.png",
+        "path": "art/scenes/Ch5_for_your_protection/security_exhibits/cordon_lawn.png",
         "status": "integrated",
         "sha256": "270c3e4857653c975d4299b5d6a21368a727f3970d7e87cdf990ccbf5f9a5d0f"
       },
       {
         "kind": "scene",
         "id": "security_park/demonstration_yard",
-        "path": "art/scenes/security_park/demonstration_yard.png",
+        "path": "art/scenes/Ch5_for_your_protection/security_exhibits/demonstration_yard.png",
         "status": "integrated",
         "sha256": "b594af134107b9585303559e1e52041f7b84d06930ce51ef10723d40e51fcfc2"
       },
       {
         "kind": "scene",
         "id": "security_park/dispatch_gate",
-        "path": "art/scenes/security_park/dispatch_gate.png",
+        "path": "art/scenes/Ch5_for_your_protection/dispatch_yard/dispatch_gate.png",
         "status": "integrated",
         "sha256": "cce0dc412e92ea0d70c9f7aa1d3da4c894f40b176262b8754a5b04fb6c658e9e"
       },
       {
         "kind": "scene",
         "id": "security_park/dispatch_yard",
-        "path": "art/scenes/security_park/dispatch_yard.png",
+        "path": "art/scenes/Ch5_for_your_protection/dispatch_yard/dispatch_yard.png",
         "status": "integrated",
         "sha256": "72dabf292cbbc4c6fc51a305d1bb7e8611142dea16809bbb413a08e787b59aa1"
       },
       {
         "kind": "scene",
         "id": "security_park/drainage_channel",
-        "path": "art/scenes/security_park/drainage_channel.png",
+        "path": "art/scenes/Ch5_for_your_protection/fence/drainage_channel.png",
         "status": "reused",
         "sha256": "8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049"
       },
       {
         "kind": "scene",
         "id": "security_park/evacuation_apron",
-        "path": "art/scenes/security_park/evacuation_apron.png",
+        "path": "art/scenes/Ch5_for_your_protection/security_exhibits/evacuation_apron.png",
         "status": "integrated",
         "sha256": "e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675"
       },
       {
         "kind": "scene",
         "id": "security_park/exhibit_wall",
-        "path": "art/scenes/security_park/exhibit_wall.png",
+        "path": "art/scenes/Ch5_for_your_protection/fence/exhibit_wall.png",
         "status": "reused",
         "sha256": "f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8"
       },
       {
         "kind": "scene",
         "id": "security_park/fence_mechanism",
-        "path": "art/scenes/security_park/fence_mechanism.png",
+        "path": "art/scenes/Ch5_for_your_protection/fence/fence_mechanism.png",
         "status": "reused",
         "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3"
       },
       {
         "kind": "scene",
         "id": "security_park/fence_side_building",
-        "path": "art/scenes/security_park/fence_side_building.png",
+        "path": "art/scenes/Ch5_for_your_protection/fence/fence_side_building.png",
         "status": "integrated",
         "sha256": "8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049"
       },
       {
         "kind": "scene",
         "id": "security_park/first_service_room",
-        "path": "art/scenes/security_park/first_service_room.png",
+        "path": "art/scenes/Ch5_for_your_protection/fence/first_service_room.png",
         "status": "reused",
         "sha256": "8f50ced809d15582cd1c682ab384f45534907f88236566be5fb70ac751d34049"
       },
       {
         "kind": "scene",
         "id": "security_park/foam_lawn",
-        "path": "art/scenes/security_park/foam_lawn.png",
+        "path": "art/scenes/Ch5_for_your_protection/foam_lawn/foam_lawn.png",
         "status": "integrated",
         "sha256": "f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8"
       },
       {
         "kind": "scene",
         "id": "security_park/foam_rear_restroom",
-        "path": "art/scenes/security_park/foam_rear_restroom.png",
+        "path": "art/scenes/Ch5_for_your_protection/foam_lawn/foam_rear_restroom.png",
         "status": "integrated",
         "sha256": "2fb02a4dba9bd005e48fa22111acadc302edf0dc3e4c41639ca7155596af103b"
       },
       {
         "kind": "scene",
         "id": "security_park/foam_walkway",
-        "path": "art/scenes/security_park/foam_walkway.png",
+        "path": "art/scenes/Ch5_for_your_protection/foam_lawn/foam_walkway.png",
         "status": "reused",
         "sha256": "f5ff2059acd0b099ab7241beb01eb84249990b15f15a10b0960a338dad840dc8"
       },
       {
         "kind": "scene",
         "id": "security_park/incident_reception",
-        "path": "art/scenes/security_park/incident_reception.png",
+        "path": "art/scenes/Ch5_for_your_protection/security_exhibits/incident_reception.png",
         "status": "integrated",
         "sha256": "474dd97793168bde9af56a1d9ffec95e0f8255b7ed93c980be72c6bee36af7d2"
       },
       {
         "kind": "scene",
         "id": "security_park/incinerator_bin",
-        "path": "art/scenes/security_park/incinerator_bin.png",
+        "path": "art/scenes/Ch5_for_your_protection/security_exhibits/incinerator_bin.png",
         "status": "integrated",
         "sha256": "129f3bb2c3756a564057318c6437ca7a80b84a1d4a54f55178be436699156ddc"
       },
       {
         "kind": "scene",
         "id": "security_park/internal_gate",
-        "path": "art/scenes/security_park/internal_gate.png",
+        "path": "art/scenes/Ch5_for_your_protection/park_paths/internal_gate.png",
         "status": "integrated",
         "sha256": "cff132b61d72c4d44a67796cd1ca492a5eba180cc982d660611879969f7d0db1"
       },
       {
         "kind": "scene",
         "id": "security_park/intrusion_underside",
-        "path": "art/scenes/security_park/intrusion_underside.png",
+        "path": "art/scenes/Ch5_for_your_protection/security_exhibits/intrusion_underside.png",
         "status": "integrated",
         "sha256": "84ce0351184259b05396e45cf2db98b2fb02b66b0d186a0f7f727f0007507117"
       },
       {
         "kind": "scene",
         "id": "security_park/intrusion_yard",
-        "path": "art/scenes/security_park/intrusion_yard.png",
+        "path": "art/scenes/Ch5_for_your_protection/security_exhibits/intrusion_yard.png",
         "status": "integrated",
         "sha256": "fa8dddceaed2e2218f8c85bdc6093d7f68d8ce917657a6cd0e3652a357aff79a"
       },
       {
         "kind": "scene",
         "id": "security_park/keeper_hut",
-        "path": "art/scenes/security_park/keeper_hut.png",
+        "path": "art/scenes/Ch5_for_your_protection/lake/keeper_hut.png",
         "status": "integrated",
         "sha256": "b67ac917ce80f5171f51254b9e99b191744a275541c33157df6f36f39cca50e5"
       },
       {
         "kind": "scene",
         "id": "security_park/keeper_pond",
-        "path": "art/scenes/security_park/keeper_pond.png",
+        "path": "art/scenes/Ch5_for_your_protection/lake/keeper_pond.png",
         "status": "integrated",
         "sha256": "4a112cac101ffb05dd6b6052f6c8e0abfe339588a86053ab31a021bd42efce17"
       },
       {
         "kind": "scene",
         "id": "security_park/lake_landing",
-        "path": "art/scenes/security_park/lake_landing.png",
+        "path": "art/scenes/Ch5_for_your_protection/lake/lake_landing.png",
         "status": "integrated",
         "sha256": "0edea7b5a84c26d95f271662f9edf0a9803504a579c42c6b9531c57eb6c866bf"
       },
       {
         "kind": "scene",
         "id": "security_park/lake_security_boat",
-        "path": "art/scenes/security_park/lake_security_boat.png",
+        "path": "art/scenes/Ch5_for_your_protection/lake/lake_security_boat.png",
         "status": "integrated",
         "sha256": "b25bfe778eb27ee7096d5e3fd13bfe83de46b3448cb4bbcc2f4e21b627a6325e"
       },
       {
         "kind": "scene",
         "id": "security_park/lake_shore_path",
-        "path": "art/scenes/security_park/lake_shore_path.png",
+        "path": "art/scenes/Ch5_for_your_protection/lake/lake_shore_path.png",
         "status": "reused",
         "sha256": "0edea7b5a84c26d95f271662f9edf0a9803504a579c42c6b9531c57eb6c866bf"
       },
       {
         "kind": "scene",
         "id": "security_park/landing_mat_gate",
-        "path": "art/scenes/security_park/landing_mat_gate.png",
+        "path": "art/scenes/Ch5_for_your_protection/park_paths/landing_mat_gate.png",
         "status": "reused",
         "sha256": "e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675"
       },
       {
         "kind": "scene",
         "id": "security_park/later_park_paths",
-        "path": "art/scenes/security_park/later_park_paths.png",
+        "path": "art/scenes/Ch5_for_your_protection/park_paths/later_park_paths.png",
         "status": "integrated",
         "sha256": "63759bb635a6b3b005046fb4fb403b3dc23b8321ab663dc6053b76f6e3ffe978"
       },
       {
         "kind": "scene",
         "id": "security_park/maintenance_walk",
-        "path": "art/scenes/security_park/maintenance_walk.png",
+        "path": "art/scenes/Ch5_for_your_protection/park_paths/maintenance_walk.png",
         "status": "reused",
         "sha256": "e51f1902d4a4ca52acfca0ad4970fa3e25556fcd2603c4dc6c1ee5d9a715b675"
       },
       {
         "kind": "scene",
         "id": "security_park/park_edge",
-        "path": "art/scenes/security_park/park_edge.png",
+        "path": "art/scenes/Ch5_for_your_protection/park_paths/park_edge.png",
         "status": "integrated",
         "sha256": "284b0f5d561034467bf3e29fbfa4e61d1c0ff8a61db6a0a8306dc9db23aef207"
       },
       {
         "kind": "scene",
         "id": "security_park/park_map",
-        "path": "art/scenes/security_park/park_map.png",
+        "path": "art/scenes/Ch5_for_your_protection/park_paths/park_map.png",
         "status": "integrated",
         "sha256": "53ed84a913c56580fae87cbf4e60587f14515e010decb60ebd71115b4506e341"
       },
       {
         "kind": "scene",
         "id": "security_park/pavilion_lawn",
-        "path": "art/scenes/security_park/pavilion_lawn.png",
+        "path": "art/scenes/Ch5_for_your_protection/pavilion/pavilion_lawn.png",
         "status": "integrated",
         "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0"
       },
       {
         "kind": "scene",
         "id": "security_park/pavilion_stand",
-        "path": "art/scenes/security_park/pavilion_stand.png",
+        "path": "art/scenes/Ch5_for_your_protection/pavilion/pavilion_stand.png",
         "status": "reused",
         "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0"
       },
       {
         "kind": "scene",
         "id": "security_park/planting_bed",
-        "path": "art/scenes/security_park/planting_bed.png",
+        "path": "art/scenes/Ch5_for_your_protection/fence/planting_bed.png",
         "status": "reused",
         "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3"
       },
       {
         "kind": "scene",
         "id": "security_park/property_return_station",
-        "path": "art/scenes/security_park/property_return_station.png",
+        "path": "art/scenes/Ch5_for_your_protection/security_exhibits/property_return_station.png",
         "status": "integrated",
         "sha256": "73ac0ae1a281555379b350a942bca6a3e57a14c1fd5f92afb05fdd1d271d4b0f"
       },
       {
         "kind": "scene",
         "id": "security_park/protector_assembly",
-        "path": "art/scenes/security_park/protector_assembly.png",
+        "path": "art/scenes/Ch5_for_your_protection/pavilion/protector_assembly.png",
         "status": "reused",
         "sha256": "1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2"
       },
       {
         "kind": "scene",
         "id": "security_park/quiet_garden",
-        "path": "art/scenes/security_park/quiet_garden.png",
+        "path": "art/scenes/Ch5_for_your_protection/park_paths/quiet_garden.png",
         "status": "integrated",
         "sha256": "58c1dcf74b75ae94bb4dcfedc30b450ab5430e731606c6064edb3d98159fe41e"
       },
       {
         "kind": "scene",
         "id": "security_park/restroom_service_passage",
-        "path": "art/scenes/security_park/restroom_service_passage.png",
+        "path": "art/scenes/Ch5_for_your_protection/brick_restroom/restroom_service_passage.png",
         "status": "reused",
         "sha256": "1e4d3a2d90a049291b8278b6b09f6493bfe75e6b28874f5ee3440ebe6925e772"
       },
       {
         "kind": "scene",
         "id": "security_park/rising_fence",
-        "path": "art/scenes/security_park/rising_fence.png",
+        "path": "art/scenes/Ch5_for_your_protection/fence/rising_fence.png",
         "status": "integrated",
         "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3"
       },
       {
         "kind": "scene",
         "id": "security_park/runoff_channel_path",
-        "path": "art/scenes/security_park/runoff_channel_path.png",
+        "path": "art/scenes/Ch5_for_your_protection/lake/runoff_channel_path.png",
         "status": "integrated",
         "sha256": "362ad965b17565a9e47918dc7de0f58f37380334623940e41247ca387e6eec62"
       },
       {
         "kind": "scene",
         "id": "security_park/secluded_shrubs",
-        "path": "art/scenes/security_park/secluded_shrubs.png",
+        "path": "art/scenes/Ch5_for_your_protection/park_paths/secluded_shrubs.png",
         "status": "integrated",
         "sha256": "cb66f44d1d7d920b189d553539a6f0bad2727050cb15c94be2a6b9f04c242399"
       },
       {
         "kind": "scene",
         "id": "security_park/service_depot",
-        "path": "art/scenes/security_park/service_depot.png",
+        "path": "art/scenes/Ch5_for_your_protection/dispatch_yard/service_depot.png",
         "status": "integrated",
         "sha256": "9f4ea39de2d89fb71463fc8201bea9d0f69f4eb4cf34a7995c60bfdc937e5d37"
       },
       {
         "kind": "scene",
         "id": "security_park/service_gate",
-        "path": "art/scenes/security_park/service_gate.png",
+        "path": "art/scenes/Ch5_for_your_protection/dispatch_yard/service_gate.png",
         "status": "integrated",
         "sha256": "8778b49e4b2cb08b41cf18e01f522340d7308325bd9c30870113b9f94e7075c1"
       },
       {
         "kind": "scene",
         "id": "security_park/service_road_landing",
-        "path": "art/scenes/security_park/service_road_landing.png",
+        "path": "art/scenes/Ch5_for_your_protection/dispatch_yard/service_road_landing.png",
         "status": "integrated",
         "sha256": "93108f6fc63142086568ef276c40930098977726f1eb26ba70cf307bf55ce0b1"
       },
       {
         "kind": "scene",
         "id": "security_park/stands_path",
-        "path": "art/scenes/security_park/stands_path.png",
+        "path": "art/scenes/Ch5_for_your_protection/pavilion/stands_path.png",
         "status": "reused",
         "sha256": "1f9f998ba68fcc93679f6baa9434f50af5e89c814b338166d217ade1a67437a2"
       },
       {
         "kind": "scene",
         "id": "street/outside_workplace",
-        "path": "art/scenes/exposition/continuity-v01/street-approach.png",
+        "path": "art/scenes/Ch0_the_last_good_day/exposition/street-approach.png",
         "status": "integrated",
         "sha256": "378860bc141c6d8fc14578d3f84e4c8eb18624f23923eaa122ee87f1c75acf07"
       },
       {
         "kind": "scene",
         "id": "transportation/auto_approach",
-        "path": "art/scenes/transportation/auto_approach.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/auto_approach.png",
         "status": "integrated",
         "sha256": "89f1047d022d23c563ba888acd847f62f8bde7dafb99aed7576337ef1bb709e7"
       },
       {
         "kind": "scene",
         "id": "transportation/automobile",
-        "path": "art/scenes/transportation/automobile.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/automobile.png",
         "status": "integrated",
         "sha256": "167e158abd4b645dbe61829e5f5651294d493d6d9377843dc66cfbc07e47341d"
       },
       {
         "kind": "scene",
         "id": "transportation/baggage_carousel",
-        "path": "art/scenes/transportation/baggage_carousel.png",
+        "path": "art/scenes/Ch7_going_nowhere/baggage/baggage_carousel.png",
         "status": "integrated",
         "sha256": "0525ff0b60363e4757552b99f20fd19504408e506ac9b47d3cbdc54cbaf14fe3"
       },
       {
         "kind": "scene",
         "id": "transportation/baggage_exhibit",
-        "path": "art/scenes/transportation/baggage_exhibit.png",
+        "path": "art/scenes/Ch7_going_nowhere/baggage/baggage_exhibit.png",
         "status": "integrated",
         "sha256": "7c914a6764125ab5d55d950484eeeb5c0b4009524761ce206cc6eef5e0a99e8a"
       },
       {
         "kind": "scene",
         "id": "transportation/baggage_intake",
-        "path": "art/scenes/transportation/baggage_intake.png",
+        "path": "art/scenes/Ch7_going_nowhere/baggage/baggage_intake.png",
         "status": "integrated",
         "sha256": "9bb54ab62aa2c3da9fe1a6869b6231f6c11fa6b8e5a12fa6f7ea53e0904ca00d"
       },
       {
         "kind": "scene",
         "id": "transportation/baggage_loading",
-        "path": "art/scenes/transportation/baggage_loading.png",
+        "path": "art/scenes/Ch7_going_nowhere/baggage/baggage_loading.png",
         "status": "integrated",
         "sha256": "950e4fc64341ac915d482a0dca9a0db12de9c5f3dc2f3df62750eea7f2e35602"
       },
       {
         "kind": "scene",
         "id": "transportation/baggage_sorting",
-        "path": "art/scenes/transportation/baggage_sorting.png",
+        "path": "art/scenes/Ch7_going_nowhere/baggage/baggage_sorting.png",
         "status": "integrated",
         "sha256": "51145c5afb01f66d7edf42dfd2346e89255e90def7de5bbd1cea6aeb259789cb"
       },
       {
         "kind": "scene",
         "id": "transportation/baggage_vehicle",
-        "path": "art/scenes/transportation/baggage_vehicle.png",
+        "path": "art/scenes/Ch7_going_nowhere/baggage/baggage_vehicle.png",
         "status": "integrated",
         "sha256": "788b5b504e07a1938998ec56da21550662235033be3fe685595ec9748179c35f"
       },
       {
         "kind": "scene",
         "id": "transportation/baggage_wrapping",
-        "path": "art/scenes/transportation/baggage_wrapping.png",
+        "path": "art/scenes/Ch7_going_nowhere/baggage/baggage_wrapping.png",
         "status": "integrated",
         "sha256": "524d51c82094a8070b6a778da0c96d1e19ba14451c4d384587b55cea92a193f2"
       },
       {
         "kind": "scene",
         "id": "transportation/business_sidewalk",
-        "path": "art/scenes/transportation/business_sidewalk.png",
+        "path": "art/scenes/Ch7_going_nowhere/sidewalks/business_sidewalk.png",
         "status": "integrated",
         "sha256": "148c14f829660de6a0eecd6c17212ed6146c5883ca63f7779bacb68088c43a56"
       },
       {
         "kind": "scene",
         "id": "transportation/car_interior",
-        "path": "art/scenes/transportation/car_interior.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/car_interior.png",
         "status": "integrated",
         "sha256": "9039d089fc246ee708d5828a439f0e22c5dbe49f7db18b0ca9802e6f8f6236a9"
       },
       {
         "kind": "scene",
         "id": "transportation/car_suspension",
-        "path": "art/scenes/transportation/car_suspension.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/car_suspension.png",
         "status": "integrated",
         "sha256": "8e319bbedd3d6990989db7b7300819964dd73a089fdddf37e94e9f48859424ab"
       },
       {
         "kind": "scene",
         "id": "transportation/car_toilet",
-        "path": "art/scenes/transportation/car_toilet.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/car_toilet.png",
         "status": "integrated",
         "sha256": "15f27674d9e8e5a6a3b150f8b93550b3e8b5861808cb62495fff4fbf16f68440"
       },
       {
         "kind": "scene",
         "id": "transportation/car_toilet_hazard",
-        "path": "art/scenes/transportation/car_toilet_hazard.png",
+        "path": "art/scenes/Ch7_going_nowhere/car/car_toilet_hazard.png",
         "status": "integrated",
         "sha256": "d29aa6adb316c0b5c55d1ce4c9fd56d3c7b74bd65adcda714922498b8b94f581"
       },
       {
         "kind": "scene",
         "id": "transportation/central_parcel_office",
-        "path": "art/scenes/transportation/central_parcel_office.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/central_parcel_office.png",
         "status": "integrated",
         "sha256": "0d4532da1bbc0118d01c585f9f3af989871d2785dc18601809b15d82702688a4"
       },
       {
         "kind": "scene",
         "id": "transportation/central_parcel_street",
-        "path": "art/scenes/transportation/central_parcel_street.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/central_parcel_street.png",
         "status": "integrated",
         "sha256": "081eed7f42c6f04813052d36c7b63c6a147710c92fef3d35c946367e55ad36f9"
       },
       {
         "kind": "scene",
         "id": "transportation/city_center_road",
-        "path": "art/scenes/transportation/city_center_road.png",
+        "path": "art/scenes/Ch7_going_nowhere/street/city_center_road.png",
         "status": "integrated",
         "sha256": "9a8d06408154f014134c7b4dbc592286707e9dd75c688f13e1dea140e0214fe6"
       },
       {
         "kind": "scene",
         "id": "transportation/concourse",
-        "path": "art/scenes/transportation/concourse.png",
+        "path": "art/scenes/Ch7_going_nowhere/concourse/concourse.png",
         "status": "integrated",
         "sha256": "9aa56823095d5df4cb3bc79d30e9b9f69cbc62794e9ab4d0cc73e501dc15d50b"
       },
       {
         "kind": "scene",
         "id": "transportation/departures_board",
-        "path": "art/scenes/transportation/departures_board.png",
+        "path": "art/scenes/Ch7_going_nowhere/concourse/departures_board.png",
         "status": "integrated",
         "sha256": "f3acf8fcd7d2aa4854c0d260ec62e678ab7f834c092260d4568bc36806ff7b15"
       },
       {
         "kind": "scene",
         "id": "transportation/departures_panel",
-        "path": "art/scenes/transportation/departures_panel.png",
+        "path": "art/scenes/Ch7_going_nowhere/concourse/departures_panel.png",
         "status": "integrated",
         "sha256": "83e6d509f40b2b4f0ff5b067044f5f4db48947492c4a2221e02835829a1d9dd6"
       },
       {
         "kind": "scene",
         "id": "transportation/exchange_restroom",
-        "path": "art/scenes/transportation/exchange_restroom.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/exchange_restroom.png",
         "status": "integrated",
         "sha256": "3a6cd6087d33faabb2349afd0136ab8f3617c3a2b906a19f33376f8d784ff9c8"
       },
       {
         "kind": "scene",
         "id": "transportation/executive_entrance",
-        "path": "art/scenes/transportation/executive_entrance.png",
+        "path": "art/scenes/Ch7_going_nowhere/sidewalks/executive_entrance.png",
         "status": "integrated",
         "sha256": "801eadb4df9ed072ceb17c1684b4d7f49c9433d81b5ba80608ebed5cfb2e75d4"
       },
       {
         "kind": "scene",
         "id": "transportation/executive_sidewalk",
-        "path": "art/scenes/transportation/executive_sidewalk.png",
+        "path": "art/scenes/Ch7_going_nowhere/sidewalks/executive_sidewalk.png",
         "status": "integrated",
         "sha256": "72d3eadd1c4846e6f4915a37f0678d33339746043df7286a1b7a766feb55267c"
       },
       {
         "kind": "scene",
         "id": "transportation/exterior",
-        "path": "art/scenes/transportation/exterior.png",
+        "path": "art/scenes/Ch7_going_nowhere/concourse/exterior.png",
         "status": "integrated",
         "sha256": "c793dc306f1507e3c474b5796fc088491a58b8f1b7e57de76e886e0ad77439b1"
       },
       {
         "kind": "scene",
         "id": "transportation/information_desk",
-        "path": "art/scenes/transportation/concourse.png",
+        "path": "art/scenes/Ch7_going_nowhere/concourse/concourse.png",
         "status": "reused",
         "sha256": "9aa56823095d5df4cb3bc79d30e9b9f69cbc62794e9ab4d0cc73e501dc15d50b"
       },
       {
         "kind": "scene",
         "id": "transportation/leisurely_sidewalk",
-        "path": "art/scenes/transportation/leisurely_sidewalk.png",
+        "path": "art/scenes/Ch7_going_nowhere/sidewalks/leisurely_sidewalk.png",
         "status": "integrated",
         "sha256": "743ff3da76d589e0cf8d76d8d93d5d6d2bf1490efbc9509e7b91e0c5b002fea5"
       },
       {
         "kind": "scene",
         "id": "transportation/lost_property",
-        "path": "art/scenes/transportation/lost_property.png",
+        "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property.png",
         "status": "integrated",
         "sha256": "b9a66a12703ffec48a1738d5debec87f0d12a317be3c88179e270dac059c865e"
       },
       {
         "kind": "scene",
         "id": "transportation/manual_walkway",
-        "path": "art/scenes/transportation/manual_walkway.png",
+        "path": "art/scenes/Ch7_going_nowhere/sidewalks/manual_walkway.png",
         "status": "integrated",
         "sha256": "9d1c581efcb257e9991b104941cb8984cfda4bd0d2d50514c5382638aaa4b0ba"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_booth",
-        "path": "art/scenes/transportation/monorail_booth.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_booth.png",
         "status": "integrated",
         "sha256": "01ecaf86107de26d42c2ca337158bebd7aa40833415541156bc9ea1f382cdce3"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_chamber",
-        "path": "art/scenes/transportation/monorail_chamber.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_chamber.png",
         "status": "integrated",
         "sha256": "4e3e2a430666ebc310c1029f551da6b03f56f82fb97d65e720f47c5396b4193a"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_door",
-        "path": "art/scenes/transportation/monorail_door.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_door.png",
         "status": "integrated",
         "sha256": "4e702075915d4dfa1a48f7b3aedfba2c366b3a346ff28cb662a8d143e3c3aff8"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_exterior",
-        "path": "art/scenes/transportation/monorail_exterior.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_exterior.png",
         "status": "integrated",
         "sha256": "5a3e5a760b96f646160d1c7ee22711ec9c7cde03bebebf0b6a89762d47664df6"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_interior",
-        "path": "art/scenes/transportation/monorail_interior.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior.png",
         "status": "integrated",
         "sha256": "5dcb8c6ace6d7dbfc4c710e6b45c5bf1e30ac70389a759fb3203d8ab14dfc112"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_map",
-        "path": "art/scenes/transportation/monorail_map.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_map.png",
         "status": "integrated",
         "sha256": "aa7891fd748b482f8872622e95c9982b94465da68c5ff1081d718ffd8413e78c"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_motion_assembly",
-        "path": "art/scenes/transportation/monorail_motion_assembly.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_motion_assembly.png",
         "status": "integrated",
         "sha256": "1ee5597d1b3e11cc9dfb5809bbab980cc0d75c85a58c11e193f25299577cdb2d"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_pressure_hazard",
-        "path": "art/scenes/transportation/monorail_pressure_hazard.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_pressure_hazard.png",
         "status": "integrated",
         "sha256": "a095d1e0439882b18d9cc0507d4e97df4a0a095e7c77b1eb711a58ae3e713336"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_receiving",
-        "path": "art/scenes/transportation/monorail_receiving.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_receiving.png",
         "status": "integrated",
         "sha256": "5df8f73c850a82c44ceb718c7b701701e3769f8be7c7b2e60eb417fec8115f74"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_underplatform",
-        "path": "art/scenes/transportation/monorail_underplatform.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_underplatform.png",
         "status": "integrated",
         "sha256": "87bef03dec3a9c50301993f72161105f17abf05bd25a33d717eafd6a240ac6bb"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_video",
-        "path": "art/scenes/transportation/monorail_video.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_video.png",
         "status": "integrated",
         "sha256": "0673b70c8fae76b0523aa11d06538996f8841905180529eef1e7f6116a8c579f"
       },
       {
         "kind": "scene",
         "id": "transportation/monorail_window_controls",
-        "path": "art/scenes/transportation/monorail_window_controls.png",
+        "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_window_controls.png",
         "status": "integrated",
         "sha256": "4aa7e0b04768556d12bcba0f3429f5edaf5af6bafbb30afa2639183e6c386f1e"
       },
       {
         "kind": "scene",
         "id": "transportation/municipal_bus",
-        "path": "art/scenes/transportation/municipal_bus.png",
+        "path": "art/scenes/Ch7_going_nowhere/bus/municipal_bus.png",
         "status": "integrated",
         "sha256": "b1bc66c0360e9c483e419a8a76b72e95fc6e30198c2cb3827dd3eae2ee8d2877"
       },
       {
         "kind": "scene",
         "id": "transportation/original_bus_stop",
-        "path": "art/scenes/transportation/original_bus_stop.png",
+        "path": "art/scenes/Ch7_going_nowhere/bus/original_bus_stop.png",
         "status": "integrated",
         "sha256": "6e8b028d7a5835eff6bff7ea17eb18efacbe00d79a1123d2f1603a40a58e98fe"
       },
       {
         "kind": "scene",
         "id": "transportation/pedestrian_footpath",
-        "path": "art/scenes/transportation/pedestrian_footpath.png",
+        "path": "art/scenes/Ch7_going_nowhere/street/pedestrian_footpath.png",
         "status": "integrated",
         "sha256": "f1d882750584f63619660b483fd660fe3762e78bb27e75c0a8a4eb1cf724d477"
       },
       {
         "kind": "scene",
         "id": "transportation/pneumatic_capsule",
-        "path": "art/scenes/transportation/pneumatic_capsule.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_capsule.png",
         "status": "integrated",
         "sha256": "5339018ee4db6b22f827b1a7e2728ad7ee8f3fa2cf224b50403ebef80766b020"
       },
       {
         "kind": "scene",
         "id": "transportation/pneumatic_dispatch",
-        "path": "art/scenes/transportation/pneumatic_dispatch.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_dispatch.png",
         "status": "integrated",
         "sha256": "fc6f83ec3d21b1855a3da7066ed86577273910ff1b5102f4978611d149b0e87b"
       },
       {
         "kind": "scene",
         "id": "transportation/pneumatic_exterior",
-        "path": "art/scenes/transportation/pneumatic_exterior.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_exterior.png",
         "status": "integrated",
         "sha256": "1412423f40f472393ae760cbea47baa1c58491bfbe507b249340570e3f6bc76a"
       },
       {
         "kind": "scene",
         "id": "transportation/pneumatic_interior",
-        "path": "art/scenes/transportation/pneumatic_interior.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior.png",
         "status": "integrated",
         "sha256": "842835f406b06c89331cb0c27b2133fc72a785d2024a90705ae983b429a8d4fc"
       },
       {
         "kind": "scene",
         "id": "transportation/pneumatic_map",
-        "path": "art/scenes/transportation/pneumatic_map.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_map.png",
         "status": "integrated",
         "sha256": "c7ee49e8f90905a3807d52a1e69b082ed934f77c838971ab5ad4f97f520a8691"
       },
       {
         "kind": "scene",
         "id": "transportation/pneumatic_receiving",
-        "path": "art/scenes/transportation/states/transportation_exchange_pneumatic_receiving.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/transportation_exchange_pneumatic_receiving.png",
         "status": "reused",
         "sha256": "58cef4f27fc6d9e2f9705aa1391b8863a03881fa0ded7cd364c4b83bd9242bb0"
       },
       {
         "kind": "scene",
         "id": "transportation/pneumatic_receiving_demo",
-        "path": "art/scenes/transportation/pneumatic_receiving_demo.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_receiving_demo.png",
         "status": "integrated",
         "sha256": "3bb7b099f08f6d817f1d69bae59072d2c9e70c9e050a9327fa0ea576ff953b8a"
       },
       {
         "kind": "scene",
         "id": "transportation/promenade",
-        "path": "art/scenes/transportation/promenade.png",
+        "path": "art/scenes/Ch7_going_nowhere/sidewalks/promenade.png",
         "status": "integrated",
         "sha256": "72f5503550ad0cb724daf43d404e749be5d3e356f1de40cb395b3d9c64b05718"
       },
       {
         "kind": "scene",
         "id": "transportation/public_convenience_display",
-        "path": "art/scenes/transportation/public_convenience_display.png",
+        "path": "art/scenes/Ch7_going_nowhere/street/public_convenience_display.png",
         "status": "integrated",
         "sha256": "a700df514bf466c0b51b59c7f443049a56e9c22cf00de19856f9f5ca4286163b"
       },
       {
         "kind": "scene",
         "id": "transportation/residential_collection_point",
-        "path": "art/scenes/transportation/residential_collection_point.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/residential_collection_point.png",
         "status": "integrated",
         "sha256": "6906f4cf507473c71758ebab0aa8cf3bc47741b6822cfb32a36df18239c03f33"
       },
       {
         "kind": "scene",
         "id": "transportation/residential_street",
-        "path": "art/scenes/transportation/residential_street.png",
+        "path": "art/scenes/Ch7_going_nowhere/street/residential_street.png",
         "status": "integrated",
         "sha256": "f4bb8e33c40c9b8c9cd18ec2c5ac8c50fcebb3d43ae9dbb97467f883672294b4"
       },
       {
         "kind": "scene",
         "id": "transportation/sidewalk_controls",
-        "path": "art/scenes/transportation/sidewalk_controls.png",
+        "path": "art/scenes/Ch7_going_nowhere/sidewalks/sidewalk_controls.png",
         "status": "integrated",
         "sha256": "9a2dd89762ee00f719e7d720d8959af028b1e262bbf0dd2073bb250d559034f7"
       },
       {
         "kind": "scene",
         "id": "transportation/sidewalks",
-        "path": "art/scenes/transportation/promenade.png",
+        "path": "art/scenes/Ch7_going_nowhere/sidewalks/promenade.png",
         "status": "reused",
         "sha256": "72f5503550ad0cb724daf43d404e749be5d3e356f1de40cb395b3d9c64b05718"
       },
       {
         "kind": "scene",
         "id": "transportation/street_furniture",
-        "path": "art/scenes/transportation/street_furniture.png",
+        "path": "art/scenes/Ch7_going_nowhere/street/street_furniture.png",
         "status": "integrated",
         "sha256": "291ee218402bfdd80544866633897955013307724682a785b9658149cb7c6d8c"
       },
       {
         "kind": "scene",
         "id": "transportation/taxi_driver",
-        "path": "art/scenes/transportation/taxi_driver.png",
+        "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_driver.png",
         "status": "integrated",
         "sha256": "64338f428aa821130e5089e131862ee1a1bad5ce76026b01daedcafd6025a8b5"
       },
       {
         "kind": "scene",
         "id": "transportation/taxi_interior",
-        "path": "art/scenes/transportation/taxi_interior.png",
+        "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_interior.png",
         "status": "integrated",
         "sha256": "e6e9ed1ffa5b22ae2030e9e23d7471d06e2ffe75fb96a831153917b155a24c88"
       },
       {
         "kind": "scene",
         "id": "transportation/taxi_stand",
-        "path": "art/scenes/transportation/taxi_stand.png",
+        "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_stand.png",
         "status": "integrated",
         "sha256": "8329a136fa7d74294d010dca9e16501f51c148a91bc71f592a3e9227eaadc261"
       },
       {
         "kind": "scene",
         "id": "transportation/temporary_bus_stop",
-        "path": "art/scenes/transportation/temporary_bus_stop.png",
+        "path": "art/scenes/Ch7_going_nowhere/bus/temporary_bus_stop.png",
         "status": "integrated",
         "sha256": "967a3e517476ca4767a2b88ca6feb2224d0d286a8c72780dbd6a7bc6cb6ff6b6"
       },
       {
         "kind": "scene",
         "id": "transportation/traffic_control",
-        "path": "art/scenes/transportation/traffic_control.png",
+        "path": "art/scenes/Ch7_going_nowhere/street/traffic_control.png",
         "status": "integrated",
         "sha256": "829d86377a61a75a62a7f3cb12eb6132fa97f26788773ad84e90996d57cb6f0b"
       },
       {
         "kind": "scene",
         "id": "transportation/transportation_exchange",
-        "path": "art/scenes/transportation/transportation_exchange.png",
+        "path": "art/scenes/Ch7_going_nowhere/pneumatic/transportation_exchange.png",
         "status": "integrated",
         "sha256": "a04daf18fcd91026fc43e836ae629e54c800b41a76efd0ffd5f2867fe89d7fa3"
       },
       {
         "kind": "scene",
         "id": "workplace/applause_station",
-        "path": "art/scenes/workplace/applause_station.png",
+        "path": "art/scenes/Ch0_the_last_good_day/workplace/applause_station.png",
         "status": "integrated",
         "sha256": "0197f73ead2257e366f0400541197871d90d16f3e76c88ce95cfcc60e7bca985"
       },
       {
         "kind": "scene",
         "id": "workplace/corridor",
-        "path": "art/scenes/workplace/corridor.png",
+        "path": "art/scenes/Ch0_the_last_good_day/workplace/corridor.png",
         "status": "integrated",
         "sha256": "1d7f1597cd497b901a7558009eb0a11d358b6ebd3d815d53345eb01b78d50739"
       },
       {
         "kind": "scene",
         "id": "workplace/exit",
-        "path": "art/scenes/workplace/personal_effects_exit.png",
+        "path": "art/scenes/Ch0_the_last_good_day/workplace/personal_effects_exit.png",
         "status": "integrated",
         "sha256": "ecf8f4af9d76304c2404be1de7e9e5713662675f9b13baab0bc15afd2e3dbc04"
       }
@@ -5060,7 +5060,7 @@
   var STORY = {
     "schema": "cyoa-story-v2",
     "id": "the-acceptable-error",
-    "version": 83350917,
+    "version": 110198183,
     "profile": "production",
     "save": true,
     "start": "prologue-00",
@@ -5999,8 +5999,8 @@
     "items": {
       "termination_notice": {
         "name": "TERMINATION NOTICE",
-        "slotArt": "art/items/termination_notice_slot.png",
-        "inspectArt": "art/items/termination_notice_inspect.png",
+        "slotArt": "art/items/Ch0_the_last_good_day/termination_notice_slot.png",
+        "inspectArt": "art/items/Ch0_the_last_good_day/termination_notice_inspect.png",
         "description": [
           {
             "if": {
@@ -6037,8 +6037,8 @@
       },
       "timing_clicker": {
         "name": "APPLAUSE TIMING CLICKER",
-        "slotArt": "art/items/applause_timing_clicker_slot.png",
-        "inspectArt": "art/items/applause_timing_clicker_inspect.png",
+        "slotArt": "art/items/Ch1_house_of_tomorrow/applause_timing_clicker_slot.png",
+        "inspectArt": "art/items/Ch1_house_of_tomorrow/applause_timing_clicker_inspect.png",
         "description": "A PALM-SIZED TIMING CLICKER WITH A BAKELITE BUTTON AND A SIX-SECOND DIAL. YOU USED IT TO SET THE LENGTH OF THE COMPANY'S APPLAUSE. IT STILL WORKS.",
         "read": {
           "effects": {
@@ -6053,8 +6053,8 @@
       },
       "desk_plant": {
         "name": "SMALL DESK PLANT",
-        "slotArt": "art/items/small_desk_plant_slot.png",
-        "inspectArt": "art/items/small_desk_plant_inspect.png",
+        "slotArt": "art/items/Ch1_house_of_tomorrow/small_desk_plant_slot.png",
+        "inspectArt": "art/items/Ch1_house_of_tomorrow/small_desk_plant_inspect.png",
         "description": "A SMALL GREEN DESK PLANT IN A WHITE PLASTIC POT. A PENCIL LINE MARKS THE RECOMMENDED WATER LEVEL. NOBODY APPEARS TO HAVE OBSERVED IT.",
         "read": {
           "effects": {
@@ -6069,8 +6069,8 @@
       },
       "effects_box_full": {
         "name": "PERSONAL EFFECTS BOX",
-        "slotArt": "art/items/effects_box_full_slot.png",
-        "inspectArt": "art/items/effects_box_full_inspect.png",
+        "slotArt": "art/items/Ch0_the_last_good_day/effects_box_full_slot.png",
+        "inspectArt": "art/items/Ch0_the_last_good_day/effects_box_full_inspect.png",
         "description": "A SMALL, SEALED CARDBOARD BOX WITH YOUR NAME WRITTEN ON THE SIDE. IT RATTLES SLIGHTLY WHEN MOVED.",
         "inspect": {
           "effects": [
@@ -6099,14 +6099,14 @@
       },
       "effects_box_empty": {
         "name": "EMPTY PERSONAL EFFECTS BOX",
-        "slotArt": "art/items/effects_box_empty_slot.png",
-        "inspectArt": "art/items/effects_box_empty_inspect.png",
+        "slotArt": "art/items/Ch0_the_last_good_day/effects_box_empty_slot.png",
+        "inspectArt": "art/items/Ch0_the_last_good_day/effects_box_empty_inspect.png",
         "description": "THE SAME CARDBOARD BOX, NOW EMPTY. A STRIP OF TAPE HANGS FROM ONE FLAP. IT IS STILL TECHNICALLY PERSONAL PROPERTY."
       },
       "red_stapler": {
         "name": "RED SWANGLINE STAPLER",
-        "slotArt": "art/items/red_swangline_stapler_slot.png",
-        "inspectArt": "art/items/red_swangline_stapler_inspect.png",
+        "slotArt": "art/items/Ch1_house_of_tomorrow/red_swangline_stapler_slot.png",
+        "inspectArt": "art/items/Ch1_house_of_tomorrow/red_swangline_stapler_inspect.png",
         "description": "A HEAVY RED METAL DESK STAPLER. SWANGLINE IS PRINTED IN SILVER LETTERS ON THE SIDE. NO ONE EVER AGREED WHETHER IT BELONGED TO YOU OR THE OFFICE.",
         "read": {
           "effects": {
@@ -6121,8 +6121,8 @@
       },
       "rubber_band_ball": {
         "name": "RUBBER-BAND BALL",
-        "slotArt": "art/items/rubber_band_ball_slot.png",
-        "inspectArt": "art/items/rubber_band_ball_inspect.png",
+        "slotArt": "art/items/Ch1_house_of_tomorrow/rubber_band_ball_slot.png",
+        "inspectArt": "art/items/Ch1_house_of_tomorrow/rubber_band_ball_inspect.png",
         "description": "A DENSE BALL OF OFFICE RUBBER BANDS, WOUND OVER MANY YEARS. YOU CAN'T TELL WHAT ALL THOSE BANDS ARE WOUND AROUND.",
         "read": {
           "effects": {
@@ -6137,8 +6137,8 @@
       },
       "property_claim_ticket": {
         "name": "EXPOSITION PROPERTY CLAIM TICKET",
-        "slotArt": "art/items/property_claim_ticket_slot.png",
-        "inspectArt": "art/items/property_claim_ticket_inspect.png",
+        "slotArt": "art/items/Ch0_the_last_good_day/property_claim_ticket_slot.png",
+        "inspectArt": "art/items/Ch0_the_last_good_day/property_claim_ticket_inspect.png",
         "description": [
           {
             "if": {
@@ -6166,8 +6166,8 @@
       },
       "expo_examiner_badge": {
         "name": "TEMPORARY EXAMINER BADGE",
-        "slotArt": "art/items/expo_examiner_badge_slot.png",
-        "inspectArt": "art/items/expo_examiner_badge_inspect.png",
+        "slotArt": "art/items/Ch0_the_last_good_day/expo_examiner_badge_slot.png",
+        "inspectArt": "art/items/Ch0_the_last_good_day/expo_examiner_badge_inspect.png",
         "description": "A PALE BLUE EXPOSITION BADGE EMBOSSED WITH YOUR NAME. BELOW IT: TEMPORARY EXAMINER, OFFICE OF UNVERIFIED CONDITIONS. NO EXPIRATION DATE IS PRINTED.",
         "read": {
           "effects": {
@@ -6182,8 +6182,8 @@
       },
       "wc_key": {
         "name": "FACILITIES KEY",
-        "slotArt": "art/items/bathroom_pass_slot.png",
-        "inspectArt": "art/items/bathroom_pass_inspect.png",
+        "slotArt": "art/items/Ch0_the_last_good_day/bathroom_pass_slot.png",
+        "inspectArt": "art/items/Ch0_the_last_good_day/bathroom_pass_inspect.png",
         "description": [
           {
             "if": {
@@ -6211,8 +6211,8 @@
       },
       "family_portrait_photo": {
         "name": "COMPLIMENTARY FAMILY PORTRAIT",
-        "slotArt": "art/items/family_portrait_photo_slot.png",
-        "inspectArt": "art/items/family_portrait_photo_inspect.png",
+        "slotArt": "art/items/Ch1_house_of_tomorrow/family_portrait_photo_slot.png",
+        "inspectArt": "art/items/Ch1_house_of_tomorrow/family_portrait_photo_inspect.png",
         "description": "A STIFF SHOWROOM PHOTOGRAPH OF THREE EMPTY CHAIRS. THE CROOKED CAMERA CATCHES PART OF A FOURTH CHAIR AT THE RIGHT EDGE, WITH PART OF YOUR SHIRT, LAP, LEGS AND FORWARD-FACING SHOES. YOUR HEAD IS OUT OF FRAME. THE BACK IS STAMPED OFFICIAL HOUSEHOLD RECORD - COMPLIMENTARY COPY.",
         "read": {
           "effects": {
@@ -6227,8 +6227,8 @@
       },
       "acting_director_badge": {
         "name": "ACTING DIRECTOR OF VEGETATION CREDENTIAL",
-        "slotArt": "art/items/acting_director_badge_slot.png",
-        "inspectArt": "art/items/acting_director_badge_inspect.png",
+        "slotArt": "art/items/Ch2_biology_park/acting_director_badge_slot.png",
+        "inspectArt": "art/items/Ch2_biology_park/acting_director_badge_inspect.png",
         "description": "An emergency appointment card naming you ACTING DIRECTOR OF VEGETATION. Its issuing office is a gardening machine. That makes it no less valid.",
         "read": {
           "effects": {
@@ -6243,8 +6243,8 @@
       },
       "certified_seed_canister": {
         "name": "CERTIFIED BOTANICAL SEED CANISTER",
-        "slotArt": "art/items/certified_seed_canister_slot.png",
-        "inspectArt": "art/items/certified_seed_canister_inspect.png",
+        "slotArt": "art/items/Ch2_biology_park/certified_seed_canister_slot.png",
+        "inspectArt": "art/items/Ch2_biology_park/certified_seed_canister_inspect.png",
         "description": "A dull metal case with a sealed packet of viable seeds from Botanical Specimen 001. KEEP SEALED. DESTINATION: OUTSIDE APPROVED GROWING AREA.",
         "read": {
           "effects": {
@@ -6259,8 +6259,8 @@
       },
       "botanical_antidote_public": {
         "name": "PUBLIC BOTANICAL ANTIDOTE",
-        "slotArt": "art/items/botanical_antidote_public_slot.png",
-        "inspectArt": "art/items/botanical_antidote_public_inspect.png",
+        "slotArt": "art/items/Ch2_biology_park/botanical_antidote_public_slot.png",
+        "inspectArt": "art/items/Ch2_biology_park/botanical_antidote_public_inspect.png",
         "description": [
           {
             "if": {
@@ -6288,8 +6288,8 @@
       },
       "botanical_antidote_maintenance": {
         "name": "MAINTENANCE BOTANICAL ANTIDOTE",
-        "slotArt": "art/items/botanical_antidote_maintenance_slot.png",
-        "inspectArt": "art/items/botanical_antidote_maintenance_inspect.png",
+        "slotArt": "art/items/Ch2_biology_park/botanical_antidote_maintenance_slot.png",
+        "inspectArt": "art/items/Ch2_biology_park/botanical_antidote_maintenance_inspect.png",
         "description": [
           {
             "if": {
@@ -6317,8 +6317,8 @@
       },
       "botanical_antidote_customs": {
         "name": "CUSTOMS BOTANICAL ANTIDOTE",
-        "slotArt": "art/items/botanical_antidote_customs_slot.png",
-        "inspectArt": "art/items/botanical_antidote_customs_inspect.png",
+        "slotArt": "art/items/Ch2_biology_park/botanical_antidote_customs_slot.png",
+        "inspectArt": "art/items/Ch2_biology_park/botanical_antidote_customs_inspect.png",
         "description": [
           {
             "if": {
@@ -6374,8 +6374,8 @@
       },
       "pavilion_temporary_staff_pass": {
         "name": "TEMPORARY STAFF PASS",
-        "slotArt": "art/items/pavilion/pavilion_temporary_staff_pass_slot.png",
-        "inspectArt": "art/items/pavilion/pavilion_temporary_staff_pass_inspect.png",
+        "slotArt": "art/items/Ch3_the_peoples_pavilion/pavilion_temporary_staff_pass_slot.png",
+        "inspectArt": "art/items/Ch3_the_peoples_pavilion/pavilion_temporary_staff_pass_inspect.png",
         "description": "A PRINTED CARD FROM THE PEOPLE'S PAVILION: TEMPORARY STAFF. DEPARTMENT: HUMAN PRESENTATION. VALID UNTIL CORRECTED.",
         "read": {
           "effects": {
@@ -6426,8 +6426,8 @@
       },
       "lot_53_dispute_ticket": {
         "name": "LOT 53 DISPUTE TICKET",
-        "slotArt": "art/items/grand_bellevue/lot_53_dispute_ticket_slot.png",
-        "inspectArt": "art/items/grand_bellevue/lot_53_dispute_ticket_inspect.png",
+        "slotArt": "art/items/Ch4_something_old_something_sold/lot_53_dispute_ticket_slot.png",
+        "inspectArt": "art/items/Ch4_something_old_something_sold/lot_53_dispute_ticket_inspect.png",
         "description": "A RED CARBON-COPY TICKET FOR LOT 53. REASON: LACK OF PRIVACY — CUSTOMER PRESENT. THE CLERK HAS STAMPED IT HOLD FOR INSPECTION. IT ENTITLES YOU TO INSPECT THE DISPUTED MERCHANDISE BEFORE IT LEAVES THE HOTEL, BUT IT DOES NOT CANCEL THE SALE.",
         "read": {
           "effects": {
@@ -6442,8 +6442,8 @@
       },
       "wedding_ring_lot31": {
         "name": "WEDDING RING",
-        "slotArt": "art/items/grand_bellevue/wedding_ring_lot31_slot.png",
-        "inspectArt": "art/items/grand_bellevue/wedding_ring_lot31_inspect.png",
+        "slotArt": "art/items/Ch4_something_old_something_sold/wedding_ring_lot31_slot.png",
+        "inspectArt": "art/items/Ch4_something_old_something_sold/wedding_ring_lot31_inspect.png",
         "description": [
           {
             "if": {
@@ -6474,32 +6474,32 @@
       },
       "park_maintenance_cloth": {
         "name": "YELLOW MAINTENANCE CLOTH",
-        "slotArt": "art/items/security_park/park_maintenance_cloth_slot.png",
-        "inspectArt": "art/items/security_park/park_maintenance_cloth_inspect.png",
+        "slotArt": "art/items/Ch5_for_your_protection/park_maintenance_cloth_slot.png",
+        "inspectArt": "art/items/Ch5_for_your_protection/park_maintenance_cloth_inspect.png",
         "description": "A YELLOW MAINTENANCE CLOTH FROM THE PARK KEEPER'S HUT. AN ORDINARY, ABSORBENT CLOTH."
       },
       "park_teaspoon": {
         "name": "TEASPOON",
-        "slotArt": "art/items/security_park/park_teaspoon_slot.png",
-        "inspectArt": "art/items/security_park/park_teaspoon_inspect.png",
+        "slotArt": "art/items/Ch5_for_your_protection/park_teaspoon_slot.png",
+        "inspectArt": "art/items/Ch5_for_your_protection/park_teaspoon_inspect.png",
         "description": "AN ORDINARY SMALL METAL TEASPOON FROM THE SECURITY BIN'S RECOVERED CONTRABAND TRAY."
       },
       "park_boathook": {
         "name": "BOATHOOK",
-        "slotArt": "art/items/security_park/park_boathook_slot.png",
-        "inspectArt": "art/items/security_park/park_boathook_inspect.png",
+        "slotArt": "art/items/Ch5_for_your_protection/park_boathook_slot.png",
+        "inspectArt": "art/items/Ch5_for_your_protection/park_boathook_inspect.png",
         "description": "A LONG WOODEN BOATHOOK FROM THE BOATHOUSE MANUAL CABINET. USEFUL FOR REACHING THINGS SLIGHTLY TOO FAR AWAY."
       },
       "broken_property_bits": {
         "name": "PILE OF BROKEN BITS",
-        "slotArt": "art/items/security_park/broken_property_bits_slot.png",
-        "inspectArt": "art/items/security_park/broken_property_bits_inspect.png",
+        "slotArt": "art/items/Ch5_for_your_protection/broken_property_bits_slot.png",
+        "inspectArt": "art/items/Ch5_for_your_protection/broken_property_bits_inspect.png",
         "description": "A HANDFUL OF BENT METAL, CRACKED PLASTIC AND UNRECOGNISABLE FRAGMENTS. NOTHING IS IN WORKING ORDER."
       },
       "ch5_foam_release_cartridge": {
         "name": "FOAM-RELEASE CARTRIDGE",
-        "slotArt": "art/items/security_park/ch5_foam_release_cartridge_slot.png",
-        "inspectArt": "art/items/security_park/ch5_foam_release_cartridge_inspect.png",
+        "slotArt": "art/items/Ch5_for_your_protection/ch5_foam_release_cartridge_slot.png",
+        "inspectArt": "art/items/Ch5_for_your_protection/ch5_foam_release_cartridge_inspect.png",
         "description": "A COMPACT POCKET APPLICATOR FROM THE PARK SERVICE DEPOT. ITS PICTOGRAM SHOWS A SPRAY TURNING SECURITY FOAM INTO A PUDDLE. ONE CHARGE. THE SEAL IS INTACT.",
         "read": {
           "effects": {
@@ -6514,14 +6514,14 @@
       },
       "ch6_educational_wooden_ball": {
         "name": "EDUCATIONAL WOODEN BALL",
-        "slotArt": "art/items/catering/ch6_educational_wooden_ball_slot.png",
-        "inspectArt": "art/items/catering/ch6_educational_wooden_ball_inspect.png",
+        "slotArt": "art/items/Ch6_at_your_service/ch6_educational_wooden_ball_slot.png",
+        "inspectArt": "art/items/Ch6_at_your_service/ch6_educational_wooden_ball_inspect.png",
         "description": "A COLORED WOODEN BALL FROM THE DIGESTIVE-CYCLE EXHIBITION. SUCCESSFULLY COMPLETED THE DIGESTIVE CYCLE."
       },
       "ch6_concentrated_emergency_dinner": {
         "name": "CONCENTRATED EMERGENCY DINNER",
-        "slotArt": "art/items/catering/ch6_concentrated_emergency_dinner_slot.png",
-        "inspectArt": "art/items/catering/ch6_concentrated_emergency_dinner_inspect.png",
+        "slotArt": "art/items/Ch6_at_your_service/ch6_concentrated_emergency_dinner_slot.png",
+        "inspectArt": "art/items/Ch6_at_your_service/ch6_concentrated_emergency_dinner_inspect.png",
         "description": "ONE COMPLETE DINNER IN A REMARKABLY SMALL PACKAGE. FOR EMERGENCY USE. SERVING SUGGESTION NOT TO SCALE.",
         "read": {
           "effects": {
@@ -6536,14 +6536,14 @@
       },
       "ch6_detachable_selector_handle": {
         "name": "DETACHABLE SELECTOR HANDLE",
-        "slotArt": "art/items/catering/ch6_detachable_selector_handle_slot.png",
-        "inspectArt": "art/items/catering/ch6_detachable_selector_handle_inspect.png",
+        "slotArt": "art/items/Ch6_at_your_service/ch6_detachable_selector_handle_slot.png",
+        "inspectArt": "art/items/Ch6_at_your_service/ch6_detachable_selector_handle_inspect.png",
         "description": "A REMOVABLE METAL CONTROL HANDLE FROM THE CAFETERIA'S WATER-PRESSURE CABINET. APPARENTLY DESIGNED TO PREVENT UNAUTHORIZED ADJUSTMENTS."
       },
       "ch6_complimentary_dinner_voucher": {
         "name": "COMPLIMENTARY DINNER VOUCHER",
-        "slotArt": "art/items/catering/ch6_complimentary_dinner_voucher_slot.png",
-        "inspectArt": "art/items/catering/ch6_complimentary_dinner_voucher_inspect.png",
+        "slotArt": "art/items/Ch6_at_your_service/ch6_complimentary_dinner_voucher_slot.png",
+        "inspectArt": "art/items/Ch6_at_your_service/ch6_complimentary_dinner_voucher_inspect.png",
         "description": "ENTITLES THE BEARER TO ONE COMPLIMENTARY DINNER AT PARTICIPATING EXPOSITION FACILITIES. SUBJECT TO AVAILABILITY OF DINNER.",
         "read": {
           "effects": {
@@ -6558,8 +6558,8 @@
       },
       "ch7_single_journey_ticket": {
         "name": "COMPLIMENTARY SINGLE-JOURNEY TICKET",
-        "slotArt": "art/items/transportation/ch7_single_journey_ticket_slot.png",
-        "inspectArt": "art/items/transportation/ch7_single_journey_ticket_inspect.png",
+        "slotArt": "art/items/Ch7_going_nowhere/ch7_single_journey_ticket_slot.png",
+        "inspectArt": "art/items/Ch7_going_nowhere/ch7_single_journey_ticket_inspect.png",
         "description": "VALID FOR ONE CONTINUOUS JOURNEY. ARRIVAL AT A DESTINATION IS NOT GUARANTEED.",
         "read": {
           "effects": {
@@ -6574,8 +6574,8 @@
       },
       "ch7_route27_timetable": {
         "name": "ROUTE 27 BUS TIMETABLE",
-        "slotArt": "art/items/transportation/ch7_route27_timetable_slot.png",
-        "inspectArt": "art/items/transportation/ch7_route27_timetable_inspect.png",
+        "slotArt": "art/items/Ch7_going_nowhere/ch7_route27_timetable_slot.png",
+        "inspectArt": "art/items/Ch7_going_nowhere/ch7_route27_timetable_inspect.png",
         "description": "WEEKDAY DEPARTURES EVERY 20 MINUTES. TEMPORARY STOP RELOCATION: SEE NOTICES AT THE ORIGINAL STOP.",
         "read": {
           "effects": {
@@ -6590,32 +6590,32 @@
       },
       "ch7_flathead_screwdriver": {
         "name": "FLATHEAD SCREWDRIVER",
-        "slotArt": "art/items/transportation/ch7_flathead_screwdriver_slot.png",
-        "inspectArt": "art/items/transportation/ch7_flathead_screwdriver_inspect.png",
+        "slotArt": "art/items/Ch7_going_nowhere/ch7_flathead_screwdriver_slot.png",
+        "inspectArt": "art/items/Ch7_going_nowhere/ch7_flathead_screwdriver_inspect.png",
         "description": "A SMALL FLATHEAD SCREWDRIVER FROM THE DEPARTURES BOARD MAINTENANCE STOOL."
       },
       "ch7_brown_fedora": {
         "name": "BROWN FEDORA",
-        "slotArt": "art/items/transportation/ch7_brown_fedora_slot.png",
-        "inspectArt": "art/items/transportation/ch7_brown_fedora_inspect.png",
+        "slotArt": "art/items/Ch7_going_nowhere/ch7_brown_fedora_slot.png",
+        "inspectArt": "art/items/Ch7_going_nowhere/ch7_brown_fedora_inspect.png",
         "description": "A BROWN FELT FEDORA RECOVERED FROM THE BUSINESS MOVING SIDEWALK."
       },
       "ch7_pocket_periscope": {
         "name": "POCKET PERISCOPE",
-        "slotArt": "art/items/transportation/ch7_pocket_periscope_slot.png",
-        "inspectArt": "art/items/transportation/ch7_pocket_periscope_inspect.png",
+        "slotArt": "art/items/Ch7_going_nowhere/ch7_pocket_periscope_slot.png",
+        "inspectArt": "art/items/Ch7_going_nowhere/ch7_pocket_periscope_inspect.png",
         "description": "A COMPACT TWO-MIRROR PERISCOPE FROM THE LOST-PROPERTY TABLE. USEFUL FOR LOOKING WHERE YOUR HEAD WILL NOT FIT."
       },
       "ch8_local_service_token": {
         "name": "LOCAL SERVICE TOKEN",
-        "slotArt": "art/items/neighborhood/ch8_local_service_token_slot.png",
-        "inspectArt": "art/items/neighborhood/ch8_local_service_token_inspect.png",
+        "slotArt": "art/items/Ch8_there_goes_the_neighborhood/ch8_local_service_token_slot.png",
+        "inspectArt": "art/items/Ch8_there_goes_the_neighborhood/ch8_local_service_token_inspect.png",
         "description": "A SMALL BRASS TOKEN WITH A HOLE THROUGH ITS CENTER. STAMPED LOCAL SERVICES — ONE OPERATION. NO CASH VALUE."
       },
       "ch8_evening_bulletin": {
         "name": "EVENING BULLETIN",
-        "slotArt": "art/items/neighborhood/ch8_evening_bulletin_slot.png",
-        "inspectArt": "art/items/neighborhood/ch8_evening_bulletin_inspect.png",
+        "slotArt": "art/items/Ch8_there_goes_the_neighborhood/ch8_evening_bulletin_slot.png",
+        "inspectArt": "art/items/Ch8_there_goes_the_neighborhood/ch8_evening_bulletin_inspect.png",
         "description": [
           {
             "if": {
@@ -6643,632 +6643,632 @@
       },
       "ch8_household_washer": {
         "name": "HOUSEHOLD REPAIR WASHER",
-        "slotArt": "art/items/neighborhood/ch8_household_washer_slot.png",
-        "inspectArt": "art/items/neighborhood/ch8_household_washer_inspect.png",
+        "slotArt": "art/items/Ch8_there_goes_the_neighborhood/ch8_household_washer_slot.png",
+        "inspectArt": "art/items/Ch8_there_goes_the_neighborhood/ch8_household_washer_inspect.png",
         "description": "A SMALL RUBBER SEALING WASHER IN A PAPER PACKET. STANDARD HOUSEHOLD REPAIR COMPONENT. THE PACKET CLAIMS IT FITS MOST APPLICATIONS. THE WORD MOST APPEARS TO BE DOING CONSIDERABLE WORK."
       }
     },
     "files": [],
     "assets": {
       "scenes": {
-        "workplace/applause_station": "art/scenes/workplace/applause_station.png",
-        "workplace/corridor": "art/scenes/workplace/corridor.png",
-        "workplace/exit": "art/scenes/workplace/personal_effects_exit.png",
-        "street/outside_workplace": "art/scenes/exposition/continuity-v01/street-approach.png",
-        "exposition/entrance": "art/scenes/exposition/continuity-v03/entrance.png",
-        "exposition/property_intake": "art/scenes/exposition/continuity-v02/property-intake.png",
-        "exposition/reception": "art/scenes/conference_hall/reception/reception_scene.png",
-        "exposition/facilities_corridor": "art/scenes/exposition/continuity-v03/facilities-corridor.png",
-        "house_of_tomorrow/arrival": "art/scenes/house_of_tomorrow/arrival.png",
-        "house_of_tomorrow/foyer": "art/scenes/house_of_tomorrow/foyer.png",
-        "house_of_tomorrow/lounge": "art/scenes/house_of_tomorrow/lounge.png",
-        "house_of_tomorrow/storage": "art/scenes/house_of_tomorrow/storage.png",
-        "house_of_tomorrow/dining": "art/scenes/house_of_tomorrow/dining.png",
-        "house_of_tomorrow/public_exit": "art/scenes/house_of_tomorrow/public_exit.png",
-        "house_of_tomorrow/bedroom": "art/scenes/house_of_tomorrow/bedroom.png",
-        "house_of_tomorrow/passage": "art/scenes/house_of_tomorrow/passage.png",
-        "house_of_tomorrow/service_hatch": "art/scenes/house_of_tomorrow/service_hatch.png",
-        "house_of_tomorrow/chair": "art/scenes/house_of_tomorrow/chair.png",
-        "house_of_tomorrow/maintenance": "art/scenes/house_of_tomorrow/maintenance.png",
-        "house_of_tomorrow/utility_exit": "art/scenes/house_of_tomorrow/utility_exit.png",
-        "house_of_tomorrow/portrait_gallery": "art/scenes/house_of_tomorrow/portrait_gallery.png",
-        "house_of_tomorrow/bathroom": "art/scenes/house_of_tomorrow/bathroom.png",
-        "biology_park/conveniences_bureau": "art/scenes/biology_park/conveniences_bureau.png",
-        "biology_park/groundskeeper": "art/scenes/biology_park/groundskeeper.png",
-        "biology_park/formal_entrance": "art/scenes/biology_park/formal_entrance.png",
-        "biology_park/service_entry": "art/scenes/biology_park/service_entry.png",
-        "biology_park/sorting_conveyor": "art/scenes/biology_park/sorting_conveyor.png",
-        "biology_park/planting_hopper": "art/scenes/biology_park/planting_hopper.png",
-        "biology_park/jungle_junction": "art/scenes/biology_park/jungle_junction.png",
-        "biology_park/control_tower": "art/scenes/biology_park/control_tower.png",
-        "biology_park/authorization_archive": "art/scenes/biology_park/authorization_archive.png",
-        "biology_park/spore_garden": "art/scenes/biology_park/spore_garden.png",
-        "biology_park/damaged_walkway": "art/scenes/biology_park/damaged_walkway.png",
-        "biology_park/moving_forest": "art/scenes/biology_park/moving_forest.png",
-        "biology_park/sensor_gallery": "art/scenes/biology_park/sensor_gallery.png",
-        "biology_park/tour_tram": "art/scenes/biology_park/tour_tram.png",
-        "biology_park/overgrown_tram": "art/scenes/biology_park/overgrown_tram.png",
-        "biology_park/reserve_siding": "art/scenes/biology_park/reserve_siding.png",
-        "biology_park/reserve_tram": "art/scenes/biology_park/reserve_tram.png",
-        "biology_park/concourse_crash": "art/scenes/biology_park/concourse_crash.png",
-        "biology_park/abandoned_station": "art/scenes/biology_park/abandoned_station.png",
-        "biology_park/central_flower": "art/scenes/biology_park/central_flower.png",
-        "biology_park/agricultural_customs": "art/scenes/biology_park/agricultural_customs.png",
-        "biology_park/planting_machine": "art/scenes/biology_park/planting_machine.png",
-        "biology_park/waste_chute": "art/scenes/biology_park/waste_chute.png",
-        "biology_park/translator_machine": "art/scenes/biology_park/translator_machine.png",
-        "biology_park/lower_irrigation": "art/scenes/biology_park/lower_irrigation.png",
-        "biology_park/public_exit": "art/scenes/biology_park/public_exit.png",
-        "biology_park/maintenance_exit": "art/scenes/biology_park/maintenance_exit.png",
-        "biology_park/exposition_concourse": "art/scenes/biology_park/exposition_concourse.png",
-        "pavilion_reboot/arrival": "art/scenes/pavilion_reboot/arrival.png",
-        "pavilion_reboot/restroom_entrance": "art/scenes/pavilion_reboot/restroom_entrance.png",
-        "pavilion_reboot/human_verification_stage": "art/scenes/pavilion_reboot/human_verification_stage.png",
-        "pavilion_reboot/urgency_stage": "art/scenes/pavilion_reboot/urgency_stage.png",
-        "pavilion_reboot/locomotion_stage": "art/scenes/pavilion_reboot/locomotion_stage.png",
-        "pavilion_reboot/backstage": "art/scenes/pavilion_reboot/backstage.png",
-        "pavilion_reboot/exterior_exit": "art/scenes/pavilion_reboot/exterior_exit.png",
-        "pavilion_reboot/surprise_stage": "art/scenes/pavilion_reboot/surprise_stage.png",
-        "pavilion_reboot/service_exit": "art/scenes/pavilion_reboot/service_exit.png",
-        "pavilion_reboot/record_printer": "art/scenes/pavilion_reboot/record_printer.png",
-        "pavilion_reboot/record_scanner": "art/scenes/pavilion_reboot/record_scanner.png",
-        "pavilion_reboot/paper_emergency": "art/scenes/pavilion_reboot/paper_emergency.png",
-        "pavilion_reboot/exit_vestibule": "art/scenes/pavilion_reboot/exit_vestibule.png",
-        "pavilion_reboot/courtesy_stage": "art/scenes/pavilion_reboot/courtesy_stage.png",
-        "grand_bellevue/loading_lane": "art/scenes/grand_bellevue/loading_lane.png",
-        "grand_bellevue/service_alley": "art/scenes/grand_bellevue/service_alley.png",
-        "grand_bellevue/wedding_entry": "art/scenes/grand_bellevue/ballroom.png",
-        "grand_bellevue/lobby": "art/scenes/grand_bellevue/lobby.png",
-        "grand_bellevue/loading_dock": "art/scenes/grand_bellevue/loading_dock.png",
-        "grand_bellevue/ballroom": "art/scenes/grand_bellevue/ballroom.png",
-        "grand_bellevue/restroom": "art/scenes/grand_bellevue/restroom.png",
-        "grand_bellevue/maintenance": "art/scenes/grand_bellevue/maintenance.png",
-        "grand_bellevue/service_stairs": "art/scenes/grand_bellevue/service_stairs.png",
-        "grand_bellevue/refreshment_table": "art/scenes/grand_bellevue/ballroom.png",
-        "grand_bellevue/service_passage": "art/scenes/grand_bellevue/service_passage.png",
-        "grand_bellevue/boiler_access": "art/scenes/grand_bellevue/boiler_access.png",
-        "grand_bellevue/staff_lavatory": "art/scenes/grand_bellevue/staff_lavatory.png",
-        "grand_bellevue/boiler_room": "art/scenes/grand_bellevue/boiler_room.png",
-        "grand_bellevue/bridal_dressing_room": "art/scenes/grand_bellevue/bridal_dressing_room.png",
-        "grand_bellevue/bridal_corridor": "art/scenes/grand_bellevue/service_passage.png",
-        "grand_bellevue/bridal_lavatory": "art/scenes/grand_bellevue/bridal_lavatory.png",
-        "grand_bellevue/upper_salvage": "art/scenes/grand_bellevue/upper_salvage.png",
-        "grand_bellevue/public_corridor": "art/scenes/grand_bellevue/public_corridor.png",
-        "grand_bellevue/freight_lift": "art/scenes/grand_bellevue/upper_salvage.png",
-        "security_park/park_edge": "art/scenes/security_park/park_edge.png",
-        "security_park/secluded_shrubs": "art/scenes/security_park/secluded_shrubs.png",
-        "security_park/pavilion_lawn": "art/scenes/security_park/pavilion_lawn.png",
-        "security_park/pavilion_stand": "art/scenes/security_park/pavilion_stand.png",
-        "security_park/keeper_pond": "art/scenes/security_park/keeper_pond.png",
-        "security_park/control_cabinet": "art/scenes/security_park/control_cabinet.png",
-        "security_park/brick_restroom_front": "art/scenes/security_park/brick_restroom_front.png",
-        "security_park/brick_restroom_interior": "art/scenes/security_park/brick_restroom_interior.png",
-        "security_park/restroom_service_passage": "art/scenes/security_park/restroom_service_passage.png",
-        "security_park/brick_restroom_rear": "art/scenes/security_park/brick_restroom_rear.png",
-        "security_park/keeper_hut": "art/scenes/security_park/keeper_hut.png",
-        "security_park/behind_the_stands": "art/scenes/security_park/behind_the_stands.png",
-        "security_park/runoff_channel_path": "art/scenes/security_park/runoff_channel_path.png",
-        "security_park/demonstration_yard": "art/scenes/security_park/demonstration_yard.png",
-        "security_park/protector_assembly": "art/scenes/security_park/protector_assembly.png",
-        "security_park/stands_path": "art/scenes/security_park/stands_path.png",
-        "security_park/lake_landing": "art/scenes/security_park/lake_landing.png",
-        "security_park/lake_security_boat": "art/scenes/security_park/lake_security_boat.png",
-        "security_park/boathouse_far_bank": "art/scenes/security_park/boathouse_far_bank.png",
-        "security_park/boathouse_storage": "art/scenes/security_park/boathouse_storage.png",
-        "security_park/boathouse_storage_cage": "art/scenes/security_park/boathouse_storage_cage.png",
-        "security_park/boathouse_collection_bay": "art/scenes/security_park/boathouse_collection_bay.png",
-        "security_park/boathouse_restroom": "art/scenes/security_park/boathouse_restroom.png",
-        "security_park/lake_shore_path": "art/scenes/security_park/lake_shore_path.png",
-        "security_park/incinerator_bin": "art/scenes/security_park/incinerator_bin.png",
-        "security_park/internal_gate": "art/scenes/security_park/internal_gate.png",
-        "security_park/park_map": "art/scenes/security_park/park_map.png",
-        "security_park/property_return_station": "art/scenes/security_park/property_return_station.png",
-        "security_park/later_park_paths": "art/scenes/security_park/later_park_paths.png",
-        "security_park/rising_fence": "art/scenes/security_park/rising_fence.png",
-        "security_park/fence_mechanism": "art/scenes/security_park/fence_mechanism.png",
-        "security_park/drainage_channel": "art/scenes/security_park/drainage_channel.png",
-        "security_park/planting_bed": "art/scenes/security_park/planting_bed.png",
-        "security_park/fence_side_building": "art/scenes/security_park/fence_side_building.png",
-        "security_park/first_service_room": "art/scenes/security_park/first_service_room.png",
-        "security_park/foam_lawn": "art/scenes/security_park/foam_lawn.png",
-        "security_park/foam_walkway": "art/scenes/security_park/foam_walkway.png",
-        "security_park/exhibit_wall": "art/scenes/security_park/exhibit_wall.png",
-        "security_park/control_hut": "art/scenes/security_park/control_hut.png",
-        "security_park/foam_rear_restroom": "art/scenes/security_park/foam_rear_restroom.png",
-        "security_park/service_depot": "art/scenes/security_park/service_depot.png",
-        "security_park/service_gate": "art/scenes/security_park/service_gate.png",
-        "security_park/dispatch_yard": "art/scenes/security_park/dispatch_yard.png",
-        "security_park/dispatch_gate": "art/scenes/security_park/dispatch_gate.png",
-        "security_park/anti_loitering_walkway": "art/scenes/security_park/anti_loitering_walkway.png",
-        "security_park/intrusion_yard": "art/scenes/security_park/intrusion_yard.png",
-        "security_park/intrusion_underside": "art/scenes/security_park/intrusion_underside.png",
-        "security_park/cordon_lawn": "art/scenes/security_park/cordon_lawn.png",
-        "security_park/incident_reception": "art/scenes/security_park/incident_reception.png",
-        "security_park/quiet_garden": "art/scenes/security_park/quiet_garden.png",
-        "security_park/boundary_walk": "art/scenes/security_park/boundary_walk.png",
-        "security_park/canal_towpath": "art/scenes/security_park/canal_towpath.png",
-        "security_park/evacuation_apron": "art/scenes/security_park/evacuation_apron.png",
-        "security_park/service_road_landing": "art/scenes/security_park/service_road_landing.png",
-        "security_park/maintenance_walk": "art/scenes/security_park/maintenance_walk.png",
-        "security_park/landing_mat_gate": "art/scenes/security_park/landing_mat_gate.png",
-        "catering/exterior": "art/scenes/catering/exterior.png",
-        "catering/entrance": "art/scenes/catering/entrance.png",
-        "catering/cafeteria": "art/scenes/catering/cafeteria.png",
-        "catering/restroom_passage": "art/scenes/catering/restroom_passage.png",
-        "catering/delivery_entrance": "art/scenes/catering/delivery_entrance.png",
-        "catering/beverage_promenade": "art/scenes/catering/beverage_promenade.png",
-        "catering/dish_return": "art/scenes/catering/dish_return.png",
-        "catering/refill_restaurant": "art/scenes/catering/refill_restaurant.png",
-        "catering/banquet_hall": "art/scenes/catering/banquet_hall.png",
-        "catering/food_expo": "art/scenes/catering/food_expo.png",
-        "catering/digestive_demonstration": "art/scenes/catering/digestive_demonstration.png",
-        "catering/public_cooking_exhibition": "art/scenes/catering/public_cooking_exhibition.png",
-        "catering/backstage_passage": "art/scenes/catering/backstage_passage.png",
-        "catering/industrial_scullery": "art/scenes/catering/industrial_scullery.png",
-        "catering/distribution_hall": "art/scenes/catering/distribution_hall.png",
-        "catering/public_exit": "art/scenes/catering/public_exit.png",
-        "catering/dispatch_yard": "art/scenes/catering/dispatch_yard.png",
-        "catering/service_exit": "art/scenes/catering/service_exit.png",
-        "transportation/exterior": "art/scenes/transportation/exterior.png",
-        "transportation/concourse": "art/scenes/transportation/concourse.png",
-        "transportation/information_desk": "art/scenes/transportation/concourse.png",
-        "transportation/departures_board": "art/scenes/transportation/departures_board.png",
-        "transportation/departures_panel": "art/scenes/transportation/departures_panel.png",
-        "transportation/promenade": "art/scenes/transportation/promenade.png",
-        "transportation/sidewalks": "art/scenes/transportation/promenade.png",
-        "transportation/leisurely_sidewalk": "art/scenes/transportation/leisurely_sidewalk.png",
-        "transportation/business_sidewalk": "art/scenes/transportation/business_sidewalk.png",
-        "transportation/executive_entrance": "art/scenes/transportation/executive_entrance.png",
-        "transportation/executive_sidewalk": "art/scenes/transportation/executive_sidewalk.png",
-        "transportation/sidewalk_controls": "art/scenes/transportation/sidewalk_controls.png",
-        "transportation/manual_walkway": "art/scenes/transportation/manual_walkway.png",
-        "transportation/auto_approach": "art/scenes/transportation/auto_approach.png",
-        "transportation/lost_property": "art/scenes/transportation/lost_property.png",
-        "transportation/automobile": "art/scenes/transportation/automobile.png",
-        "transportation/car_interior": "art/scenes/transportation/car_interior.png",
-        "transportation/car_toilet": "art/scenes/transportation/car_toilet.png",
-        "transportation/car_toilet_hazard": "art/scenes/transportation/car_toilet_hazard.png",
-        "transportation/car_suspension": "art/scenes/transportation/car_suspension.png",
-        "transportation/taxi_stand": "art/scenes/transportation/taxi_stand.png",
-        "transportation/taxi_driver": "art/scenes/transportation/taxi_driver.png",
-        "transportation/taxi_interior": "art/scenes/transportation/taxi_interior.png",
-        "transportation/monorail_exterior": "art/scenes/transportation/monorail_exterior.png",
-        "transportation/monorail_booth": "art/scenes/transportation/monorail_booth.png",
-        "transportation/monorail_map": "art/scenes/transportation/monorail_map.png",
-        "transportation/monorail_underplatform": "art/scenes/transportation/monorail_underplatform.png",
-        "transportation/monorail_interior": "art/scenes/transportation/monorail_interior.png",
-        "transportation/monorail_window_controls": "art/scenes/transportation/monorail_window_controls.png",
-        "transportation/monorail_pressure_hazard": "art/scenes/transportation/monorail_pressure_hazard.png",
-        "transportation/monorail_motion_assembly": "art/scenes/transportation/monorail_motion_assembly.png",
-        "transportation/monorail_door": "art/scenes/transportation/monorail_door.png",
-        "transportation/monorail_chamber": "art/scenes/transportation/monorail_chamber.png",
-        "transportation/monorail_video": "art/scenes/transportation/monorail_video.png",
-        "transportation/monorail_receiving": "art/scenes/transportation/monorail_receiving.png",
-        "transportation/pneumatic_exterior": "art/scenes/transportation/pneumatic_exterior.png",
-        "transportation/pneumatic_dispatch": "art/scenes/transportation/pneumatic_dispatch.png",
-        "transportation/pneumatic_capsule": "art/scenes/transportation/pneumatic_capsule.png",
-        "transportation/pneumatic_receiving_demo": "art/scenes/transportation/pneumatic_receiving_demo.png",
-        "transportation/pneumatic_map": "art/scenes/transportation/pneumatic_map.png",
-        "transportation/pneumatic_interior": "art/scenes/transportation/pneumatic_interior.png",
-        "transportation/pneumatic_receiving": "art/scenes/transportation/states/transportation_exchange_pneumatic_receiving.png",
-        "transportation/residential_collection_point": "art/scenes/transportation/residential_collection_point.png",
-        "transportation/transportation_exchange": "art/scenes/transportation/transportation_exchange.png",
-        "transportation/central_parcel_office": "art/scenes/transportation/central_parcel_office.png",
-        "transportation/baggage_exhibit": "art/scenes/transportation/baggage_exhibit.png",
-        "transportation/baggage_intake": "art/scenes/transportation/baggage_intake.png",
-        "transportation/baggage_carousel": "art/scenes/transportation/baggage_carousel.png",
-        "transportation/baggage_sorting": "art/scenes/transportation/baggage_sorting.png",
-        "transportation/baggage_wrapping": "art/scenes/transportation/baggage_wrapping.png",
-        "transportation/baggage_loading": "art/scenes/transportation/baggage_loading.png",
-        "transportation/baggage_vehicle": "art/scenes/transportation/baggage_vehicle.png",
-        "transportation/city_center_road": "art/scenes/transportation/city_center_road.png",
-        "transportation/traffic_control": "art/scenes/transportation/traffic_control.png",
-        "transportation/pedestrian_footpath": "art/scenes/transportation/pedestrian_footpath.png",
-        "transportation/original_bus_stop": "art/scenes/transportation/original_bus_stop.png",
-        "transportation/street_furniture": "art/scenes/transportation/street_furniture.png",
-        "transportation/public_convenience_display": "art/scenes/transportation/public_convenience_display.png",
-        "transportation/temporary_bus_stop": "art/scenes/transportation/temporary_bus_stop.png",
-        "transportation/municipal_bus": "art/scenes/transportation/municipal_bus.png",
-        "transportation/exchange_restroom": "art/scenes/transportation/exchange_restroom.png",
-        "transportation/central_parcel_street": "art/scenes/transportation/central_parcel_street.png",
-        "transportation/residential_street": "art/scenes/transportation/residential_street.png",
-        "neighborhood/pavement_works": "art/scenes/neighborhood/pavement_works.png",
-        "neighborhood/pedestrian_crossing": "art/scenes/neighborhood/pedestrian_crossing.png",
-        "neighborhood/neighbor_gate": "art/scenes/neighborhood/neighbor_gate.png",
-        "neighborhood/neighbor_garden": "art/scenes/neighborhood/neighbor_garden.png",
-        "neighborhood/local_shops": "art/scenes/neighborhood/local_shops.png",
-        "neighborhood/automatic_grocer": "art/scenes/neighborhood/automatic_grocer.png",
-        "neighborhood/next_block": "art/scenes/neighborhood/next_block.png",
-        "neighborhood/utility_crossing": "art/scenes/neighborhood/utility_crossing.png",
-        "neighborhood/service_footway": "art/scenes/neighborhood/service_footway.png",
-        "neighborhood/residential_lane": "art/scenes/neighborhood/residential_lane.png",
-        "neighborhood/arrival_terminal": "art/scenes/neighborhood/arrival_terminal.png",
-        "neighborhood/newspaper_distributor": "art/scenes/neighborhood/newspaper_distributor.png",
-        "neighborhood/residential_houses": "art/scenes/neighborhood/residential_houses.png",
-        "neighborhood/household_service_truck": "art/scenes/neighborhood/household_service_truck.png",
-        "neighborhood/last_houses": "art/scenes/neighborhood/last_houses.png",
-        "neighborhood/street_lighting": "art/scenes/neighborhood/street_lighting.png",
-        "neighborhood/own_front_door": "art/scenes/neighborhood/own_front_door.png"
+        "workplace/applause_station": "art/scenes/Ch0_the_last_good_day/workplace/applause_station.png",
+        "workplace/corridor": "art/scenes/Ch0_the_last_good_day/workplace/corridor.png",
+        "workplace/exit": "art/scenes/Ch0_the_last_good_day/workplace/personal_effects_exit.png",
+        "street/outside_workplace": "art/scenes/Ch0_the_last_good_day/exposition/street-approach.png",
+        "exposition/entrance": "art/scenes/Ch0_the_last_good_day/exposition/entrance.png",
+        "exposition/property_intake": "art/scenes/Ch0_the_last_good_day/exposition/property-intake.png",
+        "exposition/reception": "art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png",
+        "exposition/facilities_corridor": "art/scenes/Ch0_the_last_good_day/exposition/facilities-corridor.png",
+        "house_of_tomorrow/arrival": "art/scenes/Ch1_house_of_tomorrow/foyer/arrival.png",
+        "house_of_tomorrow/foyer": "art/scenes/Ch1_house_of_tomorrow/foyer/foyer.png",
+        "house_of_tomorrow/lounge": "art/scenes/Ch1_house_of_tomorrow/living_quarters/lounge.png",
+        "house_of_tomorrow/storage": "art/scenes/Ch1_house_of_tomorrow/storage/storage.png",
+        "house_of_tomorrow/dining": "art/scenes/Ch1_house_of_tomorrow/living_quarters/dining.png",
+        "house_of_tomorrow/public_exit": "art/scenes/Ch1_house_of_tomorrow/utility_exit/public_exit.png",
+        "house_of_tomorrow/bedroom": "art/scenes/Ch1_house_of_tomorrow/living_quarters/bedroom.png",
+        "house_of_tomorrow/passage": "art/scenes/Ch1_house_of_tomorrow/maintenance/passage.png",
+        "house_of_tomorrow/service_hatch": "art/scenes/Ch1_house_of_tomorrow/maintenance/service_hatch.png",
+        "house_of_tomorrow/chair": "art/scenes/Ch1_house_of_tomorrow/living_quarters/chair.png",
+        "house_of_tomorrow/maintenance": "art/scenes/Ch1_house_of_tomorrow/maintenance/maintenance.png",
+        "house_of_tomorrow/utility_exit": "art/scenes/Ch1_house_of_tomorrow/utility_exit/utility_exit.png",
+        "house_of_tomorrow/portrait_gallery": "art/scenes/Ch1_house_of_tomorrow/portrait_gallery/portrait_gallery.png",
+        "house_of_tomorrow/bathroom": "art/scenes/Ch1_house_of_tomorrow/living_quarters/bathroom.png",
+        "biology_park/conveniences_bureau": "art/scenes/Ch2_biology_park/entrance/conveniences_bureau.png",
+        "biology_park/groundskeeper": "art/scenes/Ch2_biology_park/planting/groundskeeper.png",
+        "biology_park/formal_entrance": "art/scenes/Ch2_biology_park/entrance/formal_entrance.png",
+        "biology_park/service_entry": "art/scenes/Ch2_biology_park/maintenance/service_entry.png",
+        "biology_park/sorting_conveyor": "art/scenes/Ch2_biology_park/planting/sorting_conveyor.png",
+        "biology_park/planting_hopper": "art/scenes/Ch2_biology_park/planting/planting_hopper.png",
+        "biology_park/jungle_junction": "art/scenes/Ch2_biology_park/gardens/jungle_junction.png",
+        "biology_park/control_tower": "art/scenes/Ch2_biology_park/control_tower/control_tower.png",
+        "biology_park/authorization_archive": "art/scenes/Ch2_biology_park/control_tower/authorization_archive.png",
+        "biology_park/spore_garden": "art/scenes/Ch2_biology_park/gardens/spore_garden.png",
+        "biology_park/damaged_walkway": "art/scenes/Ch2_biology_park/gardens/damaged_walkway.png",
+        "biology_park/moving_forest": "art/scenes/Ch2_biology_park/gardens/moving_forest.png",
+        "biology_park/sensor_gallery": "art/scenes/Ch2_biology_park/control_tower/sensor_gallery.png",
+        "biology_park/tour_tram": "art/scenes/Ch2_biology_park/tram/tour_tram.png",
+        "biology_park/overgrown_tram": "art/scenes/Ch2_biology_park/tram/overgrown_tram.png",
+        "biology_park/reserve_siding": "art/scenes/Ch2_biology_park/tram/reserve_siding.png",
+        "biology_park/reserve_tram": "art/scenes/Ch2_biology_park/tram/reserve_tram.png",
+        "biology_park/concourse_crash": "art/scenes/Ch2_biology_park/concourse/concourse_crash.png",
+        "biology_park/abandoned_station": "art/scenes/Ch2_biology_park/tram/abandoned_station.png",
+        "biology_park/central_flower": "art/scenes/Ch2_biology_park/gardens/central_flower.png",
+        "biology_park/agricultural_customs": "art/scenes/Ch2_biology_park/customs/agricultural_customs.png",
+        "biology_park/planting_machine": "art/scenes/Ch2_biology_park/planting/planting_machine.png",
+        "biology_park/waste_chute": "art/scenes/Ch2_biology_park/planting/waste_chute.png",
+        "biology_park/translator_machine": "art/scenes/Ch2_biology_park/gardens/translator_machine.png",
+        "biology_park/lower_irrigation": "art/scenes/Ch2_biology_park/maintenance/lower_irrigation.png",
+        "biology_park/public_exit": "art/scenes/Ch2_biology_park/customs/public_exit.png",
+        "biology_park/maintenance_exit": "art/scenes/Ch2_biology_park/maintenance/maintenance_exit.png",
+        "biology_park/exposition_concourse": "art/scenes/Ch2_biology_park/concourse/exposition_concourse.png",
+        "pavilion_reboot/arrival": "art/scenes/Ch3_the_peoples_pavilion/arrival/arrival.png",
+        "pavilion_reboot/restroom_entrance": "art/scenes/Ch3_the_peoples_pavilion/restroom/restroom_entrance.png",
+        "pavilion_reboot/human_verification_stage": "art/scenes/Ch3_the_peoples_pavilion/stages/human_verification_stage.png",
+        "pavilion_reboot/urgency_stage": "art/scenes/Ch3_the_peoples_pavilion/stages/urgency_stage.png",
+        "pavilion_reboot/locomotion_stage": "art/scenes/Ch3_the_peoples_pavilion/stages/locomotion_stage.png",
+        "pavilion_reboot/backstage": "art/scenes/Ch3_the_peoples_pavilion/backstage/backstage.png",
+        "pavilion_reboot/exterior_exit": "art/scenes/Ch3_the_peoples_pavilion/exit/exterior_exit.png",
+        "pavilion_reboot/surprise_stage": "art/scenes/Ch3_the_peoples_pavilion/stages/surprise_stage.png",
+        "pavilion_reboot/service_exit": "art/scenes/Ch3_the_peoples_pavilion/backstage/service_exit.png",
+        "pavilion_reboot/record_printer": "art/scenes/Ch3_the_peoples_pavilion/restroom/record_printer.png",
+        "pavilion_reboot/record_scanner": "art/scenes/Ch3_the_peoples_pavilion/restroom/record_scanner.png",
+        "pavilion_reboot/paper_emergency": "art/scenes/Ch3_the_peoples_pavilion/restroom/paper_emergency.png",
+        "pavilion_reboot/exit_vestibule": "art/scenes/Ch3_the_peoples_pavilion/exit/exit_vestibule.png",
+        "pavilion_reboot/courtesy_stage": "art/scenes/Ch3_the_peoples_pavilion/stages/courtesy_stage.png",
+        "grand_bellevue/loading_lane": "art/scenes/Ch4_something_old_something_sold/loading/loading_lane.png",
+        "grand_bellevue/service_alley": "art/scenes/Ch4_something_old_something_sold/loading/service_alley.png",
+        "grand_bellevue/wedding_entry": "art/scenes/Ch4_something_old_something_sold/ballroom/ballroom.png",
+        "grand_bellevue/lobby": "art/scenes/Ch4_something_old_something_sold/lobby/lobby.png",
+        "grand_bellevue/loading_dock": "art/scenes/Ch4_something_old_something_sold/loading/loading_dock.png",
+        "grand_bellevue/ballroom": "art/scenes/Ch4_something_old_something_sold/ballroom/ballroom.png",
+        "grand_bellevue/restroom": "art/scenes/Ch4_something_old_something_sold/restroom/restroom.png",
+        "grand_bellevue/maintenance": "art/scenes/Ch4_something_old_something_sold/service_passage/maintenance.png",
+        "grand_bellevue/service_stairs": "art/scenes/Ch4_something_old_something_sold/service_passage/service_stairs.png",
+        "grand_bellevue/refreshment_table": "art/scenes/Ch4_something_old_something_sold/ballroom/ballroom.png",
+        "grand_bellevue/service_passage": "art/scenes/Ch4_something_old_something_sold/service_passage/service_passage.png",
+        "grand_bellevue/boiler_access": "art/scenes/Ch4_something_old_something_sold/boiler_room/boiler_access.png",
+        "grand_bellevue/staff_lavatory": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory.png",
+        "grand_bellevue/boiler_room": "art/scenes/Ch4_something_old_something_sold/boiler_room/boiler_room.png",
+        "grand_bellevue/bridal_dressing_room": "art/scenes/Ch4_something_old_something_sold/bridal_suite/bridal_dressing_room.png",
+        "grand_bellevue/bridal_corridor": "art/scenes/Ch4_something_old_something_sold/service_passage/service_passage.png",
+        "grand_bellevue/bridal_lavatory": "art/scenes/Ch4_something_old_something_sold/bridal_suite/bridal_lavatory.png",
+        "grand_bellevue/upper_salvage": "art/scenes/Ch4_something_old_something_sold/upper_salvage/upper_salvage.png",
+        "grand_bellevue/public_corridor": "art/scenes/Ch4_something_old_something_sold/public_corridor/public_corridor.png",
+        "grand_bellevue/freight_lift": "art/scenes/Ch4_something_old_something_sold/upper_salvage/upper_salvage.png",
+        "security_park/park_edge": "art/scenes/Ch5_for_your_protection/park_paths/park_edge.png",
+        "security_park/secluded_shrubs": "art/scenes/Ch5_for_your_protection/park_paths/secluded_shrubs.png",
+        "security_park/pavilion_lawn": "art/scenes/Ch5_for_your_protection/pavilion/pavilion_lawn.png",
+        "security_park/pavilion_stand": "art/scenes/Ch5_for_your_protection/pavilion/pavilion_stand.png",
+        "security_park/keeper_pond": "art/scenes/Ch5_for_your_protection/lake/keeper_pond.png",
+        "security_park/control_cabinet": "art/scenes/Ch5_for_your_protection/pavilion/control_cabinet.png",
+        "security_park/brick_restroom_front": "art/scenes/Ch5_for_your_protection/brick_restroom/brick_restroom_front.png",
+        "security_park/brick_restroom_interior": "art/scenes/Ch5_for_your_protection/brick_restroom/brick_restroom_interior.png",
+        "security_park/restroom_service_passage": "art/scenes/Ch5_for_your_protection/brick_restroom/restroom_service_passage.png",
+        "security_park/brick_restroom_rear": "art/scenes/Ch5_for_your_protection/brick_restroom/brick_restroom_rear.png",
+        "security_park/keeper_hut": "art/scenes/Ch5_for_your_protection/lake/keeper_hut.png",
+        "security_park/behind_the_stands": "art/scenes/Ch5_for_your_protection/pavilion/behind_the_stands.png",
+        "security_park/runoff_channel_path": "art/scenes/Ch5_for_your_protection/lake/runoff_channel_path.png",
+        "security_park/demonstration_yard": "art/scenes/Ch5_for_your_protection/security_exhibits/demonstration_yard.png",
+        "security_park/protector_assembly": "art/scenes/Ch5_for_your_protection/pavilion/protector_assembly.png",
+        "security_park/stands_path": "art/scenes/Ch5_for_your_protection/pavilion/stands_path.png",
+        "security_park/lake_landing": "art/scenes/Ch5_for_your_protection/lake/lake_landing.png",
+        "security_park/lake_security_boat": "art/scenes/Ch5_for_your_protection/lake/lake_security_boat.png",
+        "security_park/boathouse_far_bank": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_far_bank.png",
+        "security_park/boathouse_storage": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_storage.png",
+        "security_park/boathouse_storage_cage": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_storage_cage.png",
+        "security_park/boathouse_collection_bay": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_collection_bay.png",
+        "security_park/boathouse_restroom": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_restroom.png",
+        "security_park/lake_shore_path": "art/scenes/Ch5_for_your_protection/lake/lake_shore_path.png",
+        "security_park/incinerator_bin": "art/scenes/Ch5_for_your_protection/security_exhibits/incinerator_bin.png",
+        "security_park/internal_gate": "art/scenes/Ch5_for_your_protection/park_paths/internal_gate.png",
+        "security_park/park_map": "art/scenes/Ch5_for_your_protection/park_paths/park_map.png",
+        "security_park/property_return_station": "art/scenes/Ch5_for_your_protection/security_exhibits/property_return_station.png",
+        "security_park/later_park_paths": "art/scenes/Ch5_for_your_protection/park_paths/later_park_paths.png",
+        "security_park/rising_fence": "art/scenes/Ch5_for_your_protection/fence/rising_fence.png",
+        "security_park/fence_mechanism": "art/scenes/Ch5_for_your_protection/fence/fence_mechanism.png",
+        "security_park/drainage_channel": "art/scenes/Ch5_for_your_protection/fence/drainage_channel.png",
+        "security_park/planting_bed": "art/scenes/Ch5_for_your_protection/fence/planting_bed.png",
+        "security_park/fence_side_building": "art/scenes/Ch5_for_your_protection/fence/fence_side_building.png",
+        "security_park/first_service_room": "art/scenes/Ch5_for_your_protection/fence/first_service_room.png",
+        "security_park/foam_lawn": "art/scenes/Ch5_for_your_protection/foam_lawn/foam_lawn.png",
+        "security_park/foam_walkway": "art/scenes/Ch5_for_your_protection/foam_lawn/foam_walkway.png",
+        "security_park/exhibit_wall": "art/scenes/Ch5_for_your_protection/fence/exhibit_wall.png",
+        "security_park/control_hut": "art/scenes/Ch5_for_your_protection/pavilion/control_hut.png",
+        "security_park/foam_rear_restroom": "art/scenes/Ch5_for_your_protection/foam_lawn/foam_rear_restroom.png",
+        "security_park/service_depot": "art/scenes/Ch5_for_your_protection/dispatch_yard/service_depot.png",
+        "security_park/service_gate": "art/scenes/Ch5_for_your_protection/dispatch_yard/service_gate.png",
+        "security_park/dispatch_yard": "art/scenes/Ch5_for_your_protection/dispatch_yard/dispatch_yard.png",
+        "security_park/dispatch_gate": "art/scenes/Ch5_for_your_protection/dispatch_yard/dispatch_gate.png",
+        "security_park/anti_loitering_walkway": "art/scenes/Ch5_for_your_protection/park_paths/anti_loitering_walkway.png",
+        "security_park/intrusion_yard": "art/scenes/Ch5_for_your_protection/security_exhibits/intrusion_yard.png",
+        "security_park/intrusion_underside": "art/scenes/Ch5_for_your_protection/security_exhibits/intrusion_underside.png",
+        "security_park/cordon_lawn": "art/scenes/Ch5_for_your_protection/security_exhibits/cordon_lawn.png",
+        "security_park/incident_reception": "art/scenes/Ch5_for_your_protection/security_exhibits/incident_reception.png",
+        "security_park/quiet_garden": "art/scenes/Ch5_for_your_protection/park_paths/quiet_garden.png",
+        "security_park/boundary_walk": "art/scenes/Ch5_for_your_protection/park_paths/boundary_walk.png",
+        "security_park/canal_towpath": "art/scenes/Ch5_for_your_protection/lake/canal_towpath.png",
+        "security_park/evacuation_apron": "art/scenes/Ch5_for_your_protection/security_exhibits/evacuation_apron.png",
+        "security_park/service_road_landing": "art/scenes/Ch5_for_your_protection/dispatch_yard/service_road_landing.png",
+        "security_park/maintenance_walk": "art/scenes/Ch5_for_your_protection/park_paths/maintenance_walk.png",
+        "security_park/landing_mat_gate": "art/scenes/Ch5_for_your_protection/park_paths/landing_mat_gate.png",
+        "catering/exterior": "art/scenes/Ch6_at_your_service/cafeteria/exterior.png",
+        "catering/entrance": "art/scenes/Ch6_at_your_service/cafeteria/entrance.png",
+        "catering/cafeteria": "art/scenes/Ch6_at_your_service/cafeteria/cafeteria.png",
+        "catering/restroom_passage": "art/scenes/Ch6_at_your_service/restroom_passage/restroom_passage.png",
+        "catering/delivery_entrance": "art/scenes/Ch6_at_your_service/cafeteria/delivery_entrance.png",
+        "catering/beverage_promenade": "art/scenes/Ch6_at_your_service/beverage_promenade/beverage_promenade.png",
+        "catering/dish_return": "art/scenes/Ch6_at_your_service/cafeteria/dish_return.png",
+        "catering/refill_restaurant": "art/scenes/Ch6_at_your_service/refill_restaurant/refill_restaurant.png",
+        "catering/banquet_hall": "art/scenes/Ch6_at_your_service/banquet_hall/banquet_hall.png",
+        "catering/food_expo": "art/scenes/Ch6_at_your_service/food_expo/food_expo.png",
+        "catering/digestive_demonstration": "art/scenes/Ch6_at_your_service/food_expo/digestive_demonstration.png",
+        "catering/public_cooking_exhibition": "art/scenes/Ch6_at_your_service/food_expo/public_cooking_exhibition.png",
+        "catering/backstage_passage": "art/scenes/Ch6_at_your_service/scullery/backstage_passage.png",
+        "catering/industrial_scullery": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery.png",
+        "catering/distribution_hall": "art/scenes/Ch6_at_your_service/distribution_hall/distribution_hall.png",
+        "catering/public_exit": "art/scenes/Ch6_at_your_service/banquet_hall/public_exit.png",
+        "catering/dispatch_yard": "art/scenes/Ch6_at_your_service/distribution_hall/dispatch_yard.png",
+        "catering/service_exit": "art/scenes/Ch6_at_your_service/distribution_hall/service_exit.png",
+        "transportation/exterior": "art/scenes/Ch7_going_nowhere/concourse/exterior.png",
+        "transportation/concourse": "art/scenes/Ch7_going_nowhere/concourse/concourse.png",
+        "transportation/information_desk": "art/scenes/Ch7_going_nowhere/concourse/concourse.png",
+        "transportation/departures_board": "art/scenes/Ch7_going_nowhere/concourse/departures_board.png",
+        "transportation/departures_panel": "art/scenes/Ch7_going_nowhere/concourse/departures_panel.png",
+        "transportation/promenade": "art/scenes/Ch7_going_nowhere/sidewalks/promenade.png",
+        "transportation/sidewalks": "art/scenes/Ch7_going_nowhere/sidewalks/promenade.png",
+        "transportation/leisurely_sidewalk": "art/scenes/Ch7_going_nowhere/sidewalks/leisurely_sidewalk.png",
+        "transportation/business_sidewalk": "art/scenes/Ch7_going_nowhere/sidewalks/business_sidewalk.png",
+        "transportation/executive_entrance": "art/scenes/Ch7_going_nowhere/sidewalks/executive_entrance.png",
+        "transportation/executive_sidewalk": "art/scenes/Ch7_going_nowhere/sidewalks/executive_sidewalk.png",
+        "transportation/sidewalk_controls": "art/scenes/Ch7_going_nowhere/sidewalks/sidewalk_controls.png",
+        "transportation/manual_walkway": "art/scenes/Ch7_going_nowhere/sidewalks/manual_walkway.png",
+        "transportation/auto_approach": "art/scenes/Ch7_going_nowhere/car/auto_approach.png",
+        "transportation/lost_property": "art/scenes/Ch7_going_nowhere/concourse/lost_property.png",
+        "transportation/automobile": "art/scenes/Ch7_going_nowhere/car/automobile.png",
+        "transportation/car_interior": "art/scenes/Ch7_going_nowhere/car/car_interior.png",
+        "transportation/car_toilet": "art/scenes/Ch7_going_nowhere/car/car_toilet.png",
+        "transportation/car_toilet_hazard": "art/scenes/Ch7_going_nowhere/car/car_toilet_hazard.png",
+        "transportation/car_suspension": "art/scenes/Ch7_going_nowhere/car/car_suspension.png",
+        "transportation/taxi_stand": "art/scenes/Ch7_going_nowhere/taxi/taxi_stand.png",
+        "transportation/taxi_driver": "art/scenes/Ch7_going_nowhere/taxi/taxi_driver.png",
+        "transportation/taxi_interior": "art/scenes/Ch7_going_nowhere/taxi/taxi_interior.png",
+        "transportation/monorail_exterior": "art/scenes/Ch7_going_nowhere/monorail/monorail_exterior.png",
+        "transportation/monorail_booth": "art/scenes/Ch7_going_nowhere/monorail/monorail_booth.png",
+        "transportation/monorail_map": "art/scenes/Ch7_going_nowhere/monorail/monorail_map.png",
+        "transportation/monorail_underplatform": "art/scenes/Ch7_going_nowhere/monorail/monorail_underplatform.png",
+        "transportation/monorail_interior": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior.png",
+        "transportation/monorail_window_controls": "art/scenes/Ch7_going_nowhere/monorail/monorail_window_controls.png",
+        "transportation/monorail_pressure_hazard": "art/scenes/Ch7_going_nowhere/monorail/monorail_pressure_hazard.png",
+        "transportation/monorail_motion_assembly": "art/scenes/Ch7_going_nowhere/monorail/monorail_motion_assembly.png",
+        "transportation/monorail_door": "art/scenes/Ch7_going_nowhere/monorail/monorail_door.png",
+        "transportation/monorail_chamber": "art/scenes/Ch7_going_nowhere/monorail/monorail_chamber.png",
+        "transportation/monorail_video": "art/scenes/Ch7_going_nowhere/monorail/monorail_video.png",
+        "transportation/monorail_receiving": "art/scenes/Ch7_going_nowhere/monorail/monorail_receiving.png",
+        "transportation/pneumatic_exterior": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_exterior.png",
+        "transportation/pneumatic_dispatch": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_dispatch.png",
+        "transportation/pneumatic_capsule": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_capsule.png",
+        "transportation/pneumatic_receiving_demo": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_receiving_demo.png",
+        "transportation/pneumatic_map": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_map.png",
+        "transportation/pneumatic_interior": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior.png",
+        "transportation/pneumatic_receiving": "art/scenes/Ch7_going_nowhere/pneumatic/transportation_exchange_pneumatic_receiving.png",
+        "transportation/residential_collection_point": "art/scenes/Ch7_going_nowhere/pneumatic/residential_collection_point.png",
+        "transportation/transportation_exchange": "art/scenes/Ch7_going_nowhere/pneumatic/transportation_exchange.png",
+        "transportation/central_parcel_office": "art/scenes/Ch7_going_nowhere/pneumatic/central_parcel_office.png",
+        "transportation/baggage_exhibit": "art/scenes/Ch7_going_nowhere/baggage/baggage_exhibit.png",
+        "transportation/baggage_intake": "art/scenes/Ch7_going_nowhere/baggage/baggage_intake.png",
+        "transportation/baggage_carousel": "art/scenes/Ch7_going_nowhere/baggage/baggage_carousel.png",
+        "transportation/baggage_sorting": "art/scenes/Ch7_going_nowhere/baggage/baggage_sorting.png",
+        "transportation/baggage_wrapping": "art/scenes/Ch7_going_nowhere/baggage/baggage_wrapping.png",
+        "transportation/baggage_loading": "art/scenes/Ch7_going_nowhere/baggage/baggage_loading.png",
+        "transportation/baggage_vehicle": "art/scenes/Ch7_going_nowhere/baggage/baggage_vehicle.png",
+        "transportation/city_center_road": "art/scenes/Ch7_going_nowhere/street/city_center_road.png",
+        "transportation/traffic_control": "art/scenes/Ch7_going_nowhere/street/traffic_control.png",
+        "transportation/pedestrian_footpath": "art/scenes/Ch7_going_nowhere/street/pedestrian_footpath.png",
+        "transportation/original_bus_stop": "art/scenes/Ch7_going_nowhere/bus/original_bus_stop.png",
+        "transportation/street_furniture": "art/scenes/Ch7_going_nowhere/street/street_furniture.png",
+        "transportation/public_convenience_display": "art/scenes/Ch7_going_nowhere/street/public_convenience_display.png",
+        "transportation/temporary_bus_stop": "art/scenes/Ch7_going_nowhere/bus/temporary_bus_stop.png",
+        "transportation/municipal_bus": "art/scenes/Ch7_going_nowhere/bus/municipal_bus.png",
+        "transportation/exchange_restroom": "art/scenes/Ch7_going_nowhere/pneumatic/exchange_restroom.png",
+        "transportation/central_parcel_street": "art/scenes/Ch7_going_nowhere/pneumatic/central_parcel_street.png",
+        "transportation/residential_street": "art/scenes/Ch7_going_nowhere/street/residential_street.png",
+        "neighborhood/pavement_works": "art/scenes/Ch8_there_goes_the_neighborhood/pavement_works/pavement_works.png",
+        "neighborhood/pedestrian_crossing": "art/scenes/Ch8_there_goes_the_neighborhood/pavement_works/pedestrian_crossing.png",
+        "neighborhood/neighbor_gate": "art/scenes/Ch8_there_goes_the_neighborhood/neighbor_garden/neighbor_gate.png",
+        "neighborhood/neighbor_garden": "art/scenes/Ch8_there_goes_the_neighborhood/neighbor_garden/neighbor_garden.png",
+        "neighborhood/local_shops": "art/scenes/Ch8_there_goes_the_neighborhood/shops/local_shops.png",
+        "neighborhood/automatic_grocer": "art/scenes/Ch8_there_goes_the_neighborhood/shops/automatic_grocer.png",
+        "neighborhood/next_block": "art/scenes/Ch8_there_goes_the_neighborhood/utility_crossing/next_block.png",
+        "neighborhood/utility_crossing": "art/scenes/Ch8_there_goes_the_neighborhood/utility_crossing/utility_crossing.png",
+        "neighborhood/service_footway": "art/scenes/Ch8_there_goes_the_neighborhood/utility_crossing/service_footway.png",
+        "neighborhood/residential_lane": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/residential_lane.png",
+        "neighborhood/arrival_terminal": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/arrival_terminal.png",
+        "neighborhood/newspaper_distributor": "art/scenes/Ch8_there_goes_the_neighborhood/shops/newspaper_distributor.png",
+        "neighborhood/residential_houses": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/residential_houses.png",
+        "neighborhood/household_service_truck": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/household_service_truck.png",
+        "neighborhood/last_houses": "art/scenes/Ch8_there_goes_the_neighborhood/own_street/last_houses.png",
+        "neighborhood/street_lighting": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/street_lighting.png",
+        "neighborhood/own_front_door": "art/scenes/Ch8_there_goes_the_neighborhood/own_street/own_front_door.png"
       },
       "portraits": {
         "ch6_beverage_representative": {
           "backgrounds": {
-            "catering/beverage_promenade": "art/scenes/catering/beverage_promenade_portrait_background.png"
+            "catering/beverage_promenade": "art/scenes/Ch6_at_your_service/beverage_promenade/beverage_promenade_portrait_background.png"
           },
           "poses": {
-            "default": "art/portraits/catering/ch6_beverage_representative.png"
+            "default": "art/portraits/Ch6_at_your_service/beverage_representative/ch6_beverage_representative.png"
           },
           "background": "catering/beverage_promenade",
           "pose": "default"
         },
         "ch6_catering_supervisor": {
           "backgrounds": {
-            "catering/cafeteria": "art/scenes/catering/cafeteria_portrait_background.png"
+            "catering/cafeteria": "art/scenes/Ch6_at_your_service/cafeteria/cafeteria_portrait_background.png"
           },
           "poses": {
-            "default": "art/portraits/catering/ch6_catering_supervisor.png"
+            "default": "art/portraits/Ch6_at_your_service/catering_supervisor/ch6_catering_supervisor.png"
           },
           "background": "catering/cafeteria",
           "pose": "default"
         },
         "ch6_digestive_demonstrator": {
           "backgrounds": {
-            "catering/digestive_demonstration": "art/scenes/catering/digestive_demonstration_portrait_background.png"
+            "catering/digestive_demonstration": "art/scenes/Ch6_at_your_service/food_expo/digestive_demonstration_portrait_background.png"
           },
           "poses": {
-            "default": "art/portraits/catering/ch6_digestive_demonstrator.png"
+            "default": "art/portraits/Ch6_at_your_service/digestive_demonstrator/ch6_digestive_demonstrator.png"
           },
           "background": "catering/digestive_demonstration",
           "pose": "default"
         },
         "ch6_diner": {
           "backgrounds": {
-            "catering/refill_restaurant": "art/scenes/catering/refill_restaurant_portrait_background.png"
+            "catering/refill_restaurant": "art/scenes/Ch6_at_your_service/refill_restaurant/refill_restaurant_portrait_background.png"
           },
           "poses": {
-            "default": "art/portraits/catering/ch6_diner.png"
+            "default": "art/portraits/Ch6_at_your_service/diner/ch6_diner.png"
           },
           "background": "catering/refill_restaurant",
           "pose": "default"
         },
         "ch6_food_presenter": {
           "backgrounds": {
-            "catering/food_expo": "art/scenes/catering/food_expo_portrait_background.png"
+            "catering/food_expo": "art/scenes/Ch6_at_your_service/food_expo/food_expo_portrait_background.png"
           },
           "poses": {
-            "default": "art/portraits/catering/ch6_food_presenter.png"
+            "default": "art/portraits/Ch6_at_your_service/food_presenter/ch6_food_presenter.png"
           },
           "background": "catering/food_expo",
           "pose": "default"
         },
         "ch6_restroom_attendant": {
           "backgrounds": {
-            "catering/restroom_passage": "art/scenes/catering/restroom_passage_portrait_background.png"
+            "catering/restroom_passage": "art/scenes/Ch6_at_your_service/restroom_passage/restroom_passage_portrait_background.png"
           },
           "poses": {
-            "default": "art/portraits/catering/ch6_restroom_attendant.png"
+            "default": "art/portraits/Ch6_at_your_service/restroom_attendant/ch6_restroom_attendant.png"
           },
           "background": "catering/restroom_passage",
           "pose": "default"
         },
         "ch7_automatic_chauffeur": {
           "views": {
-            "transportation/car_interior": "art/portraits/transportation/ch7_automatic_chauffeur_car_interior.png"
+            "transportation/car_interior": "art/portraits/Ch7_going_nowhere/automatic_chauffeur/ch7_automatic_chauffeur_car_interior.png"
           },
           "view": "transportation/car_interior"
         },
         "ch7_baggage_attendant": {
           "backgrounds": {
-            "transportation/baggage_exhibit": "art/scenes/transportation/baggage_exhibit_portrait_background.png"
+            "transportation/baggage_exhibit": "art/scenes/Ch7_going_nowhere/baggage/baggage_exhibit_portrait_background.png"
           },
           "poses": {
-            "default": "art/portraits/transportation/ch7_baggage_attendant.png"
+            "default": "art/portraits/Ch7_going_nowhere/baggage_attendant/ch7_baggage_attendant.png"
           },
           "background": "transportation/baggage_exhibit",
           "pose": "default"
         },
         "ch7_bus_driver": {
           "backgrounds": {
-            "transportation/municipal_bus": "art/scenes/transportation/municipal_bus_portrait_background.png"
+            "transportation/municipal_bus": "art/scenes/Ch7_going_nowhere/bus/municipal_bus_portrait_background.png"
           },
           "poses": {
-            "default": "art/portraits/transportation/ch7_bus_driver.png"
+            "default": "art/portraits/Ch7_going_nowhere/bus_driver/ch7_bus_driver.png"
           },
           "background": "transportation/municipal_bus",
           "pose": "default"
         },
         "ch7_car_salesman": {
           "backgrounds": {
-            "transportation/automobile": "art/scenes/transportation/automobile_portrait_background.png"
+            "transportation/automobile": "art/scenes/Ch7_going_nowhere/car/automobile_portrait_background.png"
           },
           "poses": {
-            "default": "art/portraits/transportation/ch7_car_salesman.png"
+            "default": "art/portraits/Ch7_going_nowhere/car_salesman/ch7_car_salesman.png"
           },
           "background": "transportation/automobile",
           "pose": "default"
         },
         "ch7_elderly_gentleman": {
           "backgrounds": {
-            "transportation/leisurely_sidewalk": "art/scenes/transportation/leisurely_sidewalk_portrait_background.png"
+            "transportation/leisurely_sidewalk": "art/scenes/Ch7_going_nowhere/sidewalks/leisurely_sidewalk_portrait_background.png"
           },
           "poses": {
-            "default": "art/portraits/transportation/ch7_elderly_gentleman.png"
+            "default": "art/portraits/Ch7_going_nowhere/elderly_gentleman/ch7_elderly_gentleman.png"
           },
           "background": "transportation/leisurely_sidewalk",
           "pose": "default"
         },
         "ch7_information_attendant": {
           "backgrounds": {
-            "transportation/information_desk": "art/scenes/transportation/information_desk_portrait_background.png"
+            "transportation/information_desk": "art/scenes/Ch7_going_nowhere/concourse/information_desk_portrait_background.png"
           },
           "poses": {
-            "default": "art/portraits/transportation/ch7_information_attendant.png"
+            "default": "art/portraits/Ch7_going_nowhere/information_attendant/ch7_information_attendant.png"
           },
           "background": "transportation/information_desk",
           "pose": "default"
         },
         "ch7_monorail_attendant": {
           "backgrounds": {
-            "transportation/monorail_booth": "art/scenes/transportation/monorail_booth_portrait_background.png"
+            "transportation/monorail_booth": "art/scenes/Ch7_going_nowhere/monorail/monorail_booth_portrait_background.png"
           },
           "poses": {
-            "default": "art/portraits/transportation/ch7_monorail_attendant.png"
+            "default": "art/portraits/Ch7_going_nowhere/monorail_attendant/ch7_monorail_attendant.png"
           },
           "background": "transportation/monorail_booth",
           "pose": "default"
         },
         "ch7_pneumatic_attendant": {
           "backgrounds": {
-            "transportation/pneumatic_dispatch": "art/scenes/transportation/pneumatic_dispatch_portrait_background.png"
+            "transportation/pneumatic_dispatch": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_dispatch_portrait_background.png"
           },
           "poses": {
-            "default": "art/portraits/transportation/ch7_pneumatic_attendant.png"
+            "default": "art/portraits/Ch7_going_nowhere/pneumatic_attendant/ch7_pneumatic_attendant.png"
           },
           "background": "transportation/pneumatic_dispatch",
           "pose": "default"
         },
         "ch7_taxi_driver": {
           "backgrounds": {
-            "transportation/taxi_driver": "art/scenes/transportation/taxi_driver_portrait_background.png"
+            "transportation/taxi_driver": "art/scenes/Ch7_going_nowhere/taxi/taxi_driver_portrait_background.png"
           },
           "poses": {
-            "default": "art/portraits/transportation/ch7_taxi_driver.png"
+            "default": "art/portraits/Ch7_going_nowhere/taxi_driver/ch7_taxi_driver.png"
           },
           "background": "transportation/taxi_driver",
           "pose": "default"
         },
         "courtesy_conductor": {
           "backgrounds": {
-            "biology_park/concourse_crash": "art/portraits/courtesy_conductor/concourse_crash_background.png"
+            "biology_park/concourse_crash": "art/scenes/Ch2_biology_park/concourse/concourse_crash_background.png"
           },
           "poses": {
-            "talking": "art/portraits/courtesy_conductor/courtesy_conductor_talking.png"
+            "talking": "art/portraits/Ch2_biology_park/courtesy_conductor/courtesy_conductor_talking.png"
           },
           "background": "biology_park/concourse_crash",
           "pose": "talking"
         },
         "groundskeeper": {
           "backgrounds": {
-            "biology_park/groundskeeper": "art/portraits/groundskeeper/groundskeeper_background.png"
+            "biology_park/groundskeeper": "art/scenes/Ch2_biology_park/planting/groundskeeper_background.png"
           },
           "poses": {
-            "idle": "art/portraits/groundskeeper/groundskeeper_idle.png"
+            "idle": "art/portraits/Ch2_biology_park/groundskeeper/groundskeeper_idle.png"
           },
           "background": "biology_park/groundskeeper",
           "pose": "idle"
         },
         "hotel_auction_clerk": {
           "backgrounds": {
-            "grand_bellevue/lobby": "art/portraits/grand_bellevue/backgrounds/lobby.png"
+            "grand_bellevue/lobby": "art/scenes/Ch4_something_old_something_sold/lobby/lobby_portrait_background.png"
           },
           "poses": {
-            "precise": "art/portraits/grand_bellevue/hotel_auction_clerk/precise.png"
+            "precise": "art/portraits/Ch4_something_old_something_sold/hotel_auction_clerk/precise.png"
           },
           "background": "grand_bellevue/lobby",
           "pose": "precise"
         },
         "hotel_auctioneer": {
           "backgrounds": {
-            "grand_bellevue/lobby": "art/portraits/grand_bellevue/backgrounds/lobby.png"
+            "grand_bellevue/lobby": "art/scenes/Ch4_something_old_something_sold/lobby/lobby_portrait_background.png"
           },
           "poses": {
-            "showman": "art/portraits/grand_bellevue/hotel_auctioneer/showman.png",
-            "delighted": "art/portraits/grand_bellevue/hotel_auctioneer/delighted.png",
-            "disappointed": "art/portraits/grand_bellevue/hotel_auctioneer/disappointed.png"
+            "showman": "art/portraits/Ch4_something_old_something_sold/hotel_auctioneer/showman.png",
+            "delighted": "art/portraits/Ch4_something_old_something_sold/hotel_auctioneer/delighted.png",
+            "disappointed": "art/portraits/Ch4_something_old_something_sold/hotel_auctioneer/disappointed.png"
           },
           "background": "grand_bellevue/lobby",
           "pose": "delighted"
         },
         "hotel_boiler_engineer": {
           "backgrounds": {
-            "grand_bellevue/boiler_room": "art/portraits/grand_bellevue/backgrounds/boiler_room.png",
-            "grand_bellevue/service_passage": "art/portraits/grand_bellevue/backgrounds/service_passage.png"
+            "grand_bellevue/boiler_room": "art/scenes/Ch4_something_old_something_sold/boiler_room/boiler_room_portrait_background.png",
+            "grand_bellevue/service_passage": "art/scenes/Ch4_something_old_something_sold/service_passage/service_passage_portrait_background.png"
           },
           "poses": {
-            "careful": "art/portraits/grand_bellevue/hotel_boiler_engineer/careful.png",
-            "pleased": "art/portraits/grand_bellevue/hotel_boiler_engineer/pleased.png",
-            "defeated": "art/portraits/grand_bellevue/hotel_boiler_engineer/defeated.png"
+            "careful": "art/portraits/Ch4_something_old_something_sold/hotel_boiler_engineer/careful.png",
+            "pleased": "art/portraits/Ch4_something_old_something_sold/hotel_boiler_engineer/pleased.png",
+            "defeated": "art/portraits/Ch4_something_old_something_sold/hotel_boiler_engineer/defeated.png"
           },
           "background": "grand_bellevue/boiler_room",
           "pose": "careful"
         },
         "hotel_bride": {
           "backgrounds": {
-            "grand_bellevue/lobby": "art/portraits/grand_bellevue/backgrounds/lobby.png"
+            "grand_bellevue/lobby": "art/scenes/Ch4_something_old_something_sold/lobby/lobby_portrait_background.png"
           },
           "poses": {
-            "determined": "art/portraits/grand_bellevue/hotel_bride/determined.png",
-            "grateful": "art/portraits/grand_bellevue/hotel_bride/grateful.png",
-            "helpful": "art/portraits/grand_bellevue/hotel_bride/helpful.png"
+            "determined": "art/portraits/Ch4_something_old_something_sold/hotel_bride/determined.png",
+            "grateful": "art/portraits/Ch4_something_old_something_sold/hotel_bride/grateful.png",
+            "helpful": "art/portraits/Ch4_something_old_something_sold/hotel_bride/helpful.png"
           },
           "background": "grand_bellevue/lobby",
           "pose": "determined"
         },
         "hotel_commodore_bixby": {
           "backgrounds": {
-            "grand_bellevue/ballroom": "art/portraits/grand_bellevue/backgrounds/ballroom.png"
+            "grand_bellevue/ballroom": "art/scenes/Ch4_something_old_something_sold/ballroom/ballroom_portrait_background.png"
           },
           "poses": {
-            "delighted": "art/portraits/grand_bellevue/hotel_commodore_bixby/delighted.png"
+            "delighted": "art/portraits/Ch4_something_old_something_sold/hotel_commodore_bixby/delighted.png"
           },
           "background": "grand_bellevue/ballroom",
           "pose": "delighted"
         },
         "hotel_groom": {
           "backgrounds": {
-            "grand_bellevue/maintenance": "art/portraits/grand_bellevue/backgrounds/maintenance.png"
+            "grand_bellevue/maintenance": "art/scenes/Ch4_something_old_something_sold/service_passage/maintenance_portrait_background.png"
           },
           "poses": {
-            "nervous": "art/portraits/grand_bellevue/hotel_groom/nervous.png",
-            "relieved": "art/portraits/grand_bellevue/hotel_groom/relieved.png"
+            "nervous": "art/portraits/Ch4_something_old_something_sold/hotel_groom/nervous.png",
+            "relieved": "art/portraits/Ch4_something_old_something_sold/hotel_groom/relieved.png"
           },
           "background": "grand_bellevue/maintenance",
           "pose": "nervous"
         },
         "hotel_plumber": {
           "backgrounds": {
-            "grand_bellevue/restroom": "art/portraits/grand_bellevue/backgrounds/restroom.png"
+            "grand_bellevue/restroom": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_portrait_background.png"
           },
           "poses": {
-            "worried": "art/portraits/grand_bellevue/hotel_plumber/worried.png"
+            "worried": "art/portraits/Ch4_something_old_something_sold/hotel_plumber/worried.png"
           },
           "background": "grand_bellevue/restroom",
           "pose": "worried"
         },
         "hotel_plumber_assistant": {
           "backgrounds": {
-            "grand_bellevue/restroom": "art/portraits/grand_bellevue/backgrounds/restroom.png"
+            "grand_bellevue/restroom": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_portrait_background.png"
           },
           "poses": {
-            "pleased": "art/portraits/grand_bellevue/hotel_plumber_assistant/pleased.png"
+            "pleased": "art/portraits/Ch4_something_old_something_sold/hotel_plumber_assistant/pleased.png"
           },
           "background": "grand_bellevue/restroom",
           "pose": "pleased"
         },
         "hotel_porter": {
           "backgrounds": {
-            "grand_bellevue/restroom": "art/portraits/grand_bellevue/backgrounds/restroom.png",
-            "grand_bellevue/lobby": "art/portraits/grand_bellevue/backgrounds/lobby.png",
-            "grand_bellevue/service_passage": "art/portraits/grand_bellevue/backgrounds/service_passage.png"
+            "grand_bellevue/restroom": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_portrait_background.png",
+            "grand_bellevue/lobby": "art/scenes/Ch4_something_old_something_sold/lobby/lobby_portrait_background.png",
+            "grand_bellevue/service_passage": "art/scenes/Ch4_something_old_something_sold/service_passage/service_passage_portrait_background.png"
           },
           "poses": {
-            "businesslike": "art/portraits/grand_bellevue/hotel_porter/businesslike.png",
-            "uncertain": "art/portraits/grand_bellevue/hotel_porter/uncertain.png",
-            "alarmed": "art/portraits/grand_bellevue/hotel_porter/alarmed.png",
-            "practical": "art/portraits/grand_bellevue/hotel_porter/practical.png"
+            "businesslike": "art/portraits/Ch4_something_old_something_sold/hotel_porter/businesslike.png",
+            "uncertain": "art/portraits/Ch4_something_old_something_sold/hotel_porter/uncertain.png",
+            "alarmed": "art/portraits/Ch4_something_old_something_sold/hotel_porter/alarmed.png",
+            "practical": "art/portraits/Ch4_something_old_something_sold/hotel_porter/practical.png"
           },
           "background": "grand_bellevue/lobby",
           "pose": "alarmed"
         },
         "hotel_salvage_foreman": {
           "backgrounds": {
-            "grand_bellevue/loading_dock": "art/portraits/grand_bellevue/backgrounds/loading_dock.png"
+            "grand_bellevue/loading_dock": "art/scenes/Ch4_something_old_something_sold/loading/loading_dock_portrait_background.png"
           },
           "poses": {
-            "annoyed": "art/portraits/grand_bellevue/hotel_salvage_foreman/annoyed.png"
+            "annoyed": "art/portraits/Ch4_something_old_something_sold/hotel_salvage_foreman/annoyed.png"
           },
           "background": "grand_bellevue/loading_dock",
           "pose": "annoyed"
         },
         "hotel_wedding_assistant": {
           "backgrounds": {
-            "grand_bellevue/staff_lavatory": "art/portraits/grand_bellevue/backgrounds/staff_lavatory.png"
+            "grand_bellevue/staff_lavatory": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory_portrait_background.png"
           },
           "poses": {
-            "busy": "art/portraits/grand_bellevue/hotel_wedding_assistant/busy.png",
-            "apologetic": "art/portraits/grand_bellevue/hotel_wedding_assistant/apologetic.png"
+            "busy": "art/portraits/Ch4_something_old_something_sold/hotel_wedding_assistant/busy.png",
+            "apologetic": "art/portraits/Ch4_something_old_something_sold/hotel_wedding_assistant/apologetic.png"
           },
           "background": "grand_bellevue/staff_lavatory",
           "pose": "apologetic"
         },
         "hotel_wedding_organizer": {
           "backgrounds": {
-            "grand_bellevue/ballroom": "art/portraits/grand_bellevue/backgrounds/ballroom.png"
+            "grand_bellevue/ballroom": "art/scenes/Ch4_something_old_something_sold/ballroom/ballroom_portrait_background.png"
           },
           "poses": {
-            "urgent": "art/portraits/grand_bellevue/hotel_wedding_organizer/urgent.png"
+            "urgent": "art/portraits/Ch4_something_old_something_sold/hotel_wedding_organizer/urgent.png"
           },
           "background": "grand_bellevue/ballroom",
           "pose": "urgent"
         },
         "house": {
           "views": {
-            "house_of_tomorrow/foyer": "art/portraits/house/foyer_conversation.png",
-            "house_of_tomorrow/lounge": "art/portraits/house/lounge_conversation.png",
-            "house_of_tomorrow/dining": "art/portraits/house/dining_conversation.png",
-            "house_of_tomorrow/portrait_gallery": "art/portraits/house/portrait_gallery_conversation.png"
+            "house_of_tomorrow/foyer": "art/portraits/Ch1_house_of_tomorrow/house/foyer_conversation.png",
+            "house_of_tomorrow/lounge": "art/portraits/Ch1_house_of_tomorrow/house/lounge_conversation.png",
+            "house_of_tomorrow/dining": "art/portraits/Ch1_house_of_tomorrow/house/dining_conversation.png",
+            "house_of_tomorrow/portrait_gallery": "art/portraits/Ch1_house_of_tomorrow/house/portrait_gallery_conversation.png"
           },
           "view": "house_of_tomorrow/dining"
         },
         "park_keeper": {
           "backgrounds": {
-            "security_park/keeper_hut": "art/scenes/security_park/keeper_hut_portrait_background.png"
+            "security_park/keeper_hut": "art/scenes/Ch5_for_your_protection/lake/keeper_hut_portrait_background.png"
           },
           "poses": {
-            "default": "art/portraits/security_park/park_keeper.png"
+            "default": "art/portraits/Ch5_for_your_protection/park_keeper/park_keeper.png"
           },
           "background": "security_park/keeper_hut",
           "pose": "default"
         },
         "park_representative": {
           "backgrounds": {
-            "security_park/pavilion_stand": "art/scenes/security_park/pavilion_stand_portrait_background.png"
+            "security_park/pavilion_stand": "art/scenes/Ch5_for_your_protection/pavilion/pavilion_stand_portrait_background.png"
           },
           "poses": {
-            "default": "art/portraits/security_park/park_representative.png"
+            "default": "art/portraits/Ch5_for_your_protection/park_representative/park_representative.png"
           },
           "background": "security_park/pavilion_stand",
           "pose": "default"
         },
         "pavilion_attendant": {
           "backgrounds": {
-            "pavilion_reboot/restroom_entrance": "art/portraits/pavilion_reboot/backgrounds/restroom_entrance.png",
-            "pavilion_reboot/record_printer": "art/portraits/pavilion_reboot/backgrounds/record_printer.png",
-            "pavilion_reboot/record_scanner": "art/portraits/pavilion_reboot/backgrounds/record_scanner.png",
-            "pavilion_reboot/service_exit": "art/portraits/pavilion_reboot/backgrounds/service_exit.png",
-            "pavilion_reboot/courtesy_stage": "art/portraits/pavilion_reboot/backgrounds/courtesy_stage.png"
+            "pavilion_reboot/restroom_entrance": "art/scenes/Ch3_the_peoples_pavilion/restroom/restroom_entrance_portrait_background.png",
+            "pavilion_reboot/record_printer": "art/scenes/Ch3_the_peoples_pavilion/restroom/record_printer_portrait_background.png",
+            "pavilion_reboot/record_scanner": "art/scenes/Ch3_the_peoples_pavilion/restroom/record_scanner_portrait_background.png",
+            "pavilion_reboot/service_exit": "art/scenes/Ch3_the_peoples_pavilion/backstage/service_exit_portrait_background.png",
+            "pavilion_reboot/courtesy_stage": "art/scenes/Ch3_the_peoples_pavilion/stages/courtesy_stage_portrait_background.png"
           },
           "poses": {
-            "idle": "art/portraits/pavilion_reboot/pavilion_attendant/idle.png",
-            "alarmed": "art/portraits/pavilion_reboot/pavilion_attendant/alarmed.png",
-            "quiet": "art/portraits/pavilion_reboot/pavilion_attendant/quiet.png"
+            "idle": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/idle.png",
+            "alarmed": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/alarmed.png",
+            "quiet": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/quiet.png"
           },
           "background": "pavilion_reboot/courtesy_stage",
           "pose": "alarmed"
         },
         "pavilion_presenter": {
           "backgrounds": {
-            "pavilion_reboot/human_verification_stage": "art/portraits/pavilion_reboot/backgrounds/human_verification_stage.png",
-            "pavilion_reboot/urgency_stage": "art/portraits/pavilion_reboot/backgrounds/urgency_stage.png",
-            "pavilion_reboot/surprise_stage": "art/portraits/pavilion_reboot/backgrounds/surprise_stage.png",
-            "pavilion_reboot/service_exit": "art/portraits/pavilion_reboot/backgrounds/service_exit.png"
+            "pavilion_reboot/human_verification_stage": "art/scenes/Ch3_the_peoples_pavilion/stages/human_verification_stage_portrait_background.png",
+            "pavilion_reboot/urgency_stage": "art/scenes/Ch3_the_peoples_pavilion/stages/urgency_stage_portrait_background.png",
+            "pavilion_reboot/surprise_stage": "art/scenes/Ch3_the_peoples_pavilion/stages/surprise_stage_portrait_background.png",
+            "pavilion_reboot/service_exit": "art/scenes/Ch3_the_peoples_pavilion/backstage/service_exit_portrait_background.png"
           },
           "poses": {
-            "idle": "art/portraits/pavilion_reboot/pavilion_presenter/idle.png",
-            "excited": "art/portraits/pavilion_reboot/pavilion_presenter/excited.png",
-            "alarmed": "art/portraits/pavilion_reboot/pavilion_presenter/alarmed.png",
-            "relieved": "art/portraits/pavilion_reboot/pavilion_presenter/relieved.png"
+            "idle": "art/portraits/Ch3_the_peoples_pavilion/pavilion_presenter/idle.png",
+            "excited": "art/portraits/Ch3_the_peoples_pavilion/pavilion_presenter/excited.png",
+            "alarmed": "art/portraits/Ch3_the_peoples_pavilion/pavilion_presenter/alarmed.png",
+            "relieved": "art/portraits/Ch3_the_peoples_pavilion/pavilion_presenter/relieved.png"
           },
           "background": "pavilion_reboot/human_verification_stage",
           "pose": "alarmed"
         },
         "receptionist": {
           "backgrounds": {
-            "exposition/reception": "art/portraits/receptionist/reception_background.png"
+            "exposition/reception": "art/scenes/Ch0_the_last_good_day/conference_hall/reception_background.png"
           },
           "poses": {
-            "default": "art/portraits/receptionist/receptionist_idle.png"
+            "default": "art/portraits/Ch0_the_last_good_day/receptionist/receptionist_idle.png"
           },
           "background": "exposition/reception",
           "pose": "default"
         },
         "termination_drone": {
           "backgrounds": {
-            "workplace/corridor": "art/portraits/termination_drone/corridor_background.png"
+            "workplace/corridor": "art/scenes/Ch0_the_last_good_day/workplace/corridor_background.png"
           },
           "poses": {
-            "slot_closed": "art/portraits/termination_drone/drone_slot_closed.png",
-            "paper_extended": "art/portraits/termination_drone/drone_paper_extended.png"
+            "slot_closed": "art/portraits/Ch0_the_last_good_day/termination_drone/drone_slot_closed.png",
+            "paper_extended": "art/portraits/Ch0_the_last_good_day/termination_drone/drone_paper_extended.png"
           },
           "background": "workplace/corridor",
           "pose": "paper_extended"
@@ -7278,64 +7278,64 @@
         "house_of_tomorrow/portrait_gallery/album": {
           "pages": [
             {
-              "path": "art/focus/house_of_tomorrow/album_page_1.png",
+              "path": "art/focus/Ch1_house_of_tomorrow/portrait_gallery/album_page_1.png",
               "paragraphs": 1
             },
             {
-              "path": "art/focus/house_of_tomorrow/album_page_2.png",
+              "path": "art/focus/Ch1_house_of_tomorrow/portrait_gallery/album_page_2.png",
               "paragraphs": 1
             },
             {
-              "path": "art/focus/house_of_tomorrow/album_page_3.png",
+              "path": "art/focus/Ch1_house_of_tomorrow/portrait_gallery/album_page_3.png",
               "paragraphs": 2
             }
           ]
         },
-        "biology_park/public_exit/aid_box_open": "art/focus/biology_park/aid_box_open.png",
-        "biology_park/maintenance_exit/decontamination_kit_open": "art/focus/biology_park/decontamination_kit_open.png",
-        "biology_park/agricultural_customs/exposure_dispenser_open": "art/focus/biology_park/exposure_dispenser_open.png",
-        "grand_bellevue/maintenance/water_isolator": "art/focus/grand_bellevue/maintenance/water_isolator.png",
-        "grand_bellevue/restroom/lot_14_receipt": "art/focus/grand_bellevue/restroom/lot_14_receipt.png",
-        "grand_bellevue/restroom/master_isolator": "art/focus/grand_bellevue/restroom/master_isolator.png",
-        "grand_bellevue/auction_floor/chair_armrest": "art/focus/grand_bellevue/auction_floor/chair_armrest.png",
-        "grand_bellevue/collection_stairs/chair_armrest": "art/focus/grand_bellevue/collection_stairs/chair_armrest.png",
-        "grand_bellevue/bridal_privacy_panel": "art/focus/grand_bellevue/bridal_privacy_panel.png",
-        "grand_bellevue/autofit_gown": "art/focus/grand_bellevue/autofit_gown.png",
-        "grand_bellevue/three_seashells": "art/focus/grand_bellevue/three_seashells.png",
-        "catering/restroom_passage/doorway": "art/focus/catering/restroom_passage/doorway.png",
-        "catering/refill_restaurant/table_mechanism": "art/focus/catering/refill_restaurant/table_mechanism.png",
-        "catering/beverage_promenade/dispenser": "art/focus/catering/beverage_promenade/dispenser.png",
-        "catering/food_expo/nutritional_analyser": "art/focus/catering/food_expo/nutritional_analyser.png",
-        "catering/food_expo/six_second_dinner": "art/focus/catering/food_expo/six_second_dinner.png",
-        "catering/digestive_demonstration/cutaway_toilet": "art/focus/catering/digestive_demonstration/cutaway_toilet.png",
-        "catering/public_cooking_exhibition/pudding_mould": "art/focus/catering/public_cooking_exhibition/pudding_mould.png",
-        "catering/delivery_entrance/crockery_intake": "art/focus/catering/delivery_entrance/crockery_intake.png",
-        "catering/industrial_scullery/washer": "art/focus/catering/industrial_scullery/washer.png",
-        "catering/industrial_scullery/pressure_cabinet": "art/focus/catering/industrial_scullery/pressure_cabinet.png",
-        "catering/banquet_hall/reception_machine": "art/focus/catering/banquet_hall/reception_machine.png",
-        "catering/distribution_hall/delivery_machine": "art/focus/catering/distribution_hall/delivery_machine.png",
-        "catering/distribution_hall/packing_counter": "art/focus/catering/distribution_hall/packing_counter.png",
-        "transportation/car_toilet/convenience": "art/focus/transportation/car_toilet/convenience.png",
-        "transportation/taxi_map": "art/focus/transportation/taxi_map.png",
-        "transportation/taxi_driver": "art/focus/transportation/taxi_driver.png",
-        "neighborhood/pavement_reconditioner": "art/focus/neighborhood/pavement_reconditioner.png",
-        "neighborhood/irrigation_detector": "art/focus/neighborhood/irrigation_detector.png",
-        "neighborhood/bottle_return": "art/focus/neighborhood/bottle_return.png",
-        "neighborhood/post_box": "art/focus/neighborhood/post_box.png",
-        "neighborhood/bridge_control": "art/focus/neighborhood/bridge_control.png",
-        "neighborhood/service_indicators": "art/focus/neighborhood/service_indicators.png",
-        "neighborhood/news_headline": "art/focus/neighborhood/news_headline.png",
-        "neighborhood/news_sample": "art/focus/neighborhood/news_sample.png",
-        "neighborhood/repair_exchange": "art/focus/neighborhood/repair_exchange.png",
-        "neighborhood/refuse_label": "art/focus/neighborhood/refuse_label.png",
-        "neighborhood/lighting_control": "art/focus/neighborhood/lighting_control.png"
+        "biology_park/public_exit/aid_box_open": "art/focus/Ch2_biology_park/customs/aid_box_open.png",
+        "biology_park/maintenance_exit/decontamination_kit_open": "art/focus/Ch2_biology_park/maintenance/decontamination_kit_open.png",
+        "biology_park/agricultural_customs/exposure_dispenser_open": "art/focus/Ch2_biology_park/customs/exposure_dispenser_open.png",
+        "grand_bellevue/maintenance/water_isolator": "art/focus/Ch4_something_old_something_sold/service_passage/water_isolator.png",
+        "grand_bellevue/restroom/lot_14_receipt": "art/focus/Ch4_something_old_something_sold/restroom/lot_14_receipt.png",
+        "grand_bellevue/restroom/master_isolator": "art/focus/Ch4_something_old_something_sold/restroom/master_isolator.png",
+        "grand_bellevue/auction_floor/chair_armrest": "art/focus/Ch4_something_old_something_sold/lobby/auction_chair_armrest.png",
+        "grand_bellevue/collection_stairs/chair_armrest": "art/focus/Ch4_something_old_something_sold/service_passage/collection_chair_armrest.png",
+        "grand_bellevue/bridal_privacy_panel": "art/focus/Ch4_something_old_something_sold/bridal_suite/bridal_privacy_panel.png",
+        "grand_bellevue/autofit_gown": "art/focus/Ch4_something_old_something_sold/bridal_suite/autofit_gown.png",
+        "grand_bellevue/three_seashells": "art/focus/Ch4_something_old_something_sold/bridal_suite/three_seashells.png",
+        "catering/restroom_passage/doorway": "art/focus/Ch6_at_your_service/restroom_passage/restroom_doorway.png",
+        "catering/refill_restaurant/table_mechanism": "art/focus/Ch6_at_your_service/refill_restaurant/refill_table_mechanism.png",
+        "catering/beverage_promenade/dispenser": "art/focus/Ch6_at_your_service/beverage_promenade/beverage_dispenser.png",
+        "catering/food_expo/nutritional_analyser": "art/focus/Ch6_at_your_service/food_expo/nutritional_analyser.png",
+        "catering/food_expo/six_second_dinner": "art/focus/Ch6_at_your_service/food_expo/six_second_dinner.png",
+        "catering/digestive_demonstration/cutaway_toilet": "art/focus/Ch6_at_your_service/food_expo/cutaway_toilet.png",
+        "catering/public_cooking_exhibition/pudding_mould": "art/focus/Ch6_at_your_service/food_expo/pudding_mould.png",
+        "catering/delivery_entrance/crockery_intake": "art/focus/Ch6_at_your_service/cafeteria/crockery_intake.png",
+        "catering/industrial_scullery/washer": "art/focus/Ch6_at_your_service/scullery/washer.png",
+        "catering/industrial_scullery/pressure_cabinet": "art/focus/Ch6_at_your_service/scullery/pressure_cabinet.png",
+        "catering/banquet_hall/reception_machine": "art/focus/Ch6_at_your_service/banquet_hall/reception_machine.png",
+        "catering/distribution_hall/delivery_machine": "art/focus/Ch6_at_your_service/distribution_hall/delivery_machine.png",
+        "catering/distribution_hall/packing_counter": "art/focus/Ch6_at_your_service/distribution_hall/packing_counter.png",
+        "transportation/car_toilet/convenience": "art/focus/Ch7_going_nowhere/car/car_toilet_convenience.png",
+        "transportation/taxi_map": "art/focus/Ch7_going_nowhere/taxi/taxi_map.png",
+        "transportation/taxi_driver": "art/focus/Ch7_going_nowhere/taxi/taxi_driver.png",
+        "neighborhood/pavement_reconditioner": "art/focus/Ch8_there_goes_the_neighborhood/pavement_works/pavement_reconditioner.png",
+        "neighborhood/irrigation_detector": "art/focus/Ch8_there_goes_the_neighborhood/neighbor_garden/irrigation_detector.png",
+        "neighborhood/bottle_return": "art/focus/Ch8_there_goes_the_neighborhood/shops/bottle_return.png",
+        "neighborhood/post_box": "art/focus/Ch8_there_goes_the_neighborhood/shops/post_box.png",
+        "neighborhood/bridge_control": "art/focus/Ch8_there_goes_the_neighborhood/utility_crossing/bridge_control.png",
+        "neighborhood/service_indicators": "art/focus/Ch8_there_goes_the_neighborhood/utility_crossing/service_indicators.png",
+        "neighborhood/news_headline": "art/focus/Ch8_there_goes_the_neighborhood/shops/news_headline.png",
+        "neighborhood/news_sample": "art/focus/Ch8_there_goes_the_neighborhood/shops/news_sample.png",
+        "neighborhood/repair_exchange": "art/focus/Ch8_there_goes_the_neighborhood/residential_street/repair_exchange.png",
+        "neighborhood/refuse_label": "art/focus/Ch8_there_goes_the_neighborhood/residential_street/refuse_label.png",
+        "neighborhood/lighting_control": "art/focus/Ch8_there_goes_the_neighborhood/residential_street/lighting_control.png"
       },
       "sceneStates": {
         "house_of_tomorrow/foyer": [
           {
             "id": "named_plant_pedestal",
             "layer": "overlay",
-            "path": "art/scenes/house_of_tomorrow/states/foyer_named_plant_pedestal.png",
+            "path": "art/scenes/Ch1_house_of_tomorrow/foyer/foyer_named_plant_pedestal.png",
             "at": [
               "chapter-01:plant_adoption"
             ],
@@ -7349,7 +7349,7 @@
           {
             "id": "stored_desk_plant",
             "layer": "overlay",
-            "path": "art/scenes/house_of_tomorrow/states/storage_stored_desk_plant.png",
+            "path": "art/scenes/Ch1_house_of_tomorrow/storage/storage_stored_desk_plant.png",
             "if": {
               "flagIs": [
                 "house_stored_item",
@@ -7362,7 +7362,7 @@
           {
             "id": "stored_red_stapler",
             "layer": "overlay",
-            "path": "art/scenes/house_of_tomorrow/states/storage_stored_red_stapler.png",
+            "path": "art/scenes/Ch1_house_of_tomorrow/storage/storage_stored_red_stapler.png",
             "if": {
               "flagIs": [
                 "house_stored_item",
@@ -7375,7 +7375,7 @@
           {
             "id": "stored_rubber_band_ball",
             "layer": "overlay",
-            "path": "art/scenes/house_of_tomorrow/states/storage_stored_rubber_band_ball.png",
+            "path": "art/scenes/Ch1_house_of_tomorrow/storage/storage_stored_rubber_band_ball.png",
             "if": {
               "flagIs": [
                 "house_stored_item",
@@ -7388,7 +7388,7 @@
           {
             "id": "stored_timing_clicker",
             "layer": "overlay",
-            "path": "art/scenes/house_of_tomorrow/states/storage_stored_timing_clicker.png",
+            "path": "art/scenes/Ch1_house_of_tomorrow/storage/storage_stored_timing_clicker.png",
             "if": {
               "flagIs": [
                 "house_stored_item",
@@ -7403,7 +7403,7 @@
           {
             "id": "returns_display",
             "layer": "overlay",
-            "path": "art/scenes/house_of_tomorrow/states/utility_exit_returns_display.png",
+            "path": "art/scenes/Ch1_house_of_tomorrow/utility_exit/utility_exit_returns_display.png",
             "if": {
               "flag": "equipment_registered"
             }
@@ -7413,7 +7413,7 @@
           {
             "id": "album_removed",
             "layer": "replace",
-            "path": "art/scenes/house_of_tomorrow/states/portrait_gallery_album_removed.png",
+            "path": "art/scenes/Ch1_house_of_tomorrow/portrait_gallery/portrait_gallery_album_removed.png",
             "focus": "house_of_tomorrow/portrait_gallery/album"
           }
         ],
@@ -7421,7 +7421,7 @@
           {
             "id": "redesign_20261201_crew",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/loading_lane_redesign_20261201_crew.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/loading/loading_lane_redesign_20261201_crew.png",
             "at": [
               "chapter-04:entry_locomotion_fail"
             ]
@@ -7431,7 +7431,7 @@
           {
             "id": "redesign_20261201_sofa",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/service_alley_redesign_20261201_sofa.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/loading/service_alley_redesign_20261201_sofa.png",
             "at": [
               "chapter-04:entry_presenter_help_end"
             ]
@@ -7439,7 +7439,7 @@
           {
             "id": "redesign_20261201_delivery",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/service_alley_redesign_20261201_delivery.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/loading/service_alley_redesign_20261201_delivery.png",
             "at": [
               "chapter-04:entry_attendant_honest_end"
             ]
@@ -7449,7 +7449,7 @@
           {
             "id": "continuity_20261202_quiet",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/wedding_entry_continuity_20261202_quiet.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/ballroom/wedding_entry_continuity_20261202_quiet.png",
             "at": [
               "chapter-04:entry_door_reverse_end"
             ]
@@ -7459,7 +7459,7 @@
           {
             "id": "redesign_20261201_base",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/lobby_redesign_20261201_base.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/lobby/lobby_redesign_20261201_base.png",
             "at": [
               "chapter-04:entry_backstage_exit",
               "chapter-04:hotel_lobby_view",
@@ -7497,7 +7497,7 @@
           {
             "id": "redesign_20261201_cake",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/loading_dock_redesign_20261201_cake.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/loading/loading_dock_redesign_20261201_cake.png",
             "at": [
               "chapter-04:hotel_service_arrival",
               "chapter-04:hotel_service_foreman",
@@ -7509,7 +7509,7 @@
           {
             "id": "redesign_20261201_organizer_florist",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/ballroom_redesign_20261201_organizer_florist.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/ballroom/ballroom_redesign_20261201_organizer_florist.png",
             "at": [
               "chapter-04:hotel_bridal_organizer",
               "chapter-04:hotel_wedding_arrival"
@@ -7520,7 +7520,7 @@
           {
             "id": "redesign_20261201_contained",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_contained.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_redesign_20261201_contained.png",
             "at": [
               "chapter-04:hotel_restroom_entry",
               "chapter-04:hotel_restroom_plumber",
@@ -7533,7 +7533,7 @@
           {
             "id": "redesign_20261201_active_jet",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_active_jet.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_redesign_20261201_active_jet.png",
             "at": [
               "chapter-04:hotel_wheel_buyer_lead",
               "chapter-04:hotel_lot_receipt_study"
@@ -7542,7 +7542,7 @@
           {
             "id": "redesign_20261201_flooded_eddie",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_flooded_eddie.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_redesign_20261201_flooded_eddie.png",
             "at": [
               "chapter-04:hotel_valve_flood"
             ]
@@ -7550,7 +7550,7 @@
           {
             "id": "redesign_20261201_crane",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_crane.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_redesign_20261201_crane.png",
             "at": [
               "chapter-04:hotel_stall_porter_protest",
               "chapter-04:hotel_stall_crane_success",
@@ -7562,7 +7562,7 @@
           {
             "id": "redesign_20261201_base",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/maintenance_redesign_20261201_base.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/service_passage/maintenance_redesign_20261201_base.png",
             "at": [
               "chapter-04:hotel_pipe_tunnel",
               "chapter-04:hotel_isolator_panel",
@@ -7580,7 +7580,7 @@
           {
             "id": "redesign_20261201_base",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/service_stairs_redesign_20261201_base.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/service_passage/service_stairs_redesign_20261201_base.png",
             "at": [
               "chapter-04:hotel_maintenance_dock_exit"
             ]
@@ -7590,7 +7590,7 @@
           {
             "id": "continuity_20261202_quiet",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/refreshment_table_continuity_20261202_quiet.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/ballroom/refreshment_table_continuity_20261202_quiet.png",
             "at": [
               "chapter-04:hotel_commodore_bixby",
               "chapter-04:hotel_bixby_emergency",
@@ -7602,7 +7602,7 @@
           {
             "id": "redesign_20261201_base",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/service_passage_redesign_20261201_base.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/service_passage/service_passage_redesign_20261201_base.png",
             "at": [
               "chapter-04:hotel_bride_service_shortcut",
               "chapter-04:hotel_wedding_service_shortcut",
@@ -7612,7 +7612,7 @@
           {
             "id": "redesign_20261201_porter_chair",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/service_passage_redesign_20261201_porter_chair.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/service_passage/service_passage_redesign_20261201_porter_chair.png",
             "at": [
               "chapter-04:hotel_chair_follow_collection",
               "chapter-04:hotel_chair_staff_escort_loading",
@@ -7633,7 +7633,7 @@
           {
             "id": "redesign_20261201_base",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/boiler_access_redesign_20261201_base.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/boiler_access_redesign_20261201_base.png",
             "at": [
               "chapter-04:hotel_collection_slip_unnoticed",
               "chapter-04:hotel_collection_slip_spotted"
@@ -7644,7 +7644,7 @@
           {
             "id": "redesign_20261201_base",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_base.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory_redesign_20261201_base.png",
             "at": [
               "chapter-04:hotel_staff_lavatory_storage"
             ]
@@ -7652,7 +7652,7 @@
           {
             "id": "redesign_20261201_sold",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_sold.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory_redesign_20261201_sold.png",
             "at": [
               "chapter-04:hotel_staff_lavatory_move_boxes"
             ]
@@ -7660,7 +7660,7 @@
           {
             "id": "redesign_20261201_permit",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_permit.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory_redesign_20261201_permit.png",
             "at": [
               "chapter-04:hotel_staff_lavatory_temporary_use_permit"
             ]
@@ -7670,7 +7670,7 @@
           {
             "id": "redesign_20261201_base",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/boiler_room_redesign_20261201_base.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/boiler_room_redesign_20261201_base.png",
             "at": [
               "chapter-04:hotel_boiler_pressure_intro",
               "chapter-04:hotel_boiler_pressure_relieved",
@@ -7684,7 +7684,7 @@
           {
             "id": "redesign_20261201_base",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/bridal_dressing_room_redesign_20261201_base.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/bridal_suite/bridal_dressing_room_redesign_20261201_base.png",
             "at": [
               "chapter-04:hotel_bridal_room",
               "chapter-04:hotel_bridal_door_knock",
@@ -7707,7 +7707,7 @@
           {
             "id": "continuity_20261202_quiet",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/bridal_corridor_continuity_20261202_quiet.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/service_passage/bridal_corridor_continuity_20261202_quiet.png",
             "at": [
               "chapter-04:hotel_bridal_corridor_exit"
             ]
@@ -7717,7 +7717,7 @@
           {
             "id": "redesign_20261201_base",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/bridal_lavatory_redesign_20261201_base.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/bridal_suite/bridal_lavatory_redesign_20261201_base.png",
             "at": [
               "chapter-04:hotel_seashell_room",
               "chapter-04:hotel_seashell_inspect",
@@ -7733,7 +7733,7 @@
           {
             "id": "redesign_20261201_clerk",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/upper_salvage_redesign_20261201_clerk.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/upper_salvage/upper_salvage_redesign_20261201_clerk.png",
             "at": [
               "chapter-04:hotel_upper_salvage_arrival",
               "chapter-04:hotel_upper_salvage_clerk_directions"
@@ -7744,7 +7744,7 @@
           {
             "id": "redesign_20261201_base",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/public_corridor_redesign_20261201_base.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/public_corridor/public_corridor_redesign_20261201_base.png",
             "at": [
               "chapter-04:hotel_stall_public_corridor_walk"
             ]
@@ -7752,7 +7752,7 @@
           {
             "id": "redesign_20261201_flooded",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/public_corridor_redesign_20261201_flooded.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/public_corridor/public_corridor_redesign_20261201_flooded.png",
             "at": [
               "chapter-04:hotel_flooded_public_corridor"
             ]
@@ -7762,7 +7762,7 @@
           {
             "id": "continuity_20261202_quiet",
             "layer": "replace",
-            "path": "art/scenes/grand_bellevue/states/freight_lift_continuity_20261202_quiet.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/upper_salvage/freight_lift_continuity_20261202_quiet.png",
             "at": [
               "chapter-04:hotel_freight_wc_misunderstanding"
             ]
@@ -7772,7 +7772,7 @@
           {
             "id": "collapse_aftermath",
             "layer": "replace",
-            "path": "art/scenes/security_park/boathouse_restroom/states/collapse_aftermath.png",
+            "path": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_restroom_collapse_aftermath.png",
             "at": [
               "chapter-05:ch5_boathouse_collapse_aftermath"
             ]
@@ -7782,7 +7782,7 @@
           {
             "id": "tray_extended",
             "layer": "replace",
-            "path": "art/scenes/catering/states/entrance_tray_extended.png",
+            "path": "art/scenes/Ch6_at_your_service/cafeteria/entrance_tray_extended.png",
             "at": [
               "chapter-06:ch6_tray",
               "chapter-06:ch6_tray_choice",
@@ -7794,7 +7794,7 @@
           {
             "id": "trolley",
             "layer": "replace",
-            "path": "art/scenes/catering/states/cafeteria_trolley.png",
+            "path": "art/scenes/Ch6_at_your_service/cafeteria/cafeteria_trolley.png",
             "at": [
               "chapter-06:ch6_tray_follow",
               "chapter-06:ch6_tray_race",
@@ -7814,7 +7814,7 @@
           {
             "id": "trolley_blocked",
             "layer": "replace",
-            "path": "art/scenes/catering/states/cafeteria_trolley_blocked.png",
+            "path": "art/scenes/Ch6_at_your_service/cafeteria/cafeteria_trolley_blocked.png",
             "at": [
               "chapter-06:ch6_tray_race_win"
             ]
@@ -7822,7 +7822,7 @@
           {
             "id": "soup_spill",
             "layer": "replace",
-            "path": "art/scenes/catering/states/cafeteria_soup_spill.png",
+            "path": "art/scenes/Ch6_at_your_service/cafeteria/cafeteria_soup_spill.png",
             "at": [
               "chapter-06:ch6_tray_race_fail",
               "chapter-06:ch6_tray_race_supervisor"
@@ -7833,7 +7833,7 @@
           {
             "id": "queue",
             "layer": "replace",
-            "path": "art/scenes/catering/states/restroom_passage_queue.png",
+            "path": "art/scenes/Ch6_at_your_service/restroom_passage/restroom_passage_queue.png",
             "at": [
               "chapter-06:ch6_wc_passage"
             ],
@@ -7844,7 +7844,7 @@
           {
             "id": "auxiliary",
             "layer": "replace",
-            "path": "art/scenes/catering/states/restroom_passage_auxiliary.png",
+            "path": "art/scenes/Ch6_at_your_service/restroom_passage/restroom_passage_auxiliary.png",
             "at": [
               "chapter-06:ch6_wc_passage",
               "chapter-06:ch6_wc_follow_waiter",
@@ -7861,7 +7861,7 @@
           {
             "id": "institutional_torrent",
             "layer": "replace",
-            "path": "art/scenes/catering/states/beverage_promenade_institutional_torrent.png",
+            "path": "art/scenes/Ch6_at_your_service/beverage_promenade/beverage_promenade_institutional_torrent.png",
             "at": [
               "chapter-06:ch6_beverage_institutional_safe",
               "chapter-06:ch6_beverage_institutional_win",
@@ -7871,7 +7871,7 @@
           {
             "id": "family",
             "layer": "replace",
-            "path": "art/scenes/catering/states/beverage_promenade_family.png",
+            "path": "art/scenes/Ch6_at_your_service/beverage_promenade/beverage_promenade_family.png",
             "at": [
               "chapter-06:ch6_beverage_redirect",
               "chapter-06:ch6_beverage_boundary",
@@ -7886,7 +7886,7 @@
           {
             "id": "institutional_off",
             "layer": "replace",
-            "path": "art/scenes/catering/states/beverage_promenade_institutional_off.png",
+            "path": "art/scenes/Ch6_at_your_service/beverage_promenade/beverage_promenade_institutional_off.png",
             "at": [
               "chapter-06:ch6_beverage_boundary",
               "chapter-06:ch6_beverage_rep",
@@ -7914,7 +7914,7 @@
           {
             "id": "diverted",
             "layer": "replace",
-            "path": "art/scenes/catering/states/dish_return_diverted.png",
+            "path": "art/scenes/Ch6_at_your_service/cafeteria/dish_return_diverted.png",
             "at": [
               "chapter-06:ch6_dish_return_boundary",
               "chapter-06:ch6_wc_divert",
@@ -7929,7 +7929,7 @@
           {
             "id": "diner_departed",
             "layer": "replace",
-            "path": "art/scenes/catering/states/refill_restaurant_diner_departed.png",
+            "path": "art/scenes/Ch6_at_your_service/refill_restaurant/refill_restaurant_diner_departed.png",
             "at": [
               "chapter-06:ch6_refill_solved",
               "chapter-06:ch6_refill_passage",
@@ -7944,7 +7944,7 @@
           {
             "id": "broken_crockery",
             "layer": "replace",
-            "path": "art/scenes/catering/states/banquet_hall_broken_crockery.png",
+            "path": "art/scenes/Ch6_at_your_service/banquet_hall/banquet_hall_broken_crockery.png",
             "at": [
               "chapter-06:ch6_banquet_boundary",
               "chapter-06:ch6_banquet_reception",
@@ -7968,7 +7968,7 @@
           {
             "id": "bare_wood",
             "layer": "replace",
-            "path": "art/scenes/catering/states/banquet_hall_bare_wood.png",
+            "path": "art/scenes/Ch6_at_your_service/banquet_hall/banquet_hall_bare_wood.png",
             "at": [
               "chapter-06:ch6_banquet_boundary",
               "chapter-06:ch6_banquet_reception",
@@ -7992,7 +7992,7 @@
           {
             "id": "pudding",
             "layer": "replace",
-            "path": "art/scenes/catering/states/banquet_hall_pudding.png",
+            "path": "art/scenes/Ch6_at_your_service/banquet_hall/banquet_hall_pudding.png",
             "at": [
               "chapter-06:ch6_banquet_boundary",
               "chapter-06:ch6_banquet_reception",
@@ -8017,7 +8017,7 @@
           {
             "id": "registered",
             "layer": "replace",
-            "path": "art/scenes/catering/states/banquet_hall_registered.png",
+            "path": "art/scenes/Ch6_at_your_service/banquet_hall/banquet_hall_registered.png",
             "at": [
               "chapter-06:ch6_banquet_boundary",
               "chapter-06:ch6_banquet_reception",
@@ -8045,7 +8045,7 @@
           {
             "id": "dinner_expanded",
             "layer": "replace",
-            "path": "art/scenes/catering/states/food_expo_dinner_expanded.png",
+            "path": "art/scenes/Ch6_at_your_service/food_expo/food_expo_dinner_expanded.png",
             "at": [
               "chapter-06:ch6_food_dinner_watch",
               "chapter-06:ch6_food_dinner_commit",
@@ -8056,7 +8056,7 @@
           {
             "id": "dinner_slumped",
             "layer": "replace",
-            "path": "art/scenes/catering/states/food_expo_dinner_slumped.png",
+            "path": "art/scenes/Ch6_at_your_service/food_expo/food_expo_dinner_slumped.png",
             "at": [
               "chapter-06:ch6_food_expo_boundary",
               "chapter-06:ch6_food_analyser",
@@ -8078,7 +8078,7 @@
           {
             "id": "dinner_deflated",
             "layer": "replace",
-            "path": "art/scenes/catering/states/food_expo_dinner_deflated.png",
+            "path": "art/scenes/Ch6_at_your_service/food_expo/food_expo_dinner_deflated.png",
             "at": [
               "chapter-06:ch6_food_dinner_foam",
               "chapter-06:ch6_food_expo_boundary",
@@ -8102,7 +8102,7 @@
           {
             "id": "saved",
             "layer": "replace",
-            "path": "art/scenes/catering/states/public_cooking_exhibition_saved.png",
+            "path": "art/scenes/Ch6_at_your_service/food_expo/public_cooking_exhibition_saved.png",
             "at": [
               "chapter-06:ch6_pudding_success",
               "chapter-06:ch6_pudding_boathook",
@@ -8115,7 +8115,7 @@
           {
             "id": "spilled",
             "layer": "replace",
-            "path": "art/scenes/catering/states/public_cooking_exhibition_spilled.png",
+            "path": "art/scenes/Ch6_at_your_service/food_expo/public_cooking_exhibition_spilled.png",
             "at": [
               "chapter-06:ch6_pudding_safe",
               "chapter-06:ch6_cooking_demo"
@@ -8130,7 +8130,7 @@
           {
             "id": "authorized_access",
             "layer": "replace",
-            "path": "art/scenes/catering/states/backstage_passage_authorized_access.png",
+            "path": "art/scenes/Ch6_at_your_service/scullery/backstage_passage_authorized_access.png",
             "at": [
               "chapter-06:ch6_backstage_staff_pass",
               "chapter-06:ch6_backstage_examiner",
@@ -8142,7 +8142,7 @@
           {
             "id": "standby",
             "layer": "replace",
-            "path": "art/scenes/catering/states/industrial_scullery_standby.png",
+            "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_standby.png",
             "at": [
               "chapter-06:ch6_scullery_washer",
               "chapter-06:ch6_pressure_cabinet",
@@ -8156,7 +8156,7 @@
           {
             "id": "maintenance_landing",
             "layer": "replace",
-            "path": "art/scenes/catering/states/industrial_scullery_maintenance_landing.png",
+            "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing.png",
             "at": [
               "chapter-06:ch6_scullery_walkway",
               "chapter-06:ch6_pressure_handle_step",
@@ -8171,7 +8171,7 @@
           {
             "id": "maintenance_landing_standby",
             "layer": "replace",
-            "path": "art/scenes/catering/states/industrial_scullery_maintenance_landing_standby.png",
+            "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing_standby.png",
             "at": [
               "chapter-06:ch6_scullery_walkway"
             ],
@@ -8184,7 +8184,7 @@
           {
             "id": "label_printed",
             "layer": "replace",
-            "path": "art/scenes/catering/states/distribution_hall_label_printed.png",
+            "path": "art/scenes/Ch6_at_your_service/distribution_hall/distribution_hall_label_printed.png",
             "at": [
               "chapter-06:ch6_dispatch_label_release",
               "chapter-06:ch6_dispatch_label_spoon",
@@ -8212,7 +8212,7 @@
           {
             "id": "departure",
             "layer": "replace",
-            "path": "art/scenes/catering/states/service_exit_departure.png",
+            "path": "art/scenes/Ch6_at_your_service/distribution_hall/service_exit_departure.png",
             "at": [
               "chapter-06:ch6_exit_staff_passage"
             ]
@@ -8222,7 +8222,7 @@
           {
             "id": "actual",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/departures_board_actual.png",
+            "path": "art/scenes/Ch7_going_nowhere/concourse/departures_board_actual.png",
             "at": [
               "chapter-07:ch7_departures"
             ],
@@ -8235,7 +8235,7 @@
           {
             "id": "screwdriver_removed",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/departures_panel_screwdriver_removed.png",
+            "path": "art/scenes/Ch7_going_nowhere/concourse/departures_panel_screwdriver_removed.png",
             "at": [
               "chapter-07:ch7_departures_panel",
               "chapter-07:ch7_board_selector"
@@ -8248,7 +8248,7 @@
           {
             "id": "selector_actual",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/departures_panel_selector_actual.png",
+            "path": "art/scenes/Ch7_going_nowhere/concourse/departures_panel_selector_actual.png",
             "at": [
               "chapter-07:ch7_departures_panel",
               "chapter-07:ch7_board_selector"
@@ -8261,7 +8261,7 @@
           {
             "id": "selector_actual_screwdriver_removed",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/departures_panel_selector_actual_screwdriver_removed.png",
+            "path": "art/scenes/Ch7_going_nowhere/concourse/departures_panel_selector_actual_screwdriver_removed.png",
             "at": [
               "chapter-07:ch7_departures_panel",
               "chapter-07:ch7_board_selector"
@@ -8279,7 +8279,7 @@
           {
             "id": "economy",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/promenade_economy.png",
+            "path": "art/scenes/Ch7_going_nowhere/sidewalks/promenade_economy.png",
             "at": [
               "chapter-07:ch7_promenade"
             ],
@@ -8292,7 +8292,7 @@
           {
             "id": "economy",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/promenade_economy.png",
+            "path": "art/scenes/Ch7_going_nowhere/sidewalks/promenade_economy.png",
             "at": [
               "chapter-07:ch7_sidewalks"
             ],
@@ -8305,7 +8305,7 @@
           {
             "id": "fedora_absent",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/business_sidewalk_fedora_absent.png",
+            "path": "art/scenes/Ch7_going_nowhere/sidewalks/business_sidewalk_fedora_absent.png",
             "at": [
               "chapter-07:ch7_business",
               "chapter-07:ch7_business_exec_transfer"
@@ -8319,7 +8319,7 @@
           {
             "id": "stopped",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/executive_sidewalk_stopped.png",
+            "path": "art/scenes/Ch7_going_nowhere/sidewalks/executive_sidewalk_stopped.png",
             "at": [
               "chapter-07:ch7_exec_stop"
             ]
@@ -8329,7 +8329,7 @@
           {
             "id": "economy",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/sidewalk_controls_economy.png",
+            "path": "art/scenes/Ch7_going_nowhere/sidewalks/sidewalk_controls_economy.png",
             "at": [
               "chapter-07:ch7_sidewalk_cabinet"
             ],
@@ -8340,7 +8340,7 @@
           {
             "id": "equalized",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/sidewalk_controls_equalized.png",
+            "path": "art/scenes/Ch7_going_nowhere/sidewalks/sidewalk_controls_equalized.png",
             "at": [
               "chapter-07:ch7_cabinet_equal"
             ]
@@ -8348,7 +8348,7 @@
           {
             "id": "locked",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/sidewalk_controls_locked.png",
+            "path": "art/scenes/Ch7_going_nowhere/sidewalks/sidewalk_controls_locked.png",
             "at": [
               "chapter-07:ch7_cabinet_locked_view"
             ]
@@ -8358,7 +8358,7 @@
           {
             "id": "door_open",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/automobile_door_open.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/automobile_door_open.png",
             "at": [
               "chapter-07:ch7_car_door"
             ]
@@ -8368,7 +8368,7 @@
           {
             "id": "underseat",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/car_toilet_underseat.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/car_toilet_underseat.png",
             "at": [
               "chapter-07:ch7_car_underseat"
             ]
@@ -8378,7 +8378,7 @@
           {
             "id": "purge_warning",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/car_toilet_hazard_purge_warning.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/car_toilet_hazard_purge_warning.png",
             "at": [
               "chapter-07:ch7_car_purge"
             ]
@@ -8386,7 +8386,7 @@
           {
             "id": "purge_obstruction",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/car_toilet_hazard_purge_obstruction.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/car_toilet_hazard_purge_obstruction.png",
             "at": [
               "chapter-07:ch7_car_purge_obstruction"
             ]
@@ -8396,7 +8396,7 @@
           {
             "id": "right_raised",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/car_suspension_right_raised.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/car_suspension_right_raised.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -8412,7 +8412,7 @@
           {
             "id": "left_raised",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/car_suspension_left_raised.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/car_suspension_left_raised.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -8430,7 +8430,7 @@
           {
             "id": "head_rotated",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/taxi_driver_head_rotated.png",
+            "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_driver_head_rotated.png",
             "at": [
               "chapter-07:ch7_taxi_neck"
             ]
@@ -8440,7 +8440,7 @@
           {
             "id": "loop_landmarks",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/taxi_interior_loop_landmarks.png",
+            "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_interior_loop_landmarks.png",
             "at": [
               "chapter-07:ch7_taxi_anomaly"
             ]
@@ -8448,7 +8448,7 @@
           {
             "id": "arrival_rearward",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/taxi_interior_arrival_rearward.png",
+            "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_interior_arrival_rearward.png",
             "at": [
               "chapter-07:ch7_taxi_arrival",
               "chapter-07:ch7_taxi_feedback_yes",
@@ -8462,7 +8462,7 @@
           {
             "id": "city_highlight",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_map_city_highlight.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_map_city_highlight.png",
             "at": [
               "chapter-07:ch7_mono_map_city"
             ]
@@ -8470,7 +8470,7 @@
           {
             "id": "residential_highlight",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_map_residential_highlight.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_map_residential_highlight.png",
             "at": [
               "chapter-07:ch7_mono_map_residential"
             ]
@@ -8478,7 +8478,7 @@
           {
             "id": "exchange_highlight",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_map_exchange_highlight.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_map_exchange_highlight.png",
             "at": [
               "chapter-07:ch7_mono_map_exchange"
             ]
@@ -8486,7 +8486,7 @@
           {
             "id": "riverside_highlight",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_map_riverside_highlight.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_map_riverside_highlight.png",
             "at": [
               "chapter-07:ch7_mono_map_riverside"
             ]
@@ -8496,7 +8496,7 @@
           {
             "id": "pressure_increased",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_underplatform_pressure_increased.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_underplatform_pressure_increased.png",
             "at": [
               "chapter-07:ch7_mono_structure",
               "chapter-07:ch7_mono_pressure_dial"
@@ -8511,7 +8511,7 @@
           {
             "id": "pressure_decreased",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_underplatform_pressure_decreased.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_underplatform_pressure_decreased.png",
             "at": [
               "chapter-07:ch7_mono_structure",
               "chapter-07:ch7_mono_pressure_dial"
@@ -8528,7 +8528,7 @@
           {
             "id": "clean_residential",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_interior_clean_residential.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_clean_residential.png",
             "at": [
               "chapter-07:ch7_mono_depart"
             ],
@@ -8542,7 +8542,7 @@
           {
             "id": "clean_exchange",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_interior_clean_exchange.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_clean_exchange.png",
             "at": [
               "chapter-07:ch7_mono_depart"
             ],
@@ -8556,7 +8556,7 @@
           {
             "id": "clean_riverside",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_interior_clean_riverside.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_clean_riverside.png",
             "at": [
               "chapter-07:ch7_mono_depart"
             ],
@@ -8570,7 +8570,7 @@
           {
             "id": "scanlines_city",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_interior_scanlines_city.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_scanlines_city.png",
             "at": [
               "chapter-07:ch7_mono_scenery"
             ],
@@ -8584,7 +8584,7 @@
           {
             "id": "scanlines_residential",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_interior_scanlines_residential.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_scanlines_residential.png",
             "at": [
               "chapter-07:ch7_mono_scenery"
             ],
@@ -8598,7 +8598,7 @@
           {
             "id": "scanlines_exchange",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_interior_scanlines_exchange.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_scanlines_exchange.png",
             "at": [
               "chapter-07:ch7_mono_scenery"
             ],
@@ -8612,7 +8612,7 @@
           {
             "id": "scanlines_riverside",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_interior_scanlines_riverside.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_scanlines_riverside.png",
             "at": [
               "chapter-07:ch7_mono_scenery"
             ],
@@ -8626,7 +8626,7 @@
           {
             "id": "rolling_city",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_interior_rolling_city.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_rolling_city.png",
             "at": [
               "chapter-07:ch7_mono_glitch"
             ],
@@ -8640,7 +8640,7 @@
           {
             "id": "rolling_residential",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_interior_rolling_residential.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_rolling_residential.png",
             "at": [
               "chapter-07:ch7_mono_glitch"
             ],
@@ -8654,7 +8654,7 @@
           {
             "id": "rolling_exchange",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_interior_rolling_exchange.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_rolling_exchange.png",
             "at": [
               "chapter-07:ch7_mono_glitch"
             ],
@@ -8668,7 +8668,7 @@
           {
             "id": "rolling_riverside",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_interior_rolling_riverside.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_rolling_riverside.png",
             "at": [
               "chapter-07:ch7_mono_glitch"
             ],
@@ -8684,7 +8684,7 @@
           {
             "id": "rolling_residential",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_window_controls_rolling_residential.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_window_controls_rolling_residential.png",
             "at": [
               "chapter-07:ch7_mono_controls"
             ],
@@ -8699,7 +8699,7 @@
           {
             "id": "rolling_exchange",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_window_controls_rolling_exchange.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_window_controls_rolling_exchange.png",
             "at": [
               "chapter-07:ch7_mono_controls"
             ],
@@ -8714,7 +8714,7 @@
           {
             "id": "rolling_riverside",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_window_controls_rolling_riverside.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_window_controls_rolling_riverside.png",
             "at": [
               "chapter-07:ch7_mono_controls"
             ],
@@ -8729,7 +8729,7 @@
           {
             "id": "washed_city",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_window_controls_washed_city.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_window_controls_washed_city.png",
             "at": [
               "chapter-07:ch7_mono_controls"
             ],
@@ -8745,7 +8745,7 @@
           {
             "id": "washed_residential",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_window_controls_washed_residential.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_window_controls_washed_residential.png",
             "at": [
               "chapter-07:ch7_mono_controls"
             ],
@@ -8761,7 +8761,7 @@
           {
             "id": "washed_exchange",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_window_controls_washed_exchange.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_window_controls_washed_exchange.png",
             "at": [
               "chapter-07:ch7_mono_controls"
             ],
@@ -8777,7 +8777,7 @@
           {
             "id": "washed_riverside",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_window_controls_washed_riverside.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_window_controls_washed_riverside.png",
             "at": [
               "chapter-07:ch7_mono_controls"
             ],
@@ -8795,7 +8795,7 @@
           {
             "id": "decreased",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_pressure_hazard_decreased.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_pressure_hazard_decreased.png",
             "at": [
               "chapter-07:ch7_mono_decreased",
               "chapter-07:ch7_mono_wedge_death",
@@ -8813,7 +8813,7 @@
           {
             "id": "stopped",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_motion_assembly_stopped.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_motion_assembly_stopped.png",
             "at": [
               "chapter-07:ch7_mono_assembly",
               "chapter-07:ch7_mono_connections"
@@ -8827,7 +8827,7 @@
           {
             "id": "ajar",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_door_ajar.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_door_ajar.png",
             "at": [
               "chapter-07:ch7_mono_door"
             ]
@@ -8837,7 +8837,7 @@
           {
             "id": "level",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/monorail_chamber_level.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_chamber_level.png",
             "at": [
               "chapter-07:ch7_mono_chamber"
             ],
@@ -8850,7 +8850,7 @@
           {
             "id": "returned",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/pneumatic_dispatch_returned.png",
+            "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_dispatch_returned.png",
             "at": [
               "chapter-07:ch7_pneumatic_returned"
             ]
@@ -8860,7 +8860,7 @@
           {
             "id": "loaded",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/pneumatic_capsule_loaded.png",
+            "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_capsule_loaded.png",
             "at": [
               "chapter-07:ch7_pneumatic_loading"
             ]
@@ -8870,7 +8870,7 @@
           {
             "id": "open",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/pneumatic_receiving_demo_open.png",
+            "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_receiving_demo_open.png",
             "at": [
               "chapter-07:ch7_pneumatic_demo_arrival"
             ],
@@ -8883,7 +8883,7 @@
           {
             "id": "residential_highlight",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/pneumatic_map_residential_highlight.png",
+            "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_map_residential_highlight.png",
             "at": [
               "chapter-07:ch7_pneumatic_map_residential"
             ]
@@ -8891,7 +8891,7 @@
           {
             "id": "exchange_highlight",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/pneumatic_map_exchange_highlight.png",
+            "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_map_exchange_highlight.png",
             "at": [
               "chapter-07:ch7_pneumatic_map_exchange"
             ]
@@ -8901,7 +8901,7 @@
           {
             "id": "travelling",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/pneumatic_interior_travelling.png",
+            "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior_travelling.png",
             "at": [
               "chapter-07:ch7_pneumatic_await",
               "chapter-07:ch7_pneumatic_impact_survive"
@@ -8910,7 +8910,7 @@
           {
             "id": "obstruction",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/pneumatic_interior_obstruction.png",
+            "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior_obstruction.png",
             "at": [
               "chapter-07:ch7_pneumatic_obstruction"
             ],
@@ -8921,7 +8921,7 @@
           {
             "id": "inverted_halted",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/pneumatic_interior_inverted_halted.png",
+            "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior_inverted_halted.png",
             "at": [
               "chapter-07:ch7_pneumatic_sort",
               "chapter-07:ch7_pneumatic_verify",
@@ -8937,7 +8937,7 @@
           {
             "id": "open_upright",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/pneumatic_interior_open_upright.png",
+            "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior_open_upright.png",
             "at": [
               "chapter-07:ch7_pneumatic_collected"
             ],
@@ -8948,7 +8948,7 @@
           {
             "id": "open_inverted",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/pneumatic_interior_open_inverted.png",
+            "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior_open_inverted.png",
             "at": [
               "chapter-07:ch7_pneumatic_collected"
             ],
@@ -8964,7 +8964,7 @@
           {
             "id": "residential",
             "layer": "replace",
-            "path": "art/scenes/transportation/residential_collection_point.png",
+            "path": "art/scenes/Ch7_going_nowhere/pneumatic/residential_collection_point.png",
             "at": [
               "chapter-07:ch7_pneumatic_destination_dispatch"
             ],
@@ -8977,7 +8977,7 @@
           {
             "id": "outside",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/residential_collection_point_outside.png",
+            "path": "art/scenes/Ch7_going_nowhere/pneumatic/residential_collection_point_outside.png",
             "at": [
               "chapter-07:ch7_residential_exit"
             ]
@@ -8987,7 +8987,7 @@
           {
             "id": "pneumatic_receiving",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/transportation_exchange_pneumatic_receiving.png",
+            "path": "art/scenes/Ch7_going_nowhere/pneumatic/transportation_exchange_pneumatic_receiving.png",
             "at": [
               "chapter-07:ch7_pneumatic_exchange"
             ]
@@ -8997,7 +8997,7 @@
           {
             "id": "demo_sent",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/baggage_intake_demo_sent.png",
+            "path": "art/scenes/Ch7_going_nowhere/baggage/baggage_intake_demo_sent.png",
             "at": [
               "chapter-07:ch7_baggage_intake"
             ],
@@ -9010,7 +9010,7 @@
           {
             "id": "demo_returned",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/baggage_carousel_demo_returned.png",
+            "path": "art/scenes/Ch7_going_nowhere/baggage/baggage_carousel_demo_returned.png",
             "at": [
               "chapter-07:ch7_baggage_carousel"
             ],
@@ -9023,7 +9023,7 @@
           {
             "id": "cutaway",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/public_convenience_display_cutaway.png",
+            "path": "art/scenes/Ch7_going_nowhere/street/public_convenience_display_cutaway.png",
             "at": [
               "chapter-07:ch7_street_toilet_cutaway"
             ]
@@ -9033,7 +9033,7 @@
           {
             "id": "ride",
             "layer": "replace",
-            "path": "art/scenes/transportation/states/municipal_bus_ride.png",
+            "path": "art/scenes/Ch7_going_nowhere/bus/municipal_bus_ride.png",
             "at": [
               "chapter-07:ch7_bus_journey"
             ]
@@ -9050,7 +9050,7 @@
           {
             "id": "lot61_packed",
             "ref": "continuity_lot61_packed",
-            "path": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_packed.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/lobby/continuity_20261202_lot61_packed.png",
             "at": [
               "chapter-04:hotel_lot61_pod_escaped"
             ],
@@ -9059,7 +9059,7 @@
           {
             "id": "lot61_open",
             "ref": "continuity_lot61_open",
-            "path": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_open.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/lobby/continuity_20261202_lot61_open.png",
             "at": [
               "chapter-04:hotel_lot61_pod_auction"
             ],
@@ -9068,7 +9068,7 @@
           {
             "id": "lot61_open_demonstration",
             "ref": "continuity_lot61_open",
-            "path": "art/scenes/grand_bellevue/states/continuity_20261202_lot61_open.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/lobby/continuity_20261202_lot61_open.png",
             "at": [
               "chapter-04:hotel_lot61_pod_declined",
               "chapter-04:hotel_lot61_pod_escaped",
@@ -9078,7 +9078,7 @@
           {
             "id": "lobby_doors_removed",
             "ref": "continuity_lobby_doors_removed",
-            "path": "art/scenes/grand_bellevue/states/continuity_20261202_lobby_doors_removed.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/lobby/continuity_20261202_lobby_doors_removed.png",
             "at": [
               "chapter-04:entry_backstage_exit",
               "chapter-04:hotel_lobby_view",
@@ -9120,7 +9120,7 @@
           {
             "id": "restroom_redesign_active_jet_burst",
             "ref": "restroom_redesign_active_jet",
-            "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_active_jet.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_redesign_20261201_active_jet.png",
             "at": [
               "chapter-04:hotel_restroom_plumber"
             ],
@@ -9129,7 +9129,7 @@
           {
             "id": "restroom_redesign_crane_lift",
             "ref": "restroom_redesign_crane",
-            "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_crane.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_redesign_20261201_crane.png",
             "at": [
               "chapter-04:hotel_stall_lot_claimed"
             ],
@@ -9138,7 +9138,7 @@
           {
             "id": "restroom_redesign_active_before_shutoff",
             "ref": "restroom_redesign_active_jet",
-            "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_active_jet.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_redesign_20261201_active_jet.png",
             "at": [
               "chapter-04:hotel_wheel_return"
             ],
@@ -9147,7 +9147,7 @@
           {
             "id": "restroom_redesign_active_before_lever",
             "ref": "restroom_redesign_active_jet",
-            "path": "art/scenes/grand_bellevue/states/restroom_redesign_20261201_active_jet.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_redesign_20261201_active_jet.png",
             "at": [
               "chapter-04:hotel_key_master_cabinet"
             ],
@@ -9158,7 +9158,7 @@
           {
             "id": "restroom_active_leak_close",
             "ref": "restroom_active_leak_close",
-            "path": "art/portraits/grand_bellevue/backgrounds/states/restroom_active_leak_close.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_active_leak_close.png",
             "at": [
               "chapter-04:hotel_restroom_plumber"
             ],
@@ -9167,7 +9167,7 @@
           {
             "id": "restroom_active_leak_close_held",
             "ref": "restroom_active_leak_close",
-            "path": "art/portraits/grand_bellevue/backgrounds/states/restroom_active_leak_close.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/restroom/restroom_active_leak_close.png",
             "at": [
               "chapter-04:hotel_wheel_buyer_lead"
             ]
@@ -9177,7 +9177,7 @@
           {
             "id": "staff_lavatory_redesign_base_before_clearing",
             "ref": "staff_lavatory_redesign_base",
-            "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_base.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory_redesign_20261201_base.png",
             "at": [
               "chapter-04:hotel_staff_lavatory_move_boxes"
             ],
@@ -9186,7 +9186,7 @@
           {
             "id": "staff_lavatory_redesign_sold_before_permit",
             "ref": "staff_lavatory_redesign_sold",
-            "path": "art/scenes/grand_bellevue/states/staff_lavatory_redesign_20261201_sold.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory_redesign_20261201_sold.png",
             "at": [
               "chapter-04:hotel_staff_lavatory_temporary_use_permit"
             ],
@@ -9197,7 +9197,7 @@
           {
             "id": "staff_lavatory_permit_close",
             "ref": "staff_lavatory_permit_close",
-            "path": "art/portraits/grand_bellevue/backgrounds/states/staff_lavatory_permit_close.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory_permit_close.png",
             "at": [
               "chapter-04:hotel_staff_lavatory_temporary_use_permit"
             ],
@@ -9206,7 +9206,7 @@
           {
             "id": "staff_lavatory_cleared_close",
             "ref": "staff_lavatory_cleared_close",
-            "path": "art/portraits/grand_bellevue/backgrounds/states/staff_lavatory_cleared_close.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory_cleared_close.png",
             "at": [
               "chapter-04:hotel_staff_lavatory_move_boxes"
             ],
@@ -9215,7 +9215,7 @@
           {
             "id": "staff_lavatory_cleared_close_held",
             "ref": "staff_lavatory_cleared_close",
-            "path": "art/portraits/grand_bellevue/backgrounds/states/staff_lavatory_cleared_close.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/staff_lavatory/staff_lavatory_cleared_close.png",
             "at": [
               "chapter-04:hotel_staff_lavatory_temporary_use_permit"
             ]
@@ -9225,7 +9225,7 @@
           {
             "id": "boiler_relieved",
             "ref": "continuity_boiler_relieved",
-            "path": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_relieved.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/continuity_20261202_boiler_relieved.png",
             "at": [
               "chapter-04:hotel_boiler_pressure_relieved"
             ],
@@ -9234,7 +9234,7 @@
           {
             "id": "boiler_inspection_hold",
             "ref": "continuity_boiler_inspection_hold",
-            "path": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_inspection_hold.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/continuity_20261202_boiler_inspection_hold.png",
             "at": [
               "chapter-04:hotel_boiler_dispute_hold"
             ],
@@ -9243,7 +9243,7 @@
           {
             "id": "boiler_staff_access",
             "ref": "continuity_boiler_staff_access",
-            "path": "art/scenes/grand_bellevue/states/continuity_20261202_boiler_staff_access.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/continuity_20261202_boiler_staff_access.png",
             "at": [
               "chapter-04:hotel_boiler_staff_access"
             ],
@@ -9254,7 +9254,7 @@
           {
             "id": "boiler_relieved_close",
             "ref": "boiler_relieved_close",
-            "path": "art/portraits/grand_bellevue/backgrounds/states/boiler_relieved_close.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/boiler_relieved_close.png",
             "at": [
               "chapter-04:hotel_boiler_pressure_relieved"
             ],
@@ -9263,7 +9263,7 @@
           {
             "id": "boiler_inspection_hold_close",
             "ref": "boiler_inspection_hold_close",
-            "path": "art/portraits/grand_bellevue/backgrounds/states/boiler_inspection_hold_close.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/boiler_inspection_hold_close.png",
             "at": [
               "chapter-04:hotel_boiler_dispute_hold"
             ],
@@ -9272,7 +9272,7 @@
           {
             "id": "boiler_staff_access_close",
             "ref": "boiler_staff_access_close",
-            "path": "art/portraits/grand_bellevue/backgrounds/states/boiler_staff_access_close.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/boiler_room/boiler_staff_access_close.png",
             "at": [
               "chapter-04:hotel_boiler_staff_access"
             ],
@@ -9283,7 +9283,7 @@
           {
             "id": "threshold_rubber_band_fender",
             "ref": "threshold_rubber_band_fender",
-            "path": "art/portraits/grand_bellevue/backgrounds/states/threshold_rubber_band_fender.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/service_passage/threshold_rubber_band_fender_portrait_background.png",
             "at": [
               "chapter-04:hotel_bixby_trade"
             ],
@@ -9292,7 +9292,7 @@
           {
             "id": "threshold_wheel_removed",
             "ref": "threshold_wheel_removed",
-            "path": "art/portraits/grand_bellevue/backgrounds/states/threshold_wheel_removed.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/service_passage/threshold_wheel_removed_portrait_background.png",
             "at": [
               "chapter-04:hotel_bixby_emergency"
             ],
@@ -9301,7 +9301,7 @@
           {
             "id": "threshold_wheel_mounted",
             "ref": "threshold_wheel_mounted",
-            "path": "art/portraits/grand_bellevue/backgrounds/states/threshold_wheel_mounted.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/service_passage/threshold_wheel_mounted_portrait_background.png",
             "at": [
               "chapter-04:hotel_commodore_bixby",
               "chapter-04:hotel_bixby_emergency",
@@ -9311,7 +9311,7 @@
           {
             "id": "threshold_water_emerging",
             "ref": "threshold_water_emerging",
-            "path": "art/portraits/grand_bellevue/backgrounds/states/threshold_water_emerging.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/service_passage/threshold_water_emerging_portrait_background.png",
             "at": [
               "chapter-04:hotel_commodore_bixby"
             ],
@@ -9326,7 +9326,7 @@
           {
             "id": "threshold_water_emerging_held",
             "ref": "threshold_water_emerging",
-            "path": "art/portraits/grand_bellevue/backgrounds/states/threshold_water_emerging.png",
+            "path": "art/scenes/Ch4_something_old_something_sold/service_passage/threshold_water_emerging_portrait_background.png",
             "at": [
               "chapter-04:hotel_bixby_emergency",
               "chapter-04:hotel_bixby_trade"
@@ -9343,7 +9343,7 @@
           {
             "id": "chair_seam_open",
             "ref": "chair_seam_open",
-            "path": "art/focus/grand_bellevue/auction_floor/chair_armrest/states/chair_seam_open.png",
+            "path": "art/focus/Ch4_something_old_something_sold/lobby/chair_seam_open.png",
             "at": [
               "chapter-04:hotel_chair_ring_focus"
             ],
@@ -9356,7 +9356,7 @@
           {
             "id": "collection_ring_slipped",
             "ref": "collection_ring_slipped",
-            "path": "art/focus/grand_bellevue/collection_stairs/chair_armrest/states/collection_ring_slipped.png",
+            "path": "art/focus/Ch4_something_old_something_sold/service_passage/collection_ring_slipped.png",
             "at": [
               "chapter-04:hotel_collection_ring_focus"
             ],
@@ -9369,7 +9369,7 @@
           {
             "id": "washer_standby",
             "ref": "washer_standby",
-            "path": "art/focus/catering/industrial_scullery/washer/states/washer_standby.png",
+            "path": "art/focus/Ch6_at_your_service/scullery/washer_standby.png",
             "at": [
               "chapter-06:ch6_scullery_washer"
             ],
@@ -9382,7 +9382,7 @@
           {
             "id": "pressure_cabinet_handle_installed",
             "ref": "pressure_cabinet_handle_installed",
-            "path": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_installed.png",
+            "path": "art/focus/Ch6_at_your_service/scullery/pressure_cabinet_handle_installed.png",
             "at": [
               "chapter-06:ch6_pressure_cabinet"
             ],
@@ -9394,7 +9394,7 @@
           {
             "id": "pressure_cabinet_handwasher_priority",
             "ref": "pressure_cabinet_handwasher_priority",
-            "path": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handwasher_priority.png",
+            "path": "art/focus/Ch6_at_your_service/scullery/pressure_cabinet_handwasher_priority.png",
             "at": [
               "chapter-06:ch6_pressure_cabinet"
             ],
@@ -9406,7 +9406,7 @@
           {
             "id": "pressure_cabinet_handle_removed",
             "ref": "pressure_cabinet_handle_removed",
-            "path": "art/focus/catering/industrial_scullery/pressure_cabinet/states/pressure_cabinet_handle_removed.png",
+            "path": "art/focus/Ch6_at_your_service/scullery/pressure_cabinet_handle_removed.png",
             "at": [
               "chapter-06:ch6_pressure_cabinet"
             ],
@@ -9419,7 +9419,7 @@
           {
             "id": "reception_registered_1",
             "ref": "reception_registered_1",
-            "path": "art/focus/catering/banquet_hall/reception_machine/states/reception_registered_1.png",
+            "path": "art/focus/Ch6_at_your_service/banquet_hall/reception_registered_1.png",
             "at": [
               "chapter-06:ch6_banquet_reception"
             ],
@@ -9433,7 +9433,7 @@
           {
             "id": "reception_registered_2",
             "ref": "reception_registered_2",
-            "path": "art/focus/catering/banquet_hall/reception_machine/states/reception_registered_2.png",
+            "path": "art/focus/Ch6_at_your_service/banquet_hall/reception_registered_2.png",
             "at": [
               "chapter-06:ch6_banquet_reception"
             ],
@@ -9447,7 +9447,7 @@
           {
             "id": "reception_registered_4",
             "ref": "reception_registered_4",
-            "path": "art/focus/catering/banquet_hall/reception_machine/states/reception_registered_4.png",
+            "path": "art/focus/Ch6_at_your_service/banquet_hall/reception_registered_4.png",
             "at": [
               "chapter-06:ch6_banquet_reception"
             ],
@@ -9463,7 +9463,7 @@
           {
             "id": "delivery_terminal_printed",
             "ref": "delivery_terminal_printed",
-            "path": "art/focus/catering/distribution_hall/delivery_machine/states/delivery_terminal_printed.png",
+            "path": "art/focus/Ch6_at_your_service/distribution_hall/delivery_terminal_printed.png",
             "at": [
               "chapter-06:ch6_dispatch_machine"
             ],
@@ -9476,7 +9476,7 @@
           {
             "id": "window_ideal_road",
             "ref": "cabin_window_ideal_road",
-            "path": "art/scenes/transportation/conditional/cabin_window_ideal_road.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_window_ideal_road.png",
             "at": [
               "chapter-07:ch7_car_first_road"
             ],
@@ -9490,7 +9490,7 @@
           {
             "id": "window_ideal_road_after_cobbles",
             "ref": "cabin_window_ideal_road",
-            "path": "art/scenes/transportation/conditional/cabin_window_ideal_road.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_window_ideal_road.png",
             "at": [
               "chapter-07:ch7_car_delayed"
             ],
@@ -9505,7 +9505,7 @@
           {
             "id": "window_cobbles_delayed",
             "ref": "cabin_window_cobbles",
-            "path": "art/scenes/transportation/conditional/cabin_window_cobbles.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_window_cobbles.png",
             "at": [
               "chapter-07:ch7_car_delayed"
             ],
@@ -9520,7 +9520,7 @@
           {
             "id": "window_cobbles",
             "ref": "cabin_window_cobbles",
-            "path": "art/scenes/transportation/conditional/cabin_window_cobbles.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_window_cobbles.png",
             "at": [
               "chapter-07:ch7_car_refreshments",
               "chapter-07:ch7_car_voucher",
@@ -9538,7 +9538,7 @@
           {
             "id": "available_lamp",
             "ref": "cabin_available_lamp",
-            "path": "art/scenes/transportation/conditional/cabin_available_lamp.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_available_lamp.png",
             "at": [
               "chapter-07:ch7_car_first_road",
               "chapter-07:ch7_car_delayed",
@@ -9561,7 +9561,7 @@
           {
             "id": "cup_presented",
             "ref": "cabin_cup",
-            "path": "art/scenes/transportation/conditional/cabin_cup.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_cup.png",
             "at": [
               "chapter-07:ch7_car_refreshments",
               "chapter-07:ch7_car_voucher"
@@ -9576,7 +9576,7 @@
           {
             "id": "cup_after_sip",
             "ref": "cabin_cup",
-            "path": "art/scenes/transportation/conditional/cabin_cup.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_cup.png",
             "at": [
               "chapter-07:ch7_car_delayed",
               "chapter-07:ch7_car_finish"
@@ -9594,7 +9594,7 @@
           {
             "id": "cup_covered",
             "ref": "cabin_cup_covered",
-            "path": "art/scenes/transportation/conditional/cabin_cup_covered.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_cup_covered.png",
             "at": [
               "chapter-07:ch7_car_delayed",
               "chapter-07:ch7_car_finish"
@@ -9612,7 +9612,7 @@
           {
             "id": "coffee_spilled",
             "ref": "cabin_coffee_spilled",
-            "path": "art/scenes/transportation/conditional/cabin_coffee_spilled.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_coffee_spilled.png",
             "at": [
               "chapter-07:ch7_car_delayed",
               "chapter-07:ch7_car_finish"
@@ -9630,7 +9630,7 @@
           {
             "id": "curtain_closed_r1",
             "ref": "cabin_curtain_closed",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_interior",
               "chapter-07:ch7_car_chauffeur",
@@ -9662,7 +9662,7 @@
           {
             "id": "curtain_closed_r2",
             "ref": "cabin_curtain_closed",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_interior",
               "chapter-07:ch7_car_chauffeur",
@@ -9696,7 +9696,7 @@
           {
             "id": "lowered_before_rise",
             "ref": "rec_car_suspension",
-            "path": "art/scenes/transportation/car_suspension.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/car_suspension.png",
             "at": [
               "chapter-07:ch7_car_suspension"
             ],
@@ -9705,7 +9705,7 @@
           {
             "id": "raised_toilet_before_descent",
             "ref": "rec_car_suspension__right_raised",
-            "path": "art/scenes/transportation/states/car_suspension_right_raised.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/car_suspension_right_raised.png",
             "at": [
               "chapter-07:ch7_car_decline_suspension"
             ],
@@ -9720,7 +9720,7 @@
           {
             "id": "raised_opposite_before_descent",
             "ref": "rec_car_suspension__left_raised",
-            "path": "art/scenes/transportation/states/car_suspension_left_raised.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/car_suspension_left_raised.png",
             "at": [
               "chapter-07:ch7_car_decline_suspension"
             ],
@@ -9735,7 +9735,7 @@
           {
             "id": "cup_after_sip",
             "ref": "cabin_cup_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_cup.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_cup.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -9755,7 +9755,7 @@
           {
             "id": "cup_covered",
             "ref": "cabin_cup_covered_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_cup_covered.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_cup_covered.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -9775,7 +9775,7 @@
           {
             "id": "coffee_spilled",
             "ref": "cabin_coffee_spilled_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_coffee_spilled.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_coffee_spilled.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -9795,7 +9795,7 @@
           {
             "id": "curtain_closed_r1",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -9815,7 +9815,7 @@
           {
             "id": "curtain_closed_r2",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -9835,7 +9835,7 @@
           {
             "id": "curtain_closed_r3",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -9855,7 +9855,7 @@
           {
             "id": "curtain_closed_r4",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -9875,7 +9875,7 @@
           {
             "id": "curtain_closed_r5",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -9895,7 +9895,7 @@
           {
             "id": "curtain_closed_r6",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -9915,7 +9915,7 @@
           {
             "id": "curtain_closed_r7",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -9935,7 +9935,7 @@
           {
             "id": "curtain_closed_r8",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -9955,7 +9955,7 @@
           {
             "id": "curtain_closed_r9",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -9975,7 +9975,7 @@
           {
             "id": "curtain_closed_r10",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -9995,7 +9995,7 @@
           {
             "id": "curtain_closed_r11",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -10015,7 +10015,7 @@
           {
             "id": "curtain_closed_r12",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -10035,7 +10035,7 @@
           {
             "id": "curtain_closed_r13",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -10055,7 +10055,7 @@
           {
             "id": "curtain_closed_r14",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -10075,7 +10075,7 @@
           {
             "id": "curtain_closed_r15",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -10095,7 +10095,7 @@
           {
             "id": "curtain_closed_r16",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -10115,7 +10115,7 @@
           {
             "id": "curtain_closed_r17",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -10135,7 +10135,7 @@
           {
             "id": "curtain_closed_r18",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -10155,7 +10155,7 @@
           {
             "id": "curtain_closed_r19",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -10175,7 +10175,7 @@
           {
             "id": "curtain_closed_r20",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -10195,7 +10195,7 @@
           {
             "id": "curtain_closed_r21",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -10215,7 +10215,7 @@
           {
             "id": "curtain_closed_r22",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -10235,7 +10235,7 @@
           {
             "id": "curtain_closed_r23",
             "ref": "cabin_curtain_closed_on_car_suspension",
-            "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
             "at": [
               "chapter-07:ch7_car_suspension",
               "chapter-07:ch7_car_suspension_inspect",
@@ -10257,7 +10257,7 @@
           {
             "id": "window_ideal_road",
             "ref": "cabin_window_ideal_road_on_car_toilet",
-            "path": "art/scenes/transportation/conditional/cabin_window_ideal_road.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_window_ideal_road.png",
             "at": [
               "chapter-07:ch7_car_toilet_motion",
               "chapter-07:ch7_car_delayed_toilet"
@@ -10272,7 +10272,7 @@
           {
             "id": "window_cobbles",
             "ref": "cabin_window_cobbles_on_car_toilet",
-            "path": "art/scenes/transportation/conditional/cabin_window_cobbles.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_window_cobbles.png",
             "at": [
               "chapter-07:ch7_car_manual",
               "chapter-07:ch7_car_manual_empty",
@@ -10288,7 +10288,7 @@
           {
             "id": "available_lamp",
             "ref": "toilet_available_lamp",
-            "path": "art/scenes/transportation/conditional/toilet_available_lamp.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/toilet_available_lamp.png",
             "at": [
               "chapter-07:ch7_car_toilet_motion"
             ],
@@ -10305,7 +10305,7 @@
           {
             "id": "selector_manual",
             "ref": "toilet_selector_manual",
-            "path": "art/scenes/transportation/conditional/toilet_selector_manual.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/toilet_selector_manual.png",
             "at": [
               "chapter-07:ch7_car_toilet",
               "chapter-07:ch7_car_selector",
@@ -10332,7 +10332,7 @@
           {
             "id": "selector_purge",
             "ref": "toilet_selector_purge",
-            "path": "art/scenes/transportation/conditional/toilet_selector_purge.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/toilet_selector_purge.png",
             "at": [
               "chapter-07:ch7_car_toilet",
               "chapter-07:ch7_car_selector",
@@ -10359,7 +10359,7 @@
           {
             "id": "rising_water",
             "ref": "toilet_rising_water",
-            "path": "art/scenes/transportation/conditional/toilet_rising_water.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/toilet_rising_water.png",
             "at": [
               "chapter-07:ch7_car_manual_flush"
             ],
@@ -10375,7 +10375,7 @@
           {
             "id": "window_cobbles",
             "ref": "cabin_window_cobbles_on_car_toilet_hazard",
-            "path": "art/scenes/transportation/conditional/cabin_window_cobbles.png",
+            "path": "art/scenes/Ch7_going_nowhere/car/cabin_window_cobbles.png",
             "at": [
               "chapter-07:ch7_car_automatic",
               "chapter-07:ch7_car_still_here",
@@ -10396,7 +10396,7 @@
           {
             "id": "wood_waiting",
             "ref": "lost_property_wood",
-            "path": "art/scenes/transportation/conditional/lost_property_wood.png",
+            "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_wood.png",
             "at": [
               "chapter-07:ch7_lost_property",
               "chapter-07:ch7_lost_hat",
@@ -10415,7 +10415,7 @@
           {
             "id": "periscope_taken",
             "ref": "lost_property_periscope_taken",
-            "path": "art/scenes/transportation/conditional/lost_property_periscope_taken.png",
+            "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_periscope_taken.png",
             "at": [
               "chapter-07:ch7_lost_property",
               "chapter-07:ch7_lost_hat",
@@ -10434,7 +10434,7 @@
           {
             "id": "fedora_left_reach",
             "ref": "lost_property_fedora",
-            "path": "art/scenes/transportation/conditional/lost_property_fedora.png",
+            "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_fedora.png",
             "at": [
               "chapter-07:ch7_lost_property",
               "chapter-07:ch7_lost_hat",
@@ -10454,7 +10454,7 @@
           {
             "id": "fedora_left_boathook",
             "ref": "lost_property_fedora",
-            "path": "art/scenes/transportation/conditional/lost_property_fedora.png",
+            "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_fedora.png",
             "at": [
               "chapter-07:ch7_lost_property",
               "chapter-07:ch7_lost_hat",
@@ -10476,7 +10476,7 @@
           {
             "id": "boarding_open",
             "ref": "mono_boarding_open",
-            "path": "art/scenes/transportation/conditional/mono_boarding_open.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_boarding_open.png",
             "at": [
               "chapter-07:ch7_mono_depart"
             ],
@@ -10485,7 +10485,7 @@
           {
             "id": "predeparture_closed",
             "ref": "mono_predeparture_closed",
-            "path": "art/scenes/transportation/conditional/mono_predeparture_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_predeparture_closed.png",
             "at": [
               "chapter-07:ch7_mono_depart"
             ],
@@ -10495,7 +10495,7 @@
           {
             "id": "arrival_open_dark",
             "ref": "mono_arrival_open_dark",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_dark.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_dark.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -10507,7 +10507,7 @@
           {
             "id": "arrival_open_stable",
             "ref": "mono_arrival_open_visible",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_visible.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_visible.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -10519,7 +10519,7 @@
           {
             "id": "arrival_open_stable_washed",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -10531,7 +10531,7 @@
           {
             "id": "arrival_open_disabled",
             "ref": "mono_arrival_open_disabled",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -10543,7 +10543,7 @@
           {
             "id": "arrival_open_washed",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -10555,7 +10555,7 @@
           {
             "id": "arrival_open_visible",
             "ref": "mono_arrival_open_visible",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_visible.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_visible.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -10564,7 +10564,7 @@
           {
             "id": "dark_city",
             "ref": "mono_dark_city",
-            "path": "art/scenes/transportation/conditional/mono_dark_city.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_dark_city.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10580,7 +10580,7 @@
           {
             "id": "stable_city",
             "ref": "mono_stable_city",
-            "path": "art/scenes/transportation/conditional/mono_stable_city.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_city.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10596,7 +10596,7 @@
           {
             "id": "stable_washed_city",
             "ref": "mono_stable_washed_city",
-            "path": "art/scenes/transportation/conditional/mono_stable_washed_city.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_washed_city.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10612,7 +10612,7 @@
           {
             "id": "disabled_city",
             "ref": "mono_disabled_city",
-            "path": "art/scenes/transportation/conditional/mono_disabled_city.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_disabled_city.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10628,7 +10628,7 @@
           {
             "id": "washed_city",
             "ref": "mono_washed_city",
-            "path": "art/scenes/transportation/conditional/mono_washed_city.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_washed_city.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10644,7 +10644,7 @@
           {
             "id": "dark_residential",
             "ref": "mono_dark_residential",
-            "path": "art/scenes/transportation/conditional/mono_dark_residential.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_dark_residential.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10660,7 +10660,7 @@
           {
             "id": "stable_residential",
             "ref": "mono_stable_residential",
-            "path": "art/scenes/transportation/conditional/mono_stable_residential.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_residential.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10676,7 +10676,7 @@
           {
             "id": "stable_washed_residential",
             "ref": "mono_stable_washed_residential",
-            "path": "art/scenes/transportation/conditional/mono_stable_washed_residential.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_washed_residential.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10692,7 +10692,7 @@
           {
             "id": "disabled_residential",
             "ref": "mono_disabled_residential",
-            "path": "art/scenes/transportation/conditional/mono_disabled_residential.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_disabled_residential.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10708,7 +10708,7 @@
           {
             "id": "washed_residential",
             "ref": "mono_washed_residential",
-            "path": "art/scenes/transportation/conditional/mono_washed_residential.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_washed_residential.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10724,7 +10724,7 @@
           {
             "id": "clean_residential",
             "ref": "rec_monorail_interior__clean_residential",
-            "path": "art/scenes/transportation/states/monorail_interior_clean_residential.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_clean_residential.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10739,7 +10739,7 @@
           {
             "id": "dark_exchange",
             "ref": "mono_dark_exchange",
-            "path": "art/scenes/transportation/conditional/mono_dark_exchange.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_dark_exchange.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10755,7 +10755,7 @@
           {
             "id": "stable_exchange",
             "ref": "mono_stable_exchange",
-            "path": "art/scenes/transportation/conditional/mono_stable_exchange.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_exchange.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10771,7 +10771,7 @@
           {
             "id": "stable_washed_exchange",
             "ref": "mono_stable_washed_exchange",
-            "path": "art/scenes/transportation/conditional/mono_stable_washed_exchange.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_washed_exchange.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10787,7 +10787,7 @@
           {
             "id": "disabled_exchange",
             "ref": "mono_disabled_exchange",
-            "path": "art/scenes/transportation/conditional/mono_disabled_exchange.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_disabled_exchange.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10803,7 +10803,7 @@
           {
             "id": "washed_exchange",
             "ref": "mono_washed_exchange",
-            "path": "art/scenes/transportation/conditional/mono_washed_exchange.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_washed_exchange.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10819,7 +10819,7 @@
           {
             "id": "clean_exchange",
             "ref": "rec_monorail_interior__clean_exchange",
-            "path": "art/scenes/transportation/states/monorail_interior_clean_exchange.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_clean_exchange.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10834,7 +10834,7 @@
           {
             "id": "dark_riverside",
             "ref": "mono_dark_riverside",
-            "path": "art/scenes/transportation/conditional/mono_dark_riverside.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_dark_riverside.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10850,7 +10850,7 @@
           {
             "id": "stable_riverside",
             "ref": "mono_stable_riverside",
-            "path": "art/scenes/transportation/conditional/mono_stable_riverside.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_riverside.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10866,7 +10866,7 @@
           {
             "id": "stable_washed_riverside",
             "ref": "mono_stable_washed_riverside",
-            "path": "art/scenes/transportation/conditional/mono_stable_washed_riverside.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_washed_riverside.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10882,7 +10882,7 @@
           {
             "id": "disabled_riverside",
             "ref": "mono_disabled_riverside",
-            "path": "art/scenes/transportation/conditional/mono_disabled_riverside.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_disabled_riverside.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10898,7 +10898,7 @@
           {
             "id": "washed_riverside",
             "ref": "mono_washed_riverside",
-            "path": "art/scenes/transportation/conditional/mono_washed_riverside.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_washed_riverside.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10914,7 +10914,7 @@
           {
             "id": "clean_riverside",
             "ref": "rec_monorail_interior__clean_riverside",
-            "path": "art/scenes/transportation/states/monorail_interior_clean_riverside.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_clean_riverside.png",
             "at": [
               "chapter-07:ch7_mono_hazard",
               "chapter-07:ch7_mono_panel"
@@ -10929,7 +10929,7 @@
           {
             "id": "arrival_playback_closed",
             "ref": "mono_arrival_playback_closed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_playback_closed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_playback_closed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ]
@@ -10937,7 +10937,7 @@
           {
             "id": "arrival_left_dark_r1",
             "ref": "mono_arrival_open_dark",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_dark.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_dark.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -10955,7 +10955,7 @@
           {
             "id": "arrival_left_dark_r2",
             "ref": "mono_arrival_open_dark",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_dark.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_dark.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -10973,7 +10973,7 @@
           {
             "id": "arrival_left_dark_r3",
             "ref": "mono_arrival_open_dark",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_dark.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_dark.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -10991,7 +10991,7 @@
           {
             "id": "arrival_left_dark_r4",
             "ref": "mono_arrival_open_dark",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_dark.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_dark.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11009,7 +11009,7 @@
           {
             "id": "arrival_left_dark_r5",
             "ref": "mono_arrival_open_dark",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_dark.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_dark.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11027,7 +11027,7 @@
           {
             "id": "arrival_left_dark_r6",
             "ref": "mono_arrival_open_dark",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_dark.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_dark.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11045,7 +11045,7 @@
           {
             "id": "arrival_left_dark_r7",
             "ref": "mono_arrival_open_dark",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_dark.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_dark.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11063,7 +11063,7 @@
           {
             "id": "arrival_left_dark_r8",
             "ref": "mono_arrival_open_dark",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_dark.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_dark.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11081,7 +11081,7 @@
           {
             "id": "arrival_left_stable_washed_r1",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11099,7 +11099,7 @@
           {
             "id": "arrival_left_stable_washed_r2",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11117,7 +11117,7 @@
           {
             "id": "arrival_left_stable_washed_r3",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11135,7 +11135,7 @@
           {
             "id": "arrival_left_stable_washed_r4",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11153,7 +11153,7 @@
           {
             "id": "arrival_left_stable_washed_r5",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11171,7 +11171,7 @@
           {
             "id": "arrival_left_stable_washed_r6",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11189,7 +11189,7 @@
           {
             "id": "arrival_left_stable_washed_r7",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11207,7 +11207,7 @@
           {
             "id": "arrival_left_stable_washed_r8",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11225,7 +11225,7 @@
           {
             "id": "arrival_left_disabled_visible_r1",
             "ref": "mono_arrival_open_disabled",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11243,7 +11243,7 @@
           {
             "id": "arrival_left_disabled_visible_r2",
             "ref": "mono_arrival_open_disabled",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11261,7 +11261,7 @@
           {
             "id": "arrival_left_disabled_visible_r3",
             "ref": "mono_arrival_open_disabled",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11279,7 +11279,7 @@
           {
             "id": "arrival_left_disabled_visible_r4",
             "ref": "mono_arrival_open_disabled",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11297,7 +11297,7 @@
           {
             "id": "arrival_left_disabled_visible_r5",
             "ref": "mono_arrival_open_disabled",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11315,7 +11315,7 @@
           {
             "id": "arrival_left_disabled_visible_r6",
             "ref": "mono_arrival_open_disabled",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11333,7 +11333,7 @@
           {
             "id": "arrival_left_disabled_visible_r7",
             "ref": "mono_arrival_open_disabled",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11351,7 +11351,7 @@
           {
             "id": "arrival_left_disabled_visible_r8",
             "ref": "mono_arrival_open_disabled",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11369,7 +11369,7 @@
           {
             "id": "arrival_left_disabled_washed_r1",
             "ref": "mono_arrival_open_disabled",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11387,7 +11387,7 @@
           {
             "id": "arrival_left_disabled_washed_r2",
             "ref": "mono_arrival_open_disabled",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11405,7 +11405,7 @@
           {
             "id": "arrival_left_disabled_washed_r3",
             "ref": "mono_arrival_open_disabled",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11423,7 +11423,7 @@
           {
             "id": "arrival_left_disabled_washed_r4",
             "ref": "mono_arrival_open_disabled",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11441,7 +11441,7 @@
           {
             "id": "arrival_left_disabled_washed_r5",
             "ref": "mono_arrival_open_disabled",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11459,7 +11459,7 @@
           {
             "id": "arrival_left_disabled_washed_r6",
             "ref": "mono_arrival_open_disabled",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11477,7 +11477,7 @@
           {
             "id": "arrival_left_disabled_washed_r7",
             "ref": "mono_arrival_open_disabled",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11495,7 +11495,7 @@
           {
             "id": "arrival_left_disabled_washed_r8",
             "ref": "mono_arrival_open_disabled",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11513,7 +11513,7 @@
           {
             "id": "arrival_left_washed_r1",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11533,7 +11533,7 @@
           {
             "id": "arrival_left_washed_r2",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11553,7 +11553,7 @@
           {
             "id": "arrival_left_washed_r3",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11573,7 +11573,7 @@
           {
             "id": "arrival_left_washed_r4",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11593,7 +11593,7 @@
           {
             "id": "arrival_left_washed_r5",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11613,7 +11613,7 @@
           {
             "id": "arrival_left_washed_r6",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11633,7 +11633,7 @@
           {
             "id": "arrival_left_washed_r7",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11653,7 +11653,7 @@
           {
             "id": "arrival_left_washed_r8",
             "ref": "mono_arrival_open_washed",
-            "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
             "at": [
               "chapter-07:ch7_mono_arrival"
             ],
@@ -11673,7 +11673,7 @@
           {
             "id": "panel_loose",
             "ref": "mono_panel_loose",
-            "path": "art/scenes/transportation/conditional/mono_panel_loose.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_panel_loose.png",
             "at": [
               "chapter-07:ch7_mono_panel",
               "chapter-07:ch7_mono_arrival"
@@ -11691,7 +11691,7 @@
           {
             "id": "panel_hanging",
             "ref": "mono_panel_hanging",
-            "path": "art/scenes/transportation/conditional/mono_panel_hanging.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_panel_hanging.png",
             "at": [
               "chapter-07:ch7_mono_panel",
               "chapter-07:ch7_mono_arrival"
@@ -11712,7 +11712,7 @@
           {
             "id": "panel_detached",
             "ref": "mono_panel_detached",
-            "path": "art/scenes/transportation/conditional/mono_panel_detached.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/mono_panel_detached.png",
             "at": [
               "chapter-07:ch7_mono_panel",
               "chapter-07:ch7_mono_arrival"
@@ -11735,7 +11735,7 @@
           {
             "id": "dark",
             "ref": "controls_dark",
-            "path": "art/scenes/transportation/conditional/controls_dark.png",
+            "path": "art/scenes/Ch7_going_nowhere/monorail/controls_dark.png",
             "at": [
               "chapter-07:ch7_mono_controls"
             ],
@@ -11748,7 +11748,7 @@
           {
             "id": "await_amber",
             "ref": "rec_pneumatic_interior",
-            "path": "art/scenes/transportation/pneumatic_interior.png",
+            "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior.png",
             "at": [
               "chapter-07:ch7_pneumatic_await"
             ],
@@ -11757,7 +11757,7 @@
           {
             "id": "verify_priority_inverted",
             "ref": "capsule_travelling_inverted",
-            "path": "art/scenes/transportation/conditional/capsule_travelling_inverted.png",
+            "path": "art/scenes/Ch7_going_nowhere/pneumatic/capsule_travelling_inverted.png",
             "at": [
               "chapter-07:ch7_pneumatic_verify"
             ],
@@ -11769,7 +11769,7 @@
           {
             "id": "obstruction_clear",
             "ref": "rec_pneumatic_interior__travelling",
-            "path": "art/scenes/transportation/states/pneumatic_interior_travelling.png",
+            "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior_travelling.png",
             "at": [
               "chapter-07:ch7_pneumatic_obstruction"
             ],
@@ -11782,7 +11782,7 @@
           {
             "id": "head_rearward_departure",
             "ref": "taxi_head_rearward_road",
-            "path": "art/scenes/transportation/conditional/taxi_head_rearward_road.png",
+            "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_head_rearward_road.png",
             "at": [
               "chapter-07:ch7_taxi_underway"
             ],
@@ -11792,7 +11792,7 @@
           {
             "id": "arrival_moving",
             "ref": "rec_taxi_interior",
-            "path": "art/scenes/transportation/taxi_interior.png",
+            "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_interior.png",
             "at": [
               "chapter-07:ch7_taxi_arrival"
             ],
@@ -11801,7 +11801,7 @@
           {
             "id": "arrival_stopped_forward",
             "ref": "taxi_arrival_forward",
-            "path": "art/scenes/transportation/conditional/taxi_arrival_forward.png",
+            "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_arrival_forward.png",
             "at": [
               "chapter-07:ch7_taxi_arrival"
             ],
@@ -11813,7 +11813,7 @@
           {
             "id": "bottle_return_empty",
             "ref": "bottle_return_empty",
-            "path": "art/focus/neighborhood/bottle_return/states/bottle_return_empty.png",
+            "path": "art/focus/Ch8_there_goes_the_neighborhood/shops/bottle_return_empty.png",
             "at": [
               "chapter-08:ch8_bottle_return"
             ],
@@ -11825,7 +11825,7 @@
       },
       "inspectViews": {
         "chapter-04:hotel_bridal_door_focus": {
-          "path": "art/focus/grand_bellevue/bridal_privacy_panel/inspect/locked.png",
+          "path": "art/focus/Ch4_something_old_something_sold/bridal_suite/bridal_privacy_panel_inspect_locked.png",
           "label": "INSPECT",
           "glyph": "inspect",
           "title": "BRIDAL PRIVACY SYSTEM",

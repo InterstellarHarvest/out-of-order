@@ -8,7 +8,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/exterior",
-      "path": "art/scenes/catering/exterior.png",
+      "path": "art/scenes/Ch6_at_your_service/cafeteria/exterior.png",
       "sha256": "464113cdb17b9330debf86eee5dbdb2fc3019ff650985bd328cf0548cb4f526f",
       "gitBlob": "6df5155cd46233eceb9d585434a846ea2a7e5e1e",
       "bytes": 58795,
@@ -30,7 +30,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/entrance",
-      "path": "art/scenes/catering/entrance.png",
+      "path": "art/scenes/Ch6_at_your_service/cafeteria/entrance.png",
       "sha256": "820fc28355db4a079fb734eb652ca396218cb4200f62e3690eb7d4bafaebe51e",
       "gitBlob": "0d2e636359b5ff1ccc0a7a0d4a7ad76c294c8684",
       "bytes": 54678,
@@ -52,7 +52,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/entrance#states:tray_extended",
-      "path": "art/scenes/catering/states/entrance_tray_extended.png",
+      "path": "art/scenes/Ch6_at_your_service/cafeteria/entrance_tray_extended.png",
       "sha256": "6d9e21cddf97b85120e4e6391265dff7038c49be5af6c5953eb941ace6da319c",
       "gitBlob": "6a2cbd74864e2750371a9af72473341a7352c396",
       "bytes": 56280,
@@ -74,7 +74,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/cafeteria",
-      "path": "art/scenes/catering/cafeteria.png",
+      "path": "art/scenes/Ch6_at_your_service/cafeteria/cafeteria.png",
       "sha256": "385eb789b4923611a6c0b7d48f685d6e9b8f3c0cde1e8d07121b5a51bef44815",
       "gitBlob": "da9972047da4a508ffe506db5d42de0a665b2afe",
       "bytes": 72039,
@@ -96,7 +96,7 @@
     {
       "kind": "portrait-background",
       "key": "scenes:catering/cafeteria#portraitBackground",
-      "path": "art/scenes/catering/cafeteria_portrait_background.png",
+      "path": "art/scenes/Ch6_at_your_service/cafeteria/cafeteria_portrait_background.png",
       "sha256": "0ef7b6b03fbbed5bf5310f817c6d7f77029214b7105f04c4ac903ea15904be8e",
       "gitBlob": "f93a578ecc0e2f8c6d9537af35771737dc7111f5",
       "bytes": 64819,
@@ -118,7 +118,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/cafeteria#states:trolley",
-      "path": "art/scenes/catering/states/cafeteria_trolley.png",
+      "path": "art/scenes/Ch6_at_your_service/cafeteria/cafeteria_trolley.png",
       "sha256": "18385041c8c77e0ea0a70ccf54831dabc6e2469b4fc7827e232ee05a3d170607",
       "gitBlob": "3723961a5caaf809c1a4d6e29fe56d2bcca23df9",
       "bytes": 72919,
@@ -140,7 +140,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/cafeteria#states:trolley_blocked",
-      "path": "art/scenes/catering/states/cafeteria_trolley_blocked.png",
+      "path": "art/scenes/Ch6_at_your_service/cafeteria/cafeteria_trolley_blocked.png",
       "sha256": "53f6989ec839ff26956c7ab9a2894097d546e7307981500f8b276a265529e6df",
       "gitBlob": "e1df6471481084f0fb90e6f677689d3aa91b5e9a",
       "bytes": 72995,
@@ -162,7 +162,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/cafeteria#states:soup_spill",
-      "path": "art/scenes/catering/states/cafeteria_soup_spill.png",
+      "path": "art/scenes/Ch6_at_your_service/cafeteria/cafeteria_soup_spill.png",
       "sha256": "96dca73854d1864d717e2a1f12c4b8a5e3cefc73ed96b76b2bbbd408dfe6a261",
       "gitBlob": "0cffd03b4bc2f546476b9cdc4d8d417f14903ed3",
       "bytes": 73044,
@@ -184,7 +184,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/restroom_passage",
-      "path": "art/scenes/catering/restroom_passage.png",
+      "path": "art/scenes/Ch6_at_your_service/restroom_passage/restroom_passage.png",
       "sha256": "1d1d748bf4c3abac2e866cb7decbcee3e3ba73ed532cef1a6ef08818a48f7f75",
       "gitBlob": "10a704f686ea6cc9de5ef35d42ab02ae304e57a9",
       "bytes": 20445,
@@ -206,7 +206,7 @@
     {
       "kind": "portrait-background",
       "key": "scenes:catering/restroom_passage#portraitBackground",
-      "path": "art/scenes/catering/restroom_passage_portrait_background.png",
+      "path": "art/scenes/Ch6_at_your_service/restroom_passage/restroom_passage_portrait_background.png",
       "sha256": "93d3ffc2d494452dc40e9b5759edce46d084ac848273cf995aac7bb07c383024",
       "gitBlob": "2344c38b88c9ec227146d6590efd238f89dec438",
       "bytes": 34801,
@@ -228,7 +228,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/restroom_passage#states:queue",
-      "path": "art/scenes/catering/states/restroom_passage_queue.png",
+      "path": "art/scenes/Ch6_at_your_service/restroom_passage/restroom_passage_queue.png",
       "sha256": "f859c60d202bb4f47eb369d89e2898b31b7722f1ef36210aea6fe74d2454edb6",
       "gitBlob": "b2e5726db89fc2dabcfad2e3fb107f54221aac82",
       "bytes": 18180,
@@ -250,7 +250,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/restroom_passage#states:auxiliary",
-      "path": "art/scenes/catering/states/restroom_passage_auxiliary.png",
+      "path": "art/scenes/Ch6_at_your_service/restroom_passage/restroom_passage_auxiliary.png",
       "sha256": "31e7704a9a64fd33b7b6f580f7ecfc8d7296fc025c72031753afa3ff80ae24e4",
       "gitBlob": "89916eb3960830a7292b5ac56004bb012e40c38f",
       "bytes": 27364,
@@ -272,7 +272,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/delivery_entrance",
-      "path": "art/scenes/catering/delivery_entrance.png",
+      "path": "art/scenes/Ch6_at_your_service/cafeteria/delivery_entrance.png",
       "sha256": "0962fa3d33b30456224f39450f4f1163042150df632e567d8197bea993b99073",
       "gitBlob": "38a60e9605b3707ded9281f65e9476635b32aa54",
       "bytes": 55069,
@@ -294,7 +294,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/beverage_promenade",
-      "path": "art/scenes/catering/beverage_promenade.png",
+      "path": "art/scenes/Ch6_at_your_service/beverage_promenade/beverage_promenade.png",
       "sha256": "77400a15e3b19d2c3ccf75e3c13ba805497bca870e59c6de06321ebf62d6281b",
       "gitBlob": "29a6b81c11bf30794e7c96ca857b1648c6f5859b",
       "bytes": 54677,
@@ -316,7 +316,7 @@
     {
       "kind": "portrait-background",
       "key": "scenes:catering/beverage_promenade#portraitBackground",
-      "path": "art/scenes/catering/beverage_promenade_portrait_background.png",
+      "path": "art/scenes/Ch6_at_your_service/beverage_promenade/beverage_promenade_portrait_background.png",
       "sha256": "c858ea75adccac4ee4406cdc373a952006d6683523b0008efb096ec31ff16441",
       "gitBlob": "3030f1962ee10728b307448cc2a3bdab1382f8da",
       "bytes": 163624,
@@ -338,7 +338,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/beverage_promenade#states:institutional_torrent",
-      "path": "art/scenes/catering/states/beverage_promenade_institutional_torrent.png",
+      "path": "art/scenes/Ch6_at_your_service/beverage_promenade/beverage_promenade_institutional_torrent.png",
       "sha256": "879c88f47ad785a76d68e773aeb4f76c08977471817ee7005178d5bd38a7b892",
       "gitBlob": "66b717683fd027ff035e933d4ceda80e75f33c40",
       "bytes": 54839,
@@ -360,7 +360,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/beverage_promenade#states:family",
-      "path": "art/scenes/catering/states/beverage_promenade_family.png",
+      "path": "art/scenes/Ch6_at_your_service/beverage_promenade/beverage_promenade_family.png",
       "sha256": "c71fdd6d5f3470cf48bb1025e1040f229cf2cd27195a78fc80aa97c18408c0f6",
       "gitBlob": "f72b490c6a59bef0d8fef090840f9e9c46ec2e76",
       "bytes": 54513,
@@ -382,7 +382,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/beverage_promenade#states:institutional_off",
-      "path": "art/scenes/catering/states/beverage_promenade_institutional_off.png",
+      "path": "art/scenes/Ch6_at_your_service/beverage_promenade/beverage_promenade_institutional_off.png",
       "sha256": "ea0050b76ecec563feb76489298839c9b51cb8c1d8f4bff092d08eb3ecb20fe8",
       "gitBlob": "78d5100d84b6781cbda5248af13c52ad03c29524",
       "bytes": 54421,
@@ -404,7 +404,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/dish_return",
-      "path": "art/scenes/catering/dish_return.png",
+      "path": "art/scenes/Ch6_at_your_service/cafeteria/dish_return.png",
       "sha256": "8b02e137b2187cc210443d7ad0cd59cd2b9de81566cf56cf4138e2cc3a319834",
       "gitBlob": "c8fe222a3246240f0c899310b1a5832c1eed3bb0",
       "bytes": 66144,
@@ -426,7 +426,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/dish_return#states:diverted",
-      "path": "art/scenes/catering/states/dish_return_diverted.png",
+      "path": "art/scenes/Ch6_at_your_service/cafeteria/dish_return_diverted.png",
       "sha256": "9c88956397119f6210f0564847a2801bf3174f007b95a9aae04aaf03a7317daf",
       "gitBlob": "4d5ccc425574c4bee2e09786ab0f0ebaf7e3dba2",
       "bytes": 66419,
@@ -448,7 +448,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/refill_restaurant",
-      "path": "art/scenes/catering/refill_restaurant.png",
+      "path": "art/scenes/Ch6_at_your_service/refill_restaurant/refill_restaurant.png",
       "sha256": "b713b3f4a6f768fde264195fd87011fc22e2231d1a8471771b8dcb04a291cd3a",
       "gitBlob": "495b97285b37138fcf139d48f7af251f7821d0ee",
       "bytes": 42090,
@@ -470,7 +470,7 @@
     {
       "kind": "portrait-background",
       "key": "scenes:catering/refill_restaurant#portraitBackground",
-      "path": "art/scenes/catering/refill_restaurant_portrait_background.png",
+      "path": "art/scenes/Ch6_at_your_service/refill_restaurant/refill_restaurant_portrait_background.png",
       "sha256": "46f413da75453053ba1cc2a9dd8a3573825f36e5c6250dca650265b2bad90844",
       "gitBlob": "e2b1da0fdab1a294ceb0e1a350e3f27883860096",
       "bytes": 141943,
@@ -492,7 +492,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/refill_restaurant#states:diner_departed",
-      "path": "art/scenes/catering/states/refill_restaurant_diner_departed.png",
+      "path": "art/scenes/Ch6_at_your_service/refill_restaurant/refill_restaurant_diner_departed.png",
       "sha256": "a05cbc6c073ebd623221f7d6ea72f9ccd599c2f1a92b6ac4ae1af6f1be802fdc",
       "gitBlob": "9815aadda70035ee379032d9b2bb8fdb62bcacc5",
       "bytes": 38177,
@@ -514,7 +514,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/banquet_hall",
-      "path": "art/scenes/catering/banquet_hall.png",
+      "path": "art/scenes/Ch6_at_your_service/banquet_hall/banquet_hall.png",
       "sha256": "0d23931c00875143f4dc8f8ffa634491c678a50359efba77dec18f053992733a",
       "gitBlob": "eee3bad79e0b773420e879040da70ebd85ed4787",
       "bytes": 55370,
@@ -536,7 +536,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/banquet_hall#states:broken_crockery",
-      "path": "art/scenes/catering/states/banquet_hall_broken_crockery.png",
+      "path": "art/scenes/Ch6_at_your_service/banquet_hall/banquet_hall_broken_crockery.png",
       "sha256": "449052305ee84aeb2c4ab89099a1893c3ff9031b10b74c5b5e7f3a06e21f0b7a",
       "gitBlob": "aebbdfd3970507f5058919d09799fdbe8bfccba0",
       "bytes": 56708,
@@ -558,7 +558,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/banquet_hall#states:bare_wood",
-      "path": "art/scenes/catering/states/banquet_hall_bare_wood.png",
+      "path": "art/scenes/Ch6_at_your_service/banquet_hall/banquet_hall_bare_wood.png",
       "sha256": "0a1c0e2404f989bf5195d02e744280ea7d0bb5954685b561c06795d855a78c88",
       "gitBlob": "fe33d8ad7c4643e59c7f063152612e559c36a5e2",
       "bytes": 56792,
@@ -580,7 +580,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/banquet_hall#states:pudding",
-      "path": "art/scenes/catering/states/banquet_hall_pudding.png",
+      "path": "art/scenes/Ch6_at_your_service/banquet_hall/banquet_hall_pudding.png",
       "sha256": "95191dd45b0f9b0ea5e64f6ee2609a47b7f2a864378250e4a4b4844db8f58abf",
       "gitBlob": "0d73479826c2154b59a114976328d53bb93c09a8",
       "bytes": 56221,
@@ -602,7 +602,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/banquet_hall#states:registered",
-      "path": "art/scenes/catering/states/banquet_hall_registered.png",
+      "path": "art/scenes/Ch6_at_your_service/banquet_hall/banquet_hall_registered.png",
       "sha256": "90b7aee8966c768201dfee4d5cece8ad4d90095697b6ad1ee93654efe1695532",
       "gitBlob": "b9326d0db780a707758bac00c9304e28e9926952",
       "bytes": 56970,
@@ -624,7 +624,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/food_expo",
-      "path": "art/scenes/catering/food_expo.png",
+      "path": "art/scenes/Ch6_at_your_service/food_expo/food_expo.png",
       "sha256": "bcc6c449eaf439f7527b4b5f12abcbca3a20c8004d701e7dad67819ea96b4737",
       "gitBlob": "4789fef5a9ab97cb3da8382c230f12f8d68f6ecf",
       "bytes": 65150,
@@ -646,7 +646,7 @@
     {
       "kind": "portrait-background",
       "key": "scenes:catering/food_expo#portraitBackground",
-      "path": "art/scenes/catering/food_expo_portrait_background.png",
+      "path": "art/scenes/Ch6_at_your_service/food_expo/food_expo_portrait_background.png",
       "sha256": "6bd5b98ebe0d435f4535cc790411b6e0b3fe3913f779c7b7ae4c6623d0e5fc43",
       "gitBlob": "00b75ee80b8864e82903d345fcac9749b5dcd869",
       "bytes": 130571,
@@ -668,7 +668,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/food_expo#states:dinner_expanded",
-      "path": "art/scenes/catering/states/food_expo_dinner_expanded.png",
+      "path": "art/scenes/Ch6_at_your_service/food_expo/food_expo_dinner_expanded.png",
       "sha256": "f23e47fa15f968a97ce00dcceae69319d5153cf7d759abd2f6f212ed5b31326d",
       "gitBlob": "0cb9385155a96bd5b549acc51016a34f77774c75",
       "bytes": 64727,
@@ -690,7 +690,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/food_expo#states:dinner_slumped",
-      "path": "art/scenes/catering/states/food_expo_dinner_slumped.png",
+      "path": "art/scenes/Ch6_at_your_service/food_expo/food_expo_dinner_slumped.png",
       "sha256": "3afab82085682d155d6b33623b485732107da54b53e7d735edafc096bf80db16",
       "gitBlob": "2e9be8e88857e21b1101bc80c1e756ad7f6c2c0e",
       "bytes": 64936,
@@ -712,7 +712,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/food_expo#states:dinner_deflated",
-      "path": "art/scenes/catering/states/food_expo_dinner_deflated.png",
+      "path": "art/scenes/Ch6_at_your_service/food_expo/food_expo_dinner_deflated.png",
       "sha256": "82ccad9e456bcfb99fb7351e024c9a88c14b8dd40c0c830327011b7d467735b8",
       "gitBlob": "5fae8510c821ddca847d45cb0271f85b4703ee24",
       "bytes": 65065,
@@ -734,7 +734,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/digestive_demonstration",
-      "path": "art/scenes/catering/digestive_demonstration.png",
+      "path": "art/scenes/Ch6_at_your_service/food_expo/digestive_demonstration.png",
       "sha256": "4d9692c27537dec22531e3ad6c134b904ade4cfe104536a72bafc56058337745",
       "gitBlob": "feb17d3e592f002586aaf644cbdeaf7eeac9540b",
       "bytes": 55771,
@@ -756,7 +756,7 @@
     {
       "kind": "portrait-background",
       "key": "scenes:catering/digestive_demonstration#portraitBackground",
-      "path": "art/scenes/catering/digestive_demonstration_portrait_background.png",
+      "path": "art/scenes/Ch6_at_your_service/food_expo/digestive_demonstration_portrait_background.png",
       "sha256": "6b4b9a0b2609765d232d73926b04a5a4821e7e23b880e7ca32cd16a9b5bfcb6c",
       "gitBlob": "e74258644e17b1ab01ebf4b1e5c6cfe3ddcd03f6",
       "bytes": 147627,
@@ -778,7 +778,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/public_cooking_exhibition",
-      "path": "art/scenes/catering/public_cooking_exhibition.png",
+      "path": "art/scenes/Ch6_at_your_service/food_expo/public_cooking_exhibition.png",
       "sha256": "f9dcba07dfec99df28fa2adf67ea66347d8dd05cfa20a2945cca8ce50fe329b5",
       "gitBlob": "afffb3859c82f8dd51820a918b140c71617b5d7b",
       "bytes": 42071,
@@ -800,7 +800,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/public_cooking_exhibition#states:saved",
-      "path": "art/scenes/catering/states/public_cooking_exhibition_saved.png",
+      "path": "art/scenes/Ch6_at_your_service/food_expo/public_cooking_exhibition_saved.png",
       "sha256": "dc5acd5be138d2593348015b0b1032d6da97b5b2f95ca778dc3241b1d267702a",
       "gitBlob": "72e2de5128e9e2e3460c8a4a0183835e7dc2484a",
       "bytes": 45847,
@@ -822,7 +822,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/public_cooking_exhibition#states:spilled",
-      "path": "art/scenes/catering/states/public_cooking_exhibition_spilled.png",
+      "path": "art/scenes/Ch6_at_your_service/food_expo/public_cooking_exhibition_spilled.png",
       "sha256": "1e8f3670d966ee4b4e1a316da8d14198eb1c0f133c52fa3889b7523e766404b0",
       "gitBlob": "dba80b8a53f35e88f2edd4c587cec37e7cb0bf79",
       "bytes": 44548,
@@ -844,7 +844,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/backstage_passage",
-      "path": "art/scenes/catering/backstage_passage.png",
+      "path": "art/scenes/Ch6_at_your_service/scullery/backstage_passage.png",
       "sha256": "d936bcc43a97dc648ddf3f1f63bb813f3a5036d96a84853a3302a694ae4c0d53",
       "gitBlob": "5df504d34f4e002258e6a0f9b57fc1f85f7bc427",
       "bytes": 49012,
@@ -866,7 +866,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/backstage_passage#states:authorized_access",
-      "path": "art/scenes/catering/states/backstage_passage_authorized_access.png",
+      "path": "art/scenes/Ch6_at_your_service/scullery/backstage_passage_authorized_access.png",
       "sha256": "2305591db027b05153e723cdf77d49c549ce154d498c844282b2779751129ea9",
       "gitBlob": "badd96f5c8cdacacf6b8740671b3d1b8cb087044",
       "bytes": 56625,
@@ -888,7 +888,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/industrial_scullery",
-      "path": "art/scenes/catering/industrial_scullery.png",
+      "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery.png",
       "sha256": "d71ae23fb68162959a8024c2e05f7de4e5c011dee9133d22aeb594959dc80d71",
       "gitBlob": "eed883156a14cfa58903e98261af4717cdcbf6c8",
       "bytes": 61841,
@@ -910,7 +910,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/industrial_scullery#states:standby",
-      "path": "art/scenes/catering/states/industrial_scullery_standby.png",
+      "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_standby.png",
       "sha256": "443694289d0d5440c302fb22f2cb499cfda4518cc6f14516f4fcf08c0a6d4c0f",
       "gitBlob": "5b45531d8530abaee493d6f15415a742e9f97c9c",
       "bytes": 60279,
@@ -932,7 +932,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/industrial_scullery#states:maintenance_landing",
-      "path": "art/scenes/catering/states/industrial_scullery_maintenance_landing.png",
+      "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing.png",
       "sha256": "89011168661208c0b7ebf8cf92e5104fa9598369832fe249e5c5d7f0dc97f5cb",
       "gitBlob": "9027e2827f53a7adba9ad671d0f45a55d3ad08f0",
       "bytes": 70951,
@@ -954,7 +954,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/industrial_scullery#states:maintenance_landing_standby",
-      "path": "art/scenes/catering/states/industrial_scullery_maintenance_landing_standby.png",
+      "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing_standby.png",
       "sha256": "4e350ab0e3cb2ce33ed47a95cbf583bf6172f7430b912459045eadf0c79a2afb",
       "gitBlob": "ed705ee8d313411581fffaa10a7f12ef5c85cdd7",
       "bytes": 69312,
@@ -976,7 +976,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/distribution_hall",
-      "path": "art/scenes/catering/distribution_hall.png",
+      "path": "art/scenes/Ch6_at_your_service/distribution_hall/distribution_hall.png",
       "sha256": "f38f883b316f34010cda254bb121d758877c118c0c7c2a45656f53e5fae28a5e",
       "gitBlob": "88d6fb7f392f62ffe2831c904fbc868330310614",
       "bytes": 48884,
@@ -998,7 +998,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/distribution_hall#states:label_printed",
-      "path": "art/scenes/catering/states/distribution_hall_label_printed.png",
+      "path": "art/scenes/Ch6_at_your_service/distribution_hall/distribution_hall_label_printed.png",
       "sha256": "94766fbc24c4d967a97eb5afac0f9cc02eb71dd51b1908a41db1024a09ee79be",
       "gitBlob": "ee45b3267a45ec5c000372ad17b6e74db8bfbe20",
       "bytes": 50318,
@@ -1020,7 +1020,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/public_exit",
-      "path": "art/scenes/catering/public_exit.png",
+      "path": "art/scenes/Ch6_at_your_service/banquet_hall/public_exit.png",
       "sha256": "b2f50d2ea8cba0a6982a293ea958e8d05e271e3f2b2bb9cfd7ed09e1ba705f13",
       "gitBlob": "80902f316169dfcee063776f246c8480d54497da",
       "bytes": 34331,
@@ -1042,7 +1042,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/dispatch_yard",
-      "path": "art/scenes/catering/dispatch_yard.png",
+      "path": "art/scenes/Ch6_at_your_service/distribution_hall/dispatch_yard.png",
       "sha256": "0679fd4a846d5ea03ba8c6b56e206bc41f0e3a8e956103d22b7781205bfe8147",
       "gitBlob": "120b702ad9150dc1f6701f743afb836f64331dfb",
       "bytes": 42063,
@@ -1064,7 +1064,7 @@
     {
       "kind": "scene",
       "key": "scenes:catering/service_exit",
-      "path": "art/scenes/catering/service_exit.png",
+      "path": "art/scenes/Ch6_at_your_service/distribution_hall/service_exit.png",
       "sha256": "f0716b83fa4c36da4ab305393fdbabfdca55121a79f68f4c258e57a97a4a8099",
       "gitBlob": "de0d728ce964d3721741ca188994b39ea8493d22",
       "bytes": 4872,
@@ -1086,7 +1086,7 @@
     {
       "kind": "scene-replace",
       "key": "scenes:catering/service_exit#states:departure",
-      "path": "art/scenes/catering/states/service_exit_departure.png",
+      "path": "art/scenes/Ch6_at_your_service/distribution_hall/service_exit_departure.png",
       "sha256": "1ca66ad4a79b4c692f3aad4d64785b35506b99c2f3d76a10acc0353b1d32ad87",
       "gitBlob": "39acd43431713828223f23573eea3e24703e647b",
       "bytes": 9317,
@@ -1108,7 +1108,7 @@
     {
       "kind": "portrait-pose",
       "key": "portraits:ch6_catering_supervisor:default",
-      "path": "art/portraits/catering/ch6_catering_supervisor.png",
+      "path": "art/portraits/Ch6_at_your_service/catering_supervisor/ch6_catering_supervisor.png",
       "sha256": "c38c574c795f92ddadd6a11e50a1bb10e570590d8439a8f00dadc96c8bb23c6c",
       "gitBlob": "d4d276cfc07ef7124da03175a0cdb19173dd5179",
       "bytes": 80272,
@@ -1130,7 +1130,7 @@
     {
       "kind": "portrait-pose",
       "key": "portraits:ch6_restroom_attendant:default",
-      "path": "art/portraits/catering/ch6_restroom_attendant.png",
+      "path": "art/portraits/Ch6_at_your_service/restroom_attendant/ch6_restroom_attendant.png",
       "sha256": "d513cb276f7b87b4fa5ed1114002e876d1ac47895c19ff478ebf6cfcb4f3c7a2",
       "gitBlob": "2fcbbcef317b6048c90ec24b908f5bbbb108c377",
       "bytes": 76535,
@@ -1152,7 +1152,7 @@
     {
       "kind": "portrait-pose",
       "key": "portraits:ch6_diner:default",
-      "path": "art/portraits/catering/ch6_diner.png",
+      "path": "art/portraits/Ch6_at_your_service/diner/ch6_diner.png",
       "sha256": "f306c04b54c3852a413e5b68a035343576e38d3afd9ba7272dd01d655573a853",
       "gitBlob": "e713570aa4b4efaac842e5c05ecb6af1f95407b6",
       "bytes": 112109,
@@ -1174,7 +1174,7 @@
     {
       "kind": "portrait-pose",
       "key": "portraits:ch6_beverage_representative:default",
-      "path": "art/portraits/catering/ch6_beverage_representative.png",
+      "path": "art/portraits/Ch6_at_your_service/beverage_representative/ch6_beverage_representative.png",
       "sha256": "64ec76a66a6a62d437805f7cb451499998165561405b2b5b72ac1309587c6ef7",
       "gitBlob": "a469a7936cd288457c4ceb65bc0724a33e12dcc3",
       "bytes": 120263,
@@ -1196,7 +1196,7 @@
     {
       "kind": "portrait-pose",
       "key": "portraits:ch6_food_presenter:default",
-      "path": "art/portraits/catering/ch6_food_presenter.png",
+      "path": "art/portraits/Ch6_at_your_service/food_presenter/ch6_food_presenter.png",
       "sha256": "70fd63542a5794f18a6e863335d18cc05f744f7b6acad2616659837ccd27b440",
       "gitBlob": "d42069900746132d4eaa035f5b44b146222f953c",
       "bytes": 112895,
@@ -1218,7 +1218,7 @@
     {
       "kind": "portrait-pose",
       "key": "portraits:ch6_digestive_demonstrator:default",
-      "path": "art/portraits/catering/ch6_digestive_demonstrator.png",
+      "path": "art/portraits/Ch6_at_your_service/digestive_demonstrator/ch6_digestive_demonstrator.png",
       "sha256": "455d750fd094fe7a0a74618fa121103994d71162ebfe0b00ec83d09183cf76d1",
       "gitBlob": "2437f184968c93cb7a985f0a1b00b374d4c42eb5",
       "bytes": 100082,
@@ -1240,7 +1240,7 @@
     {
       "kind": "focus",
       "key": "focus:catering/restroom_passage/doorway",
-      "path": "art/focus/catering/restroom_passage/doorway.png",
+      "path": "art/focus/Ch6_at_your_service/restroom_passage/restroom_doorway.png",
       "sha256": "e37810f3e1f118d02ea4b3d4e1dbfa37dbe851ed31785dfc4265103c5bd007ed",
       "gitBlob": "077d0763cd638203d8c19a769fc1a5e40fefea5b",
       "bytes": 139192,
@@ -1262,7 +1262,7 @@
     {
       "kind": "focus",
       "key": "focus:catering/refill_restaurant/table_mechanism",
-      "path": "art/focus/catering/refill_restaurant/table_mechanism.png",
+      "path": "art/focus/Ch6_at_your_service/refill_restaurant/refill_table_mechanism.png",
       "sha256": "3708b34b293a9b40eca002c05247511d261acf3608c4c083928c5d8bb4808a93",
       "gitBlob": "05326c7f38b5b412a0be01b4b4ebfa7b94578fdf",
       "bytes": 108126,
@@ -1284,7 +1284,7 @@
     {
       "kind": "focus",
       "key": "focus:catering/beverage_promenade/dispenser",
-      "path": "art/focus/catering/beverage_promenade/dispenser.png",
+      "path": "art/focus/Ch6_at_your_service/beverage_promenade/beverage_dispenser.png",
       "sha256": "2b1223c6ec2581a9ccbe2a048fe6e1376b32bf630da8b23988b00b398c17c13c",
       "gitBlob": "b2264334f423fa6ce099bf50749ec0f186e11b76",
       "bytes": 42825,
@@ -1306,7 +1306,7 @@
     {
       "kind": "focus",
       "key": "focus:catering/food_expo/nutritional_analyser",
-      "path": "art/focus/catering/food_expo/nutritional_analyser.png",
+      "path": "art/focus/Ch6_at_your_service/food_expo/nutritional_analyser.png",
       "sha256": "b6f8c8bada998492a465671cafa78d8b5a267d292d5c7a49ab4bf39581e0aaa0",
       "gitBlob": "36dd9f6cfe0ab06371413e59718812d21a0d647a",
       "bytes": 135023,
@@ -1328,7 +1328,7 @@
     {
       "kind": "focus",
       "key": "focus:catering/food_expo/six_second_dinner",
-      "path": "art/focus/catering/food_expo/six_second_dinner.png",
+      "path": "art/focus/Ch6_at_your_service/food_expo/six_second_dinner.png",
       "sha256": "52070f2401610339522094d44c650a1469464b4dd9faf59122f28f5992bc690e",
       "gitBlob": "d14c9a5835d22ede5049b23a8b2dd6334d658ca4",
       "bytes": 103628,
@@ -1350,7 +1350,7 @@
     {
       "kind": "focus",
       "key": "focus:catering/digestive_demonstration/cutaway_toilet",
-      "path": "art/focus/catering/digestive_demonstration/cutaway_toilet.png",
+      "path": "art/focus/Ch6_at_your_service/food_expo/cutaway_toilet.png",
       "sha256": "30eb91905d325f1cc23e3ce87c24e98dcde48df4bda39b60b2fbabafe178c898",
       "gitBlob": "d3a97edf450b44aeb3216963a1e1d6faa28603b3",
       "bytes": 127253,
@@ -1372,7 +1372,7 @@
     {
       "kind": "focus",
       "key": "focus:catering/public_cooking_exhibition/pudding_mould",
-      "path": "art/focus/catering/public_cooking_exhibition/pudding_mould.png",
+      "path": "art/focus/Ch6_at_your_service/food_expo/pudding_mould.png",
       "sha256": "cfb322024352df4593d383d7e6a0645b68e6c70ab91aafe4ac625eec98153326",
       "gitBlob": "f8cf028db2181bc2f5606a9d58b29410ddfe9643",
       "bytes": 135672,
@@ -1394,7 +1394,7 @@
     {
       "kind": "focus",
       "key": "focus:catering/delivery_entrance/crockery_intake",
-      "path": "art/focus/catering/delivery_entrance/crockery_intake.png",
+      "path": "art/focus/Ch6_at_your_service/cafeteria/crockery_intake.png",
       "sha256": "7423ca971d9519b671f92d1e96331dbe5cb4d3bb551c2c8ba4ba8381a4dbcd91",
       "gitBlob": "00eaf1c1fb829bfaf8e3ef51c7ad299a1cd7a10c",
       "bytes": 142387,
@@ -1416,7 +1416,7 @@
     {
       "kind": "focus",
       "key": "focus:catering/industrial_scullery/washer",
-      "path": "art/focus/catering/industrial_scullery/washer.png",
+      "path": "art/focus/Ch6_at_your_service/scullery/washer.png",
       "sha256": "b85020dc862200861c35e3ea73441ce3cc8f32e3fbb9dc8f1167d4789168aa80",
       "gitBlob": "6a026c2a0fe8bc349285730223bc65c34c3910d0",
       "bytes": 147563,
@@ -1438,7 +1438,7 @@
     {
       "kind": "focus",
       "key": "focus:catering/industrial_scullery/pressure_cabinet",
-      "path": "art/focus/catering/industrial_scullery/pressure_cabinet.png",
+      "path": "art/focus/Ch6_at_your_service/scullery/pressure_cabinet.png",
       "sha256": "cf070e0e97127bee08a920c1a878d626d9b2d38efc6fc671d5d66b6e277aadcb",
       "gitBlob": "6065d972dd236a1651e4e470251e353363a7ef8b",
       "bytes": 167815,
@@ -1460,7 +1460,7 @@
     {
       "kind": "focus",
       "key": "focus:catering/banquet_hall/reception_machine",
-      "path": "art/focus/catering/banquet_hall/reception_machine.png",
+      "path": "art/focus/Ch6_at_your_service/banquet_hall/reception_machine.png",
       "sha256": "25bcd3633ed40fc0c769320cbbdf57a92472ef3f1825f60fbc8deecae3e3e126",
       "gitBlob": "7c6127b0a5e539c343737eaf202c26b8ce249be0",
       "bytes": 123129,
@@ -1482,7 +1482,7 @@
     {
       "kind": "focus",
       "key": "focus:catering/distribution_hall/delivery_machine",
-      "path": "art/focus/catering/distribution_hall/delivery_machine.png",
+      "path": "art/focus/Ch6_at_your_service/distribution_hall/delivery_machine.png",
       "sha256": "e675f06b46ae0905e3e81cd47a7bd39811d4f4dee726fd0d2451d2670d76a087",
       "gitBlob": "94bb3b5cff4f5f47b721cb93be340e7c274d2c89",
       "bytes": 141216,
@@ -1504,7 +1504,7 @@
     {
       "kind": "focus",
       "key": "focus:catering/distribution_hall/packing_counter",
-      "path": "art/focus/catering/distribution_hall/packing_counter.png",
+      "path": "art/focus/Ch6_at_your_service/distribution_hall/packing_counter.png",
       "sha256": "dac4ec8523aaf2db0a8081326c875bfb3e312aef918efc6bf90344890c3cee9d",
       "gitBlob": "c73629c5b9acb5af468fa6d1e4ad1d8599f46685",
       "bytes": 134489,
@@ -1526,7 +1526,7 @@
     {
       "kind": "death-screen",
       "key": "deathScreens:catering/bottomless_refills",
-      "path": "art/deaths/bottomless_refills.png",
+      "path": "art/deaths/Ch6_at_your_service/bottomless_refills.png",
       "sha256": "d805b8f127eb8d71682ad869243a4a3031959d5e91b43945ff78d42146894f1b",
       "gitBlob": "c4a9ca839b0c0e63f152767bd1f10f02f8439dd1",
       "bytes": 43423,
@@ -1548,7 +1548,7 @@
     {
       "kind": "death-screen",
       "key": "deathScreens:catering/serves_one",
-      "path": "art/deaths/serves_one.png",
+      "path": "art/deaths/Ch6_at_your_service/serves_one.png",
       "sha256": "1f6f7847e9d0ec95078e7167bd16702934e1f4389b77b3bcf58d80d692dad065",
       "gitBlob": "253610fc20f7e77118e6da44814a8056590fe315",
       "bytes": 65258,
@@ -1570,7 +1570,7 @@
     {
       "kind": "death-screen",
       "key": "deathScreens:catering/just_desserts",
-      "path": "art/deaths/just_desserts.png",
+      "path": "art/deaths/Ch6_at_your_service/just_desserts.png",
       "sha256": "d303809acf652f2d28c93126d473aeb728dd8410db3d6df56252ca06c23f6648",
       "gitBlob": "0b64fc5f91c65299bcae676a6706a066374f9351",
       "bytes": 48164,
@@ -1592,7 +1592,7 @@
     {
       "kind": "death-screen",
       "key": "deathScreens:catering/seat_of_learning",
-      "path": "art/deaths/seat_of_learning.png",
+      "path": "art/deaths/Ch6_at_your_service/seat_of_learning.png",
       "sha256": "cdecf4d60046366b41a1c5ce0443fd0693c30758e0655e06464aa2ecf09e7d16",
       "gitBlob": "b1e7db3a9f513e3f4c28a87486ffc87b8a1ed334",
       "bytes": 75840,
@@ -1614,7 +1614,7 @@
     {
       "kind": "death-screen",
       "key": "deathScreens:catering/not_dishwasher_safe",
-      "path": "art/deaths/not_dishwasher_safe.png",
+      "path": "art/deaths/Ch6_at_your_service/not_dishwasher_safe.png",
       "sha256": "d05b49968b049f6b2eb410755456e4c73bd5a09d3c75b6122420abce8bbef6d2",
       "gitBlob": "6b30db824401329a19972a35fe175a67427180c2",
       "bytes": 59674,
@@ -1636,7 +1636,7 @@
     {
       "kind": "death-screen",
       "key": "deathScreens:catering/table_for_one",
-      "path": "art/deaths/table_for_one.png",
+      "path": "art/deaths/Ch6_at_your_service/table_for_one.png",
       "sha256": "239bc4ec6ab300251c2560a0dc7054bf9defdf487aee22a5290b0566aff84eb2",
       "gitBlob": "950958e0c5e374e272f482278a5417d42e42a268",
       "bytes": 56493,
@@ -1658,7 +1658,7 @@
     {
       "kind": "death-screen",
       "key": "deathScreens:catering/may_contain_traces_of_visitor",
-      "path": "art/deaths/may_contain_traces_of_visitor.png",
+      "path": "art/deaths/Ch6_at_your_service/may_contain_traces_of_visitor.png",
       "sha256": "1176955cb2519ad0ed71d88699e6229aee490d46bb66941668a5c82822993533",
       "gitBlob": "8d977950bed966182a3931aec2de856a984f2d34",
       "bytes": 54059,

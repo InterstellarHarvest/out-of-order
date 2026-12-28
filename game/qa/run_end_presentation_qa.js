@@ -540,7 +540,7 @@ function engineCauses() {
   // frame (docs/99) applied only until then. Each entry now hands the popup its own selected file and hash.
   const ch2Deaths = CANON.entries.filter((e) => /^chapter-02:/.test(e.id));
   check('node', g, 'Chapter 2 fatal entries carry their own selected art (native 314x206 at 2x, file sha256 = recorded); all six copies approved and ready; no Chapter 3 entry is consumed',
-    ch2Deaths.length === 5 && new Set(ch2Deaths.map((e) => e.art && e.art.path)).size === 5 && ch2Deaths.every((e) => e.art && /^art\/deaths\/[a-z_]+\.png$/.test(e.art.path)
+    ch2Deaths.length === 5 && new Set(ch2Deaths.map((e) => e.art && e.art.path)).size === 5 && ch2Deaths.every((e) => e.art && /^art\/deaths\/Ch2_biology_park\/[a-z_]+\.png$/.test(e.art.path)
       && JSON.stringify(e.art.size) === '[314,206]' && e.art.scale === 2 && fs.existsSync(path.join(ROOT, e.art.path))
       && require('crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT, e.art.path))).digest('hex') === e.art.sha256)
     && !CANON.entries.some((e) => /^chapter-03:/.test(e.id)) && CANON.entries.every((e) => e.popupStatus === 'owner-approved' && e.readyForGameplay === true));

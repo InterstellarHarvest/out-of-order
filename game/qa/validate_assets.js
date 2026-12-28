@@ -41,11 +41,11 @@ const UNAPPROVED = /(^|\/)(source|originals|review)\//;
 // The approved production files the reception registers, by SHA-256 (the same pins as
 // game/qa/run_qa.js; the slot art is pinned there by its git blob at M2 start).
 const PINS = {
-  'art/scenes/conference_hall/reception/reception_scene.png': 'fb010301d2df0c06d0cedaff6e35e60661e18764c9e5d9ed755ad78b0ac5fd53',
-  'art/portraits/receptionist/reception_background.png': '16fe3a96d4304efdbd820981ae8d24039b176d30e28b6c0feee8b2baa08c3c74',
-  'art/portraits/receptionist/receptionist_idle.png': '761a45d4aa3037173684b815fde75d8d7a7694d541aff6d55dbd863f7e312e2d',
-  'art/items/bathroom_pass_slot.png': '5ad9b6f94328d645173b4f0476f4bdde0bac07d4415ab2c7afcba36e8494355d',
-  'art/items/bathroom_pass_inspect.png': '9c8527a3fd85cfeddc01ce4a85b74b04cb54063ffc30100be19497e73e7fa722'
+  'art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png': 'fb010301d2df0c06d0cedaff6e35e60661e18764c9e5d9ed755ad78b0ac5fd53',
+  'art/scenes/Ch0_the_last_good_day/conference_hall/reception_background.png': '16fe3a96d4304efdbd820981ae8d24039b176d30e28b6c0feee8b2baa08c3c74',
+  'art/portraits/Ch0_the_last_good_day/receptionist/receptionist_idle.png': '761a45d4aa3037173684b815fde75d8d7a7694d541aff6d55dbd863f7e312e2d',
+  'art/items/Ch0_the_last_good_day/bathroom_pass_slot.png': '5ad9b6f94328d645173b4f0476f4bdde0bac07d4415ab2c7afcba36e8494355d',
+  'art/items/Ch0_the_last_good_day/bathroom_pass_inspect.png': '9c8527a3fd85cfeddc01ce4a85b74b04cb54063ffc30100be19497e73e7fa722'
 };
 
 // PNG size from the header: signature, then IHDR width and height.
@@ -196,11 +196,11 @@ const clean = (a) => !a.A1.length && !a.A2.length && !a.A3.length;
   check(g, 'the game\'s story is Rules.fromV1 of the reception content, and G.ART is its registry',
     JSON.stringify(G.story) === JSON.stringify(reception) && JSON.stringify(G.ART) === JSON.stringify(G.artRegistry(reception)));
   const want = {
-    'item:wc_key': { key: 'item:wc_key', cls: 'slot', id: 'wc_key', path: 'art/items/bathroom_pass_slot.png' },
-    'inspect:wc_key': { key: 'inspect:wc_key', cls: 'inspect', id: 'wc_key', path: 'art/items/bathroom_pass_inspect.png' },
-    'scene:conference_hall/reception': { key: 'scene:conference_hall/reception', cls: 'scene', id: 'conference_hall/reception', path: 'art/scenes/conference_hall/reception/reception_scene.png' },
-    'portrait:receptionist:background:reception': { key: 'portrait:receptionist:background:reception', cls: 'background', id: 'reception', path: 'art/portraits/receptionist/reception_background.png', portrait: 'receptionist' },
-    'portrait:receptionist:pose:idle': { key: 'portrait:receptionist:pose:idle', cls: 'pose', id: 'idle', path: 'art/portraits/receptionist/receptionist_idle.png', portrait: 'receptionist' }
+    'item:wc_key': { key: 'item:wc_key', cls: 'slot', id: 'wc_key', path: 'art/items/Ch0_the_last_good_day/bathroom_pass_slot.png' },
+    'inspect:wc_key': { key: 'inspect:wc_key', cls: 'inspect', id: 'wc_key', path: 'art/items/Ch0_the_last_good_day/bathroom_pass_inspect.png' },
+    'scene:conference_hall/reception': { key: 'scene:conference_hall/reception', cls: 'scene', id: 'conference_hall/reception', path: 'art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png' },
+    'portrait:receptionist:background:reception': { key: 'portrait:receptionist:background:reception', cls: 'background', id: 'reception', path: 'art/scenes/Ch0_the_last_good_day/conference_hall/reception_background.png', portrait: 'receptionist' },
+    'portrait:receptionist:pose:idle': { key: 'portrait:receptionist:pose:idle', cls: 'pose', id: 'idle', path: 'art/portraits/Ch0_the_last_good_day/receptionist/receptionist_idle.png', portrait: 'receptionist' }
   };
   const sorted = (o) => JSON.stringify(Object.keys(o).sort().map((k) => [k, o[k]]));
   check(g, 'the reception registers exactly its five approved images under stable keys', sorted(G.ART) === sorted(want), G.ART);
@@ -286,17 +286,17 @@ for (const id of Object.keys(STORIES)) {
   const R = reception;
   caught('missing scene file', 'A2', mut(R, (s) => { s.assets.scenes['conference_hall/reception'] = 'art/scenes/conference_hall/reception/qa_missing.png'; }), /missing file: scene:conference_hall\/reception/);
   caught('missing inspect file', 'A2', mut(R, (s) => { s.items.wc_key.inspectArt = 'art/items/qa_missing_inspect.png'; }), /missing file: inspect:wc_key/);
-  caught('scene with portrait dimensions', 'A2', mut(R, (s) => { s.assets.scenes['conference_hall/reception'] = 'art/portraits/receptionist/reception_background.png'; }), /is 564x278, needs 314x206/);
-  caught('pose with scene dimensions', 'A2', mut(R, (s) => { s.assets.portraits.receptionist.poses.idle = 'art/scenes/conference_hall/reception/reception_scene.png'; }), /pose.*is 314x206, needs 564x278/);
-  caught('inspect art with slot dimensions', 'A2', mut(R, (s) => { s.items.wc_key.inspectArt = 'art/items/bathroom_pass_slot.png'; }), /inspect:wc_key \(inspect\) is 96x96, needs 565x451/);
-  caught('slot art with inspect dimensions', 'A2', mut(R, (s) => { s.items.wc_key.slotArt = 'art/items/bathroom_pass_inspect.png'; }), /item:wc_key \(slot\) is 565x451, needs 96x96/);
+  caught('scene with portrait dimensions', 'A2', mut(R, (s) => { s.assets.scenes['conference_hall/reception'] = 'art/scenes/Ch0_the_last_good_day/conference_hall/reception_background.png'; }), /is 564x278, needs 314x206/);
+  caught('pose with scene dimensions', 'A2', mut(R, (s) => { s.assets.portraits.receptionist.poses.idle = 'art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png'; }), /pose.*is 314x206, needs 564x278/);
+  caught('inspect art with slot dimensions', 'A2', mut(R, (s) => { s.items.wc_key.inspectArt = 'art/items/Ch0_the_last_good_day/bathroom_pass_slot.png'; }), /inspect:wc_key \(inspect\) is 96x96, needs 565x451/);
+  caught('slot art with inspect dimensions', 'A2', mut(R, (s) => { s.items.wc_key.slotArt = 'art/items/Ch0_the_last_good_day/bathroom_pass_inspect.png'; }), /item:wc_key \(slot\) is 565x451, needs 96x96/);
   caught('a file that is not a PNG', 'A2', mut(R, (s) => { s.assets.scenes['conference_hall/reception'] = 'art/actions/actions.json'; }), /not a PNG/);
   caught('chapter scene not registered', 'A1', mut(R, (s) => { s.chapters.reception.scene = 'conference_hall/lobby'; }), /referenced but not registered: scene:conference_hall\/lobby/);
   caught('node pose override not registered', 'A1', mut(R, (s) => { s.chapters.reception.nodes.opening.pose = 'smile'; }), /referenced but not registered: portrait:receptionist:pose:smile/);
   caught('speaker with no registered portrait', 'A1', mut(R, (s) => { s.cast.receptionist.portrait = 'clerk'; }), /No registered portrait for speaker receptionist/);
-  caught('registered pose never shown (orphan)', 'A1', mut(R, (s) => { s.assets.portraits.receptionist.poses.idle2 = 'art/portraits/receptionist/receptionist_idle2.png'; }), /registered but never shown: portrait:receptionist:pose:idle2/);
+  caught('registered pose never shown (orphan)', 'A1', mut(R, (s) => { s.assets.portraits.receptionist.poses.idle2 = 'art/portraits/Ch0_the_last_good_day/receptionist/receptionist_idle2.png'; }), /registered but never shown: portrait:receptionist:pose:idle2/);
   caught('registered scene never shown (orphan)', 'A1', mut(R, (s) => { s.assets.scenes['conference_hall/annex'] = null; }), /registered but never shown: scene:conference_hall\/annex/);
-  caught('one file registered twice (duplicate registration)', 'A1', mut(R, (s) => { s.assets.focus['conference_hall/reception/desk'] = 'art/scenes/conference_hall/reception/reception_scene.png'; }), /one file registered under 2 keys/);
+  caught('one file registered twice (duplicate registration)', 'A1', mut(R, (s) => { s.assets.focus['conference_hall/reception/desk'] = 'art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png'; }), /one file registered under 2 keys/);
   // The shared-scene-background exception is exact: the same file as two speakers' backgrounds for DIFFERENT scenes is still a duplicate.
   const IMP = require('../content/story.generated.js').story;
   caught('one background file under two speakers for different scenes (duplicate registration)', 'A1', mut(IMP, (s) => {
@@ -318,7 +318,7 @@ for (const id of Object.keys(STORIES)) {
   const FX = STORIES['engine-fixture'];
   caught('fixture with a non-null file that does not exist', 'A2', mut(FX, (s) => { s.assets.scenes['fixture/room_a'] = 'art/scenes/fixture/room_a/qa_missing.png'; }), /missing file: scene:fixture\/room_a/);
   caught('fixture focus target never shown', 'A1', mut(FX, (s) => { s.assets.focus['fixture/room_a/drawer'] = null; }), /registered but never shown: focus:fixture\/room_a\/drawer/);
-  const ok = audit(mut(FX, (s) => { s.assets.scenes['fixture/room_c'] = 'art/scenes/conference_hall/reception/reception_scene.png'; }));
+  const ok = audit(mut(FX, (s) => { s.assets.scenes['fixture/room_c'] = 'art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png'; }));
   check(g, 'positive control: a fixture may mix null placeholders with a registered approved file', clean(ok), ok);
   const ov = ['art/ui/shell/item-overlay.png', 'art/ui/overlays/notes_panel_v2.png'].map((p) => (pngSize(p) || []).join('x') === OVERLAY_SIZE.join('x'));
   check(g, 'overlay size rule: the item overlay passes, a 1255x822 panel would fail as a full-stage overlay', ov[0] === true && ov[1] === false, ov);
@@ -397,8 +397,8 @@ async function browserSuite() {
     const qa = clone(reception);
     qa.id = 'qa-next-chapter';
     qa.profile = 'fixture';
-    qa.assets.scenes['qa/next_room'] = 'art/scenes/conference_hall/reception/reception_scene.png?qa=next';
-    qa.assets.portraits.receptionist.poses.qa_alt = 'art/portraits/receptionist/receptionist_idle.png?qa=next';
+    qa.assets.scenes['qa/next_room'] = 'art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png?qa=next';
+    qa.assets.portraits.receptionist.poses.qa_alt = 'art/portraits/Ch0_the_last_good_day/receptionist/receptionist_idle.png?qa=next';
     qa.assets.focus['qa/next_room/desk'] = null;
     qa.chapters.qa_two = { title: 'QA', start: 'a', scene: 'qa/next_room', nodes: {
       a: { mode: 'dialogue', speaker: 'receptionist', pose: 'qa_alt', text: 'QA.', choices: [] },
@@ -434,7 +434,7 @@ async function browserSuite() {
       one.assets.scenes['qa/missing_one'] = 'art/scenes/qa/qa_missing_one.png';
       one.chapters.qa_one = { title: 'QA', start: 'a', scene: 'qa/missing_one', nodes: { a: { mode: 'dialogue', speaker: 'receptionist', text: 'QA.', choices: [] } } };
       const clash = cp();
-      clash.assets.scenes['conference_hall/reception'] = 'art/portraits/receptionist/reception_background.png';
+      clash.assets.scenes['conference_hall/reception'] = 'art/scenes/Ch0_the_last_good_day/conference_hall/reception_background.png';
       const unreg = cp();
       unreg.chapters.qa_two.scene = 'qa/unregistered';
       return {

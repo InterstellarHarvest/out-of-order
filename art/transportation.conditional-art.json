@@ -10,7 +10,7 @@
       "id": "taxi_map_expanded_held",
       "surface": "focus",
       "base": "transportation/taxi_map",
-      "path": "art/focus/transportation/taxi_map/states/taxi_map_expanded_held.png",
+      "path": "art/focus/Ch7_going_nowhere/taxi/taxi_map_expanded_held.png",
       "sha256": "7f677c5934105c187d5757a2df27dd58db02932419daa5a662538b9c53b88e65",
       "unbound": "The yellow EXPANDED SERVICE AREA shows only while the button is held, inside the folded result of the button card (ch7_taxi_map/button). The runtime cannot yet time art to a choice result, and ch7_taxi_map_button_seen is knowledge, never a visual state. Installed, verified, unbound; result-cue support is an owner decision."
     },
@@ -18,7 +18,7 @@
       "id": "taxi_driver_service_instructions",
       "surface": "focus",
       "base": "transportation/taxi_driver",
-      "path": "art/focus/transportation/taxi_driver/states/taxi_driver_service_instructions.png",
+      "path": "art/focus/Ch7_going_nowhere/taxi/taxi_driver_service_instructions.png",
       "sha256": "096e46eee091db598a9ace25066fc7fd5f3070b76c40e310a11c175d6aaf697d",
       "unbound": "The rear SERVICE INSTRUCTIONS are read inside the folded results of ch7_taxi_neck straight / periscope, typed on this Focus before its own text returns. ch7_taxi_neck_known is knowledge, never a visual state. Installed, verified, unbound; result-cue support is an owner decision."
     },
@@ -26,105 +26,105 @@
       "id": "lost_property_wood",
       "surface": "scene",
       "base": "transportation/lost_property",
-      "path": "art/scenes/transportation/conditional/lost_property_wood.png",
+      "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_wood.png",
       "sha256": "414dd2bbcb6324854dcdf4894d8a00c1b8febd4487c330db4e39c6d316f6b06d"
     },
     {
       "id": "lost_property_periscope_taken",
       "surface": "scene",
       "base": "transportation/lost_property",
-      "path": "art/scenes/transportation/conditional/lost_property_periscope_taken.png",
+      "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_periscope_taken.png",
       "sha256": "2e8f45289864604c3646d4e9367e55a8e53a18f57c62007f24ce4ba3c8614a4b"
     },
     {
       "id": "lost_property_fedora",
       "surface": "scene",
       "base": "transportation/lost_property",
-      "path": "art/scenes/transportation/conditional/lost_property_fedora.png",
+      "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_fedora.png",
       "sha256": "f79ab5f97a190e5c34c21ba0b4f817bafdba019e4a566b5a2c0f5e862f55f1ec"
     },
     {
       "id": "cabin_window_ideal_road",
       "surface": "scene",
       "base": "transportation/car_interior",
-      "path": "art/scenes/transportation/conditional/cabin_window_ideal_road.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/cabin_window_ideal_road.png",
       "sha256": "56c07096252f2ee9d429ba723884405eeddacecc0562100e51612fa03591afe1"
     },
     {
       "id": "cabin_window_cobbles",
       "surface": "scene",
       "base": "transportation/car_interior",
-      "path": "art/scenes/transportation/conditional/cabin_window_cobbles.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/cabin_window_cobbles.png",
       "sha256": "bf17f59466a2e1f9a3dde6d5465e270d56f1047d1e9602648741bac4f6798c91"
     },
     {
       "id": "cabin_curtain_closed",
       "surface": "scene",
       "base": "transportation/car_interior",
-      "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
       "sha256": "3fbedf0f84416e36097f7f7c004aac1a7e049e6d61e182395d86e1080fa42cf5"
     },
     {
       "id": "cabin_available_lamp",
       "surface": "scene",
       "base": "transportation/car_interior",
-      "path": "art/scenes/transportation/conditional/cabin_available_lamp.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/cabin_available_lamp.png",
       "sha256": "a3d35d2a0b8f19c601b91d33f9f001c9531e229eebff8652c8f42f5409ec5d81"
     },
     {
       "id": "cabin_cup",
       "surface": "scene",
       "base": "transportation/car_interior",
-      "path": "art/scenes/transportation/conditional/cabin_cup.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/cabin_cup.png",
       "sha256": "2129cc9d6c7bde6bd95e7c858d83ab381d0da5ffb912afb4e697ac9d2e88d4c6"
     },
     {
       "id": "cabin_cup_covered",
       "surface": "scene",
       "base": "transportation/car_interior",
-      "path": "art/scenes/transportation/conditional/cabin_cup_covered.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/cabin_cup_covered.png",
       "sha256": "3d2fb633acca75950cada1e1b2686439b04be2917680586c165e59ce769c00a2"
     },
     {
       "id": "cabin_coffee_spilled",
       "surface": "scene",
       "base": "transportation/car_interior",
-      "path": "art/scenes/transportation/conditional/cabin_coffee_spilled.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/cabin_coffee_spilled.png",
       "sha256": "6cdd2396785f02bb90fe1d768a3fc40e088a7b0e0fac183ebd4686ce07e8984f"
     },
     {
       "id": "toilet_available_lamp",
       "surface": "scene",
       "base": "transportation/car_toilet",
-      "path": "art/scenes/transportation/conditional/toilet_available_lamp.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/toilet_available_lamp.png",
       "sha256": "da8e07540b099d7a369e2bf97a4ea4c9e05968bffe00e6542d0db5eb7d48eaa5"
     },
     {
       "id": "toilet_selector_manual",
       "surface": "scene",
       "base": "transportation/car_toilet",
-      "path": "art/scenes/transportation/conditional/toilet_selector_manual.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/toilet_selector_manual.png",
       "sha256": "3565993a4078ba9d015ad163aaef0bca21b5d55149f1ae9363c757cc7a424014"
     },
     {
       "id": "toilet_selector_purge",
       "surface": "scene",
       "base": "transportation/car_toilet",
-      "path": "art/scenes/transportation/conditional/toilet_selector_purge.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/toilet_selector_purge.png",
       "sha256": "7c50afcfd27ca50b0e49c029b62979bbedc6037241dc0e4b1f9335b1f03dfdbb"
     },
     {
       "id": "toilet_rising_water",
       "surface": "scene",
       "base": "transportation/car_toilet",
-      "path": "art/scenes/transportation/conditional/toilet_rising_water.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/toilet_rising_water.png",
       "sha256": "7502bd789354c612bfaf08600667f5b01846d3f085c82663e7b658787a797376"
     },
     {
       "id": "suspension_both_raised",
       "surface": "scene",
       "base": "transportation/car_suspension",
-      "path": "art/scenes/transportation/conditional/suspension_both_raised.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/suspension_both_raised.png",
       "sha256": "64bcedd5d169d96e9622c1694da01de8c6c543520204c267aa1508f2b74112cc",
       "unbound": "No Chapter 7 node shows both benches raised: the seat-change result that adjusts both benches (ch7_car_suspension_inspect/change) is typed at ch7_car_finish, in the interior. Installed, verified, unbound."
     },
@@ -132,245 +132,245 @@
       "id": "taxi_head_rearward_road",
       "surface": "scene",
       "base": "transportation/taxi_interior",
-      "path": "art/scenes/transportation/conditional/taxi_head_rearward_road.png",
+      "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_head_rearward_road.png",
       "sha256": "d74f16c794e1fee65e9acc2bdfec564828d0e0d3c5cb12b830f065c332528db6"
     },
     {
       "id": "taxi_arrival_forward",
       "surface": "scene",
       "base": "transportation/taxi_interior",
-      "path": "art/scenes/transportation/conditional/taxi_arrival_forward.png",
+      "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_arrival_forward.png",
       "sha256": "375df09e300734a2c1cca83fbba80935046b38e0d7f33da3e47aff3d52db9e33"
     },
     {
       "id": "mono_boarding_open",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_boarding_open.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_boarding_open.png",
       "sha256": "802432fa4839a248f5809fb8c0fbf81c90fda14372f195b46a4fc4397edabbc9"
     },
     {
       "id": "mono_predeparture_closed",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_predeparture_closed.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_predeparture_closed.png",
       "sha256": "cd8a70778ba7f130c5014fc20ecaf73aba6214d8d1c8b9c008cc939fb42e9bfa"
     },
     {
       "id": "mono_arrival_playback_closed",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_arrival_playback_closed.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_playback_closed.png",
       "sha256": "601fa73180b2600af5dfe7d9d77d9568fbe5323fa8255058b8eb6909ce4f9dfb"
     },
     {
       "id": "mono_arrival_open_visible",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_arrival_open_visible.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_visible.png",
       "sha256": "5d3d41f2db05530b921ebf719bc227ac03d15db0533f3099b573f4113fbe017c"
     },
     {
       "id": "mono_arrival_open_washed",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_arrival_open_washed.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_washed.png",
       "sha256": "0423bf6dba6a57c7cb3733c9b2d5d46e3999f9f3c98094b1ef66e90de86563fe"
     },
     {
       "id": "mono_arrival_open_dark",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_arrival_open_dark.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_dark.png",
       "sha256": "751ac7d7d81b223db07dd8149086e703b617540678f3b584deada2587592ad61"
     },
     {
       "id": "mono_arrival_open_disabled",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_arrival_open_disabled.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_arrival_open_disabled.png",
       "sha256": "56a002b15b2cd1581ec9bf83848cf32f82f62e7abb9690e418461b365249682f"
     },
     {
       "id": "mono_panel_loose",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_panel_loose.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_panel_loose.png",
       "sha256": "a13f731ab063dd47946fb684f6add9c73bb5e032284de8f545a23a376167a13c"
     },
     {
       "id": "mono_panel_hanging",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_panel_hanging.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_panel_hanging.png",
       "sha256": "ac7a0eb24986cbf45e30651bacacd93d0847373b165925d7aa6ab41aaae8b78e"
     },
     {
       "id": "mono_panel_detached",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_panel_detached.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_panel_detached.png",
       "sha256": "6a27d5e273aeaa7e067cbce7b0869705424ca566e76192a91470ae76d8b5a3b3"
     },
     {
       "id": "mono_washed_city",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_washed_city.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_washed_city.png",
       "sha256": "8cc0c4cfed70423b5f9296cf9f5c66b58d7fd30a81ef5ccb59738a32597edd08"
     },
     {
       "id": "mono_dark_city",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_dark_city.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_dark_city.png",
       "sha256": "ab27731c6bccb8d9cd1bddde810e4bf6b926b121c25b8209824b5f8d1e980cbf"
     },
     {
       "id": "mono_stable_city",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_stable_city.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_city.png",
       "sha256": "e866a24853eb69eb0b34fd4e55fd78119f972f0a54a506e5a034de8761ad042b"
     },
     {
       "id": "mono_stable_washed_city",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_stable_washed_city.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_washed_city.png",
       "sha256": "ec256be96a5351f165c576547f899d620cff27db4a23194d73cbcc1081d462f7"
     },
     {
       "id": "mono_disabled_city",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_disabled_city.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_disabled_city.png",
       "sha256": "9c20190eab9820796c3ec96f9326f74891553c2c198556ece4a6ad03464fa023"
     },
     {
       "id": "mono_washed_residential",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_washed_residential.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_washed_residential.png",
       "sha256": "31096cf145dbfc6f2439e4dc01dff95f802828a91c9a313d8f7d633da317169a"
     },
     {
       "id": "mono_dark_residential",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_dark_residential.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_dark_residential.png",
       "sha256": "d8057b15099435d9160845211eee5c7ad279e7405ca3f8f3118a3c88c989e4a4"
     },
     {
       "id": "mono_stable_residential",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_stable_residential.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_residential.png",
       "sha256": "fad09fb5b7a8bae2bc5d62eff624d1d21995cf4f39436757b93060aeee781828"
     },
     {
       "id": "mono_stable_washed_residential",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_stable_washed_residential.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_washed_residential.png",
       "sha256": "a84b64d154282d728854e5353b6e98c0a7def8e0eca612e6b0e579958df85c21"
     },
     {
       "id": "mono_disabled_residential",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_disabled_residential.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_disabled_residential.png",
       "sha256": "76a72895d2457513c6f6ce6b4c4e67fec9b2ece18d2960a8ed77ff65c885fa4c"
     },
     {
       "id": "mono_washed_exchange",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_washed_exchange.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_washed_exchange.png",
       "sha256": "31ade7471dde1162e839f4b72f37dee2e796db8cd8c9708f6783d5546c1a10b3"
     },
     {
       "id": "mono_dark_exchange",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_dark_exchange.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_dark_exchange.png",
       "sha256": "04aa4148fee4872eb36854a97957c3b38ff3041f5e61e7035b88364a9db172bc"
     },
     {
       "id": "mono_stable_exchange",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_stable_exchange.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_exchange.png",
       "sha256": "95f7ae77ad74f7d34810777937a4018e0ea0ed640be5f2e7db665ed9229d60c0"
     },
     {
       "id": "mono_stable_washed_exchange",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_stable_washed_exchange.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_washed_exchange.png",
       "sha256": "ecca5af12e37cf7935fa744a92e3663318dbddf52ee30c9679c8b5a57b974b4b"
     },
     {
       "id": "mono_disabled_exchange",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_disabled_exchange.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_disabled_exchange.png",
       "sha256": "e17ff7c836a831f29388618738523c00f0318561b5ee4a3a72b2904fbeefb915"
     },
     {
       "id": "mono_washed_riverside",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_washed_riverside.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_washed_riverside.png",
       "sha256": "40eb7a20aacb7bb4a52e26701c98de1f4e8890811129c0c936ad0212ba807f70"
     },
     {
       "id": "mono_dark_riverside",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_dark_riverside.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_dark_riverside.png",
       "sha256": "a372daa60edc73c01b4dedac9e3dc8f31e1ec4b3e27bf401c208e66e1a38f15d"
     },
     {
       "id": "mono_stable_riverside",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_stable_riverside.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_riverside.png",
       "sha256": "bc84ecdcace087117e5e304390bd8a88689cf2f42e1e3abcb03e5f80ef491d77"
     },
     {
       "id": "mono_stable_washed_riverside",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_stable_washed_riverside.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_stable_washed_riverside.png",
       "sha256": "cbdff2ed44f0fad5a223eaa0f1c83c51b534bbbaa017edba29ec273bb395338b"
     },
     {
       "id": "mono_disabled_riverside",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/conditional/mono_disabled_riverside.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/mono_disabled_riverside.png",
       "sha256": "9dfc88e89ce323387be36f0544145a86b37af715d6ecfcfbc62a4f2d82daea64"
     },
     {
       "id": "controls_dark",
       "surface": "scene",
       "base": "transportation/monorail_window_controls",
-      "path": "art/scenes/transportation/conditional/controls_dark.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/controls_dark.png",
       "sha256": "89e28bca9c4b39869205234d843c7a64750b21051cbaee94bf60d4ca3f010141"
     },
     {
       "id": "capsule_travelling_inverted",
       "surface": "scene",
       "base": "transportation/pneumatic_interior",
-      "path": "art/scenes/transportation/conditional/capsule_travelling_inverted.png",
+      "path": "art/scenes/Ch7_going_nowhere/pneumatic/capsule_travelling_inverted.png",
       "sha256": "f87712616833696e811721edec83d1a7a5be6bd345151550daecb7c03977a73d"
     },
     {
       "id": "intake_hat_test_demo_present",
       "surface": "scene",
       "base": "transportation/baggage_intake",
-      "path": "art/scenes/transportation/conditional/intake_hat_test_demo_present.png",
+      "path": "art/scenes/Ch7_going_nowhere/baggage/intake_hat_test_demo_present.png",
       "sha256": "6464492acbd519654be94ac81c072a57db72a98da397e90e39309dbad792d486",
       "unbound": "USE BROWN FEDORA at ch7_baggage_intake is a folded result (the hat goes in and the conveyor returns it); ch7_baggage_hat_tested is history, never a visual state. The runtime cannot yet time art to a choice result. Installed, verified, unbound; result-cue support is an owner decision."
     },
@@ -378,7 +378,7 @@
       "id": "intake_hat_test_demo_sent",
       "surface": "scene",
       "base": "transportation/baggage_intake",
-      "path": "art/scenes/transportation/conditional/intake_hat_test_demo_sent.png",
+      "path": "art/scenes/Ch7_going_nowhere/baggage/intake_hat_test_demo_sent.png",
       "sha256": "4546674b0f8f53a0bf7780e65a807cc656f5cb68a4cde4b77f42033836bdf170",
       "unbound": "As intake_hat_test_demo_present, for the test after the demonstration case was sent. Installed, verified, unbound; result-cue support is an owner decision."
     },
@@ -386,28 +386,28 @@
       "id": "cabin_window_ideal_road_on_car_toilet",
       "surface": "scene",
       "base": "transportation/car_toilet",
-      "path": "art/scenes/transportation/conditional/cabin_window_ideal_road.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/cabin_window_ideal_road.png",
       "sha256": "56c07096252f2ee9d429ba723884405eeddacecc0562100e51612fa03591afe1"
     },
     {
       "id": "cabin_window_cobbles_on_car_toilet",
       "surface": "scene",
       "base": "transportation/car_toilet",
-      "path": "art/scenes/transportation/conditional/cabin_window_cobbles.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/cabin_window_cobbles.png",
       "sha256": "bf17f59466a2e1f9a3dde6d5465e270d56f1047d1e9602648741bac4f6798c91"
     },
     {
       "id": "cabin_window_cobbles_on_car_toilet_hazard",
       "surface": "scene",
       "base": "transportation/car_toilet_hazard",
-      "path": "art/scenes/transportation/conditional/cabin_window_cobbles.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/cabin_window_cobbles.png",
       "sha256": "bf17f59466a2e1f9a3dde6d5465e270d56f1047d1e9602648741bac4f6798c91"
     },
     {
       "id": "rec_car_suspension",
       "surface": "scene",
       "base": "transportation/car_suspension",
-      "path": "art/scenes/transportation/car_suspension.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/car_suspension.png",
       "sha256": "8e319bbedd3d6990989db7b7300819964dd73a089fdddf37e94e9f48859424ab",
       "source": {
         "record": "scenes:transportation/car_suspension"
@@ -417,7 +417,7 @@
       "id": "rec_car_suspension__right_raised",
       "surface": "scene",
       "base": "transportation/car_suspension",
-      "path": "art/scenes/transportation/states/car_suspension_right_raised.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/car_suspension_right_raised.png",
       "sha256": "2eabff463b3ab67ceeaf2c28777dc64bccc53e64d60872b7353705fae7866e65",
       "source": {
         "record": "scenes:transportation/car_suspension#states:right_raised"
@@ -427,7 +427,7 @@
       "id": "rec_car_suspension__left_raised",
       "surface": "scene",
       "base": "transportation/car_suspension",
-      "path": "art/scenes/transportation/states/car_suspension_left_raised.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/car_suspension_left_raised.png",
       "sha256": "cc4f27fa3ff6c914ed4e44f7b7cc6f475564e35e5c212c5875d75f8fb06245e1",
       "source": {
         "record": "scenes:transportation/car_suspension#states:left_raised"
@@ -437,35 +437,35 @@
       "id": "cabin_cup_on_car_suspension",
       "surface": "scene",
       "base": "transportation/car_suspension",
-      "path": "art/scenes/transportation/conditional/cabin_cup.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/cabin_cup.png",
       "sha256": "2129cc9d6c7bde6bd95e7c858d83ab381d0da5ffb912afb4e697ac9d2e88d4c6"
     },
     {
       "id": "cabin_cup_covered_on_car_suspension",
       "surface": "scene",
       "base": "transportation/car_suspension",
-      "path": "art/scenes/transportation/conditional/cabin_cup_covered.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/cabin_cup_covered.png",
       "sha256": "3d2fb633acca75950cada1e1b2686439b04be2917680586c165e59ce769c00a2"
     },
     {
       "id": "cabin_coffee_spilled_on_car_suspension",
       "surface": "scene",
       "base": "transportation/car_suspension",
-      "path": "art/scenes/transportation/conditional/cabin_coffee_spilled.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/cabin_coffee_spilled.png",
       "sha256": "6cdd2396785f02bb90fe1d768a3fc40e088a7b0e0fac183ebd4686ce07e8984f"
     },
     {
       "id": "cabin_curtain_closed_on_car_suspension",
       "surface": "scene",
       "base": "transportation/car_suspension",
-      "path": "art/scenes/transportation/conditional/cabin_curtain_closed.png",
+      "path": "art/scenes/Ch7_going_nowhere/car/cabin_curtain_closed.png",
       "sha256": "3fbedf0f84416e36097f7f7c004aac1a7e049e6d61e182395d86e1080fa42cf5"
     },
     {
       "id": "rec_taxi_interior",
       "surface": "scene",
       "base": "transportation/taxi_interior",
-      "path": "art/scenes/transportation/taxi_interior.png",
+      "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_interior.png",
       "sha256": "e6e9ed1ffa5b22ae2030e9e23d7471d06e2ffe75fb96a831153917b155a24c88",
       "source": {
         "record": "scenes:transportation/taxi_interior"
@@ -475,7 +475,7 @@
       "id": "rec_monorail_interior__clean_residential",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/states/monorail_interior_clean_residential.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_clean_residential.png",
       "sha256": "3ea6f6f9485f620ece5b6be2cf3c5bd9232dee810d6c35448b4d81961280bb34",
       "source": {
         "record": "scenes:transportation/monorail_interior#states:clean_residential"
@@ -485,7 +485,7 @@
       "id": "rec_monorail_interior__clean_exchange",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/states/monorail_interior_clean_exchange.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_clean_exchange.png",
       "sha256": "703c40997d2e806a0b2936f0a8d707c547e2447d57e6501884a91a22be5d0647",
       "source": {
         "record": "scenes:transportation/monorail_interior#states:clean_exchange"
@@ -495,7 +495,7 @@
       "id": "rec_monorail_interior__clean_riverside",
       "surface": "scene",
       "base": "transportation/monorail_interior",
-      "path": "art/scenes/transportation/states/monorail_interior_clean_riverside.png",
+      "path": "art/scenes/Ch7_going_nowhere/monorail/monorail_interior_clean_riverside.png",
       "sha256": "0ebb34d33130d3213403e5985c57fc0b9ac49a6ee116702640cf9e4969136957",
       "source": {
         "record": "scenes:transportation/monorail_interior#states:clean_riverside"
@@ -505,7 +505,7 @@
       "id": "rec_pneumatic_interior",
       "surface": "scene",
       "base": "transportation/pneumatic_interior",
-      "path": "art/scenes/transportation/pneumatic_interior.png",
+      "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior.png",
       "sha256": "842835f406b06c89331cb0c27b2133fc72a785d2024a90705ae983b429a8d4fc",
       "source": {
         "record": "scenes:transportation/pneumatic_interior"
@@ -515,7 +515,7 @@
       "id": "rec_pneumatic_interior__travelling",
       "surface": "scene",
       "base": "transportation/pneumatic_interior",
-      "path": "art/scenes/transportation/states/pneumatic_interior_travelling.png",
+      "path": "art/scenes/Ch7_going_nowhere/pneumatic/pneumatic_interior_travelling.png",
       "sha256": "41c45d18da740797bfe89bdf3f0ac8cfc22a7d142f628007c3258b9a2b6dc19e",
       "source": {
         "record": "scenes:transportation/pneumatic_interior#states:travelling"

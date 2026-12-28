@@ -29,6 +29,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const Layout = require('./art_layout.js'); // docs/118: earlier builds and receipts name the paths before the art/ move
 const vm = require('vm');
 const zlib = require('zlib');
 const crypto = require('crypto');
@@ -54,7 +55,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // docs/117: Chapter 8 integration, pinned to the storyboard review branch integration/ch08-gameplay-20261227 until its merge. Chapter 7
 // changed only at its exit (the hand-off into Chapter 8). Then storyboard main 4e59bec, the merge of PR #100; now the Chapter 8 art reconciliation (docs/117
 // section 13), storyboard main 487209e, the merge of PR #101. Before Chapter 8: storyboard main b9d4a8e, the merge of PR #98.
-const LOCK_PIN = '487209e2e2225934f88716878096caac67b61142';
+const LOCK_PIN = '2854ba6a6a7c36b20ce33f5084da685ad58cd3cb'; // storyboard integration/art-chapter-folders-20261227, art filed by chapter and location (docs/118)
 const REGISTERED = 'c325308624d511033fa981ee63e46cf896cfd6bc'; // the storyboard revision the PNGs and conditional references were copied from
 const SHA_SET = 'c4c31403d853a7d1d407fdb25c46f56e2d79a3a01878c666c4881b49de6dfaae'; // sha256 of the 161 sorted SHA-256s of CH7_INSTALLATION_MANIFEST_20261219.json records
 const REF_SET = 'df06911c8bb6ea6aca3268c09d2fdb1dfc4faa3b2f99f93150ff3ccfad2d0ed6'; // sha256 of the 69 sorted SHA-256s of CH7_CONDITIONAL_ART_PROPOSAL_20261219.json references
@@ -216,7 +217,7 @@ const scanJson = (v, fn) => JSON.stringify(v, (k, x) => { fn(k, x); return x; })
     const n = e.id.split(':')[1], i = PROV.images.find((x) => x.key === 'deathScreens:' + e.artId);
     return N[n] && N[n].end && e.popupStatus === 'owner-approved' && e.readyForGameplay === true && i && e.art && e.art.path === i.path && e.art.sha256 === i.sha256 && same(e.art.size, [314, 206]) && e.art.scale === 2 && e.art.binding === undefined && e.artStatus === 'integrated';
   }), d7.map((e) => [e.id, e.popupStatus, e.art]));
-  for (const id of CH7_ITEMS) check(g, id + ': the item shows its approved slot and inspect art', story.items[id] && story.items[id].slotArt === 'art/items/transportation/' + id + '_slot.png' && story.items[id].inspectArt === 'art/items/transportation/' + id + '_inspect.png');
+  for (const id of CH7_ITEMS) check(g, id + ': the item shows its approved slot and inspect art', story.items[id] && story.items[id].slotArt === 'art/items/Ch7_going_nowhere/' + id + '_slot.png' && story.items[id].inspectArt === 'art/items/Ch7_going_nowhere/' + id + '_inspect.png');
   check(g, 'the build is the production profile', story.profile === 'production');
 }
 
@@ -264,7 +265,7 @@ const FATAL = Object.keys(N).filter((id) => N[id].end && DEATHS.some((e) => e.id
 {
   const g = 'earlier';
   let main = null;
-  try { const box = { module: { exports: {} } }; vm.runInNewContext(execFileSync('git', ['show', MAIN + ':game/content/story.generated.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }), box); main = box.module.exports.story; } catch (e) { main = null; }
+  try { const box = { module: { exports: {} } }; vm.runInNewContext(execFileSync('git', ['show', MAIN + ':game/content/story.generated.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }), box); main = Layout.relocate(box.module.exports.story); } catch (e) { main = null; }
   check(g, 'game main ' + MAIN.slice(0, 7) + '\'s build is readable (git)', !!main);
   if (main) {
     const earlier = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05'];

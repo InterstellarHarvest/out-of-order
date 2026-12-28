@@ -134,7 +134,7 @@ function convert(input, opts) {
       return path;
     }
     if (path === null || path === undefined) { draft(where, kind + ' ' + id + ' has no assetPath yet (missing required artwork; DEV PLACEHOLDER)'); return null; }
-    if (typeof path !== 'string' || !/^art\/[a-z0-9_./-]+\.png$/.test(path)) { err(where, kind + ' ' + id + ' assetPath must be a png under art/ (got ' + path + ')'); return null; }
+    if (typeof path !== 'string' || !/^art\/[A-Za-z0-9_./-]+\.png$/.test(path)) { err(where, kind + ' ' + id + ' assetPath must be a png under art/ (got ' + path + ')'); return null; }
     if (/(^|\/)(source|originals|review)\//.test(path)) { err(where, kind + ' ' + id + ' may not use source/, originals/ or review/ art: ' + path); return null; }
     const status = rec.status || 'not-started';
     art.push({ kind, id, path, status });
@@ -484,7 +484,7 @@ function convert(input, opts) {
       if (st.layer !== 'replace' && st.layer !== 'overlay') return err(sw, 'layer must be replace (an opaque alternate scene) or overlay (one transparent layer on it)');
       if (st.selection === null) {
         const path = st.assetPath;
-        if (typeof path !== 'string' || !/^art\/[a-z0-9_./-]+\.png$/.test(path) || /(^|\/)(source|originals|review)\//.test(path)) return err(sw, 'an unbound state still needs a production png under art/');
+        if (typeof path !== 'string' || !/^art\/[A-Za-z0-9_./-]+\.png$/.test(path) || /(^|\/)(source|originals|review)\//.test(path)) return err(sw, 'an unbound state still needs a production png under art/');
         artUnbound.push({ kind: 'scene-state', id: sid + '#' + st.id, path, status: st.status || 'not-started' });
         info.push(sw + ': ' + st.id + ' is installed but bound to no authored view (not imported)');
         return;
@@ -563,7 +563,7 @@ function convert(input, opts) {
       if (!obj(r) || typeof r.id !== 'string' || !/^[a-z0-9_]+$/.test(r.id)) return err(rw, 'needs a lower-case id');
       if (refs[r.id]) return err(rw, 'duplicate reference id');
       if (!SURFACE_SIZE[r.surface] && r.surface !== 'inspect') return err(rw, 'surface must be scene, background, focus or inspect');
-      if (typeof r.path !== 'string' || !/^art\/[a-z0-9_./-]+\.png$/.test(r.path) || /(^|\/)(source|originals|review)\//.test(r.path)) return err(rw, 'path must be a production png under art/');
+      if (typeof r.path !== 'string' || !/^art\/[A-Za-z0-9_./-]+\.png$/.test(r.path) || /(^|\/)(source|originals|review)\//.test(r.path)) return err(rw, 'path must be a production png under art/');
       if (!/^[0-9a-f]{64}$/.test(r.sha256 || '')) return err(rw, 'needs its approved sha256');
       refs[r.id] = r;
       const kind = r.surface === 'inspect' ? 'inspect-reference' : r.surface + '-reference';

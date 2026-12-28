@@ -232,7 +232,7 @@ function projectDeaths(raw, manifest, pub, art, consumed, errors) {
     const pendingIntegration = pendingDeath(a);
     if (SELECTED.includes(a.status) && !pendingIntegration) {
       const src = a.selectedSource || {}, file = a.selectedPath && path.join(ROOT, a.selectedPath);
-      if (!a.selectedPath || !/^art\/[a-z0-9_./-]+\.png$/.test(a.selectedPath)) errors.push(w + ': selected art needs a production path under art/');
+      if (!a.selectedPath || !/^art\/[A-Za-z0-9_./-]+\.png$/.test(a.selectedPath)) errors.push(w + ': selected art needs a production path under art/');
       else if (!fs.existsSync(file)) errors.push(w + ': selected art ' + a.selectedPath + ' is not in this game');
       else {
         const buf = fs.readFileSync(file);
