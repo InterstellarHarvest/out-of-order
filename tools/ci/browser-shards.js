@@ -33,6 +33,7 @@ const SHARDS = [
     ['presentation', 0.3], ['m2_reception', 1.2], ['polish_lab', 0.9]] },
   { name: 'ch06', mode: 'each', suites: [['ch06', 28], ['ch06_inventory', 5]] },
   { name: 'ch07', mode: 'each', suites: [['ch07', 45]] },
+  { name: 'ch08', mode: 'each', suites: [['ch08', 20]] },
   { name: 'labs', mode: 'together', suites: [['layout_lab', 6.4]] }
 ];
 

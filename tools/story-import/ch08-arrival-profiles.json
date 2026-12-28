@@ -1,0 +1,124 @@
+{
+ "schema": "cyoa-ch08-arrival-profiles-v1",
+ "about": "Chapter 8 walk entries (game docs/117; Chapter 5-7 precedents): each Chapter 7 exit route (ch7_exit_route) with no item, and with the full kit: every earlier item Chapter 8 reads (has / lacks / SHOW / USE), so both sides of every item gate are reached. The kit profiles also hold each termination_status the neighbor answers, and one the recorded bus fare the grocer lists. Chapter 8 reads neither ch7_exit_route nor ch7_exit_approach, so the walk carries the genuine Chapter 7 exits in as one merged entry (`base`, its route); every profile is laid over it. Chapter 8 is then walked EXHAUSTIVELY from all of them (it is not a witness chapter). validate_ch08.js checks the kit is exactly the earlier items Chapter 8 reads.",
+ "base": "transportation_exchange",
+ "kit": [
+  "broken_property_bits",
+  "ch5_foam_release_cartridge",
+  "ch6_detachable_selector_handle",
+  "ch7_flathead_screwdriver",
+  "ch7_pocket_periscope",
+  "desk_plant",
+  "expo_examiner_badge",
+  "family_portrait_photo",
+  "park_boathook",
+  "park_maintenance_cloth",
+  "park_teaspoon",
+  "property_claim_ticket",
+  "red_stapler",
+  "rubber_band_ball",
+  "termination_notice",
+  "timing_clicker"
+ ],
+ "profiles": [
+  {
+   "name": "transportation_exchange:itemless",
+   "flags": {
+    "ch7_exit_route": "transportation_exchange"
+   },
+   "inv": []
+  },
+  {
+   "name": "transportation_exchange:full-kit",
+   "flags": {
+    "ch7_exit_route": "transportation_exchange",
+    "termination_status": "disputed",
+    "ch7_bus_fare_recorded": true
+   },
+   "inv": [
+    "broken_property_bits",
+    "ch5_foam_release_cartridge",
+    "ch6_detachable_selector_handle",
+    "ch7_flathead_screwdriver",
+    "ch7_pocket_periscope",
+    "desk_plant",
+    "expo_examiner_badge",
+    "family_portrait_photo",
+    "park_boathook",
+    "park_maintenance_cloth",
+    "park_teaspoon",
+    "property_claim_ticket",
+    "red_stapler",
+    "rubber_band_ball",
+    "termination_notice",
+    "timing_clicker"
+   ]
+  },
+  {
+   "name": "residential_collection_point:itemless",
+   "flags": {
+    "ch7_exit_route": "residential_collection_point"
+   },
+   "inv": []
+  },
+  {
+   "name": "residential_collection_point:full-kit",
+   "flags": {
+    "ch7_exit_route": "residential_collection_point",
+    "termination_status": "acknowledged",
+    "ch7_bus_fare_recorded": false
+   },
+   "inv": [
+    "broken_property_bits",
+    "ch5_foam_release_cartridge",
+    "ch6_detachable_selector_handle",
+    "ch7_flathead_screwdriver",
+    "ch7_pocket_periscope",
+    "desk_plant",
+    "expo_examiner_badge",
+    "family_portrait_photo",
+    "park_boathook",
+    "park_maintenance_cloth",
+    "park_teaspoon",
+    "property_claim_ticket",
+    "red_stapler",
+    "rubber_band_ball",
+    "termination_notice",
+    "timing_clicker"
+   ]
+  },
+  {
+   "name": "central_parcel_office:itemless",
+   "flags": {
+    "ch7_exit_route": "central_parcel_office"
+   },
+   "inv": []
+  },
+  {
+   "name": "central_parcel_office:full-kit",
+   "flags": {
+    "ch7_exit_route": "central_parcel_office",
+    "termination_status": "disputed",
+    "ch7_bus_fare_recorded": false
+   },
+   "inv": [
+    "broken_property_bits",
+    "ch5_foam_release_cartridge",
+    "ch6_detachable_selector_handle",
+    "ch7_flathead_screwdriver",
+    "ch7_pocket_periscope",
+    "desk_plant",
+    "expo_examiner_badge",
+    "family_portrait_photo",
+    "park_boathook",
+    "park_maintenance_cloth",
+    "park_teaspoon",
+    "property_claim_ticket",
+    "red_stapler",
+    "rubber_band_ball",
+    "termination_notice",
+    "timing_clicker"
+   ]
+  }
+ ]
+}

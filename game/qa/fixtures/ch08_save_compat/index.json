@@ -1,0 +1,434 @@
+{
+ "about": "Real saves written by game main b7a1d00 (the last main before Chapter 8; tools/review/review-starts.generated.js there: real playthroughs, real dice): the Chapter 7 review starts that stand on an exit, a fatal choice, a pickup, a SHOW / USE, a conversation or a Focus A (65 of its 256; the rest are artwork views of the same playthroughs), as {id: save} in main-saves.json.gz (sha256 of the uncompressed JSON below). validate_ch08.js migrates every one into the Chapter 8 build at the same node with its inventory, item marks, flags and checks; the exit saves then cross the real bridge into Chapter 8 carrying everything (docs/117). Regenerate: never (a fixture is what main wrote).",
+ "main": "b7a1d00fbff8f4d27a8871b54aa9adb609c08916",
+ "version": 260477179,
+ "count": 65,
+ "sha256": "c0c9d33dea7c99c064a19fa34d71bccae82e451b2346cff51dcb795644c8f3c4",
+ "saves": {
+  "ch7-focus-car-toilet-convenience": {
+   "node": "chapter-07:ch7_car_interior",
+   "next": {
+    "choice": "cushion"
+   }
+  },
+  "ch7-focus-taxi-map": {
+   "node": "chapter-07:ch7_taxi",
+   "next": {
+    "choice": "map"
+   }
+  },
+  "ch7-focus-taxi-driver": {
+   "node": "chapter-07:ch7_taxi_driver",
+   "next": {
+    "choice": "driver"
+   }
+  },
+  "ch7-speaker-information-attendant": {
+   "node": "chapter-07:ch7_concourse",
+   "next": {
+    "choice": "information"
+   }
+  },
+  "ch7-speaker-elderly-gentleman": {
+   "node": "chapter-07:ch7_leisurely",
+   "next": {
+    "choice": "man"
+   }
+  },
+  "ch7-speaker-car-salesman": {
+   "node": "chapter-07:ch7_automobile",
+   "next": {
+    "choice": "salesman"
+   }
+  },
+  "ch7-speaker-automatic-chauffeur": {
+   "node": "chapter-07:ch7_automobile",
+   "next": {
+    "choice": "chauffeur"
+   }
+  },
+  "ch7-speaker-taxi-driver": {
+   "node": "chapter-07:ch7_taxi",
+   "next": {
+    "choice": "approach"
+   }
+  },
+  "ch7-speaker-monorail-attendant": {
+   "node": "chapter-07:ch7_monorail",
+   "next": {
+    "choice": "booth"
+   }
+  },
+  "ch7-speaker-pneumatic-attendant": {
+   "node": "chapter-07:ch7_pneumatic",
+   "next": {
+    "choice": "dispatch"
+   }
+  },
+  "ch7-speaker-baggage-attendant": {
+   "node": "chapter-07:ch7_baggage",
+   "next": {
+    "choice": "attendant"
+   }
+  },
+  "ch7-speaker-bus-driver": {
+   "node": "chapter-07:ch7_bus_boarding",
+   "next": {
+    "choice": "ticket"
+   }
+  },
+  "ch7-take-single-journey-ticket-at-information": {
+   "node": "chapter-07:ch7_information",
+   "next": {
+    "choice": "notice"
+   }
+  },
+  "ch7-take-single-journey-ticket-at-information-2": {
+   "node": "chapter-07:ch7_information",
+   "next": {
+    "item": "termination_notice",
+    "verb": "show"
+   }
+  },
+  "ch7-take-route27-timetable-at-info-bus": {
+   "node": "chapter-07:ch7_info_bus",
+   "next": {
+    "choice": "timetable"
+   }
+  },
+  "ch7-take-flathead-screwdriver-at-departures-panel": {
+   "node": "chapter-07:ch7_departures_panel",
+   "next": {
+    "choice": "take"
+   }
+  },
+  "ch7-take-brown-fedora-at-business-hat": {
+   "node": "chapter-07:ch7_business_hat",
+   "next": {
+    "choice": "reach"
+   }
+  },
+  "ch7-take-brown-fedora-at-business-hat-2": {
+   "node": "chapter-07:ch7_business_hat",
+   "next": {
+    "choice": "hook"
+   }
+  },
+  "ch7-take-brown-fedora-at-business-hat-3": {
+   "node": "chapter-07:ch7_business_hat",
+   "next": {
+    "item": "park_boathook",
+    "verb": "use"
+   }
+  },
+  "ch7-take-ch6-educational-wooden-ball-at-lost-property": {
+   "node": "chapter-07:ch7_lost_property",
+   "next": {
+    "choice": "wood"
+   }
+  },
+  "ch7-take-pocket-periscope-at-unclaimed": {
+   "node": "chapter-07:ch7_unclaimed",
+   "next": {
+    "choice": "take"
+   }
+  },
+  "ch7-show-termination-notice-at-information": {
+   "node": "chapter-07:ch7_information",
+   "next": {
+    "item": "termination_notice",
+    "verb": "show"
+   }
+  },
+  "ch7-use-park-teaspoon-at-board-selector": {
+   "node": "chapter-07:ch7_board_selector",
+   "next": {
+    "item": "park_teaspoon",
+    "verb": "use"
+   }
+  },
+  "ch7-use-flathead-screwdriver-at-board-selector": {
+   "node": "chapter-07:ch7_board_selector",
+   "next": {
+    "item": "ch7_flathead_screwdriver",
+    "verb": "use"
+   }
+  },
+  "ch7-use-park-boathook-at-business-hat": {
+   "node": "chapter-07:ch7_business_hat",
+   "next": {
+    "item": "park_boathook",
+    "verb": "use"
+   }
+  },
+  "ch7-use-timing-clicker-at-exec-preparation": {
+   "node": "chapter-07:ch7_exec_preparation",
+   "next": {
+    "item": "timing_clicker",
+    "verb": "use"
+   }
+  },
+  "ch7-use-ch6-educational-wooden-ball-at-exec-preparation": {
+   "node": "chapter-07:ch7_exec_preparation",
+   "next": {
+    "item": "ch6_educational_wooden_ball",
+    "verb": "use"
+   }
+  },
+  "ch7-use-rubber-band-ball-at-exec-preparation": {
+   "node": "chapter-07:ch7_exec_preparation",
+   "next": {
+    "item": "rubber_band_ball",
+    "verb": "use"
+   }
+  },
+  "ch7-use-wc-key-at-cabinet-locked-view": {
+   "node": "chapter-07:ch7_cabinet_locked_view",
+   "next": {
+    "item": "wc_key",
+    "verb": "use"
+   }
+  },
+  "ch7-use-flathead-screwdriver-at-cabinet-locked-view": {
+   "node": "chapter-07:ch7_cabinet_locked_view",
+   "next": {
+    "item": "ch7_flathead_screwdriver",
+    "verb": "use"
+   }
+  },
+  "ch7-show-timing-clicker-at-manual-reverse": {
+   "node": "chapter-07:ch7_manual_reverse",
+   "next": {
+    "item": "timing_clicker",
+    "verb": "show"
+   }
+  },
+  "ch7-show-brown-fedora-at-lost-property": {
+   "node": "chapter-07:ch7_lost_property",
+   "next": {
+    "item": "ch7_brown_fedora",
+    "verb": "show"
+   }
+  },
+  "ch7-use-ch6-detachable-selector-handle-at-car-selector": {
+   "node": "chapter-07:ch7_car_selector",
+   "next": {
+    "item": "ch6_detachable_selector_handle",
+    "verb": "use"
+   }
+  },
+  "ch7-use-flathead-screwdriver-at-car-selector": {
+   "node": "chapter-07:ch7_car_selector",
+   "next": {
+    "item": "ch7_flathead_screwdriver",
+    "verb": "use"
+   }
+  },
+  "ch7-use-pocket-periscope-at-car-underseat": {
+   "node": "chapter-07:ch7_car_underseat",
+   "next": {
+    "item": "ch7_pocket_periscope",
+    "verb": "use"
+   }
+  },
+  "ch7-use-ch6-detachable-selector-handle-at-car-automatic": {
+   "node": "chapter-07:ch7_car_automatic",
+   "next": {
+    "item": "ch6_detachable_selector_handle",
+    "verb": "use"
+   }
+  },
+  "ch7-show-ch6-complimentary-dinner-voucher-at-car-refreshments": {
+   "node": "chapter-07:ch7_car_refreshments",
+   "next": {
+    "item": "ch6_complimentary_dinner_voucher",
+    "verb": "show"
+   }
+  },
+  "ch7-show-single-journey-ticket-at-taxi-driver": {
+   "node": "chapter-07:ch7_taxi_driver",
+   "next": {
+    "item": "ch7_single_journey_ticket",
+    "verb": "show"
+   }
+  },
+  "ch7-show-single-journey-ticket-at-taxi-home": {
+   "node": "chapter-07:ch7_taxi_home",
+   "next": {
+    "item": "ch7_single_journey_ticket",
+    "verb": "show"
+   }
+  },
+  "ch7-show-single-journey-ticket-at-taxi-city": {
+   "node": "chapter-07:ch7_taxi_city",
+   "next": {
+    "item": "ch7_single_journey_ticket",
+    "verb": "show"
+   }
+  },
+  "ch7-show-single-journey-ticket-at-taxi-fares": {
+   "node": "chapter-07:ch7_taxi_fares",
+   "next": {
+    "item": "ch7_single_journey_ticket",
+    "verb": "show"
+   }
+  },
+  "ch7-show-single-journey-ticket-at-taxi-pay": {
+   "node": "chapter-07:ch7_taxi_pay",
+   "next": {
+    "item": "ch7_single_journey_ticket",
+    "verb": "show"
+   }
+  },
+  "ch7-use-pocket-periscope-at-taxi-neck": {
+   "node": "chapter-07:ch7_taxi_neck",
+   "next": {
+    "item": "ch7_pocket_periscope",
+    "verb": "use"
+   }
+  },
+  "ch7-show-single-journey-ticket-at-taxi-other": {
+   "node": "chapter-07:ch7_taxi_other",
+   "next": {
+    "item": "ch7_single_journey_ticket",
+    "verb": "show"
+   }
+  },
+  "ch7-show-single-journey-ticket-at-mono-booth": {
+   "node": "chapter-07:ch7_mono_booth",
+   "next": {
+    "item": "ch7_single_journey_ticket",
+    "verb": "show"
+   }
+  },
+  "ch7-use-pocket-periscope-at-mono-assembly": {
+   "node": "chapter-07:ch7_mono_assembly",
+   "next": {
+    "item": "ch7_pocket_periscope",
+    "verb": "use"
+   }
+  },
+  "ch7-use-park-boathook-at-mono-door": {
+   "node": "chapter-07:ch7_mono_door",
+   "next": {
+    "item": "park_boathook",
+    "verb": "use"
+   }
+  },
+  "ch7-show-single-journey-ticket-at-pneumatic-dispatch": {
+   "node": "chapter-07:ch7_pneumatic_dispatch",
+   "next": {
+    "item": "ch7_single_journey_ticket",
+    "verb": "show"
+   }
+  },
+  "ch7-use-park-teaspoon-at-pneumatic-arrival": {
+   "node": "chapter-07:ch7_pneumatic_arrival",
+   "next": {
+    "item": "park_teaspoon",
+    "verb": "use"
+   }
+  },
+  "ch7-show-pavilion-temporary-staff-pass-at-central-parcel": {
+   "node": "chapter-07:ch7_central_parcel",
+   "next": {
+    "item": "pavilion_temporary_staff_pass",
+    "verb": "show"
+   }
+  },
+  "ch7-use-brown-fedora-at-baggage-intake": {
+   "node": "chapter-07:ch7_baggage_intake",
+   "next": {
+    "item": "ch7_brown_fedora",
+    "verb": "use"
+   }
+  },
+  "ch7-use-park-boathook-at-baggage-wrap": {
+   "node": "chapter-07:ch7_baggage_wrap",
+   "next": {
+    "item": "park_boathook",
+    "verb": "use"
+   }
+  },
+  "ch7-show-pavilion-temporary-staff-pass-at-baggage-loading": {
+   "node": "chapter-07:ch7_baggage_loading",
+   "next": {
+    "item": "pavilion_temporary_staff_pass",
+    "verb": "show"
+   }
+  },
+  "ch7-show-single-journey-ticket-at-bus-boarding": {
+   "node": "chapter-07:ch7_bus_boarding",
+   "next": {
+    "item": "ch7_single_journey_ticket",
+    "verb": "show"
+   }
+  },
+  "ch7-fatal-f01-executive-speed": {
+   "node": "chapter-07:ch7_executive",
+   "next": {
+    "choice": "board"
+   }
+  },
+  "ch7-fatal-f02-return-service": {
+   "node": "chapter-07:ch7_executive_ride",
+   "next": {
+    "choice": "rail"
+   }
+  },
+  "ch7-fatal-f03-display-model-only": {
+   "node": "chapter-07:ch7_executive_ride",
+   "next": {
+    "choice": "tire"
+   }
+  },
+  "ch7-fatal-car-f04-personal-convenience": {
+   "node": "chapter-07:ch7_car_automatic",
+   "next": {
+    "choice": "escape"
+   }
+  },
+  "ch7-fatal-car-f05-flushed-with-success": {
+   "node": "chapter-07:ch7_car_purge_obstruction",
+   "next": {
+    "choice": "hold"
+   }
+  },
+  "ch7-fatal-f06-simulated-accident": {
+   "node": "chapter-07:ch7_mono_rack_death",
+   "next": {
+    "choice": "continue"
+   }
+  },
+  "ch7-fatal-f07-damaged-in-transit": {
+   "node": "chapter-07:ch7_pneumatic_await",
+   "next": {
+    "choice": "relax"
+   }
+  },
+  "ch7-fatal-f08-sealed-for-your-protection": {
+   "node": "chapter-07:ch7_baggage_wrap",
+   "next": {
+    "choice": "remain"
+   }
+  },
+  "ch7-exit-via-exchange-depart": {
+   "node": "chapter-07:ch7_exchange_depart",
+   "next": {
+    "choice": "continue"
+   }
+  },
+  "ch7-exit-via-residential-exit": {
+   "node": "chapter-07:ch7_residential_exit",
+   "next": {
+    "choice": "walk"
+   }
+  },
+  "ch7-exit-via-parcel-exit": {
+   "node": "chapter-07:ch7_parcel_exit",
+   "next": {
+    "choice": "walk"
+   }
+  }
+ }
+}

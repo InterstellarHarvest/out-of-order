@@ -799,5 +799,46 @@
     "description": "A COMPACT TWO-MIRROR PERISCOPE FROM THE LOST-PROPERTY TABLE. USEFUL FOR LOOKING WHERE YOUR HEAD WILL NOT FIT.",
     "slotArt": null,
     "inspectArt": null
+  },
+  "ch8_local_service_token": {
+    "name": "LOCAL SERVICE TOKEN",
+    "description": "A SMALL BRASS TOKEN WITH A HOLE THROUGH ITS CENTER. STAMPED LOCAL SERVICES — ONE OPERATION. NO CASH VALUE.",
+    "slotArt": null,
+    "inspectArt": null
+  },
+  "ch8_evening_bulletin": {
+    "name": "EVENING BULLETIN",
+    "description": [
+      {
+        "if": {
+          "itemNot": [
+            "ch8_evening_bulletin",
+            "read"
+          ]
+        },
+        "text": "A TIGHTLY FOLDED COMPLIMENTARY COPY OF THE EVENING BULLETIN. THE LARGE TYPE ON THE FRONT PAGE IS DIFFICULT TO IGNORE."
+      },
+      {
+        "text": "HALF A MILLION BEGIN NEW LIFE OF LEISURE!\n\nOUTPUT AT COMPANY FACILITIES UNCHANGED. THE HALF-MILLION EMPLOYEES NO LONGER REQUIRED FOR THEIR OPERATION HAVE BEEN RELEASED TO SPEND MORE TIME AT HOME.\n\nSMALL PRINT: DOMESTIC SERVICES ARE PREPARING FOR AN INCREASE IN DEMAND. EXPANDED CAPACITY COMING SOON."
+      }
+    ],
+    "slotArt": null,
+    "inspectArt": null,
+    "read": {
+      "effects": {
+        "mark": [
+          [
+            "ch8_evening_bulletin",
+            "read"
+          ]
+        ]
+      }
+    }
+  },
+  "ch8_household_washer": {
+    "name": "HOUSEHOLD REPAIR WASHER",
+    "description": "A SMALL RUBBER SEALING WASHER IN A PAPER PACKET. STANDARD HOUSEHOLD REPAIR COMPONENT. THE PACKET CLAIMS IT FITS MOST APPLICATIONS. THE WORD MOST APPEARS TO BE DOING CONSIDERABLE WORK.",
+    "slotArt": null,
+    "inspectArt": null
   }
 }

@@ -1,0 +1,44 @@
+{
+  "schema": "cyoa-conditional-art-v1",
+  "about": "GAME-OWNED conditional art dispatch for Chapter 8 (game docs/117): exactly the storyboard proposal docs/chapter-08/artwork/CH8_CONDITIONAL_ART_PROPOSAL_20261227.json. One approved Focus A alternate, copied byte for byte: B04a, the bottle return with its token gone. It replaces the default close-up whenever ch8_service_token_taken is true, also after the token has been spent.",
+  "storyboard": {
+    "repo": "InterstellarHarvest/CYOA-storyboard",
+    "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458"
+  },
+  "references": [
+    {
+      "id": "bottle_return_empty",
+      "surface": "focus",
+      "base": "neighborhood/bottle_return",
+      "path": "art/focus/neighborhood/bottle_return/states/bottle_return_empty.png",
+      "sha256": "1dbc4d0f3c6a63916586b4ec3644968e6517e94c776f524a4b959acedb5e9c22",
+      "gitBlob": "8168ee1edaf7778acad24422f811ca9ce070f16a",
+      "width": 564,
+      "height": 278,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-08/bottle_return/bottle_return_empty.png",
+        "review": {
+          "commit": "73950348a5b83d00b34a3a7b27914889dc42b622",
+          "path": "docs/chapter-08/artwork/review/batch-b/B04a_bottle_return_empty_v01_564x278.png",
+          "gitBlob": "8168ee1edaf7778acad24422f811ca9ce070f16a"
+        }
+      }
+    }
+  ],
+  "states": {
+    "focus:neighborhood/bottle_return": [
+      {
+        "id": "bottle_return_empty",
+        "ref": "bottle_return_empty",
+        "at": [
+          "chapter-08:ch8_bottle_return"
+        ],
+        "if": {
+          "flag": "ch8_service_token_taken"
+        }
+      }
+    ]
+  }
+}

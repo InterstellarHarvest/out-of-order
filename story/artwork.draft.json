@@ -5852,6 +5852,176 @@
       "suggestedFilename": "art/scenes/transportation/residential_street.png",
       "prompt": "Exact owner-approved Chapter 7 I04_residential_street_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-07/artwork/CH7_CANONICAL_BINDINGS_20261219.json.",
       "notes": "OWNER-APPROVED CHAPTER 7 SELECTION — SHA-256 f4bb8e33c40c9b8c9cd18ec2c5ac8c50fcebb3d43ae9dbb97467f883672294b4. Owner-approved I04_residential_street_v01_314x206 (docs/chapter-07/artwork/integration-handoff/CH7_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-19); exact bytes from InterstellarHarvest/CYOA-storyboard@5347b24dcf07e4623ada49c426266d49203a0fcc:docs/chapter-07/artwork/review/pneumatic-destinations/I04_residential_street_v01_314x206.png (git blob 915a3de28a32c46e96c22e3ff0dd0c67dd5d2a4f). Its production path and integration status follow the canonical pipeline (docs/105; game docs/116, storyboard docs/158). Nodes (1): ch7_final_exit."
+    },
+    "neighborhood/pavement_works": {
+      "title": "PAVEMENT WORKS",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/neighborhood/pavement_works.png",
+      "prompt": "Exact owner-approved Chapter 8 A01_pavement_works_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 0deccde40b47d12113c3eaef41361f34505ccec711d29049d5e62119dcb61d67. Owner-approved A01_pavement_works_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@8fbff33ccc175746bc60f0d5a5fee63a5efa3022:docs/chapter-08/artwork/review/batch-a/A01_pavement_works_v01_314x206.png (git blob 131f21252e5c265d2db05537ac56333047d4e503). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (6): ch8_pavement_works, ch8_pavement_information, ch8_pavement_machine, ch8_pavement_commit, ch8_pavement_success, ch8_f01."
+    },
+    "neighborhood/pedestrian_crossing": {
+      "title": "PEDESTRIAN CROSSING",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/neighborhood/pedestrian_crossing.png",
+      "prompt": "Exact owner-approved Chapter 8 A02_pedestrian_crossing_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 f6c75dd2364e80dd0cc6df9e755b938204db1736a66fc7777d8d081008d8fe8c. Owner-approved A02_pedestrian_crossing_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@8fbff33ccc175746bc60f0d5a5fee63a5efa3022:docs/chapter-08/artwork/review/batch-a/A02_pedestrian_crossing_v01_314x206.png (git blob 3b4196ccff61975097d8881822edc2981d0a1455). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_crossing."
+    },
+    "neighborhood/neighbor_gate": {
+      "title": "NEIGHBOR GATE",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/neighborhood/neighbor_gate.png",
+      "prompt": "Exact owner-approved Chapter 8 A03_neighbor_gate_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 06a602af533b690e5eded13299b84966ee28fbe1dbf64feb7c135fb26a25d35e. Owner-approved A03_neighbor_gate_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@8fbff33ccc175746bc60f0d5a5fee63a5efa3022:docs/chapter-08/artwork/review/batch-a/A03_neighbor_gate_v01_314x206.png (git blob e4e6690e0518ade0c4ee37847de5fc6ef846329b). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (2): ch8_neighbor_gate, ch8_neighbor_permission."
+    },
+    "neighborhood/neighbor_garden": {
+      "title": "NEIGHBOR GARDEN",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/neighborhood/neighbor_garden.png",
+      "prompt": "Exact owner-approved Chapter 8 A04_neighbor_garden_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 d8db8b3230d01965399b571190deb2fc4cad217c67a59707a604cfc962318fb1. Owner-approved A04_neighbor_garden_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@8fbff33ccc175746bc60f0d5a5fee63a5efa3022:docs/chapter-08/artwork/review/batch-a/A04_neighbor_garden_v01_314x206.png (git blob ba00381933ebeada2f42ef7155ec94536493dfd9). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (4): ch8_garden, ch8_garden_detector, ch8_garden_wet, ch8_garden_dry."
+    },
+    "neighborhood/local_shops": {
+      "title": "LOCAL SHOPS",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/neighborhood/local_shops.png",
+      "prompt": "Exact owner-approved Chapter 8 B01_local_shops_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 5ce7a239d4338b196d7d1346af736d6396721582689fc7c1d3397db5a8ca1399. Owner-approved B01_local_shops_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@73950348a5b83d00b34a3a7b27914889dc42b622:docs/chapter-08/artwork/review/batch-b/B01_local_shops_v01_314x206.png (git blob e8f9da79572a77c589592ca607a0485e10c5bff5). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (4): ch8_shops_approach, ch8_post_box, ch8_post_forward, ch8_post_confirmation."
+    },
+    "neighborhood/automatic_grocer": {
+      "title": "AUTOMATIC GROCER",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/neighborhood/automatic_grocer.png",
+      "prompt": "Exact owner-approved Chapter 8 B02_automatic_grocer_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 dac54d3f01d339faed1d81615995d82d6e4ce7d1dff9615d1c6133f5a2421baf. Owner-approved B02_automatic_grocer_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@73950348a5b83d00b34a3a7b27914889dc42b622:docs/chapter-08/artwork/review/batch-b/B02_automatic_grocer_v01_314x206.png (git blob 6aa54945898aa88bf3d9b8de26ef7d7e450948bd). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (6): ch8_grocer, ch8_grocer_account, ch8_bottle_return, ch8_bottle_commit, ch8_token_recovered, ch8_f02."
+    },
+    "neighborhood/next_block": {
+      "title": "NEXT BLOCK",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/neighborhood/next_block.png",
+      "prompt": "Exact owner-approved Chapter 8 B03_next_block_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 7da5ac2f51ea773626220fde4305e6649a5df096e9ca33fdc71c4df89fbe7567. Owner-approved B03_next_block_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@73950348a5b83d00b34a3a7b27914889dc42b622:docs/chapter-08/artwork/review/batch-b/B03_next_block_v01_314x206.png (git blob 5708970485722e56e306c81719da890715a43ca5). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_next_block."
+    },
+    "neighborhood/utility_crossing": {
+      "title": "UTILITY CROSSING",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/neighborhood/utility_crossing.png",
+      "prompt": "Exact owner-approved Chapter 8 C01_utility_crossing_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 0f1f9e00dd4ab9a572b779a9a2045f6c9d9c728490a5b26e0494b7324d469143. Owner-approved C01_utility_crossing_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@8104ede9daecefa5136d1a6d88d04fc250c4db93:docs/chapter-08/artwork/review/batch-c/C01_utility_crossing_v01_314x206.png (git blob 8cf16db2c5d0f0ff8d755480aac3a07604669d7f). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (6): ch8_utility_crossing, ch8_bridge_control, ch8_bridge_held, ch8_bridge_commit, ch8_bridge_ran, ch8_f03."
+    },
+    "neighborhood/service_footway": {
+      "title": "SERVICE FOOTWAY",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/neighborhood/service_footway.png",
+      "prompt": "Exact owner-approved Chapter 8 C02_service_footway_v02_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 fad04a2b371257b895c336581da6ce27b7b86950c453bc2814540bc93bf85729. Owner-approved C02_service_footway_v02_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@9606ca54a2fb9a359836982fd49bcca0a211bb7d:docs/chapter-08/artwork/review/batch-c/C02_service_footway_v02_314x206.png (git blob 11874d8df62b4527da78556127b6fcbee9f51759). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (3): ch8_service_footway, ch8_service_indicators, ch8_footway_exit. v02 only: v01 showed an incorrect railing and is superseded."
+    },
+    "neighborhood/residential_lane": {
+      "title": "RESIDENTIAL LANE",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/neighborhood/residential_lane.png",
+      "prompt": "Exact owner-approved Chapter 8 C03_residential_lane_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 6dc8ae290bb01cf6e020b93c618aba61cb9c89e6408c2c41a0c75a9deb7ded5a. Owner-approved C03_residential_lane_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@8104ede9daecefa5136d1a6d88d04fc250c4db93:docs/chapter-08/artwork/review/batch-c/C03_residential_lane_v01_314x206.png (git blob 5f9719f664d3eeae4b6c3c01c6d686b6b03027d1). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_residential_lane."
+    },
+    "neighborhood/arrival_terminal": {
+      "title": "ARRIVAL TERMINAL",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/neighborhood/arrival_terminal.png",
+      "prompt": "Exact owner-approved Chapter 8 C04_arrival_terminal_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 4158003a1d495b5a29b510a65f3377270e1e1a373eb6e08f3f115f9fe512d180. Owner-approved C04_arrival_terminal_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@8104ede9daecefa5136d1a6d88d04fc250c4db93:docs/chapter-08/artwork/review/batch-c/C04_arrival_terminal_v01_314x206.png (git blob 1a27289cb7d19fcd5852de17aa95b40f44881b74). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (3): ch8_arrival_terminal, ch8_arrival_record, ch8_arrival_correction."
+    },
+    "neighborhood/newspaper_distributor": {
+      "title": "NEWSPAPER DISTRIBUTOR",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/neighborhood/newspaper_distributor.png",
+      "prompt": "Exact owner-approved Chapter 8 D01_newspaper_distributor_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 d0343f66812f815e962922b5ea0ea62149bd2f479099f808ad9901313c34bbc5. Owner-approved D01_newspaper_distributor_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@06c14935ff95930cba72a22fc942fda9556393fe:docs/chapter-08/artwork/review/batch-d/D01_newspaper_distributor_v01_314x206.png (git blob 5376fb8f928fb9def83829fb1949f3463e0de262). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (7): ch8_news_distributor, ch8_news_headline, ch8_news_sample, ch8_news_commit, ch8_news_taken, ch8_news_missed, ch8_f04."
+    },
+    "neighborhood/residential_houses": {
+      "title": "RESIDENTIAL HOUSES",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/neighborhood/residential_houses.png",
+      "prompt": "Exact owner-approved Chapter 8 D02_residential_houses_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 39a062c71ce254b2415b321612d7855fbad7c7b3be4d65656128309dc2638e7d. Owner-approved D02_residential_houses_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@06c14935ff95930cba72a22fc942fda9556393fe:docs/chapter-08/artwork/review/batch-d/D02_residential_houses_v01_314x206.png (git blob 00906dc1efdf8ab56e77dee6323cee6e7baeb978). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_residential_houses."
+    },
+    "neighborhood/household_service_truck": {
+      "title": "HOUSEHOLD SERVICE TRUCK",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/neighborhood/household_service_truck.png",
+      "prompt": "Exact owner-approved Chapter 8 D03_household_service_truck_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 3c101690f357dfe4437def466393ad02799764c17c6b5cf45fa80a491c5e1347. Owner-approved D03_household_service_truck_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@06c14935ff95930cba72a22fc942fda9556393fe:docs/chapter-08/artwork/review/batch-d/D03_household_service_truck_v01_314x206.png (git blob cf3646eeefdfd4d2d694b6d9fb70b7c958b47616). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (8): ch8_refuse_service, ch8_repair_window, ch8_repair_quote, ch8_repair_exchanged, ch8_refuse_label, ch8_refuse_paper_offer, ch8_refuse_cleared, ch8_refuse_around."
+    },
+    "neighborhood/last_houses": {
+      "title": "LAST HOUSES",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/neighborhood/last_houses.png",
+      "prompt": "Exact owner-approved Chapter 8 E01_last_houses_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 ea96185e68ac8825019799299589bfd63a2d12ca79e80f9a528d2fed81f41fd2. Owner-approved E01_last_houses_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@e628e49ca13e25243b89abb630cfd4e3b814c35b:docs/chapter-08/artwork/review/batch-e/E01_last_houses_v01_314x206.png (git blob f946737a55d05b7673f3198847a23e5c12cd7c34). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_last_houses."
+    },
+    "neighborhood/street_lighting": {
+      "title": "STREET LIGHTING",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/neighborhood/street_lighting.png",
+      "prompt": "Exact owner-approved Chapter 8 E02_street_lighting_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 0b22992c16344b684fd6eccae00636acb851714ed0d54695e5785084fb0edc45. Owner-approved E02_street_lighting_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@e628e49ca13e25243b89abb630cfd4e3b814c35b:docs/chapter-08/artwork/review/batch-e/E02_street_lighting_v01_314x206.png (git blob 1cc10e212c3c3f9588907b7a9a317482b6c8ec01). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (4): ch8_street_lighting, ch8_lighting_control, ch8_lighting_band_offer, ch8_lighting_passed."
+    },
+    "neighborhood/own_front_door": {
+      "title": "OWN FRONT DOOR",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/neighborhood/own_front_door.png",
+      "prompt": "Exact owner-approved Chapter 8 E03_own_front_door_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 f650100fd1b02258d15db04b40edcffb332422afadd386afdb195a387aff4b72. Owner-approved E03_own_front_door_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@e628e49ca13e25243b89abb630cfd4e3b814c35b:docs/chapter-08/artwork/review/batch-e/E03_own_front_door_v01_314x206.png (git blob 76874b2a7212f5fd26ea1c63f9e6ab4018b7963a). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_front_door. Approved exterior continuity reference for the Chapter 9 opening."
     }
   },
   "portraits": {
@@ -7786,6 +7956,72 @@
         "prompt": "Exact owner-approved Chapter 7 I05b_pocket_periscope_inspect_v03_565x451; do not regenerate, redraw, resample or re-encode. Native 565x451 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-07/artwork/CH7_CANONICAL_BINDINGS_20261219.json.",
         "notes": "OWNER-APPROVED CHAPTER 7 SELECTION — SHA-256 bb6f1ecdefb042a41422df15b6129d3e4e5e28ad5d51ac39937595f7089ced53. Owner-approved I05b_pocket_periscope_inspect_v03_565x451 (docs/chapter-07/artwork/integration-handoff/CH7_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-19); exact bytes from InterstellarHarvest/CYOA-storyboard@2339458d591e56c12148ee5ff56e176c6d4edf42:docs/chapter-07/artwork/review/batch-b2/portrait-items-v02/I05b_pocket_periscope_inspect_v03_565x451.png (git blob a5e1421c75de9edb1505f8c6f3bc683c3a8926f3). Its production path and integration status follow the canonical pipeline (docs/105; game docs/116, storyboard docs/158)."
       }
+    },
+    "ch8_local_service_token": {
+      "slot": {
+        "title": "LOCAL SERVICE TOKEN — SLOT",
+        "kind": "item-slot",
+        "status": "approved",
+        "dimensions": "96x96",
+        "assetPath": null,
+        "suggestedFilename": "art/items/neighborhood/ch8_local_service_token_slot.png",
+        "prompt": "Exact owner-approved Chapter 8 B06_ch8_local_service_token_slot_v01_96x96; do not regenerate, redraw, resample or re-encode. Native 96x96 transparent RGBA, hard 0/255 alpha, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+        "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 0a312c82a9d7049a5703025af613df1891d5a0721409997e1c205a3902641151. Owner-approved B06_ch8_local_service_token_slot_v01_96x96 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@73950348a5b83d00b34a3a7b27914889dc42b622:docs/chapter-08/artwork/review/batch-b/B06_ch8_local_service_token_slot_v01_96x96.png (git blob 37ae1857f9f089c26440f2e39c59deaa3a080d68). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159)."
+      },
+      "inspect": {
+        "title": "LOCAL SERVICE TOKEN — INSPECT",
+        "kind": "item-inspect",
+        "status": "approved",
+        "dimensions": "565x451",
+        "assetPath": null,
+        "suggestedFilename": "art/items/neighborhood/ch8_local_service_token_inspect.png",
+        "prompt": "Exact owner-approved Chapter 8 B07_ch8_local_service_token_inspect_v01_565x451; do not regenerate, redraw, resample or re-encode. Native 565x451 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+        "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 692c35387934e55a37d476f8dee9dd45293a41d51b16b71ed735bd0ca1f5bb56. Owner-approved B07_ch8_local_service_token_inspect_v01_565x451 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@73950348a5b83d00b34a3a7b27914889dc42b622:docs/chapter-08/artwork/review/batch-b/B07_ch8_local_service_token_inspect_v01_565x451.png (git blob 6d1632aff3d957f585ec4c6edc5e415d73a97747). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159)."
+      }
+    },
+    "ch8_evening_bulletin": {
+      "slot": {
+        "title": "EVENING BULLETIN — SLOT",
+        "kind": "item-slot",
+        "status": "approved",
+        "dimensions": "96x96",
+        "assetPath": null,
+        "suggestedFilename": "art/items/neighborhood/ch8_evening_bulletin_slot.png",
+        "prompt": "Exact owner-approved Chapter 8 D08_evening_bulletin_slot_v01_96x96; do not regenerate, redraw, resample or re-encode. Native 96x96 transparent RGBA, hard 0/255 alpha, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+        "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 e62b6b62c9b11a9d64aa4a79ffe5acb89fac4129693b1ebcb301fafd0c2ef384. Owner-approved D08_evening_bulletin_slot_v01_96x96 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@06c14935ff95930cba72a22fc942fda9556393fe:docs/chapter-08/artwork/review/batch-d/D08_evening_bulletin_slot_v01_96x96.png (git blob 8f2b027f6c4f8ebb425b8be8cf6ad342e8c135f0). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159)."
+      },
+      "inspect": {
+        "title": "EVENING BULLETIN — INSPECT",
+        "kind": "item-inspect",
+        "status": "approved",
+        "dimensions": "565x451",
+        "assetPath": null,
+        "suggestedFilename": "art/items/neighborhood/ch8_evening_bulletin_inspect.png",
+        "prompt": "Exact owner-approved Chapter 8 D09_evening_bulletin_inspect_v01_565x451; do not regenerate, redraw, resample or re-encode. Native 565x451 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+        "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 7d19c34b6c78a86be8a26aace32e8b33494ebf0e940b45636c7b9dd5a3af64e7. Owner-approved D09_evening_bulletin_inspect_v01_565x451 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@06c14935ff95930cba72a22fc942fda9556393fe:docs/chapter-08/artwork/review/batch-d/D09_evening_bulletin_inspect_v01_565x451.png (git blob dece3118b660fc88a0f5648c57825901fe1e6642). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159)."
+      }
+    },
+    "ch8_household_washer": {
+      "slot": {
+        "title": "HOUSEHOLD REPAIR WASHER — SLOT",
+        "kind": "item-slot",
+        "status": "approved",
+        "dimensions": "96x96",
+        "assetPath": null,
+        "suggestedFilename": "art/items/neighborhood/ch8_household_washer_slot.png",
+        "prompt": "Exact owner-approved Chapter 8 D10_household_washer_slot_v01_96x96; do not regenerate, redraw, resample or re-encode. Native 96x96 transparent RGBA, hard 0/255 alpha, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+        "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 b2691ee17762f05d85c7512b6ae946e6f2738e0db19a41e14d440eb4cba750e5. Owner-approved D10_household_washer_slot_v01_96x96 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@06c14935ff95930cba72a22fc942fda9556393fe:docs/chapter-08/artwork/review/batch-d/D10_household_washer_slot_v01_96x96.png (git blob dfbd397a9a5b61edda309c296a09b260395613b3). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159)."
+      },
+      "inspect": {
+        "title": "HOUSEHOLD REPAIR WASHER — INSPECT",
+        "kind": "item-inspect",
+        "status": "approved",
+        "dimensions": "565x451",
+        "assetPath": null,
+        "suggestedFilename": "art/items/neighborhood/ch8_household_washer_inspect.png",
+        "prompt": "Exact owner-approved Chapter 8 D11_household_washer_inspect_v01_565x451; do not regenerate, redraw, resample or re-encode. Native 565x451 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+        "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 a96c29d10dbb4ed84dd8f3aa2cb60235a079b52834c247bb487f2f85416d9fad. Owner-approved D11_household_washer_inspect_v01_565x451 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@06c14935ff95930cba72a22fc942fda9556393fe:docs/chapter-08/artwork/review/batch-d/D11_household_washer_inspect_v01_565x451.png (git blob e9d87c63a321088addd2d563d0e376b86f623b16). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159)."
+      }
     }
   },
   "focus": {
@@ -8170,6 +8406,116 @@
       "suggestedFilename": "art/focus/transportation/taxi_driver.png",
       "prompt": "Exact owner-approved Chapter 7 F02a_ModelC_identification_v02_small_badge_564x278; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-07/artwork/CH7_CANONICAL_BINDINGS_20261219.json.",
       "notes": "OWNER-APPROVED CHAPTER 7 SELECTION — SHA-256 0cdf79f9c690ebbb55abee1e73a9d2b2e23ac2beca48b64a970cadec70b83c95. Owner-approved F02a_ModelC_identification_v02_small_badge_564x278 (docs/chapter-07/artwork/integration-handoff/CH7_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-19); exact bytes from InterstellarHarvest/CYOA-storyboard@0b20cf2ae3da79ac2d228e02849e0bfdda479d45:docs/chapter-07/artwork/review/taxi-driver-focus/F02a_ModelC_identification_v02_small_badge_564x278.png (git blob 8e269e11f17d36b393eeda03c17c38b64768f97c). Its production path and integration status follow the canonical pipeline (docs/105; game docs/116, storyboard docs/158). Focus node: ch7_taxi_inspect. This image is the default. Registry dimensions corrected from the obsolete 565x451 placeholder to the Focus A runtime size 564x278 (game/js/stage.js ART_SPEC; storyboard docs/108; Chapter 6 focus policy). APPROVED / PRESERVED alternate taxi_driver_service_instructions (no artwork key; game-owned, docs/chapter-07/artwork/CH7_CONDITIONAL_ART_PROPOSAL_20261219.json): UNBOUND — The rear SERVICE INSTRUCTIONS are read inside the folded results of ch7_taxi_neck straight / periscope, typed on this Focus before its own text returns. ch7_taxi_neck_known is knowledge, never a visual state. Installed, verified, unbound; result-cue support is an owner decision."
+    },
+    "neighborhood/pavement_reconditioner": {
+      "title": "PAVEMENT RECONDITIONER",
+      "kind": "focus",
+      "status": "approved",
+      "dimensions": "564x278",
+      "assetPath": null,
+      "suggestedFilename": "art/focus/neighborhood/pavement_reconditioner.png",
+      "prompt": "Exact owner-approved Chapter 8 A05_pavement_reconditioner_v01_564x278; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 bec3d2754f24185ef9b4bab25cfc44de36f2676e37fe4d2d2c8eae82f494b76d. Owner-approved A05_pavement_reconditioner_v01_564x278 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@8fbff33ccc175746bc60f0d5a5fee63a5efa3022:docs/chapter-08/artwork/review/batch-a/A05_pavement_reconditioner_v01_564x278.png (git blob a0d7528e19beceb2bf1f9935cd2988f08187e968). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_pavement_machine."
+    },
+    "neighborhood/irrigation_detector": {
+      "title": "IRRIGATION DETECTOR",
+      "kind": "focus",
+      "status": "approved",
+      "dimensions": "564x278",
+      "assetPath": null,
+      "suggestedFilename": "art/focus/neighborhood/irrigation_detector.png",
+      "prompt": "Exact owner-approved Chapter 8 A06_irrigation_detector_v01_564x278; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 1fd4a0727b43517361be850c24f96218e933ef53f887f7dab39658c61ab633ff. Owner-approved A06_irrigation_detector_v01_564x278 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@8fbff33ccc175746bc60f0d5a5fee63a5efa3022:docs/chapter-08/artwork/review/batch-a/A06_irrigation_detector_v01_564x278.png (git blob 4b6cb75d03f4781f9da781b7454e432d6f02bdcd). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_garden_detector."
+    },
+    "neighborhood/bottle_return": {
+      "title": "BOTTLE RETURN",
+      "kind": "focus",
+      "status": "approved",
+      "dimensions": "564x278",
+      "assetPath": null,
+      "suggestedFilename": "art/focus/neighborhood/bottle_return.png",
+      "prompt": "Exact owner-approved Chapter 8 B04_bottle_return_v01_564x278; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 5d3a4a8fe61ec958552bc44dec708e178da00cecc801c52af591805d055c82e5. Owner-approved B04_bottle_return_v01_564x278 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@73950348a5b83d00b34a3a7b27914889dc42b622:docs/chapter-08/artwork/review/batch-b/B04_bottle_return_v01_564x278.png (git blob 795ce6f40abc58b5742673399d44419d461fdc25). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_bottle_return. This is the default (token on the ledge). APPROVED alternate bottle_return_empty (B04a, no artwork key; game-owned, docs/chapter-08/artwork/CH8_CONDITIONAL_ART_PROPOSAL_20261227.json) replaces it whenever ch8_service_token_taken is true, also after the token is spent."
+    },
+    "neighborhood/post_box": {
+      "title": "POST BOX",
+      "kind": "focus",
+      "status": "approved",
+      "dimensions": "564x278",
+      "assetPath": null,
+      "suggestedFilename": "art/focus/neighborhood/post_box.png",
+      "prompt": "Exact owner-approved Chapter 8 B05_post_box_v01_564x278; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 e9fb1a64441ac06543019409e34b80b47b7c3db8a6e9c35ee2e002bc9e2836fd. Owner-approved B05_post_box_v01_564x278 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@73950348a5b83d00b34a3a7b27914889dc42b622:docs/chapter-08/artwork/review/batch-b/B05_post_box_v01_564x278.png (git blob 4ff340088e8e18d8e71cf01906acf7c751de679e). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_post_box."
+    },
+    "neighborhood/bridge_control": {
+      "title": "BRIDGE CONTROL",
+      "kind": "focus",
+      "status": "approved",
+      "dimensions": "564x278",
+      "assetPath": null,
+      "suggestedFilename": "art/focus/neighborhood/bridge_control.png",
+      "prompt": "Exact owner-approved Chapter 8 C05_bridge_control_v01_564x278; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 99a050d28e193df89949c6355912b63475d2c9b246dec7d40768c9f77e5de88a. Owner-approved C05_bridge_control_v01_564x278 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@8104ede9daecefa5136d1a6d88d04fc250c4db93:docs/chapter-08/artwork/review/batch-c/C05_bridge_control_v01_564x278.png (git blob 6f26dd07f10c9bb7d08522cfbdb8babbe090c283). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_bridge_control."
+    },
+    "neighborhood/service_indicators": {
+      "title": "SERVICE INDICATORS",
+      "kind": "focus",
+      "status": "approved",
+      "dimensions": "564x278",
+      "assetPath": null,
+      "suggestedFilename": "art/focus/neighborhood/service_indicators.png",
+      "prompt": "Exact owner-approved Chapter 8 C06_service_indicators_v01_564x278; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 e86c4ef0a5777c912a5ffd1c526c8a825685f1efbb708fd469bfacea2456d804. Owner-approved C06_service_indicators_v01_564x278 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@8104ede9daecefa5136d1a6d88d04fc250c4db93:docs/chapter-08/artwork/review/batch-c/C06_service_indicators_v01_564x278.png (git blob f63e20f9f691d20fd2fa9719f574d7fc3a2caf90). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_service_indicators."
+    },
+    "neighborhood/news_headline": {
+      "title": "NEWS HEADLINE",
+      "kind": "focus",
+      "status": "approved",
+      "dimensions": "564x278",
+      "assetPath": null,
+      "suggestedFilename": "art/focus/neighborhood/news_headline.png",
+      "prompt": "Exact owner-approved Chapter 8 D04_news_headline_v01_564x278; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 b532dd7647f0e04a3e8aabb522ab1e053cd1d378bb232b19fe9321cd1ef4fb55. Owner-approved D04_news_headline_v01_564x278 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@06c14935ff95930cba72a22fc942fda9556393fe:docs/chapter-08/artwork/review/batch-d/D04_news_headline_v01_564x278.png (git blob 40cef92d4c64fecbfb9439de659732c32b2fdac2). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_news_headline."
+    },
+    "neighborhood/news_sample": {
+      "title": "NEWS SAMPLE",
+      "kind": "focus",
+      "status": "approved",
+      "dimensions": "564x278",
+      "assetPath": null,
+      "suggestedFilename": "art/focus/neighborhood/news_sample.png",
+      "prompt": "Exact owner-approved Chapter 8 D05_news_sample_v01_564x278; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 13756be12bcfaaa66ac34244d57ebeef3b7fd19a9b0a97cfcc1a89d8b9366b96. Owner-approved D05_news_sample_v01_564x278 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@06c14935ff95930cba72a22fc942fda9556393fe:docs/chapter-08/artwork/review/batch-d/D05_news_sample_v01_564x278.png (git blob a158d49b7ae598f0363457cb9d019a3a439f1d00). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_news_sample."
+    },
+    "neighborhood/repair_exchange": {
+      "title": "REPAIR EXCHANGE",
+      "kind": "focus",
+      "status": "approved",
+      "dimensions": "564x278",
+      "assetPath": null,
+      "suggestedFilename": "art/focus/neighborhood/repair_exchange.png",
+      "prompt": "Exact owner-approved Chapter 8 D06_repair_exchange_v01_564x278; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 cfa9cc3c91c546b9a1f3f4ea9f1366d162b58e9483d301d5a92b4f7acfe6b0a4. Owner-approved D06_repair_exchange_v01_564x278 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@06c14935ff95930cba72a22fc942fda9556393fe:docs/chapter-08/artwork/review/batch-d/D06_repair_exchange_v01_564x278.png (git blob 7aded3fb1368e49fa5023ed1eadb89ee22c5b5d0). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_repair_window."
+    },
+    "neighborhood/refuse_label": {
+      "title": "REFUSE LABEL",
+      "kind": "focus",
+      "status": "approved",
+      "dimensions": "564x278",
+      "assetPath": null,
+      "suggestedFilename": "art/focus/neighborhood/refuse_label.png",
+      "prompt": "Exact owner-approved Chapter 8 D07_refuse_label_v01_564x278; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 fe3a3a3475caeb2415d6befdd88a98c0541952473d11c73ff72a2352f0382bf1. Owner-approved D07_refuse_label_v01_564x278 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@06c14935ff95930cba72a22fc942fda9556393fe:docs/chapter-08/artwork/review/batch-d/D07_refuse_label_v01_564x278.png (git blob 2fb47fbf4a3e483ae92a0d32980f6660467ae693). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_refuse_label."
+    },
+    "neighborhood/lighting_control": {
+      "title": "LIGHTING CONTROL",
+      "kind": "focus",
+      "status": "approved",
+      "dimensions": "564x278",
+      "assetPath": null,
+      "suggestedFilename": "art/focus/neighborhood/lighting_control.png",
+      "prompt": "Exact owner-approved Chapter 8 E04_lighting_control_v01_564x278; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 582d0e550aa70e8a1496ab78001e547475b482d805832081a888b5fa48ed5295. Owner-approved E04_lighting_control_v01_564x278 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@e628e49ca13e25243b89abb630cfd4e3b814c35b:docs/chapter-08/artwork/review/batch-e/E04_lighting_control_v01_564x278.png (git blob a26797dfb984cf856de6a0f9d33aa699f769cc7c). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (2): ch8_lighting_control, ch8_lighting_band_offer."
     }
   },
   "deathScreens": {
@@ -8866,6 +9212,78 @@
         "path": "art/deaths/sealed_for_your_protection.png",
         "gitBlob": "ee8ce00e35c5649056351bbf6f52fbdc96be2e0a",
         "sha256": "1375eb14fa90724a266a13eb4fe482d208b1e51158df67753a5fdd7295c5d8f2",
+        "dimensions": "314x206"
+      }
+    },
+    "neighborhood/ch8_surface_restored": {
+      "title": "SURFACE RESTORED",
+      "kind": "death-screen",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/deaths/ch8_surface_restored.png",
+      "prompt": "Exact owner-approved Chapter 8 F01_ch8_surface_restored_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 2x (the approved death-popup illustration scale) nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 758725c5bc7219e5266137b2b24c6c8bd3f34da2bf117e360456ee39f6b16e02. Owner-approved F01_ch8_surface_restored_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@e71b487b9ad9ac9dc3f552735cd5cbc0f1d5c0d0:docs/chapter-08/artwork/review/batch-f/F01_ch8_surface_restored_v01_314x206.png (git blob 34f05dfec9b57279507c808c3fe055202940a19d). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_f01.",
+      "selectedSource": {
+        "repository": "InterstellarHarvest/CYOA-storyboard",
+        "branch": "art/ch08-neighborhood-review-20261225",
+        "path": "docs/chapter-08/artwork/review/batch-f/F01_ch8_surface_restored_v01_314x206.png",
+        "gitBlob": "34f05dfec9b57279507c808c3fe055202940a19d",
+        "sha256": "758725c5bc7219e5266137b2b24c6c8bd3f34da2bf117e360456ee39f6b16e02",
+        "dimensions": "314x206"
+      }
+    },
+    "neighborhood/ch8_deposit_received": {
+      "title": "DEPOSIT RECEIVED",
+      "kind": "death-screen",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/deaths/ch8_deposit_received.png",
+      "prompt": "Exact owner-approved Chapter 8 F02_ch8_deposit_received_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 2x (the approved death-popup illustration scale) nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 7d49b124e8449a874f08397242c319158b6803ea83fc64c99461904bb63da252. Owner-approved F02_ch8_deposit_received_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@e71b487b9ad9ac9dc3f552735cd5cbc0f1d5c0d0:docs/chapter-08/artwork/review/batch-f/F02_ch8_deposit_received_v01_314x206.png (git blob 0ce1c935dd3988ac9974ddc35fcf9f88036eb4c8). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_f02.",
+      "selectedSource": {
+        "repository": "InterstellarHarvest/CYOA-storyboard",
+        "branch": "art/ch08-neighborhood-review-20261225",
+        "path": "docs/chapter-08/artwork/review/batch-f/F02_ch8_deposit_received_v01_314x206.png",
+        "gitBlob": "0ce1c935dd3988ac9974ddc35fcf9f88036eb4c8",
+        "sha256": "7d49b124e8449a874f08397242c319158b6803ea83fc64c99461904bb63da252",
+        "dimensions": "314x206"
+      }
+    },
+    "neighborhood/ch8_no_interruption": {
+      "title": "NO INTERRUPTION TO SERVICES",
+      "kind": "death-screen",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/deaths/ch8_no_interruption.png",
+      "prompt": "Exact owner-approved Chapter 8 F03_ch8_no_interruption_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 2x (the approved death-popup illustration scale) nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 9124063f49d2b9d3d8cf8a0081d4c3b9249000cb54802e82f5ec77037ba63bc4. Owner-approved F03_ch8_no_interruption_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@e71b487b9ad9ac9dc3f552735cd5cbc0f1d5c0d0:docs/chapter-08/artwork/review/batch-f/F03_ch8_no_interruption_v01_314x206.png (git blob 9b80c449b3b44d6523742567960b9df94483ff29). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_f03.",
+      "selectedSource": {
+        "repository": "InterstellarHarvest/CYOA-storyboard",
+        "branch": "art/ch08-neighborhood-review-20261225",
+        "path": "docs/chapter-08/artwork/review/batch-f/F03_ch8_no_interruption_v01_314x206.png",
+        "gitBlob": "9b80c449b3b44d6523742567960b9df94483ff29",
+        "sha256": "9124063f49d2b9d3d8cf8a0081d4c3b9249000cb54802e82f5ec77037ba63bc4",
+        "dimensions": "314x206"
+      }
+    },
+    "neighborhood/ch8_breaking_news": {
+      "title": "BREAKING NEWS",
+      "kind": "death-screen",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/deaths/ch8_breaking_news.png",
+      "prompt": "Exact owner-approved Chapter 8 F04_ch8_breaking_news_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 2x (the approved death-popup illustration scale) nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
+      "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 03dafe868e18e8969953ab034388b2fc1bd93d9277ff6d79d2d47c2d6e87034f. Owner-approved F04_ch8_breaking_news_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@e71b487b9ad9ac9dc3f552735cd5cbc0f1d5c0d0:docs/chapter-08/artwork/review/batch-f/F04_ch8_breaking_news_v01_314x206.png (git blob 66d733b791ff54981eca4a0d11b4f746353e4c0a). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_f04.",
+      "selectedSource": {
+        "repository": "InterstellarHarvest/CYOA-storyboard",
+        "branch": "art/ch08-neighborhood-review-20261225",
+        "path": "docs/chapter-08/artwork/review/batch-f/F04_ch8_breaking_news_v01_314x206.png",
+        "gitBlob": "66d733b791ff54981eca4a0d11b4f746353e4c0a",
+        "sha256": "03dafe868e18e8969953ab034388b2fc1bd93d9277ff6d79d2d47c2d6e87034f",
         "dimensions": "314x206"
       }
     }

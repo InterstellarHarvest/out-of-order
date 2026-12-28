@@ -1,0 +1,883 @@
+{
+  "schema": "cyoa-art-provenance-v1",
+  "handoff": "Out of Order Chapter 8 (There Goes the Neighborhood) gameplay integration (owner approval 2026-12-27, storyboard OWNER_APPROVAL_RECEIPT.json; game docs/117). The approved Chapter 8 artwork: the locked selection docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json (approval commit 58ccbbf1f432dfd67f1209bd837ec6f90f635d12), registered as 38 approved records by tools/sync/ch8-art-integration.mjs on storyboard integration/ch08-gameplay-20261227 (storyboard docs/159), read at storyboard 19aa3af918f32140cb9b6584225e7bb63ea7f458.",
+  "binding": "PENDING INTEGRATION (docs/104 section 3; game docs/117): every record stays approved with assetPath null on the storyboard; story/runtime-settings.json pendingArtBindings lists this file, and the importer binds each record to its own suggestedFilename only while the first SHA-256 its canonical notes name equals sha256. After merge, the reconciliation (sync.js publish, storyboard integration) sets the canonical paths and this file leaves pendingArtBindings.",
+  "sourceRepo": "InterstellarHarvest/CYOA-storyboard",
+  "copied": "byte-for-byte from the git blob of each registered selection (git show <revision>:<registered path>); no decode, re-encode, resize, sharpening or metadata change. Each equals the Chapter 8 installation manifest sha256 and git blob, and its approved review source.",
+  "images": [
+    {
+      "kind": "scene",
+      "key": "scenes:neighborhood/pavement_works",
+      "path": "art/scenes/neighborhood/pavement_works.png",
+      "sha256": "0deccde40b47d12113c3eaef41361f34505ccec711d29049d5e62119dcb61d67",
+      "gitBlob": "131f21252e5c265d2db05537ac56333047d4e503",
+      "bytes": 23077,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "8fbff33ccc175746bc60f0d5a5fee63a5efa3022",
+        "path": "docs/chapter-08/artwork/review/batch-a/A01_pavement_works_v01_314x206.png",
+        "gitBlob": "131f21252e5c265d2db05537ac56333047d4e503"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/scenes/neighborhood/pavement_works.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:neighborhood/pedestrian_crossing",
+      "path": "art/scenes/neighborhood/pedestrian_crossing.png",
+      "sha256": "f6c75dd2364e80dd0cc6df9e755b938204db1736a66fc7777d8d081008d8fe8c",
+      "gitBlob": "3b4196ccff61975097d8881822edc2981d0a1455",
+      "bytes": 24485,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "8fbff33ccc175746bc60f0d5a5fee63a5efa3022",
+        "path": "docs/chapter-08/artwork/review/batch-a/A02_pedestrian_crossing_v01_314x206.png",
+        "gitBlob": "3b4196ccff61975097d8881822edc2981d0a1455"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/scenes/neighborhood/pedestrian_crossing.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:neighborhood/neighbor_gate",
+      "path": "art/scenes/neighborhood/neighbor_gate.png",
+      "sha256": "06a602af533b690e5eded13299b84966ee28fbe1dbf64feb7c135fb26a25d35e",
+      "gitBlob": "e4e6690e0518ade0c4ee37847de5fc6ef846329b",
+      "bytes": 26269,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "8fbff33ccc175746bc60f0d5a5fee63a5efa3022",
+        "path": "docs/chapter-08/artwork/review/batch-a/A03_neighbor_gate_v01_314x206.png",
+        "gitBlob": "e4e6690e0518ade0c4ee37847de5fc6ef846329b"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/scenes/neighborhood/neighbor_gate.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:neighborhood/neighbor_garden",
+      "path": "art/scenes/neighborhood/neighbor_garden.png",
+      "sha256": "d8db8b3230d01965399b571190deb2fc4cad217c67a59707a604cfc962318fb1",
+      "gitBlob": "ba00381933ebeada2f42ef7155ec94536493dfd9",
+      "bytes": 27035,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "8fbff33ccc175746bc60f0d5a5fee63a5efa3022",
+        "path": "docs/chapter-08/artwork/review/batch-a/A04_neighbor_garden_v01_314x206.png",
+        "gitBlob": "ba00381933ebeada2f42ef7155ec94536493dfd9"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/scenes/neighborhood/neighbor_garden.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:neighborhood/local_shops",
+      "path": "art/scenes/neighborhood/local_shops.png",
+      "sha256": "5ce7a239d4338b196d7d1346af736d6396721582689fc7c1d3397db5a8ca1399",
+      "gitBlob": "e8f9da79572a77c589592ca607a0485e10c5bff5",
+      "bytes": 26877,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "73950348a5b83d00b34a3a7b27914889dc42b622",
+        "path": "docs/chapter-08/artwork/review/batch-b/B01_local_shops_v01_314x206.png",
+        "gitBlob": "e8f9da79572a77c589592ca607a0485e10c5bff5"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/scenes/neighborhood/local_shops.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:neighborhood/automatic_grocer",
+      "path": "art/scenes/neighborhood/automatic_grocer.png",
+      "sha256": "dac54d3f01d339faed1d81615995d82d6e4ce7d1dff9615d1c6133f5a2421baf",
+      "gitBlob": "6aa54945898aa88bf3d9b8de26ef7d7e450948bd",
+      "bytes": 17378,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "73950348a5b83d00b34a3a7b27914889dc42b622",
+        "path": "docs/chapter-08/artwork/review/batch-b/B02_automatic_grocer_v01_314x206.png",
+        "gitBlob": "6aa54945898aa88bf3d9b8de26ef7d7e450948bd"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/scenes/neighborhood/automatic_grocer.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:neighborhood/next_block",
+      "path": "art/scenes/neighborhood/next_block.png",
+      "sha256": "7da5ac2f51ea773626220fde4305e6649a5df096e9ca33fdc71c4df89fbe7567",
+      "gitBlob": "5708970485722e56e306c81719da890715a43ca5",
+      "bytes": 26157,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "73950348a5b83d00b34a3a7b27914889dc42b622",
+        "path": "docs/chapter-08/artwork/review/batch-b/B03_next_block_v01_314x206.png",
+        "gitBlob": "5708970485722e56e306c81719da890715a43ca5"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/scenes/neighborhood/next_block.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:neighborhood/utility_crossing",
+      "path": "art/scenes/neighborhood/utility_crossing.png",
+      "sha256": "0f1f9e00dd4ab9a572b779a9a2045f6c9d9c728490a5b26e0494b7324d469143",
+      "gitBlob": "8cf16db2c5d0f0ff8d755480aac3a07604669d7f",
+      "bytes": 24045,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "8104ede9daecefa5136d1a6d88d04fc250c4db93",
+        "path": "docs/chapter-08/artwork/review/batch-c/C01_utility_crossing_v01_314x206.png",
+        "gitBlob": "8cf16db2c5d0f0ff8d755480aac3a07604669d7f"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/scenes/neighborhood/utility_crossing.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:neighborhood/service_footway",
+      "path": "art/scenes/neighborhood/service_footway.png",
+      "sha256": "fad04a2b371257b895c336581da6ce27b7b86950c453bc2814540bc93bf85729",
+      "gitBlob": "11874d8df62b4527da78556127b6fcbee9f51759",
+      "bytes": 24915,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "9606ca54a2fb9a359836982fd49bcca0a211bb7d",
+        "path": "docs/chapter-08/artwork/review/batch-c/C02_service_footway_v02_314x206.png",
+        "gitBlob": "11874d8df62b4527da78556127b6fcbee9f51759"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/scenes/neighborhood/service_footway.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:neighborhood/residential_lane",
+      "path": "art/scenes/neighborhood/residential_lane.png",
+      "sha256": "6dc8ae290bb01cf6e020b93c618aba61cb9c89e6408c2c41a0c75a9deb7ded5a",
+      "gitBlob": "5f9719f664d3eeae4b6c3c01c6d686b6b03027d1",
+      "bytes": 25015,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "8104ede9daecefa5136d1a6d88d04fc250c4db93",
+        "path": "docs/chapter-08/artwork/review/batch-c/C03_residential_lane_v01_314x206.png",
+        "gitBlob": "5f9719f664d3eeae4b6c3c01c6d686b6b03027d1"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/scenes/neighborhood/residential_lane.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:neighborhood/arrival_terminal",
+      "path": "art/scenes/neighborhood/arrival_terminal.png",
+      "sha256": "4158003a1d495b5a29b510a65f3377270e1e1a373eb6e08f3f115f9fe512d180",
+      "gitBlob": "1a27289cb7d19fcd5852de17aa95b40f44881b74",
+      "bytes": 19145,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "8104ede9daecefa5136d1a6d88d04fc250c4db93",
+        "path": "docs/chapter-08/artwork/review/batch-c/C04_arrival_terminal_v01_314x206.png",
+        "gitBlob": "1a27289cb7d19fcd5852de17aa95b40f44881b74"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/scenes/neighborhood/arrival_terminal.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:neighborhood/newspaper_distributor",
+      "path": "art/scenes/neighborhood/newspaper_distributor.png",
+      "sha256": "d0343f66812f815e962922b5ea0ea62149bd2f479099f808ad9901313c34bbc5",
+      "gitBlob": "5376fb8f928fb9def83829fb1949f3463e0de262",
+      "bytes": 23919,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "06c14935ff95930cba72a22fc942fda9556393fe",
+        "path": "docs/chapter-08/artwork/review/batch-d/D01_newspaper_distributor_v01_314x206.png",
+        "gitBlob": "5376fb8f928fb9def83829fb1949f3463e0de262"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/scenes/neighborhood/newspaper_distributor.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:neighborhood/residential_houses",
+      "path": "art/scenes/neighborhood/residential_houses.png",
+      "sha256": "39a062c71ce254b2415b321612d7855fbad7c7b3be4d65656128309dc2638e7d",
+      "gitBlob": "00906dc1efdf8ab56e77dee6323cee6e7baeb978",
+      "bytes": 26245,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "06c14935ff95930cba72a22fc942fda9556393fe",
+        "path": "docs/chapter-08/artwork/review/batch-d/D02_residential_houses_v01_314x206.png",
+        "gitBlob": "00906dc1efdf8ab56e77dee6323cee6e7baeb978"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/scenes/neighborhood/residential_houses.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:neighborhood/household_service_truck",
+      "path": "art/scenes/neighborhood/household_service_truck.png",
+      "sha256": "3c101690f357dfe4437def466393ad02799764c17c6b5cf45fa80a491c5e1347",
+      "gitBlob": "cf3646eeefdfd4d2d694b6d9fb70b7c958b47616",
+      "bytes": 22074,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "06c14935ff95930cba72a22fc942fda9556393fe",
+        "path": "docs/chapter-08/artwork/review/batch-d/D03_household_service_truck_v01_314x206.png",
+        "gitBlob": "cf3646eeefdfd4d2d694b6d9fb70b7c958b47616"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/scenes/neighborhood/household_service_truck.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:neighborhood/last_houses",
+      "path": "art/scenes/neighborhood/last_houses.png",
+      "sha256": "ea96185e68ac8825019799299589bfd63a2d12ca79e80f9a528d2fed81f41fd2",
+      "gitBlob": "f946737a55d05b7673f3198847a23e5c12cd7c34",
+      "bytes": 24263,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "e628e49ca13e25243b89abb630cfd4e3b814c35b",
+        "path": "docs/chapter-08/artwork/review/batch-e/E01_last_houses_v01_314x206.png",
+        "gitBlob": "f946737a55d05b7673f3198847a23e5c12cd7c34"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/scenes/neighborhood/last_houses.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:neighborhood/street_lighting",
+      "path": "art/scenes/neighborhood/street_lighting.png",
+      "sha256": "0b22992c16344b684fd6eccae00636acb851714ed0d54695e5785084fb0edc45",
+      "gitBlob": "1cc10e212c3c3f9588907b7a9a317482b6c8ec01",
+      "bytes": 22268,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "e628e49ca13e25243b89abb630cfd4e3b814c35b",
+        "path": "docs/chapter-08/artwork/review/batch-e/E02_street_lighting_v01_314x206.png",
+        "gitBlob": "1cc10e212c3c3f9588907b7a9a317482b6c8ec01"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/scenes/neighborhood/street_lighting.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:neighborhood/own_front_door",
+      "path": "art/scenes/neighborhood/own_front_door.png",
+      "sha256": "f650100fd1b02258d15db04b40edcffb332422afadd386afdb195a387aff4b72",
+      "gitBlob": "76874b2a7212f5fd26ea1c63f9e6ab4018b7963a",
+      "bytes": 19034,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "e628e49ca13e25243b89abb630cfd4e3b814c35b",
+        "path": "docs/chapter-08/artwork/review/batch-e/E03_own_front_door_v01_314x206.png",
+        "gitBlob": "76874b2a7212f5fd26ea1c63f9e6ab4018b7963a"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/scenes/neighborhood/own_front_door.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:neighborhood/pavement_reconditioner",
+      "path": "art/focus/neighborhood/pavement_reconditioner.png",
+      "sha256": "bec3d2754f24185ef9b4bab25cfc44de36f2676e37fe4d2d2c8eae82f494b76d",
+      "gitBlob": "a0d7528e19beceb2bf1f9935cd2988f08187e968",
+      "bytes": 43501,
+      "width": 564,
+      "height": 278,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "8fbff33ccc175746bc60f0d5a5fee63a5efa3022",
+        "path": "docs/chapter-08/artwork/review/batch-a/A05_pavement_reconditioner_v01_564x278.png",
+        "gitBlob": "a0d7528e19beceb2bf1f9935cd2988f08187e968"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/focus/neighborhood/pavement_reconditioner.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:neighborhood/irrigation_detector",
+      "path": "art/focus/neighborhood/irrigation_detector.png",
+      "sha256": "1fd4a0727b43517361be850c24f96218e933ef53f887f7dab39658c61ab633ff",
+      "gitBlob": "4b6cb75d03f4781f9da781b7454e432d6f02bdcd",
+      "bytes": 53712,
+      "width": 564,
+      "height": 278,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "8fbff33ccc175746bc60f0d5a5fee63a5efa3022",
+        "path": "docs/chapter-08/artwork/review/batch-a/A06_irrigation_detector_v01_564x278.png",
+        "gitBlob": "4b6cb75d03f4781f9da781b7454e432d6f02bdcd"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/focus/neighborhood/irrigation_detector.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:neighborhood/bottle_return",
+      "path": "art/focus/neighborhood/bottle_return.png",
+      "sha256": "5d3a4a8fe61ec958552bc44dec708e178da00cecc801c52af591805d055c82e5",
+      "gitBlob": "795ce6f40abc58b5742673399d44419d461fdc25",
+      "bytes": 26961,
+      "width": 564,
+      "height": 278,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "73950348a5b83d00b34a3a7b27914889dc42b622",
+        "path": "docs/chapter-08/artwork/review/batch-b/B04_bottle_return_v01_564x278.png",
+        "gitBlob": "795ce6f40abc58b5742673399d44419d461fdc25"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/focus/neighborhood/bottle_return.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:neighborhood/post_box",
+      "path": "art/focus/neighborhood/post_box.png",
+      "sha256": "e9fb1a64441ac06543019409e34b80b47b7c3db8a6e9c35ee2e002bc9e2836fd",
+      "gitBlob": "4ff340088e8e18d8e71cf01906acf7c751de679e",
+      "bytes": 36729,
+      "width": 564,
+      "height": 278,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "73950348a5b83d00b34a3a7b27914889dc42b622",
+        "path": "docs/chapter-08/artwork/review/batch-b/B05_post_box_v01_564x278.png",
+        "gitBlob": "4ff340088e8e18d8e71cf01906acf7c751de679e"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/focus/neighborhood/post_box.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:neighborhood/bridge_control",
+      "path": "art/focus/neighborhood/bridge_control.png",
+      "sha256": "99a050d28e193df89949c6355912b63475d2c9b246dec7d40768c9f77e5de88a",
+      "gitBlob": "6f26dd07f10c9bb7d08522cfbdb8babbe090c283",
+      "bytes": 35656,
+      "width": 564,
+      "height": 278,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "8104ede9daecefa5136d1a6d88d04fc250c4db93",
+        "path": "docs/chapter-08/artwork/review/batch-c/C05_bridge_control_v01_564x278.png",
+        "gitBlob": "6f26dd07f10c9bb7d08522cfbdb8babbe090c283"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/focus/neighborhood/bridge_control.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:neighborhood/service_indicators",
+      "path": "art/focus/neighborhood/service_indicators.png",
+      "sha256": "e86c4ef0a5777c912a5ffd1c526c8a825685f1efbb708fd469bfacea2456d804",
+      "gitBlob": "f63e20f9f691d20fd2fa9719f574d7fc3a2caf90",
+      "bytes": 26030,
+      "width": 564,
+      "height": 278,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "8104ede9daecefa5136d1a6d88d04fc250c4db93",
+        "path": "docs/chapter-08/artwork/review/batch-c/C06_service_indicators_v01_564x278.png",
+        "gitBlob": "f63e20f9f691d20fd2fa9719f574d7fc3a2caf90"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/focus/neighborhood/service_indicators.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:neighborhood/news_headline",
+      "path": "art/focus/neighborhood/news_headline.png",
+      "sha256": "b532dd7647f0e04a3e8aabb522ab1e053cd1d378bb232b19fe9321cd1ef4fb55",
+      "gitBlob": "40cef92d4c64fecbfb9439de659732c32b2fdac2",
+      "bytes": 36095,
+      "width": 564,
+      "height": 278,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "06c14935ff95930cba72a22fc942fda9556393fe",
+        "path": "docs/chapter-08/artwork/review/batch-d/D04_news_headline_v01_564x278.png",
+        "gitBlob": "40cef92d4c64fecbfb9439de659732c32b2fdac2"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/focus/neighborhood/news_headline.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:neighborhood/news_sample",
+      "path": "art/focus/neighborhood/news_sample.png",
+      "sha256": "13756be12bcfaaa66ac34244d57ebeef3b7fd19a9b0a97cfcc1a89d8b9366b96",
+      "gitBlob": "a158d49b7ae598f0363457cb9d019a3a439f1d00",
+      "bytes": 49130,
+      "width": 564,
+      "height": 278,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "06c14935ff95930cba72a22fc942fda9556393fe",
+        "path": "docs/chapter-08/artwork/review/batch-d/D05_news_sample_v01_564x278.png",
+        "gitBlob": "a158d49b7ae598f0363457cb9d019a3a439f1d00"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/focus/neighborhood/news_sample.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:neighborhood/repair_exchange",
+      "path": "art/focus/neighborhood/repair_exchange.png",
+      "sha256": "cfa9cc3c91c546b9a1f3f4ea9f1366d162b58e9483d301d5a92b4f7acfe6b0a4",
+      "gitBlob": "7aded3fb1368e49fa5023ed1eadb89ee22c5b5d0",
+      "bytes": 46616,
+      "width": 564,
+      "height": 278,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "06c14935ff95930cba72a22fc942fda9556393fe",
+        "path": "docs/chapter-08/artwork/review/batch-d/D06_repair_exchange_v01_564x278.png",
+        "gitBlob": "7aded3fb1368e49fa5023ed1eadb89ee22c5b5d0"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/focus/neighborhood/repair_exchange.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:neighborhood/refuse_label",
+      "path": "art/focus/neighborhood/refuse_label.png",
+      "sha256": "fe3a3a3475caeb2415d6befdd88a98c0541952473d11c73ff72a2352f0382bf1",
+      "gitBlob": "2fb47fbf4a3e483ae92a0d32980f6660467ae693",
+      "bytes": 47942,
+      "width": 564,
+      "height": 278,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "06c14935ff95930cba72a22fc942fda9556393fe",
+        "path": "docs/chapter-08/artwork/review/batch-d/D07_refuse_label_v01_564x278.png",
+        "gitBlob": "2fb47fbf4a3e483ae92a0d32980f6660467ae693"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/focus/neighborhood/refuse_label.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:neighborhood/lighting_control",
+      "path": "art/focus/neighborhood/lighting_control.png",
+      "sha256": "582d0e550aa70e8a1496ab78001e547475b482d805832081a888b5fa48ed5295",
+      "gitBlob": "a26797dfb984cf856de6a0f9d33aa699f769cc7c",
+      "bytes": 25168,
+      "width": 564,
+      "height": 278,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "e628e49ca13e25243b89abb630cfd4e3b814c35b",
+        "path": "docs/chapter-08/artwork/review/batch-e/E04_lighting_control_v01_564x278.png",
+        "gitBlob": "a26797dfb984cf856de6a0f9d33aa699f769cc7c"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/focus/neighborhood/lighting_control.png"
+      }
+    },
+    {
+      "kind": "item-slot",
+      "key": "items:ch8_local_service_token#slot",
+      "path": "art/items/neighborhood/ch8_local_service_token_slot.png",
+      "sha256": "0a312c82a9d7049a5703025af613df1891d5a0721409997e1c205a3902641151",
+      "gitBlob": "37ae1857f9f089c26440f2e39c59deaa3a080d68",
+      "bytes": 1981,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "73950348a5b83d00b34a3a7b27914889dc42b622",
+        "path": "docs/chapter-08/artwork/review/batch-b/B06_ch8_local_service_token_slot_v01_96x96.png",
+        "gitBlob": "37ae1857f9f089c26440f2e39c59deaa3a080d68"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/items/ch8_local_service_token/slot.png"
+      }
+    },
+    {
+      "kind": "item-inspect",
+      "key": "items:ch8_local_service_token#inspect",
+      "path": "art/items/neighborhood/ch8_local_service_token_inspect.png",
+      "sha256": "692c35387934e55a37d476f8dee9dd45293a41d51b16b71ed735bd0ca1f5bb56",
+      "gitBlob": "6d1632aff3d957f585ec4c6edc5e415d73a97747",
+      "bytes": 30755,
+      "width": 565,
+      "height": 451,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "73950348a5b83d00b34a3a7b27914889dc42b622",
+        "path": "docs/chapter-08/artwork/review/batch-b/B07_ch8_local_service_token_inspect_v01_565x451.png",
+        "gitBlob": "6d1632aff3d957f585ec4c6edc5e415d73a97747"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/items/ch8_local_service_token/inspect.png"
+      }
+    },
+    {
+      "kind": "item-slot",
+      "key": "items:ch8_evening_bulletin#slot",
+      "path": "art/items/neighborhood/ch8_evening_bulletin_slot.png",
+      "sha256": "e62b6b62c9b11a9d64aa4a79ffe5acb89fac4129693b1ebcb301fafd0c2ef384",
+      "gitBlob": "8f2b027f6c4f8ebb425b8be8cf6ad342e8c135f0",
+      "bytes": 655,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "06c14935ff95930cba72a22fc942fda9556393fe",
+        "path": "docs/chapter-08/artwork/review/batch-d/D08_evening_bulletin_slot_v01_96x96.png",
+        "gitBlob": "8f2b027f6c4f8ebb425b8be8cf6ad342e8c135f0"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/items/ch8_evening_bulletin/slot.png"
+      }
+    },
+    {
+      "kind": "item-inspect",
+      "key": "items:ch8_evening_bulletin#inspect",
+      "path": "art/items/neighborhood/ch8_evening_bulletin_inspect.png",
+      "sha256": "7d19c34b6c78a86be8a26aace32e8b33494ebf0e940b45636c7b9dd5a3af64e7",
+      "gitBlob": "dece3118b660fc88a0f5648c57825901fe1e6642",
+      "bytes": 53231,
+      "width": 565,
+      "height": 451,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "06c14935ff95930cba72a22fc942fda9556393fe",
+        "path": "docs/chapter-08/artwork/review/batch-d/D09_evening_bulletin_inspect_v01_565x451.png",
+        "gitBlob": "dece3118b660fc88a0f5648c57825901fe1e6642"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/items/ch8_evening_bulletin/inspect.png"
+      }
+    },
+    {
+      "kind": "item-slot",
+      "key": "items:ch8_household_washer#slot",
+      "path": "art/items/neighborhood/ch8_household_washer_slot.png",
+      "sha256": "b2691ee17762f05d85c7512b6ae946e6f2738e0db19a41e14d440eb4cba750e5",
+      "gitBlob": "dfbd397a9a5b61edda309c296a09b260395613b3",
+      "bytes": 1222,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "06c14935ff95930cba72a22fc942fda9556393fe",
+        "path": "docs/chapter-08/artwork/review/batch-d/D10_household_washer_slot_v01_96x96.png",
+        "gitBlob": "dfbd397a9a5b61edda309c296a09b260395613b3"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/items/ch8_household_washer/slot.png"
+      }
+    },
+    {
+      "kind": "item-inspect",
+      "key": "items:ch8_household_washer#inspect",
+      "path": "art/items/neighborhood/ch8_household_washer_inspect.png",
+      "sha256": "a96c29d10dbb4ed84dd8f3aa2cb60235a079b52834c247bb487f2f85416d9fad",
+      "gitBlob": "e9d87c63a321088addd2d563d0e376b86f623b16",
+      "bytes": 56771,
+      "width": 565,
+      "height": 451,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "06c14935ff95930cba72a22fc942fda9556393fe",
+        "path": "docs/chapter-08/artwork/review/batch-d/D11_household_washer_inspect_v01_565x451.png",
+        "gitBlob": "e9d87c63a321088addd2d563d0e376b86f623b16"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/items/ch8_household_washer/inspect.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:neighborhood/ch8_surface_restored",
+      "path": "art/deaths/ch8_surface_restored.png",
+      "sha256": "758725c5bc7219e5266137b2b24c6c8bd3f34da2bf117e360456ee39f6b16e02",
+      "gitBlob": "34f05dfec9b57279507c808c3fe055202940a19d",
+      "bytes": 22045,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "e71b487b9ad9ac9dc3f552735cd5cbc0f1d5c0d0",
+        "path": "docs/chapter-08/artwork/review/batch-f/F01_ch8_surface_restored_v01_314x206.png",
+        "gitBlob": "34f05dfec9b57279507c808c3fe055202940a19d"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/deathScreens/neighborhood/ch8_surface_restored.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:neighborhood/ch8_deposit_received",
+      "path": "art/deaths/ch8_deposit_received.png",
+      "sha256": "7d49b124e8449a874f08397242c319158b6803ea83fc64c99461904bb63da252",
+      "gitBlob": "0ce1c935dd3988ac9974ddc35fcf9f88036eb4c8",
+      "bytes": 12531,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "e71b487b9ad9ac9dc3f552735cd5cbc0f1d5c0d0",
+        "path": "docs/chapter-08/artwork/review/batch-f/F02_ch8_deposit_received_v01_314x206.png",
+        "gitBlob": "0ce1c935dd3988ac9974ddc35fcf9f88036eb4c8"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/deathScreens/neighborhood/ch8_deposit_received.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:neighborhood/ch8_no_interruption",
+      "path": "art/deaths/ch8_no_interruption.png",
+      "sha256": "9124063f49d2b9d3d8cf8a0081d4c3b9249000cb54802e82f5ec77037ba63bc4",
+      "gitBlob": "9b80c449b3b44d6523742567960b9df94483ff29",
+      "bytes": 19433,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "e71b487b9ad9ac9dc3f552735cd5cbc0f1d5c0d0",
+        "path": "docs/chapter-08/artwork/review/batch-f/F03_ch8_no_interruption_v01_314x206.png",
+        "gitBlob": "9b80c449b3b44d6523742567960b9df94483ff29"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/deathScreens/neighborhood/ch8_no_interruption.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:neighborhood/ch8_breaking_news",
+      "path": "art/deaths/ch8_breaking_news.png",
+      "sha256": "03dafe868e18e8969953ab034388b2fc1bd93d9277ff6d79d2d47c2d6e87034f",
+      "gitBlob": "66d733b791ff54981eca4a0d11b4f746353e4c0a",
+      "bytes": 23539,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch08-neighborhood-review-20261225",
+        "commit": "e71b487b9ad9ac9dc3f552735cd5cbc0f1d5c0d0",
+        "path": "docs/chapter-08/artwork/review/batch-f/F04_ch8_breaking_news_v01_314x206.png",
+        "gitBlob": "66d733b791ff54981eca4a0d11b4f746353e4c0a"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "19aa3af918f32140cb9b6584225e7bb63ea7f458",
+        "path": "assets/selected/pending-integration/deathScreens/neighborhood/ch8_breaking_news.png"
+      }
+    }
+  ]
+}

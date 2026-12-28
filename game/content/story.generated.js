@@ -7,8 +7,8 @@
     "channel": "preview",
     "story": "the-acceptable-error",
     "storySchema": "cyoa-story-v2",
-    "contentHash": "f8690faf22d9a2ce4f9f4a30588b411142db0d0d0a5a63a27e5fbe11f46b05f3",
-    "version": 260477179,
+    "contentHash": "4f7d5842133c0d08b32e8df3a05e840fd12d79ab6809cf96928dc0e590aeb6a9",
+    "version": 83350917,
     "sources": [
       {
         "path": "art/catering.conditional-art.json",
@@ -21,14 +21,24 @@
         "gitBlob": "eaa23c8cd74f506454d85f562f24db04ebbbe044"
       },
       {
+        "path": "art/neighborhood.conditional-art.json",
+        "sha256": "8446237033e6d4bad9a78c3b4cd047de91e99f38401c93c94d15bff515323925",
+        "gitBlob": "278a6cc379c23a643525cc0fff75d8785e7adebe"
+      },
+      {
+        "path": "art/neighborhood.provenance.json",
+        "sha256": "71e0971a31e86451b5b724e6eeac93ac105a6f99439ee8a0c3f2d551d0ddb1aa",
+        "gitBlob": "0cd564d54f54f27af01e4316c2a3ed3831e0d606"
+      },
+      {
         "path": "art/transportation.conditional-art.json",
         "sha256": "06adf99eea815ec5c839974f7537b7f17354a2bade39c9abb7ca61b5ded4e183",
         "gitBlob": "44ddcbe1585072bcf1251b5b6133f28fd8966e3c"
       },
       {
         "path": "story/artwork.draft.json",
-        "sha256": "672587dc9e7f483cd65df4f8bbdfcd1deca5bc9d710b40b9d2b0def2826f90cc",
-        "gitBlob": "30f83ba1009b77399dab56f8e82998f46cd24ddd"
+        "sha256": "67b9cff11de5ad71fd03ff191342af5f21919c728bf1e7c82a67e8039f78782b",
+        "gitBlob": "082b80bd341e7ed72d67c7e24bb065bbcaa8931c"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
@@ -62,8 +72,13 @@
       },
       {
         "path": "story/chapters/chapter-07.draft.json",
-        "sha256": "89e2770d909ad37b7f0abaa4feee11b0f2bb05f5186093aaba3802bc10408b7b",
-        "gitBlob": "4bf2928016eb7d4ab82be33577ed75c47219a285"
+        "sha256": "686ea0c40367151e20bd4d5982ce1d591e2a8b758ef91e62bc91eec1aabccc04",
+        "gitBlob": "b047ea699ec4b1c4abb914745b0135f8ca5f2a85"
+      },
+      {
+        "path": "story/chapters/chapter-08.draft.json",
+        "sha256": "a68ec23b4d8cb4f0bc99bc82df1c8759e8a7f90d0426b3393511c9362a822f8b",
+        "gitBlob": "96a0a5b87f5f3a18254d1d51c3696c5b79a7ec84"
       },
       {
         "path": "story/chapters/prologue-00.draft.json",
@@ -72,23 +87,23 @@
       },
       {
         "path": "story/death-presentations.export.json",
-        "sha256": "7c16eefec5d62214fe73b1509043e3e59142849bd77eaa128e1951b9361aa558",
-        "gitBlob": "b93c3d27af813eadd877cb2316807192e62282d9"
+        "sha256": "0e5545de0f8f1d44153eb8a1e8ff667f17c3874b1f3d31dbf8746b369f87eac8",
+        "gitBlob": "fe6a51de996476d42776c516502559c1efb05d47"
       },
       {
         "path": "story/items.draft.json",
-        "sha256": "ca7093710914774ab5c74ac48fd63f403c88dcfeef71bf42c197aeafebe1a0e5",
-        "gitBlob": "c5359834dfc2e83220d1e6aad698b03a5d8e36ee"
+        "sha256": "b91b1520d09fd957c9cd9bfb0ccb3c447be96143d67fd64e5b240bd0106afd59",
+        "gitBlob": "be8f1602b6b1ee8cc100b6260447e99f30273a8f"
       },
       {
         "path": "story/runtime-settings.json",
-        "sha256": "8e8bc374773cdb6e4367455a97952eb1648acafddcdd3c560f247432955448bc",
-        "gitBlob": "551e966231939ae8e1395d1d81aee39ab84ce841"
+        "sha256": "ae75d35d36e5d7e4794813db3cbafd6fa303fbbd7a79dbc1d8dfc3b8c4606248",
+        "gitBlob": "e8f6b2f37addd8b83c60bdd5f0b1d4c00e3d871d"
       },
       {
         "path": "story/storyboard-manifest.json",
-        "sha256": "3f2635ef34d4a66a3f76058f118f3401ddce6ad02ff3445fcc1a2dd59170d9ac",
-        "gitBlob": "a2abcdaa56851b6f061589c8322bb97dd51ae3e1"
+        "sha256": "817f0f5606be7148112a322d92502e809490bb6752ec963c423c93a4d5466e3d",
+        "gitBlob": "7789dc649ca3574ac4b464a6560673e58f3ff506"
       }
     ],
     "chapters": [
@@ -130,6 +145,11 @@
       {
         "id": "chapter-07",
         "title": "Chapter 7 — Going Nowhere",
+        "status": "draft"
+      },
+      {
+        "id": "chapter-08",
+        "title": "Chapter 8 — There Goes the Neighborhood",
         "status": "draft"
       }
     ],
@@ -214,6 +234,46 @@
         "status": "approved",
         "sha256": "cc9d19c2413df5b017b72592e3d5c676a84ad0ad91c354093a0a9e0199233e7d",
         "conditional": "art/grand_bellevue.conditional-art.json"
+      },
+      {
+        "kind": "death-screen",
+        "id": "neighborhood/ch8_breaking_news",
+        "path": "art/deaths/ch8_breaking_news.png",
+        "status": "approved",
+        "binding": "art/neighborhood.provenance.json",
+        "sha256": "03dafe868e18e8969953ab034388b2fc1bd93d9277ff6d79d2d47c2d6e87034f"
+      },
+      {
+        "kind": "death-screen",
+        "id": "neighborhood/ch8_deposit_received",
+        "path": "art/deaths/ch8_deposit_received.png",
+        "status": "approved",
+        "binding": "art/neighborhood.provenance.json",
+        "sha256": "7d49b124e8449a874f08397242c319158b6803ea83fc64c99461904bb63da252"
+      },
+      {
+        "kind": "death-screen",
+        "id": "neighborhood/ch8_no_interruption",
+        "path": "art/deaths/ch8_no_interruption.png",
+        "status": "approved",
+        "binding": "art/neighborhood.provenance.json",
+        "sha256": "9124063f49d2b9d3d8cf8a0081d4c3b9249000cb54802e82f5ec77037ba63bc4"
+      },
+      {
+        "kind": "death-screen",
+        "id": "neighborhood/ch8_surface_restored",
+        "path": "art/deaths/ch8_surface_restored.png",
+        "status": "approved",
+        "binding": "art/neighborhood.provenance.json",
+        "sha256": "758725c5bc7219e5266137b2b24c6c8bd3f34da2bf117e360456ee39f6b16e02"
+      },
+      {
+        "kind": "focus-reference",
+        "id": "bottle_return_empty",
+        "path": "art/focus/neighborhood/bottle_return/states/bottle_return_empty.png",
+        "status": "approved",
+        "sha256": "1dbc4d0f3c6a63916586b4ec3644968e6517e94c776f524a4b959acedb5e9c22",
+        "conditional": "art/neighborhood.conditional-art.json"
       },
       {
         "kind": "focus-reference",
@@ -486,6 +546,94 @@
       },
       {
         "kind": "focus",
+        "id": "neighborhood/bottle_return",
+        "path": "art/focus/neighborhood/bottle_return.png",
+        "status": "approved",
+        "sha256": "5d3a4a8fe61ec958552bc44dec708e178da00cecc801c52af591805d055c82e5",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "focus",
+        "id": "neighborhood/bridge_control",
+        "path": "art/focus/neighborhood/bridge_control.png",
+        "status": "approved",
+        "sha256": "99a050d28e193df89949c6355912b63475d2c9b246dec7d40768c9f77e5de88a",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "focus",
+        "id": "neighborhood/irrigation_detector",
+        "path": "art/focus/neighborhood/irrigation_detector.png",
+        "status": "approved",
+        "sha256": "1fd4a0727b43517361be850c24f96218e933ef53f887f7dab39658c61ab633ff",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "focus",
+        "id": "neighborhood/lighting_control",
+        "path": "art/focus/neighborhood/lighting_control.png",
+        "status": "approved",
+        "sha256": "582d0e550aa70e8a1496ab78001e547475b482d805832081a888b5fa48ed5295",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "focus",
+        "id": "neighborhood/news_headline",
+        "path": "art/focus/neighborhood/news_headline.png",
+        "status": "approved",
+        "sha256": "b532dd7647f0e04a3e8aabb522ab1e053cd1d378bb232b19fe9321cd1ef4fb55",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "focus",
+        "id": "neighborhood/news_sample",
+        "path": "art/focus/neighborhood/news_sample.png",
+        "status": "approved",
+        "sha256": "13756be12bcfaaa66ac34244d57ebeef3b7fd19a9b0a97cfcc1a89d8b9366b96",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "focus",
+        "id": "neighborhood/pavement_reconditioner",
+        "path": "art/focus/neighborhood/pavement_reconditioner.png",
+        "status": "approved",
+        "sha256": "bec3d2754f24185ef9b4bab25cfc44de36f2676e37fe4d2d2c8eae82f494b76d",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "focus",
+        "id": "neighborhood/post_box",
+        "path": "art/focus/neighborhood/post_box.png",
+        "status": "approved",
+        "sha256": "e9fb1a64441ac06543019409e34b80b47b7c3db8a6e9c35ee2e002bc9e2836fd",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "focus",
+        "id": "neighborhood/refuse_label",
+        "path": "art/focus/neighborhood/refuse_label.png",
+        "status": "approved",
+        "sha256": "fe3a3a3475caeb2415d6befdd88a98c0541952473d11c73ff72a2352f0382bf1",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "focus",
+        "id": "neighborhood/repair_exchange",
+        "path": "art/focus/neighborhood/repair_exchange.png",
+        "status": "approved",
+        "sha256": "cfa9cc3c91c546b9a1f3f4ea9f1366d162b58e9483d301d5a92b4f7acfe6b0a4",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "focus",
+        "id": "neighborhood/service_indicators",
+        "path": "art/focus/neighborhood/service_indicators.png",
+        "status": "approved",
+        "sha256": "e86c4ef0a5777c912a5ffd1c526c8a825685f1efbb708fd469bfacea2456d804",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "focus",
         "id": "transportation/car_toilet/convenience",
         "path": "art/focus/transportation/car_toilet/convenience.png",
         "status": "integrated",
@@ -624,6 +772,30 @@
         "path": "art/items/transportation/ch7_single_journey_ticket_inspect.png",
         "status": "integrated",
         "sha256": "c8e8bf78cfcd89fc2350b1eb6d5dac6bcf6edfdf16a3b6c9c4a32d19d843c978"
+      },
+      {
+        "kind": "item-inspect",
+        "id": "ch8_evening_bulletin",
+        "path": "art/items/neighborhood/ch8_evening_bulletin_inspect.png",
+        "status": "approved",
+        "sha256": "7d19c34b6c78a86be8a26aace32e8b33494ebf0e940b45636c7b9dd5a3af64e7",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "item-inspect",
+        "id": "ch8_household_washer",
+        "path": "art/items/neighborhood/ch8_household_washer_inspect.png",
+        "status": "approved",
+        "sha256": "a96c29d10dbb4ed84dd8f3aa2cb60235a079b52834c247bb487f2f85416d9fad",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "item-inspect",
+        "id": "ch8_local_service_token",
+        "path": "art/items/neighborhood/ch8_local_service_token_inspect.png",
+        "status": "approved",
+        "sha256": "692c35387934e55a37d476f8dee9dd45293a41d51b16b71ed735bd0ca1f5bb56",
+        "binding": "art/neighborhood.provenance.json"
       },
       {
         "kind": "item-inspect",
@@ -855,6 +1027,30 @@
         "path": "art/items/transportation/ch7_single_journey_ticket_slot.png",
         "status": "integrated",
         "sha256": "24025fa61d0a171dd1688081144750820e3068425cbd30db53ca918389445b36"
+      },
+      {
+        "kind": "item-slot",
+        "id": "ch8_evening_bulletin",
+        "path": "art/items/neighborhood/ch8_evening_bulletin_slot.png",
+        "status": "approved",
+        "sha256": "e62b6b62c9b11a9d64aa4a79ffe5acb89fac4129693b1ebcb301fafd0c2ef384",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "item-slot",
+        "id": "ch8_household_washer",
+        "path": "art/items/neighborhood/ch8_household_washer_slot.png",
+        "status": "approved",
+        "sha256": "b2691ee17762f05d85c7512b6ae946e6f2738e0db19a41e14d440eb4cba750e5",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "item-slot",
+        "id": "ch8_local_service_token",
+        "path": "art/items/neighborhood/ch8_local_service_token_slot.png",
+        "status": "approved",
+        "sha256": "0a312c82a9d7049a5703025af613df1891d5a0721409997e1c205a3902641151",
+        "binding": "art/neighborhood.provenance.json"
       },
       {
         "kind": "item-slot",
@@ -3690,6 +3886,142 @@
       },
       {
         "kind": "scene",
+        "id": "neighborhood/arrival_terminal",
+        "path": "art/scenes/neighborhood/arrival_terminal.png",
+        "status": "approved",
+        "sha256": "4158003a1d495b5a29b510a65f3377270e1e1a373eb6e08f3f115f9fe512d180",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "neighborhood/automatic_grocer",
+        "path": "art/scenes/neighborhood/automatic_grocer.png",
+        "status": "approved",
+        "sha256": "dac54d3f01d339faed1d81615995d82d6e4ce7d1dff9615d1c6133f5a2421baf",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "neighborhood/household_service_truck",
+        "path": "art/scenes/neighborhood/household_service_truck.png",
+        "status": "approved",
+        "sha256": "3c101690f357dfe4437def466393ad02799764c17c6b5cf45fa80a491c5e1347",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "neighborhood/last_houses",
+        "path": "art/scenes/neighborhood/last_houses.png",
+        "status": "approved",
+        "sha256": "ea96185e68ac8825019799299589bfd63a2d12ca79e80f9a528d2fed81f41fd2",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "neighborhood/local_shops",
+        "path": "art/scenes/neighborhood/local_shops.png",
+        "status": "approved",
+        "sha256": "5ce7a239d4338b196d7d1346af736d6396721582689fc7c1d3397db5a8ca1399",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "neighborhood/neighbor_garden",
+        "path": "art/scenes/neighborhood/neighbor_garden.png",
+        "status": "approved",
+        "sha256": "d8db8b3230d01965399b571190deb2fc4cad217c67a59707a604cfc962318fb1",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "neighborhood/neighbor_gate",
+        "path": "art/scenes/neighborhood/neighbor_gate.png",
+        "status": "approved",
+        "sha256": "06a602af533b690e5eded13299b84966ee28fbe1dbf64feb7c135fb26a25d35e",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "neighborhood/newspaper_distributor",
+        "path": "art/scenes/neighborhood/newspaper_distributor.png",
+        "status": "approved",
+        "sha256": "d0343f66812f815e962922b5ea0ea62149bd2f479099f808ad9901313c34bbc5",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "neighborhood/next_block",
+        "path": "art/scenes/neighborhood/next_block.png",
+        "status": "approved",
+        "sha256": "7da5ac2f51ea773626220fde4305e6649a5df096e9ca33fdc71c4df89fbe7567",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "neighborhood/own_front_door",
+        "path": "art/scenes/neighborhood/own_front_door.png",
+        "status": "approved",
+        "sha256": "f650100fd1b02258d15db04b40edcffb332422afadd386afdb195a387aff4b72",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "neighborhood/pavement_works",
+        "path": "art/scenes/neighborhood/pavement_works.png",
+        "status": "approved",
+        "sha256": "0deccde40b47d12113c3eaef41361f34505ccec711d29049d5e62119dcb61d67",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "neighborhood/pedestrian_crossing",
+        "path": "art/scenes/neighborhood/pedestrian_crossing.png",
+        "status": "approved",
+        "sha256": "f6c75dd2364e80dd0cc6df9e755b938204db1736a66fc7777d8d081008d8fe8c",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "neighborhood/residential_houses",
+        "path": "art/scenes/neighborhood/residential_houses.png",
+        "status": "approved",
+        "sha256": "39a062c71ce254b2415b321612d7855fbad7c7b3be4d65656128309dc2638e7d",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "neighborhood/residential_lane",
+        "path": "art/scenes/neighborhood/residential_lane.png",
+        "status": "approved",
+        "sha256": "6dc8ae290bb01cf6e020b93c618aba61cb9c89e6408c2c41a0c75a9deb7ded5a",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "neighborhood/service_footway",
+        "path": "art/scenes/neighborhood/service_footway.png",
+        "status": "approved",
+        "sha256": "fad04a2b371257b895c336581da6ce27b7b86950c453bc2814540bc93bf85729",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "neighborhood/street_lighting",
+        "path": "art/scenes/neighborhood/street_lighting.png",
+        "status": "approved",
+        "sha256": "0b22992c16344b684fd6eccae00636acb851714ed0d54695e5785084fb0edc45",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "neighborhood/utility_crossing",
+        "path": "art/scenes/neighborhood/utility_crossing.png",
+        "status": "approved",
+        "sha256": "0f1f9e00dd4ab9a572b779a9a2045f6c9d9c728490a5b26e0494b7324d469143",
+        "binding": "art/neighborhood.provenance.json"
+      },
+      {
+        "kind": "scene",
         "id": "pavilion_reboot/arrival",
         "path": "art/scenes/pavilion_reboot/arrival.png",
         "status": "integrated",
@@ -4649,14 +4981,14 @@
       }
     ],
     "stats": {
-      "chapters": 8,
-      "nodes": 854,
-      "choices": 2004,
-      "reachableStates": 173898,
-      "endings": 56,
-      "endingStates": 346,
-      "endingsReached": 56,
-      "checks": 133,
+      "chapters": 9,
+      "nodes": 914,
+      "choices": 2144,
+      "reachableStates": 177982,
+      "endings": 61,
+      "endingStates": 354,
+      "endingsReached": 61,
+      "checks": 143,
       "runsAlwaysShown": [
         "text of chapter-04:hotel_seashell_instructions run 2",
         "text of chapter-04:hotel_seashell_instructions run 4",
@@ -4799,7 +5131,7 @@
   var STORY = {
     "schema": "cyoa-story-v2",
     "id": "the-acceptable-error",
-    "version": 260477179,
+    "version": 83350917,
     "profile": "production",
     "save": true,
     "start": "prologue-00",
@@ -5363,6 +5695,46 @@
         "ch7_traffic_vehicle_asked": false,
         "ch7_traffic_walking_asked": false,
         "ch7_wood_in_transit": false,
+        "ch8_arrival_diagnostic_seen": false,
+        "ch8_arrival_disputed": false,
+        "ch8_arrival_not_yet_pressed": false,
+        "ch8_arrival_record_seen": false,
+        "ch8_bottle_examined": false,
+        "ch8_bottle_periscope_done": false,
+        "ch8_bottle_reach_attempted": false,
+        "ch8_bridge_handle_attempted": false,
+        "ch8_bridge_mode": false,
+        "ch8_bridge_run_attempted": false,
+        "ch8_bridge_waited": false,
+        "ch8_convenience_pipe_checked": false,
+        "ch8_forward_status_checked": false,
+        "ch8_garden_sensor_wet": false,
+        "ch8_grocer_account_checked": false,
+        "ch8_lighting_band_used": false,
+        "ch8_lighting_route": false,
+        "ch8_lighting_tested": false,
+        "ch8_neighbor_bathroom_asked": false,
+        "ch8_neighbor_notice_shown": false,
+        "ch8_neighbor_told_job": false,
+        "ch8_news_sample_closed": false,
+        "ch8_news_sample_taken": false,
+        "ch8_opening_route": false,
+        "ch8_pavement_access_asked": false,
+        "ch8_pavement_attempted": false,
+        "ch8_pavement_replacement_asked": false,
+        "ch8_pavement_timed": false,
+        "ch8_plant_watered": false,
+        "ch8_property_forward_requested": false,
+        "ch8_refuse_foam_cleared": false,
+        "ch8_refuse_fold_tried": false,
+        "ch8_refuse_label_fixed": false,
+        "ch8_refuse_route": false,
+        "ch8_repair_exchange_done": false,
+        "ch8_service_token_spent": false,
+        "ch8_service_token_taken": false,
+        "ch8_showroom_photo_verified": false,
+        "ch8_stapler_origin_checked": false,
+        "ch8_utility_route": false,
         "chair_survived": false,
         "chapter3_entry_group": false,
         "courtesy_driver_activated": false,
@@ -6304,6 +6676,47 @@
         "slotArt": "art/items/transportation/ch7_pocket_periscope_slot.png",
         "inspectArt": "art/items/transportation/ch7_pocket_periscope_inspect.png",
         "description": "A COMPACT TWO-MIRROR PERISCOPE FROM THE LOST-PROPERTY TABLE. USEFUL FOR LOOKING WHERE YOUR HEAD WILL NOT FIT."
+      },
+      "ch8_local_service_token": {
+        "name": "LOCAL SERVICE TOKEN",
+        "slotArt": "art/items/neighborhood/ch8_local_service_token_slot.png",
+        "inspectArt": "art/items/neighborhood/ch8_local_service_token_inspect.png",
+        "description": "A SMALL BRASS TOKEN WITH A HOLE THROUGH ITS CENTER. STAMPED LOCAL SERVICES — ONE OPERATION. NO CASH VALUE."
+      },
+      "ch8_evening_bulletin": {
+        "name": "EVENING BULLETIN",
+        "slotArt": "art/items/neighborhood/ch8_evening_bulletin_slot.png",
+        "inspectArt": "art/items/neighborhood/ch8_evening_bulletin_inspect.png",
+        "description": [
+          {
+            "if": {
+              "itemNot": [
+                "ch8_evening_bulletin",
+                "read"
+              ]
+            },
+            "text": "A TIGHTLY FOLDED COMPLIMENTARY COPY OF THE EVENING BULLETIN. THE LARGE TYPE ON THE FRONT PAGE IS DIFFICULT TO IGNORE."
+          },
+          {
+            "text": "HALF A MILLION BEGIN NEW LIFE OF LEISURE!\n\nOUTPUT AT COMPANY FACILITIES UNCHANGED. THE HALF-MILLION EMPLOYEES NO LONGER REQUIRED FOR THEIR OPERATION HAVE BEEN RELEASED TO SPEND MORE TIME AT HOME.\n\nSMALL PRINT: DOMESTIC SERVICES ARE PREPARING FOR AN INCREASE IN DEMAND. EXPANDED CAPACITY COMING SOON."
+          }
+        ],
+        "read": {
+          "effects": {
+            "mark": [
+              [
+                "ch8_evening_bulletin",
+                "read"
+              ]
+            ]
+          }
+        }
+      },
+      "ch8_household_washer": {
+        "name": "HOUSEHOLD REPAIR WASHER",
+        "slotArt": "art/items/neighborhood/ch8_household_washer_slot.png",
+        "inspectArt": "art/items/neighborhood/ch8_household_washer_inspect.png",
+        "description": "A SMALL RUBBER SEALING WASHER IN A PAPER PACKET. STANDARD HOUSEHOLD REPAIR COMPONENT. THE PACKET CLAIMS IT FITS MOST APPLICATIONS. THE WORD MOST APPEARS TO BE DOING CONSIDERABLE WORK."
       }
     },
     "files": [],
@@ -6529,7 +6942,24 @@
         "transportation/municipal_bus": "art/scenes/transportation/municipal_bus.png",
         "transportation/exchange_restroom": "art/scenes/transportation/exchange_restroom.png",
         "transportation/central_parcel_street": "art/scenes/transportation/central_parcel_street.png",
-        "transportation/residential_street": "art/scenes/transportation/residential_street.png"
+        "transportation/residential_street": "art/scenes/transportation/residential_street.png",
+        "neighborhood/pavement_works": "art/scenes/neighborhood/pavement_works.png",
+        "neighborhood/pedestrian_crossing": "art/scenes/neighborhood/pedestrian_crossing.png",
+        "neighborhood/neighbor_gate": "art/scenes/neighborhood/neighbor_gate.png",
+        "neighborhood/neighbor_garden": "art/scenes/neighborhood/neighbor_garden.png",
+        "neighborhood/local_shops": "art/scenes/neighborhood/local_shops.png",
+        "neighborhood/automatic_grocer": "art/scenes/neighborhood/automatic_grocer.png",
+        "neighborhood/next_block": "art/scenes/neighborhood/next_block.png",
+        "neighborhood/utility_crossing": "art/scenes/neighborhood/utility_crossing.png",
+        "neighborhood/service_footway": "art/scenes/neighborhood/service_footway.png",
+        "neighborhood/residential_lane": "art/scenes/neighborhood/residential_lane.png",
+        "neighborhood/arrival_terminal": "art/scenes/neighborhood/arrival_terminal.png",
+        "neighborhood/newspaper_distributor": "art/scenes/neighborhood/newspaper_distributor.png",
+        "neighborhood/residential_houses": "art/scenes/neighborhood/residential_houses.png",
+        "neighborhood/household_service_truck": "art/scenes/neighborhood/household_service_truck.png",
+        "neighborhood/last_houses": "art/scenes/neighborhood/last_houses.png",
+        "neighborhood/street_lighting": "art/scenes/neighborhood/street_lighting.png",
+        "neighborhood/own_front_door": "art/scenes/neighborhood/own_front_door.png"
       },
       "portraits": {
         "ch6_beverage_representative": {
@@ -6958,7 +7388,18 @@
         "catering/distribution_hall/packing_counter": "art/focus/catering/distribution_hall/packing_counter.png",
         "transportation/car_toilet/convenience": "art/focus/transportation/car_toilet/convenience.png",
         "transportation/taxi_map": "art/focus/transportation/taxi_map.png",
-        "transportation/taxi_driver": "art/focus/transportation/taxi_driver.png"
+        "transportation/taxi_driver": "art/focus/transportation/taxi_driver.png",
+        "neighborhood/pavement_reconditioner": "art/focus/neighborhood/pavement_reconditioner.png",
+        "neighborhood/irrigation_detector": "art/focus/neighborhood/irrigation_detector.png",
+        "neighborhood/bottle_return": "art/focus/neighborhood/bottle_return.png",
+        "neighborhood/post_box": "art/focus/neighborhood/post_box.png",
+        "neighborhood/bridge_control": "art/focus/neighborhood/bridge_control.png",
+        "neighborhood/service_indicators": "art/focus/neighborhood/service_indicators.png",
+        "neighborhood/news_headline": "art/focus/neighborhood/news_headline.png",
+        "neighborhood/news_sample": "art/focus/neighborhood/news_sample.png",
+        "neighborhood/repair_exchange": "art/focus/neighborhood/repair_exchange.png",
+        "neighborhood/refuse_label": "art/focus/neighborhood/refuse_label.png",
+        "neighborhood/lighting_control": "art/focus/neighborhood/lighting_control.png"
       },
       "sceneStates": {
         "house_of_tomorrow/foyer": [
@@ -11437,6 +11878,19 @@
             ],
             "beat": "The taxi stops.",
             "until": "We have arrived!"
+          }
+        ],
+        "focus:neighborhood/bottle_return": [
+          {
+            "id": "bottle_return_empty",
+            "ref": "bottle_return_empty",
+            "path": "art/focus/neighborhood/bottle_return/states/bottle_return_empty.png",
+            "at": [
+              "chapter-08:ch8_bottle_return"
+            ],
+            "if": {
+              "flag": "ch8_service_token_taken"
+            }
           }
         ]
       },
@@ -85055,6 +85509,2891 @@
               "You have never thought of your own home as a particularly remarkable technological achievement. Today, it seems like paradise.",
               "You keep walking.",
               "END CHAPTER 7."
+            ],
+            "choices": [
+              {
+                "id": "continue_to_chapter_08_ch7_final_exit",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "chapter": "chapter-08"
+              }
+            ],
+            "end": true
+          }
+        }
+      },
+      "chapter-08": {
+        "title": "There Goes the Neighborhood",
+        "start": "ch8_arrival",
+        "scene": "transportation/residential_street",
+        "nodes": {
+          "ch8_arrival": {
+            "mode": "narrative",
+            "scene": "transportation/residential_street",
+            "objective": "GET HOME",
+            "text": [
+              "The noise of the Exposition is finally behind you.",
+              "A radio plays through an open window. Somewhere, a sprinkler ticks. You even recognize the uneven stretch of pavement beneath your feet.",
+              "You know the way from here. Past the little row of shops, across the next street, and home.",
+              "You look down.",
+              "You know exactly which slab usually wobbles when you step on it.",
+              "It isn't there."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "CONTINUE.",
+                "to": "ch8_pavement_works"
+              }
+            ]
+          },
+          "ch8_pavement_works": {
+            "mode": "narrative",
+            "scene": "neighborhood/pavement_works",
+            "text": [
+              "The missing slab is in a remarkably tidy stack on the back of a municipal truck. So are all the ones in front of you.",
+              "A compact machine is lifting the paving slabs, scrubbing them, and passing them onto the truck. Each one emerges sparkling clean.",
+              "\n\nPEDESTRIAN IMPROVEMENTS IN PROGRESS\n\n",
+              "Your pavement ends at a shallow trench. There is a pedestrian crossing behind you. Beside the works, a familiar neighbor's garden gate stands ajar. The machine operates unattended. A yellow INFORMATION button sits beneath a small speaker grille."
+            ],
+            "choices": [
+              {
+                "id": "information",
+                "kind": "action",
+                "text": "PRESS THE INFORMATION BUTTON.",
+                "to": "ch8_pavement_information"
+              },
+              {
+                "id": "examine",
+                "kind": "action",
+                "text": "EXAMINE THE PAVEMENT RECONDITIONER.",
+                "to": "ch8_pavement_machine"
+              },
+              {
+                "id": "crossing",
+                "kind": "action",
+                "text": "GO BACK TO THE CROSSING.",
+                "to": "ch8_crossing"
+              },
+              {
+                "id": "neighbor",
+                "kind": "action",
+                "text": "APPROACH THE NEIGHBOR'S GATE.",
+                "to": "ch8_neighbor_gate"
+              }
+            ]
+          },
+          "ch8_pavement_information": {
+            "mode": "narrative",
+            "scene": "neighborhood/pavement_works",
+            "text": [
+              "A tiny green lamp illuminates.",
+              "\"GOOD EVENING. YOUR PAVEMENT IS BEING IMPROVED.\""
+            ],
+            "choices": [
+              {
+                "id": "replacement",
+                "kind": "spoken",
+                "text": "WHEN ARE YOU PUTTING IT BACK?",
+                "to": "ch8_pavement_information",
+                "if": {
+                  "notFlag": "ch8_pavement_replacement_asked"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_pavement_replacement_asked": true
+                  }
+                },
+                "result": [
+                  "\"THE PAVEMENT RECONDITIONING SERVICE DOES NOT PROVIDE PAVEMENT REPLACEMENT.\"",
+                  "You wait for further information.",
+                  "\"THE PAVEMENT REPLACEMENT SERVICE WILL COMMENCE UPON COMPLETION OF PAVEMENT RECONDITIONING.\""
+                ]
+              },
+              {
+                "id": "access",
+                "kind": "spoken",
+                "text": "HOW AM I SUPPOSED TO GET PAST?",
+                "to": "ch8_pavement_information",
+                "if": {
+                  "notFlag": "ch8_pavement_access_asked"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_pavement_access_asked": true
+                  }
+                },
+                "result": [
+                  "\"PEDESTRIAN ACCESS IS AVAILABLE AT THE DESIGNATED CROSSING.\"",
+                  "A small arrow lights up, pointing back the way you came."
+                ]
+              },
+              {
+                "id": "crossing",
+                "kind": "action",
+                "text": "GO BACK TO THE CROSSING.",
+                "to": "ch8_crossing",
+                "if": {
+                  "flag": "ch8_pavement_access_asked"
+                }
+              },
+              {
+                "id": "neighbor",
+                "kind": "action",
+                "text": "APPROACH THE NEIGHBOR'S GATE.",
+                "to": "ch8_neighbor_gate",
+                "if": {
+                  "flag": "ch8_pavement_access_asked"
+                }
+              },
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "STEP AWAY.",
+                "to": "ch8_pavement_works"
+              }
+            ]
+          },
+          "ch8_pavement_machine": {
+            "mode": "focus",
+            "scene": "neighborhood/pavement_works",
+            "focus": "neighborhood/pavement_reconditioner",
+            "text": [
+              "The machine's little metal teeth lift each slab onto a conveyor. A brush passes over it. Water spurts from two nozzles.",
+              "The clean slab rolls out onto the truck.",
+              "Three brass panels identify the stages.",
+              "\n\nREMOVE.\nCLEAN.\nSTACK.\n\n",
+              "There is no fourth stage.",
+              "A narrow steel loading plate spans part of the trench. It is level with the pavement at the beginning of each cycle, then rises with the next slab. A warning is stamped into its edge:",
+              "\n\nKEEP OFF LOADING PLATE."
+            ],
+            "choices": [
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "STEP BACK.",
+                "to": "ch8_pavement_works"
+              },
+              {
+                "id": "shortcut",
+                "kind": "action",
+                "text": "QUICKLY CROSS THE LOADING PLATE.",
+                "to": "ch8_pavement_commit"
+              },
+              {
+                "id": "crossing",
+                "kind": "action",
+                "text": "GO BACK TO THE CROSSING.",
+                "to": "ch8_crossing"
+              },
+              {
+                "id": "neighbor",
+                "kind": "action",
+                "text": "APPROACH THE NEIGHBOR'S GATE.",
+                "to": "ch8_neighbor_gate"
+              },
+              {
+                "id": "time_cycle",
+                "text": "USE APPLAUSE TIMING CLICKER.",
+                "kind": "action",
+                "if": {
+                  "has": "timing_clicker",
+                  "notFlag": "ch8_pavement_timed"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_pavement_timed": true
+                  }
+                },
+                "to": "ch8_pavement_machine",
+                "result": [
+                  "You press the button as the plate rises. Six seconds later, it rises again. You press the clicker a second time. Six seconds.",
+                  "You have finally found a use for your professional experience."
+                ]
+              }
+            ],
+            "use": {
+              "timing_clicker": {
+                "kind": "action",
+                "if": {
+                  "has": "timing_clicker",
+                  "notFlag": "ch8_pavement_timed"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_pavement_timed": true
+                  }
+                },
+                "to": "ch8_pavement_machine",
+                "result": [
+                  "You press the button as the plate rises. Six seconds later, it rises again. You press the clicker a second time. Six seconds.",
+                  "You have finally found a use for your professional experience."
+                ]
+              }
+            }
+          },
+          "ch8_pavement_commit": {
+            "mode": "narrative",
+            "scene": "neighborhood/pavement_works",
+            "text": [
+              "You can probably cross the plate before the mechanism starts again. The sign clearly advises against it."
+            ],
+            "choices": [
+              {
+                "id": "cross_now",
+                "kind": "action",
+                "text": "CROSS NOW.",
+                "if": {
+                  "notFlag": "ch8_pavement_attempted"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_pavement_attempted": true
+                  }
+                },
+                "check": {
+                  "id": "ch8_pavement_plate",
+                  "sides": 6,
+                  "need": 4,
+                  "mods": [
+                    {
+                      "if": {
+                        "flag": "ch8_pavement_timed"
+                      },
+                      "add": 1
+                    }
+                  ]
+                },
+                "pass": {
+                  "to": "ch8_pavement_success"
+                },
+                "fail": {
+                  "to": "ch8_f01"
+                }
+              },
+              {
+                "id": "reconsider",
+                "kind": "action",
+                "text": "THINK BETTER OF IT.",
+                "to": "ch8_pavement_machine"
+              }
+            ]
+          },
+          "ch8_pavement_success": {
+            "mode": "narrative",
+            "scene": "neighborhood/pavement_works",
+            "text": [
+              "You hurry across the plate as it starts to tilt. Your last step lands on the far pavement. Behind you, another slab disappears into the machine."
+            ],
+            "choices": [
+              {
+                "id": "shops",
+                "kind": "action",
+                "text": "CONTINUE TOWARD THE SHOPS.",
+                "to": "ch8_shops_approach",
+                "effects": {
+                  "set": {
+                    "ch8_opening_route": "pavement_shortcut"
+                  }
+                }
+              }
+            ]
+          },
+          "ch8_f01": {
+            "mode": "narrative",
+            "scene": "neighborhood/pavement_works",
+            "text": [
+              "The plate rises. You pass through the machine as part of its next scheduled load.",
+              "The pavement comes out beautifully."
+            ],
+            "choices": [
+              {
+                "id": "begin_again",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "ch8_crossing": {
+            "mode": "narrative",
+            "scene": "neighborhood/pedestrian_crossing",
+            "text": [
+              "You walk back to the crossing, wait for the signal, and cross the street.",
+              "Nothing unusual happens.",
+              "You find this rather encouraging.",
+              "On the other side, you turn toward the shops."
+            ],
+            "choices": [
+              {
+                "id": "shops",
+                "kind": "action",
+                "text": "CONTINUE TOWARD THE SHOPS.",
+                "to": "ch8_shops_approach",
+                "effects": {
+                  "set": {
+                    "ch8_opening_route": "crossing"
+                  }
+                }
+              }
+            ]
+          },
+          "ch8_neighbor_gate": {
+            "mode": "narrative",
+            "scene": "neighborhood/neighbor_gate",
+            "text": [
+              "A familiar voice calls from an open window beside the garden gate.",
+              "\"Oh, hello! Mind your step. They've taken the pavement away again.\"",
+              "\"You look as though you've had a day.\""
+            ],
+            "choices": [
+              {
+                "id": "cut_through",
+                "kind": "spoken",
+                "text": "CAN I CUT THROUGH YOUR GARDEN?",
+                "to": "ch8_neighbor_permission"
+              },
+              {
+                "id": "lost_job",
+                "kind": "spoken",
+                "text": "I'VE LOST MY JOB.",
+                "to": "ch8_neighbor_gate",
+                "if": {
+                  "notFlag": "ch8_neighbor_told_job"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_neighbor_told_job": true
+                  }
+                },
+                "result": [
+                  "There is a brief pause.",
+                  "\"Oh, I'm sorry. The wireless said half a million people were being given an opportunity to enjoy more free time. I didn't realize you were one of them.\"",
+                  "You don't find yourself feeling particularly free."
+                ]
+              },
+              {
+                "id": "bathroom",
+                "kind": "spoken",
+                "text": "HAVE YOU GOT A BATHROOM I COULD USE?",
+                "to": "ch8_neighbor_gate",
+                "if": {
+                  "notFlag": "ch8_neighbor_bathroom_asked"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_neighbor_bathroom_asked": true
+                  }
+                },
+                "result": [
+                  "\"I would say yes, but all the water is out here at the moment.\"",
+                  "You glance toward the garden.",
+                  "\"The regulator gives the lawn priority. It's a very thirsty lawn.\""
+                ]
+              },
+              {
+                "id": "show_notice",
+                "text": "SHOW TERMINATION NOTICE.",
+                "kind": "action",
+                "if": {
+                  "has": "termination_notice",
+                  "notFlag": "ch8_neighbor_notice_shown"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_neighbor_notice_shown": true
+                  }
+                },
+                "to": "ch8_neighbor_gate",
+                "result": [
+                  "You hold up the pink notice toward the open window.",
+                  {
+                    "desc": "\"Review requested. Well, I hope they're not expecting you to go without wages while they decide.\"",
+                    "if": {
+                      "flagIs": [
+                        "termination_status",
+                        "disputed"
+                      ]
+                    }
+                  },
+                  {
+                    "desc": "\"Receipt does not mean agreement. How considerate of them to print that on something you didn't ask for.\"",
+                    "if": {
+                      "flagIs": [
+                        "termination_status",
+                        "acknowledged"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "go_around",
+                "kind": "action",
+                "text": "NEVER MIND. I'LL GO AROUND.",
+                "to": "ch8_crossing"
+              }
+            ],
+            "show": {
+              "termination_notice": {
+                "kind": "action",
+                "if": {
+                  "has": "termination_notice",
+                  "notFlag": "ch8_neighbor_notice_shown"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_neighbor_notice_shown": true
+                  }
+                },
+                "to": "ch8_neighbor_gate",
+                "result": [
+                  "You hold up the pink notice toward the open window.",
+                  {
+                    "desc": "\"Review requested. Well, I hope they're not expecting you to go without wages while they decide.\"",
+                    "if": {
+                      "flagIs": [
+                        "termination_status",
+                        "disputed"
+                      ]
+                    }
+                  },
+                  {
+                    "desc": "\"Receipt does not mean agreement. How considerate of them to print that on something you didn't ask for.\"",
+                    "if": {
+                      "flagIs": [
+                        "termination_status",
+                        "acknowledged"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "ch8_neighbor_permission": {
+            "mode": "narrative",
+            "scene": "neighborhood/neighbor_gate",
+            "text": [
+              "\"Of course! The little gate at the other end is open.\"",
+              "\"Mind the sprinkler, though. They installed a water-saving device last week.\"",
+              "You hear the sound of water pouring onto something.",
+              "\"It hasn't saved me very much so far.\""
+            ],
+            "choices": [
+              {
+                "id": "enter",
+                "kind": "action",
+                "text": "GO THROUGH THE GATE.",
+                "to": "ch8_garden"
+              },
+              {
+                "id": "crossing",
+                "kind": "action",
+                "text": "GO AROUND INSTEAD.",
+                "to": "ch8_crossing"
+              }
+            ]
+          },
+          "ch8_garden": {
+            "mode": "narrative",
+            "scene": "neighborhood/neighbor_garden",
+            "text": [
+              "A strip of lawn glistens. An automatic sprinkler sweeps back and forth over the same patch of grass, including the path that leads to the other gate.",
+              "\n\nWATER CONSERVATION UNIT\nDOMESTIC SUPPLY TEMPORARILY SUSPENDED\n\n",
+              "A little indicator reads INSUFFICIENT MOISTURE.",
+              "You watch a puddle form beneath it."
+            ],
+            "choices": [
+              {
+                "id": "inspect",
+                "kind": "action",
+                "text": "EXAMINE THE MOISTURE DETECTOR.",
+                "to": "ch8_garden_detector"
+              },
+              {
+                "id": "through",
+                "kind": "action",
+                "text": "WALK THROUGH THE SPRAY.",
+                "to": "ch8_garden_wet"
+              },
+              {
+                "id": "water_plant",
+                "text": "USE SMALL DESK PLANT.",
+                "kind": "action",
+                "if": {
+                  "has": "desk_plant",
+                  "notFlag": "ch8_plant_watered"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_plant_watered": true
+                  }
+                },
+                "to": "ch8_garden",
+                "result": [
+                  "You hold your little plant at the edge of the spray. Water darkens the soil.",
+                  "You take it back before the machine can demonstrate what it means by thorough.",
+                  "It has had quite a day, too."
+                ]
+              },
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "RETURN TO THE STREET.",
+                "to": "ch8_neighbor_gate"
+              }
+            ],
+            "use": {
+              "desk_plant": {
+                "kind": "action",
+                "if": {
+                  "has": "desk_plant",
+                  "notFlag": "ch8_plant_watered"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_plant_watered": true
+                  }
+                },
+                "to": "ch8_garden",
+                "result": [
+                  "You hold your little plant at the edge of the spray. Water darkens the soil.",
+                  "You take it back before the machine can demonstrate what it means by thorough.",
+                  "It has had quite a day, too."
+                ]
+              }
+            }
+          },
+          "ch8_garden_detector": {
+            "mode": "focus",
+            "scene": "neighborhood/neighbor_garden",
+            "focus": "neighborhood/irrigation_detector",
+            "text": [
+              "The detector sits under a deep, transparent weatherproof hood.",
+              "A small plate beneath it is perfectly dry. The lawn surrounding it is almost entirely underwater.",
+              "A label reads: MOISTURE DETECTOR — PROTECT FROM RAIN."
+            ],
+            "choices": [
+              {
+                "id": "cloth",
+                "text": "USE YELLOW MAINTENANCE CLOTH.",
+                "kind": "action",
+                "if": {
+                  "has": "park_maintenance_cloth",
+                  "notFlag": "ch8_garden_sensor_wet"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_garden_sensor_wet": true
+                  }
+                },
+                "to": "ch8_garden_dry",
+                "result": [
+                  "You let the cloth absorb some of the spray, then press it against the dry detector plate.",
+                  "The indicator changes to MOISTURE DETECTED.",
+                  "The sprinkler stops. You retrieve the cloth."
+                ]
+              },
+              {
+                "id": "through",
+                "kind": "action",
+                "text": "WALK THROUGH THE SPRAY.",
+                "to": "ch8_garden_wet"
+              },
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "STEP BACK.",
+                "to": "ch8_garden"
+              }
+            ],
+            "use": {
+              "park_maintenance_cloth": {
+                "kind": "action",
+                "if": {
+                  "has": "park_maintenance_cloth",
+                  "notFlag": "ch8_garden_sensor_wet"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_garden_sensor_wet": true
+                  }
+                },
+                "to": "ch8_garden_dry",
+                "result": [
+                  "You let the cloth absorb some of the spray, then press it against the dry detector plate.",
+                  "The indicator changes to MOISTURE DETECTED.",
+                  "The sprinkler stops. You retrieve the cloth."
+                ]
+              }
+            }
+          },
+          "ch8_garden_wet": {
+            "mode": "narrative",
+            "scene": "neighborhood/neighbor_garden",
+            "text": [
+              "You hurry along the path. The sprinkler sweeps across your shoes with extraordinary precision.",
+              "By the time you reach the far gate, you have acquired two considerably heavier shoes."
+            ],
+            "choices": [
+              {
+                "id": "leave",
+                "kind": "action",
+                "text": "LEAVE THROUGH THE FAR GATE.",
+                "to": "ch8_shops_approach",
+                "effects": {
+                  "set": {
+                    "ch8_opening_route": "garden_wet"
+                  }
+                }
+              }
+            ]
+          },
+          "ch8_garden_dry": {
+            "mode": "narrative",
+            "scene": "neighborhood/neighbor_garden",
+            "text": [
+              "For a few seconds, the garden is remarkably peaceful.",
+              "\"Oh! It's stopped!\" calls the familiar voice from the window.",
+              "You take advantage of the silence and cross to the far gate."
+            ],
+            "choices": [
+              {
+                "id": "leave",
+                "kind": "action",
+                "text": "LEAVE THROUGH THE FAR GATE.",
+                "to": "ch8_shops_approach",
+                "effects": {
+                  "set": {
+                    "ch8_opening_route": "garden_dry"
+                  }
+                }
+              }
+            ]
+          },
+          "ch8_shops_approach": {
+            "mode": "narrative",
+            "scene": "neighborhood/local_shops",
+            "text": [
+              {
+                "desc": "You leave the neighbor's garden with two thoroughly watered shoes.",
+                "if": {
+                  "flagIs": [
+                    "ch8_opening_route",
+                    "garden_wet"
+                  ]
+                }
+              },
+              {
+                "desc": "You leave the neighbor's garden with a sense of having been useful to somebody.",
+                "if": {
+                  "flagIs": [
+                    "ch8_opening_route",
+                    "garden_dry"
+                  ]
+                }
+              },
+              {
+                "desc": "You are rather pleased to be walking on ordinary, stationary paving slabs again.",
+                "if": {
+                  "flagIs": [
+                    "ch8_opening_route",
+                    "pavement_shortcut"
+                  ]
+                }
+              },
+              "The little row of neighborhood shops comes into view.",
+              "You recognize the grocer's awning, the chemist's sign and the bright red post box at the corner.",
+              "Your house is on the next block."
+            ],
+            "choices": [
+              {
+                "id": "grocer",
+                "kind": "action",
+                "text": "EXAMINE THE AUTOMATIC GROCER.",
+                "to": "ch8_grocer"
+              },
+              {
+                "id": "post",
+                "kind": "action",
+                "text": "EXAMINE THE RED POST BOX.",
+                "to": "ch8_post_box"
+              },
+              {
+                "id": "home",
+                "kind": "action",
+                "text": "CONTINUE TOWARD HOME.",
+                "to": "ch8_next_block"
+              }
+            ]
+          },
+          "ch8_grocer": {
+            "mode": "narrative",
+            "scene": "neighborhood/automatic_grocer",
+            "text": [
+              "The grocer's window contains an enormous bank of shelves mounted on little tracks. Behind the glass, boxes of crackers and tins of beans politely rearrange themselves.",
+              "\n\nSHOP WITHOUT CASH!\nYOUR PURCHASES CHARGED TO YOUR HOUSEHOLD ACCOUNT\n\n",
+              "A small keyboard projects from the wall. At the end of the window, an automatic bottle-return machine takes up the space where the grocer used to keep his empty crates."
+            ],
+            "choices": [
+              {
+                "id": "account",
+                "kind": "action",
+                "text": "CHECK YOUR HOUSEHOLD ACCOUNT.",
+                "to": "ch8_grocer_account",
+                "if": {
+                  "notFlag": "ch8_grocer_account_checked"
+                }
+              },
+              {
+                "id": "bottles",
+                "kind": "action",
+                "text": "EXAMINE THE BOTTLE RETURN.",
+                "to": "ch8_bottle_return"
+              },
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "RETURN TO THE STREET.",
+                "to": "ch8_shops_approach"
+              }
+            ]
+          },
+          "ch8_grocer_account": {
+            "mode": "narrative",
+            "scene": "neighborhood/automatic_grocer",
+            "effects": {
+              "set": {
+                "ch8_grocer_account_checked": true
+              }
+            },
+            "text": [
+              "You type in your address.",
+              "The machine whirs. A little card rises behind the glass.",
+              "\n\nADDRESS VERIFIED",
+              {
+                "desc": "\n\nMUNICIPAL TRANSPORTATION CHARGE — PENDING",
+                "if": {
+                  "flag": "ch7_bus_fare_recorded"
+                }
+              },
+              "\n\nCHANGE OF EMPLOYMENT STATUS RECEIVED\nACCOUNT PURCHASES TEMPORARILY SUSPENDED",
+              "\n\nPURCHASE WITH CASH, OR TRY AGAIN WHEN YOUR NEW STATUS HAS BEEN ESTABLISHED.\n\n",
+              "You look for the cash slot.",
+              "Above the keyboard is a notice: SHOP WITHOUT CASH!"
+            ],
+            "choices": [
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "STEP AWAY FROM THE WINDOW.",
+                "to": "ch8_grocer"
+              }
+            ]
+          },
+          "ch8_bottle_return": {
+            "mode": "focus",
+            "scene": "neighborhood/automatic_grocer",
+            "focus": "neighborhood/bottle_return",
+            "text": [
+              "A large circular opening in the wall is lined with rubber fingers. Behind them, a mechanical cradle collects empty bottles.",
+              "\n\nRETURNABLE CONTAINERS ONLY\nKEEP CLEAR OF INTAKE DURING COLLECTION\n\n",
+              "A tiny metal cup beneath the opening would ordinarily dispense a refund.",
+              {
+                "desc": "You glimpse a brass token lying on an inner ledge just beyond the opening. It appears to have missed the refund cup.",
+                "if": {
+                  "notFlag": "ch8_service_token_taken"
+                }
+              },
+              {
+                "desc": "The inner ledge is empty. The refund cup is also empty.",
+                "if": {
+                  "flag": "ch8_service_token_taken"
+                }
+              }
+            ],
+            "choices": [
+              {
+                "id": "reach",
+                "kind": "action",
+                "text": "TRY TO REACH THE TOKEN.",
+                "to": "ch8_bottle_commit",
+                "if": {
+                  "notFlag": "ch8_service_token_taken"
+                }
+              },
+              {
+                "id": "hook",
+                "text": "USE BOATHOOK.",
+                "kind": "action",
+                "if": {
+                  "has": "park_boathook",
+                  "notFlag": "ch8_service_token_taken"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_service_token_taken": true,
+                    "ch8_bottle_periscope_done": true
+                  },
+                  "give": [
+                    "ch8_local_service_token"
+                  ]
+                },
+                "to": "ch8_token_recovered",
+                "result": [
+                  "You keep yourself outside the yellow line and guide the end of the boathook toward the token.",
+                  "The hook slips through its center. You draw the token out just as the cradle begins to turn."
+                ]
+              },
+              {
+                "id": "look",
+                "text": "USE POCKET PERISCOPE.",
+                "kind": "action",
+                "if": {
+                  "has": "ch7_pocket_periscope",
+                  "notFlag": "ch8_bottle_periscope_done"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_bottle_periscope_done": true,
+                    "ch8_bottle_examined": true
+                  }
+                },
+                "to": "ch8_bottle_return",
+                "result": [
+                  "You angle the little periscope around the rim.",
+                  "The token is resting beside a deep recess in the rotating cradle. You can see where it pauses momentarily before changing direction.",
+                  "You have a slightly better idea of when to reach."
+                ]
+              },
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "STEP AWAY FROM THE BOTTLE RETURN.",
+                "to": "ch8_grocer"
+              }
+            ],
+            "use": {
+              "park_boathook": {
+                "kind": "action",
+                "if": {
+                  "has": "park_boathook",
+                  "notFlag": "ch8_service_token_taken"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_service_token_taken": true,
+                    "ch8_bottle_periscope_done": true
+                  },
+                  "give": [
+                    "ch8_local_service_token"
+                  ]
+                },
+                "to": "ch8_token_recovered",
+                "result": [
+                  "You keep yourself outside the yellow line and guide the end of the boathook toward the token.",
+                  "The hook slips through its center. You draw the token out just as the cradle begins to turn."
+                ]
+              },
+              "ch7_pocket_periscope": {
+                "kind": "action",
+                "if": {
+                  "has": "ch7_pocket_periscope",
+                  "notFlag": "ch8_bottle_periscope_done"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_bottle_periscope_done": true,
+                    "ch8_bottle_examined": true
+                  }
+                },
+                "to": "ch8_bottle_return",
+                "result": [
+                  "You angle the little periscope around the rim.",
+                  "The token is resting beside a deep recess in the rotating cradle. You can see where it pauses momentarily before changing direction.",
+                  "You have a slightly better idea of when to reach."
+                ]
+              }
+            }
+          },
+          "ch8_bottle_commit": {
+            "mode": "narrative",
+            "scene": "neighborhood/automatic_grocer",
+            "text": [
+              "The token is slightly too far inside for an ordinary reach. You would have to lean into the opening.",
+              "The rubber fingers twitch. A valve makes a noise rather like an enormous person clearing their throat.",
+              "The sign explicitly tells you to keep clear of the intake."
+            ],
+            "choices": [
+              {
+                "id": "reach",
+                "kind": "action",
+                "text": "REACH INSIDE.",
+                "if": {
+                  "notFlag": "ch8_bottle_reach_attempted"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_bottle_reach_attempted": true
+                  }
+                },
+                "check": {
+                  "id": "ch8_bottle_token_reach",
+                  "sides": 6,
+                  "need": 5,
+                  "mods": [
+                    {
+                      "if": {
+                        "flag": "ch8_bottle_examined"
+                      },
+                      "add": 1
+                    }
+                  ]
+                },
+                "pass": {
+                  "to": "ch8_token_recovered",
+                  "effects": {
+                    "set": {
+                      "ch8_service_token_taken": true,
+                      "ch8_bottle_periscope_done": true
+                    },
+                    "give": [
+                      "ch8_local_service_token"
+                    ]
+                  },
+                  "result": [
+                    "You seize the token and pull yourself backward. The rubber fingers close on empty air."
+                  ]
+                },
+                "fail": {
+                  "to": "ch8_f02"
+                }
+              },
+              {
+                "id": "reconsider",
+                "kind": "action",
+                "text": "THINK BETTER OF IT.",
+                "to": "ch8_bottle_return"
+              }
+            ]
+          },
+          "ch8_token_recovered": {
+            "mode": "narrative",
+            "scene": "neighborhood/automatic_grocer",
+            "text": [
+              "You examine the little brass token.",
+              "\n\nLOCAL SERVICES — ONE OPERATION\nNO CASH VALUE\n\n",
+              "You put it away. A perfectly circular piece of metal with a very limited promise attached to it may yet come in handy."
+            ],
+            "choices": [
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "RETURN TO THE SHOP WINDOW.",
+                "to": "ch8_grocer"
+              }
+            ]
+          },
+          "ch8_f02": {
+            "mode": "narrative",
+            "scene": "neighborhood/automatic_grocer",
+            "text": [
+              "The valve opens.",
+              "The bottle return discovers something considerably larger than a bottle. It makes a small adjustment.",
+              "Somewhere inside the apparatus, a token drops into the refund cup."
+            ],
+            "choices": [
+              {
+                "id": "begin_again",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "ch8_post_box": {
+            "mode": "focus",
+            "scene": "neighborhood/local_shops",
+            "focus": "neighborhood/post_box",
+            "text": [
+              "The red post box has a perfectly ordinary letter slot.",
+              "It also has a small glass document window, a keyboard and a much smaller slot marked FOR OFFICIAL REQUESTS.",
+              "\n\nMUNICIPAL POSTAL SERVICE\nAUTOMATIC FORWARDING AND DELIVERY INQUIRIES\n\n",
+              "A notice explains that documents may be read without being posted.",
+              {
+                "desc": "A small lamp beside the document window displays FORWARDING REQUEST REGISTERED.",
+                "if": {
+                  "flag": "ch8_property_forward_requested"
+                }
+              }
+            ],
+            "choices": [
+              {
+                "id": "claim",
+                "text": "SHOW EXPOSITION PROPERTY CLAIM TICKET.",
+                "kind": "action",
+                "if": {
+                  "has": "property_claim_ticket",
+                  "notFlag": "ch8_property_forward_requested"
+                },
+                "to": "ch8_post_forward",
+                "result": [
+                  "You hold the claim ticket against the document window.",
+                  "A small illuminated strip passes across the ticket."
+                ]
+              },
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "STEP AWAY FROM THE POST BOX.",
+                "to": "ch8_shops_approach"
+              }
+            ],
+            "show": {
+              "property_claim_ticket": {
+                "kind": "action",
+                "if": {
+                  "has": "property_claim_ticket",
+                  "notFlag": "ch8_property_forward_requested"
+                },
+                "to": "ch8_post_forward",
+                "result": [
+                  "You hold the claim ticket against the document window.",
+                  "A small illuminated strip passes across the ticket."
+                ]
+              }
+            }
+          },
+          "ch8_post_forward": {
+            "mode": "narrative",
+            "scene": "neighborhood/local_shops",
+            "text": [
+              "EXPOSITION PROPERTY CLAIM — DEPARTURE FIELD BLANK\n\n",
+              "A tiny lamp illuminates beneath REQUEST FORWARDING.",
+              "You could ask for anything still held for your convenience to be sent to your home."
+            ],
+            "choices": [
+              {
+                "id": "request",
+                "kind": "action",
+                "text": "REQUEST FORWARDING TO YOUR HOME.",
+                "to": "ch8_post_confirmation",
+                "if": {
+                  "notFlag": "ch8_property_forward_requested"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_property_forward_requested": true
+                  }
+                }
+              },
+              {
+                "id": "decline",
+                "kind": "action",
+                "text": "KEEP THE EXISTING ARRANGEMENTS.",
+                "to": "ch8_post_box"
+              }
+            ]
+          },
+          "ch8_post_confirmation": {
+            "mode": "narrative",
+            "scene": "neighborhood/local_shops",
+            "text": [
+              "You type in your home address.",
+              "The little display updates.",
+              "\n\nFORWARDING REQUEST REGISTERED\nDELIVERY SUBJECT TO PROPERTY BEING AVAILABLE.\n\n",
+              "For once, a machine has asked you where you would like something to go.",
+              "You only wish it were as easy to send yourself."
+            ],
+            "choices": [
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "STEP AWAY FROM THE POST BOX.",
+                "to": "ch8_shops_approach"
+              }
+            ]
+          },
+          "ch8_next_block": {
+            "mode": "narrative",
+            "scene": "neighborhood/next_block",
+            "text": [
+              "You pass the end of the little row of shops and turn the corner.",
+              "Beyond the next junction, you recognize the rooflines of your own street.",
+              "You are getting closer."
+            ],
+            "choices": [
+              {
+                "id": "junction",
+                "kind": "action",
+                "text": "CONTINUE TOWARD THE JUNCTION.",
+                "to": "ch8_utility_crossing"
+              }
+            ]
+          },
+          "ch8_utility_crossing": {
+            "mode": "narrative",
+            "scene": "neighborhood/utility_crossing",
+            "text": [
+              "When you round the corner, you discover that someone has dug a trench across the street.",
+              "A magnificent assortment of pipes occupies it. Several are painted the cheerful colors you associate with domestic services.",
+              "A small metal pedestrian bridge has been installed over the trench. It lowers into position as you approach.",
+              "A green lamp briefly illuminates.",
+              "The bridge folds up again.",
+              "\n\nMUNICIPAL SERVICE CROSSING\nPEDESTRIAN PRIORITY EXCEPT DURING SERVICE OPERATIONS\n\n",
+              "A sign beside the railing points to a fixed footway around the end of the trench."
+            ],
+            "choices": [
+              {
+                "id": "wait",
+                "kind": "action",
+                "text": "WAIT FOR THE BRIDGE TO STAY DOWN.",
+                "to": "ch8_utility_crossing",
+                "if": {
+                  "notFlag": "ch8_bridge_waited"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_bridge_waited": true
+                  }
+                },
+                "result": [
+                  "The green lamp illuminates.",
+                  "You take a step. Somewhere below the bridge a pipe knocks.",
+                  "\n\nSERVICE OPERATION IN PROGRESS\n\n",
+                  "The bridge folds up again. You watch the sequence repeat. Apparently a good deal of service is being performed."
+                ]
+              },
+              {
+                "id": "control",
+                "kind": "action",
+                "text": "EXAMINE THE BRIDGE CONTROLS.",
+                "to": "ch8_bridge_control"
+              },
+              {
+                "id": "risk",
+                "kind": "action",
+                "text": "TRY TO CROSS BETWEEN SERVICE OPERATIONS.",
+                "to": "ch8_bridge_commit"
+              },
+              {
+                "id": "footway",
+                "kind": "action",
+                "text": "FOLLOW THE FIXED FOOTWAY.",
+                "to": "ch8_service_footway"
+              }
+            ]
+          },
+          "ch8_bridge_control": {
+            "mode": "focus",
+            "scene": "neighborhood/utility_crossing",
+            "focus": "neighborhood/bridge_control",
+            "text": [
+              "A mechanical dial follows the bridge's movement.",
+              "\n\nAUTOMATIC — SERVICE / PEDESTRIAN\n\n",
+              "The indicator flicks between the two positions without much conviction.",
+              "Beneath the dial is a brass token slot marked MANUAL PEDESTRIAN OPERATION — ONE SERVICE TOKEN.",
+              "Beside it is a recessed square socket with a little label: SELECTOR HANDLE REMOVED FOR YOUR SAFETY."
+            ],
+            "choices": [
+              {
+                "id": "token",
+                "text": "USE LOCAL SERVICE TOKEN.",
+                "kind": "action",
+                "if": {
+                  "has": "ch8_local_service_token",
+                  "notFlag": "ch8_service_token_spent"
+                },
+                "effects": {
+                  "take": [
+                    "ch8_local_service_token"
+                  ],
+                  "set": {
+                    "ch8_service_token_spent": true,
+                    "ch8_bridge_mode": "token"
+                  }
+                },
+                "to": "ch8_bridge_held",
+                "result": [
+                  "You insert the brass token.",
+                  "The display changes to MANUAL PEDESTRIAN OPERATION. The bridge lowers and locks into position.",
+                  "You have purchased the privilege of crossing the street."
+                ]
+              },
+              {
+                "id": "handle",
+                "text": "USE DETACHABLE SELECTOR HANDLE.",
+                "kind": "action",
+                "if": {
+                  "has": "ch6_detachable_selector_handle",
+                  "notFlag": "ch8_bridge_handle_attempted"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_bridge_handle_attempted": true
+                  }
+                },
+                "check": {
+                  "id": "ch8_bridge_handle_card",
+                  "sides": 6,
+                  "need": 3
+                },
+                "pass": {
+                  "to": "ch8_bridge_held",
+                  "effects": {
+                    "set": {
+                      "ch8_bridge_mode": "handle"
+                    }
+                  },
+                  "result": [
+                    "The handle fits the square socket.",
+                    "You turn it to PEDESTRIAN. The bridge lowers. A little green mechanical tab pops out beside the socket.",
+                    "You remove the handle. The bridge remains locked down for one crossing."
+                  ]
+                },
+                "fail": {
+                  "to": "ch8_service_footway",
+                  "result": [
+                    "The handle fits, but the selector springs back to AUTOMATIC.",
+                    "A yellow lamp flashes: MANUAL OPERATION NOT COMPLETED.",
+                    "You retrieve your handle and set off along the fixed footway."
+                  ]
+                }
+              },
+              {
+                "id": "risk",
+                "kind": "action",
+                "text": "TRY TO CROSS BETWEEN SERVICE OPERATIONS.",
+                "to": "ch8_bridge_commit"
+              },
+              {
+                "id": "footway",
+                "kind": "action",
+                "text": "FOLLOW THE FIXED FOOTWAY.",
+                "to": "ch8_service_footway"
+              },
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "STEP BACK FROM THE CONTROLS.",
+                "to": "ch8_utility_crossing"
+              }
+            ],
+            "use": {
+              "ch8_local_service_token": {
+                "kind": "action",
+                "if": {
+                  "has": "ch8_local_service_token",
+                  "notFlag": "ch8_service_token_spent"
+                },
+                "effects": {
+                  "take": [
+                    "ch8_local_service_token"
+                  ],
+                  "set": {
+                    "ch8_service_token_spent": true,
+                    "ch8_bridge_mode": "token"
+                  }
+                },
+                "to": "ch8_bridge_held",
+                "result": [
+                  "You insert the brass token.",
+                  "The display changes to MANUAL PEDESTRIAN OPERATION. The bridge lowers and locks into position.",
+                  "You have purchased the privilege of crossing the street."
+                ]
+              },
+              "ch6_detachable_selector_handle": {
+                "kind": "action",
+                "if": {
+                  "has": "ch6_detachable_selector_handle",
+                  "notFlag": "ch8_bridge_handle_attempted"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_bridge_handle_attempted": true
+                  }
+                },
+                "check": {
+                  "id": "ch8_bridge_handle_use",
+                  "sides": 6,
+                  "need": 3
+                },
+                "pass": {
+                  "to": "ch8_bridge_held",
+                  "effects": {
+                    "set": {
+                      "ch8_bridge_mode": "handle"
+                    }
+                  },
+                  "result": [
+                    "The handle fits the square socket.",
+                    "You turn it to PEDESTRIAN. The bridge lowers. A little green mechanical tab pops out beside the socket.",
+                    "You remove the handle. The bridge remains locked down for one crossing."
+                  ]
+                },
+                "fail": {
+                  "to": "ch8_service_footway",
+                  "result": [
+                    "The handle fits, but the selector springs back to AUTOMATIC.",
+                    "A yellow lamp flashes: MANUAL OPERATION NOT COMPLETED.",
+                    "You retrieve your handle and set off along the fixed footway."
+                  ]
+                }
+              }
+            }
+          },
+          "ch8_bridge_held": {
+            "mode": "narrative",
+            "scene": "neighborhood/utility_crossing",
+            "text": [
+              "You walk across the bridge.",
+              "Halfway over, several of the pipes make their presence known. The bridge does not move.",
+              "On the far side, the green lamp goes out. The bridge folds away behind you.",
+              "You have never been so grateful for a device performing precisely one operation."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "CONTINUE TOWARD YOUR STREET.",
+                "to": "ch8_residential_lane",
+                "effects": [
+                  {
+                    "if": {
+                      "flagIs": [
+                        "ch8_bridge_mode",
+                        "token"
+                      ]
+                    },
+                    "set": {
+                      "ch8_utility_route": "token"
+                    }
+                  },
+                  {
+                    "if": {
+                      "flagIs": [
+                        "ch8_bridge_mode",
+                        "handle"
+                      ]
+                    },
+                    "set": {
+                      "ch8_utility_route": "handle"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "ch8_bridge_commit": {
+            "mode": "narrative",
+            "scene": "neighborhood/utility_crossing",
+            "text": [
+              "The bridge lowers. You can see the far side quite clearly.",
+              "Its hinge moves almost before the green lamp appears. You would have to make the entire crossing before the next service operation starts.",
+              "You are still free to take the footway."
+            ],
+            "choices": [
+              {
+                "id": "cross",
+                "kind": "action",
+                "text": "MAKE A RUN FOR IT.",
+                "if": {
+                  "notFlag": "ch8_bridge_run_attempted"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_bridge_run_attempted": true
+                  }
+                },
+                "check": {
+                  "id": "ch8_bridge_run",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "to": "ch8_bridge_ran"
+                },
+                "fail": {
+                  "to": "ch8_f03"
+                }
+              },
+              {
+                "id": "reconsider",
+                "kind": "action",
+                "text": "THINK BETTER OF IT.",
+                "to": "ch8_utility_crossing"
+              }
+            ]
+          },
+          "ch8_bridge_ran": {
+            "mode": "narrative",
+            "scene": "neighborhood/utility_crossing",
+            "text": [
+              "You run across as the green lamp comes on.",
+              "Behind you, the metal deck begins to rise. Your last foot lands on the far pavement.",
+              "A little sign above the hinge reads: PLEASE WALK."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "CONTINUE TOWARD YOUR STREET.",
+                "to": "ch8_residential_lane",
+                "effects": {
+                  "set": {
+                    "ch8_utility_route": "bridge_run"
+                  }
+                }
+              }
+            ]
+          },
+          "ch8_f03": {
+            "mode": "narrative",
+            "scene": "neighborhood/utility_crossing",
+            "text": [
+              "The bridge folds back toward its housing.",
+              "For one very brief moment, you are standing on something that is now a wall.",
+              "The space between the pipes is considerably deeper than it appeared from above."
+            ],
+            "choices": [
+              {
+                "id": "begin_again",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "ch8_service_footway": {
+            "mode": "narrative",
+            "scene": "neighborhood/service_footway",
+            "text": [
+              "You follow the fixed footway along the railing.",
+              "For once, the sign is accurate. The footway is fixed.",
+              "A row of little inspection windows looks down onto the colored pipes. They are labeled according to the services they carry.",
+              "The path follows the end of the trench and curves toward the other side."
+            ],
+            "choices": [
+              {
+                "id": "indicators",
+                "kind": "action",
+                "text": "EXAMINE THE DOMESTIC SERVICE INDICATORS.",
+                "to": "ch8_service_indicators"
+              },
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "FOLLOW THE FOOTWAY AROUND THE TRENCH.",
+                "to": "ch8_footway_exit"
+              }
+            ]
+          },
+          "ch8_service_indicators": {
+            "mode": "focus",
+            "scene": "neighborhood/service_footway",
+            "focus": "neighborhood/service_indicators",
+            "text": [
+              "Behind the glass, four needles stand in green sectors.",
+              "\n\nHOT WATER — NORMAL\nCOLD WATER — NORMAL\nPUBLIC CONVENIENCES — NORMAL\nDOMESTIC CONVENIENCES — NORMAL\n\n",
+              "As you watch, something rattles through the pipe marked PUBLIC CONVENIENCES.",
+              "Somebody, somewhere, appears to have been successful."
+            ],
+            "choices": [
+              {
+                "id": "look",
+                "kind": "action",
+                "text": "LOOK FOR THE PUBLIC CONVENIENCES.",
+                "to": "ch8_service_indicators",
+                "if": {
+                  "notFlag": "ch8_convenience_pipe_checked"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_convenience_pipe_checked": true
+                  }
+                },
+                "result": [
+                  "An arrow points along a large cream-colored pipe.",
+                  "You follow it with your eyes until it disappears through a wall.",
+                  "The arrow is indicating the direction of flow, not the location of a restroom."
+                ]
+              },
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "FOLLOW THE FOOTWAY AROUND THE TRENCH.",
+                "to": "ch8_footway_exit"
+              },
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "STEP BACK FROM THE INDICATORS.",
+                "to": "ch8_service_footway"
+              }
+            ]
+          },
+          "ch8_footway_exit": {
+            "mode": "narrative",
+            "scene": "neighborhood/service_footway",
+            "text": [
+              "At the end of the trench, the little footway takes you around a stack of spare pipe sections.",
+              "You emerge on the other side of the bridge. From here, the machine looks even less necessary than it did a moment ago."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "CONTINUE TOWARD YOUR STREET.",
+                "to": "ch8_residential_lane",
+                "effects": {
+                  "set": {
+                    "ch8_utility_route": "footway"
+                  }
+                }
+              }
+            ]
+          },
+          "ch8_residential_lane": {
+            "mode": "narrative",
+            "scene": "neighborhood/residential_lane",
+            "text": [
+              {
+                "desc": "Your little service token has bought you one unexpectedly uneventful experience.",
+                "if": {
+                  "flagIs": [
+                    "ch8_utility_route",
+                    "token"
+                  ]
+                }
+              },
+              {
+                "desc": "You are rather pleased that a piece of equipment intended for one cabinet has found a second use.",
+                "if": {
+                  "flagIs": [
+                    "ch8_utility_route",
+                    "handle"
+                  ]
+                }
+              },
+              {
+                "desc": "You take a moment to appreciate the fact that stationary ground is still available.",
+                "if": {
+                  "flagIs": [
+                    "ch8_utility_route",
+                    "bridge_run"
+                  ]
+                }
+              },
+              "You pass the utility works and reach the beginning of your own street.",
+              "You recognize the little front gardens and the particular arrangement of wires above the rooftops.",
+              "You have almost made it."
+            ],
+            "choices": [
+              {
+                "id": "arrival",
+                "kind": "action",
+                "text": "EXAMINE THE RESIDENTIAL ARRIVAL TERMINAL.",
+                "to": "ch8_arrival_terminal"
+              },
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "CONTINUE ALONG YOUR STREET.",
+                "to": "ch8_news_distributor"
+              }
+            ]
+          },
+          "ch8_arrival_terminal": {
+            "mode": "narrative",
+            "scene": "neighborhood/arrival_terminal",
+            "text": [
+              "A small illuminated cabinet stands beside the first garden wall.",
+              "\n\nWELCOME HOME",
+              "\n\nRESIDENTIAL RETURN RECORD\nPLEASE ENSURE THAT YOUR ARRIVAL HAS BEEN RECORDED\n\n",
+              "The cabinet has a keyboard, a document-reading window and a little screen. A diagram shows a happy person standing beside an equally happy-looking house."
+            ],
+            "choices": [
+              {
+                "id": "record",
+                "kind": "action",
+                "text": "CHECK YOUR ARRIVAL RECORD.",
+                "to": "ch8_arrival_record"
+              },
+              {
+                "id": "leave",
+                "kind": "action",
+                "text": "CONTINUE ALONG YOUR STREET.",
+                "to": "ch8_news_distributor"
+              }
+            ]
+          },
+          "ch8_arrival_record": {
+            "mode": "narrative",
+            "scene": "neighborhood/arrival_terminal",
+            "effects": {
+              "set": {
+                "ch8_arrival_record_seen": true
+              }
+            },
+            "text": [
+              "You type in your home address.",
+              "A few mechanical relays click. The little screen lights up.",
+              "\n\nADDRESS RECOGNIZED\nRESIDENTIAL ARRIVAL — COMPLETED\nPERSON: YOU — ORIGINAL\n\n",
+              "You look along the street. Your house is still ahead of you."
+            ],
+            "choices": [
+              {
+                "id": "not_arrived",
+                "kind": "action",
+                "text": "PRESS NOT YET ARRIVED.",
+                "to": "ch8_arrival_record",
+                "if": {
+                  "notFlag": "ch8_arrival_not_yet_pressed"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_arrival_not_yet_pressed": true
+                  }
+                },
+                "result": [
+                  "The machine pauses.",
+                  "\n\nARRIVAL STATUS IS DETERMINED FROM THE RESIDENTIAL RECORD.\n\n",
+                  "The three original lines reappear."
+                ]
+              },
+              {
+                "id": "correct",
+                "kind": "action",
+                "text": "REQUEST A CORRECTION.",
+                "to": "ch8_arrival_correction",
+                "if": {
+                  "notFlag": "ch8_arrival_disputed"
+                }
+              },
+              {
+                "id": "badge",
+                "text": "SHOW TEMPORARY EXAMINER BADGE.",
+                "kind": "action",
+                "if": {
+                  "has": "expo_examiner_badge",
+                  "notFlag": "ch8_arrival_diagnostic_seen"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_arrival_diagnostic_seen": true
+                  }
+                },
+                "to": "ch8_arrival_record",
+                "result": [
+                  "The reader identifies your temporary examiner badge.",
+                  "\n\nOFFICE OF UNVERIFIED CONDITIONS — INQUIRY VIEW\n\n",
+                  "Three additional lines appear beneath the arrival record.",
+                  "\n\nSOURCE: EXISTING RESIDENTIAL RECORD\nINDEPENDENT VERIFICATION: NOT AVAILABLE\nRECORD STATUS: COMPLETE\n\n",
+                  "You study the three lines. They tell you very little about what actually happened."
+                ]
+              },
+              {
+                "id": "photo",
+                "text": "SHOW COMPLIMENTARY FAMILY PORTRAIT.",
+                "kind": "action",
+                "if": {
+                  "has": "family_portrait_photo",
+                  "notFlag": "ch8_showroom_photo_verified"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_showroom_photo_verified": true
+                  }
+                },
+                "to": "ch8_arrival_record",
+                "result": [
+                  "You hold the complimentary family portrait against the window.",
+                  "The machine examines the official stamp on the back rather than the photograph.",
+                  "\n\nHOUSEHOLD RECORD — COMPLIMENTARY COPY\nSOURCE: HOUSE OF TOMORROW\nRESIDENTIAL ADDRESS: NOT PROVIDED\n\n",
+                  "The reader releases the photograph.",
+                  "You are relieved that someone, at least, knows where it came from."
+                ]
+              },
+              {
+                "id": "forward",
+                "kind": "action",
+                "text": "CHECK YOUR PROPERTY FORWARDING REQUEST.",
+                "to": "ch8_arrival_record",
+                "if": {
+                  "flag": "ch8_property_forward_requested",
+                  "notFlag": "ch8_forward_status_checked"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_forward_status_checked": true
+                  }
+                },
+                "result": [
+                  "The terminal queries another department. A tiny progress lamp flickers.",
+                  "\n\nFORWARDING REQUEST: REGISTERED\nDELIVERY: NOT CONFIRMED.\n\n",
+                  "At least it knows something you have actually done today."
+                ]
+              },
+              {
+                "id": "leave",
+                "kind": "action",
+                "text": "CONTINUE ALONG YOUR STREET.",
+                "to": "ch8_news_distributor"
+              }
+            ],
+            "show": {
+              "expo_examiner_badge": {
+                "kind": "action",
+                "if": {
+                  "has": "expo_examiner_badge",
+                  "notFlag": "ch8_arrival_diagnostic_seen"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_arrival_diagnostic_seen": true
+                  }
+                },
+                "to": "ch8_arrival_record",
+                "result": [
+                  "The reader identifies your temporary examiner badge.",
+                  "\n\nOFFICE OF UNVERIFIED CONDITIONS — INQUIRY VIEW\n\n",
+                  "Three additional lines appear beneath the arrival record.",
+                  "\n\nSOURCE: EXISTING RESIDENTIAL RECORD\nINDEPENDENT VERIFICATION: NOT AVAILABLE\nRECORD STATUS: COMPLETE\n\n",
+                  "You study the three lines. They tell you very little about what actually happened."
+                ]
+              },
+              "family_portrait_photo": {
+                "kind": "action",
+                "if": {
+                  "has": "family_portrait_photo",
+                  "notFlag": "ch8_showroom_photo_verified"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_showroom_photo_verified": true
+                  }
+                },
+                "to": "ch8_arrival_record",
+                "result": [
+                  "You hold the complimentary family portrait against the window.",
+                  "The machine examines the official stamp on the back rather than the photograph.",
+                  "\n\nHOUSEHOLD RECORD — COMPLIMENTARY COPY\nSOURCE: HOUSE OF TOMORROW\nRESIDENTIAL ADDRESS: NOT PROVIDED\n\n",
+                  "The reader releases the photograph.",
+                  "You are relieved that someone, at least, knows where it came from."
+                ]
+              }
+            }
+          },
+          "ch8_arrival_correction": {
+            "mode": "narrative",
+            "scene": "neighborhood/arrival_terminal",
+            "effects": {
+              "set": {
+                "ch8_arrival_disputed": true
+              }
+            },
+            "text": [
+              "A little prompt appears.",
+              "\n\nARE YOU DISPUTING A COMPLETED RESIDENTIAL ARRIVAL?\n\n",
+              "You confirm.",
+              "\n\nARRIVAL DISCREPANCY REGISTERED\n\n",
+              "The arrival record remains marked COMPLETED.",
+              "A new line beneath it reads: CORRECTION REQUESTED.",
+              "You have apparently managed to be in two administrative states at the same time."
+            ],
+            "choices": [
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "RETURN TO THE ARRIVAL RECORD.",
+                "to": "ch8_arrival_record"
+              },
+              {
+                "id": "leave",
+                "kind": "action",
+                "text": "CONTINUE ALONG YOUR STREET.",
+                "to": "ch8_news_distributor"
+              }
+            ]
+          },
+          "ch8_news_distributor": {
+            "mode": "narrative",
+            "scene": "neighborhood/newspaper_distributor",
+            "text": [
+              "A small newspaper delivery trolley has stopped at the curb.",
+              "A mechanical arm swings toward a garden wall. There is a sharp burst of mechanical activity, followed by the sound of a newspaper landing in a little wire basket.",
+              "The arm turns toward the next house.",
+              "\n\nEVENING BULLETIN\nTHE NEWS DELIVERED WHILE IT IS STILL NEWS\n\n",
+              "A notice on the side reads KEEP CLEAR OF DELIVERY ARC. Beneath the headline board, a folded complimentary sample is caught halfway out of its slot."
+            ],
+            "choices": [
+              {
+                "id": "headline",
+                "kind": "action",
+                "text": "READ THE DISPLAYED HEADLINE.",
+                "to": "ch8_news_headline"
+              },
+              {
+                "id": "sample",
+                "kind": "action",
+                "text": "EXAMINE THE JAMMED FREE SAMPLE.",
+                "to": "ch8_news_sample",
+                "if": {
+                  "notFlag": "ch8_news_sample_closed"
+                }
+              },
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "WALK PAST THE DELIVERY TROLLEY.",
+                "to": "ch8_residential_houses"
+              }
+            ]
+          },
+          "ch8_news_headline": {
+            "mode": "focus",
+            "scene": "neighborhood/newspaper_distributor",
+            "focus": "neighborhood/news_headline",
+            "text": [
+              "HALF A MILLION BEGIN NEW LIFE OF LEISURE!",
+              "\n\nOUTPUT AT COMPANY FACILITIES UNCHANGED\n\n",
+              "The article describes the employees no longer required for company operations as having been released to spend more time at home.",
+              "You are beginning to take the phrase rather literally."
+            ],
+            "choices": [
+              {
+                "id": "sample",
+                "kind": "action",
+                "text": "EXAMINE THE JAMMED FREE SAMPLE.",
+                "to": "ch8_news_sample",
+                "if": {
+                  "notFlag": "ch8_news_sample_closed"
+                }
+              },
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "STEP AWAY FROM THE HEADLINE BOARD.",
+                "to": "ch8_news_distributor"
+              },
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "CONTINUE TOWARD HOME.",
+                "to": "ch8_residential_houses"
+              }
+            ]
+          },
+          "ch8_news_sample": {
+            "mode": "focus",
+            "scene": "neighborhood/newspaper_distributor",
+            "focus": "neighborhood/news_sample",
+            "text": [
+              "A folded paper protrudes from a narrow slot marked COMPLIMENTARY COPY.",
+              "A spring clip has caught one of its corners. The little button marked SAMPLE turns ineffectively beneath your finger.",
+              "A narrow release notch is accessible on the safe side of the panel. The loose end of the paper, however, is on the other side, inside the arc of the delivery arm."
+            ],
+            "choices": [
+              {
+                "id": "screw",
+                "text": "USE FLATHEAD SCREWDRIVER.",
+                "kind": "action",
+                "if": {
+                  "has": "ch7_flathead_screwdriver",
+                  "notFlag": "ch8_news_sample_closed"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_news_sample_closed": true
+                  }
+                },
+                "check": {
+                  "id": "ch8_news_screwdriver_card",
+                  "sides": 6,
+                  "need": 2
+                },
+                "pass": {
+                  "to": "ch8_news_taken",
+                  "effects": {
+                    "give": [
+                      "ch8_evening_bulletin"
+                    ],
+                    "set": {
+                      "ch8_news_sample_taken": true
+                    }
+                  },
+                  "result": [
+                    "The small flathead screwdriver fits the narrow release notch exactly.",
+                    "The little clip releases, and you draw the folded paper out of the sample slot."
+                  ]
+                },
+                "fail": {
+                  "to": "ch8_news_missed",
+                  "result": [
+                    "The clip slips back into place. Behind the panel, a roller pulls the entire sample out of reach.",
+                    "You withdraw your tool."
+                  ]
+                }
+              },
+              {
+                "id": "spoon",
+                "text": "USE TEASPOON.",
+                "kind": "action",
+                "if": {
+                  "has": "park_teaspoon",
+                  "notFlag": "ch8_news_sample_closed"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_news_sample_closed": true
+                  }
+                },
+                "check": {
+                  "id": "ch8_news_spoon_card",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "to": "ch8_news_taken",
+                  "effects": {
+                    "give": [
+                      "ch8_evening_bulletin"
+                    ],
+                    "set": {
+                      "ch8_news_sample_taken": true
+                    }
+                  },
+                  "result": [
+                    "You slip the edge of the teaspoon beneath the release clip from the safe side of the panel.",
+                    "The little clip releases, and you draw the folded paper out of the sample slot."
+                  ]
+                },
+                "fail": {
+                  "to": "ch8_news_missed",
+                  "result": [
+                    "The clip slips back into place. Behind the panel, a roller pulls the entire sample out of reach.",
+                    "You withdraw your tool."
+                  ]
+                }
+              },
+              {
+                "id": "reach",
+                "kind": "action",
+                "text": "PULL THE PAPER FREE BY HAND.",
+                "to": "ch8_news_commit",
+                "if": {
+                  "notFlag": "ch8_news_sample_closed"
+                }
+              },
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "LEAVE THE SAMPLE ALONE.",
+                "to": "ch8_news_distributor"
+              },
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "CONTINUE TOWARD HOME.",
+                "to": "ch8_residential_houses"
+              }
+            ],
+            "use": {
+              "ch7_flathead_screwdriver": {
+                "kind": "action",
+                "if": {
+                  "has": "ch7_flathead_screwdriver",
+                  "notFlag": "ch8_news_sample_closed"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_news_sample_closed": true
+                  }
+                },
+                "check": {
+                  "id": "ch8_news_screwdriver_use",
+                  "sides": 6,
+                  "need": 2
+                },
+                "pass": {
+                  "to": "ch8_news_taken",
+                  "effects": {
+                    "give": [
+                      "ch8_evening_bulletin"
+                    ],
+                    "set": {
+                      "ch8_news_sample_taken": true
+                    }
+                  },
+                  "result": [
+                    "The small flathead screwdriver fits the narrow release notch exactly.",
+                    "The little clip releases, and you draw the folded paper out of the sample slot."
+                  ]
+                },
+                "fail": {
+                  "to": "ch8_news_missed",
+                  "result": [
+                    "The clip slips back into place. Behind the panel, a roller pulls the entire sample out of reach.",
+                    "You withdraw your tool."
+                  ]
+                }
+              },
+              "park_teaspoon": {
+                "kind": "action",
+                "if": {
+                  "has": "park_teaspoon",
+                  "notFlag": "ch8_news_sample_closed"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_news_sample_closed": true
+                  }
+                },
+                "check": {
+                  "id": "ch8_news_spoon_use",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "to": "ch8_news_taken",
+                  "effects": {
+                    "give": [
+                      "ch8_evening_bulletin"
+                    ],
+                    "set": {
+                      "ch8_news_sample_taken": true
+                    }
+                  },
+                  "result": [
+                    "You slip the edge of the teaspoon beneath the release clip from the safe side of the panel.",
+                    "The little clip releases, and you draw the folded paper out of the sample slot."
+                  ]
+                },
+                "fail": {
+                  "to": "ch8_news_missed",
+                  "result": [
+                    "The clip slips back into place. Behind the panel, a roller pulls the entire sample out of reach.",
+                    "You withdraw your tool."
+                  ]
+                }
+              }
+            }
+          },
+          "ch8_news_commit": {
+            "mode": "narrative",
+            "scene": "neighborhood/newspaper_distributor",
+            "text": [
+              "You could catch the loose corner of the paper if you leaned around the side of the panel.",
+              "The delivery arm swings past with another tightly rolled newspaper.",
+              "\n\nKEEP CLEAR OF DELIVERY ARC\n\n",
+              "You have already learnt what the headline says."
+            ],
+            "choices": [
+              {
+                "id": "pull",
+                "kind": "action",
+                "text": "REACH FOR THE SAMPLE.",
+                "if": {
+                  "notFlag": "ch8_news_sample_closed"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_news_sample_closed": true
+                  }
+                },
+                "check": {
+                  "id": "ch8_news_bare_hand",
+                  "sides": 6,
+                  "need": 5
+                },
+                "pass": {
+                  "to": "ch8_news_taken",
+                  "effects": {
+                    "give": [
+                      "ch8_evening_bulletin"
+                    ],
+                    "set": {
+                      "ch8_news_sample_taken": true
+                    }
+                  },
+                  "result": [
+                    "You seize the folded corner and pull away just before the arm passes."
+                  ]
+                },
+                "fail": {
+                  "to": "ch8_f04"
+                }
+              },
+              {
+                "id": "reconsider",
+                "kind": "action",
+                "text": "THINK BETTER OF IT.",
+                "to": "ch8_news_sample"
+              }
+            ]
+          },
+          "ch8_news_taken": {
+            "mode": "narrative",
+            "scene": "neighborhood/newspaper_distributor",
+            "text": [
+              "The little complimentary copy is now in your hand.",
+              "You can read the rest of the news at your leisure.",
+              "You have apparently been granted quite a lot of leisure."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "CONTINUE TOWARD HOME.",
+                "to": "ch8_residential_houses"
+              }
+            ]
+          },
+          "ch8_news_missed": {
+            "mode": "narrative",
+            "scene": "neighborhood/newspaper_distributor",
+            "text": [
+              "The slot closes with a small metallic click.",
+              "\n\nNO COMPLIMENTARY COPIES AVAILABLE\n\n",
+              "You already know most of what has happened today. In fact, you have been there for much of it."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "CONTINUE TOWARD HOME.",
+                "to": "ch8_residential_houses"
+              }
+            ]
+          },
+          "ch8_f04": {
+            "mode": "narrative",
+            "scene": "neighborhood/newspaper_distributor",
+            "text": [
+              "Your fingers brush the paper.",
+              "The delivery arm swings toward you. It has a considerably more substantial construction than the newspapers it delivers.",
+              "You finally discover what is meant by breaking news."
+            ],
+            "choices": [
+              {
+                "id": "begin_again",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "ch8_residential_houses": {
+            "mode": "narrative",
+            "scene": "neighborhood/residential_houses",
+            "text": [
+              "You leave the delivery trolley to its work.",
+              "House after house passes on either side of you. Everything is familiar: the front paths, the hedges, the little repairs that have been made to the pavement.",
+              "You have walked this way hundreds of times without finding anything remarkable about it.",
+              "Today you are beginning to wonder how you ever managed it."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "CONTINUE ALONG THE STREET.",
+                "to": "ch8_refuse_service"
+              }
+            ]
+          },
+          "ch8_refuse_service": {
+            "mode": "narrative",
+            "scene": "neighborhood/household_service_truck",
+            "text": [
+              "An unattended municipal truck has parked beside a row of dustbins.",
+              "\n\nCOMBINED HOUSEHOLD REFUSE AND REPAIR SERVICE\nNOTHING WASTED\n\n",
+              "One side of the truck has a neat little repair window. At the other, a mechanical collection arm is attempting to pick up a dustbin.",
+              "A white mound of packing foam surrounds the bin. The arm retreats, dispenses a little more foam, and tries again.",
+              "The bin and its increasingly substantial surroundings occupy most of the pavement. You can still walk around the truck along the opposite pavement."
+            ],
+            "choices": [
+              {
+                "id": "repair",
+                "kind": "action",
+                "text": "EXAMINE THE REPAIR WINDOW.",
+                "to": "ch8_repair_window"
+              },
+              {
+                "id": "bin",
+                "kind": "action",
+                "text": "EXAMINE THE REFUSE COLLECTOR.",
+                "to": "ch8_refuse_label"
+              },
+              {
+                "id": "around",
+                "kind": "action",
+                "text": "WALK AROUND THE TRUCK.",
+                "to": "ch8_refuse_around"
+              }
+            ]
+          },
+          "ch8_repair_window": {
+            "mode": "focus",
+            "scene": "neighborhood/household_service_truck",
+            "focus": "neighborhood/repair_exchange",
+            "text": [
+              "The little window has a shallow inspection shelf and a drawer beneath it.",
+              "\n\nHOUSEHOLD REPAIR EXCHANGE\nDAMAGED ARTICLES ACCEPTED FOR RECOVERABLE MATERIAL",
+              "\n\nSTANDARD REPLACEMENT COMPONENTS ISSUED SUBJECT TO MATERIAL VALUE\n\n",
+              "You notice that the replacement components are stored on one side of the machine, and whatever is accepted as material disappears into the other.",
+              "It doesn't appear that the two ever meet."
+            ],
+            "choices": [
+              {
+                "id": "bits",
+                "text": "SHOW PILE OF BROKEN BITS.",
+                "kind": "action",
+                "if": {
+                  "has": "broken_property_bits",
+                  "notFlag": "ch8_repair_exchange_done"
+                },
+                "to": "ch8_repair_quote",
+                "result": [
+                  "You hold up the assortment of bent metal and cracked plastic.",
+                  "The little inspection window lights up."
+                ]
+              },
+              {
+                "id": "stapler",
+                "text": "SHOW RED SWANGLINE STAPLER.",
+                "kind": "action",
+                "if": {
+                  "has": "red_stapler",
+                  "notFlag": "ch8_stapler_origin_checked"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_stapler_origin_checked": true
+                  }
+                },
+                "to": "ch8_repair_window",
+                "result": [
+                  "You hold the Swangline stapler up to the inspection window. The machine reads the maker's name.",
+                  "\n\nARTICLE TYPE: OFFICE EQUIPMENT\nOWNERSHIP: NOT ESTABLISHED\nREPAIR: NOT INDICATED\n\n",
+                  "It makes no attempt to take the stapler.",
+                  "You would have been rather surprised if it had reached a conclusion after all these years."
+                ]
+              },
+              {
+                "id": "bin",
+                "kind": "action",
+                "text": "EXAMINE THE REFUSE COLLECTOR.",
+                "to": "ch8_refuse_label"
+              },
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "STEP AWAY FROM THE REPAIR WINDOW.",
+                "to": "ch8_refuse_service"
+              },
+              {
+                "id": "around",
+                "kind": "action",
+                "text": "WALK AROUND THE TRUCK.",
+                "to": "ch8_refuse_around"
+              }
+            ],
+            "show": {
+              "broken_property_bits": {
+                "kind": "action",
+                "if": {
+                  "has": "broken_property_bits",
+                  "notFlag": "ch8_repair_exchange_done"
+                },
+                "to": "ch8_repair_quote",
+                "result": [
+                  "You hold up the assortment of bent metal and cracked plastic.",
+                  "The little inspection window lights up."
+                ]
+              },
+              "red_stapler": {
+                "kind": "action",
+                "if": {
+                  "has": "red_stapler",
+                  "notFlag": "ch8_stapler_origin_checked"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_stapler_origin_checked": true
+                  }
+                },
+                "to": "ch8_repair_window",
+                "result": [
+                  "You hold the Swangline stapler up to the inspection window. The machine reads the maker's name.",
+                  "\n\nARTICLE TYPE: OFFICE EQUIPMENT\nOWNERSHIP: NOT ESTABLISHED\nREPAIR: NOT INDICATED\n\n",
+                  "It makes no attempt to take the stapler.",
+                  "You would have been rather surprised if it had reached a conclusion after all these years."
+                ]
+              }
+            }
+          },
+          "ch8_repair_quote": {
+            "mode": "narrative",
+            "scene": "neighborhood/household_service_truck",
+            "text": [
+              "The machine examines the fragments.",
+              "\n\nORIGINAL ARTICLE: UNRECOGNIZABLE\nRECOVERABLE MATERIAL: SUFFICIENT",
+              "\n\nONE STANDARD HOUSEHOLD REPAIR COMPONENT AVAILABLE\n\n",
+              "A small illustration shows a rubber washer.",
+              "The machine appears to be offering an exchange, rather than a repair."
+            ],
+            "choices": [
+              {
+                "id": "exchange",
+                "kind": "action",
+                "text": "EXCHANGE THE BROKEN BITS FOR THE WASHER.",
+                "to": "ch8_repair_exchanged",
+                "if": {
+                  "has": "broken_property_bits",
+                  "notFlag": "ch8_repair_exchange_done"
+                },
+                "effects": {
+                  "take": [
+                    "broken_property_bits"
+                  ],
+                  "give": [
+                    "ch8_household_washer"
+                  ],
+                  "set": {
+                    "ch8_repair_exchange_done": true
+                  }
+                }
+              },
+              {
+                "id": "keep",
+                "kind": "action",
+                "text": "KEEP THE BROKEN BITS.",
+                "to": "ch8_repair_window"
+              }
+            ]
+          },
+          "ch8_repair_exchanged": {
+            "mode": "narrative",
+            "scene": "neighborhood/household_service_truck",
+            "text": [
+              "You deposit the broken fragments in the drawer.",
+              "A small paper packet drops into the collection cup.",
+              "\n\nSTANDARD HOUSEHOLD REPAIR COMPONENT — RUBBER SEALING WASHER\n\n",
+              "A drawer closes. The display lights up.",
+              "\n\nREPAIR SUCCESSFULLY COMPLETED\n\n",
+              "You examine the packet. At least this appears to be something you could use."
+            ],
+            "choices": [
+              {
+                "id": "bin",
+                "kind": "action",
+                "text": "EXAMINE THE REFUSE COLLECTOR.",
+                "to": "ch8_refuse_label"
+              },
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "STEP AWAY FROM THE REPAIR WINDOW.",
+                "to": "ch8_refuse_service"
+              },
+              {
+                "id": "around",
+                "kind": "action",
+                "text": "WALK AROUND THE TRUCK.",
+                "to": "ch8_refuse_around"
+              }
+            ]
+          },
+          "ch8_refuse_label": {
+            "mode": "focus",
+            "scene": "neighborhood/household_service_truck",
+            "focus": "neighborhood/refuse_label",
+            "text": [
+              "A folded paper collection tag hangs from the bin on a wire clip. One face reads COLLECT. The other reads RETURN TO HOUSEHOLD.",
+              "The fold has come loose. A draught from the truck opens it, then closes it again.",
+              "A little scanner passes over the tag.",
+              "\n\nCOLLECT",
+              "\n\nRETURN TO HOUSEHOLD",
+              "\n\nCOLLECT\n\n",
+              "A nozzle deposits another dollop of foam beside the wheel."
+            ],
+            "choices": [
+              {
+                "id": "fold",
+                "kind": "action",
+                "text": "FOLD THE TAG CLOSED.",
+                "to": "ch8_refuse_label",
+                "if": {
+                  "notFlag": "ch8_refuse_fold_tried"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_refuse_fold_tried": true
+                  }
+                },
+                "result": [
+                  "You fold the tag so COLLECT is visible. You take your hand away as the arm starts another cycle.",
+                  "The tag springs open.",
+                  "\n\nRETURN TO HOUSEHOLD\n\n",
+                  "Another little spurt of foam lands beside the bin."
+                ]
+              },
+              {
+                "id": "staple",
+                "text": "USE RED SWANGLINE STAPLER.",
+                "kind": "action",
+                "if": {
+                  "has": "red_stapler",
+                  "notFlag": "ch8_refuse_label_fixed"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_refuse_label_fixed": true,
+                    "ch8_refuse_route": "stapler"
+                  }
+                },
+                "to": "ch8_refuse_cleared",
+                "result": [
+                  "You refold the two sides of the tag and staple the paper edges together, leaving COLLECT visible.",
+                  "The scanner passes over the tag.",
+                  "\n\nCOLLECTION INSTRUCTIONS CONFIRMED\n\n",
+                  "The arm lifts the bin and the foam around it in one piece.",
+                  "You have finally found a perfectly ordinary reason to carry a stapler."
+                ]
+              },
+              {
+                "id": "cartridge",
+                "text": "USE ONE-CHARGE FOAM-RELEASE CARTRIDGE.",
+                "kind": "action",
+                "if": {
+                  "has": "ch5_foam_release_cartridge",
+                  "notFlag": "ch8_refuse_foam_cleared"
+                },
+                "effects": {
+                  "take": [
+                    "ch5_foam_release_cartridge"
+                  ],
+                  "set": {
+                    "ch8_refuse_foam_cleared": true,
+                    "ch8_refuse_route": "cartridge"
+                  }
+                },
+                "to": "ch8_refuse_cleared",
+                "result": [
+                  "You recognize the white material. It looks remarkably like the foam used in the security park.",
+                  "You break the seal on the pocket applicator and use its single charge at the edge of the mound.",
+                  "The foam collapses into a pale puddle. You step around the bin before the collector begins its next attempt."
+                ]
+              },
+              {
+                "id": "paper",
+                "text": "USE EVENING BULLETIN.",
+                "kind": "action",
+                "if": {
+                  "has": "ch8_evening_bulletin",
+                  "notFlag": "ch8_refuse_label_fixed"
+                },
+                "to": "ch8_refuse_paper_offer",
+                "result": [
+                  "The folded evening bulletin is considerably stiffer than the loose paper tag.",
+                  "You could use it as a backing to keep the tag folded. It would have to stay with the bin."
+                ]
+              },
+              {
+                "id": "around",
+                "kind": "action",
+                "text": "WALK AROUND THE TRUCK.",
+                "to": "ch8_refuse_around"
+              },
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "STEP AWAY FROM THE COLLECTOR.",
+                "to": "ch8_refuse_service"
+              }
+            ],
+            "use": {
+              "red_stapler": {
+                "kind": "action",
+                "if": {
+                  "has": "red_stapler",
+                  "notFlag": "ch8_refuse_label_fixed"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_refuse_label_fixed": true,
+                    "ch8_refuse_route": "stapler"
+                  }
+                },
+                "to": "ch8_refuse_cleared",
+                "result": [
+                  "You refold the two sides of the tag and staple the paper edges together, leaving COLLECT visible.",
+                  "The scanner passes over the tag.",
+                  "\n\nCOLLECTION INSTRUCTIONS CONFIRMED\n\n",
+                  "The arm lifts the bin and the foam around it in one piece.",
+                  "You have finally found a perfectly ordinary reason to carry a stapler."
+                ]
+              },
+              "ch5_foam_release_cartridge": {
+                "kind": "action",
+                "if": {
+                  "has": "ch5_foam_release_cartridge",
+                  "notFlag": "ch8_refuse_foam_cleared"
+                },
+                "effects": {
+                  "take": [
+                    "ch5_foam_release_cartridge"
+                  ],
+                  "set": {
+                    "ch8_refuse_foam_cleared": true,
+                    "ch8_refuse_route": "cartridge"
+                  }
+                },
+                "to": "ch8_refuse_cleared",
+                "result": [
+                  "You recognize the white material. It looks remarkably like the foam used in the security park.",
+                  "You break the seal on the pocket applicator and use its single charge at the edge of the mound.",
+                  "The foam collapses into a pale puddle. You step around the bin before the collector begins its next attempt."
+                ]
+              },
+              "ch8_evening_bulletin": {
+                "kind": "action",
+                "if": {
+                  "has": "ch8_evening_bulletin",
+                  "notFlag": "ch8_refuse_label_fixed"
+                },
+                "to": "ch8_refuse_paper_offer",
+                "result": [
+                  "The folded evening bulletin is considerably stiffer than the loose paper tag.",
+                  "You could use it as a backing to keep the tag folded. It would have to stay with the bin."
+                ]
+              }
+            }
+          },
+          "ch8_refuse_paper_offer": {
+            "mode": "narrative",
+            "scene": "neighborhood/household_service_truck",
+            "text": [
+              "You could fold the newspaper around the loose tag and tuck it beneath the wire clip.",
+              "The collector would take the newspaper away with the bin.",
+              "You consider how much more of today's news you really need."
+            ],
+            "choices": [
+              {
+                "id": "attach",
+                "kind": "action",
+                "text": "USE THE BULLETIN AS BACKING AND LEAVE IT WITH THE BIN.",
+                "to": "ch8_refuse_cleared",
+                "if": {
+                  "has": "ch8_evening_bulletin",
+                  "notFlag": "ch8_refuse_label_fixed"
+                },
+                "effects": {
+                  "take": [
+                    "ch8_evening_bulletin"
+                  ],
+                  "set": {
+                    "ch8_refuse_label_fixed": true,
+                    "ch8_refuse_route": "bulletin"
+                  }
+                },
+                "result": [
+                  "You fold the paper around the tag and secure it under the clip with COLLECT visible.",
+                  "The scanner passes over it.",
+                  "\n\nCOLLECTION INSTRUCTIONS CONFIRMED\n\n",
+                  "The arm lifts the bin and its surroundings, along with the evening bulletin."
+                ]
+              },
+              {
+                "id": "keep",
+                "kind": "action",
+                "text": "KEEP YOUR NEWSPAPER.",
+                "to": "ch8_refuse_label"
+              }
+            ]
+          },
+          "ch8_refuse_cleared": {
+            "mode": "narrative",
+            "scene": "neighborhood/household_service_truck",
+            "text": [
+              {
+                "desc": "The collection arm retreats into the truck. For once, it appears to have completed its intended task.",
+                "if": {
+                  "flag": "ch8_refuse_label_fixed"
+                }
+              },
+              {
+                "desc": "The pale puddle spreads harmlessly toward the gutter. The truck continues examining its bin.",
+                "if": {
+                  "flag": "ch8_refuse_foam_cleared"
+                }
+              },
+              "There is now enough space for you to get past.",
+              "You continue along the pavement."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "CONTINUE TOWARD YOUR HOUSE.",
+                "to": "ch8_last_houses"
+              }
+            ]
+          },
+          "ch8_refuse_around": {
+            "mode": "narrative",
+            "scene": "neighborhood/household_service_truck",
+            "text": [
+              "You step onto the ordinary crossing at the end of the row, walk along the opposite pavement, and cross back beyond the truck.",
+              "By the time you look back, the mound beside the dustbin is a little larger.",
+              "The machine appears to have found a reliable way of increasing the quantity of refuse."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "CONTINUE TOWARD YOUR HOUSE.",
+                "to": "ch8_last_houses",
+                "effects": {
+                  "set": {
+                    "ch8_refuse_route": "around"
+                  }
+                }
+              }
+            ]
+          },
+          "ch8_last_houses": {
+            "mode": "narrative",
+            "scene": "neighborhood/last_houses",
+            "text": [
+              {
+                "desc": "You have come home with a little fewer broken things than you started with.",
+                "if": {
+                  "flag": "ch8_repair_exchange_done"
+                }
+              },
+              {
+                "desc": "You are pleased that something from your former desk has finally performed its original function.",
+                "if": {
+                  "flagIs": [
+                    "ch8_refuse_route",
+                    "stapler"
+                  ]
+                }
+              },
+              "The fronts of the last few houses come into view.",
+              "You can see the familiar gap between the hedges farther up the street.",
+              "You would very much like this to be the last machine you have to deal with today."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "CONTINUE TOWARD YOUR HOUSE.",
+                "to": "ch8_street_lighting"
+              }
+            ]
+          },
+          "ch8_street_lighting": {
+            "mode": "narrative",
+            "scene": "neighborhood/street_lighting",
+            "text": [
+              "At the last bend in the pavement stands a municipal streetlamp.",
+              "It is getting dark. The lamp isn't lit.",
+              "A small control box on the side of the post bears a rather reassuring sign.",
+              "\n\nON-DEMAND STREET LIGHTING\nLIGHT ONLY WHERE NEEDED\n\n",
+              "Below it is an illuminated arrow pointing to a hand lever. There is still enough daylight to see the pavement."
+            ],
+            "choices": [
+              {
+                "id": "examine",
+                "kind": "action",
+                "text": "EXAMINE THE LIGHTING CONTROL.",
+                "to": "ch8_lighting_control"
+              },
+              {
+                "id": "walk",
+                "kind": "action",
+                "text": "WALK CAREFULLY ALONG THE PAVEMENT.",
+                "to": "ch8_lighting_passed",
+                "effects": {
+                  "set": {
+                    "ch8_lighting_route": "ordinary"
+                  }
+                }
+              }
+            ]
+          },
+          "ch8_lighting_control": {
+            "mode": "focus",
+            "scene": "neighborhood/street_lighting",
+            "focus": "neighborhood/lighting_control",
+            "text": [
+              "The flat end of a spring-loaded lever protrudes from the little control box. A metal guard runs beneath it.",
+              "\n\nKEEP LEVER DEPRESSED FOR DURATION OF JOURNEY\n\n",
+              "A smaller panel reads AUTOMATIC CUT-OFF AFTER ONE MINUTE.",
+              "You look at the lever. You look at the stretch of pavement it is supposed to illuminate."
+            ],
+            "choices": [
+              {
+                "id": "try",
+                "kind": "action",
+                "text": "PRESS THE LEVER DOWN.",
+                "to": "ch8_lighting_control",
+                "if": {
+                  "notFlag": "ch8_lighting_tested"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_lighting_tested": true
+                  }
+                },
+                "result": [
+                  "The streetlamp lights up. The pavement ahead is beautifully illuminated.",
+                  "You let go of the lever.",
+                  "The lamp goes out.",
+                  "You will apparently have to stay here until you get home."
+                ]
+              },
+              {
+                "id": "band",
+                "text": "USE RUBBER-BAND BALL.",
+                "kind": "action",
+                "if": {
+                  "has": "rubber_band_ball",
+                  "notFlag": "ch8_lighting_band_used"
+                },
+                "to": "ch8_lighting_band_offer"
+              },
+              {
+                "id": "walk",
+                "kind": "action",
+                "text": "WALK CAREFULLY ALONG THE PAVEMENT.",
+                "to": "ch8_lighting_passed",
+                "effects": {
+                  "set": {
+                    "ch8_lighting_route": "ordinary"
+                  }
+                }
+              },
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "STEP AWAY FROM THE CONTROL.",
+                "to": "ch8_street_lighting"
+              }
+            ],
+            "use": {
+              "rubber_band_ball": {
+                "kind": "action",
+                "if": {
+                  "has": "rubber_band_ball",
+                  "notFlag": "ch8_lighting_band_used"
+                },
+                "to": "ch8_lighting_band_offer"
+              }
+            }
+          },
+          "ch8_lighting_band_offer": {
+            "mode": "focus",
+            "scene": "neighborhood/street_lighting",
+            "focus": "neighborhood/lighting_control",
+            "text": [
+              "You could peel a rubber band from the outside of the ball and loop it around the end of the lever and its guard.",
+              "It would hold the lever down long enough for you to get past.",
+              "You would have to leave that one rubber band behind."
+            ],
+            "choices": [
+              {
+                "id": "band",
+                "kind": "action",
+                "text": "LEAVE ONE RUBBER BAND HOLDING THE LEVER DOWN.",
+                "to": "ch8_lighting_passed",
+                "if": {
+                  "has": "rubber_band_ball",
+                  "notFlag": "ch8_lighting_band_used"
+                },
+                "effects": {
+                  "set": {
+                    "ch8_lighting_band_used": true,
+                    "ch8_lighting_route": "band"
+                  }
+                },
+                "result": [
+                  "You peel away one of the outer bands and loop it around the lever and the guard.",
+                  "The lever stays down. The streetlamp lights up.",
+                  "The rest of the rubber-band ball is still quite substantial."
+                ]
+              },
+              {
+                "id": "keep",
+                "kind": "action",
+                "text": "KEEP YOUR RUBBER BAND.",
+                "to": "ch8_lighting_control"
+              }
+            ]
+          },
+          "ch8_lighting_passed": {
+            "mode": "narrative",
+            "scene": "neighborhood/street_lighting",
+            "text": [
+              {
+                "desc": "The lamp illuminates the pavement all the way to the gap in the hedges. You walk on, leaving the lever depressed behind you.",
+                "if": {
+                  "flagIs": [
+                    "ch8_lighting_route",
+                    "band"
+                  ]
+                }
+              },
+              {
+                "desc": "You follow the familiar edge of the pavement in the remaining daylight. You can see well enough, and nothing prevents you from continuing.",
+                "if": {
+                  "flagIs": [
+                    "ch8_lighting_route",
+                    "ordinary"
+                  ]
+                }
+              },
+              "There it is, just beyond the bend."
+            ],
+            "choices": [
+              {
+                "id": "home",
+                "kind": "action",
+                "text": "GO TO YOUR HOUSE.",
+                "to": "ch8_front_door"
+              }
+            ]
+          },
+          "ch8_front_door": {
+            "mode": "narrative",
+            "scene": "neighborhood/own_front_door",
+            "text": [
+              "You turn through the familiar gap in the hedges and walk up your own front path.",
+              "You are home.",
+              {
+                "desc": "You feel able, at last, to confirm the residential arrival record.",
+                "if": {
+                  "flag": "ch8_arrival_record_seen"
+                }
+              },
+              {
+                "desc": "You glance at the little plant. At least one of you received some attention on the way home.",
+                "if": {
+                  "has": "desk_plant",
+                  "flag": "ch8_plant_watered"
+                }
+              },
+              "You stop in front of your front door.",
+              "For the first time today, the next door you need to open is your own.",
+              "END CHAPTER 8."
             ],
             "choices": [
               {

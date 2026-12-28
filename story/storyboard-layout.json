@@ -1502,6 +1502,135 @@
           }
         ]
       }
+    },
+    "chapter-08": {
+      "positions": {},
+      "layoutRevision": 1,
+      "timeline": {
+        "note": "Owner-authorized public Chapter 8 narrative review; not for gameplay. Incidents grouped in narrative order; four fatality drafts and one surviving terminal.",
+        "incidents": [
+          {
+            "id": "pavement",
+            "title": "Pavement improvements and crossing",
+            "nodes": [
+              "ch8_arrival",
+              "ch8_pavement_works",
+              "ch8_pavement_information",
+              "ch8_pavement_machine",
+              "ch8_pavement_commit",
+              "ch8_pavement_success",
+              "ch8_f01",
+              "ch8_crossing"
+            ]
+          },
+          {
+            "id": "neighbor",
+            "title": "Neighbor's garden and water conservation",
+            "nodes": [
+              "ch8_neighbor_gate",
+              "ch8_neighbor_permission",
+              "ch8_garden",
+              "ch8_garden_detector",
+              "ch8_garden_wet",
+              "ch8_garden_dry"
+            ]
+          },
+          {
+            "id": "shops",
+            "title": "Neighborhood shops, account and bottle return",
+            "nodes": [
+              "ch8_shops_approach",
+              "ch8_grocer",
+              "ch8_grocer_account",
+              "ch8_bottle_return",
+              "ch8_bottle_commit",
+              "ch8_token_recovered",
+              "ch8_f02"
+            ]
+          },
+          {
+            "id": "post",
+            "title": "Postal forwarding and next block",
+            "nodes": [
+              "ch8_post_box",
+              "ch8_post_forward",
+              "ch8_post_confirmation",
+              "ch8_next_block"
+            ]
+          },
+          {
+            "id": "utilities",
+            "title": "Utility crossing and fixed footway",
+            "nodes": [
+              "ch8_utility_crossing",
+              "ch8_bridge_control",
+              "ch8_bridge_held",
+              "ch8_bridge_commit",
+              "ch8_bridge_ran",
+              "ch8_f03",
+              "ch8_service_footway",
+              "ch8_service_indicators",
+              "ch8_footway_exit"
+            ]
+          },
+          {
+            "id": "arrival",
+            "title": "Own street and residential arrival record",
+            "nodes": [
+              "ch8_residential_lane",
+              "ch8_arrival_terminal",
+              "ch8_arrival_record",
+              "ch8_arrival_correction"
+            ]
+          },
+          {
+            "id": "bulletin",
+            "title": "Automatic evening bulletin delivery",
+            "nodes": [
+              "ch8_news_distributor",
+              "ch8_news_headline",
+              "ch8_news_sample",
+              "ch8_news_commit",
+              "ch8_news_taken",
+              "ch8_news_missed",
+              "ch8_f04"
+            ]
+          },
+          {
+            "id": "refuse",
+            "title": "Household refuse and repair service",
+            "nodes": [
+              "ch8_residential_houses",
+              "ch8_refuse_service",
+              "ch8_repair_window",
+              "ch8_repair_quote",
+              "ch8_repair_exchanged",
+              "ch8_refuse_label",
+              "ch8_refuse_paper_offer",
+              "ch8_refuse_cleared",
+              "ch8_refuse_around"
+            ]
+          },
+          {
+            "id": "lighting",
+            "title": "Last houses and on-demand lighting",
+            "nodes": [
+              "ch8_last_houses",
+              "ch8_street_lighting",
+              "ch8_lighting_control",
+              "ch8_lighting_band_offer",
+              "ch8_lighting_passed"
+            ]
+          },
+          {
+            "id": "home",
+            "title": "Your own front door",
+            "nodes": [
+              "ch8_front_door"
+            ]
+          }
+        ]
+      }
     }
   }
 }

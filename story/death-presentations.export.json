@@ -1229,6 +1229,138 @@
       },
       "popupStatus": "owner-approved",
       "readyForGameplay": true
+    },
+    {
+      "id": "chapter-08:ch8_f01",
+      "when": {
+        "end": "chapter-08:ch8_f01"
+      },
+      "title": "SURFACE RESTORED",
+      "body": [
+        "Thank you for helping us maintain a uniform pavement."
+      ],
+      "narrativeBeat": "Thank you for helping us maintain a uniform pavement.",
+      "artwork": {
+        "id": "neighborhood/ch8_surface_restored",
+        "status": "approved",
+        "dimensions": [
+          314,
+          206
+        ],
+        "scale": 2,
+        "selectedPath": "docs/chapter-08/artwork/review/batch-f/F01_ch8_surface_restored_v01_314x206.png",
+        "generatedPath": null,
+        "proposedPath": "art/deaths/ch8_surface_restored.png",
+        "selectedSource": {
+          "repository": "InterstellarHarvest/CYOA-storyboard",
+          "branch": "art/ch08-neighborhood-review-20261225",
+          "path": "docs/chapter-08/artwork/review/batch-f/F01_ch8_surface_restored_v01_314x206.png",
+          "gitBlob": "34f05dfec9b57279507c808c3fe055202940a19d",
+          "sha256": "758725c5bc7219e5266137b2b24c6c8bd3f34da2bf117e360456ee39f6b16e02",
+          "dimensions": "314x206"
+        }
+      },
+      "popupStatus": "owner-approved",
+      "readyForGameplay": true
+    },
+    {
+      "id": "chapter-08:ch8_f02",
+      "when": {
+        "end": "chapter-08:ch8_f02"
+      },
+      "title": "DEPOSIT RECEIVED",
+      "body": [
+        "Your container has been accepted. No further action is required."
+      ],
+      "narrativeBeat": "Your container has been accepted. No further action is required.",
+      "artwork": {
+        "id": "neighborhood/ch8_deposit_received",
+        "status": "approved",
+        "dimensions": [
+          314,
+          206
+        ],
+        "scale": 2,
+        "selectedPath": "docs/chapter-08/artwork/review/batch-f/F02_ch8_deposit_received_v01_314x206.png",
+        "generatedPath": null,
+        "proposedPath": "art/deaths/ch8_deposit_received.png",
+        "selectedSource": {
+          "repository": "InterstellarHarvest/CYOA-storyboard",
+          "branch": "art/ch08-neighborhood-review-20261225",
+          "path": "docs/chapter-08/artwork/review/batch-f/F02_ch8_deposit_received_v01_314x206.png",
+          "gitBlob": "0ce1c935dd3988ac9974ddc35fcf9f88036eb4c8",
+          "sha256": "7d49b124e8449a874f08397242c319158b6803ea83fc64c99461904bb63da252",
+          "dimensions": "314x206"
+        }
+      },
+      "popupStatus": "owner-approved",
+      "readyForGameplay": true
+    },
+    {
+      "id": "chapter-08:ch8_f03",
+      "when": {
+        "end": "chapter-08:ch8_f03"
+      },
+      "title": "NO INTERRUPTION TO SERVICES",
+      "body": [
+        "All municipal utilities are operating normally."
+      ],
+      "narrativeBeat": "All municipal utilities are operating normally.",
+      "artwork": {
+        "id": "neighborhood/ch8_no_interruption",
+        "status": "approved",
+        "dimensions": [
+          314,
+          206
+        ],
+        "scale": 2,
+        "selectedPath": "docs/chapter-08/artwork/review/batch-f/F03_ch8_no_interruption_v01_314x206.png",
+        "generatedPath": null,
+        "proposedPath": "art/deaths/ch8_no_interruption.png",
+        "selectedSource": {
+          "repository": "InterstellarHarvest/CYOA-storyboard",
+          "branch": "art/ch08-neighborhood-review-20261225",
+          "path": "docs/chapter-08/artwork/review/batch-f/F03_ch8_no_interruption_v01_314x206.png",
+          "gitBlob": "9b80c449b3b44d6523742567960b9df94483ff29",
+          "sha256": "9124063f49d2b9d3d8cf8a0081d4c3b9249000cb54802e82f5ec77037ba63bc4",
+          "dimensions": "314x206"
+        }
+      },
+      "popupStatus": "owner-approved",
+      "readyForGameplay": true
+    },
+    {
+      "id": "chapter-08:ch8_f04",
+      "when": {
+        "end": "chapter-08:ch8_f04"
+      },
+      "title": "BREAKING NEWS",
+      "body": [
+        "The evening edition has been delivered."
+      ],
+      "narrativeBeat": "The evening edition has been delivered.",
+      "artwork": {
+        "id": "neighborhood/ch8_breaking_news",
+        "status": "approved",
+        "dimensions": [
+          314,
+          206
+        ],
+        "scale": 2,
+        "selectedPath": "docs/chapter-08/artwork/review/batch-f/F04_ch8_breaking_news_v01_314x206.png",
+        "generatedPath": null,
+        "proposedPath": "art/deaths/ch8_breaking_news.png",
+        "selectedSource": {
+          "repository": "InterstellarHarvest/CYOA-storyboard",
+          "branch": "art/ch08-neighborhood-review-20261225",
+          "path": "docs/chapter-08/artwork/review/batch-f/F04_ch8_breaking_news_v01_314x206.png",
+          "gitBlob": "66d733b791ff54981eca4a0d11b4f746353e4c0a",
+          "sha256": "03dafe868e18e8969953ab034388b2fc1bd93d9277ff6d79d2d47c2d6e87034f",
+          "dimensions": "314x206"
+        }
+      },
+      "popupStatus": "owner-approved",
+      "readyForGameplay": true
     }
   ]
 }

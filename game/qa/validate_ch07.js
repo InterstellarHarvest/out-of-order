@@ -7,11 +7,11 @@
 //               reused) with assetPath = its path and its notes naming the bytes first; exactly the storyboard installation manifest
 //   conditional the 69 approved references (art/transportation.conditional-art.json): bytes; 64 bound with exactly the storyboard
 //               proposal's states; the five result cues installed but unbound (owner ruling 4)
-//   registry    scope (Prologue + Chapters 1-7), the pinned projection, no pending binding (reconciled), 19 cast names, the profiles
+//   registry    scope (Prologue + Chapters 1-8), the pinned projection, no Chapter 7 binding pending (reconciled), 19 cast names, the profiles
 //   build       every record built at its canonical path, integrated (or reused), unbound; the canonical scene states and
 //               conditional states are built as authored; the eight deaths reach the death runtime, owner-approved, integrated
 //               art at 314x206 x2 (out of build.art, as for Chapters 1, 2, 4, 5 and 6)
-//   narrative   181 nodes, 33 SHOW / USE, 50 check ids, 8 fatal endings, one surviving ending with BEGIN AGAIN, no Chapter 8
+//   narrative   181 nodes, 33 SHOW / USE, 50 check ids, 8 fatal endings, one surviving ending, which hands off into Chapter 8 (docs/117)
 //   rulings     the owner's five rulings (2026-12-19/20)
 //   earlier     Prologue - Chapter 5 equal game main's build; Chapter 6 only its four departures hand off into Chapter 7
 //   bridge      the four Chapter 6 departures on real playthroughs: one CONTINUE into ch7_arrival, state carried, the route's
@@ -21,7 +21,7 @@
 //   starts      the Chapter 7 review starts (build-review-starts-ch07.js): every target has a real playthrough
 //   inventory   every SHOW / USE start: the item held, the gesture goes where the entry says; every pickup gives its item once
 //   deaths      each of the eight fatal endings on a real playthrough: its popup, RETRY and CHECKPOINT restore points
-//   exit        ch7_final_exit from each of its three ways in: BEGIN AGAIN only
+//   exit        ch7_final_exit from each of its three ways in: one CONTINUE into Chapter 8 (docs/117; BEGIN AGAIN until it existed)
 //   walk        the importer's Chapter 7 policy (barrier + witness chapter, recorded routes, relational cover) and its proofs
 //   saves       every Chapter 6 save written by game main 8687001 migrates into this build and its departures cross into Chapter
 //               7 carrying everything; every Chapter 7 review start saves and resumes to the identical state
@@ -51,7 +51,9 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // Reconciled (docs/116 section 14): storyboard PR #98 (merge b9d4a8e65bf99a760166d7c3a1d592c4b3588c5f) gave each record its production assetPath and was
 // published from game main 0d1011b as integrating the 161 approved records (the five reuses stay reused); the pending binding
 // is gone. Before it: storyboard main 424c22a, the merge of PR #97 (parents dea106f + 9a030c3; story/ as fb7c632).
-const LOCK_PIN = 'b9d4a8e65bf99a760166d7c3a1d592c4b3588c5f'; // storyboard main: the merge of PR #98, the Chapter 7 art reconciliation
+// docs/117: Chapter 8 integration, pinned to the storyboard review branch integration/ch08-gameplay-20261227 until its merge. Chapter 7
+// changed only at its exit (the hand-off into Chapter 8). Before it: storyboard main b9d4a8e, the merge of PR #98.
+const LOCK_PIN = '4e59bec00ab594b3275c7eeb5f0c156dd3a38a82';
 const REGISTERED = 'c325308624d511033fa981ee63e46cf896cfd6bc'; // the storyboard revision the PNGs and conditional references were copied from
 const SHA_SET = 'c4c31403d853a7d1d407fdb25c46f56e2d79a3a01878c666c4881b49de6dfaae'; // sha256 of the 161 sorted SHA-256s of CH7_INSTALLATION_MANIFEST_20261219.json records
 const REF_SET = 'df06911c8bb6ea6aca3268c09d2fdb1dfc4faa3b2f99f93150ff3ccfad2d0ed6'; // sha256 of the 69 sorted SHA-256s of CH7_CONDITIONAL_ART_PROPOSAL_20261219.json references
@@ -166,11 +168,11 @@ const scanJson = (v, fn) => JSON.stringify(v, (k, x) => { fn(k, x); return x; })
 // 3. Registry and scope -----------------------------------------------------------------------------------------------
 {
   const g = 'registry', CFG = J('tools/story-sync/config.json'), SET = J('story/runtime-settings.json');
-  const all = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05', 'chapter-06', 'chapter-07'];
-  check(g, 'scope: Prologue + Chapters 1-7 in the allowlist, the lock and the build; nothing unconsumed', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
-  check(g, 'the projection is pinned to storyboard main ' + LOCK_PIN.slice(0, 7), LOCK.revision === LOCK_PIN, LOCK.revision);
+  const all = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05', 'chapter-06', 'chapter-07', 'chapter-08'];
+  check(g, 'scope: Prologue + Chapters 1-8 in the allowlist, the lock and the build; nothing unconsumed', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
+  check(g, 'the projection is pinned to storyboard ' + LOCK_PIN.slice(0, 7), LOCK.revision === LOCK_PIN, LOCK.revision);
   check(g, 'Chapter 7 keeps its canonical title and opens at ch7_arrival', (build.chapters.find((c) => c.id === CH) || {}).title === 'Chapter 7 — Going Nowhere' && C7.title === 'Going Nowhere' && C7.start === 'ch7_arrival');
-  check(g, 'no pending binding remains (Chapter 7 reconciled, docs/116 section 14); the conditional-art files are listed', !('pendingArtBindings' in SET) && same(SET.conditionalArt, ['art/grand_bellevue.conditional-art.json', 'art/catering.conditional-art.json', COND_FILE]));
+  check(g, 'Chapter 7 has no pending binding (reconciled, docs/116 section 14; only Chapter 8\'s remains, docs/117); the conditional-art files are listed', same(SET.pendingArtBindings, ['art/neighborhood.provenance.json']) && same(SET.conditionalArt, ['art/grand_bellevue.conditional-art.json', 'art/catering.conditional-art.json', COND_FILE, 'art/neighborhood.conditional-art.json']), [SET.pendingArtBindings, SET.conditionalArt]);
   check(g, '19 Chapter 7 cast display names (9 portrait titles, 10 voices from the text)', same(Object.fromEntries(Object.entries(story.cast).filter(([k]) => /^ch7_/.test(k)).map(([k, v]) => [k, v.name]).sort()), Object.fromEntries(Object.entries(CAST).sort())));
   const speakers = new Set(Object.values(N).filter((n) => n.mode === 'dialogue').map((n) => n.speaker));
   check(g, 'the nine portrait speakers each have their portrait on a Chapter 7 background (or whole view); every Chapter 7 speaker has a cast name', PORTRAITS.every((s) => {
@@ -191,8 +193,8 @@ const scanJson = (v, fn) => JSON.stringify(v, (k, x) => { fn(k, x); return x; })
 {
   const g = 'build', paths = new Set(PROV.images.map((i) => i.path));
   const built = build.art.filter((a) => paths.has(a.path) && !a.conditional);
-  check(g, 'the 158 story-art records (166 less the eight deaths) are built from their canonical paths, unbound: 153 integrated, 5 reused; no binding remains in the build', built.length === 158
-    && built.every((a) => a.binding === undefined) && built.filter((a) => a.status === 'integrated').length === 153 && built.filter((a) => a.status === 'reused').length === 5 && build.art.every((a) => !a.binding), built.length);
+  check(g, 'the 158 story-art records (166 less the eight deaths) are built from their canonical paths, unbound: 153 integrated, 5 reused; the only bindings in the build are Chapter 8\'s (docs/117)', built.length === 158
+    && built.every((a) => a.binding === undefined) && built.filter((a) => a.status === 'integrated').length === 153 && built.filter((a) => a.status === 'reused').length === 5 && build.art.every((a) => !a.binding || a.binding === 'art/neighborhood.provenance.json'), built.length);
   for (const i of PROV.images) {
     const b = built.filter((a) => a.path === i.path);
     if (i.kind === 'death-screen') check(g, i.key + ' left build.art (the death runtime shows it)', b.length === 0);
@@ -228,10 +230,10 @@ const FATAL = Object.keys(N).filter((id) => N[id].end && DEATHS.some((e) => e.id
   check(g, '181 nodes (144 narrative, 34 dialogue, 3 Focus A), 33 SHOW / USE entries, 50 hidden-d6 check ids', nodes.length === 181 && entries === 33 && checks.size === 50
     && nodes.filter((n) => n.mode === 'narrative').length === 144 && nodes.filter((n) => n.mode === 'dialogue').length === 34 && nodes.filter((n) => n.mode === 'focus').length === 3, { nodes: nodes.length, cards, entries, checks: checks.size });
   const ends = Object.keys(N).filter((id) => N[id].end);
-  check(g, '9 endings: 8 fatal and ch7_final_exit, each offering only BEGIN AGAIN (no Chapter 8)', ends.length === 9 && FATAL.length === 8 && !FATAL.includes('ch7_final_exit')
-    && ends.every((id) => N[id].choices.length === 1 && N[id].choices[0].restart === true && N[id].choices[0].text === 'BEGIN AGAIN'));
-  check(g, 'no Chapter 7 card or entry leaves the chapter', (JSON.stringify(N).match(/"chapter":/g) || []).length === 0);
-  check(g, 'Chapter 7 is the last chapter of the build', build.chapters[build.chapters.length - 1].id === CH && !story.chapters['chapter-08']);
+  check(g, '9 endings: 8 fatal, each offering only BEGIN AGAIN, and ch7_final_exit, offering only CONTINUE into Chapter 8 (docs/117)', ends.length === 9 && FATAL.length === 8 && !FATAL.includes('ch7_final_exit')
+    && same(N.ch7_final_exit.choices, [{ id: 'continue_to_chapter_08_ch7_final_exit', kind: 'continue', text: 'CONTINUE', chapter: 'chapter-08' }]) && FATAL.every((id) => N[id].choices.length === 1 && N[id].choices[0].restart === true && N[id].choices[0].text === 'BEGIN AGAIN'));
+  check(g, 'no Chapter 7 card or entry leaves the chapter but the final exit\'s CONTINUE', (JSON.stringify(N).match(/"chapter":/g) || []).length === 1);
+  check(g, 'Chapter 8 follows Chapter 7 in the build', build.chapters[build.chapters.findIndex((c) => c.id === CH) + 1].id === 'chapter-08');
 }
 
 // 6. Owner rulings (2026-12-19/20) --------------------------------------------------------------------------------------
@@ -273,13 +275,14 @@ const FATAL = Object.keys(N).filter((id) => N[id].end && DEATHS.some((e) => e.id
       check(g, 'Chapter 6 ' + id + ': its one BEGIN AGAIN became exactly one CONTINUE into chapter-07; narration and effects unchanged', same(Object.assign({}, now, { choices: null }), Object.assign({}, was, { choices: null }))
         && was.choices.length === 1 && was.choices[0].restart === true && same(now.choices, [{ id: 'continue_to_chapter_07_' + id, kind: 'continue', text: 'CONTINUE', chapter: CH }]));
     }
-    const keepAssets = (st) => { const a = JSON.parse(JSON.stringify(st.assets)); const drop = (o) => Object.keys(o || {}).forEach((k) => { if (/transportation\/|^ch7_/.test(k)) delete o[k]; }); ['scenes', 'portraits', 'focus', 'sceneStates', 'artStates'].forEach((k) => drop(a[k])); return a; };
+    const keepAssets = (st) => { const a = JSON.parse(JSON.stringify(st.assets)); const drop = (o) => Object.keys(o || {}).forEach((k) => { if (/transportation\/|^ch7_|neighborhood\//.test(k)) delete o[k]; }); ['scenes', 'portraits', 'focus', 'sceneStates', 'artStates'].forEach((k) => drop(a[k])); return a; };
     check(g, 'every earlier asset (scenes, states, portraits, Focus, conditional art) is unchanged; Chapter 7 only adds its own', same(keepAssets(story), keepAssets(main)));
-    const added = Object.keys(story.items).filter((k) => !main.items[k]).sort();
+    const ch8 = (k) => /^ch8_/.test(k); // Chapter 8's own additions are validate_ch08.js's (docs/117)
+    const added = Object.keys(story.items).filter((k) => !main.items[k] && !ch8(k)).sort();
     check(g, 'earlier items unchanged; Chapter 7 adds its five items and the 16 never-obtainable names (ruling 3)', Object.keys(main.items).every((k) => same(story.items[k], main.items[k]))
       && same(added, CH7_ITEMS.concat(Object.keys(story.items).filter((k) => story.items[k].unobtainable)).sort()), added);
     check(g, 'initial flags only gain Chapter 7\'s (238)', Object.keys(main.initialState.flags).every((f) => story.initialState.flags[f] === main.initialState.flags[f])
-      && Object.keys(story.initialState.flags).filter((f) => !(f in main.initialState.flags)).every((f) => /^ch7_/.test(f)) && Object.keys(story.initialState.flags).filter((f) => !(f in main.initialState.flags)).length === 238);
+      && Object.keys(story.initialState.flags).filter((f) => !(f in main.initialState.flags) && !ch8(f)).every((f) => /^ch7_/.test(f)) && Object.keys(story.initialState.flags).filter((f) => !(f in main.initialState.flags) && !ch8(f)).length === 238);
     check(g, 'the earlier cast is unchanged; Chapter 7 only adds its 19', Object.keys(main.cast).every((k) => same(main.cast[k], story.cast[k])) && Object.keys(story.cast).filter((k) => !main.cast[k]).every((k) => /^ch7_/.test(k)) && Object.keys(story.cast).filter((k) => !main.cast[k]).length === 19);
   }
 }
@@ -454,7 +457,7 @@ const bucketOf = (n) => (n === 0 ? 'none' : n <= 3 ? 'light' : n <= 7 ? 'moderat
   check(g, 'three ways lead to ch7_final_exit (the exchange, the residential collection point, the central parcel office)', same(ways, ['ch7_exchange_depart', 'ch7_parcel_exit', 'ch7_residential_exit']), ways);
   for (const s of S7.filter((x) => /^ch7-exit-via-/.test(x.id))) {
     const st = restore(s.id).state, r = Rules.step(story, st, s.next).state, v = Rules.view(story, r);
-    check(g, s.id + ': reaches ch7_final_exit (END CHAPTER 7.), which offers only BEGIN AGAIN', r.node === 'ch7_final_exit' && v.end && v.cards.length === 1 && v.cards[0].text === 'BEGIN AGAIN' && ways.includes(st.node));
+    check(g, s.id + ': reaches ch7_final_exit (END CHAPTER 7.), which offers only CONTINUE into Chapter 8', r.node === 'ch7_final_exit' && v.cards.length === 1 && v.cards[0].kind === 'continue' && v.cards[0].text === 'CONTINUE' && enter(r).state.node === 'ch8_arrival' && ways.includes(st.node));
   }
 }
 
@@ -467,7 +470,7 @@ const bucketOf = (n) => (n === 0 ? 'none' : n <= 3 ? 'light' : n <= 7 ? 'moderat
   const routes = J('tools/story-import/ch07-witness-routes.json').routes;
   check(g, '60 recorded witness routes, each from a named arrival profile', routes.length === 60 && routes.every((r) => /^[a-z_]+:(itemless|full-kit|partial-kit)$/.test(r.entry) && r.steps.length > 0));
   const w = build.stats && build.stats.witness, p7 = w && w.proofs.find((p) => p.chapter === CH);
-  check(g, 'the build was validated by that walk: 8 chapters, 56 endings reached; Chapter 7 witnessed with both proofs and its relational cover (8 nodes)', build.stats.chapters === 8 && build.stats.endings === 56 && build.stats.endingsReached === 56
+  check(g, 'the build was validated by that walk: 9 chapters, 61 endings reached; Chapter 7 witnessed with both proofs and its relational cover (8 nodes)', build.stats.chapters === 9 && build.stats.endings === 61 && build.stats.endingsReached === 61
     && w && same(w.chapters, ['chapter-06', CH]) && p7 && p7.nodes === 181 && p7.noDeadEnd && p7.canFinish && p7.relational.length === 8 && /every combination/.test(w.notProven), build.stats);
 }
 

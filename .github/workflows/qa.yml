@@ -168,6 +168,8 @@ jobs:
         run: node game/qa/validate_ch06_inventory.js
       - name: Chapter 7 Going Nowhere (166 approved records / 161 PNGs vs provenance and the installation manifest, 69 conditional references and the proposal's states, five result cues unbound, registry, build bindings, counts, the five owner rulings, Chapters 0-5 unchanged and Chapter 6 only its hand-off, Chapter 6 -> 7 bridge and inventory continuity on real playthroughs, every review target, SHOW / USE and pickups, 8 deaths with RETRY / CHECKPOINT, the surviving exit, witness walk policy, 123 Chapter 6 saves of game main + Chapter 7 save / resume; docs/116)
         run: node game/qa/validate_ch07.js
+      - name: Chapter 8 There Goes the Neighborhood (39 approved PNGs vs provenance and the installation manifest, the emptied bottle return whenever the token was taken, registry, build bindings, counts, approved popup copy, Chapters 0-6 unchanged and Chapter 7 only its hand-off, Chapter 7 -> 8 bridge from all three exits, every review target, every item rule, ten hidden rolls both ways, 4 deaths with RETRY / CHECKPOINT, the front door, exhaustive walk policy, Chapter 7 saves of game main + Chapter 8 save / resume; docs/117)
+        run: node game/qa/validate_ch08.js
       - name: Locked cards (only item-gated or attempted actions, never story-state guards; refused by the rules; view is pure; owner cases from docs/123; game issue #29)
         run: node game/qa/validate_locked_cards.js
       - name: Main menu art and design lock (20 approved v06 files vs the manifest, design lock, menu code uses the manifest geometry and timing; game issue #37)
@@ -200,6 +202,7 @@ jobs:
             game/qa/ch06_results.json
             game/qa/ch06_inventory_results.json
             game/qa/ch07_results.json
+            game/qa/ch08_results.json
             game/qa/locked_cards_results.json
             game/qa/main_menu_results.json
             game/qa/death_controls_results.json
@@ -314,6 +317,10 @@ jobs:
         id: ch07
         if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch07 ')
         run: node game/qa/run_ch07_qa.js
+      - name: Chapter 8 in the game (Chapter 7 -> 8 printer, four whole walks to the front door from all three exits with reloads on the way, no replay on reload / RETRY / CHECKPOINT, every review moment's layers = the engine's selection and the approved PNGs at 4x / 1x, every Chapter 8 image covered incl. the emptied bottle return, gestures, pickups, READ and inspect art, four death popups at 2x, BEGIN AGAIN at the front door; docs/117)
+        id: ch08
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch08 ')
+        run: node game/qa/run_ch08_qa.js
       - name: Presentation capabilities in the game (text-led scene held without a fade, voice-led dialogue on Narrative B with labels, reload; storyboard docs/137)
         id: presentation
         if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' presentation ')
@@ -368,6 +375,7 @@ jobs:
             game/qa/ch06_qa_results.json
             game/qa/ch06_inventory_qa_results.json
             game/qa/ch07_qa_results.json
+            game/qa/ch08_qa_results.json
             game/qa/printer_preload_qa_results.json
             game/qa/locked_cards_qa_results.json
             game/qa/main_menu_qa_results.json
@@ -411,6 +419,7 @@ jobs:
             game/qa/ch06_screenshots/*.png
             game/qa/ch06_inventory_screenshots/*.png
             game/qa/ch07_screenshots/*.png
+            game/qa/ch08_screenshots/*.png
             game/qa/printer_preload_screenshots/*.png
             game/qa/locked_cards_screenshots/*.png
             game/qa/main_menu_screenshots/*.png
