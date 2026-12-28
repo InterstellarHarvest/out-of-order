@@ -55,7 +55,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // docs/117: Chapter 8 integration, pinned to the storyboard review branch integration/ch08-gameplay-20261227 until its merge. Chapter 7
 // changed only at its exit (the hand-off into Chapter 8). Then storyboard main 4e59bec, the merge of PR #100; now the Chapter 8 art reconciliation (docs/117
 // section 13), storyboard main 487209e, the merge of PR #101. Before Chapter 8: storyboard main b9d4a8e, the merge of PR #98.
-const LOCK_PIN = '575dac4b8afce339f3a0be62dfaa199ce8046a0c'; // storyboard integration/art-chapter-folders-20261227, art filed by chapter and location (docs/118)
+const LOCK_PIN = '28b984b34d4ba008cb8d881a2a8efe3c5d8f8a20'; // storyboard main 28b984b, the merge of PR #102: art filed by chapter and location (docs/118)
 const REGISTERED = 'c325308624d511033fa981ee63e46cf896cfd6bc'; // the storyboard revision the PNGs and conditional references were copied from
 const SHA_SET = 'c4c31403d853a7d1d407fdb25c46f56e2d79a3a01878c666c4881b49de6dfaae'; // sha256 of the 161 sorted SHA-256s of CH7_INSTALLATION_MANIFEST_20261219.json records
 const REF_SET = 'df06911c8bb6ea6aca3268c09d2fdb1dfc4faa3b2f99f93150ff3ccfad2d0ed6'; // sha256 of the 69 sorted SHA-256s of CH7_CONDITIONAL_ART_PROPOSAL_20261219.json references

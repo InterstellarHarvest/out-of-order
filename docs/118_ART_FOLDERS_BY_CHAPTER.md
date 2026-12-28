@@ -2,12 +2,12 @@
 
 **Date:** 2026-12-28.
 
-**Authorization:** owner, 2026-12-27: story art goes in properly named chapter folders, with one sub-folder per location inside each. The layout and this build are approved. **Merging is not yet approved:** merging this PR redeploys the public game.
+**Authorization:** owner, 2026-12-27: story art goes in properly named chapter folders, with one sub-folder per location inside each. The layout and this build are approved. **Merge and deployment authorized by the owner, 2026-12-28:** storyboard PR #102, then this PR (#57), which redeploys the public game.
 
 **Branches:**
 - **Game:** `agent/art-chapter-folders-20261227`, from `main` `bde9565`.
 - **Storyboard:** `integration/art-chapter-folders-20261227`, from `main` `487209e2`. Its record is storyboard docs/160.
-- **Pin:** storyboard `575dac4b8afce339f3a0be62dfaa199ce8046a0c`, the branch head.
+- **Pin:** storyboard `28b984b34d4ba008cb8d881a2a8efe3c5d8f8a20`, the merge of PR #102 on its `main`. The results in section 6 were taken at its branch head `575dac4b`; only revision stamps changed here.
 - **Content:** `4f7d5842133c` (main) → **`6917da6d3c78`** (version 110198183). Image paths are part of the content hash, so it changes although nothing a player sees does.
 
 **Result:** 712 story images moved into 138 folders. No image changed by a single byte. No text, choice, check, item, rule or screen changed.
@@ -75,7 +75,7 @@ A save stores the chapter, node, inventory and flags, never an image path. All 5
 
 Older suites named images by the old folders in their expectations. Those expectations were moved to the new names, or go through `art_layout.js`; no check was removed or loosened.
 
-## 7. If the merge is approved
+## 7. Merge steps (approved 2026-12-28)
 
 1. Merge the storyboard PR normally and check its site.
 2. Re-pin this PR to that merge commit, confirm content `6917da6d3c78`, and wait for CI.
