@@ -52,8 +52,9 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // published from game main 0d1011b as integrating the 161 approved records (the five reuses stay reused); the pending binding
 // is gone. Before it: storyboard main 424c22a, the merge of PR #97 (parents dea106f + 9a030c3; story/ as fb7c632).
 // docs/117: Chapter 8 integration, pinned to the storyboard review branch integration/ch08-gameplay-20261227 until its merge. Chapter 7
-// changed only at its exit (the hand-off into Chapter 8). Before it: storyboard main b9d4a8e, the merge of PR #98.
-const LOCK_PIN = '4e59bec00ab594b3275c7eeb5f0c156dd3a38a82';
+// changed only at its exit (the hand-off into Chapter 8). Then storyboard main 4e59bec, the merge of PR #100; now the Chapter 8 art reconciliation (docs/117
+// section 13), pinned to integration/ch08-art-reconciliation-20261227 until its merge. Before Chapter 8: storyboard main b9d4a8e, the merge of PR #98.
+const LOCK_PIN = '8c953a4870e1270610361638bb68ba74f299fa59';
 const REGISTERED = 'c325308624d511033fa981ee63e46cf896cfd6bc'; // the storyboard revision the PNGs and conditional references were copied from
 const SHA_SET = 'c4c31403d853a7d1d407fdb25c46f56e2d79a3a01878c666c4881b49de6dfaae'; // sha256 of the 161 sorted SHA-256s of CH7_INSTALLATION_MANIFEST_20261219.json records
 const REF_SET = 'df06911c8bb6ea6aca3268c09d2fdb1dfc4faa3b2f99f93150ff3ccfad2d0ed6'; // sha256 of the 69 sorted SHA-256s of CH7_CONDITIONAL_ART_PROPOSAL_20261219.json references
@@ -172,7 +173,7 @@ const scanJson = (v, fn) => JSON.stringify(v, (k, x) => { fn(k, x); return x; })
   check(g, 'scope: Prologue + Chapters 1-8 in the allowlist, the lock and the build; nothing unconsumed', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
   check(g, 'the projection is pinned to storyboard ' + LOCK_PIN.slice(0, 7), LOCK.revision === LOCK_PIN, LOCK.revision);
   check(g, 'Chapter 7 keeps its canonical title and opens at ch7_arrival', (build.chapters.find((c) => c.id === CH) || {}).title === 'Chapter 7 — Going Nowhere' && C7.title === 'Going Nowhere' && C7.start === 'ch7_arrival');
-  check(g, 'Chapter 7 has no pending binding (reconciled, docs/116 section 14; only Chapter 8\'s remains, docs/117); the conditional-art files are listed', same(SET.pendingArtBindings, ['art/neighborhood.provenance.json']) && same(SET.conditionalArt, ['art/grand_bellevue.conditional-art.json', 'art/catering.conditional-art.json', COND_FILE, 'art/neighborhood.conditional-art.json']), [SET.pendingArtBindings, SET.conditionalArt]);
+  check(g, 'Chapter 7 has no pending binding (reconciled, docs/116 section 14; Chapter 8 too, docs/117 section 13); the conditional-art files are listed', !('pendingArtBindings' in SET) && same(SET.conditionalArt, ['art/grand_bellevue.conditional-art.json', 'art/catering.conditional-art.json', COND_FILE, 'art/neighborhood.conditional-art.json']), [SET.pendingArtBindings, SET.conditionalArt]);
   check(g, '19 Chapter 7 cast display names (9 portrait titles, 10 voices from the text)', same(Object.fromEntries(Object.entries(story.cast).filter(([k]) => /^ch7_/.test(k)).map(([k, v]) => [k, v.name]).sort()), Object.fromEntries(Object.entries(CAST).sort())));
   const speakers = new Set(Object.values(N).filter((n) => n.mode === 'dialogue').map((n) => n.speaker));
   check(g, 'the nine portrait speakers each have their portrait on a Chapter 7 background (or whole view); every Chapter 7 speaker has a cast name', PORTRAITS.every((s) => {
@@ -194,7 +195,7 @@ const scanJson = (v, fn) => JSON.stringify(v, (k, x) => { fn(k, x); return x; })
   const g = 'build', paths = new Set(PROV.images.map((i) => i.path));
   const built = build.art.filter((a) => paths.has(a.path) && !a.conditional);
   check(g, 'the 158 story-art records (166 less the eight deaths) are built from their canonical paths, unbound: 153 integrated, 5 reused; the only bindings in the build are Chapter 8\'s (docs/117)', built.length === 158
-    && built.every((a) => a.binding === undefined) && built.filter((a) => a.status === 'integrated').length === 153 && built.filter((a) => a.status === 'reused').length === 5 && build.art.every((a) => !a.binding || a.binding === 'art/neighborhood.provenance.json'), built.length);
+    && built.every((a) => a.binding === undefined) && built.filter((a) => a.status === 'integrated').length === 153 && built.filter((a) => a.status === 'reused').length === 5 && build.art.every((a) => !a.binding), built.length);
   for (const i of PROV.images) {
     const b = built.filter((a) => a.path === i.path);
     if (i.kind === 'death-screen') check(g, i.key + ' left build.art (the death runtime shows it)', b.length === 0);
