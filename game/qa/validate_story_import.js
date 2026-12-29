@@ -60,6 +60,13 @@ const ch8Art = (a) => (!a.conditional && CH8_PROV.some((r) => r.path === a.path)
 const ch8Ok = (art) => { const c = art.filter(ch8Art), story = c.filter((a) => !a.conditional), cond = c.filter((a) => a.conditional);
   return story.length === 34 && !story.some((a) => a.kind === 'death-screen') && story.every((a) => !a.binding && a.status === 'integrated' && CH8_PROV.some((r) => r.path === a.path && r.sha256 === a.sha256))
     && cond.length === 1 && cond[0].status === 'approved' && cond[0].id === 'bottle_return_empty'; };
+// docs/119: Chapter 9 (Home, Sweet Home) is bound PENDING INTEGRATION by art/home.provenance.json until its reconciliation: its 11
+// story images (4 scenes, 2 bathroom scene states, 5 Focus A) and its 1 death screen (drawn by the death runtime) are approved, at
+// their suggested paths and the provenance bytes. It has no conditional reference. Reconciled, the death leaves build.art.
+const CH9_PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/home.provenance.json'), 'utf8')).images;
+const ch9Art = (a) => !a.conditional && CH9_PROV.some((r) => r.path === a.path);
+const ch9Ok = (art) => { const story = art.filter(ch9Art);
+  return CH9_PROV.length === 12 && story.length === 12 && story.filter((a) => a.kind === 'death-screen').length === 1 && story.every((a) => a.binding === 'art/home.provenance.json' && a.status === 'approved' && CH9_PROV.some((r) => r.path === a.path && r.sha256 === a.sha256)); };
 const CH5_PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/security_park.provenance.json'), 'utf8')).images;
 const ch5Status = (a) => { const r = CH5_PROV.find((x) => x.path === a.path); return r && (r.reuse ? 'reused' : 'integrated'); };
 const { build: buildOnce, verify } = require(path.join(ROOT, 'tools/story-import/import.js'));
@@ -148,8 +155,9 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   // Game issue #27: + Chapter 4, Something Old, Something Sold (120 nodes). docs/109: + Chapter 5, For Your Protection (181 nodes).
   // docs/114: + Chapter 6, At Your Service (170 nodes).
   // docs/116: + Chapter 7, Going Nowhere (181 nodes). docs/117: + Chapter 8, There Goes the Neighborhood (60 nodes).
-  check(g, 'nine chapters: 29 Prologue, 36 House, 99 Biology Park, 34 Pavilion, 120 Grand Bellevue, 181 For Your Protection, 174 At Your Service, 181 Going Nowhere and 60 There Goes the Neighborhood nodes (docs/104, docs/107, docs/109, docs/114, docs/116, docs/117; +4 inventory pickups, docs/115), with no unfinished draft-stop nodes', b.ok
-    && b.report.stats.chapters === 9 && b.report.stats.nodes === 914 && Object.keys(b.story.chapters['chapter-08'].nodes).length === 60 && Object.keys(b.story.chapters['chapter-05'].nodes).length === 181 && Object.keys(b.story.chapters['chapter-06'].nodes).length === 174 && Object.keys(b.story.chapters['chapter-07'].nodes).length === 181 && Object.keys(b.story.chapters['prologue-00'].nodes).length === 29
+  // docs/119: + Chapter 9, Home, Sweet Home (40 nodes), the last.
+  check(g, 'ten chapters: 29 Prologue, 36 House, 99 Biology Park, 34 Pavilion, 120 Grand Bellevue, 181 For Your Protection, 174 At Your Service, 181 Going Nowhere, 60 There Goes the Neighborhood and 40 Home, Sweet Home nodes (docs/104, docs/107, docs/109, docs/114, docs/116, docs/117, docs/119; +4 inventory pickups, docs/115), with no unfinished draft-stop nodes', b.ok
+    && b.report.stats.chapters === 10 && b.report.stats.nodes === 954 && Object.keys(b.story.chapters['chapter-09'].nodes).length === 40 && Object.keys(b.story.chapters['chapter-08'].nodes).length === 60 && Object.keys(b.story.chapters['chapter-05'].nodes).length === 181 && Object.keys(b.story.chapters['chapter-06'].nodes).length === 174 && Object.keys(b.story.chapters['chapter-07'].nodes).length === 181 && Object.keys(b.story.chapters['prologue-00'].nodes).length === 29
     && Object.keys(b.story.chapters['chapter-01'].nodes).length === 36 && Object.keys(b.story.chapters['chapter-02'].nodes).length === 99
     && Object.keys(b.story.chapters['chapter-03'].nodes).length === 34 && Object.keys(b.story.chapters['chapter-04'].nodes).length === 120
     && b.report.draftStops.length === 0, b.ok && [b.report.stats, b.report.draftStops]);
@@ -177,10 +185,12 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   // docs/116: + chapter-07 and the Chapter 7 conditional-art dispatch = 16. Its pending binding (art/transportation.provenance.json)
   // was a source (17) until the reconciliation (docs/116 section 14).
   // docs/117: + chapter-08 and its conditional-art dispatch = 18. Its pending binding (art/neighborhood.provenance.json) was a
-  // source (19) until the reconciliation (docs/117 section 13); no pending binding remains.
-  check(g, 'the build records content hash, version, schema and every source file hash (conditional art is a build source; no pending binding)', b.ok && /^[0-9a-f]{64}$/.test(b.meta.contentHash) && b.meta.version > 0
-    && b.meta.storySchema === 'cyoa-story-v2' && b.meta.sources.length === 18
-    && JSON.stringify(b.meta.sources.filter((s) => /^art\//.test(s.path)).map((s) => s.path).sort()) === JSON.stringify(['art/catering.conditional-art.json', 'art/grand_bellevue.conditional-art.json', 'art/neighborhood.conditional-art.json', 'art/transportation.conditional-art.json'])
+  // source (19) until the reconciliation (docs/117 section 13).
+  // docs/119: + chapter-09 = 19 (it has no conditional-art dispatch) and, until its reconciliation, its pending binding
+  // (art/home.provenance.json) = 20.
+  check(g, 'the build records content hash, version, schema and every source file hash (conditional art is a build source; so is Chapter 9\'s pending binding, docs/119)', b.ok && /^[0-9a-f]{64}$/.test(b.meta.contentHash) && b.meta.version > 0
+    && b.meta.storySchema === 'cyoa-story-v2' && b.meta.sources.length === 20
+    && JSON.stringify(b.meta.sources.filter((s) => /^art\//.test(s.path)).map((s) => s.path).sort()) === JSON.stringify(['art/catering.conditional-art.json', 'art/grand_bellevue.conditional-art.json', 'art/home.provenance.json', 'art/neighborhood.conditional-art.json', 'art/transportation.conditional-art.json'])
     && b.meta.sources.every((s) => /^[0-9a-f]{64}$/.test(s.sha256) && /^[0-9a-f]{40}$/.test(s.gitBlob)));
   check(g, 'storyboard box positions (storyboard-layout.json) are never read', b.ok && !b.meta.sources.some((s) => /layout/.test(s.path)));
   // docs/92 adds the 28 bound Chapter 1 House images (the 29th, the default chair, is unbound).
@@ -193,8 +203,8 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   // docs/104: + the 29 Pavilion images (14 scenes, 8 conversation backgrounds, 7 poses), `integrated` since the
   // integration-status reconciliation (section 11: game build abaf917 published by sync.js publish).
   const pavilionArt = (a) => /pavilion_reboot\//.test(was(a.path));
-  check(g, 'every art file is recorded with its artwork status and sha256 (28 integrated Prologue + 30 integrated House + 45 integrated Biology Park + 29 integrated Pavilion images, 61 Chapter 4 + Staff Pass images ' + CH4_STATUS + ' at their production paths, ' + REDESIGN_SHOWN + ' shown Chapter 4 redesign + quiet alias frames ' + REDESIGN_STATUS + ', 23 conditional references, 9 reused; Chapter 5: 71 story images reconciled with no binding, 54 integrated + 17 reused; its 12 death screens via the death runtime; Chapter 6: 69 story images reconciled, integrated with no binding; its 7 death screens via the death runtime, 8 conditional references; docs/115: 8 inventory images reconciled, integrated with no binding; docs/116: Chapter 7\'s 158 story images reconciled with no binding, 153 integrated + 5 reused, its 8 death screens via the death runtime, 64 conditional references; docs/117: Chapter 8\'s 34 story images reconciled, integrated with no binding, its 4 death screens via the death runtime, 1 conditional reference)', b.ok
-    && ch7Ok(b.meta.art) && ch8Ok(b.meta.art)
+  check(g, 'every art file is recorded with its artwork status and sha256 (28 integrated Prologue + 30 integrated House + 45 integrated Biology Park + 29 integrated Pavilion images, 61 Chapter 4 + Staff Pass images ' + CH4_STATUS + ' at their production paths, ' + REDESIGN_SHOWN + ' shown Chapter 4 redesign + quiet alias frames ' + REDESIGN_STATUS + ', 23 conditional references, 9 reused; Chapter 5: 71 story images reconciled with no binding, 54 integrated + 17 reused; its 12 death screens via the death runtime; Chapter 6: 69 story images reconciled, integrated with no binding; its 7 death screens via the death runtime, 8 conditional references; docs/115: 8 inventory images reconciled, integrated with no binding; docs/116: Chapter 7\'s 158 story images reconciled with no binding, 153 integrated + 5 reused, its 8 death screens via the death runtime, 64 conditional references; docs/117: Chapter 8\'s 34 story images reconciled, integrated with no binding, its 4 death screens via the death runtime, 1 conditional reference; docs/119: Chapter 9\'s 11 story images and 1 death screen approved, bound pending integration)', b.ok
+    && ch7Ok(b.meta.art) && ch8Ok(b.meta.art) && ch9Ok(b.meta.art)
     && b.meta.art.filter((a) => a.status === 'integrated' && !houseArt(a) && !parkArt(a) && !pavilionArt(a) && !ch4Art(a) && !redesignArt(a) && !ch5Art(a) && !ch6Art(a) && !invArt(a) && !ch7Art(a) && !ch8Art(a)).length === 28 && b.meta.art.filter((a) => a.status === 'integrated' && houseArt(a)).length === 30
     && b.meta.art.filter((a) => a.status === 'integrated' && parkArt(a)).length === 45
     && b.meta.art.filter((a) => a.status === 'integrated' && pavilionArt(a)).length === 29 && b.meta.art.filter(pavilionArt).length === 29
@@ -202,7 +212,7 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
     // with no binding, the 4 docs/137 C3 reuse keys at their sources' files (reused, unbound), and 26 shown conditional
     // references (28 conditional + 2 INSPECT, of which 4 are installed but bound to no moment), each at its approved bytes.
     && b.meta.art.filter(ch4Art).length === 61 && b.meta.art.filter(ch4Art).every((a) => a.status === CH4_STATUS && !a.binding)
-    && b.meta.art.filter((a) => a.status === 'approved' && !a.conditional && !ch4Art(a) && !redesignArt(a) && !ch5Art(a) && !ch7Art(a) && !ch8Art(a)).length === 0
+    && b.meta.art.filter((a) => a.status === 'approved' && !a.conditional && !ch4Art(a) && !redesignArt(a) && !ch5Art(a) && !ch7Art(a) && !ch8Art(a) && !ch9Art(a)).length === 0
     // Game issue #32: the redesign frames the storyboard selects, at no binding; 23 shown conditional references (26, less the 7
     // superseded by the redesign, now installed but unbound, plus the 4 that re-time a canonical redesign state at a beat).
     && b.meta.art.filter(redesignArt).length === REDESIGN_SHOWN && b.meta.art.filter(redesignArt).every((a) => a.status === REDESIGN_STATUS && !a.binding)
@@ -215,8 +225,9 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
     // screens are not in build.art; nothing is bound.
     && b.meta.art.filter(ch6Art).length === 69 && b.meta.art.filter(ch6Art).every((a) => !a.binding && a.status === 'integrated' && CH6_PROV.some((r) => r.path === a.path && r.sha256 === a.sha256))
     // docs/115 section 9: the 8 Chapter 6 inventory images, reconciled: integrated at the provenance bytes with no binding.
-    // docs/116 section 14: Chapter 7 too; docs/117 section 13: Chapter 8 too. No death screen is in build.art and nothing is bound.
-    && !b.meta.art.some((a) => a.kind === 'death-screen') && !b.meta.art.some((a) => a.binding) && invOk(b.meta.art)
+    // docs/116 section 14: Chapter 7 too; docs/117 section 13: Chapter 8 too. No reconciled death screen is in build.art. docs/119: only
+    // Chapter 9 is bound (pending integration).
+    && !b.meta.art.some((a) => a.kind === 'death-screen' && !ch9Art(a)) && !b.meta.art.some((a) => a.binding && !ch9Art(a)) && invOk(b.meta.art)
     && b.meta.art.filter((a) => a.status === 'reused' && !ch5Art(a) && !ch7Art(a)).length === 9 && b.meta.art.every((a) => a.sha256));
 })();
 
@@ -351,10 +362,11 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   // docs/114: Chapter 6 is consumed as a draft too: it blocks by draft status (its pending binding is gone since section 14).
   // docs/116: Chapter 7 is consumed as a draft too: it blocks by draft status (its pending binding is gone since section 14).
   // docs/117: Chapter 8 is consumed as a draft too: it blocks by draft status (its pending binding is gone since section 13).
-  check(g, 'with the first four chapters marked approved, no required artwork is missing; only Chapters 4, 5, 6, 7 and 8 (draft) block',
+  // docs/119: Chapter 9 is consumed as a draft too, its artwork bound pending integration: it blocks by both.
+  check(g, 'with the first four chapters marked approved, no required artwork is missing; only Chapters 4, 5, 6, 7, 8 and 9 (draft) and Chapter 9\'s pending binding block',
     !has(noArt.report.errors, /missing required artwork/) && !has(noArt.report.errors, /chapter-0[0-3] is marked "draft"|prologue-00 is marked "draft"/)
-    && has(noArt.report.errors, /chapter-04 is marked "draft"/) && has(noArt.report.errors, /chapter-05 is marked "draft"/) && has(noArt.report.errors, /chapter-06 is marked "draft"/) && has(noArt.report.errors, /chapter-07 is marked "draft"/) && has(noArt.report.errors, /chapter-08 is marked "draft"/)
-    && noArt.report.errors.every((e) => /chapter-0[45678] is marked "draft"/.test(e)), noArt.report.errors);
+    && has(noArt.report.errors, /chapter-04 is marked "draft"/) && has(noArt.report.errors, /chapter-05 is marked "draft"/) && has(noArt.report.errors, /chapter-06 is marked "draft"/) && has(noArt.report.errors, /chapter-07 is marked "draft"/) && has(noArt.report.errors, /chapter-08 is marked "draft"/) && has(noArt.report.errors, /chapter-09 is marked "draft"/)
+    && noArt.report.errors.every((e) => /chapter-0[456789] is marked "draft"|bound pending integration \(art\/home\.provenance\.json\)|^pending art binding art\/home\.provenance\.json: deathScreens:home\/[a-z0-9_]+ is bound pending integration/.test(e)), noArt.report.errors);
   t.edit('artwork.draft.json', (j) => { j.scenes['biology_park/formal_entrance'].assetPath = null; });
   const gap = build({ from: t.dir, mode: 'approved' });
   check(g, 'an unproduced Biology Park scene still prevents an approved build (guard control)',
@@ -369,7 +381,8 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
       { id: 'chapter-05', title: 'Chapter 5 — For Your Protection', status: 'draft' },
       { id: 'chapter-06', title: 'Chapter 6 — At Your Service', status: 'draft' },
       { id: 'chapter-07', title: 'Chapter 7 — Going Nowhere', status: 'draft' },
-      { id: 'chapter-08', title: 'Chapter 8 — There Goes the Neighborhood', status: 'draft' }
+      { id: 'chapter-08', title: 'Chapter 8 — There Goes the Neighborhood', status: 'draft' },
+      { id: 'chapter-09', title: 'Chapter 9 — Home, Sweet Home', status: 'draft' }
     ]) && b.meta.channel === 'preview', b.meta.chapters);
 })();
 
@@ -508,12 +521,16 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   const CH7_CHOICE_WORDS = ['button', 'certain', 'close', 'hold', 'label', 'locked', 'notice', 'off', 'on', 'open', 'pass', 'read', 'ready', 'ref', 'save', 'selected', 'start', 'switch', 'think'];
   // Chapter 8 (docs/117): 'control' (the bridge's EXAMINE card), a word the popup module uses for its own buttons.
   const CH8_CHOICE_WORDS = ['control'];
+  // Chapter 9 (docs/119): 'done' (the service clock's PRESS BATH FINISHED card), a word the main menu and the chapter printer use for
+  // their own dataset states. It also reuses 'inspect' and 'back' (Chapter 6's words) and 'open' (Chapter 7's) as card ids; no other.
+  const CH9_CHOICE_WORDS = ['done'], CH9_REUSED_WORDS = ['inspect', 'back', 'open'], with9 = (own, w) => (CH9_REUSED_WORDS.includes(w) ? own.concat(['chapter-09']) : own);
   const cardIn = (c, id) => Object.values(st.chapters[c].nodes).some((n) => (n.choices || []).some((x) => x.id === id));
   const cardOnlyIn = (own, id) => cardIn(own[0], id) && Object.keys(st.chapters).filter((c) => !own.includes(c)).every((c) => !cardIn(c, id));
-  check(g, 'the Chapter 6 engine-vocabulary exceptions are only Chapter 6 card ids, some also Chapter 7 or 8 card ids (no node, item, flag, cast, mark or asset id; no earlier chapter\'s card)', CH6_CHOICE_WORDS.every((w) => cardOnlyIn(['chapter-06', 'chapter-07', 'chapter-08'], w) && !nonChoice.has(w)), CH6_CHOICE_WORDS.filter((w) => !cardOnlyIn(['chapter-06', 'chapter-07', 'chapter-08'], w) || nonChoice.has(w)));
-  check(g, 'the Chapter 7 engine-vocabulary exceptions are only Chapter 7 card ids (no node, item, flag, cast, mark or asset id; no other chapter\'s card)', CH7_CHOICE_WORDS.every((w) => cardOnlyIn(['chapter-07'], w) && !nonChoice.has(w)), CH7_CHOICE_WORDS.filter((w) => !cardOnlyIn(['chapter-07'], w) || nonChoice.has(w)));
+  check(g, 'the Chapter 6 engine-vocabulary exceptions are only Chapter 6 card ids, some also Chapter 7 or 8 card ids, and \'inspect\' and \'back\' Chapter 9 card ids too (docs/119) (no node, item, flag, cast, mark or asset id; no earlier chapter\'s card)', CH6_CHOICE_WORDS.every((w) => cardOnlyIn(with9(['chapter-06', 'chapter-07', 'chapter-08'], w), w) && !nonChoice.has(w)), CH6_CHOICE_WORDS.filter((w) => !cardOnlyIn(with9(['chapter-06', 'chapter-07', 'chapter-08'], w), w) || nonChoice.has(w)));
+  check(g, 'the Chapter 7 engine-vocabulary exceptions are only Chapter 7 card ids, and \'open\' a Chapter 9 card id too (docs/119) (no node, item, flag, cast, mark or asset id; no other chapter\'s card)', CH7_CHOICE_WORDS.every((w) => cardOnlyIn(with9(['chapter-07'], w), w) && !nonChoice.has(w)), CH7_CHOICE_WORDS.filter((w) => !cardOnlyIn(with9(['chapter-07'], w), w) || nonChoice.has(w)));
   check(g, 'the Chapter 8 engine-vocabulary exception is only a Chapter 8 card id (no node, item, flag, cast, mark or asset id; no other chapter\'s card)', CH8_CHOICE_WORDS.every((w) => cardOnlyIn(['chapter-08'], w) && !nonChoice.has(w)), CH8_CHOICE_WORDS.filter((w) => !cardOnlyIn(['chapter-08'], w) || nonChoice.has(w)));
-  ENGINE_WORDS.push(...CH6_CHOICE_WORDS, ...CH7_CHOICE_WORDS, ...CH8_CHOICE_WORDS);
+  check(g, 'the Chapter 9 engine-vocabulary exception is only a Chapter 9 card id, and the three words Chapter 9 reuses are its card ids (no node, item, flag, cast, mark or asset id; no other chapter\'s card)', CH9_CHOICE_WORDS.every((w) => cardOnlyIn(['chapter-09'], w) && !nonChoice.has(w)) && CH9_REUSED_WORDS.every((w) => cardIn('chapter-09', w) && !nonChoice.has(w)), CH9_CHOICE_WORDS.filter((w) => !cardOnlyIn(['chapter-09'], w) || nonChoice.has(w)));
+  ENGINE_WORDS.push(...CH6_CHOICE_WORDS, ...CH7_CHOICE_WORDS, ...CH8_CHOICE_WORDS, ...CH9_CHOICE_WORDS);
   const ownIds = Array.from(ids).filter((id) => SHARED_WITH_RECEPTION_ADAPTER.indexOf(id) === -1 && ENGINE_WORDS.indexOf(id) === -1
     && !new RegExp('[\'"]' + id.replace(/[/.:-]/g, '\\$&') + '[\'"]').test(reception));
   const prose = [];
@@ -615,8 +632,8 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   const ch4Prov = ['art/grand_bellevue.provenance.json', 'art/items/Ch3_the_peoples_pavilion/pavilion_temporary_staff_pass.provenance.json']
     .flatMap((f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')).images);
   const cond = ['art/grand_bellevue.conditional-art.json', 'art/catering.conditional-art.json'].flatMap((f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')).references); // + Chapter 6's (docs/114)
-  // docs/116: Chapter 7's story images (reconciled, docs/116 section 14) and conditional references are proved by ch7Ok; Chapter 8's (reconciled, docs/117 section 13) by ch8Ok.
-  const appr = b.meta.art.filter((a) => a.status === 'approved' && !ch7Art(a) && !ch8Art(a));
+  // docs/116: Chapter 7's story images (reconciled, docs/116 section 14) and conditional references are proved by ch7Ok; Chapter 8's (reconciled, docs/117 section 13) by ch8Ok; Chapter 9's (bound pending integration, docs/119) by ch9Ok.
+  const appr = b.meta.art.filter((a) => a.status === 'approved' && !ch7Art(a) && !ch8Art(a) && !ch9Art(a));
   // Game issue #32: every redesign frame the build uses is at the bytes the storyboard integration receipt pins (30 frames).
   const receipt = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/108_ch04_storyboard_integration_receipt_20261201.json'), 'utf8')).frames
     .concat(JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/108_ch04_continuity_owner_approval_receipt_20261202.json'), 'utf8')).aliases.map((x) => ({ path: x.assetPath, sha256: x.sha256 })))
@@ -627,11 +644,11 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   // docs/114 section 14: Chapter 6's 69 story images are integrated at their provenance bytes, with no binding.
   const ch6Ok = b.meta.art.filter(ch6Art).length === 69 && b.meta.art.filter(ch6Art).every((a) => !a.binding && a.status === 'integrated' && CH6_PROV.some((r) => r.path === a.path && r.sha256 === a.sha256));
   // docs/115 section 9: the 8 Chapter 6 inventory images are integrated at their provenance bytes, with no binding.
-  const apprOk = ch4Ok && ch8Ok(b.meta.art) && invOk(b.meta.art) && appr.every((a) => (CH4_STATUS === 'approved' && ch4Art(a)) || (REDESIGN_STATUS === 'approved' && redesignArt(a)) || (a.conditional && cond.some((r) => r.path === a.path && r.sha256 === a.sha256)));
+  const apprOk = ch4Ok && ch8Ok(b.meta.art) && ch9Ok(b.meta.art) && invOk(b.meta.art) && appr.every((a) => (CH4_STATUS === 'approved' && ch4Art(a)) || (REDESIGN_STATUS === 'approved' && redesignArt(a)) || (a.conditional && cond.some((r) => r.path === a.path && r.sha256 === a.sha256)));
   const pavOk = pav.length === 29 && pav.every((r) => gen.some((a) => a.path === r.path && a.sha256 === r.sha256 && !a.binding));
   // docs/109 section 10: Chapter 5's 71 story images (54 integrated + 17 reused) at their provenance bytes, with no binding.
   const ch5Ok = b.meta.art.filter(ch5Art).length === 71 && b.meta.art.filter(ch5Art).every((a) => !a.binding && a.status === ch5Status(a) && CH5_PROV.some((r) => r.path === a.path && r.sha256 === a.sha256));
-  check(g, 'the build records every story image with its artwork status and sha256 (28 integrated Prologue + 30 integrated House + 45 integrated Biology Park + 29 integrated Pavilion images matching their provenance; 61 Chapter 4 + Staff Pass images ' + CH4_STATUS + ' at their pinned bytes with no binding; ' + REDESIGN_SHOWN + ' Chapter 4 redesign + quiet alias frames ' + REDESIGN_STATUS + ' at their receipt bytes; 54 Chapter 5 story images integrated + 17 reused at their provenance bytes; 69 Chapter 6 story images integrated at their provenance bytes with no binding; 8 Chapter 6 inventory images integrated at their provenance bytes with no binding (docs/115 section 9); Chapter 7\'s 158 story images reconciled (153 integrated + 5 reused, no binding) at their provenance bytes and its 64 conditional references (docs/116 section 14); Chapter 8\'s 34 story images integrated at their provenance bytes with no binding and its 1 conditional reference (docs/117 section 13); otherwise approved only as a conditional reference; none generated)', ch7Ok(b.meta.art) && gen.length === 132 + (CH4_STATUS === 'integrated' ? 61 : 0) + (REDESIGN_STATUS === 'integrated' ? REDESIGN_SHOWN : 0) + 54 /* docs/109 section 10: Chapter 5's integrated story images (17 more are reused) */ + 69 /* docs/114 section 14: Chapter 6's integrated story images */ + 8 /* docs/115 section 9: the Chapter 6 inventory images */ + 153 /* docs/116 section 14: Chapter 7's integrated story images (5 more are reused) */ + 34 /* docs/117 section 13: Chapter 8's integrated story images */
+  check(g, 'the build records every story image with its artwork status and sha256 (28 integrated Prologue + 30 integrated House + 45 integrated Biology Park + 29 integrated Pavilion images matching their provenance; 61 Chapter 4 + Staff Pass images ' + CH4_STATUS + ' at their pinned bytes with no binding; ' + REDESIGN_SHOWN + ' Chapter 4 redesign + quiet alias frames ' + REDESIGN_STATUS + ' at their receipt bytes; 54 Chapter 5 story images integrated + 17 reused at their provenance bytes; 69 Chapter 6 story images integrated at their provenance bytes with no binding; 8 Chapter 6 inventory images integrated at their provenance bytes with no binding (docs/115 section 9); Chapter 7\'s 158 story images reconciled (153 integrated + 5 reused, no binding) at their provenance bytes and its 64 conditional references (docs/116 section 14); Chapter 8\'s 34 story images integrated at their provenance bytes with no binding and its 1 conditional reference (docs/117 section 13); Chapter 9\'s 11 story images and 1 death screen bound pending integration at their provenance bytes (docs/119); otherwise approved only as a conditional reference; none generated)', ch7Ok(b.meta.art) && gen.length === 132 + (CH4_STATUS === 'integrated' ? 61 : 0) + (REDESIGN_STATUS === 'integrated' ? REDESIGN_SHOWN : 0) + 54 /* docs/109 section 10: Chapter 5's integrated story images (17 more are reused) */ + 69 /* docs/114 section 14: Chapter 6's integrated story images */ + 8 /* docs/115 section 9: the Chapter 6 inventory images */ + 153 /* docs/116 section 14: Chapter 7's integrated story images (5 more are reused) */ + 34 /* docs/117 section 13: Chapter 8's integrated story images */
     && appr.length === 31 /* docs/114: + Chapter 6's 7 conditional references; docs/115: + the handle-removed reference */ + (CH4_STATUS === 'approved' ? 61 : 0) + (REDESIGN_STATUS === 'approved' ? REDESIGN_SHOWN : 0) && apprOk && ch5Ok && ch6Ok && redesignOk && prov.length === 30 && houseOk && parkOk && pavOk
     && b.meta.art.every((a) => /^[0-9a-f]{64}$/.test(a.sha256) && typeof a.status === 'string') && !b.meta.art.some((a) => a.status === 'generated'),
     b.meta.art.map((a) => a.status));
@@ -691,9 +708,9 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   const pav = real.meta.art.filter((a) => PAV.some((r) => r.path === a.path));
   // Game issue #27 then docs/109 section 10: Chapter 4 and Chapter 5 are reconciled; the real build binds nothing.
   // docs/114 section 14: Chapter 6 is reconciled too; docs/115 section 9: the Chapter 6 inventory as well. The real build binds nothing.
-  // docs/116 section 14: Chapter 7 is reconciled too; docs/117 section 13: Chapter 8 as well. The real build binds nothing.
-  check(g, 'the real build binds no Pavilion image: the 29 Pavilion images bind through their canonical assetPath, each at its approved SHA-256 (Paper Emergency v04); nothing is bound (docs/115 section 9, docs/116 section 14, docs/117 section 13)',
-    real.ok && !real.meta.art.some((a) => a.binding && PAV.some((r) => r.path === a.path)) && !real.meta.art.some((a) => a.binding) && ch7Ok(real.meta.art) && ch8Ok(real.meta.art) && invOk(real.meta.art)
+  // docs/116 section 14: Chapter 7 is reconciled too; docs/117 section 13: Chapter 8 as well. docs/119: only Chapter 9 is bound, pending its own reconciliation.
+  check(g, 'the real build binds no Pavilion image: the 29 Pavilion images bind through their canonical assetPath, each at its approved SHA-256 (Paper Emergency v04); only Chapter 9 is bound (docs/115 section 9, docs/116 section 14, docs/117 section 13, docs/119)',
+    real.ok && !real.meta.art.some((a) => a.binding && PAV.some((r) => r.path === a.path)) && !real.meta.art.some((a) => a.binding && !ch9Art(a)) && ch7Ok(real.meta.art) && ch8Ok(real.meta.art) && ch9Ok(real.meta.art) && invOk(real.meta.art)
     && pav.length === 29 && PAV.every((r) => pav.some((a) => a.path === r.path && a.sha256 === r.sha256 && recordOf(JSON.parse(fs.readFileSync(path.join(STORY, 'artwork.draft.json'), 'utf8')), r.key).assetPath === r.path))
     && pav.some((a) => a.path === 'art/scenes/Ch3_the_peoples_pavilion/restroom/paper_emergency.png' && a.sha256 === V04), pav.length);
   refused('re-adding the binding to the reconciled registry is refused: every bound record already has a canonical assetPath',
@@ -742,7 +759,7 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   const st = b.story;
   const src = (rel) => JSON.parse(fs.readFileSync(path.join(STORY, rel), 'utf8'));
   const manifest = src('storyboard-manifest.json');
-  check(g, 'the manifest lists exactly Prologue and Chapters 1-8 (Chapter 3 the approved reboot file), all draft, each in its own chapter file', JSON.stringify(manifest.chapters) === JSON.stringify([
+  check(g, 'the manifest lists exactly Prologue and Chapters 1-9 (Chapter 3 the approved reboot file), all draft, each in its own chapter file', JSON.stringify(manifest.chapters) === JSON.stringify([
     { id: 'prologue-00', title: 'Prologue — The Last Good Day', file: 'chapters/prologue-00.draft.json', status: 'draft' },
     { id: 'chapter-01', title: 'Chapter 1 — House of Tomorrow', file: 'chapters/chapter-01.draft.json', status: 'draft' },
     { id: 'chapter-02', title: 'Chapter 2 — Biology Park', file: 'chapters/chapter-02.draft.json', status: 'draft' },
@@ -751,7 +768,8 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
     { id: 'chapter-05', title: 'Chapter 5 — For Your Protection', file: 'chapters/chapter-05.draft.json', status: 'draft' },
     { id: 'chapter-06', title: 'Chapter 6 — At Your Service', file: 'chapters/chapter-06.draft.json', status: 'draft' },
     { id: 'chapter-07', title: 'Chapter 7 — Going Nowhere', file: 'chapters/chapter-07.draft.json', status: 'draft' },
-    { id: 'chapter-08', title: 'Chapter 8 — There Goes the Neighborhood', file: 'chapters/chapter-08.draft.json', status: 'draft' }]), manifest.chapters);
+    { id: 'chapter-08', title: 'Chapter 8 — There Goes the Neighborhood', file: 'chapters/chapter-08.draft.json', status: 'draft' },
+    { id: 'chapter-09', title: 'Chapter 9 — Home, Sweet Home', file: 'chapters/chapter-09.draft.json', status: 'draft' }]), manifest.chapters);
   const pro = src(PROLOGUE);
   const ch1 = src(CHAPTER1);
   check(g, 'no Chapter 1 node lives in the Prologue JSON (and none of the Prologue\'s in Chapter 1)', Object.keys(ch1.nodes).every((id) => !pro.nodes[id])

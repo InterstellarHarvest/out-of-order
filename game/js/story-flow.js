@@ -472,6 +472,12 @@
     var mode = G.surfaces.mode() || 'dialogue';
     var surface = ev.surface;
     typingFrom = shown;
+    // A passage with nothing to show (docs/119): a result whose every line is conditional and none holds, as REDEEM YOUR
+    // CLAIM TICKET's unfolded-hat line with a ticket that was never folded. There is nothing to type: go on.
+    if (!ev.paras.some(function (p) { return p.length; })) {
+      shown += ev.paras.length;
+      return next();
+    }
     if (surface !== (mode === 'dialogue' ? 'dialogue' : mode)) {
       // Text for a surface that is not on show (cannot happen with rules-ordered events; kept safe).
       shown += ev.paras.length;

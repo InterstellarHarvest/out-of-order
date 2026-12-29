@@ -1,0 +1,952 @@
+{
+ "about": "Real saves written by game main 7961a19 (the last main before Chapter 9; tools/review/review-starts.generated.js there: real playthroughs, real dice): all 109 of its Chapter 8 review starts, the four that stand on a Chapter 7 exit before its CONTINUE (each with `route`, its recorded walk to the front door) and every Chapter 8 node, pickup, SHOW / USE, roll and fatality, as {id: save} in main-saves.json.gz (sha256 of the uncompressed JSON below). validate_ch09.js migrates every one into the Chapter 9 build at the same node with its inventory, item marks, flags and checks; the four walks then reach the front door, which now continues into Chapter 9 carrying everything (docs/119). Regenerate: never (a fixture is what main wrote).",
+ "main": "7961a19352aa9f3caa8d99c1126e482de84be733",
+ "version": 110198183,
+ "count": 109,
+ "sha256": "a1fd6ed85ad931b0d0317e67e72741d0c507985f1d21c95e1e05942372dfa584",
+ "saves": {
+  "ch8-bridge-token-stapler": {
+   "node": "chapter-07:ch7_final_exit",
+   "route": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "crossing"
+    },
+    {
+     "choice": "shops"
+    },
+    {
+     "choice": "grocer"
+    },
+    {
+     "choice": "bottles"
+    },
+    {
+     "choice": "hook"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "back"
+    },
+    {
+     "choice": "home"
+    },
+    {
+     "choice": "junction"
+    },
+    {
+     "choice": "control"
+    },
+    {
+     "choice": "token"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "bin"
+    },
+    {
+     "choice": "staple"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "home"
+    }
+   ],
+   "profile": "full-kit"
+  },
+  "ch8-bridge-handle-cartridge-band": {
+   "node": "chapter-07:ch7_final_exit",
+   "route": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "neighbor"
+    },
+    {
+     "choice": "cut_through"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cloth"
+    },
+    {
+     "choice": "leave"
+    },
+    {
+     "choice": "home"
+    },
+    {
+     "choice": "junction"
+    },
+    {
+     "choice": "control"
+    },
+    {
+     "choice": "handle"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "bin"
+    },
+    {
+     "choice": "cartridge"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "examine"
+    },
+    {
+     "choice": "band"
+    },
+    {
+     "choice": "band"
+    },
+    {
+     "choice": "home"
+    }
+   ],
+   "profile": "full-kit"
+  },
+  "ch8-bridge-dash-bulletin": {
+   "node": "chapter-07:ch7_final_exit",
+   "route": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "examine"
+    },
+    {
+     "choice": "shortcut"
+    },
+    {
+     "choice": "cross_now"
+    },
+    {
+     "choice": "shops"
+    },
+    {
+     "choice": "home"
+    },
+    {
+     "choice": "junction"
+    },
+    {
+     "choice": "risk"
+    },
+    {
+     "choice": "cross"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "sample"
+    },
+    {
+     "choice": "screw"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "bin"
+    },
+    {
+     "choice": "paper"
+    },
+    {
+     "choice": "attach"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "home"
+    }
+   ]
+  },
+  "ch8-bridge-footway-around": {
+   "node": "chapter-07:ch7_final_exit",
+   "route": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "neighbor"
+    },
+    {
+     "choice": "cut_through"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "through"
+    },
+    {
+     "choice": "leave"
+    },
+    {
+     "choice": "home"
+    },
+    {
+     "choice": "junction"
+    },
+    {
+     "choice": "footway"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "around"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "home"
+    }
+   ]
+  },
+  "ch8-node-pavement-works": {
+   "node": "chapter-08:ch8_arrival",
+   "next": {
+    "choice": "continue"
+   }
+  },
+  "ch8-node-pavement-information": {
+   "node": "chapter-08:ch8_pavement_works",
+   "next": {
+    "choice": "information"
+   }
+  },
+  "ch8-node-pavement-machine": {
+   "node": "chapter-08:ch8_pavement_works",
+   "next": {
+    "choice": "examine"
+   }
+  },
+  "ch8-node-pavement-commit": {
+   "node": "chapter-08:ch8_pavement_machine",
+   "next": {
+    "choice": "shortcut"
+   }
+  },
+  "ch8-node-pavement-success": {
+   "node": "chapter-08:ch8_pavement_commit",
+   "next": {
+    "choice": "cross_now"
+   }
+  },
+  "ch8-fatal-surface-restored": {
+   "node": "chapter-08:ch8_pavement_commit",
+   "next": {
+    "choice": "cross_now"
+   }
+  },
+  "ch8-node-crossing": {
+   "node": "chapter-08:ch8_pavement_works",
+   "next": {
+    "choice": "crossing"
+   }
+  },
+  "ch8-node-neighbor-gate": {
+   "node": "chapter-08:ch8_pavement_works",
+   "next": {
+    "choice": "neighbor"
+   }
+  },
+  "ch8-node-neighbor-permission": {
+   "node": "chapter-08:ch8_neighbor_gate",
+   "next": {
+    "choice": "cut_through"
+   }
+  },
+  "ch8-node-garden": {
+   "node": "chapter-08:ch8_neighbor_permission",
+   "next": {
+    "choice": "enter"
+   }
+  },
+  "ch8-node-garden-detector": {
+   "node": "chapter-08:ch8_garden",
+   "next": {
+    "choice": "inspect"
+   }
+  },
+  "ch8-node-garden-wet": {
+   "node": "chapter-08:ch8_garden",
+   "next": {
+    "choice": "through"
+   }
+  },
+  "ch8-node-garden-dry": {
+   "node": "chapter-08:ch8_garden_detector",
+   "next": {
+    "choice": "cloth"
+   }
+  },
+  "ch8-node-shops-approach": {
+   "node": "chapter-08:ch8_crossing",
+   "next": {
+    "choice": "shops"
+   }
+  },
+  "ch8-node-grocer": {
+   "node": "chapter-08:ch8_shops_approach",
+   "next": {
+    "choice": "grocer"
+   }
+  },
+  "ch8-node-grocer-account": {
+   "node": "chapter-08:ch8_grocer",
+   "next": {
+    "choice": "account"
+   }
+  },
+  "ch8-node-bottle-return": {
+   "node": "chapter-08:ch8_grocer",
+   "next": {
+    "choice": "bottles"
+   }
+  },
+  "ch8-node-bottle-commit": {
+   "node": "chapter-08:ch8_bottle_return",
+   "next": {
+    "choice": "reach"
+   }
+  },
+  "ch8-node-token-recovered": {
+   "node": "chapter-08:ch8_bottle_return",
+   "next": {
+    "choice": "hook"
+   }
+  },
+  "ch8-fatal-deposit-received": {
+   "node": "chapter-08:ch8_bottle_commit",
+   "next": {
+    "choice": "reach"
+   }
+  },
+  "ch8-node-post-box": {
+   "node": "chapter-08:ch8_shops_approach",
+   "next": {
+    "choice": "post"
+   }
+  },
+  "ch8-node-post-forward": {
+   "node": "chapter-08:ch8_post_box",
+   "next": {
+    "choice": "claim"
+   }
+  },
+  "ch8-node-post-confirmation": {
+   "node": "chapter-08:ch8_post_forward",
+   "next": {
+    "choice": "request"
+   }
+  },
+  "ch8-node-next-block": {
+   "node": "chapter-08:ch8_shops_approach",
+   "next": {
+    "choice": "home"
+   }
+  },
+  "ch8-node-utility-crossing": {
+   "node": "chapter-08:ch8_next_block",
+   "next": {
+    "choice": "junction"
+   }
+  },
+  "ch8-node-bridge-control": {
+   "node": "chapter-08:ch8_utility_crossing",
+   "next": {
+    "choice": "control"
+   }
+  },
+  "ch8-node-bridge-held": {
+   "node": "chapter-08:ch8_bridge_control",
+   "next": {
+    "choice": "token"
+   }
+  },
+  "ch8-node-bridge-commit": {
+   "node": "chapter-08:ch8_utility_crossing",
+   "next": {
+    "choice": "risk"
+   }
+  },
+  "ch8-node-bridge-ran": {
+   "node": "chapter-08:ch8_bridge_commit",
+   "next": {
+    "choice": "cross"
+   }
+  },
+  "ch8-fatal-no-interruption-to-services": {
+   "node": "chapter-08:ch8_bridge_commit",
+   "next": {
+    "choice": "cross"
+   }
+  },
+  "ch8-node-service-footway": {
+   "node": "chapter-08:ch8_utility_crossing",
+   "next": {
+    "choice": "footway"
+   }
+  },
+  "ch8-node-service-indicators": {
+   "node": "chapter-08:ch8_service_footway",
+   "next": {
+    "choice": "indicators"
+   }
+  },
+  "ch8-node-footway-exit": {
+   "node": "chapter-08:ch8_service_footway",
+   "next": {
+    "choice": "continue"
+   }
+  },
+  "ch8-node-residential-lane": {
+   "node": "chapter-08:ch8_bridge_ran",
+   "next": {
+    "choice": "continue"
+   }
+  },
+  "ch8-node-arrival-terminal": {
+   "node": "chapter-08:ch8_residential_lane",
+   "next": {
+    "choice": "arrival"
+   }
+  },
+  "ch8-node-arrival-record": {
+   "node": "chapter-08:ch8_arrival_terminal",
+   "next": {
+    "choice": "record"
+   }
+  },
+  "ch8-node-arrival-correction": {
+   "node": "chapter-08:ch8_arrival_record",
+   "next": {
+    "choice": "correct"
+   }
+  },
+  "ch8-node-news-distributor": {
+   "node": "chapter-08:ch8_residential_lane",
+   "next": {
+    "choice": "continue"
+   }
+  },
+  "ch8-node-news-headline": {
+   "node": "chapter-08:ch8_news_distributor",
+   "next": {
+    "choice": "headline"
+   }
+  },
+  "ch8-node-news-sample": {
+   "node": "chapter-08:ch8_news_distributor",
+   "next": {
+    "choice": "sample"
+   }
+  },
+  "ch8-node-news-commit": {
+   "node": "chapter-08:ch8_news_sample",
+   "next": {
+    "choice": "reach"
+   }
+  },
+  "ch8-node-news-taken": {
+   "node": "chapter-08:ch8_news_sample",
+   "next": {
+    "item": "ch7_flathead_screwdriver",
+    "verb": "use"
+   }
+  },
+  "ch8-node-news-missed": {
+   "node": "chapter-08:ch8_news_sample",
+   "next": {
+    "choice": "screw"
+   }
+  },
+  "ch8-fatal-breaking-news": {
+   "node": "chapter-08:ch8_news_commit",
+   "next": {
+    "choice": "pull"
+   }
+  },
+  "ch8-node-residential-houses": {
+   "node": "chapter-08:ch8_news_distributor",
+   "next": {
+    "choice": "continue"
+   }
+  },
+  "ch8-node-refuse-service": {
+   "node": "chapter-08:ch8_residential_houses",
+   "next": {
+    "choice": "continue"
+   }
+  },
+  "ch8-node-repair-window": {
+   "node": "chapter-08:ch8_refuse_service",
+   "next": {
+    "choice": "repair"
+   }
+  },
+  "ch8-node-repair-quote": {
+   "node": "chapter-08:ch8_repair_window",
+   "next": {
+    "choice": "bits"
+   },
+   "profile": "full-kit"
+  },
+  "ch8-node-repair-exchanged": {
+   "node": "chapter-08:ch8_repair_quote",
+   "next": {
+    "choice": "exchange"
+   },
+   "profile": "full-kit"
+  },
+  "ch8-node-refuse-label": {
+   "node": "chapter-08:ch8_refuse_service",
+   "next": {
+    "choice": "bin"
+   }
+  },
+  "ch8-node-refuse-paper-offer": {
+   "node": "chapter-08:ch8_refuse_label",
+   "next": {
+    "choice": "paper"
+   }
+  },
+  "ch8-node-refuse-cleared": {
+   "node": "chapter-08:ch8_refuse_paper_offer",
+   "next": {
+    "choice": "attach"
+   }
+  },
+  "ch8-node-refuse-around": {
+   "node": "chapter-08:ch8_refuse_service",
+   "next": {
+    "choice": "around"
+   }
+  },
+  "ch8-node-last-houses": {
+   "node": "chapter-08:ch8_refuse_around",
+   "next": {
+    "choice": "continue"
+   }
+  },
+  "ch8-node-street-lighting": {
+   "node": "chapter-08:ch8_last_houses",
+   "next": {
+    "choice": "continue"
+   }
+  },
+  "ch8-node-lighting-control": {
+   "node": "chapter-08:ch8_street_lighting",
+   "next": {
+    "choice": "examine"
+   }
+  },
+  "ch8-node-lighting-band-offer": {
+   "node": "chapter-08:ch8_lighting_control",
+   "next": {
+    "choice": "band"
+   }
+  },
+  "ch8-node-lighting-passed": {
+   "node": "chapter-08:ch8_street_lighting",
+   "next": {
+    "choice": "walk"
+   }
+  },
+  "ch8-node-front-door": {
+   "node": "chapter-08:ch8_lighting_passed",
+   "next": {
+    "choice": "home"
+   }
+  },
+  "ch8-state-bottle-return-empty": {
+   "node": "chapter-08:ch8_grocer",
+   "next": {
+    "choice": "bottles"
+   }
+  },
+  "ch8-use-timing-clicker-at-pavement-machine": {
+   "node": "chapter-08:ch8_pavement_machine",
+   "next": {
+    "item": "timing_clicker",
+    "verb": "use"
+   }
+  },
+  "ch8-roll-pavement-plate-pass": {
+   "node": "chapter-08:ch8_pavement_commit",
+   "next": {
+    "choice": "cross_now"
+   }
+  },
+  "ch8-roll-pavement-plate-fail": {
+   "node": "chapter-08:ch8_pavement_commit",
+   "next": {
+    "choice": "cross_now"
+   }
+  },
+  "ch8-show-termination-notice-at-neighbor-gate": {
+   "node": "chapter-08:ch8_neighbor_gate",
+   "next": {
+    "item": "termination_notice",
+    "verb": "show"
+   }
+  },
+  "ch8-use-desk-plant-at-garden": {
+   "node": "chapter-08:ch8_garden",
+   "next": {
+    "item": "desk_plant",
+    "verb": "use"
+   },
+   "profile": "full-kit"
+  },
+  "ch8-use-park-maintenance-cloth-at-garden-detector": {
+   "node": "chapter-08:ch8_garden_detector",
+   "next": {
+    "item": "park_maintenance_cloth",
+    "verb": "use"
+   }
+  },
+  "ch8-take-local-service-token-by-hook": {
+   "node": "chapter-08:ch8_bottle_return",
+   "next": {
+    "choice": "hook"
+   }
+  },
+  "ch8-use-park-boathook-at-bottle-return": {
+   "node": "chapter-08:ch8_bottle_return",
+   "next": {
+    "item": "park_boathook",
+    "verb": "use"
+   }
+  },
+  "ch8-use-ch7-pocket-periscope-at-bottle-return": {
+   "node": "chapter-08:ch8_bottle_return",
+   "next": {
+    "item": "ch7_pocket_periscope",
+    "verb": "use"
+   }
+  },
+  "ch8-take-local-service-token-by-reach": {
+   "node": "chapter-08:ch8_bottle_commit",
+   "next": {
+    "choice": "reach"
+   }
+  },
+  "ch8-roll-bottle-token-reach-pass": {
+   "node": "chapter-08:ch8_bottle_commit",
+   "next": {
+    "choice": "reach"
+   }
+  },
+  "ch8-roll-bottle-token-reach-fail": {
+   "node": "chapter-08:ch8_bottle_commit",
+   "next": {
+    "choice": "reach"
+   }
+  },
+  "ch8-show-property-claim-ticket-at-post-box": {
+   "node": "chapter-08:ch8_post_box",
+   "next": {
+    "item": "property_claim_ticket",
+    "verb": "show"
+   }
+  },
+  "ch8-roll-bridge-handle-card-pass": {
+   "node": "chapter-08:ch8_bridge_control",
+   "next": {
+    "choice": "handle"
+   }
+  },
+  "ch8-roll-bridge-handle-card-fail": {
+   "node": "chapter-08:ch8_bridge_control",
+   "next": {
+    "choice": "handle"
+   }
+  },
+  "ch8-use-ch8-local-service-token-at-bridge-control": {
+   "node": "chapter-08:ch8_bridge_control",
+   "next": {
+    "item": "ch8_local_service_token",
+    "verb": "use"
+   }
+  },
+  "ch8-use-ch6-detachable-selector-handle-at-bridge-control": {
+   "node": "chapter-08:ch8_bridge_control",
+   "next": {
+    "item": "ch6_detachable_selector_handle",
+    "verb": "use"
+   }
+  },
+  "ch8-roll-bridge-handle-use-pass": {
+   "node": "chapter-08:ch8_bridge_control",
+   "next": {
+    "item": "ch6_detachable_selector_handle",
+    "verb": "use"
+   }
+  },
+  "ch8-roll-bridge-handle-use-fail": {
+   "node": "chapter-08:ch8_bridge_control",
+   "next": {
+    "item": "ch6_detachable_selector_handle",
+    "verb": "use"
+   }
+  },
+  "ch8-roll-bridge-run-pass": {
+   "node": "chapter-08:ch8_bridge_commit",
+   "next": {
+    "choice": "cross"
+   }
+  },
+  "ch8-roll-bridge-run-fail": {
+   "node": "chapter-08:ch8_bridge_commit",
+   "next": {
+    "choice": "cross"
+   }
+  },
+  "ch8-show-expo-examiner-badge-at-arrival-record": {
+   "node": "chapter-08:ch8_arrival_record",
+   "next": {
+    "item": "expo_examiner_badge",
+    "verb": "show"
+   }
+  },
+  "ch8-show-family-portrait-photo-at-arrival-record": {
+   "node": "chapter-08:ch8_arrival_record",
+   "next": {
+    "item": "family_portrait_photo",
+    "verb": "show"
+   },
+   "profile": "full-kit"
+  },
+  "ch8-take-evening-bulletin-by-screw": {
+   "node": "chapter-08:ch8_news_sample",
+   "next": {
+    "choice": "screw"
+   }
+  },
+  "ch8-roll-news-screwdriver-card-pass": {
+   "node": "chapter-08:ch8_news_sample",
+   "next": {
+    "choice": "screw"
+   }
+  },
+  "ch8-roll-news-screwdriver-card-fail": {
+   "node": "chapter-08:ch8_news_sample",
+   "next": {
+    "choice": "screw"
+   }
+  },
+  "ch8-take-evening-bulletin-by-spoon": {
+   "node": "chapter-08:ch8_news_sample",
+   "next": {
+    "choice": "spoon"
+   }
+  },
+  "ch8-roll-news-spoon-card-pass": {
+   "node": "chapter-08:ch8_news_sample",
+   "next": {
+    "choice": "spoon"
+   }
+  },
+  "ch8-roll-news-spoon-card-fail": {
+   "node": "chapter-08:ch8_news_sample",
+   "next": {
+    "choice": "spoon"
+   }
+  },
+  "ch8-use-ch7-flathead-screwdriver-at-news-sample": {
+   "node": "chapter-08:ch8_news_sample",
+   "next": {
+    "item": "ch7_flathead_screwdriver",
+    "verb": "use"
+   }
+  },
+  "ch8-roll-news-screwdriver-use-pass": {
+   "node": "chapter-08:ch8_news_sample",
+   "next": {
+    "item": "ch7_flathead_screwdriver",
+    "verb": "use"
+   }
+  },
+  "ch8-roll-news-screwdriver-use-fail": {
+   "node": "chapter-08:ch8_news_sample",
+   "next": {
+    "item": "ch7_flathead_screwdriver",
+    "verb": "use"
+   }
+  },
+  "ch8-use-park-teaspoon-at-news-sample": {
+   "node": "chapter-08:ch8_news_sample",
+   "next": {
+    "item": "park_teaspoon",
+    "verb": "use"
+   }
+  },
+  "ch8-roll-news-spoon-use-pass": {
+   "node": "chapter-08:ch8_news_sample",
+   "next": {
+    "item": "park_teaspoon",
+    "verb": "use"
+   }
+  },
+  "ch8-roll-news-spoon-use-fail": {
+   "node": "chapter-08:ch8_news_sample",
+   "next": {
+    "item": "park_teaspoon",
+    "verb": "use"
+   }
+  },
+  "ch8-take-evening-bulletin-by-pull": {
+   "node": "chapter-08:ch8_news_commit",
+   "next": {
+    "choice": "pull"
+   }
+  },
+  "ch8-roll-news-bare-hand-pass": {
+   "node": "chapter-08:ch8_news_commit",
+   "next": {
+    "choice": "pull"
+   }
+  },
+  "ch8-roll-news-bare-hand-fail": {
+   "node": "chapter-08:ch8_news_commit",
+   "next": {
+    "choice": "pull"
+   }
+  },
+  "ch8-show-broken-property-bits-at-repair-window": {
+   "node": "chapter-08:ch8_repair_window",
+   "next": {
+    "item": "broken_property_bits",
+    "verb": "show"
+   },
+   "profile": "full-kit"
+  },
+  "ch8-show-red-stapler-at-repair-window": {
+   "node": "chapter-08:ch8_repair_window",
+   "next": {
+    "item": "red_stapler",
+    "verb": "show"
+   }
+  },
+  "ch8-take-household-washer-by-exchange": {
+   "node": "chapter-08:ch8_repair_quote",
+   "next": {
+    "choice": "exchange"
+   },
+   "profile": "full-kit"
+  },
+  "ch8-use-red-stapler-at-refuse-label": {
+   "node": "chapter-08:ch8_refuse_label",
+   "next": {
+    "item": "red_stapler",
+    "verb": "use"
+   }
+  },
+  "ch8-use-ch5-foam-release-cartridge-at-refuse-label": {
+   "node": "chapter-08:ch8_refuse_label",
+   "next": {
+    "item": "ch5_foam_release_cartridge",
+    "verb": "use"
+   },
+   "profile": "full-kit"
+  },
+  "ch8-use-ch8-evening-bulletin-at-refuse-label": {
+   "node": "chapter-08:ch8_refuse_label",
+   "next": {
+    "item": "ch8_evening_bulletin",
+    "verb": "use"
+   }
+  },
+  "ch8-use-rubber-band-ball-at-lighting-control": {
+   "node": "chapter-08:ch8_lighting_control",
+   "next": {
+    "item": "rubber_band_ball",
+    "verb": "use"
+   }
+  }
+ }
+}

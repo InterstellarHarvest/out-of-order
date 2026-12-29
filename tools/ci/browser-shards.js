@@ -34,6 +34,7 @@ const SHARDS = [
   { name: 'ch06', mode: 'each', suites: [['ch06', 28], ['ch06_inventory', 5]] },
   { name: 'ch07', mode: 'each', suites: [['ch07', 45]] },
   { name: 'ch08', mode: 'each', suites: [['ch08', 20]] },
+  { name: 'ch09', mode: 'each', suites: [['ch09', 20]] },
   { name: 'labs', mode: 'together', suites: [['layout_lab', 6.4]] }
 ];
 

@@ -7,8 +7,8 @@
     "channel": "preview",
     "story": "the-acceptable-error",
     "storySchema": "cyoa-story-v2",
-    "contentHash": "b9d063cd6e5fd2d5a04e6a6a9b6961cd21475dc0b0c1e50938fcf5c930db9daf",
-    "version": 194840125,
+    "contentHash": "32f44aeb1bb0b85201f095d75de64947128b34a9fc093ff16d583e39966c6180",
+    "version": 53429423,
     "sources": [
       {
         "path": "art/catering.conditional-art.json",
@@ -82,8 +82,8 @@
       },
       {
         "path": "story/chapters/chapter-09.draft.json",
-        "sha256": "8c459b6ce0d96f5f9b817030ecc61326e16cffe67dc75b04bc11576b917915af",
-        "gitBlob": "65dcd6517e0df286852a0310c68f403d53c77b8f"
+        "sha256": "3666d540ffdc811860608651efd87ac3d5b572c00ddb0ffb9518748b9945814d",
+        "gitBlob": "ae9f4f92526faa3979c30e3cfbe46385a40d72b7"
       },
       {
         "path": "story/chapters/prologue-00.draft.json",
@@ -5171,7 +5171,7 @@
   var STORY = {
     "schema": "cyoa-story-v2",
     "id": "the-acceptable-error",
-    "version": 194840125,
+    "version": 53429423,
     "profile": "production",
     "save": true,
     "start": "prologue-00",
@@ -88590,7 +88590,7 @@
             "text": [
               "You pick up the envelope and unfold the slip inside.",
               "\n\nDOMESTIC SERVICES\nCHANGE OF HOUSEHOLD CONSUMPTION PROFILE\n\n",
-              "EMPLOYMENT STATUS: NON-EMPLOYEE\nANTICIPATED TIME AT HOME: INCREASED\nREVISED DOMESTIC SERVICE ALLOCATION: PENDING",
+              "EMPLOYMENT STATUS: NON-EMPLOYEE\nANTICIPATED TIME AT HOME: INCREASED\nREVISED DOMESTIC SERVICE ALLOCATION: PENDING\n\n",
               "You look at the bottom of the slip.",
               "\n\nRESIDENTIAL ARRIVAL: COMPLETE\n\n",
               {

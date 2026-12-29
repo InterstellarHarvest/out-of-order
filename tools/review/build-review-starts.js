@@ -2,8 +2,8 @@
 // DEVELOPMENT / REVIEW ONLY (game issue #27). Not part of the game and never loaded by it.
 //
 // Builds tools/review/review-starts.generated.js: genuine saves at chapter boundaries, for reviewing the
-// Chapter 3 -> 4, Chapter 4 -> 5, Chapter 5 -> 6, 6 -> 7 and 7 -> 8 hand-offs, Chapters 4-8 and the Form 27B-6 transitions
-// without replaying the whole game (Chapter 5: docs/109; Chapter 6: docs/114; Chapter 7: docs/116; Chapter 8: docs/117).
+// Chapter 3 -> 4, Chapter 4 -> 5, Chapter 5 -> 6, 6 -> 7, 7 -> 8 and 8 -> 9 hand-offs, Chapters 4-9 and the Form 27B-6 transitions
+// without replaying the whole game (Chapter 5: docs/109; Chapter 6: docs/114; Chapter 7: docs/116; Chapter 8: docs/117; Chapter 9: docs/119).
 // Every save is a real playthrough made by the real rules from Rules.begin, with real dice (the QA route
 // catalogue, game/qa/ch03_routes.js, finds fixed seeds whose rolls take each route): no invented
 // inventory, flags or rolls. Each save stands on a chapter's last node, its CONTINUE not yet taken, so
@@ -388,6 +388,8 @@ starts.push(...require('./build-review-starts-ch06.js')({ story, Rules, ch5Found
 starts.push(...require('./build-review-starts-ch07.js')({ story, Rules, prior: earlier.concat(starts) }));
 // Chapter 8 (docs/117): tools/review/build-review-starts-ch08.js, from the Chapter 7 starts (also runnable on its own).
 starts.push(...require('./build-review-starts-ch08.js')({ story, Rules, prior: earlier.concat(starts) }));
+// Chapter 9 (docs/119): tools/review/build-review-starts-ch09.js, from the Chapter 8 starts (also runnable on its own).
+starts.push(...require('./build-review-starts-ch09.js')({ story, Rules, prior: earlier.concat(starts) }));
 // review-starts.generated.js and its numbered parts (tools/review/review-starts.js: GitHub's file size limits).
 require('./review-starts.js').write({ story: story.id, version: story.version, starts: earlier.concat(starts) });
 console.log('review starts: ' + earlier.concat(starts).map((s) => s.id).join(', '));

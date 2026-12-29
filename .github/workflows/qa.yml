@@ -170,6 +170,8 @@ jobs:
         run: node game/qa/validate_ch07.js
       - name: Chapter 8 There Goes the Neighborhood (39 approved PNGs vs provenance and the installation manifest, the emptied bottle return whenever the token was taken, registry, build bindings, counts, approved popup copy, Chapters 0-6 unchanged and Chapter 7 only its hand-off, Chapter 7 -> 8 bridge from all three exits, every review target, every item rule, ten hidden rolls both ways, 4 deaths with RETRY / CHECKPOINT, the front door, exhaustive walk policy, Chapter 7 saves of game main + Chapter 8 save / resume; docs/117)
         run: node game/qa/validate_ch08.js
+      - name: Chapter 9 Home, Sweet Home (12 approved PNGs vs provenance, both bathroom states at their nodes and the fatal node's cylinder, registry, build bindings, counts, approved popup and ending text, the six-second hold and what the validator refuses, Chapters 0-7 unchanged and Chapter 8 only its hand-off, the four engine files, Chapter 8 -> 9 bridge, every review target, ending C only on ch8_arrival_disputed across every state, every item rule, four check ids both ways, the death with RETRY / CHECKPOINT, exhaustive walk policy, 109 Chapter 8 saves of game main + Chapter 9 save / resume; docs/119)
+        run: node game/qa/validate_ch09.js
       - name: Locked cards (only item-gated or attempted actions, never story-state guards; refused by the rules; view is pure; owner cases from docs/123; game issue #29)
         run: node game/qa/validate_locked_cards.js
       - name: Main menu art and design lock (20 approved v06 files vs the manifest, design lock, menu code uses the manifest geometry and timing; game issue #37)
@@ -205,6 +207,7 @@ jobs:
             game/qa/ch06_inventory_results.json
             game/qa/ch07_results.json
             game/qa/ch08_results.json
+            game/qa/ch09_results.json
             game/qa/locked_cards_results.json
             game/qa/main_menu_results.json
             game/qa/death_controls_results.json
@@ -323,6 +326,10 @@ jobs:
         id: ch08
         if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch08 ')
         run: node game/qa/run_ch08_qa.js
+      - name: Chapter 9 in the game (Chapter 8 -> 9 printer, four whole walks from the front door to both surviving endings with reloads on the way, no replay on reload / RETRY / CHECKPOINT, every review moment's layers = the engine's selection and the approved picture for its node at 4x / 1x, both bathroom states, the six-second hold of ending C timed and input-proof, ending D on the flooded bathroom, the final clock with and without the dispute, gestures, returned belongings, the death popup at 2x with the cylinder kept behind it; docs/119)
+        id: ch09
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch09 ')
+        run: node game/qa/run_ch09_qa.js
       - name: Presentation capabilities in the game (text-led scene held without a fade, voice-led dialogue on Narrative B with labels, reload; storyboard docs/137)
         id: presentation
         if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' presentation ')
@@ -378,6 +385,7 @@ jobs:
             game/qa/ch06_inventory_qa_results.json
             game/qa/ch07_qa_results.json
             game/qa/ch08_qa_results.json
+            game/qa/ch09_qa_results.json
             game/qa/printer_preload_qa_results.json
             game/qa/locked_cards_qa_results.json
             game/qa/main_menu_qa_results.json
@@ -422,6 +430,7 @@ jobs:
             game/qa/ch06_inventory_screenshots/*.png
             game/qa/ch07_screenshots/*.png
             game/qa/ch08_screenshots/*.png
+            game/qa/ch09_screenshots/*.png
             game/qa/printer_preload_screenshots/*.png
             game/qa/locked_cards_screenshots/*.png
             game/qa/main_menu_screenshots/*.png
