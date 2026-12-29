@@ -7,8 +7,8 @@
     "channel": "preview",
     "story": "the-acceptable-error",
     "storySchema": "cyoa-story-v2",
-    "contentHash": "6917da6d3c78ac26b40543ade4fb91ab7b95c22c9d3a83544ce04a9fa159416c",
-    "version": 110198183,
+    "contentHash": "b9d063cd6e5fd2d5a04e6a6a9b6961cd21475dc0b0c1e50938fcf5c930db9daf",
+    "version": 194840125,
     "sources": [
       {
         "path": "art/catering.conditional-art.json",
@@ -19,6 +19,11 @@
         "path": "art/grand_bellevue.conditional-art.json",
         "sha256": "c8849e1f6ca0155dd4e5e2a2d2d6e64c0effbbabb14d5288bfbecd18614bd1ec",
         "gitBlob": "749951807f29d67d6a3068d36fbee387fe411305"
+      },
+      {
+        "path": "art/home.provenance.json",
+        "sha256": "0968e184f5c750d9c22ae5b18cd39c7e5a319511c7f08d7ded6428c738ae3058",
+        "gitBlob": "8e407df0b433526359ba508e5b6e7b15b110d156"
       },
       {
         "path": "art/neighborhood.conditional-art.json",
@@ -32,8 +37,8 @@
       },
       {
         "path": "story/artwork.draft.json",
-        "sha256": "a16792ebf9de1001f171ead44d0d3a258f48a4435d181e63fc9da1e21fa34436",
-        "gitBlob": "d78d5cea695bd5b9018376f919e74e31b9c6d195"
+        "sha256": "05464dad3a5eefeb19344788a4340dbaf1e298b5e8e47aa55ec8749dec8bf8ac",
+        "gitBlob": "5ed24c92a7a0aff6772bdfa42f170aaf4476b9b7"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
@@ -72,8 +77,13 @@
       },
       {
         "path": "story/chapters/chapter-08.draft.json",
-        "sha256": "a68ec23b4d8cb4f0bc99bc82df1c8759e8a7f90d0426b3393511c9362a822f8b",
-        "gitBlob": "96a0a5b87f5f3a18254d1d51c3696c5b79a7ec84"
+        "sha256": "21a1c61694c4f4ea1e39396d1c9bd8fd78cad0c88a7a5c4627480ff4bc5983ae",
+        "gitBlob": "fc86aa096c5946f73126e7a96e0cf10fcd2739e1"
+      },
+      {
+        "path": "story/chapters/chapter-09.draft.json",
+        "sha256": "8c459b6ce0d96f5f9b817030ecc61326e16cffe67dc75b04bc11576b917915af",
+        "gitBlob": "65dcd6517e0df286852a0310c68f403d53c77b8f"
       },
       {
         "path": "story/chapters/prologue-00.draft.json",
@@ -82,8 +92,8 @@
       },
       {
         "path": "story/death-presentations.export.json",
-        "sha256": "5efeab2fbba36c18801d09504aadbadb353f45a7d534f56c62da1efb9605f336",
-        "gitBlob": "c1bae7b68648c58cc303764842c41980697f761c"
+        "sha256": "609b7c680b1afca93a7035946c2c4d5a3166ed5b2a87efddea81bc1dcde57a51",
+        "gitBlob": "f579916318b8e299cdf91624d181901766f5a239"
       },
       {
         "path": "story/items.draft.json",
@@ -92,13 +102,13 @@
       },
       {
         "path": "story/runtime-settings.json",
-        "sha256": "2ce4f03086c9db2d6128e72742776f03a51a5581e4a1dbe2d638ae75b4067996",
-        "gitBlob": "3677dbb5d637f71bc7d9d59718332de0a9577e8f"
+        "sha256": "252e752d4174639b9010bfce5d49ad99416786ee53292cfc9fd07ca2e4c57eca",
+        "gitBlob": "4eeae7bcfabb1cb483c29e94de6da70fbbb9323f"
       },
       {
         "path": "story/storyboard-manifest.json",
-        "sha256": "817f0f5606be7148112a322d92502e809490bb6752ec963c423c93a4d5466e3d",
-        "gitBlob": "7789dc649ca3574ac4b464a6560673e58f3ff506"
+        "sha256": "1cde106de70e0b0e1335abd039fb936b53daeeb950d6b29247f053e69f09e4ef",
+        "gitBlob": "1feeb72fdcb7d77d824d0bdabea1034767df0ec0"
       }
     ],
     "chapters": [
@@ -145,6 +155,11 @@
       {
         "id": "chapter-08",
         "title": "Chapter 8 — There Goes the Neighborhood",
+        "status": "draft"
+      },
+      {
+        "id": "chapter-09",
+        "title": "Chapter 9 — Home, Sweet Home",
         "status": "draft"
       }
     ],
@@ -229,6 +244,14 @@
         "status": "approved",
         "sha256": "cc9d19c2413df5b017b72592e3d5c676a84ad0ad91c354093a0a9e0199233e7d",
         "conditional": "art/grand_bellevue.conditional-art.json"
+      },
+      {
+        "kind": "death-screen",
+        "id": "home/ch9_signed_for",
+        "path": "art/deaths/Ch9_home_sweet_home/ch9_signed_for.png",
+        "status": "approved",
+        "binding": "art/home.provenance.json",
+        "sha256": "0339b47c3eecb0360cd43951f32b2e8e682811fb4f018aab0a44eba8aaeb0d08"
       },
       {
         "kind": "focus-reference",
@@ -485,6 +508,46 @@
         "path": "art/focus/Ch4_something_old_something_sold/bridal_suite/three_seashells.png",
         "status": "integrated",
         "sha256": "70f35ae3853883b4fe15293ae5e6fd5ede1e721ab54946d2bc7499ce94ac04c6"
+      },
+      {
+        "kind": "focus",
+        "id": "home/cistern_refill_attachment",
+        "path": "art/focus/Ch9_home_sweet_home/bathroom/cistern_refill_attachment.png",
+        "status": "approved",
+        "sha256": "f279e22c13dd3a9ee2344c9906371dd3fdae2e3729a79b974a2ffb533161d845",
+        "binding": "art/home.provenance.json"
+      },
+      {
+        "kind": "focus",
+        "id": "home/property_capsule",
+        "path": "art/focus/Ch9_home_sweet_home/bathroom/property_capsule.png",
+        "status": "approved",
+        "sha256": "abe3a9a1ba63684a1c08283e92ca4f9eceef257e00c2ad5088f19db5218b74ea",
+        "binding": "art/home.provenance.json"
+      },
+      {
+        "kind": "focus",
+        "id": "home/service_clock",
+        "path": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock.png",
+        "status": "approved",
+        "sha256": "dc5cd7bf28cf35a39d61d92b90c6a1002f06d2f6c8d9589078d4d8231b98428b",
+        "binding": "art/home.provenance.json"
+      },
+      {
+        "kind": "focus",
+        "id": "home/service_clock_final",
+        "path": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_final.png",
+        "status": "approved",
+        "sha256": "80c7b1d32ec79f85521750b01b1ee9371ed694a772f98f04c3ead9ec980a61ab",
+        "binding": "art/home.provenance.json"
+      },
+      {
+        "kind": "focus",
+        "id": "home/service_clock_post",
+        "path": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_post.png",
+        "status": "approved",
+        "sha256": "7e9158ca624ab69c8456e92213af672bf7bd717759a7aeef5c62d8d3dd5b1ff7",
+        "binding": "art/home.provenance.json"
       },
       {
         "kind": "focus",
@@ -2775,6 +2838,22 @@
       },
       {
         "kind": "scene-replace",
+        "id": "home/bathroom#capsule",
+        "path": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom_capsule.png",
+        "status": "approved",
+        "sha256": "3afa9d790ef85b2fb25ab2b1f18359151c9bae6d6da9f6897afcdd4b8f8f0fed",
+        "binding": "art/home.provenance.json"
+      },
+      {
+        "kind": "scene-replace",
+        "id": "home/bathroom#clear",
+        "path": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom_clear.png",
+        "status": "approved",
+        "sha256": "1737b3ba9f84ca4525fb9ae68b03d7ee016c370f3d49d7a4c6045554370ce03c",
+        "binding": "art/home.provenance.json"
+      },
+      {
+        "kind": "scene-replace",
         "id": "house_of_tomorrow/portrait_gallery#album_removed",
         "path": "art/scenes/Ch1_house_of_tomorrow/portrait_gallery/portrait_gallery_album_removed.png",
         "status": "integrated",
@@ -3731,6 +3810,38 @@
         "path": "art/scenes/Ch4_something_old_something_sold/ballroom/ballroom.png",
         "status": "reused",
         "sha256": "76a290b0f7419927440e0635638183b89a7844b03bc9cec065bc08827dec713c"
+      },
+      {
+        "kind": "scene",
+        "id": "home/bathroom",
+        "path": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom.png",
+        "status": "approved",
+        "sha256": "8c19dc045f7796b846702e693b5a76779993e07ffe95b89e0a2a8674606020ae",
+        "binding": "art/home.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "home/entrance_hall",
+        "path": "art/scenes/Ch9_home_sweet_home/entrance_hall/entrance_hall.png",
+        "status": "approved",
+        "sha256": "fe131f22dec1a5225fbf2731ec05e9675cb66ee488198a604551c3f5e877fbd7",
+        "binding": "art/home.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "home/kitchen",
+        "path": "art/scenes/Ch9_home_sweet_home/kitchen/kitchen.png",
+        "status": "approved",
+        "sha256": "c2a9e851c8b10a5e053db0642341cdb7d4a877afa2c91ae57db04128ba004813",
+        "binding": "art/home.provenance.json"
+      },
+      {
+        "kind": "scene",
+        "id": "home/utility_cupboard",
+        "path": "art/scenes/Ch9_home_sweet_home/utility_cupboard/utility_cupboard.png",
+        "status": "approved",
+        "sha256": "63fb7e8005654a68c105d149df5f3428bbc117e000d1d38ace29c971cd13bb77",
+        "binding": "art/home.provenance.json"
       },
       {
         "kind": "scene",
@@ -4910,14 +5021,14 @@
       }
     ],
     "stats": {
-      "chapters": 9,
-      "nodes": 914,
-      "choices": 2144,
-      "reachableStates": 177982,
-      "endings": 61,
-      "endingStates": 354,
-      "endingsReached": 61,
-      "checks": 143,
+      "chapters": 10,
+      "nodes": 954,
+      "choices": 2210,
+      "reachableStates": 179540,
+      "endings": 64,
+      "endingStates": 351,
+      "endingsReached": 64,
+      "checks": 147,
       "runsAlwaysShown": [
         "text of chapter-04:hotel_seashell_instructions run 2",
         "text of chapter-04:hotel_seashell_instructions run 4",
@@ -5060,7 +5171,7 @@
   var STORY = {
     "schema": "cyoa-story-v2",
     "id": "the-acceptable-error",
-    "version": 110198183,
+    "version": 194840125,
     "profile": "production",
     "save": true,
     "start": "prologue-00",
@@ -5664,6 +5775,35 @@
         "ch8_showroom_photo_verified": false,
         "ch8_stapler_origin_checked": false,
         "ch8_utility_route": false,
+        "ch9_automatic_services_suspended": false,
+        "ch9_bath_route": false,
+        "ch9_bath_stopped": false,
+        "ch9_bulletin_revisited": false,
+        "ch9_capsule_attempted": false,
+        "ch9_capsule_cleared": false,
+        "ch9_capsule_route": false,
+        "ch9_capsule_timed": false,
+        "ch9_cistern_ready": false,
+        "ch9_ending": false,
+        "ch9_finished_tried": false,
+        "ch9_forward_claimable": false,
+        "ch9_hall_notice_read": false,
+        "ch9_home_claim_resolved": false,
+        "ch9_home_parcel_collected": false,
+        "ch9_home_parcel_result": false,
+        "ch9_hook_used": false,
+        "ch9_plant_home": false,
+        "ch9_plug_tried": false,
+        "ch9_refill_route": false,
+        "ch9_refill_screw_attempted": false,
+        "ch9_return_desk_plant": false,
+        "ch9_return_red_stapler": false,
+        "ch9_return_rubber_band_ball": false,
+        "ch9_return_timing_clicker": false,
+        "ch9_roll_read": false,
+        "ch9_ticket_unfolded": false,
+        "ch9_token_spent": false,
+        "ch9_washer_installed": false,
         "chair_survived": false,
         "chapter3_entry_group": false,
         "courtesy_driver_activated": false,
@@ -6888,7 +7028,11 @@
         "neighborhood/household_service_truck": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/household_service_truck.png",
         "neighborhood/last_houses": "art/scenes/Ch8_there_goes_the_neighborhood/own_street/last_houses.png",
         "neighborhood/street_lighting": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/street_lighting.png",
-        "neighborhood/own_front_door": "art/scenes/Ch8_there_goes_the_neighborhood/own_street/own_front_door.png"
+        "neighborhood/own_front_door": "art/scenes/Ch8_there_goes_the_neighborhood/own_street/own_front_door.png",
+        "home/entrance_hall": "art/scenes/Ch9_home_sweet_home/entrance_hall/entrance_hall.png",
+        "home/bathroom": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom.png",
+        "home/utility_cupboard": "art/scenes/Ch9_home_sweet_home/utility_cupboard/utility_cupboard.png",
+        "home/kitchen": "art/scenes/Ch9_home_sweet_home/kitchen/kitchen.png"
       },
       "portraits": {
         "ch6_beverage_representative": {
@@ -7328,7 +7472,12 @@
         "neighborhood/news_sample": "art/focus/Ch8_there_goes_the_neighborhood/shops/news_sample.png",
         "neighborhood/repair_exchange": "art/focus/Ch8_there_goes_the_neighborhood/residential_street/repair_exchange.png",
         "neighborhood/refuse_label": "art/focus/Ch8_there_goes_the_neighborhood/residential_street/refuse_label.png",
-        "neighborhood/lighting_control": "art/focus/Ch8_there_goes_the_neighborhood/residential_street/lighting_control.png"
+        "neighborhood/lighting_control": "art/focus/Ch8_there_goes_the_neighborhood/residential_street/lighting_control.png",
+        "home/service_clock": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock.png",
+        "home/property_capsule": "art/focus/Ch9_home_sweet_home/bathroom/property_capsule.png",
+        "home/service_clock_post": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_post.png",
+        "home/cistern_refill_attachment": "art/focus/Ch9_home_sweet_home/bathroom/cistern_refill_attachment.png",
+        "home/service_clock_final": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_final.png"
       },
       "sceneStates": {
         "house_of_tomorrow/foyer": [
@@ -9036,6 +9185,32 @@
             "path": "art/scenes/Ch7_going_nowhere/bus/municipal_bus_ride.png",
             "at": [
               "chapter-07:ch7_bus_journey"
+            ]
+          }
+        ],
+        "home/bathroom": [
+          {
+            "id": "capsule",
+            "layer": "replace",
+            "path": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom_capsule.png",
+            "at": [
+              "chapter-09:ch9_capsule",
+              "chapter-09:ch9_capsule_focus",
+              "chapter-09:ch9_capsule_commit",
+              "chapter-09:ch9_f01"
+            ]
+          },
+          {
+            "id": "clear",
+            "layer": "replace",
+            "path": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom_clear.png",
+            "at": [
+              "chapter-09:ch9_cistern_empty",
+              "chapter-09:ch9_refill_focus",
+              "chapter-09:ch9_refill_repaired",
+              "chapter-09:ch9_refill_manual",
+              "chapter-09:ch9_jug_refill",
+              "chapter-09:ch9_cistern_ready"
             ]
           }
         ]
@@ -88323,6 +88498,1690 @@
               "You stop in front of your front door.",
               "For the first time today, the next door you need to open is your own.",
               "END CHAPTER 8."
+            ],
+            "choices": [
+              {
+                "id": "continue_to_chapter_09_ch8_front_door",
+                "kind": "continue",
+                "text": "CONTINUE",
+                "chapter": "chapter-09"
+              }
+            ],
+            "end": true
+          }
+        }
+      },
+      "chapter-09": {
+        "title": "Home, Sweet Home",
+        "start": "ch9_front_door",
+        "scene": "neighborhood/own_front_door",
+        "nodes": {
+          "ch9_front_door": {
+            "mode": "narrative",
+            "scene": "neighborhood/own_front_door",
+            "objective": "GET TO YOUR BATHROOM",
+            "text": [
+              "The outside light is on.",
+              "You recognize the little scratches around the letter slot and the worn brass of the door handle.",
+              "After everything you have been through today, there is something enormously reassuring about knowing what is on the other side of a door."
+            ],
+            "choices": [
+              {
+                "id": "try_door",
+                "kind": "action",
+                "text": "TRY THE DOOR.",
+                "to": "ch9_entry"
+              }
+            ]
+          },
+          "ch9_entry": {
+            "mode": "narrative",
+            "scene": "home/entrance_hall",
+            "text": [
+              "You turn the brass knob.",
+              "It turns.",
+              "You open the door.",
+              "You wait for something to ask you a question.",
+              "Nothing does."
+            ],
+            "choices": [
+              {
+                "id": "enter",
+                "kind": "action",
+                "text": "STEP INSIDE.",
+                "to": "ch9_hall"
+              }
+            ]
+          },
+          "ch9_hall": {
+            "mode": "narrative",
+            "scene": "home/entrance_hall",
+            "text": [
+              "The floorboard just inside the door creaks in exactly the same place it always does.",
+              "There is a little pile of post on the floor. A cream envelope with a red stripe lies on top. It is addressed to THE RESIDENT.",
+              "You know exactly where the bathroom is."
+            ],
+            "choices": [
+              {
+                "id": "bathroom",
+                "kind": "action",
+                "text": "GO STRAIGHT TO THE BATHROOM.",
+                "to": "ch9_bathroom_door"
+              },
+              {
+                "id": "post",
+                "kind": "action",
+                "text": "EXAMINE THE ENVELOPE.",
+                "to": "ch9_hall_notice",
+                "if": {
+                  "notFlag": "ch9_hall_notice_read"
+                }
+              }
+            ]
+          },
+          "ch9_hall_notice": {
+            "mode": "narrative",
+            "scene": "home/entrance_hall",
+            "effects": {
+              "set": {
+                "ch9_hall_notice_read": true
+              }
+            },
+            "text": [
+              "You pick up the envelope and unfold the slip inside.",
+              "\n\nDOMESTIC SERVICES\nCHANGE OF HOUSEHOLD CONSUMPTION PROFILE\n\n",
+              "EMPLOYMENT STATUS: NON-EMPLOYEE\nANTICIPATED TIME AT HOME: INCREASED\nREVISED DOMESTIC SERVICE ALLOCATION: PENDING",
+              "You look at the bottom of the slip.",
+              "\n\nRESIDENTIAL ARRIVAL: COMPLETE\n\n",
+              {
+                "desc": "You recognize the wording from the residential arrival terminal farther down your street.",
+                "if": {
+                  "flag": "ch8_arrival_record_seen"
+                }
+              },
+              {
+                "desc": "Apparently the requested correction has not yet reached your letter box.",
+                "if": {
+                  "flag": "ch8_arrival_disputed"
+                }
+              },
+              "You have hardly had time to get your coat off."
+            ],
+            "choices": [
+              {
+                "id": "leave_letter",
+                "kind": "action",
+                "text": "PUT THE LETTER DOWN AND GO TO THE BATHROOM.",
+                "to": "ch9_bathroom_door"
+              }
+            ]
+          },
+          "ch9_bathroom_door": {
+            "mode": "narrative",
+            "scene": "home/entrance_hall",
+            "text": [
+              "You leave the front door behind and head down the familiar hallway.",
+              "There is the bathroom door."
+            ],
+            "choices": [
+              {
+                "id": "open",
+                "kind": "action",
+                "text": "OPEN THE BATHROOM DOOR.",
+                "to": "ch9_bathroom"
+              }
+            ]
+          },
+          "ch9_bathroom": {
+            "mode": "narrative",
+            "scene": "home/bathroom",
+            "objective": "FIND OUT WHERE THE WATER IS COMING FROM",
+            "text": [
+              "You open the door.",
+              "There is your toothbrush in the chipped blue mug. There is the little patch of wall you missed when you painted behind the radiator.",
+              "There is your toilet.",
+              "A small yellow duck floats past it.",
+              "You look down.",
+              "The water is just coming over the tops of your shoes."
+            ],
+            "choices": [
+              {
+                "id": "toilet",
+                "kind": "action",
+                "text": "LIFT THE TOILET LID.",
+                "to": "ch9_lid"
+              },
+              {
+                "id": "bath",
+                "kind": "action",
+                "text": "LOOK AT THE BATH.",
+                "to": "ch9_bath"
+              },
+              {
+                "id": "cupboard",
+                "kind": "action",
+                "text": "GO TO THE UTILITY CUPBOARD.",
+                "to": "ch9_cupboard"
+              }
+            ]
+          },
+          "ch9_lid": {
+            "mode": "narrative",
+            "scene": "home/bathroom",
+            "text": [
+              "You lift the lid.",
+              "The bowl is full to the brim. A little wave breaks over the edge and runs down the side.",
+              "You lower the lid very gently."
+            ],
+            "choices": [
+              {
+                "id": "bath",
+                "kind": "action",
+                "text": "LOOK AT THE BATH.",
+                "to": "ch9_bath"
+              },
+              {
+                "id": "cupboard",
+                "kind": "action",
+                "text": "CHECK THE UTILITY CUPBOARD.",
+                "to": "ch9_cupboard"
+              }
+            ]
+          },
+          "ch9_bath": {
+            "mode": "narrative",
+            "scene": "home/bathroom",
+            "text": [
+              "Both taps are running. The bath is overflowing. You turn the taps off.",
+              "Two little brass collars turn them on again.",
+              "The plug chain hangs over the far end of the bath. Somewhere in the hall a bell gives a single, apologetic ding."
+            ],
+            "choices": [
+              {
+                "id": "reach",
+                "kind": "action",
+                "text": "WALK ROUND AND PULL THE PLUG.",
+                "to": "ch9_plug"
+              },
+              {
+                "id": "hook",
+                "text": "USE THE BOATHOOK.",
+                "kind": "action",
+                "if": {
+                  "has": "park_boathook",
+                  "notFlag": "ch9_hook_used"
+                },
+                "to": "ch9_plug",
+                "effects": {
+                  "set": {
+                    "ch9_hook_used": true
+                  }
+                }
+              },
+              {
+                "id": "cupboard",
+                "kind": "action",
+                "text": "FOLLOW THE SOUND TO THE UTILITY CUPBOARD.",
+                "to": "ch9_cupboard"
+              }
+            ],
+            "use": {
+              "park_boathook": {
+                "kind": "action",
+                "if": {
+                  "has": "park_boathook",
+                  "notFlag": "ch9_hook_used"
+                },
+                "to": "ch9_plug",
+                "effects": {
+                  "set": {
+                    "ch9_hook_used": true
+                  }
+                }
+              }
+            }
+          },
+          "ch9_plug": {
+            "mode": "narrative",
+            "scene": "home/bathroom",
+            "effects": {
+              "set": {
+                "ch9_plug_tried": true
+              }
+            },
+            "text": [
+              {
+                "if": {
+                  "flag": "ch9_hook_used"
+                },
+                "desc": "You catch the chain with the boathook and lift the plug clear."
+              },
+              {
+                "if": {
+                  "notFlag": "ch9_hook_used"
+                },
+                "desc": "You reach across the bath. Your sleeve goes in up to the elbow before you get hold of the chain."
+              },
+              "The bath gives a tremendous gulp.",
+              "Behind you, the toilet burps.",
+              "You put the plug back.",
+              "The bell in the utility cupboard rings again."
+            ],
+            "choices": [
+              {
+                "id": "cupboard",
+                "kind": "action",
+                "text": "OPEN THE UTILITY CUPBOARD.",
+                "to": "ch9_cupboard"
+              }
+            ]
+          },
+          "ch9_cupboard": {
+            "mode": "narrative",
+            "scene": "home/utility_cupboard",
+            "objective": "STOP THE AUTOMATIC BATH",
+            "text": [
+              "You open the cupboard in the hall. The ironing board falls out. You catch it in the usual place.",
+              "Behind it, a roll of paper is spilling from the domestic service clock. Every few inches it says the same thing.",
+              "\n\nWELCOME HOME\nYOUR BATH IS READY\n\n",
+              {
+                "if": {
+                  "flag": "ch8_arrival_record_seen"
+                },
+                "desc": "You remember standing at the end of the street, reading that you were already home."
+              },
+              "You gather up several yards of welcome."
+            ],
+            "choices": [
+              {
+                "id": "clock",
+                "kind": "action",
+                "text": "EXAMINE THE SERVICE CLOCK.",
+                "to": "ch9_clock"
+              },
+              {
+                "id": "first",
+                "kind": "action",
+                "text": "FIND THE BEGINNING OF THE ROLL.",
+                "to": "ch9_roll",
+                "if": {
+                  "notFlag": "ch9_roll_read"
+                },
+                "effects": {
+                  "set": {
+                    "ch9_roll_read": true
+                  }
+                }
+              }
+            ]
+          },
+          "ch9_roll": {
+            "mode": "narrative",
+            "scene": "home/utility_cupboard",
+            "text": [
+              "\n\nEMPLOYMENT CHANGE RECEIVED\nLEISURE SERVICE COMMENCED\n\n",
+              {
+                "if": {
+                  "flag": "ch9_hall_notice_read"
+                },
+                "desc": "So this is what they can do while your allocation is pending."
+              },
+              "\n\nRESIDENTIAL ARRIVAL RECORDED\nCOMPLIMENTARY BATH DRAWN\n\n",
+              "The next entry is in red.",
+              "\n\nBATH COOLING\nHOT WATER ADDED\n\n",
+              "So is the next one.",
+              "You let the rest of the roll fall back onto the floor."
+            ],
+            "choices": [
+              {
+                "id": "clock",
+                "kind": "action",
+                "text": "EXAMINE THE SERVICE CLOCK.",
+                "to": "ch9_clock"
+              }
+            ]
+          },
+          "ch9_clock": {
+            "mode": "focus",
+            "scene": "home/utility_cupboard",
+            "focus": "home/service_clock",
+            "text": [
+              "The service clock has closed the waste outlet to keep your bath full. You trace the lines on the little diagram inside the cover. The bath, the floor drain and the toilet all empty through the same valve.",
+              "Two ivory buttons sit beneath the dial.",
+              "\n\nBATH FINISHED     BATH NOT REQUIRED\n\n",
+              "Beside them is a brass slot.",
+              "\n\nLOCAL SERVICES\nONE MANUAL OPERATION\n\n"
+            ],
+            "choices": [
+              {
+                "id": "done",
+                "kind": "action",
+                "text": "PRESS BATH FINISHED.",
+                "to": "ch9_finished",
+                "if": {
+                  "notFlag": "ch9_finished_tried"
+                },
+                "effects": {
+                  "set": {
+                    "ch9_finished_tried": true
+                  }
+                }
+              },
+              {
+                "id": "decline",
+                "kind": "action",
+                "text": "PRESS BATH NOT REQUIRED.",
+                "to": "ch9_decline"
+              },
+              {
+                "id": "token",
+                "text": "USE LOCAL SERVICE TOKEN.",
+                "kind": "action",
+                "if": {
+                  "has": "ch8_local_service_token",
+                  "notFlag": "ch9_token_spent"
+                },
+                "to": "ch9_token_offer"
+              }
+            ],
+            "use": {
+              "ch8_local_service_token": {
+                "kind": "action",
+                "if": {
+                  "has": "ch8_local_service_token",
+                  "notFlag": "ch9_token_spent"
+                },
+                "to": "ch9_token_offer"
+              }
+            }
+          },
+          "ch9_finished": {
+            "mode": "focus",
+            "scene": "home/utility_cupboard",
+            "focus": "home/service_clock",
+            "text": [
+              "The bell rings.",
+              "\n\nNO BATHER DETECTED\nPLEASE GET IN FIRST\n\n",
+              "You have a fairly good idea what will happen to the water if you do."
+            ],
+            "choices": [
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "LOOK AT THE OTHER CONTROLS.",
+                "to": "ch9_clock"
+              }
+            ]
+          },
+          "ch9_decline": {
+            "mode": "narrative",
+            "scene": "home/utility_cupboard",
+            "text": [
+              "A little card slides out.",
+              "\n\nREASON FOR DECLINING COMPLIMENTARY BATH\n\n",
+              "There is a pencil on a chain. You pull the card toward it."
+            ],
+            "choices": [
+              {
+                "id": "wet",
+                "kind": "action",
+                "text": "WRITE “ALREADY WET.”",
+                "to": "ch9_drain",
+                "effects": {
+                  "set": {
+                    "ch9_bath_route": "wet"
+                  }
+                },
+                "result": [
+                  "The card disappears into the clock.",
+                  "\n\nEQUIVALENT BENEFIT RECEIVED\n\n"
+                ]
+              },
+              {
+                "id": "private",
+                "kind": "action",
+                "text": "WRITE “PERSONAL.”",
+                "to": "ch9_drain",
+                "effects": {
+                  "set": {
+                    "ch9_bath_route": "personal"
+                  }
+                },
+                "result": [
+                  "The clock punches a small round hole through the word and returns the card.",
+                  "\n\nREASON WITHHELD AT YOUR REQUEST\n\n"
+                ]
+              }
+            ]
+          },
+          "ch9_token_offer": {
+            "mode": "narrative",
+            "scene": "home/utility_cupboard",
+            "text": [
+              "The diagram shows one manual operation that shuts both taps and opens the outlet. The slot has no coin return."
+            ],
+            "choices": [
+              {
+                "id": "spend",
+                "kind": "action",
+                "text": "SPEND THE TOKEN TO DRAIN THE BATHROOM.",
+                "to": "ch9_drain",
+                "if": {
+                  "has": "ch8_local_service_token",
+                  "notFlag": "ch9_token_spent"
+                },
+                "effects": {
+                  "take": [
+                    "ch8_local_service_token"
+                  ],
+                  "set": {
+                    "ch9_token_spent": true,
+                    "ch9_bath_route": "manual"
+                  }
+                },
+                "result": [
+                  "The token drops. The dial goes straight to OFF."
+                ]
+              },
+              {
+                "id": "keep",
+                "kind": "action",
+                "text": "KEEP THE TOKEN.",
+                "to": "ch9_clock"
+              }
+            ]
+          },
+          "ch9_drain": {
+            "mode": "narrative",
+            "scene": "home/utility_cupboard",
+            "effects": {
+              "set": {
+                "ch9_bath_stopped": true
+              }
+            },
+            "text": [
+              "The sound of running water stops.",
+              "There is a long, low rumble beneath the floorboards. It travels the length of the hall and disappears under the front door.",
+              "From the bathroom comes the faint, unmistakable squeak of a rubber duck."
+            ],
+            "choices": [
+              {
+                "id": "return",
+                "kind": "action",
+                "text": "GO BACK TO THE BATHROOM.",
+                "to": "ch9_capsule"
+              }
+            ]
+          },
+          "ch9_capsule": {
+            "mode": "narrative",
+            "scene": "home/bathroom",
+            "objective": "CLEAR THE TOILET",
+            "text": [
+              "The water has gone. Your little yellow duck lies on its side beneath the radiator.",
+              "You lift the toilet lid again.",
+              "The bowl gives a polite cough.",
+              "A metal cylinder rises from the opening and lodges upright in the bowl. You recognize the Exposition emblem stamped on the end.",
+              "A little red band appears around its cap.",
+              "\n\nPNEUMATIC PROPERTY SERVICE\nDOCUMENTS ONLY\nKEEP CLEAR DURING DELIVERY\n\n",
+              "Something thumps beneath the floor. The cylinder moves a fraction of an inch."
+            ],
+            "choices": [
+              {
+                "id": "inspect",
+                "kind": "action",
+                "text": "EXAMINE THE CYLINDER.",
+                "to": "ch9_capsule_focus"
+              },
+              {
+                "id": "clock",
+                "kind": "action",
+                "text": "GO BACK TO THE SERVICE CLOCK.",
+                "to": "ch9_post_clock"
+              }
+            ]
+          },
+          "ch9_capsule_focus": {
+            "mode": "focus",
+            "scene": "home/bathroom",
+            "focus": "home/property_capsule",
+            "text": [
+              "A folded pink slip is visible through the little window in the cylinder.",
+              "It is caught upright in the white porcelain. The pipe below it keeps producing short, regular thumps.",
+              "The red band remains visible.",
+              "\n\nKEEP CLEAR DURING DELIVERY\n\n"
+            ],
+            "choices": [
+              {
+                "id": "reach",
+                "kind": "action",
+                "text": "TRY TO PULL IT FREE.",
+                "to": "ch9_capsule_commit",
+                "if": {
+                  "notFlag": "ch9_capsule_attempted"
+                }
+              },
+              {
+                "id": "time",
+                "text": "USE APPLAUSE TIMING CLICKER.",
+                "kind": "action",
+                "if": {
+                  "has": "timing_clicker",
+                  "notFlag": "ch9_capsule_timed"
+                },
+                "to": "ch9_capsule_focus",
+                "effects": {
+                  "set": {
+                    "ch9_capsule_timed": true
+                  }
+                },
+                "result": [
+                  "You start the clicker at the next thump.",
+                  "The needle completes one circuit. Another thump. Exactly six seconds.",
+                  "You have a rather good idea when the next one is coming."
+                ]
+              },
+              {
+                "id": "back",
+                "kind": "action",
+                "text": "GO BACK TO THE SERVICE CLOCK.",
+                "to": "ch9_post_clock"
+              }
+            ],
+            "use": {
+              "timing_clicker": {
+                "kind": "action",
+                "if": {
+                  "has": "timing_clicker",
+                  "notFlag": "ch9_capsule_timed"
+                },
+                "to": "ch9_capsule_focus",
+                "effects": {
+                  "set": {
+                    "ch9_capsule_timed": true
+                  }
+                },
+                "result": [
+                  "You start the clicker at the next thump.",
+                  "The needle completes one circuit. Another thump. Exactly six seconds.",
+                  "You have a rather good idea when the next one is coming."
+                ]
+              }
+            }
+          },
+          "ch9_capsule_commit": {
+            "mode": "narrative",
+            "scene": "home/bathroom",
+            "text": [
+              "You would have to reach across the bowl to get a good grip.",
+              "The cylinder gives a little jump.",
+              "You could try to get it loose between thumps."
+            ],
+            "choices": [
+              {
+                "id": "pull",
+                "kind": "action",
+                "text": "PULL THE CYLINDER OUT.",
+                "if": {
+                  "notFlag": "ch9_capsule_attempted"
+                },
+                "effects": {
+                  "set": {
+                    "ch9_capsule_attempted": true
+                  }
+                },
+                "check": {
+                  "id": "ch9_capsule_pull",
+                  "sides": 6,
+                  "need": 4,
+                  "mods": [
+                    {
+                      "if": {
+                        "flag": "ch9_capsule_timed"
+                      },
+                      "add": 1
+                    }
+                  ]
+                },
+                "pass": {
+                  "to": "ch9_capsule_read",
+                  "effects": {
+                    "set": {
+                      "ch9_capsule_route": "hand",
+                      "ch9_capsule_cleared": true
+                    }
+                  },
+                  "result": [
+                    "You free the cylinder just as the next thump arrives. A puff of air blows your sleeve back.",
+                    "The red band disappears. You take the cylinder to the utility cupboard."
+                  ]
+                },
+                "fail": {
+                  "to": "ch9_f01"
+                }
+              },
+              {
+                "id": "reconsider",
+                "kind": "action",
+                "text": "THINK BETTER OF IT.",
+                "to": "ch9_post_clock"
+              }
+            ]
+          },
+          "ch9_f01": {
+            "mode": "narrative",
+            "scene": "home/bathroom",
+            "text": [
+              "You get a firm grip on the cylinder.",
+              "The pneumatic service makes one final attempt to deliver it.",
+              "The cylinder shoots straight upward. You are directly in its path.",
+              "The next thing the service records is a successful delivery."
+            ],
+            "choices": [
+              {
+                "id": "begin_again",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true
+          },
+          "ch9_post_clock": {
+            "mode": "focus",
+            "scene": "home/utility_cupboard",
+            "focus": "home/service_clock_post",
+            "text": [
+              "The little diagram inside the service clock has changed.",
+              "\n\nPNEUMATIC POST\nAVAILABLE OUTLET: BATHROOM\n\n",
+              "Below the diagram, a tiny red lamp flashes beside the outline of a toilet.",
+              "At the foot of the cupboard is the ordinary household parcel hatch. You look at the little arrow on the clock. It is pointing in quite the wrong direction."
+            ],
+            "choices": [
+              {
+                "id": "redirect",
+                "kind": "action",
+                "text": "REDIRECT POST TO THE PARCEL HATCH.",
+                "to": "ch9_capsule_read",
+                "effects": {
+                  "set": {
+                    "ch9_capsule_route": "redirect",
+                    "ch9_capsule_cleared": true
+                  }
+                },
+                "result": [
+                  "The little arrow turns toward the parcel hatch.",
+                  "A thump travels away from the bathroom. The document cylinder rolls into the hatch and comes to rest."
+                ]
+              },
+              {
+                "id": "return_post",
+                "kind": "action",
+                "text": "RETURN THE DOCUMENT TO SENDER.",
+                "to": "ch9_capsule_returned",
+                "effects": {
+                  "set": {
+                    "ch9_capsule_route": "returned",
+                    "ch9_capsule_cleared": true
+                  }
+                }
+              }
+            ]
+          },
+          "ch9_capsule_returned": {
+            "mode": "narrative",
+            "scene": "home/utility_cupboard",
+            "text": [
+              "You hear the cylinder rattling away under the floorboards.",
+              "\n\nDOCUMENT RETURNED\nRECEIPT OF RETURN TO FOLLOW\n\n",
+              "You decide you can probably manage without the receipt."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "LEAVE THE CUPBOARD.",
+                "to": "ch9_post_clear"
+              }
+            ]
+          },
+          "ch9_capsule_read": {
+            "mode": "narrative",
+            "scene": "home/utility_cupboard",
+            "effects": [
+              {
+                "set": {
+                  "ch9_forward_claimable": false
+                }
+              },
+              {
+                "if": {
+                  "flag": "ch8_property_forward_requested",
+                  "has": "property_claim_ticket",
+                  "notFlag": "ch5_property_claim_resolved",
+                  "flagIs": [
+                    "property_record",
+                    "stored_all"
+                  ]
+                },
+                "set": {
+                  "ch9_forward_claimable": true
+                }
+              },
+              {
+                "if": {
+                  "flag": "ch8_property_forward_requested",
+                  "has": "property_claim_ticket",
+                  "notFlag": "ch5_property_claim_resolved",
+                  "flagIs": [
+                    "property_record",
+                    "stored_three"
+                  ]
+                },
+                "set": {
+                  "ch9_forward_claimable": true
+                }
+              }
+            ],
+            "text": [
+              "The metal cylinder opens like a pencil case. You take out the pink slip.",
+              "\n\nEXPOSITION PROPERTY SERVICE\nRESIDENTIAL ADDRESS: RECOGNIZED\n\n",
+              {
+                "if": {
+                  "flag": "ch8_property_forward_requested"
+                },
+                "desc": "\n\nFORWARDING REQUEST: REGISTERED.\n\n"
+              },
+              {
+                "if": {
+                  "notFlag": "ch8_property_forward_requested"
+                },
+                "desc": "\n\nFORWARDING REQUEST: NOT REGISTERED.\n\n"
+              },
+              {
+                "if": {
+                  "flag": "ch9_forward_claimable"
+                },
+                "desc": "An additional line offers to transmit an original claim ticket through the household service clock. Any outstanding property will be delivered to the parcel hatch."
+              },
+              "At the bottom of the slip is an acknowledgement that this slip has been delivered."
+            ],
+            "choices": [
+              {
+                "id": "claim",
+                "text": "SHOW EXPOSITION PROPERTY CLAIM TICKET.",
+                "kind": "action",
+                "if": {
+                  "has": "property_claim_ticket",
+                  "flag": "ch9_forward_claimable",
+                  "notFlag": "ch5_property_claim_resolved"
+                },
+                "to": "ch9_home_claim_offer"
+              },
+              {
+                "id": "leave",
+                "kind": "action",
+                "text": "PUT THE SLIP DOWN AND LEAVE.",
+                "to": "ch9_post_clear"
+              }
+            ],
+            "show": {
+              "property_claim_ticket": {
+                "kind": "action",
+                "if": {
+                  "has": "property_claim_ticket",
+                  "flag": "ch9_forward_claimable",
+                  "notFlag": "ch5_property_claim_resolved"
+                },
+                "to": "ch9_home_claim_offer"
+              }
+            }
+          },
+          "ch9_home_claim_offer": {
+            "mode": "narrative",
+            "scene": "home/utility_cupboard",
+            "text": [
+              "A little document slot opens in the service clock.",
+              "\n\nORIGINAL CLAIM TICKET REQUIRED\nFORWARDED PROPERTY\nCONDITION NOT GUARANTEED\n\n",
+              {
+                "if": {
+                  "flag": "ch5_hat_folded",
+                  "flagIs": [
+                    "ch5_hat_paper",
+                    "property_claim_ticket"
+                  ]
+                },
+                "desc": "The ticket is still folded into a paper hat. You would have to unfold it to feed it into the slot."
+              },
+              "The machine waits. The parcel hatch is large enough to accept a consignment of personal possessions."
+            ],
+            "choices": [
+              {
+                "id": "redeem",
+                "kind": "action",
+                "text": "REDEEM YOUR CLAIM TICKET.",
+                "if": {
+                  "has": "property_claim_ticket",
+                  "flag": "ch9_forward_claimable",
+                  "notFlag": "ch5_property_claim_resolved"
+                },
+                "effects": [
+                  {
+                    "if": {
+                      "flag": "ch5_hat_folded",
+                      "flagIs": [
+                        "ch5_hat_paper",
+                        "property_claim_ticket"
+                      ]
+                    },
+                    "set": {
+                      "ch5_hat_folded": false,
+                      "ch5_hat_paper": false,
+                      "ch9_ticket_unfolded": true
+                    }
+                  },
+                  {
+                    "take": [
+                      "property_claim_ticket"
+                    ],
+                    "set": {
+                      "ch9_home_claim_resolved": true,
+                      "ch9_forward_claimable": false
+                    }
+                  }
+                ],
+                "check": {
+                  "id": "ch9_forwarded_parcel",
+                  "sides": 6,
+                  "need": 3
+                },
+                "pass": {
+                  "to": "ch9_home_parcel_intact",
+                  "effects": {
+                    "set": {
+                      "ch9_home_parcel_result": "intact"
+                    }
+                  },
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch9_ticket_unfolded"
+                      },
+                      "desc": "You unfold the little paper hat and smooth it flat."
+                    }
+                  ]
+                },
+                "fail": {
+                  "to": "ch9_home_parcel_broken",
+                  "effects": {
+                    "set": {
+                      "ch9_home_parcel_result": "broken"
+                    }
+                  },
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch9_ticket_unfolded"
+                      },
+                      "desc": "You unfold the little paper hat and smooth it flat."
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "keep",
+                "kind": "action",
+                "text": "KEEP THE TICKET FOR NOW.",
+                "to": "ch9_post_clear"
+              }
+            ]
+          },
+          "ch9_home_parcel_intact": {
+            "mode": "narrative",
+            "scene": "home/utility_cupboard",
+            "text": [
+              "The ticket disappears into the slot.",
+              "There is a great clatter somewhere under the hall. The parcel hatch opens.",
+              "Inside is a shallow carrier containing the articles you left at the Exposition's property counter. The little numbered tags are still attached.",
+              "You had begun to think you would never see them again."
+            ],
+            "choices": [
+              {
+                "id": "collect",
+                "kind": "action",
+                "text": "COLLECT YOUR RETURNED BELONGINGS.",
+                "to": "ch9_post_clear",
+                "effects": [
+                  {
+                    "set": {
+                      "ch9_return_timing_clicker": true,
+                      "ch9_return_desk_plant": true,
+                      "ch9_return_red_stapler": true,
+                      "ch9_return_rubber_band_ball": true
+                    }
+                  },
+                  {
+                    "if": {
+                      "flagIs": [
+                        "retained_item",
+                        "timing_clicker"
+                      ]
+                    },
+                    "set": {
+                      "ch9_return_timing_clicker": false
+                    }
+                  },
+                  {
+                    "if": {
+                      "flagIs": [
+                        "retained_item",
+                        "desk_plant"
+                      ]
+                    },
+                    "set": {
+                      "ch9_return_desk_plant": false
+                    }
+                  },
+                  {
+                    "if": {
+                      "flagIs": [
+                        "retained_item",
+                        "red_stapler"
+                      ]
+                    },
+                    "set": {
+                      "ch9_return_red_stapler": false
+                    }
+                  },
+                  {
+                    "if": {
+                      "flagIs": [
+                        "retained_item",
+                        "rubber_band_ball"
+                      ]
+                    },
+                    "set": {
+                      "ch9_return_rubber_band_ball": false
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "ch9_return_timing_clicker",
+                      "lacks": "timing_clicker"
+                    },
+                    "give": [
+                      "timing_clicker"
+                    ]
+                  },
+                  {
+                    "if": {
+                      "flag": "ch9_return_desk_plant",
+                      "lacks": "desk_plant"
+                    },
+                    "give": [
+                      "desk_plant"
+                    ]
+                  },
+                  {
+                    "if": {
+                      "flag": "ch9_return_red_stapler",
+                      "lacks": "red_stapler"
+                    },
+                    "give": [
+                      "red_stapler"
+                    ]
+                  },
+                  {
+                    "if": {
+                      "flag": "ch9_return_rubber_band_ball",
+                      "lacks": "rubber_band_ball"
+                    },
+                    "give": [
+                      "rubber_band_ball"
+                    ]
+                  },
+                  {
+                    "set": {
+                      "ch9_home_parcel_collected": true,
+                      "ch9_return_timing_clicker": false,
+                      "ch9_return_desk_plant": false,
+                      "ch9_return_red_stapler": false,
+                      "ch9_return_rubber_band_ball": false
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "ch9_home_parcel_broken": {
+            "mode": "narrative",
+            "scene": "home/utility_cupboard",
+            "text": [
+              "The ticket disappears into the slot.",
+              "There is a great clatter somewhere under the hall. A second clatter follows it.",
+              "The parcel hatch opens.",
+              "Inside the carrier is a dreadful assortment of bent metal, cracked plastic and things you have no desire to identify.",
+              "\n\nPROPERTY RETURN: COMPLETE\n\n",
+              "The little intake tags look almost new."
+            ],
+            "choices": [
+              {
+                "id": "collect",
+                "kind": "action",
+                "text": "TAKE THE PILE OF BROKEN BITS.",
+                "to": "ch9_post_clear",
+                "effects": [
+                  {
+                    "if": {
+                      "lacks": "broken_property_bits"
+                    },
+                    "give": [
+                      "broken_property_bits"
+                    ]
+                  },
+                  {
+                    "set": {
+                      "ch9_home_parcel_collected": true
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "leave",
+                "kind": "action",
+                "text": "LEAVE THE REMAINS IN THE HATCH.",
+                "to": "ch9_post_clear",
+                "effects": {
+                  "set": {
+                    "ch9_home_parcel_collected": false
+                  }
+                }
+              }
+            ]
+          },
+          "ch9_post_clear": {
+            "mode": "narrative",
+            "scene": "home/utility_cupboard",
+            "text": [
+              "The service clock is quiet for a moment.",
+              {
+                "if": {
+                  "flag": "ch9_home_parcel_collected",
+                  "flagIs": [
+                    "ch9_home_parcel_result",
+                    "intact"
+                  ]
+                },
+                "desc": "You look at the little collection of things you have finally got back. All that trouble simply to bring your own belongings home."
+              },
+              {
+                "if": {
+                  "flag": "ch9_home_parcel_collected",
+                  "flagIs": [
+                    "ch9_home_parcel_result",
+                    "broken"
+                  ]
+                },
+                "desc": "You have considerably more belongings than you had a moment ago. None of them is of much use."
+              },
+              "You can hear nothing running in the bathroom.",
+              "You set off down the hall again."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "RETURN TO THE BATHROOM.",
+                "to": "ch9_post_boundary"
+              }
+            ]
+          },
+          "ch9_post_boundary": {
+            "mode": "narrative",
+            "scene": "home/entrance_hall",
+            "objective": "GET TO YOUR BATHROOM",
+            "text": [
+              "You stop outside the bathroom.",
+              "Surely, by now, there can be very little left to go wrong."
+            ],
+            "choices": [
+              {
+                "id": "open",
+                "kind": "action",
+                "text": "OPEN THE BATHROOM DOOR.",
+                "to": "ch9_cistern_empty"
+              }
+            ]
+          },
+          "ch9_cistern_empty": {
+            "mode": "narrative",
+            "scene": "home/bathroom",
+            "objective": "GET WATER INTO THE CISTERN",
+            "text": [
+              "The cylinder is gone. The water in the bowl is back to its usual level.",
+              "You lift the lid of the cistern.",
+              "It is empty.",
+              "A little brass attachment on the water pipe has collected a teaspoonful of water in its glass cup. It has shut the supply to the cistern to prevent any more wastage.",
+              "\n\nAUTOMATIC REFILL SUSPENDED\nWATER LOSS DETECTED\n\n",
+              "You can still fill the cistern yourself. It is the same ordinary cistern it has always been."
+            ],
+            "choices": [
+              {
+                "id": "inspect",
+                "kind": "action",
+                "text": "EXAMINE THE REFILL ATTACHMENT.",
+                "to": "ch9_refill_focus"
+              },
+              {
+                "id": "jug",
+                "kind": "action",
+                "text": "FETCH A JUG OF WATER FROM THE KITCHEN.",
+                "to": "ch9_kitchen"
+              }
+            ]
+          },
+          "ch9_refill_focus": {
+            "mode": "focus",
+            "scene": "home/bathroom",
+            "focus": "home/cistern_refill_attachment",
+            "text": [
+              "The small refill attachment is in its shut-off position. A flattened black seal is visible behind the little service cap.",
+              "There is a recessed manual selector with a slotted center and two locating notches. Somebody has made a very impressive piece of equipment to do away with a ballcock.",
+              "\n\nREPAIR OR OPERATE MANUALLY\n\n",
+              {
+                "if": {
+                  "flag": "ch9_refill_screw_attempted"
+                },
+                "desc": "You are not going to get the selector to stay over with the screwdriver."
+              },
+              "You could dispense with the whole arrangement and fetch water from the kitchen."
+            ],
+            "choices": [
+              {
+                "id": "washer",
+                "kind": "action",
+                "text": "USE THE RUBBER SEALING WASHER.",
+                "to": "ch9_refill_repaired",
+                "if": {
+                  "has": "ch8_household_washer",
+                  "notFlag": "ch9_washer_installed"
+                },
+                "effects": {
+                  "take": [
+                    "ch8_household_washer"
+                  ],
+                  "set": {
+                    "ch9_washer_installed": true,
+                    "ch9_refill_route": "repaired"
+                  }
+                }
+              },
+              {
+                "id": "handle",
+                "kind": "action",
+                "text": "USE DETACHABLE SELECTOR HANDLE.",
+                "to": "ch9_refill_manual",
+                "if": {
+                  "has": "ch6_detachable_selector_handle"
+                },
+                "effects": {
+                  "set": {
+                    "ch9_refill_route": "handle"
+                  }
+                }
+              },
+              {
+                "id": "screw",
+                "kind": "action",
+                "text": "TRY THE FLATHEAD SCREWDRIVER.",
+                "if": {
+                  "has": "ch7_flathead_screwdriver",
+                  "notFlag": "ch9_refill_screw_attempted"
+                },
+                "effects": {
+                  "set": {
+                    "ch9_refill_screw_attempted": true
+                  }
+                },
+                "check": {
+                  "id": "ch9_refill_screw_turn",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "to": "ch9_refill_manual",
+                  "effects": {
+                    "set": {
+                      "ch9_refill_route": "screwdriver"
+                    }
+                  },
+                  "result": [
+                    "The little selector moves. You can feel it click into the manual position."
+                  ]
+                },
+                "fail": {
+                  "to": "ch9_refill_focus",
+                  "result": [
+                    "The screwdriver slips. The selector springs back. You decide not to try that again."
+                  ]
+                }
+              },
+              {
+                "id": "jug",
+                "kind": "action",
+                "text": "FETCH A JUG OF WATER FROM THE KITCHEN.",
+                "to": "ch9_kitchen"
+              }
+            ],
+            "use": {
+              "ch8_household_washer": {
+                "kind": "action",
+                "to": "ch9_refill_repaired",
+                "if": {
+                  "has": "ch8_household_washer",
+                  "notFlag": "ch9_washer_installed"
+                },
+                "effects": {
+                  "take": [
+                    "ch8_household_washer"
+                  ],
+                  "set": {
+                    "ch9_washer_installed": true,
+                    "ch9_refill_route": "repaired"
+                  }
+                }
+              },
+              "ch6_detachable_selector_handle": {
+                "kind": "action",
+                "to": "ch9_refill_manual",
+                "if": {
+                  "has": "ch6_detachable_selector_handle"
+                },
+                "effects": {
+                  "set": {
+                    "ch9_refill_route": "handle"
+                  }
+                }
+              },
+              "ch7_flathead_screwdriver": {
+                "kind": "action",
+                "if": {
+                  "has": "ch7_flathead_screwdriver",
+                  "notFlag": "ch9_refill_screw_attempted"
+                },
+                "effects": {
+                  "set": {
+                    "ch9_refill_screw_attempted": true
+                  }
+                },
+                "check": {
+                  "id": "ch9_refill_screw_turn_use",
+                  "sides": 6,
+                  "need": 4
+                },
+                "pass": {
+                  "to": "ch9_refill_manual",
+                  "effects": {
+                    "set": {
+                      "ch9_refill_route": "screwdriver"
+                    }
+                  },
+                  "result": [
+                    "The little selector moves. You can feel it click into the manual position."
+                  ]
+                },
+                "fail": {
+                  "to": "ch9_refill_focus",
+                  "result": [
+                    "The screwdriver slips. The selector springs back. You decide not to try that again."
+                  ]
+                }
+              }
+            }
+          },
+          "ch9_refill_repaired": {
+            "mode": "narrative",
+            "scene": "home/bathroom",
+            "text": [
+              "The little sealing washer fits.",
+              "The drip stops. The attachment admits water to the cistern.",
+              "\n\nAUTOMATIC REFILL RESTORED\nREPAIR SUCCESSFULLY COMPLETED\n\n",
+              "For once, that appears to be exactly what has happened."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "WAIT FOR THE CISTERN TO FILL.",
+                "to": "ch9_cistern_ready"
+              }
+            ]
+          },
+          "ch9_refill_manual": {
+            "mode": "narrative",
+            "scene": "home/bathroom",
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch9_refill_route",
+                    "handle"
+                  ]
+                },
+                "desc": "The detachable handle fits the two notches. You turn the selector and take the handle off again."
+              },
+              "The attachment lets a little stream through to the cistern.",
+              "\n\nMANUAL REFILL\nONE OPERATION ONLY\n\n",
+              "One will do very nicely."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "WAIT FOR THE CISTERN TO FILL.",
+                "to": "ch9_cistern_ready"
+              }
+            ]
+          },
+          "ch9_kitchen": {
+            "mode": "narrative",
+            "scene": "home/kitchen",
+            "text": [
+              "You go to the kitchen.",
+              "The handle is still missing from the drawer you have been meaning to mend. You reach into the cupboard above it and take out a jug.",
+              "The kitchen tap runs perfectly well.",
+              {
+                "if": {
+                  "has": "desk_plant",
+                  "notFlag": "ch9_plant_home"
+                },
+                "desc": "There is a good spot for a plant on the windowsill."
+              },
+              {
+                "if": {
+                  "has": "ch6_concentrated_emergency_dinner"
+                },
+                "desc": "You remember the emergency dinner. You have another emergency to attend to first."
+              }
+            ],
+            "choices": [
+              {
+                "id": "fill",
+                "kind": "action",
+                "text": "FILL THE JUG AND GO BACK TO THE BATHROOM.",
+                "to": "ch9_jug_refill",
+                "effects": {
+                  "set": {
+                    "ch9_refill_route": "jug"
+                  }
+                }
+              },
+              {
+                "id": "plant",
+                "kind": "action",
+                "text": "PUT YOUR DESK PLANT ON THE WINDOWSILL.",
+                "to": "ch9_kitchen_plant",
+                "if": {
+                  "has": "desk_plant",
+                  "notFlag": "ch9_plant_home"
+                },
+                "effects": {
+                  "take": [
+                    "desk_plant"
+                  ],
+                  "set": {
+                    "ch9_plant_home": true
+                  }
+                }
+              },
+              {
+                "id": "bulletin",
+                "kind": "action",
+                "text": "LOOK AT THE EVENING BULLETIN.",
+                "to": "ch9_kitchen_bulletin",
+                "if": {
+                  "has": "ch8_evening_bulletin",
+                  "notFlag": "ch9_bulletin_revisited"
+                },
+                "effects": {
+                  "set": {
+                    "ch9_bulletin_revisited": true
+                  }
+                }
+              }
+            ],
+            "show": {
+              "ch8_evening_bulletin": {
+                "kind": "action",
+                "to": "ch9_kitchen_bulletin",
+                "if": {
+                  "has": "ch8_evening_bulletin",
+                  "notFlag": "ch9_bulletin_revisited"
+                },
+                "effects": {
+                  "set": {
+                    "ch9_bulletin_revisited": true
+                  }
+                }
+              }
+            },
+            "use": {
+              "desk_plant": {
+                "kind": "action",
+                "to": "ch9_kitchen_plant",
+                "if": {
+                  "has": "desk_plant",
+                  "notFlag": "ch9_plant_home"
+                },
+                "effects": {
+                  "take": [
+                    "desk_plant"
+                  ],
+                  "set": {
+                    "ch9_plant_home": true
+                  }
+                }
+              }
+            }
+          },
+          "ch9_kitchen_plant": {
+            "mode": "narrative",
+            "scene": "home/kitchen",
+            "text": [
+              "You set the little pot on the sill.",
+              {
+                "if": {
+                  "flag": "plant_named"
+                },
+                "desc": "You address it by the name you gave it at the Exposition. No machine asks you to register it."
+              },
+              {
+                "if": {
+                  "notFlag": "plant_named"
+                },
+                "desc": "It has come a remarkably long way from a desk to a windowsill."
+              },
+              {
+                "if": {
+                  "flag": "ch8_plant_watered"
+                },
+                "desc": "The soil is still damp from its watering down the street."
+              },
+              "You leave it on the sill."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "BACK TO THE JUG.",
+                "to": "ch9_kitchen"
+              }
+            ]
+          },
+          "ch9_kitchen_bulletin": {
+            "mode": "narrative",
+            "scene": "home/kitchen",
+            "text": [
+              "You look again at the headline.",
+              "\n\nHALF A MILLION BEGIN NEW LIFE OF LEISURE!\n\n",
+              "You look at the jug.",
+              "You never knew leisure could be such hard work."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "BACK TO THE JUG.",
+                "to": "ch9_kitchen"
+              }
+            ]
+          },
+          "ch9_jug_refill": {
+            "mode": "narrative",
+            "scene": "home/bathroom",
+            "text": [
+              "You carry the jug back to the bathroom.",
+              "It takes several trips before the cistern is full.",
+              "The brass attachment is still telling you that it cannot supply any water.",
+              "You put the jug beside the bath."
+            ],
+            "choices": [
+              {
+                "id": "continue",
+                "kind": "action",
+                "text": "REPLACE THE CISTERN LID.",
+                "to": "ch9_cistern_ready"
+              }
+            ]
+          },
+          "ch9_cistern_ready": {
+            "mode": "narrative",
+            "scene": "home/bathroom",
+            "objective": "GET TO YOUR BATHROOM",
+            "effects": {
+              "set": {
+                "ch9_cistern_ready": true
+              }
+            },
+            "text": [
+              "The cistern is full. The bowl is clear. The floor is wet, but the water is no longer rising.",
+              "You make sure the cistern lid is back in place.",
+              "You look at your toilet.",
+              "It looks like a toilet.",
+              "Then the service clock rings in the cupboard. The pipes beneath the bath give an ominous little thump.",
+              "You recognize the sound of the waste valve beginning to move."
+            ],
+            "choices": [
+              {
+                "id": "clock",
+                "kind": "action",
+                "text": "CHECK THE SERVICE CLOCK BEFORE IT STARTS AGAIN.",
+                "to": "ch9_final_clock"
+              }
+            ]
+          },
+          "ch9_final_clock": {
+            "mode": "focus",
+            "scene": "home/utility_cupboard",
+            "focus": "home/service_clock_final",
+            "objective": "KEEP THE BATHROOM AVAILABLE",
+            "text": [
+              "A fresh notice has appeared in the window of the service clock.",
+              "\n\nREVISED DOMESTIC SERVICE PROFILE\nEMPLOYMENT STATUS: NON-EMPLOYEE\nRESIDENTIAL ARRIVAL: COMPLETE\n\n",
+              "The clock is waiting for the arrival record to be accepted before it puts the revised profile into effect.",
+              {
+                "if": {
+                  "flag": "ch8_arrival_disputed"
+                },
+                "desc": "Beneath the notice is the additional line you remember from the terminal down the street."
+              },
+              {
+                "if": {
+                  "flag": "ch8_arrival_disputed"
+                },
+                "desc": "\n\nCORRECTION REQUESTED\nAUTOMATIC SERVICES MAY BE SUSPENDED PENDING CORRECTION\n\n"
+              },
+              {
+                "if": {
+                  "notFlag": "ch8_arrival_disputed"
+                },
+                "desc": "A small printed instruction says you may suspend automatic services only while an arrival discrepancy is being investigated. No discrepancy is registered."
+              },
+              "You look at the little indicator for the waste outlet. It is trembling."
+            ],
+            "choices": [
+              {
+                "id": "suspend",
+                "kind": "action",
+                "text": "SUSPEND AUTOMATIC SERVICES PENDING CORRECTION.",
+                "to": "ch9_ending_private",
+                "if": {
+                  "flag": "ch8_arrival_disputed"
+                },
+                "effects": {
+                  "set": {
+                    "ch9_ending": "private",
+                    "ch9_automatic_services_suspended": true
+                  }
+                },
+                "result": [
+                  "\n\nAUTOMATIC SERVICES SUSPENDED\nMANUAL HOUSEHOLD OPERATIONS AVAILABLE\n\n",
+                  "The indicator stops moving. The waste outlet stays open. For the first time, the service clock goes completely quiet."
+                ]
+              },
+              {
+                "id": "accept",
+                "kind": "action",
+                "text": "ACCEPT THE RECORDED ARRIVAL.",
+                "to": "ch9_ending_frustrated",
+                "effects": {
+                  "set": {
+                    "ch9_ending": "frustrated"
+                  }
+                },
+                "result": [
+                  "The clock rings a little bell and prints a fresh allocation slip.",
+                  "\n\nTODAY'S LEISURE ALLOCATION: COMPLETE\nBATHROOM CLOSED FOR AUTOMATIC CLEANING\n\n",
+                  "The indicator moves all the way to CLOSED. The familiar rumble begins beneath the floor."
+                ]
+              }
+            ]
+          },
+          "ch9_ending_private": {
+            "mode": "narrative",
+            "scene": "home/entrance_hall",
+            "text": [
+              "You go back to the bathroom.",
+              "You step inside and close the door behind you.",
+              "Six seconds pass.",
+              "No bells. No instructions.",
+              "Nobody applauds."
+            ],
+            "choices": [
+              {
+                "id": "begin_again",
+                "kind": "system",
+                "text": "BEGIN AGAIN",
+                "restart": true
+              }
+            ],
+            "end": true,
+            "hold": {
+              "after": "Six seconds pass.",
+              "ms": 6000
+            }
+          },
+          "ch9_ending_frustrated": {
+            "mode": "narrative",
+            "scene": "home/bathroom",
+            "text": [
+              "You get back to the bathroom just as the brass collars turn the bath taps on.",
+              "A wave rises in the toilet bowl. It reaches the rim.",
+              "You put the lid down.",
+              "You read the last line of the allocation slip.",
+              "\n\nALTERNATIVE SANITARY FACILITIES AVAILABLE\nAT YOUR PLACE OF EMPLOYMENT\n\n",
+              "You sit on the edge of the bath.",
+              "You no longer have a place of employment."
             ],
             "choices": [
               {

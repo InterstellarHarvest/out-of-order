@@ -14,7 +14,8 @@
   "Ch5_for_your_protection",
   "Ch6_at_your_service",
   "Ch7_going_nowhere",
-  "Ch8_there_goes_the_neighborhood"
+  "Ch8_there_goes_the_neighborhood",
+  "Ch9_home_sweet_home"
  ],
  "documents": [
   { "from": "art/deaths/rest_assured_voluntary.provenance.json", "to": "art/deaths/Ch1_house_of_tomorrow/rest_assured_voluntary.provenance.json" },

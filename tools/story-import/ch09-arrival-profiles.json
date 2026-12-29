@@ -1,0 +1,611 @@
+{
+ "schema": "cyoa-ch09-arrival-profiles-v1",
+ "about": "Chapter 9 walk entries (game docs/119; Chapter 5-8 precedents). Chapter 9 adds no item; it reads ten earlier flags (`reads`) and thirteen earlier items (`kit`). Every profile sets all ten flags and its whole inventory, once with the Chapter 8 arrival dispute registered and once without, so both sides of every gate are reached whatever the one genuine entry the walk carries in happens to hold: each refill item alone, the timing clicker, the boathook / token / bulletin / named and watered plant, an unnamed plant with the emergency dinner, and every forwarded-property case (whole, partial with a retained item, not forwarded, already resolved in Chapter 5, folded into a hat, and with the broken bits already held). A disputed arrival always has its record seen, as in play. Chapter 9 is then walked EXHAUSTIVELY from all of them (it is not a witness chapter). validate_ch09.js checks reads and kit are exactly what Chapter 9 reads.",
+ "reads": [
+  "ch5_hat_folded",
+  "ch5_hat_paper",
+  "ch5_property_claim_resolved",
+  "ch8_arrival_disputed",
+  "ch8_arrival_record_seen",
+  "ch8_plant_watered",
+  "ch8_property_forward_requested",
+  "plant_named",
+  "property_record",
+  "retained_item"
+ ],
+ "kit": [
+  "broken_property_bits",
+  "ch6_concentrated_emergency_dinner",
+  "ch6_detachable_selector_handle",
+  "ch7_flathead_screwdriver",
+  "ch8_evening_bulletin",
+  "ch8_household_washer",
+  "ch8_local_service_token",
+  "desk_plant",
+  "park_boathook",
+  "property_claim_ticket",
+  "red_stapler",
+  "rubber_band_ball",
+  "timing_clicker"
+ ],
+ "profiles": [
+  {
+   "name": "itemless:undisputed",
+   "flags": {
+    "ch8_arrival_record_seen": false,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": false,
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": false
+   },
+   "inv": []
+  },
+  {
+   "name": "itemless:disputed",
+   "flags": {
+    "ch8_arrival_record_seen": true,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": false,
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": true
+   },
+   "inv": []
+  },
+  {
+   "name": "washer:undisputed",
+   "flags": {
+    "ch8_arrival_record_seen": false,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": false,
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": false
+   },
+   "inv": [
+    "ch8_household_washer"
+   ]
+  },
+  {
+   "name": "washer:disputed",
+   "flags": {
+    "ch8_arrival_record_seen": true,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": false,
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": true
+   },
+   "inv": [
+    "ch8_household_washer"
+   ]
+  },
+  {
+   "name": "handle:undisputed",
+   "flags": {
+    "ch8_arrival_record_seen": false,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": false,
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": false
+   },
+   "inv": [
+    "ch6_detachable_selector_handle"
+   ]
+  },
+  {
+   "name": "handle:disputed",
+   "flags": {
+    "ch8_arrival_record_seen": true,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": false,
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": true
+   },
+   "inv": [
+    "ch6_detachable_selector_handle"
+   ]
+  },
+  {
+   "name": "screwdriver:undisputed",
+   "flags": {
+    "ch8_arrival_record_seen": false,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": false,
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": false
+   },
+   "inv": [
+    "ch7_flathead_screwdriver"
+   ]
+  },
+  {
+   "name": "screwdriver:disputed",
+   "flags": {
+    "ch8_arrival_record_seen": true,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": false,
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": true
+   },
+   "inv": [
+    "ch7_flathead_screwdriver"
+   ]
+  },
+  {
+   "name": "timing:undisputed",
+   "flags": {
+    "ch8_arrival_record_seen": false,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": false,
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": false
+   },
+   "inv": [
+    "timing_clicker"
+   ]
+  },
+  {
+   "name": "timing:disputed",
+   "flags": {
+    "ch8_arrival_record_seen": true,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": false,
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": true
+   },
+   "inv": [
+    "timing_clicker"
+   ]
+  },
+  {
+   "name": "plant-bulletin-token-hook:undisputed",
+   "flags": {
+    "ch8_arrival_record_seen": false,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": false,
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": true,
+    "ch8_plant_watered": true,
+    "ch8_arrival_disputed": false
+   },
+   "inv": [
+    "ch8_evening_bulletin",
+    "ch8_local_service_token",
+    "desk_plant",
+    "park_boathook"
+   ]
+  },
+  {
+   "name": "plant-bulletin-token-hook:disputed",
+   "flags": {
+    "ch8_arrival_record_seen": true,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": false,
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": true,
+    "ch8_plant_watered": true,
+    "ch8_arrival_disputed": true
+   },
+   "inv": [
+    "ch8_evening_bulletin",
+    "ch8_local_service_token",
+    "desk_plant",
+    "park_boathook"
+   ]
+  },
+  {
+   "name": "unnamed-plant-dinner:undisputed",
+   "flags": {
+    "ch8_arrival_record_seen": false,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": false,
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": false
+   },
+   "inv": [
+    "ch6_concentrated_emergency_dinner",
+    "desk_plant"
+   ]
+  },
+  {
+   "name": "unnamed-plant-dinner:disputed",
+   "flags": {
+    "ch8_arrival_record_seen": true,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": false,
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": true
+   },
+   "inv": [
+    "ch6_concentrated_emergency_dinner",
+    "desk_plant"
+   ]
+  },
+  {
+   "name": "claim:undisputed",
+   "flags": {
+    "ch8_arrival_record_seen": false,
+    "ch8_property_forward_requested": true,
+    "ch5_property_claim_resolved": false,
+    "property_record": "stored_all",
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": false
+   },
+   "inv": [
+    "ch8_household_washer",
+    "property_claim_ticket"
+   ]
+  },
+  {
+   "name": "claim:disputed",
+   "flags": {
+    "ch8_arrival_record_seen": true,
+    "ch8_property_forward_requested": true,
+    "ch5_property_claim_resolved": false,
+    "property_record": "stored_all",
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": true
+   },
+   "inv": [
+    "ch8_household_washer",
+    "property_claim_ticket"
+   ]
+  },
+  {
+   "name": "partial-claim:undisputed",
+   "flags": {
+    "ch8_arrival_record_seen": false,
+    "ch8_property_forward_requested": true,
+    "ch5_property_claim_resolved": false,
+    "property_record": "stored_three",
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": "desk_plant",
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": false
+   },
+   "inv": [
+    "desk_plant",
+    "property_claim_ticket",
+    "red_stapler"
+   ]
+  },
+  {
+   "name": "partial-claim:disputed",
+   "flags": {
+    "ch8_arrival_record_seen": true,
+    "ch8_property_forward_requested": true,
+    "ch5_property_claim_resolved": false,
+    "property_record": "stored_three",
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": "desk_plant",
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": true
+   },
+   "inv": [
+    "desk_plant",
+    "property_claim_ticket",
+    "red_stapler"
+   ]
+  },
+  {
+   "name": "claim-not-forwarded:undisputed",
+   "flags": {
+    "ch8_arrival_record_seen": false,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": "stored_all",
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": false
+   },
+   "inv": [
+    "property_claim_ticket"
+   ]
+  },
+  {
+   "name": "claim-not-forwarded:disputed",
+   "flags": {
+    "ch8_arrival_record_seen": true,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": "stored_all",
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": true
+   },
+   "inv": [
+    "property_claim_ticket"
+   ]
+  },
+  {
+   "name": "prior-claim-resolved:undisputed",
+   "flags": {
+    "ch8_arrival_record_seen": false,
+    "ch8_property_forward_requested": true,
+    "ch5_property_claim_resolved": true,
+    "property_record": "stored_all",
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": false
+   },
+   "inv": [
+    "ch7_flathead_screwdriver",
+    "property_claim_ticket"
+   ]
+  },
+  {
+   "name": "prior-claim-resolved:disputed",
+   "flags": {
+    "ch8_arrival_record_seen": true,
+    "ch8_property_forward_requested": true,
+    "ch5_property_claim_resolved": true,
+    "property_record": "stored_all",
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": true
+   },
+   "inv": [
+    "ch7_flathead_screwdriver",
+    "property_claim_ticket"
+   ]
+  },
+  {
+   "name": "folded-claim:undisputed",
+   "flags": {
+    "ch8_arrival_record_seen": false,
+    "ch8_property_forward_requested": true,
+    "ch5_property_claim_resolved": false,
+    "property_record": "stored_all",
+    "ch5_hat_folded": true,
+    "ch5_hat_paper": "property_claim_ticket",
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": false
+   },
+   "inv": [
+    "property_claim_ticket"
+   ]
+  },
+  {
+   "name": "folded-claim:disputed",
+   "flags": {
+    "ch8_arrival_record_seen": true,
+    "ch8_property_forward_requested": true,
+    "ch5_property_claim_resolved": false,
+    "property_record": "stored_all",
+    "ch5_hat_folded": true,
+    "ch5_hat_paper": "property_claim_ticket",
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": true
+   },
+   "inv": [
+    "property_claim_ticket"
+   ]
+  },
+  {
+   "name": "claim-holding-bits:undisputed",
+   "flags": {
+    "ch8_arrival_record_seen": false,
+    "ch8_property_forward_requested": true,
+    "ch5_property_claim_resolved": false,
+    "property_record": "stored_all",
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": "timing_clicker",
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": false
+   },
+   "inv": [
+    "broken_property_bits",
+    "property_claim_ticket",
+    "rubber_band_ball",
+    "timing_clicker"
+   ]
+  },
+  {
+   "name": "claim-holding-bits:disputed",
+   "flags": {
+    "ch8_arrival_record_seen": true,
+    "ch8_property_forward_requested": true,
+    "ch5_property_claim_resolved": false,
+    "property_record": "stored_all",
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": "timing_clicker",
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": true
+   },
+   "inv": [
+    "broken_property_bits",
+    "property_claim_ticket",
+    "rubber_band_ball",
+    "timing_clicker"
+   ]
+  },
+  {
+   "name": "record-seen:undisputed",
+   "flags": {
+    "ch8_arrival_record_seen": true,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": false,
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": false
+   },
+   "inv": []
+  },
+  {
+   "name": "record-seen:disputed",
+   "flags": {
+    "ch8_arrival_record_seen": true,
+    "ch8_property_forward_requested": false,
+    "ch5_property_claim_resolved": false,
+    "property_record": false,
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": false,
+    "ch8_plant_watered": false,
+    "ch8_arrival_disputed": true
+   },
+   "inv": []
+  },
+  {
+   "name": "full-kit:undisputed",
+   "flags": {
+    "ch8_arrival_record_seen": true,
+    "ch8_property_forward_requested": true,
+    "ch5_property_claim_resolved": false,
+    "property_record": "stored_all",
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": true,
+    "ch8_plant_watered": true,
+    "ch8_arrival_disputed": false
+   },
+   "inv": [
+    "broken_property_bits",
+    "ch6_concentrated_emergency_dinner",
+    "ch6_detachable_selector_handle",
+    "ch7_flathead_screwdriver",
+    "ch8_evening_bulletin",
+    "ch8_household_washer",
+    "ch8_local_service_token",
+    "desk_plant",
+    "park_boathook",
+    "property_claim_ticket",
+    "red_stapler",
+    "rubber_band_ball",
+    "timing_clicker"
+   ]
+  },
+  {
+   "name": "full-kit:disputed",
+   "flags": {
+    "ch8_arrival_record_seen": true,
+    "ch8_property_forward_requested": true,
+    "ch5_property_claim_resolved": false,
+    "property_record": "stored_all",
+    "ch5_hat_folded": false,
+    "ch5_hat_paper": false,
+    "retained_item": false,
+    "plant_named": true,
+    "ch8_plant_watered": true,
+    "ch8_arrival_disputed": true
+   },
+   "inv": [
+    "broken_property_bits",
+    "ch6_concentrated_emergency_dinner",
+    "ch6_detachable_selector_handle",
+    "ch7_flathead_screwdriver",
+    "ch8_evening_bulletin",
+    "ch8_household_washer",
+    "ch8_local_service_token",
+    "desk_plant",
+    "park_boathook",
+    "property_claim_ticket",
+    "red_stapler",
+    "rubber_band_ball",
+    "timing_clicker"
+   ]
+  }
+ ]
+}

@@ -144,7 +144,7 @@
     var b = box('narrative');
     var L = linesOf(B.paras, b);
     var newRow = B.newFrom < B.paras.length ? L.starts[B.newFrom] : L.lines.length;
-    return { b: b, lines: L.lines, newRow: newRow, base: chars(L.lines, 0, newRow), total: chars(L.lines, 0, L.lines.length) };
+    return { b: b, lines: L.lines, newRow: newRow, base: chars(L.lines, 0, newRow) + (B.kept || 0), total: chars(L.lines, 0, L.lines.length) };
   }
   function maxScrollB(Lb) { return Math.max(0, Lb.lines.length - Lb.b.cap); }
   function scrollB(d) {
@@ -196,8 +196,25 @@
   // New paragraphs, typed on below what is there.
   function appendB(texts) {
     ensure();
+    B.kept = 0;
     B.newFrom = B.paras.length;
     solid(texts).forEach(function (t) { B.paras.push(t); });
+    var Lb = layoutB();
+    B.revealed = Lb.base;
+    B.typing = Lb.total > Lb.base && cps() > 0;
+    B.typeStart = performance.now();
+    if (!B.typing) finishB();
+    renderB();
+  }
+  // The newest paragraph grows after a presentation hold (docs/119): `text` begins with what that paragraph already shows,
+  // and only the rest is typed on. The wrap is greedy, so the shown part keeps its lines.
+  function extendB(text) {
+    ensure();
+    var last = B.paras.length - 1;
+    if (last < 0 || text.indexOf(B.paras[last]) !== 0) return appendB([text]);
+    var before = layoutB();
+    B.kept = before.total - chars(before.lines, 0, before.newRow);
+    B.paras[last] = text;
     var Lb = layoutB();
     B.revealed = Lb.base;
     B.typing = Lb.total > Lb.base && cps() > 0;
@@ -447,6 +464,7 @@
     mode: function () { return on; },
     setB: setB,
     appendB: appendB,
+    extendB: extendB,
     groupsB: groupsB,
     setA: setA,
     appendA: appendA,

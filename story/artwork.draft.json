@@ -6022,6 +6022,90 @@
       "suggestedFilename": "art/scenes/Ch8_there_goes_the_neighborhood/own_street/own_front_door.png",
       "prompt": "Exact owner-approved Chapter 8 E03_own_front_door_v01_314x206; do not regenerate, redraw, resample or re-encode. Native 314x206 opaque, displayed at exactly 4x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
       "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 f650100fd1b02258d15db04b40edcffb332422afadd386afdb195a387aff4b72. Owner-approved E03_own_front_door_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@e628e49ca13e25243b89abb630cfd4e3b814c35b:docs/chapter-08/artwork/review/batch-e/E03_own_front_door_v01_314x206.png (git blob 76874b2a7212f5fd26ea1c63f9e6ab4018b7963a). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_front_door. Approved exterior continuity reference for the Chapter 9 opening."
+    },
+    "home/entrance_hall": {
+      "title": "ENTRANCE HALL",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/Ch9_home_sweet_home/entrance_hall/entrance_hall.png",
+      "prompt": "Original native 314×206 opaque pixel art; hard, clean clusters, restrained mid-century domestic palette and crisp readable major signs. Familiar actual home, not an exhibition. Warm, modest, familiar hall of the actual house behind Chapter 8 E03: brass knob and mail slot consistent on inside of front door, worn floorboard and ordinary post on mat, clearly recognizable closed bathroom door within view. No household occupant, photograph depicting an actual family, protagonist or new access apparatus. Composition supports entry, hall notice, bathroom approach and the final closed-door ending.",
+      "notes": "Owner approved A01 v02 on 2026-12-29. SHA-256 fe131f22dec1a5225fbf2731ec05e9675cb66ee488198a604551c3f5e877fbd7. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG."
+    },
+    "home/bathroom": {
+      "title": "BATHROOM — WELCOME BATH",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom.png",
+      "prompt": "Original native 314×206 opaque pixel art; hard, clean clusters, restrained mid-century domestic palette and crisp readable major signs. Familiar actual home, not an exhibition. Ordinary mid-century domestic toilet and bath with familiar chipped blue toothbrush mug, radiator and missed patch of paint; little attached brass tap collars and inconspicuous supply attachment, tub overflowing, ankle-shallow water, small yellow rubber duck; toilet lid down, no exhibition controls, no people. Base flooded view also reused for bad ending after automatic cleaning resumes.",
+      "notes": "Owner approved A02 v01 on 2026-12-29. SHA-256 8c19dc045f7796b846702e693b5a76779993e07ffe95b89e0a2a8674606020ae. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG.",
+      "states": [
+        {
+          "id": "capsule",
+          "title": "BATHROOM — PNEUMATIC DOCUMENT",
+          "kind": "scene-state",
+          "status": "approved",
+          "dimensions": "314x206",
+          "assetPath": null,
+          "suggestedFilename": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom_capsule.png",
+          "prompt": "Exact continuity with bathroom master, same camera, fixtures, furniture, palette and light. Native 314×206 opaque replacement; Standing water drained, floor wet, duck on its side near radiator; ordinary toilet open, small metal document cylinder upright in the bowl with visible red delivery band. Keep toilet geometry unchanged.",
+          "notes": "Owner approved B02 v02 on 2026-12-29. SHA-256 3afa9d790ef85b2fb25ab2b1f18359151c9bae6d6da9f6897afcdd4b8f8f0fed. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG. Owner ruling 2026-12-29 (docs/chapter-09/integration/CH9_ACTIVATION_161.json): also held behind the fatal node ch9_f01, which the bindings left on the flooded base.",
+          "layer": "replace",
+          "selection": {
+            "at": [
+              "chapter-09:ch9_capsule",
+              "chapter-09:ch9_capsule_focus",
+              "chapter-09:ch9_capsule_commit",
+              "chapter-09:ch9_f01"
+            ]
+          }
+        },
+        {
+          "id": "clear",
+          "title": "BATHROOM — CISTERN REFILL",
+          "kind": "scene-state",
+          "status": "approved",
+          "dimensions": "314x206",
+          "assetPath": null,
+          "suggestedFilename": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom_clear.png",
+          "prompt": "Exact continuity with bathroom master, same camera, fixtures, furniture, palette and light. Native 314×206 opaque replacement; Cylinder removed, bowl clear, wet floor, tub no longer overflowing. Keep cistern and small upstream refill attachment visible, lid handling/refill changes narrated; do not add more visual variants solely for the four routes.",
+          "notes": "Owner approved C01 v02 on 2026-12-29. SHA-256 1737b3ba9f84ca4525fb9ae68b03d7ee016c370f3d49d7a4c6045554370ce03c. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG.",
+          "layer": "replace",
+          "selection": {
+            "at": [
+              "chapter-09:ch9_cistern_empty",
+              "chapter-09:ch9_refill_focus",
+              "chapter-09:ch9_refill_repaired",
+              "chapter-09:ch9_refill_manual",
+              "chapter-09:ch9_jug_refill",
+              "chapter-09:ch9_cistern_ready"
+            ]
+          }
+        }
+      ]
+    },
+    "home/utility_cupboard": {
+      "title": "UTILITY CUPBOARD",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/Ch9_home_sweet_home/utility_cupboard/utility_cupboard.png",
+      "prompt": "Original native 314×206 opaque pixel art; hard, clean clusters, restrained mid-century domestic palette and crisp readable major signs. Familiar actual home, not an exhibition. Hall cupboard from same house, ordinary ironing board and everyday stored objects, wall-mounted mechanical domestic service clock with paper roll, brass coin slot and cover, low parcel hatch. No showroom staging. Reuse composition for paperwork, post routing and claim scenes. Frame hatch so exact parcel contents can stay text-led; don't create a variant for each held item.",
+      "notes": "Owner approved A03 v01 on 2026-12-29. SHA-256 63fb7e8005654a68c105d149df5f3428bbc117e000d1d38ace29c971cd13bb77. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG."
+    },
+    "home/kitchen": {
+      "title": "KITCHEN",
+      "kind": "scene",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/scenes/Ch9_home_sweet_home/kitchen/kitchen.png",
+      "prompt": "Original native 314×206 opaque pixel art; hard, clean clusters, restrained mid-century domestic palette and crisp readable major signs. Familiar actual home, not an exhibition. A modest familiar kitchen, ordinary working tap and sink, cupboard with jug, drawer with missing handle, clear spot on windowsill. Domestic and personal but no household membership or implied spouse/child. Empty sill base; optional placing the actual plant is text-led unless owner later requests a tightly matched small prop variant.",
+      "notes": "Owner approved C03 v01 on 2026-12-29. SHA-256 c2a9e851c8b10a5e053db0642341cdb7d4a877afa2c91ae57db04128ba004813. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG."
     }
   },
   "portraits": {
@@ -8516,6 +8600,56 @@
       "suggestedFilename": "art/focus/Ch8_there_goes_the_neighborhood/residential_street/lighting_control.png",
       "prompt": "Exact owner-approved Chapter 8 E04_lighting_control_v01_564x278; do not regenerate, redraw, resample or re-encode. Native 564x278 opaque, displayed at exactly 1x nearest-neighbour. Binding: docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json.",
       "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 582d0e550aa70e8a1496ab78001e547475b482d805832081a888b5fa48ed5295. Owner-approved E04_lighting_control_v01_564x278 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@e628e49ca13e25243b89abb630cfd4e3b814c35b:docs/chapter-08/artwork/review/batch-e/E04_lighting_control_v01_564x278.png (git blob a26797dfb984cf856de6a0f9d33aa699f769cc7c). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (2): ch8_lighting_control, ch8_lighting_band_offer."
+    },
+    "home/service_clock": {
+      "title": "SERVICE CLOCK — WELCOME BATH",
+      "kind": "focus",
+      "status": "approved",
+      "dimensions": "564x278",
+      "assetPath": null,
+      "suggestedFilename": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock.png",
+      "prompt": "Separate opaque native 564×278 Focus A composition, no blur or baked interface. Close view of the mechanical domestic service clock in same cupboard: useful diagram of shared bath/floor-drain/toilet outlet, two ivory buttons BATH FINISHED and BATH NOT REQUIRED, brass local-services token slot. Preserve control positions in all subsequent faces.",
+      "notes": "Owner approved B01 v01 on 2026-12-29. SHA-256 dc5cd7bf28cf35a39d61d92b90c6a1002f06d2f6c8d9589078d4d8231b98428b. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG."
+    },
+    "home/property_capsule": {
+      "title": "PNEUMATIC PROPERTY DOCUMENT",
+      "kind": "focus",
+      "status": "approved",
+      "dimensions": "564x278",
+      "assetPath": null,
+      "suggestedFilename": "art/focus/Ch9_home_sweet_home/bathroom/property_capsule.png",
+      "prompt": "Separate opaque native 564×278 Focus A composition, no blur or baked interface. Close view of same ordinary toilet porcelain and metal cylinder caught across bowl, little window with folded pink paper, red delivery band and readable KEEP CLEAR warning. No body, hand, pressure launch, or property parcel inside toilet.",
+      "notes": "Owner approved B03 v01 on 2026-12-29. SHA-256 abe3a9a1ba63684a1c08283e92ca4f9eceef257e00c2ad5088f19db5218b74ea. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG."
+    },
+    "home/service_clock_post": {
+      "title": "SERVICE CLOCK — PNEUMATIC POST",
+      "kind": "focus",
+      "status": "approved",
+      "dimensions": "564x278",
+      "assetPath": null,
+      "suggestedFilename": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_post.png",
+      "prompt": "Separate opaque native 564×278 Focus A composition, no blur or baked interface. Exact same frame and clock design as welcome-bath face; only active post diagram changes, little arrow pointing toward bathroom rather than low parcel hatch, red indicator. Reuse housing and color/pixel density.",
+      "notes": "Owner approved B04 v01 on 2026-12-29. SHA-256 7e9158ca624ab69c8456e92213af672bf7bd717759a7aeef5c62d8d3dd5b1ff7. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG."
+    },
+    "home/cistern_refill_attachment": {
+      "title": "CISTERN REFILL ATTACHMENT",
+      "kind": "focus",
+      "status": "approved",
+      "dimensions": "564x278",
+      "assetPath": null,
+      "suggestedFilename": "art/focus/Ch9_home_sweet_home/bathroom/cistern_refill_attachment.png",
+      "prompt": "Separate opaque native 564×278 Focus A composition, no blur or baked interface. Close view of the small brass automatic inlet attachment on the ordinary toilet pipe: glass drip cup, worn dark seal behind service cap, recessed manual selector with slotted center and two locating notches, isolated supply. Compact plausible fictional device, not a new automated toilet; no real-world repair instruction diagram.",
+      "notes": "Owner approved C02 v01 on 2026-12-29. SHA-256 f279e22c13dd3a9ee2344c9906371dd3fdae2e3729a79b974a2ffb533161d845. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG."
+    },
+    "home/service_clock_final": {
+      "title": "SERVICE CLOCK — REVISED PROFILE",
+      "kind": "focus",
+      "status": "approved",
+      "dimensions": "564x278",
+      "assetPath": null,
+      "suggestedFilename": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_final.png",
+      "prompt": "Separate opaque native 564×278 Focus A composition, no blur or baked interface. Exact clock housing and close-up frame as earlier Focus A states; changed profile notice window and trembling outlet indicator. Show only shared fixed information such as RESIDENTIAL ARRIVAL COMPLETE; do NOT bake conditional CORRECTION REQUESTED or specific good/bad choices into image. Text provides the state-dependent wording.",
+      "notes": "Owner approved D01 v01 on 2026-12-29. SHA-256 80c7b1d32ec79f85521750b01b1ee9371ed694a772f98f04c3ead9ec980a61ab. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG."
     }
   },
   "deathScreens": {
@@ -9284,6 +9418,24 @@
         "path": "art/deaths/Ch8_there_goes_the_neighborhood/ch8_breaking_news.png",
         "gitBlob": "66d733b791ff54981eca4a0d11b4f746353e4c0a",
         "sha256": "03dafe868e18e8969953ab034388b2fc1bd93d9277ff6d79d2d47c2d6e87034f",
+        "dimensions": "314x206"
+      }
+    },
+    "home/ch9_signed_for": {
+      "title": "SIGNED FOR",
+      "kind": "death-screen",
+      "status": "approved",
+      "dimensions": "314x206",
+      "assetPath": null,
+      "suggestedFilename": "art/deaths/Ch9_home_sweet_home/ch9_signed_for.png",
+      "prompt": "Native 314×206 opaque distinct darkly comic fatal aftermath, consistent bathroom framing: pneumatic document cylinder embedded in ceiling or high fixture, pink document strip unrolled, optional anonymous shoe at lower edge. No blood, exposed body, visible protagonist face, popup copy or interface baked into image. Review at native and exact 2×.",
+      "notes": "Owner approved D02 v01 on 2026-12-29. SHA-256 0339b47c3eecb0360cd43951f32b2e8e682811fb4f018aab0a44eba8aaeb0d08. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG.",
+      "selectedSource": {
+        "repository": "InterstellarHarvest/CYOA-storyboard",
+        "branch": "art/ch09-home-sweet-home-review-20261229",
+        "path": "docs/chapter-09/artwork/review/batch-d/Ch9_home_sweet_home/deaths/D02_signed_for_v01_314x206.png",
+        "gitBlob": "825a3c59b310b2a54391338e0c7ec9cf9cc45a85",
+        "sha256": "0339b47c3eecb0360cd43951f32b2e8e682811fb4f018aab0a44eba8aaeb0d08",
         "dimensions": "314x206"
       }
     }

@@ -6,6 +6,8 @@
 //
 //   typing      the newest text types on its surface: the dialogue box, the Narrative B narration
 //               or the Focus A description (click / Enter / Space finishes it)
+//   holding     a node's presentation hold (docs/119): after its held run has been typed nothing moves and nothing
+//               takes input for the hold's length; then the rest of the passage types on
 //   beat        a pause, then the cards: the node's choices, or a presentation-only CONTINUE when a
 //               B passage has more paragraph groups or an A description more pages
 //   arriving    cards slide in; choosing: the only phase that takes a card, an item or a verb
@@ -492,12 +494,50 @@
       setPhase('typing');
       return refreshArt();
     }
+    // A presentation hold (docs/119): the paragraph it sits in, counted among the paragraphs shown, and that paragraph's
+    // text up to the end of the held run.
+    var hold = null;
+    if (ev.hold && texts[ev.hold.para]) {
+      hold = { ms: ev.hold.ms, prefix: G.narrationText(ev.paras[ev.hold.para].slice(0, ev.hold.run + 1)),
+        index: texts.slice(0, ev.hold.para).filter(function (t) { return t !== ''; }).length };
+    }
     texts = texts.filter(function (t) { return t !== ''; });
     var groups = G.surfaces.groupsB(texts);
-    group = { texts: texts, groups: groups, next: 1 };
-    G.surfaces.appendB(groups[0].map(function (i) { return texts[i]; }));
-    after = afterGroup;
+    group = { texts: texts, groups: groups, next: 1, hold: hold };
+    typeGroup(groups[0]);
     setPhase('typing');
+  }
+  // One CONTINUE group of a B passage, typed. With a hold in it: its paragraphs up to the held run, then nothing moves and
+  // nothing takes input for the hold's length (phase 'holding'; skipping only finishes the typing before it), then the rest
+  // of that paragraph is typed on at its end, then the paragraphs after it.
+  function typeGroup(g) {
+    var text = function (i) { return group.texts[i]; };
+    var h = group.hold;
+    var pos = h ? g.indexOf(h.index) : -1;
+    if (pos === -1) {
+      G.surfaces.appendB(g.map(text));
+      after = afterGroup;
+      return;
+    }
+    group.hold = null;
+    var full = text(h.index);
+    var rest = g.slice(pos + 1).map(text);
+    G.surfaces.appendB(g.slice(0, pos).map(text).concat([h.prefix]));
+    after = function () {
+      setPhase('holding');
+      later(h.ms, function () {
+        var more = function () {
+          if (!rest.length) return afterGroup();
+          G.surfaces.appendB(rest);
+          after = afterGroup;
+          setPhase('typing');
+        };
+        if (h.prefix === full) return more();
+        G.surfaces.extendB(full);
+        after = more;
+        setPhase('typing');
+      });
+    };
   }
   function afterGroup() {
     if (group && group.next < group.groups.length) return continueCard();
@@ -519,9 +559,7 @@
   function takeContinue() {
     var focusPage = !(group && group.next < group.groups.length);
     if (!focusPage) {
-      var g = group.groups[group.next++];
-      G.surfaces.appendB(g.map(function (i) { return group.texts[i]; }));
-      after = afterGroup;
+      typeGroup(group.groups[group.next++]);
     } else {
       G.surfaces.nextPageA();
       after = afterFocusPage;

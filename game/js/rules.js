@@ -501,7 +501,7 @@
   }
   var CHAPTER_KEYS = ['title', 'start', 'scene', 'nodes'];
   var NODE_KEYS = ['mode', 'scene', 'speaker', 'pose', 'backdrop', 'focus', 'scenePickup', 'objective', 'effects', 'text', 'choices', 'show', 'use',
-    'contextAction', 'end'];
+    'contextAction', 'end', 'hold'];
   var CHOICE_KEYS = ['id', 'kind', 'text', 'say', 'if', 'effects', 'once', 'result', 'check', 'pass', 'fail', 'to', 'back', 'chapter', 'restart'];
   var ENTRY_KEYS = ['kind', 'say', 'if', 'effects', 'once', 'result', 'check', 'pass', 'fail', 'to', 'back', 'chapter'];
   var CHECK_KEYS = ['id', 'sides', 'need', 'fumble', 'mods', 'cap', 'certain'];
@@ -802,6 +802,13 @@
       });
     });
     return paras;
+  }
+  // A node's hold among its arrival paragraphs: { para, run, ms }, the narration run whose text is exactly hold.after.
+  function holdAt(n, paras) {
+    if (!n.hold || typeof n.hold !== 'object') return null;
+    for (var p = 0; p < paras.length; p++) for (var r = 0; r < paras[p].length; r++)
+      if (paras[p][r].role === 'narration' && paras[p][r].text === n.hold.after) return { para: p, run: r, ms: n.hold.ms };
+    return null;
   }
   // Where a plain string's role comes from.
   function arrivalCtx(n) {
@@ -1198,7 +1205,13 @@
     if (n.objective) s.objective = this.pick('objective ' + at(s), n.objective);
     this.announce(inv, obj);
     this.see('node ' + at(s));
-    this.write('text', surfaceOf(this.story, n), this.paras(key, n.text, arrivalCtx(n)), { t: 'text', surface: surfaceOf(this.story, n) });
+    var paras = this.paras(key, n.text, arrivalCtx(n));
+    var ev = { t: 'text', surface: surfaceOf(this.story, n) };
+    // A presentation hold (docs/119): after this run of the arrival text has been typed, the presentation stays still for
+    // `ms`. The event names the paragraph and the run; the state, the transcript and a later resume know nothing of it.
+    var hold = holdAt(n, paras);
+    if (hold) ev.hold = hold;
+    this.write('text', surfaceOf(this.story, n), paras, ev);
     if (n.end) this.events.push({ t: 'end' });
   };
   Tx.prototype.done = function (from) {
@@ -2041,6 +2054,21 @@
             }
           }
         } else if (has(n, 'focus')) err(w, 'focus is for focus nodes only');
+        // A presentation hold (docs/119; owner ruling 2026-12-29): { after, ms }. `after` is one plain, unconditional run of this
+        // narrative node's own text, used once, with text after it; the hold lasts `ms`, a whole number up to 15 seconds.
+        if (has(n, 'hold')) {
+          var hd = n.hold;
+          if (!obj(hd)) err(w, 'hold must be an object { after, ms }');
+          else {
+            onlyKeys(w + ' hold', hd, ['after', 'ms']);
+            if (n.mode !== 'narrative') err(w, 'hold is for narrative nodes only');
+            if (typeof hd.ms !== 'number' || hd.ms !== Math.floor(hd.ms) || hd.ms < 1 || hd.ms > 15000) err(w + ' hold', 'ms must be a whole number from 1 to 15000');
+            var runsOf = Array.isArray(n.text) && !isVariants(n.text) ? n.text : null;
+            var hi = runsOf && typeof hd.after === 'string' && hd.after !== '' && hd.after.indexOf('\n') === -1 ? runsOf.indexOf(hd.after) : -1;
+            if (hi === -1 || runsOf.lastIndexOf(hd.after) !== hi) err(w + ' hold', 'after must be exactly one plain run of this node\'s text');
+            else if (hi === runsOf.length - 1) err(w + ' hold', 'no text follows the held run');
+          }
+        }
         if (has(n, 'scenePickup')) {
           var pickup = n.scenePickup;
           if (n.mode !== 'focus') err(w, 'scenePickup requires focus mode');
@@ -2654,8 +2682,9 @@
     function barrierEntries(ch) {
       var q = queues[ch];
       o.barrierEntries.filter(function (e) { return e.chapter === ch; }).forEach(function (e) {
-        var base = q.list.slice(q.index).map(function (x) { return x && x.state; }).filter(Boolean).filter(function (st) { return st.flags[e.match.flag] === e.match.value; })[0];
-        if (!base) { errors.push('barrier entry ' + e.name + ': no genuine entry into ' + ch + ' with ' + e.match.flag + ' = ' + e.match.value); return; }
+        // Without `match` (Chapter 9, docs/119) the profile is laid over the first genuine entry, whatever it holds.
+        var base = q.list.slice(q.index).map(function (x) { return x && x.state; }).filter(Boolean).filter(function (st) { return !e.match || st.flags[e.match.flag] === e.match.value; })[0];
+        if (!base) { errors.push('barrier entry ' + e.name + ': no genuine entry into ' + ch + (e.match ? ' with ' + e.match.flag + ' = ' + e.match.value : '')); return; }
         var t = copyJson(base);
         Object.keys(e.flags || {}).forEach(function (f) { t.flags[f] = e.flags[f]; });
         t.inventory = (e.inventory || []).slice();

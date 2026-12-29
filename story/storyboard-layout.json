@@ -1631,6 +1631,85 @@
           }
         ]
       }
+    },
+    "chapter-09": {
+      "positions": {},
+      "layoutRevision": 1,
+      "timeline": {
+        "note": "Complete narrative review; two surviving endings and one draft fatality. Not for gameplay. Ending C is gated by the existing Chapter 8 arrival dispute; D is always available.",
+        "incidents": [
+          {
+            "id": "threshold",
+            "title": "Actual home: front door and household notice",
+            "nodes": [
+              "ch9_front_door",
+              "ch9_entry",
+              "ch9_hall",
+              "ch9_hall_notice",
+              "ch9_bathroom_door"
+            ]
+          },
+          {
+            "id": "bath",
+            "title": "Complimentary welcome bath",
+            "nodes": [
+              "ch9_bathroom",
+              "ch9_lid",
+              "ch9_bath",
+              "ch9_plug",
+              "ch9_cupboard",
+              "ch9_roll",
+              "ch9_clock",
+              "ch9_finished",
+              "ch9_decline",
+              "ch9_token_offer",
+              "ch9_drain"
+            ]
+          },
+          {
+            "id": "post",
+            "title": "Pneumatic property document and forwarding",
+            "nodes": [
+              "ch9_capsule",
+              "ch9_capsule_focus",
+              "ch9_capsule_commit",
+              "ch9_f01",
+              "ch9_post_clock",
+              "ch9_capsule_returned",
+              "ch9_capsule_read",
+              "ch9_home_claim_offer",
+              "ch9_home_parcel_intact",
+              "ch9_home_parcel_broken",
+              "ch9_post_clear",
+              "ch9_post_boundary"
+            ]
+          },
+          {
+            "id": "refill",
+            "title": "Ordinary cistern and kitchen",
+            "nodes": [
+              "ch9_cistern_empty",
+              "ch9_refill_focus",
+              "ch9_refill_repaired",
+              "ch9_refill_manual",
+              "ch9_kitchen",
+              "ch9_kitchen_plant",
+              "ch9_kitchen_bulletin",
+              "ch9_jug_refill",
+              "ch9_cistern_ready"
+            ]
+          },
+          {
+            "id": "finale",
+            "title": "Recorded arrival: two surviving endings",
+            "nodes": [
+              "ch9_final_clock",
+              "ch9_ending_private",
+              "ch9_ending_frustrated"
+            ]
+          }
+        ]
+      }
     }
   }
 }

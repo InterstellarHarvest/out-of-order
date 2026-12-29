@@ -22,7 +22,11 @@
     // Chapter 7 (docs/116; owner ruling 1 of 2026-12-19): the taxi fare sign (25¢ / 10¢, ch7_taxi_fare_sign) and the
     // spoken card *SIGH* (ch7_car_manual_empty).
     '¢': 'c',
-    '*': '-'
+    '*': '-',
+    // Chapter 9 (docs/119): the two reasons written on the bath card, WRITE “ALREADY WET.” and WRITE “PERSONAL.” (ch9_decline).
+    // Every face has the straight double quotation mark.
+    '“': '"', // left double quotation mark
+    '”': '"' // right double quotation mark
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = FALLBACK;
   else root.CYOA_GLYPH_FALLBACK = FALLBACK;

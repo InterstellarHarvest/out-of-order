@@ -2873,10 +2873,10 @@
       ],
       "choices": [
         {
-          "id": "begin_again",
-          "kind": "system",
-          "text": "BEGIN AGAIN",
-          "restart": true
+          "id": "continue_to_chapter_09_ch8_front_door",
+          "kind": "continue",
+          "text": "CONTINUE",
+          "chapter": "chapter-09"
         }
       ],
       "end": true

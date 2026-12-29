@@ -1,0 +1,285 @@
+{
+  "schema": "cyoa-art-provenance-v1",
+  "handoff": "Out of Order Chapter 9 (Home, Sweet Home) gameplay integration (owner approval 2026-12-29; game docs/119). The approved Chapter 9 artwork: the selection docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json (art branch 614588ca178a5cfcd806a722e49eda331fc0a31b), published as 12 approved records by storyboard PR #104 (main ef2e7cd09e93ca6b10500a3185adbff51e84e60f) and proved by tools/sync/ch9-art-integration.mjs on storyboard integration/ch09-gameplay-20261229 (storyboard docs/161), read at storyboard fce67abe79ce5403af3b769549701b69e706ee67.",
+  "binding": "PENDING INTEGRATION (docs/104 section 3; game docs/119): every record stays approved with assetPath null on the storyboard; story/runtime-settings.json pendingArtBindings lists this file, and the importer binds each record to its own suggestedFilename only while the first SHA-256 its canonical notes name equals sha256. After merge, the reconciliation (sync.js publish, storyboard integration) sets the canonical paths and this file leaves pendingArtBindings.",
+  "sourceRepo": "InterstellarHarvest/CYOA-storyboard",
+  "copied": "byte-for-byte from the git blob of each registered selection (git show <revision>:<registered path>); no decode, re-encode, resize, sharpening or metadata change. Each equals the Chapter 9 installation manifest sha256 and git blob, and its approved review source.",
+  "images": [
+    {
+      "kind": "scene",
+      "key": "scenes:home/entrance_hall",
+      "path": "art/scenes/Ch9_home_sweet_home/entrance_hall/entrance_hall.png",
+      "sha256": "fe131f22dec1a5225fbf2731ec05e9675cb66ee488198a604551c3f5e877fbd7",
+      "gitBlob": "b3c2c03cfe285d13619589f0222f1ba93fbe4fea",
+      "bytes": 25962,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch09-home-sweet-home-review-20261229",
+        "commit": "7c962bab316323578413bd485829f8c8086c7815",
+        "path": "docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/entrance_hall/A01_entrance_hall_v02_314x206.png",
+        "gitBlob": "b3c2c03cfe285d13619589f0222f1ba93fbe4fea"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "fce67abe79ce5403af3b769549701b69e706ee67",
+        "path": "assets/selected/pending-integration/scenes/home/entrance_hall.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:home/bathroom",
+      "path": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom.png",
+      "sha256": "8c19dc045f7796b846702e693b5a76779993e07ffe95b89e0a2a8674606020ae",
+      "gitBlob": "bc6bc1603f78b86af5508bd9172d8fe40b35ff00",
+      "bytes": 26926,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch09-home-sweet-home-review-20261229",
+        "commit": "85b597fcd2ef58fea1a98e04d48c3be968c69ffa",
+        "path": "docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/bathroom/A02_bathroom_flooded_v01_314x206.png",
+        "gitBlob": "bc6bc1603f78b86af5508bd9172d8fe40b35ff00"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "fce67abe79ce5403af3b769549701b69e706ee67",
+        "path": "assets/selected/pending-integration/scenes/home/bathroom.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:home/utility_cupboard",
+      "path": "art/scenes/Ch9_home_sweet_home/utility_cupboard/utility_cupboard.png",
+      "sha256": "63fb7e8005654a68c105d149df5f3428bbc117e000d1d38ace29c971cd13bb77",
+      "gitBlob": "7bd77b8391ff89a136449544720913f648333334",
+      "bytes": 26673,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch09-home-sweet-home-review-20261229",
+        "commit": "324440e26cdecc5271cbd5f66b5daf53fd3250de",
+        "path": "docs/chapter-09/artwork/review/batch-a/Ch9_home_sweet_home/utility_cupboard/A03_utility_cupboard_v01_314x206.png",
+        "gitBlob": "7bd77b8391ff89a136449544720913f648333334"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "fce67abe79ce5403af3b769549701b69e706ee67",
+        "path": "assets/selected/pending-integration/scenes/home/utility_cupboard.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:home/service_clock",
+      "path": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock.png",
+      "sha256": "dc5cd7bf28cf35a39d61d92b90c6a1002f06d2f6c8d9589078d4d8231b98428b",
+      "gitBlob": "0379b5d07efbba179900a021ff68991e8137a803",
+      "bytes": 50549,
+      "width": 564,
+      "height": 278,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch09-home-sweet-home-review-20261229",
+        "commit": "9ad591aed8caff43ec2bafb1f02db79e990dec49",
+        "path": "docs/chapter-09/artwork/review/batch-b/Ch9_home_sweet_home/utility_cupboard/B01_service_clock_v01_564x278.png",
+        "gitBlob": "0379b5d07efbba179900a021ff68991e8137a803"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "fce67abe79ce5403af3b769549701b69e706ee67",
+        "path": "assets/selected/pending-integration/focus/home/service_clock.png"
+      }
+    },
+    {
+      "kind": "scene-state",
+      "key": "scenes:home/bathroom#states:capsule",
+      "path": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom_capsule.png",
+      "sha256": "3afa9d790ef85b2fb25ab2b1f18359151c9bae6d6da9f6897afcdd4b8f8f0fed",
+      "gitBlob": "45392734ce732217bd1f06da437e25377ac0bc95",
+      "bytes": 24911,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch09-home-sweet-home-review-20261229",
+        "commit": "7801e3b22b32c264bed0aed9702184fd475fafd7",
+        "path": "docs/chapter-09/artwork/review/batch-b/Ch9_home_sweet_home/bathroom/B02_bathroom_capsule_v02_314x206.png",
+        "gitBlob": "45392734ce732217bd1f06da437e25377ac0bc95"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "fce67abe79ce5403af3b769549701b69e706ee67",
+        "path": "assets/selected/pending-integration/scenes/home/bathroom/states/capsule.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:home/property_capsule",
+      "path": "art/focus/Ch9_home_sweet_home/bathroom/property_capsule.png",
+      "sha256": "abe3a9a1ba63684a1c08283e92ca4f9eceef257e00c2ad5088f19db5218b74ea",
+      "gitBlob": "53ec78728cbc6034dc2497b951c7f9dabcf5d305",
+      "bytes": 33675,
+      "width": 564,
+      "height": 278,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch09-home-sweet-home-review-20261229",
+        "commit": "43a5d7988df7d81d2b4b7942734583ee6dc42b24",
+        "path": "docs/chapter-09/artwork/review/batch-b/Ch9_home_sweet_home/bathroom/B03_property_capsule_v01_564x278.png",
+        "gitBlob": "53ec78728cbc6034dc2497b951c7f9dabcf5d305"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "fce67abe79ce5403af3b769549701b69e706ee67",
+        "path": "assets/selected/pending-integration/focus/home/property_capsule.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:home/service_clock_post",
+      "path": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_post.png",
+      "sha256": "7e9158ca624ab69c8456e92213af672bf7bd717759a7aeef5c62d8d3dd5b1ff7",
+      "gitBlob": "8a5d9501f1de9777fb9ef02390d5ce820bebe72c",
+      "bytes": 50926,
+      "width": 564,
+      "height": 278,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch09-home-sweet-home-review-20261229",
+        "commit": "eeb34610b86abd5391053da5f8dbabc2a67575f7",
+        "path": "docs/chapter-09/artwork/review/batch-b/Ch9_home_sweet_home/utility_cupboard/B04_service_clock_post_v01_564x278.png",
+        "gitBlob": "8a5d9501f1de9777fb9ef02390d5ce820bebe72c"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "fce67abe79ce5403af3b769549701b69e706ee67",
+        "path": "assets/selected/pending-integration/focus/home/service_clock_post.png"
+      }
+    },
+    {
+      "kind": "scene-state",
+      "key": "scenes:home/bathroom#states:clear",
+      "path": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom_clear.png",
+      "sha256": "1737b3ba9f84ca4525fb9ae68b03d7ee016c370f3d49d7a4c6045554370ce03c",
+      "gitBlob": "44f629fc14ed8ea12930c14f66dfba772ef3d80e",
+      "bytes": 24677,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch09-home-sweet-home-review-20261229",
+        "commit": "704104858075935a7d42b16aedc29313c46afdb8",
+        "path": "docs/chapter-09/artwork/review/batch-c/Ch9_home_sweet_home/bathroom/C01_bathroom_clear_v02_314x206.png",
+        "gitBlob": "44f629fc14ed8ea12930c14f66dfba772ef3d80e"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "fce67abe79ce5403af3b769549701b69e706ee67",
+        "path": "assets/selected/pending-integration/scenes/home/bathroom/states/clear.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:home/cistern_refill_attachment",
+      "path": "art/focus/Ch9_home_sweet_home/bathroom/cistern_refill_attachment.png",
+      "sha256": "f279e22c13dd3a9ee2344c9906371dd3fdae2e3729a79b974a2ffb533161d845",
+      "gitBlob": "6476fad7536ec741f10980d974ab06e050c0f6e6",
+      "bytes": 40318,
+      "width": 564,
+      "height": 278,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch09-home-sweet-home-review-20261229",
+        "commit": "fb481c012685c534d3350522156a287362b08163",
+        "path": "docs/chapter-09/artwork/review/batch-c/Ch9_home_sweet_home/bathroom/C02_cistern_refill_v01_564x278.png",
+        "gitBlob": "6476fad7536ec741f10980d974ab06e050c0f6e6"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "fce67abe79ce5403af3b769549701b69e706ee67",
+        "path": "assets/selected/pending-integration/focus/home/cistern_refill_attachment.png"
+      }
+    },
+    {
+      "kind": "scene",
+      "key": "scenes:home/kitchen",
+      "path": "art/scenes/Ch9_home_sweet_home/kitchen/kitchen.png",
+      "sha256": "c2a9e851c8b10a5e053db0642341cdb7d4a877afa2c91ae57db04128ba004813",
+      "gitBlob": "837db93eafdd9660ecdda6060a44394b071dc709",
+      "bytes": 30160,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch09-home-sweet-home-review-20261229",
+        "commit": "7d2634eda8929efbe5f3aeea6d7ab9e43bf0ff60",
+        "path": "docs/chapter-09/artwork/review/batch-c/Ch9_home_sweet_home/kitchen/C03_kitchen_v01_314x206.png",
+        "gitBlob": "837db93eafdd9660ecdda6060a44394b071dc709"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "fce67abe79ce5403af3b769549701b69e706ee67",
+        "path": "assets/selected/pending-integration/scenes/home/kitchen.png"
+      }
+    },
+    {
+      "kind": "focus",
+      "key": "focus:home/service_clock_final",
+      "path": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_final.png",
+      "sha256": "80c7b1d32ec79f85521750b01b1ee9371ed694a772f98f04c3ead9ec980a61ab",
+      "gitBlob": "70075c892914a648e5f28d7aa8225b500d3f6a90",
+      "bytes": 51410,
+      "width": 564,
+      "height": 278,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch09-home-sweet-home-review-20261229",
+        "commit": "33cac1564676b72fa7d0957c00d22f613be5ded0",
+        "path": "docs/chapter-09/artwork/review/batch-d/Ch9_home_sweet_home/utility_cupboard/D01_service_clock_final_v01_564x278.png",
+        "gitBlob": "70075c892914a648e5f28d7aa8225b500d3f6a90"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "fce67abe79ce5403af3b769549701b69e706ee67",
+        "path": "assets/selected/pending-integration/focus/home/service_clock_final.png"
+      }
+    },
+    {
+      "kind": "death-screen",
+      "key": "deathScreens:home/ch9_signed_for",
+      "path": "art/deaths/Ch9_home_sweet_home/ch9_signed_for.png",
+      "sha256": "0339b47c3eecb0360cd43951f32b2e8e682811fb4f018aab0a44eba8aaeb0d08",
+      "gitBlob": "825a3c59b310b2a54391338e0c7ec9cf9cc45a85",
+      "bytes": 24137,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "ref": "art/ch09-home-sweet-home-review-20261229",
+        "commit": "a5619958a0131058f3e72cb8645ac2de48aebfae",
+        "path": "docs/chapter-09/artwork/review/batch-d/Ch9_home_sweet_home/deaths/D02_signed_for_v01_314x206.png",
+        "gitBlob": "825a3c59b310b2a54391338e0c7ec9cf9cc45a85"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "fce67abe79ce5403af3b769549701b69e706ee67",
+        "path": "assets/selected/pending-integration/deathScreens/home/ch9_signed_for.png"
+      }
+    }
+  ]
+}
