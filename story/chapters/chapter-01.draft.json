@@ -39,7 +39,7 @@
     "badge_registration": {
       "mode": "narrative",
       "scene": "house_of_tomorrow/foyer",
-      "text": "Your pale blue Examiner badge slides past the entrance scanner. A green light blinks. A pleasant recorded voice announces: HOUSE OF TOMORROW. DEMONSTRATION PARTICIPANT ACCEPTED. You did not apply for this position.\n\nThe door closes behind you. A wall intercom's recessed faceplate tilts toward you.",
+      "text": "Your pale blue Examiner badge slides past the entrance scanner. A green light blinks. A pleasant recorded voice announces: HOUSE OF TOMORROW. DEMONSTRATION PARTICIPANT ACCEPTED. You did not apply for this position.\n\nThe door closes behind you.",
       "choices": [
         {
           "id": "hear_house_greeting",
@@ -134,7 +134,17 @@
           }
         }
       ],
-      "text": "A narrow hatch opens in the wall. A polite telescoping arm measures your pocket and removes the first object it considers untidy.\n\nA drawer slides closed with a decisive click. The house calls this a convenience.",
+      "text": [
+        {
+          "if": {
+            "flag": "house_stored_any"
+          },
+          "text": "A narrow hatch opens in the wall. A polite telescoping arm measures your pocket and removes the first object it considers untidy.\n\nA drawer slides closed with a decisive click. The house calls this a convenience."
+        },
+        {
+          "text": "A polite telescoping arm measures your pocket, finds nothing it is authorized to put away, and withdraws.\n\nA drawer slides closed with a decisive click. The house calls this a convenience."
+        }
+      ],
       "choices": [
         {
           "id": "ask_for_bathroom_after_storage",
@@ -237,7 +247,12 @@
       "text": [
         {
           "if": {
-            "flag": "housekeeping_refused"
+            "flag": "housekeeping_refused",
+            "flagIs": [
+              "house_stored_any",
+              true
+            ],
+            "notFlag": "house_storage_recovered"
           },
           "text": [
             {
@@ -482,7 +497,7 @@
         {
           "id": "name_plant_and_leave",
           "kind": "action",
-          "text": "INTRODUCE YOUR NAMED LIVING PLANT AS THE NEW RESIDENT.",
+          "text": "GIVE YOUR PLANT A NAME AND INTRODUCE IT AS THE NEW RESIDENT.",
           "if": {
             "has": "desk_plant"
           },
@@ -604,7 +619,7 @@
           "desc": "Four places have been laid at a long table. Three chairs are empty. You take the remaining place."
         },
         {
-          "desc": "The house cheerfully discusses the day with the absent family. It addresses one chair as Martin and pauses for a reply that never comes."
+          "desc": "The house inquires after the family, one empty chair at a time."
         },
         "Martin, would you tell us how your day went?"
       ],
@@ -675,7 +690,7 @@
         {
           "id": "trace_martin_map",
           "kind": "action",
-          "text": "FOLLOW THE SCRATCHED ARROW BEHIND THE WARDROBE.",
+          "text": "FOLLOW THE ARROW ON THE MAP TO THE WARDROBE.",
           "effects": {
             "set": {
               "martin_escape_clue_found": true
@@ -832,7 +847,7 @@
           "occupancy_fault_discovered": true
         }
       },
-      "text": "The shattered chair lies against an unfinished service wall. Beyond the opening, dark ducts and old cables run behind the domestic display. A maintenance screen is still lit.\n\nYou can see the service door at the end of the passage-and rows of occupancy records.",
+      "text": "The shattered chair lies against an unfinished service wall. Beyond the opening, dark ducts and old cables run behind the domestic display. A maintenance screen is still lit.\n\nAt the end of the passage you can see the service door and rows of occupancy records.",
       "choices": [
         {
           "id": "inspect_monitoring_records",
@@ -1053,7 +1068,7 @@
           "fake_bathroom_discovered": true
         }
       },
-      "text": "You press the handle. A magnificent rushing-water sound plays from a hidden speaker. The toilet shudders pleasantly. A cheerful bell rings.\n\nNothing moves. You look behind the toilet. It has no pipes. Neither do the sink or the shower.\n\n\"A perfect flush!\" says the house. \"And not a drop of water wasted! Your personal hygiene requirements have been satisfied.\"\n\nYou still desperately need an actual bathroom.",
+      "text": "You press the handle. A magnificent rushing-water sound plays from a hidden speaker. The toilet shudders pleasantly. A cheerful bell rings.\n\nNothing moves. You look behind the toilet. It has no pipes. Neither does the sink. Neither does the shower.\n\n\"A perfect flush!\" says the house. \"And not a drop of water wasted! Your personal hygiene requirements have been satisfied.\"\n\nYou still desperately need an actual bathroom.",
       "choices": [
         {
           "id": "accept_completed_demonstration",

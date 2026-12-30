@@ -386,7 +386,7 @@
         {
           "id": "different_paper",
           "kind": "action",
-          "text": "USE A DIFFERENT DOCUMENT.",
+          "text": "BACK TO YOUR PAPERWORK.",
           "effects": {
             "set": {
               "ch5_hat_paper": false
@@ -802,7 +802,7 @@
         {
           "id": "follow_timing_clicker",
           "kind": "action",
-          "text": "TIME THE SWEEP WITH YOUR APPLAUSE TIMING CLICKER.",
+          "text": "USE THE CLICKER TO FOLLOW HIM ACROSS THE LAWN.",
           "if": {
             "has": "timing_clicker"
           },
@@ -5022,6 +5022,10 @@
           "text": "USE THE TEASPOON TO REMOVE THE CONTROL COVER.",
           "if": {
             "flag": "ch5_gate_post_examined",
+            "flagIs": [
+              "ch5_bin_inspected",
+              true
+            ],
             "has": "park_teaspoon"
           },
           "to": "ch5_gate_cover"
@@ -5066,6 +5070,21 @@
             }
           },
           "to": "ch5_bin_inspect"
+        },
+        {
+          "id": "examine_bin_first",
+          "kind": "action",
+          "text": "GO BACK AND EXAMINE THE BIN.",
+          "if": {
+            "flag": "ch5_gate_post_examined",
+            "notFlag": "ch5_bin_inspected",
+            "flagIs": [
+              "ch5_bin_spoon_taken",
+              false
+            ],
+            "lacks": "park_teaspoon"
+          },
+          "to": "ch5_bin_inspect"
         }
       ]
     },
@@ -5090,6 +5109,7 @@
           "kind": "action",
           "text": "USE THE TEASPOON TO REMOVE THE CONTROL COVER.",
           "if": {
+            "flag": "ch5_bin_inspected",
             "has": "park_teaspoon"
           },
           "to": "ch5_gate_cover"
@@ -5106,6 +5126,20 @@
             "set": {
               "ch5_bin_returned": true
             }
+          },
+          "to": "ch5_bin_inspect"
+        },
+        {
+          "id": "examine_bin_first",
+          "kind": "action",
+          "text": "GO BACK AND EXAMINE THE BIN.",
+          "if": {
+            "notFlag": "ch5_bin_inspected",
+            "flagIs": [
+              "ch5_bin_spoon_taken",
+              false
+            ],
+            "lacks": "park_teaspoon"
           },
           "to": "ch5_bin_inspect"
         },
@@ -6110,6 +6144,22 @@
         },
         "Through the gap, you can see a thick metal brace across the inside of the door. Its upper end has punched through a pipe. Water runs down the wall behind it.",
         {
+          "if": {
+            "flagIs": [
+              "ch5_later_fence",
+              "active"
+            ]
+          },
+          "say": "The fence came up through the floor. I’d rather it didn’t come any farther.",
+          "who": "park_clock_maintainer"
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch5_later_fence",
+              "paused"
+            ]
+          },
           "say": "The fence came up through the floor. Don't switch it back on.",
           "who": "park_clock_maintainer"
         }
@@ -6124,7 +6174,7 @@
         {
           "id": "retract_fence",
           "kind": "action",
-          "text": "RETURN TO THE CONTROLS AND FIND A WAY TO LOWER THE FENCE.",
+          "text": "FIND A WAY TO LOWER THE FENCE FROM THE SERVICE ROOM.",
           "to": "rescue_retract"
         },
         {
@@ -6187,7 +6237,7 @@
       "mode": "narrative",
       "scene": "security_park/first_service_room",
       "text": [
-        "Back in the service room, you find a handwheel beneath the control board. A hinged cover has been hiding it.\n\nMANUAL RETRACTION. TURN UNTIL GROUNDS ARE LEVEL.\n\nYou turn.\n\nOutside, the fence descends in short, reluctant jerks. From the restroom comes a scrape, a crash, and a man shouting for you to keep going.\n\nYou keep going.\n\nThe door opens. A man in an Exposition maintenance jacket steps out, holding his trousers above the spreading water.",
+        "In the service room, you find a handwheel beneath the control board. A hinged cover has been hiding it.\n\nMANUAL RETRACTION. TURN UNTIL GROUNDS ARE LEVEL.\n\nYou turn.\n\nOutside, the fence descends in short, reluctant jerks. From the restroom comes a scrape, a crash, and a man shouting for you to keep going.\n\nYou keep going.\n\nThe door opens. A man in an Exposition maintenance jacket steps out, holding his trousers above the spreading water.",
         {
           "say": "Appreciated.",
           "who": "park_clock_maintainer"
@@ -6709,7 +6759,7 @@
         },
         "You point through the window.\n\nHe hands you the key.",
         {
-          "say": "Gate, left turn, rear door. I'll deal with this.",
+          "say": "Gate, left turn, rear door. Leave the key on the hook. I'll deal with this.",
           "who": "park_demonstrator"
         },
         "As you step outside, you hear him lift the switch cover.\n\nThe machinery falls silent. The nozzle sags towards the ground.\n\nYou unlock the staff gate and hang the key on a hook just inside, where he told you to leave it.\n\nThe path behind the building is narrow but clear.\n\nFor several uninterrupted seconds, you simply walk towards a bathroom."
@@ -6947,8 +6997,7 @@
             "has": "ch5_foam_release_cartridge"
           },
           "desc": "At least you now have something that dissolves one of the things preventing you from reaching one."
-        },
-        "END CHAPTER 5."
+        }
       ],
       "choices": [
         {
@@ -7035,7 +7084,7 @@
     "dispatch_gate_exit": {
       "mode": "narrative",
       "scene": "security_park/dispatch_gate",
-      "text": "The loading gate rolls open. Beyond it is the public footway outside the park.\n\nYou follow the trolley through.\n\nBehind you, someone calls for another replacement shrub.\n\nEND CHAPTER 5.",
+      "text": "The loading gate rolls open. Beyond it is the public footway outside the park.\n\nYou follow the trolley through.\n\nBehind you, someone calls for another replacement shrub.",
       "choices": [
         {
           "id": "continue_to_chapter_06_dispatch_gate_exit",
@@ -7904,7 +7953,7 @@
       "mode": "narrative",
       "scene": "security_park/canal_towpath",
       "text": [
-        "You look down at the empty towpath.\n\nThen you take the stairs.\n\nBehind you, a distant loudspeaker requests silence.\n\nYou keep walking towards the buildings beyond the park.\n\nEND CHAPTER 5."
+        "You look down at the empty towpath.\n\nThen you take the stairs.\n\nBehind you, a distant loudspeaker requests silence.\n\nYou keep walking towards the buildings beyond the park."
       ],
       "choices": [
         {
@@ -8216,8 +8265,7 @@
             ]
           },
           "desc": "You follow the service road towards the buildings beyond the park."
-        },
-        "END CHAPTER 5."
+        }
       ],
       "choices": [
         {
