@@ -5,7 +5,7 @@ Game 7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e · Storyboard cdc281f6ec6e58d09275
 |---|---|---|
 |A|FR41 existing layer, FR42 dining, FR43 lounge, FR44 shared fatality|v01 approved by Nate|
 |B|FR45–48, runtime overlap confirmed|v01 approved by Nate|
-|C|FR50–54|Queued|
+|C|FR50–54|v01 awaiting Nate|
 |D|FR59 binding, FR60, FR62, FR63 subject to browser evidence|Queued|
 |E|FR64, FR65 subject to fitted review|Queued|
 
@@ -75,3 +75,54 @@ Isolated Playwright sessions, production profile 32f44aeb1bb0, Chromium and Fire
 - FR49 unchanged · `art/scenes/Ch3_the_peoples_pavilion/restroom/record_scanner.png` · `4afe7d0b1898c1e29443d45aba20614b14951bbf91c40e9508a62dc607fcd1b3` and `art/scenes/Ch3_the_peoples_pavilion/restroom/record_scanner_portrait_background.png` · `9099383613c587c3e2e10bcc33d839f75d2aaf685f20de7e47acc21e04c877ea`
 
 Nate approved FR45–48 at a9c7f733192ed5f4161e5e9ea0879e9ce0d9236f. FR49 remains verification only.
+
+## Batch C · Chapters 4–5 · v01
+
+Parent f143abcb1f2096d2e671f538150c11b0100cd944 records Batch B approval. All five are opaque 314×206 PNGs in the original RGB or indexed format. Source SHA-256 values match the integration manifest. Review images show production on the left and candidate on the right. Each decision is pending. Only after acceptance, replace the corresponding scene at its own path through the canonical artwork pipeline. Never replace equivalent images by digest.
+
+Local Chromium preview with candidate request overrides at 1920×1080 and 1280×720 loaded the expected scene at all 17 direct node starts, with pixelated scaling. Unrelated missing assets were stubbed. This checks scene selection and sizing only. Verify full transitions, overlays and restored saves on integration. FR55 remains with Claude for dialogue visibility testing.
+
+### FR50 · Chapter 4 · [4× comparison](C/v01/FR50-4x.png)
+
+`hotel_seashell_room`, `hotel_seashell_inspect`, `hotel_seashell_first_attempt`, `hotel_seashell_instructions`, `hotel_seashell_complaint`, `hotel_seashell_second_attempt`, `hotel_seashell_assessment_appeal`
+
+Matched the three fans to Focus A using the earlier bridal_lavatory.png shapes recolored in the current palette. Smooth, pronounced ribs, faint ribs. All 1,793 changed pixels lie within the three shell and contact-shadow areas. Keep three_seashells.png and all logic intact. 
+
+- Original `art/scenes/Ch4_something_old_something_sold/bridal_suite/bridal_lavatory_redesign_20261201_base.png` · `dd319695373e354bd2574c8a72c1980f15012508efadf35cab6f58a7c4a00e09`
+- [FR50.png](C/v01/FR50.png) · `a67cafda954bc7aacee6f15ea5f983f09d28d0c8b61c5a70537c1f0b4662ae26` · 40 colors · awaiting Nate
+
+### FR51 · Chapter 5 · [4× comparison](C/v01/FR51-4x.png)
+
+`ch5_pav_cabinet`, `ch5_pav_cabinet_cleaning`, `ch5_pav_cable_fail`
+
+New scene based on lawn and restroom. The brick supports the door. Three toggles, taped red guard and gauge remain clear above two distinct cable gauges. Keep warning in prose. Use the open view at entry to the failed pull, then leave with the representative's intervention. Check cleaning and repeat visits. Leave lawn and stand intact. Reference-guided generation reduced to native pixels with an undithered palette.
+
+- Original `art/scenes/Ch5_for_your_protection/pavilion/control_cabinet.png` · `f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0`
+- [FR51.png](C/v01/FR51.png) · `9cab5b1f153e02915e254e9bf08ad7eadbf1a23b5dc7833f0ffa62ba63320b46` · 44 colors · awaiting Nate
+
+### FR52 · Chapter 5 · [4× comparison](C/v01/FR52-4x.png)
+
+`fence_release`, `fence_band`
+
+New close view based on rising_fence. Yellow handle, spring, bare hook and wet channel read separately. The visible fence is the fixed side. Shared decision frame depicts the moment before the action even on the band route. Keep the wide fence unchanged. Reference-guided generation reduced to native pixels with an undithered palette.
+
+- Original `art/scenes/Ch5_for_your_protection/fence/fence_mechanism.png` · `5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3`
+- [FR52.png](C/v01/FR52.png) · `23652e6846b00fc6a5795e7ad83a735cbfae4f637da80f3119aece57cb0313fa` · 44 colors · awaiting Nate
+
+### FR53 · Chapter 5 · [4× comparison](C/v01/FR53-4x.png)
+
+`ch5_boathouse_cage`, `ch5_boathouse_seal_engaged`
+
+New inside view based on storage. Gunwale, bars, tag, back ledge and recessed catch visible. The shutter face leaves the seal state ambiguous. Retain boathouse_storage on ch5_boathouse_cage_released and verify both outcomes. Reference-guided generation reduced to native pixels with an undithered palette.
+
+- Original `art/scenes/Ch5_for_your_protection/boathouse/boathouse_storage_cage.png` · `f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa`
+- [FR53.png](C/v01/FR53.png) · `5f7458506ce3e06b022ce5804fbb58ed964c7904265effda7ad9afe3d5470ab4` · 36 colors · awaiting Nate
+
+### FR54 · Chapter 5 · [4× comparison](C/v01/FR54-4x.png)
+
+`ch5_boathouse_dispatch`, `ch5_boathouse_dispatch_walk`, `ch5_boathouse_rear_walk`
+
+New exterior based on boathouse, fence and Property Return. The carriage is absent, the rectangle clear and the pipe leads toward the awning. Check both walking paths and dispatch into the unchanged property_return_station. Reference-guided generation reduced to native pixels with an undithered palette.
+
+- Original `art/scenes/Ch5_for_your_protection/boathouse/boathouse_collection_bay.png` · `f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa`
+- [FR54.png](C/v01/FR54.png) · `8847afddb182a2df7d7e354ebcc863f4d83aefdd1ece7a1fda819661b1761759` · 44 colors · awaiting Nate
