@@ -3,7 +3,7 @@ Game 7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e · Storyboard cdc281f6ec6e58d09275
 
 |Batch|Work approved|Status|
 |---|---|---|
-|A|FR41 existing layer, FR42 dining, FR43 lounge, FR44 shared fatality|v01 awaiting Nate|
+|A|FR41 existing layer, FR42 dining, FR43 lounge, FR44 shared fatality|v01 approved by Nate|
 |B|FR45–47, FR48 only after runtime confirmation|Queued|
 |C|FR50–54|Queued|
 |D|FR59 binding, FR60, FR62, FR63 subject to browser evidence|Queued|
@@ -17,10 +17,10 @@ Opened 3687fe2d32d3c0bb465fc3da844d2021de025f78. Source game lock fa13b6e2, prev
 
 |Issue|Node|Native PNG|Decision|
 |---|---|---|---|
-|FR41|exit_named_plant|314×206 layer on 314×206 base|Pending approval of composite|
-|FR42|dinner_arrival|564×278 RGB|Pending Nate|
-|FR43|comfort_offer|564×278 RGB|Pending Nate|
-|FR44|exit_chair_fatal via chair_locked|314×206 RGB|Pending Nate|
+|FR41|exit_named_plant|314×206 layer on 314×206 base|Composite approved by Nate|
+|FR42|dinner_arrival|564×278 RGB|Approved by Nate|
+|FR43|comfort_offer|564×278 RGB|Approved by Nate|
+|FR44|exit_chair_fatal via chair_locked|314×206 RGB|Approved by Nate|
 
 ### FR41 · [Open door at 4×](A/v01/Exit-4x.png)
 
@@ -42,4 +42,4 @@ Compared to living_quarters/chair at native and checked the popup pair at 2×. L
 - FR43 · `art/portraits/Ch1_house_of_tomorrow/house/lounge_conversation.png` · `a3d55c565d98fa92a8829100e3f0d255b72ff2963b30dd505be687df3a358bbb` → [FR43.png](A/v01/FR43.png) · `8421714949c65cf6746fc231706a3589aec9a578a9bff9abab9fa876dc467115`
 - FR44 · `art/deaths/Ch1_house_of_tomorrow/rest_assured_voluntary.png` · `7f469efa40548568af5dfe3c11602b9c6293282d9574caa5f36fc37113e72d9c` → [FR44.png](A/v01/FR44.png) · `ff3fe764d998506f5618f0833d6257f53dbe8fdd79158b654d46e0564e57609d`
 
-After individual approvals, record decisions and preserve v01. Coordinate future registration, export, pin and browser checks with Final Release PMO and Claude. No browser verification claimed here.
+Nate approved FR41–44 at 6d611ed6d91ecc115a80f2b037074cd9d99ca0b0. Preserve v01. Coordinate future registration, export, pin and browser checks with Final Release PMO and Claude. No browser verification claimed here.
