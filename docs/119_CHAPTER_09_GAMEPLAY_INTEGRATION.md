@@ -280,3 +280,42 @@ None of these blocks the merge. Items 1 to 3 are for the owner to confirm.
 **The preview banner** is unchanged, as the owner ruled.
 
 **Chapter 9 is complete.** Merging this PR redeploys the public game with the same story and images. The story is playable from the Prologue to either ending.
+
+## 14. Closeout: deployment and final live verification (2026-12-30)
+
+**Final revisions.** Storyboard `main` `fa13b6e2a8a315a0915fd75d422d6d09ba74f7e9`. Game `main` `7c857d18fd2dc973dbf57e3f91c5dab9e6b8c96c` (reconciliation PR #59, parents `272fc6a` + `0c7acdb`). Game content `32f44aeb1bb0`. The game pins storyboard `fa13b6e2`. This section is a documents-only change on top of `7c857d1`; it runs no QA and deploys nothing.
+
+| Step | Result |
+|---|---|
+| Storyboard PR #105 | merged `d2776eef`; Pages run 52661373946 |
+| Game PR #58 | CI run 52662075096, 15/15 jobs; merged `272fc6a4`; main QA run 52669860501; Pages run 52676480257 |
+| Storyboard PR #106 (reconciliation) | CI green; merged `fa13b6e2`; Pages run 52672418175 |
+| Game PR #59 (reconciliation) | CI run 52683154934, 15/15 jobs on `0c7acdb`; merged `7c857d18`; main QA run 52691335275; Pages run 52699829068 |
+
+**Two things CI found on the reconciliation branch, both in the suites, neither in the game.**
+- `run_ch09_qa` read an inventory slot picture a moment before it had loaded (475/476 in Chromium on the first run). It now waits for the picture, then reads it.
+- `validate_story_import` still counted Chapter 9's 11 story images as bound. They are counted among the integrated now.
+
+**Artwork after reconciliation.** All 12 Chapter 9 records are `integrated` on the storyboard at their production paths, each proved byte for byte against the merged game. The 12 live previews hash to the approved files. The Chapter 8 front door is unchanged (`f650100f…`). Both art layout maps name `Ch9_home_sweet_home`. The game has no pending art binding.
+
+**Final live verification**, on the public sites, one stream at a time:
+
+| Check | Result |
+|---|---|
+| Storyboard: live files against `fa13b6e2` | 39 of 39 checked files identical; Chromium and Firefox: 10 chapters, all 40 Chapter 9 nodes with decoded artwork, 12 records integrated, both bathroom states, the hold, the approved fatality, no error |
+| Game: every published file against `7c857d18` | 863 of 863 identical |
+| Game: live content | `32f44aeb1bb0` |
+| Old saves on the live game (18 saves written by the previous public build, at least two from every chapter, Prologue to Chapter 8) | Chromium 54/54, Firefox 54/54: each loads at its node with inventory, marks and flags; an old front-door save crosses into Chapter 9 after the printer with everything intact; the preview banner is on screen at every one |
+| `run_ch09_qa` driven against the live game | Chromium 476/476, Firefox 476/476 |
+
+The live Chapter 9 run covers: the printer hand-off; four whole walks to both surviving endings; every item interaction and roll; both bathroom states; SIGNED FOR with its approved picture, RETRY and CHECKPOINT; ending C only with the dispute, its six-second hold and "Nobody applauds."; ending D with and without the dispute, on the flooded bathroom; BEGIN AGAIN from both endings; no console error or failed request.
+
+**One transient fault, not in the game.** On the first Chromium pass of the old saves, minutes after the deploy, GitHub Pages answered 503 for one image and the game stopped at its loading error. The file was on the site and identical; the pass was repeated and passed 54/54. A reload recovers.
+
+**Unchanged by owner's ruling:** the DRAFT PLAYABLE PREVIEW banner. No credits, end screen, ending redesign or new gameplay were added. Final release preparation is a separate phase.
+
+**Kept:** the review screenshots branch `review/ch09-gameplay-captures-20261229`, the merged integration branches on both remotes, and every approval record.
+
+**Open, unrelated to Chapter 9:** issue #42 (a Firefox timing race in the M2 fixture) and the layout lab's 8 known failures.
+
+**The story is publicly playable from the Prologue to either Chapter 9 ending.**
