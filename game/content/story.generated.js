@@ -21,11 +21,6 @@
         "gitBlob": "749951807f29d67d6a3068d36fbee387fe411305"
       },
       {
-        "path": "art/home.provenance.json",
-        "sha256": "0968e184f5c750d9c22ae5b18cd39c7e5a319511c7f08d7ded6428c738ae3058",
-        "gitBlob": "8e407df0b433526359ba508e5b6e7b15b110d156"
-      },
-      {
         "path": "art/neighborhood.conditional-art.json",
         "sha256": "e156b142cf828dd8de5ce42083c9fd52598e308328d3a997f919aab2e269748b",
         "gitBlob": "e87b60d9d2f23165b87aa976fc28dd9f485ec169"
@@ -37,8 +32,8 @@
       },
       {
         "path": "story/artwork.draft.json",
-        "sha256": "05464dad3a5eefeb19344788a4340dbaf1e298b5e8e47aa55ec8749dec8bf8ac",
-        "gitBlob": "5ed24c92a7a0aff6772bdfa42f170aaf4476b9b7"
+        "sha256": "2360a32bcb407789393697d9a3946ae87fefdfb120333aa66c056f72038082d3",
+        "gitBlob": "8e6bd278fdc526624140ea3cf43678e2f30182e8"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
@@ -92,8 +87,8 @@
       },
       {
         "path": "story/death-presentations.export.json",
-        "sha256": "609b7c680b1afca93a7035946c2c4d5a3166ed5b2a87efddea81bc1dcde57a51",
-        "gitBlob": "f579916318b8e299cdf91624d181901766f5a239"
+        "sha256": "f1726023dc9cbde563d4c0b9de954d562f4a24ffcc1b963395de40365e76a408",
+        "gitBlob": "6677ed87cfc0e4137c9983c8c10504c9614a6d51"
       },
       {
         "path": "story/items.draft.json",
@@ -102,8 +97,8 @@
       },
       {
         "path": "story/runtime-settings.json",
-        "sha256": "252e752d4174639b9010bfce5d49ad99416786ee53292cfc9fd07ca2e4c57eca",
-        "gitBlob": "4eeae7bcfabb1cb483c29e94de6da70fbbb9323f"
+        "sha256": "2ce4f03086c9db2d6128e72742776f03a51a5581e4a1dbe2d638ae75b4067996",
+        "gitBlob": "3677dbb5d637f71bc7d9d59718332de0a9577e8f"
       },
       {
         "path": "story/storyboard-manifest.json",
@@ -244,14 +239,6 @@
         "status": "approved",
         "sha256": "cc9d19c2413df5b017b72592e3d5c676a84ad0ad91c354093a0a9e0199233e7d",
         "conditional": "art/grand_bellevue.conditional-art.json"
-      },
-      {
-        "kind": "death-screen",
-        "id": "home/ch9_signed_for",
-        "path": "art/deaths/Ch9_home_sweet_home/ch9_signed_for.png",
-        "status": "approved",
-        "binding": "art/home.provenance.json",
-        "sha256": "0339b47c3eecb0360cd43951f32b2e8e682811fb4f018aab0a44eba8aaeb0d08"
       },
       {
         "kind": "focus-reference",
@@ -513,41 +500,36 @@
         "kind": "focus",
         "id": "home/cistern_refill_attachment",
         "path": "art/focus/Ch9_home_sweet_home/bathroom/cistern_refill_attachment.png",
-        "status": "approved",
-        "sha256": "f279e22c13dd3a9ee2344c9906371dd3fdae2e3729a79b974a2ffb533161d845",
-        "binding": "art/home.provenance.json"
+        "status": "integrated",
+        "sha256": "f279e22c13dd3a9ee2344c9906371dd3fdae2e3729a79b974a2ffb533161d845"
       },
       {
         "kind": "focus",
         "id": "home/property_capsule",
         "path": "art/focus/Ch9_home_sweet_home/bathroom/property_capsule.png",
-        "status": "approved",
-        "sha256": "abe3a9a1ba63684a1c08283e92ca4f9eceef257e00c2ad5088f19db5218b74ea",
-        "binding": "art/home.provenance.json"
+        "status": "integrated",
+        "sha256": "abe3a9a1ba63684a1c08283e92ca4f9eceef257e00c2ad5088f19db5218b74ea"
       },
       {
         "kind": "focus",
         "id": "home/service_clock",
         "path": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock.png",
-        "status": "approved",
-        "sha256": "dc5cd7bf28cf35a39d61d92b90c6a1002f06d2f6c8d9589078d4d8231b98428b",
-        "binding": "art/home.provenance.json"
+        "status": "integrated",
+        "sha256": "dc5cd7bf28cf35a39d61d92b90c6a1002f06d2f6c8d9589078d4d8231b98428b"
       },
       {
         "kind": "focus",
         "id": "home/service_clock_final",
         "path": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_final.png",
-        "status": "approved",
-        "sha256": "80c7b1d32ec79f85521750b01b1ee9371ed694a772f98f04c3ead9ec980a61ab",
-        "binding": "art/home.provenance.json"
+        "status": "integrated",
+        "sha256": "80c7b1d32ec79f85521750b01b1ee9371ed694a772f98f04c3ead9ec980a61ab"
       },
       {
         "kind": "focus",
         "id": "home/service_clock_post",
         "path": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_post.png",
-        "status": "approved",
-        "sha256": "7e9158ca624ab69c8456e92213af672bf7bd717759a7aeef5c62d8d3dd5b1ff7",
-        "binding": "art/home.provenance.json"
+        "status": "integrated",
+        "sha256": "7e9158ca624ab69c8456e92213af672bf7bd717759a7aeef5c62d8d3dd5b1ff7"
       },
       {
         "kind": "focus",
@@ -2840,17 +2822,15 @@
         "kind": "scene-replace",
         "id": "home/bathroom#capsule",
         "path": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom_capsule.png",
-        "status": "approved",
-        "sha256": "3afa9d790ef85b2fb25ab2b1f18359151c9bae6d6da9f6897afcdd4b8f8f0fed",
-        "binding": "art/home.provenance.json"
+        "status": "integrated",
+        "sha256": "3afa9d790ef85b2fb25ab2b1f18359151c9bae6d6da9f6897afcdd4b8f8f0fed"
       },
       {
         "kind": "scene-replace",
         "id": "home/bathroom#clear",
         "path": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom_clear.png",
-        "status": "approved",
-        "sha256": "1737b3ba9f84ca4525fb9ae68b03d7ee016c370f3d49d7a4c6045554370ce03c",
-        "binding": "art/home.provenance.json"
+        "status": "integrated",
+        "sha256": "1737b3ba9f84ca4525fb9ae68b03d7ee016c370f3d49d7a4c6045554370ce03c"
       },
       {
         "kind": "scene-replace",
@@ -3815,33 +3795,29 @@
         "kind": "scene",
         "id": "home/bathroom",
         "path": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom.png",
-        "status": "approved",
-        "sha256": "8c19dc045f7796b846702e693b5a76779993e07ffe95b89e0a2a8674606020ae",
-        "binding": "art/home.provenance.json"
+        "status": "integrated",
+        "sha256": "8c19dc045f7796b846702e693b5a76779993e07ffe95b89e0a2a8674606020ae"
       },
       {
         "kind": "scene",
         "id": "home/entrance_hall",
         "path": "art/scenes/Ch9_home_sweet_home/entrance_hall/entrance_hall.png",
-        "status": "approved",
-        "sha256": "fe131f22dec1a5225fbf2731ec05e9675cb66ee488198a604551c3f5e877fbd7",
-        "binding": "art/home.provenance.json"
+        "status": "integrated",
+        "sha256": "fe131f22dec1a5225fbf2731ec05e9675cb66ee488198a604551c3f5e877fbd7"
       },
       {
         "kind": "scene",
         "id": "home/kitchen",
         "path": "art/scenes/Ch9_home_sweet_home/kitchen/kitchen.png",
-        "status": "approved",
-        "sha256": "c2a9e851c8b10a5e053db0642341cdb7d4a877afa2c91ae57db04128ba004813",
-        "binding": "art/home.provenance.json"
+        "status": "integrated",
+        "sha256": "c2a9e851c8b10a5e053db0642341cdb7d4a877afa2c91ae57db04128ba004813"
       },
       {
         "kind": "scene",
         "id": "home/utility_cupboard",
         "path": "art/scenes/Ch9_home_sweet_home/utility_cupboard/utility_cupboard.png",
-        "status": "approved",
-        "sha256": "63fb7e8005654a68c105d149df5f3428bbc117e000d1d38ace29c971cd13bb77",
-        "binding": "art/home.provenance.json"
+        "status": "integrated",
+        "sha256": "63fb7e8005654a68c105d149df5f3428bbc117e000d1d38ace29c971cd13bb77"
       },
       {
         "kind": "scene",

@@ -249,8 +249,5 @@
     "art/catering.conditional-art.json",
     "art/transportation.conditional-art.json",
     "art/neighborhood.conditional-art.json"
-  ],
-  "pendingArtBindings": [
-    "art/home.provenance.json"
   ]
 }

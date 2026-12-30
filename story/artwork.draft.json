@@ -6026,9 +6026,9 @@
     "home/entrance_hall": {
       "title": "ENTRANCE HALL",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/Ch9_home_sweet_home/entrance_hall/entrance_hall.png",
       "suggestedFilename": "art/scenes/Ch9_home_sweet_home/entrance_hall/entrance_hall.png",
       "prompt": "Original native 314×206 opaque pixel art; hard, clean clusters, restrained mid-century domestic palette and crisp readable major signs. Familiar actual home, not an exhibition. Warm, modest, familiar hall of the actual house behind Chapter 8 E03: brass knob and mail slot consistent on inside of front door, worn floorboard and ordinary post on mat, clearly recognizable closed bathroom door within view. No household occupant, photograph depicting an actual family, protagonist or new access apparatus. Composition supports entry, hall notice, bathroom approach and the final closed-door ending.",
       "notes": "Owner approved A01 v02 on 2026-12-29. SHA-256 fe131f22dec1a5225fbf2731ec05e9675cb66ee488198a604551c3f5e877fbd7. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG."
@@ -6036,9 +6036,9 @@
     "home/bathroom": {
       "title": "BATHROOM — WELCOME BATH",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom.png",
       "suggestedFilename": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom.png",
       "prompt": "Original native 314×206 opaque pixel art; hard, clean clusters, restrained mid-century domestic palette and crisp readable major signs. Familiar actual home, not an exhibition. Ordinary mid-century domestic toilet and bath with familiar chipped blue toothbrush mug, radiator and missed patch of paint; little attached brass tap collars and inconspicuous supply attachment, tub overflowing, ankle-shallow water, small yellow rubber duck; toilet lid down, no exhibition controls, no people. Base flooded view also reused for bad ending after automatic cleaning resumes.",
       "notes": "Owner approved A02 v01 on 2026-12-29. SHA-256 8c19dc045f7796b846702e693b5a76779993e07ffe95b89e0a2a8674606020ae. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG.",
@@ -6047,9 +6047,9 @@
           "id": "capsule",
           "title": "BATHROOM — PNEUMATIC DOCUMENT",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
-          "assetPath": null,
+          "assetPath": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom_capsule.png",
           "suggestedFilename": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom_capsule.png",
           "prompt": "Exact continuity with bathroom master, same camera, fixtures, furniture, palette and light. Native 314×206 opaque replacement; Standing water drained, floor wet, duck on its side near radiator; ordinary toilet open, small metal document cylinder upright in the bowl with visible red delivery band. Keep toilet geometry unchanged.",
           "notes": "Owner approved B02 v02 on 2026-12-29. SHA-256 3afa9d790ef85b2fb25ab2b1f18359151c9bae6d6da9f6897afcdd4b8f8f0fed. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG. Owner ruling 2026-12-29 (docs/chapter-09/integration/CH9_ACTIVATION_161.json): also held behind the fatal node ch9_f01, which the bindings left on the flooded base.",
@@ -6067,9 +6067,9 @@
           "id": "clear",
           "title": "BATHROOM — CISTERN REFILL",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
-          "assetPath": null,
+          "assetPath": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom_clear.png",
           "suggestedFilename": "art/scenes/Ch9_home_sweet_home/bathroom/bathroom_clear.png",
           "prompt": "Exact continuity with bathroom master, same camera, fixtures, furniture, palette and light. Native 314×206 opaque replacement; Cylinder removed, bowl clear, wet floor, tub no longer overflowing. Keep cistern and small upstream refill attachment visible, lid handling/refill changes narrated; do not add more visual variants solely for the four routes.",
           "notes": "Owner approved C01 v02 on 2026-12-29. SHA-256 1737b3ba9f84ca4525fb9ae68b03d7ee016c370f3d49d7a4c6045554370ce03c. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG.",
@@ -6090,9 +6090,9 @@
     "home/utility_cupboard": {
       "title": "UTILITY CUPBOARD",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/Ch9_home_sweet_home/utility_cupboard/utility_cupboard.png",
       "suggestedFilename": "art/scenes/Ch9_home_sweet_home/utility_cupboard/utility_cupboard.png",
       "prompt": "Original native 314×206 opaque pixel art; hard, clean clusters, restrained mid-century domestic palette and crisp readable major signs. Familiar actual home, not an exhibition. Hall cupboard from same house, ordinary ironing board and everyday stored objects, wall-mounted mechanical domestic service clock with paper roll, brass coin slot and cover, low parcel hatch. No showroom staging. Reuse composition for paperwork, post routing and claim scenes. Frame hatch so exact parcel contents can stay text-led; don't create a variant for each held item.",
       "notes": "Owner approved A03 v01 on 2026-12-29. SHA-256 63fb7e8005654a68c105d149df5f3428bbc117e000d1d38ace29c971cd13bb77. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG."
@@ -6100,9 +6100,9 @@
     "home/kitchen": {
       "title": "KITCHEN",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/scenes/Ch9_home_sweet_home/kitchen/kitchen.png",
       "suggestedFilename": "art/scenes/Ch9_home_sweet_home/kitchen/kitchen.png",
       "prompt": "Original native 314×206 opaque pixel art; hard, clean clusters, restrained mid-century domestic palette and crisp readable major signs. Familiar actual home, not an exhibition. A modest familiar kitchen, ordinary working tap and sink, cupboard with jug, drawer with missing handle, clear spot on windowsill. Domestic and personal but no household membership or implied spouse/child. Empty sill base; optional placing the actual plant is text-led unless owner later requests a tightly matched small prop variant.",
       "notes": "Owner approved C03 v01 on 2026-12-29. SHA-256 c2a9e851c8b10a5e053db0642341cdb7d4a877afa2c91ae57db04128ba004813. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG."
@@ -8604,9 +8604,9 @@
     "home/service_clock": {
       "title": "SERVICE CLOCK — WELCOME BATH",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock.png",
       "suggestedFilename": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock.png",
       "prompt": "Separate opaque native 564×278 Focus A composition, no blur or baked interface. Close view of the mechanical domestic service clock in same cupboard: useful diagram of shared bath/floor-drain/toilet outlet, two ivory buttons BATH FINISHED and BATH NOT REQUIRED, brass local-services token slot. Preserve control positions in all subsequent faces.",
       "notes": "Owner approved B01 v01 on 2026-12-29. SHA-256 dc5cd7bf28cf35a39d61d92b90c6a1002f06d2f6c8d9589078d4d8231b98428b. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG."
@@ -8614,9 +8614,9 @@
     "home/property_capsule": {
       "title": "PNEUMATIC PROPERTY DOCUMENT",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/Ch9_home_sweet_home/bathroom/property_capsule.png",
       "suggestedFilename": "art/focus/Ch9_home_sweet_home/bathroom/property_capsule.png",
       "prompt": "Separate opaque native 564×278 Focus A composition, no blur or baked interface. Close view of same ordinary toilet porcelain and metal cylinder caught across bowl, little window with folded pink paper, red delivery band and readable KEEP CLEAR warning. No body, hand, pressure launch, or property parcel inside toilet.",
       "notes": "Owner approved B03 v01 on 2026-12-29. SHA-256 abe3a9a1ba63684a1c08283e92ca4f9eceef257e00c2ad5088f19db5218b74ea. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG."
@@ -8624,9 +8624,9 @@
     "home/service_clock_post": {
       "title": "SERVICE CLOCK — PNEUMATIC POST",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_post.png",
       "suggestedFilename": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_post.png",
       "prompt": "Separate opaque native 564×278 Focus A composition, no blur or baked interface. Exact same frame and clock design as welcome-bath face; only active post diagram changes, little arrow pointing toward bathroom rather than low parcel hatch, red indicator. Reuse housing and color/pixel density.",
       "notes": "Owner approved B04 v01 on 2026-12-29. SHA-256 7e9158ca624ab69c8456e92213af672bf7bd717759a7aeef5c62d8d3dd5b1ff7. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG."
@@ -8634,9 +8634,9 @@
     "home/cistern_refill_attachment": {
       "title": "CISTERN REFILL ATTACHMENT",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/Ch9_home_sweet_home/bathroom/cistern_refill_attachment.png",
       "suggestedFilename": "art/focus/Ch9_home_sweet_home/bathroom/cistern_refill_attachment.png",
       "prompt": "Separate opaque native 564×278 Focus A composition, no blur or baked interface. Close view of the small brass automatic inlet attachment on the ordinary toilet pipe: glass drip cup, worn dark seal behind service cap, recessed manual selector with slotted center and two locating notches, isolated supply. Compact plausible fictional device, not a new automated toilet; no real-world repair instruction diagram.",
       "notes": "Owner approved C02 v01 on 2026-12-29. SHA-256 f279e22c13dd3a9ee2344c9906371dd3fdae2e3729a79b974a2ffb533161d845. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG."
@@ -8644,9 +8644,9 @@
     "home/service_clock_final": {
       "title": "SERVICE CLOCK — REVISED PROFILE",
       "kind": "focus",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
-      "assetPath": null,
+      "assetPath": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_final.png",
       "suggestedFilename": "art/focus/Ch9_home_sweet_home/utility_cupboard/service_clock_final.png",
       "prompt": "Separate opaque native 564×278 Focus A composition, no blur or baked interface. Exact clock housing and close-up frame as earlier Focus A states; changed profile notice window and trembling outlet indicator. Show only shared fixed information such as RESIDENTIAL ARRIVAL COMPLETE; do NOT bake conditional CORRECTION REQUESTED or specific good/bad choices into image. Text provides the state-dependent wording.",
       "notes": "Owner approved D01 v01 on 2026-12-29. SHA-256 80c7b1d32ec79f85521750b01b1ee9371ed694a772f98f04c3ead9ec980a61ab. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG."
@@ -9090,7 +9090,7 @@
       "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 d805b8f127eb8d71682ad869243a4a3031959d5e91b43945ff78d42146894f1b. Owner-selected H01 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H01_bottomless_refills_v02_314x206.png (git blob c4a9ca839b0c0e63f152767bd1f10f02f8439dd1). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Fatal node ch6_beverage_institutional_fatal (deathPopup \"BOTTOMLESS REFILLS\"). Chapter 6 is consumed by the gameplay integration (docs/156); its owner-approved popup is in the death-popup export.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch6_at_your_service/bottomless_refills.png",
         "gitBlob": "c4a9ca839b0c0e63f152767bd1f10f02f8439dd1",
         "sha256": "d805b8f127eb8d71682ad869243a4a3031959d5e91b43945ff78d42146894f1b",
@@ -9108,7 +9108,7 @@
       "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 1f6f7847e9d0ec95078e7167bd16702934e1f4389b77b3bcf58d80d692dad065. Owner-selected H02 v03 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@f1307c20336efa47ef33929b99d248a5488403c6:docs/chapter-06/artwork/review/H02_serves_one_v03_314x206.png (git blob 253610fc20f7e77118e6da44814a8056590fe315). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Fatal node ch6_food_dinner_fatal (deathPopup \"SERVES ONE\"). Chapter 6 is consumed by the gameplay integration (docs/156); its owner-approved popup is in the death-popup export.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch6_at_your_service/serves_one.png",
         "gitBlob": "253610fc20f7e77118e6da44814a8056590fe315",
         "sha256": "1f6f7847e9d0ec95078e7167bd16702934e1f4389b77b3bcf58d80d692dad065",
@@ -9126,7 +9126,7 @@
       "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 d303809acf652f2d28c93126d473aeb728dd8410db3d6df56252ca06c23f6648. Owner-selected H03 v03 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H03_just_desserts_v03_314x206.png (git blob 0b64fc5f91c65299bcae676a6706a066374f9351). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Fatal node ch6_pudding_fatal (deathPopup \"JUST DESSERTS\"). Chapter 6 is consumed by the gameplay integration (docs/156); its owner-approved popup is in the death-popup export.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch6_at_your_service/just_desserts.png",
         "gitBlob": "0b64fc5f91c65299bcae676a6706a066374f9351",
         "sha256": "d303809acf652f2d28c93126d473aeb728dd8410db3d6df56252ca06c23f6648",
@@ -9144,7 +9144,7 @@
       "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 cdecf4d60046366b41a1c5ce0443fd0693c30758e0655e06464aa2ecf09e7d16. Owner-selected H04 v05 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H04_seat_of_learning_v05_314x206.png (git blob b1e7db3a9f513e3f4c28a87486ffc87b8a1ed334). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Fatal node ch6_digestive_toilet_fatal (deathPopup \"SEAT OF LEARNING\"). Chapter 6 is consumed by the gameplay integration (docs/156); its owner-approved popup is in the death-popup export.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch6_at_your_service/seat_of_learning.png",
         "gitBlob": "b1e7db3a9f513e3f4c28a87486ffc87b8a1ed334",
         "sha256": "cdecf4d60046366b41a1c5ce0443fd0693c30758e0655e06464aa2ecf09e7d16",
@@ -9162,7 +9162,7 @@
       "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 d05b49968b049f6b2eb410755456e4c73bd5a09d3c75b6122420abce8bbef6d2. Owner-selected H05 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H05_not_dishwasher_safe_v02_314x206.png (git blob 6b30db824401329a19972a35fe175a67427180c2). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Fatal node ch6_scullery_tray_fatal (deathPopup \"NOT DISHWASHER SAFE\"). Chapter 6 is consumed by the gameplay integration (docs/156); its owner-approved popup is in the death-popup export.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch6_at_your_service/not_dishwasher_safe.png",
         "gitBlob": "6b30db824401329a19972a35fe175a67427180c2",
         "sha256": "d05b49968b049f6b2eb410755456e4c73bd5a09d3c75b6122420abce8bbef6d2",
@@ -9180,7 +9180,7 @@
       "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 239bc4ec6ab300251c2560a0dc7054bf9defdf487aee22a5290b0566aff84eb2. Owner-selected H06 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H06_table_for_one_v02_314x206.png (git blob 950958e0c5e374e272f482278a5417d42e42a268). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Fatal node ch6_banquet_cross_fatal (deathPopup \"TABLE FOR ONE\"). Chapter 6 is consumed by the gameplay integration (docs/156); its owner-approved popup is in the death-popup export.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch6_at_your_service/table_for_one.png",
         "gitBlob": "950958e0c5e374e272f482278a5417d42e42a268",
         "sha256": "239bc4ec6ab300251c2560a0dc7054bf9defdf487aee22a5290b0566aff84eb2",
@@ -9198,7 +9198,7 @@
       "notes": "OWNER-APPROVED CHAPTER 6 SELECTION — SHA-256 1176955cb2519ad0ed71d88699e6229aee490d46bb66941668a5c82822993533. Owner-selected H07 v02 (docs/chapter-06/artwork/CH6_ARTWORK_REGISTER.json); exact bytes from InterstellarHarvest/CYOA-storyboard@5f02ce0297d1d37e6b7055568eca97558a8b8bfe:docs/chapter-06/artwork/review/H07_may_contain_traces_of_visitor_v02_314x206.png (git blob 8d977950bed966182a3931aec2de856a984f2d34). Its production path and integration status follow the canonical pipeline (docs/105; game docs/114, storyboard docs/156). Fatal node ch6_dispatch_self_fatal (deathPopup \"MAY CONTAIN TRACES OF VISITOR\"). Chapter 6 is consumed by the gameplay integration (docs/156); its owner-approved popup is in the death-popup export.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch6_at_your_service/may_contain_traces_of_visitor.png",
         "gitBlob": "8d977950bed966182a3931aec2de856a984f2d34",
         "sha256": "1176955cb2519ad0ed71d88699e6229aee490d46bb66941668a5c82822993533",
@@ -9216,7 +9216,7 @@
       "notes": "OWNER-APPROVED CHAPTER 7 SELECTION — SHA-256 f2f08940b188f695a081af675415aea3563721a81280526199493e4de77fc216. Owner-approved J01_executive_speed_v01_314x206 (docs/chapter-07/artwork/integration-handoff/CH7_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-19); exact bytes from InterstellarHarvest/CYOA-storyboard@5c1cace87ea7198e332ad8816e326eed9db798ea:docs/chapter-07/artwork/review/fatalities-j1/J01_executive_speed_v01_314x206.png (git blob fa5b406fb4cc7a10791a7ae733de90ec5e654dae). Its production path and integration status follow the canonical pipeline (docs/105; game docs/116, storyboard docs/158). Fatal node ch7_f01 (deathPopup \"EXECUTIVE SPEED\"); no baked popup, no protagonist face.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch7_going_nowhere/ch7_executive_speed.png",
         "gitBlob": "fa5b406fb4cc7a10791a7ae733de90ec5e654dae",
         "sha256": "f2f08940b188f695a081af675415aea3563721a81280526199493e4de77fc216",
@@ -9234,7 +9234,7 @@
       "notes": "OWNER-APPROVED CHAPTER 7 SELECTION — SHA-256 81c5fc4157eb36d145e22c683c94a77c74faf4b3da32a9430d5eda4b74a92be9. Owner-approved J02_return_service_v01_314x206 (docs/chapter-07/artwork/integration-handoff/CH7_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-19); exact bytes from InterstellarHarvest/CYOA-storyboard@5c1cace87ea7198e332ad8816e326eed9db798ea:docs/chapter-07/artwork/review/fatalities-j1/J02_return_service_v01_314x206.png (git blob 79136f2e993aeac8039f4b2e755b19e7e997dbfd). Its production path and integration status follow the canonical pipeline (docs/105; game docs/116, storyboard docs/158). Fatal node ch7_f02 (deathPopup \"RETURN SERVICE\"); no baked popup, no protagonist face.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch7_going_nowhere/ch7_return_service.png",
         "gitBlob": "79136f2e993aeac8039f4b2e755b19e7e997dbfd",
         "sha256": "81c5fc4157eb36d145e22c683c94a77c74faf4b3da32a9430d5eda4b74a92be9",
@@ -9252,7 +9252,7 @@
       "notes": "OWNER-APPROVED CHAPTER 7 SELECTION — SHA-256 ba07a939baee313d51382a8569c7e4f2c47b4ea9f5a6e2a561d4934d69a73160. Owner-approved J03_display_model_only_v02_plaque_spacing_314x206 (docs/chapter-07/artwork/integration-handoff/CH7_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-19); exact bytes from InterstellarHarvest/CYOA-storyboard@4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329:docs/chapter-07/artwork/review/final-consistency-revisions/J03_display_model_only_v02_plaque_spacing_314x206.png (git blob 2b019bae510c0a2046cc78bfc1a1616db9681c77). Its production path and integration status follow the canonical pipeline (docs/105; game docs/116, storyboard docs/158). Fatal node ch7_f03 (deathPopup \"DISPLAY MODEL ONLY\"); no baked popup, no protagonist face.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch7_going_nowhere/ch7_display_model_only.png",
         "gitBlob": "2b019bae510c0a2046cc78bfc1a1616db9681c77",
         "sha256": "ba07a939baee313d51382a8569c7e4f2c47b4ea9f5a6e2a561d4934d69a73160",
@@ -9270,7 +9270,7 @@
       "notes": "OWNER-APPROVED CHAPTER 7 SELECTION — SHA-256 6322bbcf3cd4375791752054ab050746972633d4d7ccff3b3c09c51992ee693c. Owner-approved J04_afterstate_fixed_cabin_v02_314x206 (docs/chapter-07/artwork/integration-handoff/CH7_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-19); exact bytes from InterstellarHarvest/CYOA-storyboard@4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329:docs/chapter-07/artwork/review/final-consistency-revisions/J04_afterstate_fixed_cabin_v02_314x206.png (git blob 87057b566cd47b1c2c462f99b3f9f21315339a38). Its production path and integration status follow the canonical pipeline (docs/105; game docs/116, storyboard docs/158). Fatal node ch7_car_f04 (deathPopup \"PERSONAL CONVENIENCE\"); no baked popup, no protagonist face.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch7_going_nowhere/ch7_personal_convenience.png",
         "gitBlob": "87057b566cd47b1c2c462f99b3f9f21315339a38",
         "sha256": "6322bbcf3cd4375791752054ab050746972633d4d7ccff3b3c09c51992ee693c",
@@ -9288,7 +9288,7 @@
       "notes": "OWNER-APPROVED CHAPTER 7 SELECTION — SHA-256 723cd6839c973d8d7cae4183ba4403becfd7d44438b5801d03e439f73714a9f1. Owner-approved J05_afterstate_fixed_cabin_v02_314x206 (docs/chapter-07/artwork/integration-handoff/CH7_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-19); exact bytes from InterstellarHarvest/CYOA-storyboard@4e3f2c4f8aedb608ff5e972efdec9ab61d2c8329:docs/chapter-07/artwork/review/final-consistency-revisions/J05_afterstate_fixed_cabin_v02_314x206.png (git blob ae82351f20cccb0d345577c1cacc43704f79ec3f). Its production path and integration status follow the canonical pipeline (docs/105; game docs/116, storyboard docs/158). Fatal node ch7_car_f05 (deathPopup \"FLUSHED WITH SUCCESS\"); no baked popup, no protagonist face.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch7_going_nowhere/ch7_flushed_with_success.png",
         "gitBlob": "ae82351f20cccb0d345577c1cacc43704f79ec3f",
         "sha256": "723cd6839c973d8d7cae4183ba4403becfd7d44438b5801d03e439f73714a9f1",
@@ -9306,7 +9306,7 @@
       "notes": "OWNER-APPROVED CHAPTER 7 SELECTION — SHA-256 3f61dbae6e00454c4209cfe17a94f9b744bed04d12f2a739a4b40b664c44c34e. Owner-approved J06_simulated_accident_v01_314x206 (docs/chapter-07/artwork/integration-handoff/CH7_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-19); exact bytes from InterstellarHarvest/CYOA-storyboard@8ca46ec8bf1f2aa18909c661698a5e6eaee3fdc6:docs/chapter-07/artwork/review/fatalities-j2/J06_simulated_accident_v01_314x206.png (git blob ab659a3153aab8a6842908f20c8e4d00e6306fdb). Its production path and integration status follow the canonical pipeline (docs/105; game docs/116, storyboard docs/158). Fatal node ch7_f06 (deathPopup \"SIMULATED ACCIDENT\"); no baked popup, no protagonist face.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch7_going_nowhere/ch7_simulated_accident.png",
         "gitBlob": "ab659a3153aab8a6842908f20c8e4d00e6306fdb",
         "sha256": "3f61dbae6e00454c4209cfe17a94f9b744bed04d12f2a739a4b40b664c44c34e",
@@ -9324,7 +9324,7 @@
       "notes": "OWNER-APPROVED CHAPTER 7 SELECTION — SHA-256 7be8201a0d758ca70f21defe13f6ec27fd4ed034460c096a73d99dd990bf5451. Owner-approved J07_damaged_in_transit_v01_314x206 (docs/chapter-07/artwork/integration-handoff/CH7_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-19); exact bytes from InterstellarHarvest/CYOA-storyboard@8ca46ec8bf1f2aa18909c661698a5e6eaee3fdc6:docs/chapter-07/artwork/review/fatalities-j2/J07_damaged_in_transit_v01_314x206.png (git blob fb4d18ea05e04af83e4405fedd95e07b34270779). Its production path and integration status follow the canonical pipeline (docs/105; game docs/116, storyboard docs/158). Fatal node ch7_f07 (deathPopup \"DAMAGED IN TRANSIT\"); no baked popup, no protagonist face.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch7_going_nowhere/damaged_in_transit.png",
         "gitBlob": "fb4d18ea05e04af83e4405fedd95e07b34270779",
         "sha256": "7be8201a0d758ca70f21defe13f6ec27fd4ed034460c096a73d99dd990bf5451",
@@ -9342,7 +9342,7 @@
       "notes": "OWNER-APPROVED CHAPTER 7 SELECTION — SHA-256 1375eb14fa90724a266a13eb4fe482d208b1e51158df67753a5fdd7295c5d8f2. Owner-approved J08_sealed_for_your_protection_v01_314x206 (docs/chapter-07/artwork/integration-handoff/CH7_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-19); exact bytes from InterstellarHarvest/CYOA-storyboard@8ca46ec8bf1f2aa18909c661698a5e6eaee3fdc6:docs/chapter-07/artwork/review/fatalities-j2/J08_sealed_for_your_protection_v01_314x206.png (git blob ee8ce00e35c5649056351bbf6f52fbdc96be2e0a). Its production path and integration status follow the canonical pipeline (docs/105; game docs/116, storyboard docs/158). Fatal node ch7_f08 (deathPopup \"SEALED FOR YOUR PROTECTION\"); no baked popup, no protagonist face.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch7_going_nowhere/sealed_for_your_protection.png",
         "gitBlob": "ee8ce00e35c5649056351bbf6f52fbdc96be2e0a",
         "sha256": "1375eb14fa90724a266a13eb4fe482d208b1e51158df67753a5fdd7295c5d8f2",
@@ -9360,7 +9360,7 @@
       "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 758725c5bc7219e5266137b2b24c6c8bd3f34da2bf117e360456ee39f6b16e02. Owner-approved F01_ch8_surface_restored_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@e71b487b9ad9ac9dc3f552735cd5cbc0f1d5c0d0:docs/chapter-08/artwork/review/batch-f/F01_ch8_surface_restored_v01_314x206.png (git blob 34f05dfec9b57279507c808c3fe055202940a19d). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_f01.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch8_there_goes_the_neighborhood/ch8_surface_restored.png",
         "gitBlob": "34f05dfec9b57279507c808c3fe055202940a19d",
         "sha256": "758725c5bc7219e5266137b2b24c6c8bd3f34da2bf117e360456ee39f6b16e02",
@@ -9378,7 +9378,7 @@
       "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 7d49b124e8449a874f08397242c319158b6803ea83fc64c99461904bb63da252. Owner-approved F02_ch8_deposit_received_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@e71b487b9ad9ac9dc3f552735cd5cbc0f1d5c0d0:docs/chapter-08/artwork/review/batch-f/F02_ch8_deposit_received_v01_314x206.png (git blob 0ce1c935dd3988ac9974ddc35fcf9f88036eb4c8). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_f02.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch8_there_goes_the_neighborhood/ch8_deposit_received.png",
         "gitBlob": "0ce1c935dd3988ac9974ddc35fcf9f88036eb4c8",
         "sha256": "7d49b124e8449a874f08397242c319158b6803ea83fc64c99461904bb63da252",
@@ -9396,7 +9396,7 @@
       "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 9124063f49d2b9d3d8cf8a0081d4c3b9249000cb54802e82f5ec77037ba63bc4. Owner-approved F03_ch8_no_interruption_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@e71b487b9ad9ac9dc3f552735cd5cbc0f1d5c0d0:docs/chapter-08/artwork/review/batch-f/F03_ch8_no_interruption_v01_314x206.png (git blob 9b80c449b3b44d6523742567960b9df94483ff29). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_f03.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch8_there_goes_the_neighborhood/ch8_no_interruption.png",
         "gitBlob": "9b80c449b3b44d6523742567960b9df94483ff29",
         "sha256": "9124063f49d2b9d3d8cf8a0081d4c3b9249000cb54802e82f5ec77037ba63bc4",
@@ -9414,7 +9414,7 @@
       "notes": "OWNER-APPROVED CHAPTER 8 SELECTION — SHA-256 03dafe868e18e8969953ab034388b2fc1bd93d9277ff6d79d2d47c2d6e87034f. Owner-approved F04_ch8_breaking_news_v01_314x206 (docs/chapter-08/artwork/integration-handoff/CH8_APPROVED_ART_BINDINGS.json; approval receipt OWNER_APPROVAL_RECEIPT.json, 2026-12-27); exact bytes from InterstellarHarvest/CYOA-storyboard@e71b487b9ad9ac9dc3f552735cd5cbc0f1d5c0d0:docs/chapter-08/artwork/review/batch-f/F04_ch8_breaking_news_v01_314x206.png (git blob 66d733b791ff54981eca4a0d11b4f746353e4c0a). Its production path and integration status follow the canonical pipeline (docs/105; game docs/117, storyboard docs/159). Nodes (1): ch8_f04.",
       "selectedSource": {
         "repository": "InterstellarHarvest/out-of-order",
-        "branch": "agent/art-chapter-folders-20261227",
+        "branch": "main",
         "path": "art/deaths/Ch8_there_goes_the_neighborhood/ch8_breaking_news.png",
         "gitBlob": "66d733b791ff54981eca4a0d11b4f746353e4c0a",
         "sha256": "03dafe868e18e8969953ab034388b2fc1bd93d9277ff6d79d2d47c2d6e87034f",
@@ -9424,16 +9424,16 @@
     "home/ch9_signed_for": {
       "title": "SIGNED FOR",
       "kind": "death-screen",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
-      "assetPath": null,
+      "assetPath": "art/deaths/Ch9_home_sweet_home/ch9_signed_for.png",
       "suggestedFilename": "art/deaths/Ch9_home_sweet_home/ch9_signed_for.png",
       "prompt": "Native 314×206 opaque distinct darkly comic fatal aftermath, consistent bathroom framing: pneumatic document cylinder embedded in ceiling or high fixture, pink document strip unrolled, optional anonymous shoe at lower edge. No blood, exposed body, visible protagonist face, popup copy or interface baked into image. Review at native and exact 2×.",
       "notes": "Owner approved D02 v01 on 2026-12-29. SHA-256 0339b47c3eecb0360cd43951f32b2e8e682811fb4f018aab0a44eba8aaeb0d08. See docs/chapter-09/artwork/integration-handoff/CH9_APPROVED_ART_BINDINGS.json. Static native PNG.",
       "selectedSource": {
-        "repository": "InterstellarHarvest/CYOA-storyboard",
-        "branch": "art/ch09-home-sweet-home-review-20261229",
-        "path": "docs/chapter-09/artwork/review/batch-d/Ch9_home_sweet_home/deaths/D02_signed_for_v01_314x206.png",
+        "repository": "InterstellarHarvest/out-of-order",
+        "branch": "main",
+        "path": "art/deaths/Ch9_home_sweet_home/ch9_signed_for.png",
         "gitBlob": "825a3c59b310b2a54391338e0c7ec9cf9cc45a85",
         "sha256": "0339b47c3eecb0360cd43951f32b2e8e682811fb4f018aab0a44eba8aaeb0d08",
         "dimensions": "314x206"
