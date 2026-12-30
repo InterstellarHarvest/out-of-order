@@ -5,7 +5,7 @@ Game 7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e · Storyboard cdc281f6ec6e58d09275
 |---|---|---|
 |A|FR41 existing layer, FR42 dining, FR43 lounge, FR44 shared fatality|v01 approved by Nate|
 |B|FR45–48, runtime overlap confirmed|v01 approved by Nate|
-|C|FR50–54|v01 awaiting Nate|
+|C|FR50–54|v01 approved by Nate|
 |D|FR59 binding, FR60, FR62, FR63 subject to browser evidence|Queued|
 |E|FR64, FR65 subject to fitted review|Queued|
 
@@ -89,7 +89,7 @@ Local Chromium preview with candidate request overrides at 1920×1080 and 1280×
 Matched the three fans to Focus A using the earlier bridal_lavatory.png shapes recolored in the current palette. Smooth, pronounced ribs, faint ribs. All 1,793 changed pixels lie within the three shell and contact-shadow areas. Keep three_seashells.png and all logic intact. 
 
 - Original `art/scenes/Ch4_something_old_something_sold/bridal_suite/bridal_lavatory_redesign_20261201_base.png` · `dd319695373e354bd2574c8a72c1980f15012508efadf35cab6f58a7c4a00e09`
-- [FR50.png](C/v01/FR50.png) · `a67cafda954bc7aacee6f15ea5f983f09d28d0c8b61c5a70537c1f0b4662ae26` · 40 colors · awaiting Nate
+- [FR50.png](C/v01/FR50.png) · `a67cafda954bc7aacee6f15ea5f983f09d28d0c8b61c5a70537c1f0b4662ae26` · 40 colors · approved by Nate
 
 ### FR51 · Chapter 5 · [4× comparison](C/v01/FR51-4x.png)
 
@@ -98,7 +98,7 @@ Matched the three fans to Focus A using the earlier bridal_lavatory.png shapes r
 New scene based on lawn and restroom. The brick supports the door. Three toggles, taped red guard and gauge remain clear above two distinct cable gauges. Keep warning in prose. Use the open view at entry to the failed pull, then leave with the representative's intervention. Check cleaning and repeat visits. Leave lawn and stand intact. Reference-guided generation reduced to native pixels with an undithered palette.
 
 - Original `art/scenes/Ch5_for_your_protection/pavilion/control_cabinet.png` · `f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0`
-- [FR51.png](C/v01/FR51.png) · `9cab5b1f153e02915e254e9bf08ad7eadbf1a23b5dc7833f0ffa62ba63320b46` · 44 colors · awaiting Nate
+- [FR51.png](C/v01/FR51.png) · `9cab5b1f153e02915e254e9bf08ad7eadbf1a23b5dc7833f0ffa62ba63320b46` · 44 colors · approved by Nate
 
 ### FR52 · Chapter 5 · [4× comparison](C/v01/FR52-4x.png)
 
@@ -107,7 +107,7 @@ New scene based on lawn and restroom. The brick supports the door. Three toggles
 New close view based on rising_fence. Yellow handle, spring, bare hook and wet channel read separately. The visible fence is the fixed side. Shared decision frame depicts the moment before the action even on the band route. Keep the wide fence unchanged. Reference-guided generation reduced to native pixels with an undithered palette.
 
 - Original `art/scenes/Ch5_for_your_protection/fence/fence_mechanism.png` · `5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3`
-- [FR52.png](C/v01/FR52.png) · `23652e6846b00fc6a5795e7ad83a735cbfae4f637da80f3119aece57cb0313fa` · 44 colors · awaiting Nate
+- [FR52.png](C/v01/FR52.png) · `23652e6846b00fc6a5795e7ad83a735cbfae4f637da80f3119aece57cb0313fa` · 44 colors · approved by Nate
 
 ### FR53 · Chapter 5 · [4× comparison](C/v01/FR53-4x.png)
 
@@ -116,7 +116,7 @@ New close view based on rising_fence. Yellow handle, spring, bare hook and wet c
 New inside view based on storage. Gunwale, bars, tag, back ledge and recessed catch visible. The shutter face leaves the seal state ambiguous. Retain boathouse_storage on ch5_boathouse_cage_released and verify both outcomes. Reference-guided generation reduced to native pixels with an undithered palette.
 
 - Original `art/scenes/Ch5_for_your_protection/boathouse/boathouse_storage_cage.png` · `f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa`
-- [FR53.png](C/v01/FR53.png) · `5f7458506ce3e06b022ce5804fbb58ed964c7904265effda7ad9afe3d5470ab4` · 36 colors · awaiting Nate
+- [FR53.png](C/v01/FR53.png) · `5f7458506ce3e06b022ce5804fbb58ed964c7904265effda7ad9afe3d5470ab4` · 36 colors · approved by Nate
 
 ### FR54 · Chapter 5 · [4× comparison](C/v01/FR54-4x.png)
 
@@ -125,4 +125,6 @@ New inside view based on storage. Gunwale, bars, tag, back ledge and recessed ca
 New exterior based on boathouse, fence and Property Return. The carriage is absent, the rectangle clear and the pipe leads toward the awning. Check both walking paths and dispatch into the unchanged property_return_station. Reference-guided generation reduced to native pixels with an undithered palette.
 
 - Original `art/scenes/Ch5_for_your_protection/boathouse/boathouse_collection_bay.png` · `f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa`
-- [FR54.png](C/v01/FR54.png) · `8847afddb182a2df7d7e354ebcc863f4d83aefdd1ece7a1fda819661b1761759` · 44 colors · awaiting Nate
+- [FR54.png](C/v01/FR54.png) · `8847afddb182a2df7d7e354ebcc863f4d83aefdd1ece7a1fda819661b1761759` · 44 colors · approved by Nate
+
+Nate approved all five FR50–54 candidates at f8ab7a73591f06106de76e9869405003ae2ddda5.
