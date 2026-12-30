@@ -4,7 +4,7 @@ Game 7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e · Storyboard cdc281f6ec6e58d09275
 |Batch|Work approved|Status|
 |---|---|---|
 |A|FR41 existing layer, FR42 dining, FR43 lounge, FR44 shared fatality|v01 approved by Nate|
-|B|FR45–47, FR48 only after runtime confirmation|Queued|
+|B|FR45–48, runtime overlap confirmed|v01 awaiting Nate|
 |C|FR50–54|Queued|
 |D|FR59 binding, FR60, FR62, FR63 subject to browser evidence|Queued|
 |E|FR64, FR65 subject to fitted review|Queued|
@@ -43,3 +43,33 @@ Compared to living_quarters/chair at native and checked the popup pair at 2×. L
 - FR44 · `art/deaths/Ch1_house_of_tomorrow/rest_assured_voluntary.png` · `7f469efa40548568af5dfe3c11602b9c6293282d9574caa5f36fc37113e72d9c` → [FR44.png](A/v01/FR44.png) · `ff3fe764d998506f5618f0833d6257f53dbe8fdd79158b654d46e0564e57609d`
 
 Nate approved FR41–44 at 6d611ed6d91ecc115a80f2b037074cd9d99ca0b0. Preserve v01. Coordinate future registration, export, pin and browser checks with Final Release PMO and Claude. No browser verification claimed here.
+
+## Batch B · v01
+
+Batch A approval commit 02bfe44367b1f085f04177ea7c96994998785e5a. Baseline and release review unchanged. All 24 reference PNGs match story/game-integration.json. Consulted storyboard artwork.draft.json and prologue-00.draft, chapter-02.draft, chapter-03.reboot-candidate plus production story.generated.js. SHA-256 values below refer to PNG bytes.
+
+|Issue|Chapter and target|Native canvas|Review|
+|---|---|---|---|
+|FR45|Prologue personal_effects_handoff|314×206 RGB|Pending Nate|
+|FR46|Prologue reception_directions gives wc_key, all later slots|96×96 RGBA|Pending Nate|
+|FR47|Ch2 gardener_arrival, gardener_choices, gardener_review, gardener_review_result, gardener_promotion|314×206 RGB|Pending Nate|
+|FR48|Ch3 attendant_honest only|564×278 RGBA|Pending Nate|
+|FR49|Ch3 record_scanner → record_scanner_result|Verification only|Discrepancy reproduced, no art authorized|
+
+- [FR45 at 4×](B/v01/Handoff-4x.png) · Painted a two-line plaque above the box. 772 pixels within x135–177 y85–102. EXIT, hooks and anonymous label preserved.
+- [FR46 at 4×](B/v01/Key-4x.png) · [Inventory wells at native scale](B/v01/keys.png) · Rebuilt ring, metal bow, shaft and teeth with discrete highlights. 1,242 changed pixels. WC and tag remain readable. Last two wells show current and proposed. Preserve the inspection image, paper tag and all item data.
+- [FR47 at 4×](B/v01/Bureau-4x.png) · Matched conveniences_bureau lettering, sparse rules and seal in the narrower perspective. 892 pixels within x61–100 y111–137. Keep destruction, machine and separate portrait assets intact. FR45–47 checked statically at native and enlarged size. Retain current bindings for all three.
+- [FR48 native](B/v01/desk.png) · [Reduced browser comparisons](B/v01/Printer.png) · Chromium above Firefox. Current, proposed, original service exit. The quiet vest covers the desktop below the hands. Removed 1,932 pixels in x253–377 y262–277, following the folded fingers. Register as a **new** printer-only pose, suggested sibling quiet_printer.png. Select it at attendant_honest with record_printer only. Never replace quiet.png. Ensure a distinct pose key forces the foreground to refresh on transition to attendant_honest_end and after save restoration. Idle and alarmed remain unchanged.
+- [FR49 scanner](B/v01/Scanner.png) · Chromium above Firefox. Scanner and result respectively. The foreground changes from alarmed to idle. The ajar door, reader and slip persist after the closing line. Wide captures are pixel-identical across the two nodes in each browser. Refer to Final Release PMO. No replacement generated.
+
+### Browser evidence and limitations
+
+Isolated Playwright sessions, production profile 32f44aeb1bb0, Chromium and Firefox, 1920×1080 and 1280×720. Used the actual game scripts, stage, UI and relevant Chapter 3 layers. A temporary in-memory start at record_choices bypassed earlier chapters. Unrelated preload images outside these views used stand-ins. Used normal choice flow and advanced typing. Viewed 564×278 portrait aperture at native and 377×186 captured bounds at reduced fit. Reproduced FR48 before creating art. Swapped only the foreground for browser preview and explicitly restored the original before the service exit. All four exit captures match baseline exactly. A single persistent image swap leaks into the service exit. Integration must test real node bindings and saves separately. This is a focused local check, independent of Claude’s full QA.
+
+### Batch B source and candidate inventory
+
+- FR45 · `art/scenes/Ch0_the_last_good_day/workplace/personal_effects_exit.png` · `ecf8f4af9d76304c2404be1de7e9e5713662675f9b13baab0bc15afd2e3dbc04` → [FR45.png](B/v01/FR45.png) · `7092610d593d4c998f286fc0a9ef409e3d58384c669160891f22d8f33bdce704`
+- FR46 · `art/items/Ch0_the_last_good_day/bathroom_pass_slot.png` · `5ad9b6f94328d645173b4f0476f4bdde0bac07d4415ab2c7afcba36e8494355d` → [FR46.png](B/v01/FR46.png) · `586cd7fe45df4a9e0e563ec9b2f500cc1000001c974a732bb7c0176abdc9b8db`
+- FR47 · `art/scenes/Ch2_biology_park/planting/groundskeeper.png` · `5f3ff412dff5b710bfbbe7a33c6f4b4de0ee815208b7854c393b546212371e95` → [FR47.png](B/v01/FR47.png) · `b1419c4c929eef9ba6a3b051b0edda3ccb2683b7e323672d67ea3c99a0499af7`
+- FR48 · `art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/quiet.png` · `7f00208a3a96628f18fd23f079913dcb706e0e220db081d4cb438107f15bdf90` → [FR48.png](B/v01/FR48.png) · `25bf408b5ce26bb8c86270eb2d6098fbc53a9db43d4397c6780236d2aaafccb3`
+- FR49 unchanged · `art/scenes/Ch3_the_peoples_pavilion/restroom/record_scanner.png` · `4afe7d0b1898c1e29443d45aba20614b14951bbf91c40e9508a62dc607fcd1b3` and `art/scenes/Ch3_the_peoples_pavilion/restroom/record_scanner_portrait_background.png` · `9099383613c587c3e2e10bcc33d839f75d2aaf685f20de7e47acc21e04c877ea`
