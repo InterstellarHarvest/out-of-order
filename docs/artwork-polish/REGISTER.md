@@ -7,7 +7,7 @@ Game 7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e · Storyboard cdc281f6ec6e58d09275
 |B|FR45–48, runtime overlap confirmed|v01 approved by Nate|
 |C|FR50–54|v01 approved by Nate|
 |D|FR59 binding, FR60, FR62, FR63 confirmed in Chromium|v01 approved by Nate|
-|E|FR64, FR65 fitted review complete|v01 awaiting Nate|
+|E|FR64, FR65 fitted review complete|v01 approved by Nate|
 
 FR49 and FR55 verification only. FR56–58 deferred. FR61 belongs to narrative. Keep the automobile red and Chapter 9 unchanged.
 
@@ -78,7 +78,7 @@ Nate approved FR45–48 at a9c7f733192ed5f4161e5e9ea0879e9ce0d9236f. FR49 remain
 
 ## Batch C · Chapters 4–5 · v01
 
-Parent f143abcb1f2096d2e671f538150c11b0100cd944 records Batch B approval. All five are opaque 314×206 PNGs in the original RGB or indexed format. Source SHA-256 values match the integration manifest. Review images show production on the left and candidate on the right. Each decision is pending. Only after acceptance, replace the corresponding scene at its own path through the canonical artwork pipeline. Never replace equivalent images by digest.
+Parent f143abcb1f2096d2e671f538150c11b0100cd944 records Batch B approval. All five are opaque 314×206 PNGs in the original RGB or indexed format. Source SHA-256 values match the integration manifest. Review images show production on the left and candidate on the right. Nate approved all five. During integration replace the corresponding scene at its own path through the canonical artwork pipeline. Never replace equivalent images by digest.
 
 Local Chromium preview with candidate request overrides at 1920×1080 and 1280×720 loaded the expected scene at all 17 direct node starts, with pixelated scaling. Unrelated missing assets were stubbed. This checks scene selection and sizing only. Verify full transitions, overlays and restored saves on integration. FR55 remains with Claude for dialogue visibility testing.
 
@@ -196,7 +196,7 @@ Direct-start fixtures using the existing rules and temporary in-memory bindings 
 
 ## Batch E · Chapter 8 · v01
 
-Parent 82d539b93724d10b913e822a4b30219e19710625 records Batch D approval. Based on ART-05 and the preview 32f44aeb1bb0. Both candidates await Nate’s decision. All five sources match the generated manifest. Local Chromium checks used direct chapter starts, temporary artwork overrides and placeholders for unrelated missing assets. Repeat on the integration build. No narrative, engine, production or Chapter 9 changes.
+Parent 82d539b93724d10b913e822a4b30219e19710625 records Batch D approval. Based on ART-05 and the preview 32f44aeb1bb0. Nate approved FR64 and FR65 at 1f1ab85a52b502b88dafc26e2ecc1087e447df66. All five sources match the generated manifest. Local Chromium checks used direct chapter starts, temporary artwork overrides and placeholders for unrelated missing assets. Repeat on the integration build. No narrative, engine, production or Chapter 9 changes.
 
 ### FR64 · [Native](E/v01/FR64.png) · [4× comparison](E/v01/FR64-4x.png)
 
@@ -218,6 +218,6 @@ Replacement 564×278 indexed PNG, SHA-256 `c966188ce604cdd434514be55b8cdc1914f71
 - Reference · `art/scenes/Ch8_there_goes_the_neighborhood/own_street/own_front_door.png` · `f650100fd1b02258d15db04b40edcffb332422afadd386afdb195a387aff4b72`
 - FR64 original · `art/scenes/Ch8_there_goes_the_neighborhood/residential_street/street_lighting.png` · `0b22992c16344b684fd6eccae00636acb851714ed0d54695e5785084fb0edc45`
 
-### Continuation
+### Approval closeout
 
-A–D approved. After E approval record decisions, assemble the approved asset package, comparisons, binding and implementation-only list, Claude prompt and verification checklist for the Final Release PMO. Keep the review branch isolated.
+Nate approved all 19 corrections in batches A–E. Artwork approval does not activate the images or authorize a merge or deployment. The Final Release PMO coordinates integration and acceptance.
