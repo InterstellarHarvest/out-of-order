@@ -138,4 +138,5 @@ body { background: #000; overflow: hidden; display: flex; align-items: center; j
 .main-menu .menu-switch, .main-menu .menu-answer, .main-menu .menu-light { position: absolute; margin: 0; padding: 0; border: 0; background: none; outline: none; cursor: pointer; pointer-events: auto; }
 .main-menu .menu-switch[hidden], .main-menu .menu-answer[hidden] { display: none; }
 .main-menu .menu-light[aria-disabled=true] { cursor: default; }
+#saveNotice button { pointer-events: auto; }
 .main-menu .visually-hidden, #saveNotice .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }

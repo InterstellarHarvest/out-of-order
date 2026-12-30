@@ -65,11 +65,11 @@
   var ASK = {
     kept: 'YOUR VISITOR RECORD\nCANNOT BE REPLACED.\nYOUR EXISTING RECORD WILL BE KEPT.\nBEGIN WITHOUT SAVING?',
     unreadable: 'VISITOR RECORDS\nCANNOT BE REACHED.\n\nBEGIN WITHOUT SAVING?',
-    nowhere: 'YOUR VISIT\nCANNOT BE SAVED.\n\nBEGIN WITHOUT SAVING?'
+    nofile: 'YOUR VISIT\nCANNOT BE SAVED.\n\nBEGIN WITHOUT SAVING?'
   };
   var ANSWERS = [
-    { key: 'no', text: 'NO: GO BACK.', aria: 'No, go back' },
-    { key: 'yes', text: 'YES: BEGIN UNSAVED.', aria: 'Yes, begin without saving' }
+    { key: 'stay', text: 'NO: GO BACK.', aria: 'No, go back' },
+    { key: 'unsaved', text: 'YES: BEGIN UNSAVED.', aria: 'Yes, begin without saving' }
   ];
   // CREDITS: verified attribution only. The three typefaces the game draws with, from their committed SIL OFL 1.1
   // licence files (art/ui/fonts/licenses). No author, studio or contributor is named that the repository does not
@@ -322,15 +322,15 @@
       b.addEventListener('focus', paintAsk);
       b.addEventListener('blur', paintAsk);
       b.addEventListener('click', function () {
-        if (state.mode !== 'ask' || state.busy || state.done) return;
+        if (state.mode !== 'asking' || state.busy || state.done) return;
         hideAsk();
-        if (a.key === 'yes') return begin('new', true);
+        if (a.key === 'unsaved') return begin('new', true);
         rest();
       });
       return b;
     });
     function paintAsk() {
-      if (state.mode !== 'ask') return;
+      if (state.mode !== 'asking') return;
       var lines = wrap(ASK[state.ask]).map(function (t) { return { text: t, ink: 'cream' }; });
       while (lines.length < SCREEN.lines - ANSWERS.length) lines.push({ text: '' });
       ANSWERS.forEach(function (a, i) { lines.push({ text: a.text, ink: document.activeElement === answers[i] ? 'cream' : 'dim' }); });
@@ -338,10 +338,10 @@
     }
     function showAsk(why) {
       stopTyping();
-      state.mode = 'ask';
+      state.mode = 'asking';
       state.ask = why;
       state.confirm = false; root.dataset.confirm = 'false';
-      root.dataset.screen = 'ask';
+      root.dataset.screen = 'asking';
       root.dataset.ask = why;
       screen.dataset.text = ASK[why];
       spoken.textContent = ASK[why].replace(/\n+/g, ' ');
@@ -352,7 +352,7 @@
       paintAsk();
     }
     function hideAsk() {
-      if (state.mode === 'ask') state.mode = 'leaving';
+      if (state.mode === 'asking') state.mode = 'leaving';
       delete root.dataset.ask;
       neu.held = false; paintPlate(neu);
       answers.forEach(function (b) { b.hidden = true; b.tabIndex = -1; });
@@ -459,7 +459,7 @@
         state.confirm = false; root.dataset.confirm = 'false';
         return showCredits(0);
       }
-      var asking = state.mode === 'ask';
+      var asking = state.mode === 'asking';
       hideSwitches();
       if (key === 'continue') {
         if (asking) return rest(); // keep it
@@ -484,7 +484,7 @@
     // Escape cancels the replace confirmation, or leaves SETTINGS / CREDITS for the status.
     function focusables() {
       var list = [cont, neu].filter(function (p) { return p.enabled; }).map(function (p) { return p.node; });
-      if (state.mode === 'ask') list = (cont.enabled ? [cont.node] : []).concat(answers);
+      if (state.mode === 'asking') list = (cont.enabled ? [cont.node] : []).concat(answers);
       if (state.mode === 'settings') switches.forEach(function (sw) { list.push(sw.node); });
       if (lower.enabled) list.push(lower.node);
       if (lightOn) list.push(light);
@@ -496,7 +496,7 @@
       if (e.repeat && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return; }
       if (state.busy) return;
       if (e.key === 'Escape') {
-        if (state.mode === 'ask') { e.preventDefault(); hideAsk(); rest(); }
+        if (state.mode === 'asking') { e.preventDefault(); hideAsk(); rest(); }
         else if (state.confirm) { e.preventDefault(); press('continue'); }
         else if (state.mode === 'settings') { e.preventDefault(); hideSwitches(); showStatus(); lower.node.focus({ preventScroll: true }); }
         else if (state.mode === 'credits') { e.preventDefault(); showStatus(); light.focus({ preventScroll: true }); }

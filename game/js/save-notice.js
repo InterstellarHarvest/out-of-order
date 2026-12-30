@@ -17,13 +17,13 @@
   // role alert: something is wrong; status: it is right again. ms: taken down by itself (only good news is).
   var KINDS = {
     failed: { role: 'alert', text: 'YOUR VISITOR RECORD COULD NOT BE SAVED.\nPROGRESS MAY BE LOST.', buttons: [['DISMISS']] },
-    again: { role: 'status', ms: 8000, text: 'YOUR VISITOR RECORD IS BEING SAVED AGAIN.', buttons: [['DISMISS']] },
+    resumed: { role: 'status', ms: 8000, text: 'YOUR VISITOR RECORD IS BEING SAVED AGAIN.', buttons: [['DISMISS']] },
     changed: { role: 'alert', text: 'YOUR VISITOR RECORD HAS CHANGED SINCE THIS VISIT BEGAN.\nTHIS VISIT IS NO LONGER BEING SAVED.', buttons: [['RETURN TO MENU', leave], ['KEEP PLAYING']] },
     recovery: { role: 'alert', text: 'RECOVERY OPTIONS COULD NOT BE LOADED.\nYOUR VISITOR RECORD IS KEPT.\nRELOAD BEFORE BEGINNING AGAIN.', buttons: [['RELOAD', leave], ['DISMISS']] },
     norecovery: { role: 'alert', text: 'RECOVERY OPTIONS COULD NOT BE LOADED.', buttons: [['DISMISS']] },
     // The menu's question (js/main-menu.js ASK), at an ending.
-    kept: { role: 'alertdialog', asks: true, text: 'YOUR VISITOR RECORD CANNOT BE REPLACED.\nYOUR EXISTING RECORD WILL BE KEPT.\nBEGIN WITHOUT SAVING?', buttons: [['NO: GO BACK', 'no'], ['YES: BEGIN UNSAVED', 'yes']] },
-    unreachable: { role: 'alertdialog', asks: true, text: 'VISITOR RECORDS CANNOT BE REACHED.\nBEGIN WITHOUT SAVING?', buttons: [['NO: GO BACK', 'no'], ['YES: BEGIN UNSAVED', 'yes']] }
+    kept: { role: 'alertdialog', asks: true, text: 'YOUR VISITOR RECORD CANNOT BE REPLACED.\nYOUR EXISTING RECORD WILL BE KEPT.\nBEGIN WITHOUT SAVING?', buttons: [['NO: GO BACK', 'stay'], ['YES: BEGIN UNSAVED', 'unsaved']] },
+    unreachable: { role: 'alertdialog', asks: true, text: 'VISITOR RECORDS CANNOT BE REACHED.\nBEGIN WITHOUT SAVING?', buttons: [['NO: GO BACK', 'stay'], ['YES: BEGIN UNSAVED', 'unsaved']] }
   };
   var on = null; // { kind, node, until, from: what had the focus before the plate }
 
@@ -38,7 +38,7 @@
   function button(parent, x, y, spec, answers) {
     var act = typeof spec[1] === 'string' ? answers[spec[1]] : spec[1];
     var w = G.text.inkWidth(spec[0], 'labels') + 40;
-    var b = el('button', parent, { left: x, top: y, width: w, height: BOX.button, padding: '0', border: '0', background: C.control, cursor: 'pointer', outline: 'none', pointerEvents: 'auto' },
+    var b = el('button', parent, { left: x, top: y, width: w, height: BOX.button, padding: '0', border: '0', background: C.control, cursor: 'pointer', outline: 'none' },
       { type: 'button', 'aria-label': spec[0], 'data-notice-button': spec[0] });
     // Focus and hover share one look, as everywhere in the game: the light edge.
     var paint = function (lit) { b.style.boxShadow = 'inset 0 0 0 4px ' + (lit ? C.light : C.controlEdge); b.style.background = lit ? C.controlEdge : C.control; label(lit); };
@@ -59,7 +59,7 @@
     var h = 2 * BOX.pad + lines.length * BOX.line + BOX.gap + BOX.button;
     var node = el('div', stage, { left: BOX.x, top: BOX.y + 130 - h, width: BOX.w, height: h, background: C.face, boxShadow: 'inset 0 0 0 4px ' + C.edge + ', inset 0 0 0 8px ' + C.bevel, visibility: 'hidden' }, { id: 'saveNotice', role: k.role, 'data-kind': kind, 'aria-label': 'Visitor record' });
     node.addEventListener('focusin', function (e) { if (on && e.relatedTarget && !node.contains(e.relatedTarget)) on.from = e.relatedTarget; });
-    if (k.asks) node.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); clear(); answers.no(); } });
+    if (k.asks) node.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); clear(); answers.stay(); } });
     stage.insertBefore(node, document.getElementById('itemNotice') || null);
     var cv = el('canvas', node, { left: BOX.pad, top: BOX.pad }, { 'aria-hidden': 'true' });
     G.text.draw(cv, lines, 'dark', BOX.line, BOX.w - 2 * BOX.pad, lines.length * BOX.line, undefined, 'dialogue');

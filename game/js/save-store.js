@@ -14,7 +14,7 @@
 //
 // Without IndexedDB there is no safe way to write, so nothing is written (why: 'guard') and the caller tells the player.
 //
-//   probe()                    -> { access: 'none' | 'record' | 'unreadable', raw }     what is on file; becomes `expected`
+//   probe()                    -> { access: 'none' | 'found' | 'unreadable', raw }     what is on file; becomes `expected`
 //   write(text)                -> { ok } | { ok: false, why, intact }                    over the expected record
 //   write(text, backupKeyOf)   the same, keeping what it replaces under backupKeyOf(raw) first
 //     why: 'changed' | 'unreadable' | 'backup' | 'write' | 'guard'; intact: the record was read back unchanged afterwards
@@ -88,7 +88,7 @@
     function probe() {
       var look = function (head) {
         var r = read(key);
-        return { value: { access: !r.ok ? 'unreadable' : r.raw === null ? 'none' : 'record', raw: r.ok ? r.raw : null }, head: head };
+        return { value: { access: !r.ok ? 'unreadable' : r.raw === null ? 'none' : 'found', raw: r.ok ? r.raw : null }, head: head };
       };
       return guarded(key, look).catch(function () { return look(null); }).then(function (r) {
         expected = { raw: r.value.raw, head: r.head };

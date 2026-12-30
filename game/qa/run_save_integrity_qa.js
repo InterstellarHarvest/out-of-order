@@ -6,7 +6,8 @@
 //               document), two real tabs, a file the server really does not deliver
 //   simulated   a storage call made to fail by a hook in the page (named *-simulated)
 // "The same record" always means byte for byte, read on a blank page of the same origin where no game code runs.
-//   node game/qa/run_save_integrity_qa.js [case-name-regex]     (WORKERS=4; SITE=<staged site> to test another build; OUT=<dir>)
+//   node game/qa/run_save_integrity_qa.js [case-name-regex]
+//     WORKERS=4, SAVE_QA_OUT=<dir for the results>, SAVE_QA_SITE=<a staged site: another build, named in the summary>
 // Writes game/qa/save_integrity_qa_results.json and game/qa/save_integrity_screenshots/ (neither is committed).
 'use strict';
 const fs = require('fs'), os = require('os'), path = require('path'), http = require('http'), zlib = require('zlib');
@@ -19,8 +20,8 @@ const Rules = require('../js/rules.js');
 const story = require('../content/story.generated.js').story;
 const START = Object.fromEntries(require('../../tools/review/review-starts.js').load().starts.map((s) => [s.id, s]));
 const BROWSERS = require('./qa-browsers.js')();
-const HERE = process.env.OUT ? path.resolve(process.env.OUT) : __dirname; // where the results go
-const OUT = process.env.OUT ? path.join(HERE, 'save_integrity_screenshots') : path.join(__dirname, 'save_integrity_screenshots');
+const HERE = process.env.SAVE_QA_OUT ? path.resolve(process.env.SAVE_QA_OUT) : __dirname; // where the results go
+const OUT = process.env.SAVE_QA_OUT ? path.join(HERE, 'save_integrity_screenshots') : path.join(__dirname, 'save_integrity_screenshots');
 const ONLY = new RegExp(process.argv[2] || '.');
 const KEY = 'cyoa-save:' + story.id, REPLACED = KEY + ':replaced', REFUSED = KEY + ':refused';
 const J = JSON.stringify;
@@ -48,8 +49,8 @@ const at = (raw) => { const s = raw && read(raw); return s ? s.node + '#' + s.st
 // Server: /site/ = the staged site, /dev/ = the checkout, /denied/ = the staged site as a sandboxed document, which both
 // browsers natively refuse localStorage and IndexedDB. faults: [{ match, times }] answered 503.
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'ooo-save-qa-'));
-const SITE = process.env.SITE || path.join(TMP, 'site');
-if (!process.env.SITE) execFileSync('node', [path.join(ROOT, 'tools/pages/site.js'), 'build', SITE], { cwd: ROOT, stdio: 'pipe' });
+const SITE = process.env.SAVE_QA_SITE || path.join(TMP, 'site');
+if (!process.env.SAVE_QA_SITE) execFileSync('node', [path.join(ROOT, 'tools/pages/site.js'), 'build', SITE], { cwd: ROOT, stdio: 'pipe' });
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png' };
 function serve() {
   const srv = { faults: [], hits: [] };
@@ -79,7 +80,7 @@ const plate = (page, k) => page.click('#mainMenu [data-plate="' + k + '"]');
 const menu = (page) => page.evaluate(() => { const m = document.getElementById('mainMenu'); if (!m) return null; const r = m.querySelector('.menu-readout'), a = document.activeElement;
   return { save: m.dataset.save, screen: m.dataset.screen, ask: m.dataset.ask || null, confirm: m.dataset.confirm, text: r.dataset.text, lines: r.dataset.lines, spoken: r.querySelector('.visually-hidden').textContent,
     focus: a && (a.dataset.answer || a.dataset.plate) || null, cont: m.querySelector('[data-plate=continue]').getAttribute('aria-disabled'), answers: Array.from(m.querySelectorAll('[data-answer]')).filter((b) => !b.hidden).map((b) => b.dataset.answer + ':' + b.getAttribute('aria-label')) }; });
-const asks = (page) => page.waitForFunction(() => document.getElementById('mainMenu') && document.getElementById('mainMenu').dataset.screen === 'ask', null, { timeout: T });
+const asks = (page) => page.waitForFunction(() => document.getElementById('mainMenu') && document.getElementById('mainMenu').dataset.screen === 'asking', null, { timeout: T });
 const confirms = (page) => page.waitForFunction(() => document.getElementById('mainMenu').dataset.confirm === 'true', null, { timeout: T });
 async function settle(page) {
   for (const end = Date.now() + 60000; Date.now() < end;) {
@@ -144,7 +145,7 @@ async function run(browser, name, c) {
 }
 
 // The question before an unsaved visit -------------------------------------------------------------------
-const ASKED = { kept: 'YOUR VISITOR RECORD CANNOT BE REPLACED. YOUR EXISTING RECORD WILL BE KEPT. BEGIN WITHOUT SAVING?', unreadable: 'VISITOR RECORDS CANNOT BE REACHED. BEGIN WITHOUT SAVING?', nowhere: 'YOUR VISIT CANNOT BE SAVED. BEGIN WITHOUT SAVING?' };
+const ASKED = { kept: 'YOUR VISITOR RECORD CANNOT BE REPLACED. YOUR EXISTING RECORD WILL BE KEPT. BEGIN WITHOUT SAVING?', unreadable: 'VISITOR RECORDS CANNOT BE REACHED. BEGIN WITHOUT SAVING?', nofile: 'YOUR VISIT CANNOT BE SAVED. BEGIN WITHOUT SAVING?' };
 const flat = (t) => t.replace(/[|\s]+/g, ' ').trim();
 // From the menu to the question, every way of not answering it, then YES and a whole unsaved visit.
 async function askAndPlay(x, page, before, why, presses, free) {
@@ -152,21 +153,21 @@ async function askAndPlay(x, page, before, why, presses, free) {
   await press();
   const m = await menu(page);
   await x.shot(page, 'ask-' + why + (presses === 1 ? '-refused' : ''));
-  x.check('the screen asks its own question: ' + why + ', NO first and focused, both answers named', m.ask === why && flat(m.text) === ASKED[why] && flat(m.lines) === ASKED[why] + ' NO: GO BACK. YES: BEGIN UNSAVED.' && m.focus === 'no' && same(m.answers, ['no:No, go back', 'yes:Yes, begin without saving']) && flat(m.spoken) === ASKED[why], m);
+  x.check('the screen asks its own question: ' + why + ', NO first and focused, both answers named', m.ask === why && flat(m.text) === ASKED[why] && flat(m.lines) === ASKED[why] + ' NO: GO BACK. YES: BEGIN UNSAVED.' && m.focus === 'stay' && same(m.answers, ['stay:No, go back', 'unsaved:Yes, begin without saving']) && flat(m.spoken) === ASKED[why], m);
   // Repeats of the earlier press: the NEW GAME plate again (mouse), and Enter held down.
   await page.evaluate(() => { const b = document.querySelector('#mainMenu [data-plate=newGame]'); b.click(); b.click(); });
-  await page.focus('[data-answer=yes]');
+  await page.focus('[data-answer=unsaved]');
   await page.evaluate(() => { for (let i = 0; i < 5; i++) document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', repeat: true, bubbles: true, cancelable: true })); });
   await frames(page);
   const still = await menu(page);
-  x.check('pressing NEW GAME again, twice, and a held Enter on YES answer nothing', still && still.ask === why && still.screen === 'ask', still);
+  x.check('pressing NEW GAME again, twice, and a held Enter on YES answer nothing', still && still.ask === why && still.screen === 'asking', still);
   await page.keyboard.press('Escape');
   const esc = await menu(page);
   x.check('Escape goes back to the status; nothing on file has changed', esc.screen === 'status' && !esc.ask && esc.answers.length === 0 && same(await x.disk(), before), esc);
   await press(); await page.keyboard.press('Enter');
   const no = await menu(page);
   x.check('Enter on the focused answer is NO', no.screen === 'status' && same(await x.disk(), before), no);
-  await press(); await page.click('[data-answer=yes]');
+  await press(); await page.click('[data-answer=unsaved]');
   await ready(page, ['true', 'error']); await settle(page);
   x.check('YES begins the visit unsaved, with nothing written', (await state(page)).chapter === story.start && await saving(page) === 'unsaved' && same(await x.disk(), before), await saving(page));
   await take(page);
@@ -213,7 +214,7 @@ add('quota-during-play', async (x) => {
   x.check('DISMISS by keyboard gives the focus back to the card that had it', /choice/.test(card) && await page.evaluate(() => /choice/.test(document.activeElement.className)));
   for (let i = 0; i < 3; i++) await take(page);
   x.check('dismissed, it does not return with every step; the last good record is untouched', !await notice(page) && same(await x.disk(), { [KEY]: ADV }) && await saving(page) === 'failing');
-  await x.set('filler', null); await take(page); await shows(page, 'again'); await x.synced(page);
+  await x.set('filler', null); await take(page); await shows(page, 'resumed'); await x.synced(page);
   const a = await notice(page); await x.shot(page, 'notice-again');
   x.check('with room again the next step is saved and only then is it said', a.role === 'status' && a.text === 'YOUR VISITOR RECORD IS BEING SAVED AGAIN.' && await saving(page) === 'saved', a);
   await page.waitForFunction(() => !document.getElementById('saveNotice'), null, { timeout: T });
@@ -242,7 +243,7 @@ const heal = (page) => () => page.evaluate(() => { window.__heal = true; });
 for (const [name, hook, why, seedOf, presses] of [
   ['read-fails-simulated', 'getFails', 'unreadable', { [KEY]: ADV }, 1], ['backup-write-fails-simulated', 'backupFails', 'kept', { [KEY]: ADV, [REPLACED]: OLDER }, 2],
   ['backup-readback-differs-simulated', 'backupLies', 'kept', { [KEY]: ADV, [REPLACED]: '{"small":"older backup"}' }, 2], ['replacement-write-fails-simulated', 'setFails', 'kept', { [KEY]: ADV, [REPLACED]: OLDER }, 2],
-  ['nothing-can-be-saved-simulated', 'setFails', 'nowhere', {}, 1], ['no-coordination-simulated', 'noGuard', 'kept', { [KEY]: ADV }, 2]])
+  ['nothing-can-be-saved-simulated', 'setFails', 'nofile', {}, 1], ['no-coordination-simulated', 'noGuard', 'kept', { [KEY]: ADV }, 2]])
   add(name, async (x) => { await x.seed(seedOf); const page = await x.tab(); await page.addInitScript(HOOK[hook], KEY); await menuAt(page, x.site); await askAndPlay(x, page, seedOf, why, presses, heal(page)); });
 add('read-fails-once-simulated', async (x) => {
   await x.seed({ [KEY]: ADV }); const page = await x.tab(); await page.addInitScript(HOOK.getFailsOnce, KEY); await menuAt(page, x.site);
@@ -418,7 +419,7 @@ function wayToADeath(seed) {
 add('unsaved-death', async (x) => {
   await x.seed({ [KEY]: ADV }); await x.fill(200000); const page = await x.tab(), way = wayToADeath('qa0');
   await page.addInitScript(() => { const r = crypto.getRandomValues.bind(crypto); crypto.getRandomValues = (a) => { r(a); if (a instanceof Uint32Array && a.length === 2) { a[0] = 946; a[1] = 0; } return a; }; });
-  await menuAt(page, x.site); await plate(page, 'newGame'); await confirms(page); await plate(page, 'newGame'); await asks(page); await page.click('[data-answer=yes]'); await ready(page, ['true']); await settle(page);
+  await menuAt(page, x.site); await plate(page, 'newGame'); await confirms(page); await plate(page, 'newGame'); await asks(page); await page.click('[data-answer=unsaved]'); await ready(page, ['true']); await settle(page);
   await x.set('filler', null);
   for (const id of way.path) await take(page, id);
   const popup = () => page.waitForFunction(() => window.CYOA_GAME.endPresentation.isOpen(), null, { timeout: T }).then(() => page.evaluate(() => Array.from(document.querySelectorAll('#endPresentation button')).map((b) => b.dataset.label + ':' + b.dataset.available)));
@@ -505,6 +506,6 @@ add('earlier-builds', async (x) => {
   fs.rmSync(TMP, { recursive: true, force: true });
   const failed = results.filter((r) => !r.ok);
   fs.writeFileSync(path.join(HERE, 'save_integrity_qa_results.json'), J({ total: results.length, passed: results.length - failed.length, failed: failed.length, content: story.version, browsers: BROWSERS, notes, results }, null, 2) + '\n');
-  console.log('Save integrity: ' + (results.length - failed.length) + '/' + results.length + ' checks in ' + BROWSERS.join(' + ') + (failed.length ? ' FAILED' : ' passed') + ' (' + Math.round((Date.now() - t0) / 1000) + ' s)');
+  console.log('Save integrity: ' + (results.length - failed.length) + '/' + results.length + ' checks in ' + BROWSERS.join(' + ') + (failed.length ? ' FAILED' : ' passed') + ' (' + Math.round((Date.now() - t0) / 1000) + ' s)' + (process.env.SAVE_QA_SITE ? ' AGAINST ANOTHER BUILD: ' + SITE : ''));
   process.exit(failed.length ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -163,7 +163,7 @@
   function written() {
     saving = true;
     document.body.dataset.saving = 'saved';
-    if (failing) G.saveNotice.show('again');
+    if (failing) G.saveNotice.show('resumed');
     failing = false;
   }
   function overtaken() {
@@ -187,7 +187,7 @@
     if (!story.save) return Promise.resolve('none');
     return records().probe().then(function (r) {
       onFile = r.raw;
-      return r.access === 'record' ? (loadable(r.raw) ? 'ok' : 'refused') : r.access;
+      return r.access === 'found' ? (loadable(r.raw) ? 'ok' : 'refused') : r.access;
     });
   };
 
@@ -196,7 +196,7 @@
   //   why  'changed'     the record is not the one the player was shown: they decide again (status: what is there now)
   //        'kept'        it cannot be replaced; it was read back unchanged
   //        'unreadable'  the browser does not let records be read
-  //        'nowhere'     nothing was on file, but the new visit cannot be saved
+  //        'nofile'      nothing was on file, but the new visit cannot be saved
   var visit = null; // the visit made ready: { loaded } or { begun }
   F.prepare = function (action, opts) {
     var seen = onFile;
@@ -218,7 +218,7 @@
         if (r.ok) return begun('saved');
         return F.probe().then(function (status) {
           var why = r.why === 'changed' || status !== 'unreadable' && onFile !== seen ? 'changed'
-            : status === 'unreadable' ? 'unreadable' : onFile === null ? 'nowhere' : 'kept';
+            : status === 'unreadable' ? 'unreadable' : onFile === null ? 'nofile' : 'kept';
           return { ok: false, why: why, status: status };
         });
       });
@@ -752,8 +752,8 @@
         replaced = false;
       } else if (w.why === 'changed') overtaken();
       else G.saveNotice.show(w.intact ? 'kept' : 'unreachable', {
-        no: function () { G.focusCard(index); },
-        yes: function () { setSession('unsaved'); F.choose(index); }
+        stay: function () { G.focusCard(index); },
+        unsaved: function () { setSession('unsaved'); F.choose(index); }
       });
     });
   }

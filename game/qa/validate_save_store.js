@@ -79,7 +79,7 @@ const OLD = '{"old":"visit 130"}', PRIOR = '{"prior":"backup"}', NEW = '{"new":"
   {
     const g = 'reading', o = origin({ [KEY]: OLD });
     const t = tab(o), r = await t.store.probe();
-    check(g, 'a record on file is read as its exact bytes', r.access === 'record' && r.raw === OLD, r);
+    check(g, 'a record on file is read as its exact bytes', r.access === 'found' && r.raw === OLD, r);
     check(g, 'an empty slot is none', (await tab(origin({})).store.probe()).access === 'none');
     const f = tab(o); f.failGet = () => true;
     const d = tab(o); d.denied = true;

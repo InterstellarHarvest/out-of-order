@@ -114,10 +114,10 @@ const man = JSON.parse(fs.readFileSync(path.join(DIR, 'manifest.json'), 'utf8'))
   };
   // The question before a visit that will not be saved (docs/120): its text above NO and YES, one line each, NO first.
   const asks = Object.keys(M.ask).map((k) => [k, M.wrap(M.ask[k])]);
-  check(g, 'the unsaved-visit questions (kept: the owner-approved words) end in BEGIN WITHOUT SAVING?, fit above their two answers, NO before YES, one line each', asks.map((a) => a[0]).join() === 'kept,unreadable,nowhere'
+  check(g, 'the unsaved-visit questions (kept: the owner-approved words) end in BEGIN WITHOUT SAVING?, fit above their two answers, NO before YES, one line each', asks.map((a) => a[0]).join() === 'kept,unreadable,nofile'
     && M.wrap(M.ask.kept).join(' ') === 'YOUR VISITOR RECORD CANNOT BE REPLACED. YOUR EXISTING RECORD WILL BE KEPT. BEGIN WITHOUT SAVING?'
     && asks.every((a) => a[1].length <= M.screen.lines - M.answers.length && /BEGIN WITHOUT SAVING\?$/.test(a[1].join(' ')))
-    && M.answers.map((a) => a.key).join() === 'no,yes' && M.answers.every((a) => M.wrap(a.text).length === 1), asks);
+    && M.answers.map((a) => a.key).join() === 'stay,unsaved' && M.answers.every((a) => M.wrap(a.text).length === 1), asks);
   const wrapped = {};
   Object.keys(M.text).forEach((k) => { wrapped[k] = M.wrap(M.text[k]); });
   check(g, 'every status fits the screen (' + M.screen.lines + ' lines), every credits page fits above its footer; ok / none / refused have one blank line after the opening statement, the confirmation none', status.every((s) => s[1] <= M.screen.lines) && pages.every((n) => n <= M.screen.lines - 1)
