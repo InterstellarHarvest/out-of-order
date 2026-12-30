@@ -7,7 +7,7 @@ Game 7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e · Storyboard cdc281f6ec6e58d09275
 |B|FR45–48, runtime overlap confirmed|v01 approved by Nate|
 |C|FR50–54|v01 approved by Nate|
 |D|FR59 binding, FR60, FR62, FR63 confirmed in Chromium|v01 approved by Nate|
-|E|FR64, FR65 subject to fitted review|Queued|
+|E|FR64, FR65 fitted review complete|v01 awaiting Nate|
 
 FR49 and FR55 verification only. FR56–58 deferred. FR61 belongs to narrative. Keep the automobile red and Chapter 9 unchanged.
 
@@ -193,3 +193,31 @@ Direct-start fixtures using the existing rules and temporary in-memory bindings 
 - [FR62-Hat.png](D/v01/FR62-Hat.png) · `14a5c04c9a932217a31e2a1df37b67cd98595801436680c0284a7da2c59d4dc6`
 - [FR63-Manual.png](D/v01/FR63-Manual.png) · `475e6ee12a6c2d97c6fb848a212ef9eec1ed6cef8832bd6cfbf8cbf55f465f07`
 - [FR63-Purge.png](D/v01/FR63-Purge.png) · `a636742ff969736cd6c102de994b87047032a8121f5a37b4ba4f20fbf40090de`
+
+## Batch E · Chapter 8 · v01
+
+Parent 82d539b93724d10b913e822a4b30219e19710625 records Batch D approval. Based on ART-05 and the preview 32f44aeb1bb0. Both candidates await Nate’s decision. All five sources match the generated manifest. Local Chromium checks used direct chapter starts, temporary artwork overrides and placeholders for unrelated missing assets. Repeat on the integration build. No narrative, engine, production or Chapter 9 changes.
+
+### FR64 · [Native](E/v01/FR64.png) · [4× comparison](E/v01/FR64-4x.png)
+
+Additional 314×206 indexed PNG, SHA-256 `4eff6bf9af02c2246fcd31f68e9f16d3f30538836c81e2c627bf2083e186bdb4`. Pixel edit of street_lighting. Lowered the lever four pixels, looped a band over the guard, illuminated the bulb and added a warm pool with existing pavement shadows. The sign, sky and houses retain their original pixels.
+
+Bind to scene:neighborhood/street_lighting as a full conditional replacement only at chapter-08:ch8_lighting_passed when ch8_lighting_route equals band. Keep the current dark base for ordinary, the initial encounter, the test press after release and the offer. Leave the Focus A control and inventory untouched.
+
+Chromium exercised walk and examine → band → band. On both routes the scene capture before reload matched its own restored capture byte for byte, and both restored paths led to identical ch8_front_door captures. The rubber-band ball stayed in inventory. Rules serialization also confirmed ordinary after a test press or declining the offer.
+
+### FR65 · [Native](E/v01/FR65.png) · [2× comparison](E/v01/FR65-2x.png) · [Fitted captures](E/v01/FR65-Fitted.png)
+
+Replacement 564×278 indexed PNG, SHA-256 `c966188ce604cdd434514be55b8cdc1914f71864d70bfd6b17c1a9b55237c584`. At ch8_news_sample the right recess appeared to be a plain dark slot, especially at reduced size. Chromium comparisons at 1920×1080, 1280×720 and 960×540 show the short metal lip in the revised recess. Exactly 86 pixels differ, confined to x404–415 and y104–112 inclusive. Preserve the SAMPLE button, clip, loose edge, warning and wide arm. Replace focus:neighborhood/news_sample only. Keep FR38 and tool outcomes separate.
+
+### Production sources and continuity references · SHA-256
+
+- Reference · `art/focus/Ch8_there_goes_the_neighborhood/residential_street/lighting_control.png` · `582d0e550aa70e8a1496ab78001e547475b482d805832081a888b5fa48ed5295`
+- FR65 original · `art/focus/Ch8_there_goes_the_neighborhood/shops/news_sample.png` · `13756be12bcfaaa66ac34244d57ebeef3b7fd19a9b0a97cfcc1a89d8b9366b96`
+- Reference · `art/scenes/Ch8_there_goes_the_neighborhood/shops/newspaper_distributor.png` · `d0343f66812f815e962922b5ea0ea62149bd2f479099f808ad9901313c34bbc5`
+- Reference · `art/scenes/Ch8_there_goes_the_neighborhood/own_street/own_front_door.png` · `f650100fd1b02258d15db04b40edcffb332422afadd386afdb195a387aff4b72`
+- FR64 original · `art/scenes/Ch8_there_goes_the_neighborhood/residential_street/street_lighting.png` · `0b22992c16344b684fd6eccae00636acb851714ed0d54695e5785084fb0edc45`
+
+### Continuation
+
+A–D approved. After E approval record decisions, assemble the approved asset package, comparisons, binding and implementation-only list, Claude prompt and verification checklist for the Final Release PMO. Keep the review branch isolated.
