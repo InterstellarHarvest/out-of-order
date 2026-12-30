@@ -6,7 +6,7 @@ Game 7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e · Storyboard cdc281f6ec6e58d09275
 |A|FR41 existing layer, FR42 dining, FR43 lounge, FR44 shared fatality|v01 approved by Nate|
 |B|FR45–48, runtime overlap confirmed|v01 approved by Nate|
 |C|FR50–54|v01 approved by Nate|
-|D|FR59 binding, FR60, FR62, FR63 confirmed in Chromium|v01 awaiting Nate|
+|D|FR59 binding, FR60, FR62, FR63 confirmed in Chromium|v01 approved by Nate|
 |E|FR64, FR65 subject to fitted review|Queued|
 
 FR49 and FR55 verification only. FR56–58 deferred. FR61 belongs to narrative. Keep the automobile red and Chapter 9 unchanged.
@@ -131,7 +131,7 @@ Nate approved all five FR50–54 candidates at f8ab7a73591f06106de76e9869405003a
 
 ## Batch D · Chapters 6–7 · v01
 
-Parent e207bde1fc5a98f66f4e60531464b22ad0042d02 records C approval. Nate’s decision pending on each of FR59, FR60, FR62 and FR63. All paths below are review candidates only. Source hashes matched the generated preview manifest at 32f44aeb1bb0. Coordinates are zero-based native x, y, width, height. No changes to either main or to gameplay.
+Parent e207bde1fc5a98f66f4e60531464b22ad0042d02 records C approval. Nate approved FR59, FR60, FR62 and FR63 at 4f6fbe1da86acd7f0a49b24594142f25b440fee4. All paths below are review candidates only. Source hashes matched the generated preview manifest at 32f44aeb1bb0. Coordinates are zero-based native x, y, width, height. No changes to either main or to gameplay.
 
 ### FR59 · Chapter 6 · [4× landing](D/v01/FR59-4x.png)
 
