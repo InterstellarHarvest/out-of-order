@@ -259,9 +259,11 @@ add('new-game-rotation', async (x) => {
   const page = await x.tab(); await menuAt(page, x.site);
   await plate(page, 'newGame'); await confirms(page); await plate(page, 'continue');
   x.check('cancelled at the confirmation: nothing has changed', same(await x.disk(), { [KEY]: ADV, [REPLACED]: OLDER, [REFUSED]: 'x' }) && (await menu(page)).confirm === 'false');
-  await page.dblclick('#mainMenu [data-plate=newGame]'); await ready(page, ['true']); await settle(page);
+  await page.dblclick('#mainMenu [data-plate=newGame]'); await confirms(page); await frames(page);
+  x.check('a double click on NEW GAME only asks: it does not confirm itself', (await menu(page)).screen === 'status' && await page.evaluate(() => document.body.dataset.ready) === 'menu' && same(await x.disk(), { [KEY]: ADV, [REPLACED]: OLDER, [REFUSED]: 'x' }));
+  await plate(page, 'newGame'); await ready(page, ['true']); await settle(page);
   const d = await x.disk(), first = await state(page);
-  x.check('confirmed (by a double click): one new visit, the old record whole in the backup, the older backup rotated out, :refused untouched', d[REPLACED] === ADV && d[REFUSED] === 'x' && read(d[KEY]).steps === 1 && read(d[KEY]).seed === first.seed);
+  x.check('confirmed: one new visit, the old record whole in the backup, the older backup rotated out, :refused untouched', d[REPLACED] === ADV && d[REFUSED] === 'x' && read(d[KEY]).steps === 1 && read(d[KEY]).seed === first.seed);
   await take(page); await x.synced(page); const second = (await x.disk())[KEY];
   await menuAt(page, x.site); await plate(page, 'newGame'); await confirms(page); await plate(page, 'newGame'); await ready(page, ['true']); await settle(page);
   const e = await x.disk();

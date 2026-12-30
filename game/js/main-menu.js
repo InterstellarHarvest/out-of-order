@@ -19,7 +19,7 @@
 //
 // open({ save, prepare, ask }) -> Promise<{ action: 'continue' | 'new' }>; body data-ready is 'menu' once it shows. save:
 // 'none' | 'ok' | 'refused' | 'unreadable' (from a read-only probe). CONTINUE resolves only for a loadable save; NEW GAME
-// over a save asks once on the kiosk screen (NEW GAME again to confirm; CONTINUE or Escape keeps the save). close()
+// over a save asks once on the kiosk screen (NEW GAME again to confirm, not by a double click; CONTINUE or Escape keeps the save). close()
 // removes the layer.
 // prepare(action, { unsaved }) -> Promise<{ ok } | { ok: false, why, status }> gets the visit ready (js/story-flow.js
 // F.prepare; docs/120), and the menu is only left once it has. When the record changed meanwhile the menu shows what is
@@ -179,7 +179,8 @@
       b.addEventListener('blur', function () { p.hover = false; p.down = false; paintPlate(p); });
       b.addEventListener('pointerdown', function () { if (p.enabled) { p.down = true; paintPlate(p); } });
       b.addEventListener('pointerup', function () { p.down = false; paintPlate(p); });
-      b.addEventListener('click', function () { if (p.enabled && !p.held) press(key); });
+      // The second half of a double click (the browser's own count) confirms nothing.
+      b.addEventListener('click', function (e) { if (p.enabled && !p.held && !(state.confirm && e.detail > 1)) press(key); });
       buttons[key] = p;
       paintPlate(p); // not focusable until its circuit lights it
       return p;
