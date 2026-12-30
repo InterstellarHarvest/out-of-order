@@ -758,7 +758,7 @@
         "proposedPath": "art/deaths/Ch6_at_your_service/bottomless_refills.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch6_at_your_service/bottomless_refills.png",
           "gitBlob": "c4a9ca839b0c0e63f152767bd1f10f02f8439dd1",
           "sha256": "d805b8f127eb8d71682ad869243a4a3031959d5e91b43945ff78d42146894f1b",
@@ -791,7 +791,7 @@
         "proposedPath": "art/deaths/Ch6_at_your_service/serves_one.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch6_at_your_service/serves_one.png",
           "gitBlob": "253610fc20f7e77118e6da44814a8056590fe315",
           "sha256": "1f6f7847e9d0ec95078e7167bd16702934e1f4389b77b3bcf58d80d692dad065",
@@ -824,7 +824,7 @@
         "proposedPath": "art/deaths/Ch6_at_your_service/just_desserts.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch6_at_your_service/just_desserts.png",
           "gitBlob": "0b64fc5f91c65299bcae676a6706a066374f9351",
           "sha256": "d303809acf652f2d28c93126d473aeb728dd8410db3d6df56252ca06c23f6648",
@@ -857,7 +857,7 @@
         "proposedPath": "art/deaths/Ch6_at_your_service/seat_of_learning.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch6_at_your_service/seat_of_learning.png",
           "gitBlob": "b1e7db3a9f513e3f4c28a87486ffc87b8a1ed334",
           "sha256": "cdecf4d60046366b41a1c5ce0443fd0693c30758e0655e06464aa2ecf09e7d16",
@@ -890,7 +890,7 @@
         "proposedPath": "art/deaths/Ch6_at_your_service/not_dishwasher_safe.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch6_at_your_service/not_dishwasher_safe.png",
           "gitBlob": "6b30db824401329a19972a35fe175a67427180c2",
           "sha256": "d05b49968b049f6b2eb410755456e4c73bd5a09d3c75b6122420abce8bbef6d2",
@@ -923,7 +923,7 @@
         "proposedPath": "art/deaths/Ch6_at_your_service/table_for_one.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch6_at_your_service/table_for_one.png",
           "gitBlob": "950958e0c5e374e272f482278a5417d42e42a268",
           "sha256": "239bc4ec6ab300251c2560a0dc7054bf9defdf487aee22a5290b0566aff84eb2",
@@ -956,7 +956,7 @@
         "proposedPath": "art/deaths/Ch6_at_your_service/may_contain_traces_of_visitor.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch6_at_your_service/may_contain_traces_of_visitor.png",
           "gitBlob": "8d977950bed966182a3931aec2de856a984f2d34",
           "sha256": "1176955cb2519ad0ed71d88699e6229aee490d46bb66941668a5c82822993533",
@@ -989,7 +989,7 @@
         "proposedPath": "art/deaths/Ch7_going_nowhere/ch7_executive_speed.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch7_going_nowhere/ch7_executive_speed.png",
           "gitBlob": "fa5b406fb4cc7a10791a7ae733de90ec5e654dae",
           "sha256": "f2f08940b188f695a081af675415aea3563721a81280526199493e4de77fc216",
@@ -1022,7 +1022,7 @@
         "proposedPath": "art/deaths/Ch7_going_nowhere/ch7_return_service.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch7_going_nowhere/ch7_return_service.png",
           "gitBlob": "79136f2e993aeac8039f4b2e755b19e7e997dbfd",
           "sha256": "81c5fc4157eb36d145e22c683c94a77c74faf4b3da32a9430d5eda4b74a92be9",
@@ -1055,7 +1055,7 @@
         "proposedPath": "art/deaths/Ch7_going_nowhere/ch7_display_model_only.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch7_going_nowhere/ch7_display_model_only.png",
           "gitBlob": "2b019bae510c0a2046cc78bfc1a1616db9681c77",
           "sha256": "ba07a939baee313d51382a8569c7e4f2c47b4ea9f5a6e2a561d4934d69a73160",
@@ -1088,7 +1088,7 @@
         "proposedPath": "art/deaths/Ch7_going_nowhere/ch7_personal_convenience.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch7_going_nowhere/ch7_personal_convenience.png",
           "gitBlob": "87057b566cd47b1c2c462f99b3f9f21315339a38",
           "sha256": "6322bbcf3cd4375791752054ab050746972633d4d7ccff3b3c09c51992ee693c",
@@ -1121,7 +1121,7 @@
         "proposedPath": "art/deaths/Ch7_going_nowhere/ch7_flushed_with_success.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch7_going_nowhere/ch7_flushed_with_success.png",
           "gitBlob": "ae82351f20cccb0d345577c1cacc43704f79ec3f",
           "sha256": "723cd6839c973d8d7cae4183ba4403becfd7d44438b5801d03e439f73714a9f1",
@@ -1154,7 +1154,7 @@
         "proposedPath": "art/deaths/Ch7_going_nowhere/ch7_simulated_accident.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch7_going_nowhere/ch7_simulated_accident.png",
           "gitBlob": "ab659a3153aab8a6842908f20c8e4d00e6306fdb",
           "sha256": "3f61dbae6e00454c4209cfe17a94f9b744bed04d12f2a739a4b40b664c44c34e",
@@ -1187,7 +1187,7 @@
         "proposedPath": "art/deaths/Ch7_going_nowhere/damaged_in_transit.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch7_going_nowhere/damaged_in_transit.png",
           "gitBlob": "fb4d18ea05e04af83e4405fedd95e07b34270779",
           "sha256": "7be8201a0d758ca70f21defe13f6ec27fd4ed034460c096a73d99dd990bf5451",
@@ -1220,7 +1220,7 @@
         "proposedPath": "art/deaths/Ch7_going_nowhere/sealed_for_your_protection.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch7_going_nowhere/sealed_for_your_protection.png",
           "gitBlob": "ee8ce00e35c5649056351bbf6f52fbdc96be2e0a",
           "sha256": "1375eb14fa90724a266a13eb4fe482d208b1e51158df67753a5fdd7295c5d8f2",
@@ -1253,7 +1253,7 @@
         "proposedPath": "art/deaths/Ch8_there_goes_the_neighborhood/ch8_surface_restored.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch8_there_goes_the_neighborhood/ch8_surface_restored.png",
           "gitBlob": "34f05dfec9b57279507c808c3fe055202940a19d",
           "sha256": "758725c5bc7219e5266137b2b24c6c8bd3f34da2bf117e360456ee39f6b16e02",
@@ -1286,7 +1286,7 @@
         "proposedPath": "art/deaths/Ch8_there_goes_the_neighborhood/ch8_deposit_received.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch8_there_goes_the_neighborhood/ch8_deposit_received.png",
           "gitBlob": "0ce1c935dd3988ac9974ddc35fcf9f88036eb4c8",
           "sha256": "7d49b124e8449a874f08397242c319158b6803ea83fc64c99461904bb63da252",
@@ -1319,7 +1319,7 @@
         "proposedPath": "art/deaths/Ch8_there_goes_the_neighborhood/ch8_no_interruption.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch8_there_goes_the_neighborhood/ch8_no_interruption.png",
           "gitBlob": "9b80c449b3b44d6523742567960b9df94483ff29",
           "sha256": "9124063f49d2b9d3d8cf8a0081d4c3b9249000cb54802e82f5ec77037ba63bc4",
@@ -1352,7 +1352,7 @@
         "proposedPath": "art/deaths/Ch8_there_goes_the_neighborhood/ch8_breaking_news.png",
         "selectedSource": {
           "repository": "InterstellarHarvest/out-of-order",
-          "branch": "agent/art-chapter-folders-20261227",
+          "branch": "main",
           "path": "art/deaths/Ch8_there_goes_the_neighborhood/ch8_breaking_news.png",
           "gitBlob": "66d733b791ff54981eca4a0d11b4f746353e4c0a",
           "sha256": "03dafe868e18e8969953ab034388b2fc1bd93d9277ff6d79d2d47c2d6e87034f",
@@ -1374,19 +1374,19 @@
       "narrativeBeat": "Your delivery has reached the correct address.",
       "artwork": {
         "id": "home/ch9_signed_for",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": [
           314,
           206
         ],
         "scale": 2,
-        "selectedPath": "docs/chapter-09/artwork/review/batch-d/Ch9_home_sweet_home/deaths/D02_signed_for_v01_314x206.png",
-        "generatedPath": null,
+        "selectedPath": "art/deaths/Ch9_home_sweet_home/ch9_signed_for.png",
+        "generatedPath": "art/deaths/Ch9_home_sweet_home/ch9_signed_for.png",
         "proposedPath": "art/deaths/Ch9_home_sweet_home/ch9_signed_for.png",
         "selectedSource": {
-          "repository": "InterstellarHarvest/CYOA-storyboard",
-          "branch": "art/ch09-home-sweet-home-review-20261229",
-          "path": "docs/chapter-09/artwork/review/batch-d/Ch9_home_sweet_home/deaths/D02_signed_for_v01_314x206.png",
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "main",
+          "path": "art/deaths/Ch9_home_sweet_home/ch9_signed_for.png",
           "gitBlob": "825a3c59b310b2a54391338e0c7ec9cf9cc45a85",
           "sha256": "0339b47c3eecb0360cd43951f32b2e8e682811fb4f018aab0a44eba8aaeb0d08",
           "dimensions": "314x206"

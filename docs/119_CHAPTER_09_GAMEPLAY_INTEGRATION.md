@@ -252,3 +252,31 @@ None of these blocks the merge. Items 1 to 3 are for the owner to confirm.
 4. Reconcile in separate PRs, as for Chapters 5–8:
    - storyboard: `sync.js publish --storyboard` from the merged game commit, then `ch9-art-integration.mjs --apply` (`assetPath` = `suggestedFilename` for the 12 records, the death source, the previews moved) and the death export;
    - game: re-pin, drop `pendingArtBindings`, mark `art/home.provenance.json` RECONCILED, and move the QA pins to the reconciled form. The death then leaves `build.art`, as for earlier chapters.
+
+## 13. Merge and artwork reconciliation (2026-12-29)
+
+**Authorization:** on 2026-12-29 the owner approved merging storyboard PR #105 and game PR #58, including publication of the storyboard and deployment of Chapter 9 to the public game, and the artwork reconciliation in both repositories. The owner accepted every implementation decision of this record. **Owner's ruling:** the DRAFT PLAYABLE PREVIEW banner stays exactly as it is; final release preparation is a separate phase. No credits, end screen or new gameplay were added.
+
+- **Storyboard:** PR #105 merged as `main` `d2776eef7552d324ced51dccc6af7058e1f8c122` and published (Pages run 52661373946). The live story files and the 12 Chapter 9 images match it byte for byte.
+- **Game:** PR #58 was re-pinned to `d2776ee` (revision stamps only; content `32f44aeb1bb0` unchanged) and merged as `main` `272fc6a4a38eab6905a3f0e609ee01707851b8be`, with the same tree as its tested head `838f1d0` (CI run 52662075096, all 15 jobs).
+- **Storyboard reconciliation:** PR #106 merged as `main` `fa13b6e2a8a315a0915fd75d422d6d09ba74f7e9` (parents `d2776ee` + `d387ca5`) and published by Pages run 52672418175. Record: storyboard docs/161 section 7.
+
+**This branch**, `agent/ch09-art-reconciliation-20261229` (from `272fc6a`), follows the Chapter 7 and 8 precedents (docs/116 section 14, docs/117 section 13):
+
+- **Pin:** `sync.js pull --rev fa13b6e2a8a315a0915fd75d422d6d09ba74f7e9`, the merge of storyboard PR #106. There the 12 records are `integrated` at their production paths, published from game main `272fc6a`.
+- **Binding:** `story/runtime-settings.json` no longer has `pendingArtBindings`. `art/home.provenance.json` is marked RECONCILED and keeps its earlier text.
+- **Build:** content `32f44aeb1bb0` is unchanged and the built story object is identical to main's, so saves are unaffected. The 11 story images are built from their canonical paths with no binding. The death screen leaves `build.art` and reaches the popup through the death runtime, as in earlier chapters. Build sources go from 20 to 19.
+- **Images:** no PNG changed. Both bathroom states keep their node lists and the five close-ups their nodes. The front door is still Chapter 8's own file, byte for byte. Both art layout maps name `Ch9_home_sweet_home`.
+- **QA expectations** now assert the reconciled form in `validate_ch03`, `ch05`, `ch06`, `ch07`, `ch08`, `ch09`, `validate_story_import`, `qa-sync` and `validate_ch04_redesign`. No check was removed.
+
+| Check on this branch, on the merged pin | Result |
+|---|---|
+| `validate_ch09`, `validate_ch08`, `validate_ch07`, `validate_ch06`, `validate_ch06_inventory` | 220/220, 291/291, 767/767, 389/389, 233/233 |
+| `validate_ch05`, `validate_ch04_redesign`, `validate_ch03`, `validate_ch02_art` | 270/270, 533/533, 453/453, 326/326 |
+| `validate_death_controls`, `validate_art_layout`, `qa-sync` | 45/45, 12/12, pass |
+| Import, `sync.js verify`, `verify --online` | pass |
+| Story import suite and every browser suite | this PR's CI (the complete QA workflow) |
+
+**The preview banner** is unchanged, as the owner ruled.
+
+**Chapter 9 is complete.** Merging this PR redeploys the public game with the same story and images. The story is playable from the Prologue to either ending.

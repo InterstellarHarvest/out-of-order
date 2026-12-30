@@ -220,6 +220,11 @@ const server = http.createServer((req, res) => {
       }
       return strip(page);
     };
+    // The strip with an item in view and its slot picture loaded (several can arrive at once from the parcel hatch): the picture is
+    // waited for, then read. One that never loads still fails the check that reads it.
+    const revealLoaded = async (page, item) => { await reveal(page, item);
+      await page.waitForFunction((it) => { const i = document.querySelector('#invWindow .slot[data-item="' + it + '"] img.item-art'); return !!i && i.complete && i.naturalWidth > 0; }, item, { timeout: 10000 }).catch(() => {});
+      return strip(page); };
     const slotOk = (s, item) => { const x = s.find((y) => y.item === item); return !!x && (x.src || '').endsWith(story.items[item].slotArt) && x.complete && x.nw === 96; };
 
     // SHOW / USE as a player does it: the item in the strip, then the inspector's button.
@@ -457,7 +462,7 @@ const server = http.createServer((req, res) => {
         check(B, 'art', id + ': the save restores the ' + (id === 'ch9-node-capsule' ? 'cylinder' : 'cleared') + ' bathroom', L.want.scene === want && L.dom.scene === want);
       }
       if (/^ch9-take-/.test(id)) for (const item of got) {
-        const sl = await reveal(p, item);
+        const sl = await revealLoaded(p, item);
         check(B, 'inventory', id + ': the strip shows ' + item + '\'s approved slot art (96x96, decoded)', slotOk(sl, item), sl.filter((x) => x.item === item));
       }
     }
@@ -466,7 +471,7 @@ const server = http.createServer((req, res) => {
       const prof = IDS.find((k) => /^full-kit/.test(START[k].profile || '') && !/^ch9-bridge-/.test(k));
       await load(p, prof); await settle(p);
       const inv = await p.evaluate(() => window.CYOA_GAME.state.inventory.slice()), miss = [];
-      for (const i of inv) { const s = await reveal(p, i); const x = s.find((y) => y.item === i); if (!x || (story.items[i].slotArt && !slotOk(s, i))) miss.push(i); }
+      for (const i of inv) { const s = await revealLoaded(p, i); const x = s.find((y) => y.item === i); if (!x || (story.items[i].slotArt && !slotOk(s, i))) miss.push(i); }
       check(B, 'inventory', prof + ': all ' + inv.length + ' carried items scroll into the strip with their slot art', inv.length >= 10 && !miss.length, { miss, n: inv.length });
       await p.screenshot({ path: path.join(OUT, B + '-inventory-full-kit.png') });
     }

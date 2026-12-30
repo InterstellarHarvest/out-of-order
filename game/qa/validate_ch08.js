@@ -53,7 +53,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // 4e59bec, the merge of PR #100 (story/ as 20586a4 of its branch).
 // docs/119: Chapter 9 integration, pinned to the storyboard review branch integration/ch09-gameplay-20261229 (its activation commit, the
 // last that changes story/). Chapter 8 changed only at the front door (the hand-off into Chapter 9).
-const LOCK_PIN = 'd2776eef7552d324ced51dccc6af7058e1f8c122'; // storyboard main d2776ee, the merge of PR #105 (story/ as 9a4186e of its branch); // before it: storyboard main 28b984b, the merge of PR #102: art filed by chapter and location (docs/118); before it: storyboard main, the merge of PR #101, the Chapter 8 art reconciliation (story/ as 8c953a4 of its branch)
+const LOCK_PIN = 'fa13b6e2a8a315a0915fd75d422d6d09ba74f7e9'; // storyboard main fa13b6e, the merge of PR #106 (the Chapter 9 art reconciliation, docs/119 section 13); before it d2776ee, the merge of PR #105; // before it: storyboard main 28b984b, the merge of PR #102: art filed by chapter and location (docs/118); before it: storyboard main, the merge of PR #101, the Chapter 8 art reconciliation (story/ as 8c953a4 of its branch)
 const REGISTERED = '19aa3af918f32140cb9b6584225e7bb63ea7f458'; // the storyboard revision the PNGs were copied from
 const SHA_SET = '6ae42dd73b55d718b44e55dd385d9d63fa88a076a3ba156c40624f9c0b8aa3ce'; // sha256 of the 39 sorted native SHA-256s of CH8_APPROVED_ART_BINDINGS.json (approval 58ccbbf1)
 const WORDS_SHA = '64e0018be4700b1ac9a95d7aea7948e2c116e8a49bb18fa866168b663cd64a34'; // sha256 of story/chapters/chapter-08.draft.json before the sign paragraphs (game 65e8b1b): the owner-approved text
@@ -157,7 +157,7 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
   check(g, 'scope: Prologue + Chapters 1-9 in the allowlist, the lock and the build; nothing unconsumed', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
   check(g, 'the projection is pinned to storyboard ' + LOCK_PIN.slice(0, 7), LOCK.revision === LOCK_PIN, LOCK.revision);
   check(g, 'Chapter 8 keeps its canonical title and opens at ch8_arrival', (build.chapters.find((c) => c.id === CH) || {}).title === 'Chapter 8 — There Goes the Neighborhood' && C8.title === 'There Goes the Neighborhood' && C8.start === 'ch8_arrival');
-  check(g, 'Chapter 8 has no pending binding (reconciled, docs/117 section 13; only Chapter 9\'s remains, docs/119); its conditional-art file is listed last', same(SET.pendingArtBindings, ['art/home.provenance.json']) && SET.conditionalArt.length === 4 && SET.conditionalArt[3] === COND_FILE);
+  check(g, 'no pending binding remains (Chapter 8 reconciled, docs/117 section 13; Chapter 9 too, docs/119 section 13); its conditional-art file is listed last', !('pendingArtBindings' in SET) && SET.conditionalArt.length === 4 && SET.conditionalArt[3] === COND_FILE);
   const prof = J('tools/story-import/ch08-arrival-profiles.json'), reads = new Set();
   scanJson(N, (k, v) => { if ((k === 'has' || k === 'lacks') && typeof v === 'string') reads.add(v); if ((k === 'show' || k === 'use') && v && typeof v === 'object' && !Array.isArray(v)) Object.keys(v).forEach((i) => reads.add(i)); });
   const kit = [...reads].filter((i) => !CH8_ITEMS.includes(i)).sort();
@@ -168,7 +168,7 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
 // 4. Build ------------------------------------------------------------------------------------------------------------
 {
   const g = 'build', mine = build.art.filter((a) => /neighborhood\/|\/ch8_/.test(a.path));
-  check(g, 'the build has the 34 story images (38 less the four deaths) integrated at their canonical paths, unbound, and B04a as a conditional reference; the only bindings in the build are Chapter 9\'s (docs/119)', mine.length === 35 && mine.filter((a) => a.conditional === COND_FILE).length === 1 && mine.filter((a) => !a.conditional && a.binding === undefined && a.status === 'integrated').length === 34 && build.art.every((a) => !a.binding || a.binding === 'art/home.provenance.json'), mine.length);
+  check(g, 'the build has the 34 story images (38 less the four deaths) integrated at their canonical paths, unbound, and B04a as a conditional reference; no binding remains in the build (Chapter 9 reconciled, docs/119 section 13)', mine.length === 35 && mine.filter((a) => a.conditional === COND_FILE).length === 1 && mine.filter((a) => !a.conditional && a.binding === undefined && a.status === 'integrated').length === 34 && build.art.every((a) => !a.binding || a.binding === 'art/home.provenance.json'), mine.length);
   for (const i of PROV.images) {
     const b = build.art.filter((a) => a.path === i.path);
     if (i.kind === 'death-screen') check(g, i.key + ' left build.art (the death runtime shows it)', b.length === 0);
