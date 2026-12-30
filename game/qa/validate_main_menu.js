@@ -95,7 +95,7 @@ const man = JSON.parse(fs.readFileSync(path.join(DIR, 'manifest.json'), 'utf8'))
   check(g, 'screen letterforms: 44 characters in 2 frames x 3 inks of 32x42 (2816x126), and main-menu.js\'s ink table equals the sprite\'s pixels', lf.w === 2816 && lf.h === 126 && gl.order.length === 44
     && JSON.stringify(gl.cell) === '[32,42]' && JSON.stringify(gl.ink) === JSON.stringify(measured), { measured });
   // Every kiosk string uses only the letterforms (nothing silently dropped) and fits the screen.
-  const strings = Object.values(M.text).concat(...M.credits);
+  const strings = Object.values(M.text).concat(Object.values(M.ask), M.answers.map((a) => a.text), ...M.credits);
   const missing = strings.filter((s) => Array.from(s).some((ch) => ch !== '\n' && gl.order.indexOf(ch) === -1));
   check(g, 'every status, settings and credits string is printable in the letterforms (no character dropped)', missing.length === 0 && ['SETTINGS: BACK', 'CHAPTER PRINTER:', 'FOLLOW SYSTEM', 'REDUCED'].every((s) => Array.from(s).every((ch) => gl.order.includes(ch))), missing);
   const lines = (t) => M.wrap(t).length;
@@ -106,9 +106,18 @@ const man = JSON.parse(fs.readFileSync(path.join(DIR, 'manifest.json'), 'utf8'))
   const SCREENS = {
     ok: ['VISITOR RECORD ON', 'FILE.', '', 'CONTINUE YOUR VISIT,', 'OR BEGIN A NEW ONE.'],
     none: ['NO VISITOR RECORD', 'ON FILE.', '', 'PRESS NEW GAME', 'TO BEGIN YOUR VISIT.'],
-    refused: ['YOUR VISITOR RECORD', 'COULD NOT BE READ.', '', 'IT HAS BEEN SET', 'ASIDE.', 'PRESS NEW GAME.'],
-    confirm: ['A NEW VISIT', 'REPLACES', 'THE RECORD ON FILE.', 'NEW GAME: CONFIRM.', 'CONTINUE: KEEP IT.']
+    // Owner-approved wording 2026-12-30 (final release FR70; docs/120): nothing is said to be set aside before it is.
+    refused: ['YOUR VISITOR RECORD', 'COULD NOT BE READ.', '', 'PRESS NEW GAME', 'TO BEGIN A NEW VISIT.'],
+    confirm: ['A NEW VISIT', 'REPLACES', 'THE RECORD ON FILE.', 'NEW GAME: CONFIRM.', 'CONTINUE: KEEP IT.'],
+    unreadable: ['VISITOR RECORDS', 'CANNOT BE REACHED.', '', 'PRESS NEW GAME', 'TO BEGIN YOUR VISIT.'],
+    changed: ['THE RECORD ON FILE', 'HAS CHANGED.', '', 'CONTINUE YOUR VISIT,', 'OR BEGIN A NEW ONE.']
   };
+  // The question before a visit that will not be saved (docs/120): its text above NO and YES, one line each, NO first.
+  const asks = Object.keys(M.ask).map((k) => [k, M.wrap(M.ask[k])]);
+  check(g, 'the unsaved-visit questions (kept: the owner-approved words) end in BEGIN WITHOUT SAVING?, fit above their two answers, NO before YES, one line each', asks.map((a) => a[0]).join() === 'kept,unreadable,nowhere'
+    && M.wrap(M.ask.kept).join(' ') === 'YOUR VISITOR RECORD CANNOT BE REPLACED. YOUR EXISTING RECORD WILL BE KEPT. BEGIN WITHOUT SAVING?'
+    && asks.every((a) => a[1].length <= M.screen.lines - M.answers.length && /BEGIN WITHOUT SAVING\?$/.test(a[1].join(' ')))
+    && M.answers.map((a) => a.key).join() === 'no,yes' && M.answers.every((a) => M.wrap(a.text).length === 1), asks);
   const wrapped = {};
   Object.keys(M.text).forEach((k) => { wrapped[k] = M.wrap(M.text[k]); });
   check(g, 'every status fits the screen (' + M.screen.lines + ' lines), every credits page fits above its footer; ok / none / refused have one blank line after the opening statement, the confirmation none', status.every((s) => s[1] <= M.screen.lines) && pages.every((n) => n <= M.screen.lines - 1)
@@ -128,11 +137,15 @@ const man = JSON.parse(fs.readFileSync(path.join(DIR, 'manifest.json'), 'utf8'))
 {
   const g = 'settings';
   const src = fs.readFileSync(path.join(ROOT, 'game/js/settings.js'), 'utf8');
+  // The development switches (docs/120): ?noprinter only counts with js/dev-switches.js, which the public site leaves
+  // out, and only on a local address.
+  const devSrc = fs.readFileSync(path.join(ROOT, 'game/js/dev-switches.js'), 'utf8');
   const store = {};
   const ls = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } };
-  const load = (search, media) => { const G = {}; vm.runInNewContext(src, { window: { CYOA_GAME: G, localStorage: ls, matchMedia: () => ({ matches: !!media }) }, location: { search }, document: { body: { dataset: {} } }, JSON }); return G.settings; };
+  const load = (search, media, host, publicSite) => { const G = {}; const c = vm.createContext({ window: { CYOA_GAME: G, localStorage: ls, matchMedia: () => ({ matches: !!media }) }, location: { search, hostname: host || '127.0.0.1', protocol: 'http:' }, document: { body: { dataset: {} } }, JSON, URLSearchParams }); if (!publicSite) vm.runInContext(devSrc, c); vm.runInContext(src, c); return G.settings; };
   let S = load('', false);
-  const def = S.get('printer') === 'on' && S.get('motion') === 'system' && S.printer() === true && S.reducedMotion() === false && load('', true).reducedMotion() === true && load('?noprinter', false).printer() === false;
+  const def = S.get('printer') === 'on' && S.get('motion') === 'system' && S.printer() === true && S.reducedMotion() === false && load('', true).reducedMotion() === true && load('?noprinter', false).printer() === false
+    && load('?noprinter', false, 'example.github.io').printer() === true && load('?noprinter', false, '127.0.0.1', true).printer() === true;
   const refused = S.set('printer', 'maybe') === false && S.set('volume', 'on') === false && !(S.key in store);
   S.set('printer', 'off'); S.set('motion', 'reduced');
   S = load('', false);
@@ -141,7 +154,7 @@ const man = JSON.parse(fs.readFileSync(path.join(DIR, 'manifest.json'), 'utf8'))
   const junk = load('', false).get('printer') === 'on' && load('', false).get('motion') === 'system';
   store[S.key] = 'not json';
   const broken = load('', false).get('printer') === 'on';
-  check(g, 'js/settings.js: printer on / motion system by default (system reduced motion and ?noprinter still apply), only the two settings and their allowed values, kept between visits, junk ignored',
+  check(g, 'js/settings.js: printer on / motion system by default (system reduced motion and, in development only, ?noprinter still apply), only the two settings and their allowed values, kept between visits, junk ignored',
     def && refused && kept && junk && broken && S.key === 'cyoa-settings' && S.key.indexOf('cyoa-save:') !== 0, { def, refused, kept, junk, broken });
   const flow = fs.readFileSync(path.join(ROOT, 'game/js/story-flow.js'), 'utf8'), ct = fs.readFileSync(path.join(ROOT, 'game/js/chapter-transition.js'), 'utf8');
   check(g, 'the chapter printer follows the printer setting, and the printer reads the motion setting afresh for every run', /function printerOn\(\) \{ return !!G\.chapterTransition && \(G\.settings \? G\.settings\.printer\(\)/.test(flow)

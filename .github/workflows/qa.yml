@@ -176,6 +176,8 @@ jobs:
         run: node game/qa/validate_locked_cards.js
       - name: Main menu art and design lock (20 approved v06 files vs the manifest, design lock, menu code uses the manifest geometry and timing; game issue #37)
         run: node game/qa/validate_main_menu.js
+      - name: Save store (backup before replacement, two tabs, every failure, the public site without development switches; docs/120)
+        run: node game/qa/validate_save_store.js
       - name: Death controls (restore points, attempt-scoped dice, saves; RETRY / CHECKPOINT rules)
         run: node game/qa/validate_death_controls.js
       - name: Presentation capabilities C1 text-led / C2 voice-led (import, validator, rules, gameplay-unchanged proof, mutants; storyboard docs/137)
@@ -210,6 +212,7 @@ jobs:
             game/qa/ch09_results.json
             game/qa/locked_cards_results.json
             game/qa/main_menu_results.json
+            game/qa/save_store_results.json
             game/qa/death_controls_results.json
             game/qa/asset_results.json
           if-no-files-found: ignore
@@ -306,6 +309,10 @@ jobs:
         id: main_menu
         if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' main_menu ')
         run: node game/qa/run_main_menu_qa.js
+      - name: Save integrity in the staged public game (full, denied and failing storage, the unsaved-visit question, two tabs, missing popup configuration, addresses, BEGIN AGAIN, the six-second hold; docs/120)
+        id: save_integrity
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' save_integrity ')
+        run: node game/qa/run_save_integrity_qa.js
       - name: Chapter 5 in the game (Chapter 4 -> 5 printer from all three park exits and the route opening, no replay on reload / RETRY / CHECKPOINT, every review moment's scene at exact 4x, B31 aftermath timing, twelve death popups at 2x, inventory scrolling, SHOUT "SIT!". card, glyph fallback, silent SHOW; docs/109)
         id: ch05
         if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch05 ')
@@ -389,6 +396,7 @@ jobs:
             game/qa/printer_preload_qa_results.json
             game/qa/locked_cards_qa_results.json
             game/qa/main_menu_qa_results.json
+            game/qa/save_integrity_qa_results.json
             game/qa/presentation_qa_results.json
             game/qa/qa_results.json
             tools/m2-reception-polish-lab/qa/qa_results.json
@@ -434,6 +442,7 @@ jobs:
             game/qa/printer_preload_screenshots/*.png
             game/qa/locked_cards_screenshots/*.png
             game/qa/main_menu_screenshots/*.png
+            game/qa/save_integrity_screenshots/*.png
             game/qa/presentation_screenshots/*.png
             tools/m2-reception-polish-lab/qa/screenshots/*.png
             tools/layout-lab/qa/screenshots/*.png

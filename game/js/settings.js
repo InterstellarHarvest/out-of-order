@@ -52,7 +52,7 @@
     allowed: ALLOWED,
     get: function (key) { return current[key]; },
     set: set,
-    printer: function () { return current.printer === 'on' && !/[?&]noprinter\b/.test(location.search); },
+    printer: function () { return current.printer === 'on' && !(G.dev && G.dev.has('noprinter')); },
     reducedMotion: function () { return current.motion === 'reduced' || systemReduced(); }
   };
   if (document.body) {

@@ -267,11 +267,13 @@ const inputs = (s) => { const v = Rules.view(story, s); return v.cards.filter((c
     const ls = (rev) => execFileSync('git', ['ls-tree', '-r', rev, 'art'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }).trim().split('\n').map((l) => l.split(/\s+/)).filter((x) => /\.png$/.test(x[3])).map((x) => [x[3], x[2]]);
     const old = ls(MAIN), bad = old.filter(([p, blob]) => { const f = path.join(ROOT, p); return !fs.existsSync(f) || gitBlob(fs.readFileSync(f)) !== blob; });
     check(g, 'every earlier approved PNG is byte for byte game main\'s (' + old.length + ' files)', old.length > 500 && bad.length === 0, bad.slice(0, 5));
-    // The engine: only the files the hold and the quotation marks need.
+    // The engine: only the files the hold and the quotation marks need. Read from the commit Chapter 9 was released in, so
+    // the check keeps saying what Chapter 9 changed after later engine work (docs/120).
+    const RELEASED = '7c857d18fd2d';
     const blobAt = (rev, p) => { try { return execFileSync('git', ['rev-parse', rev + ':' + p], { cwd: ROOT, encoding: 'utf8' }).trim(); } catch (e) { return null; } };
-    const js = fs.readdirSync(path.join(ROOT, 'game/js')).sort(), diff = js.filter((f) => gitBlob(fs.readFileSync(path.join(ROOT, 'game/js', f))) !== blobAt(MAIN, 'game/js/' + f));
+    const js = execFileSync('git', ['ls-tree', '--name-only', RELEASED, 'game/js/'], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').map((f) => path.basename(f)).sort(), diff = js.filter((f) => blobAt(RELEASED, 'game/js/' + f) !== blobAt(MAIN, 'game/js/' + f));
     check(g, 'the engine differs from game main in exactly four files: the rules, the flow, the text surfaces and the glyph fallback', same(diff, ['glyph-fallback.js', 'rules.js', 'story-flow.js', 'surfaces.js']), diff);
-    check(g, 'the page, its style and its other scripts are game main\'s', ['game/index.html', 'game/game.css'].every((p) => gitBlob(fs.readFileSync(path.join(ROOT, p))) === blobAt(MAIN, p)));
+    check(g, 'the page, its style and its other scripts are game main\'s', ['game/index.html', 'game/game.css'].every((p) => blobAt(RELEASED, p) !== null && blobAt(RELEASED, p) === blobAt(MAIN, p)));
   }
 }
 

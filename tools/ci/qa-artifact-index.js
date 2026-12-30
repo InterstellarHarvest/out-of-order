@@ -47,6 +47,7 @@ const SUITES = [
   { id: 'printer_preload', script: 'game/qa/run_printer_preload_qa.js', results: ['game/qa/printer_preload_qa_results.json'], screenshots: ['game/qa/printer_preload_screenshots'] },
   { id: 'locked_cards', script: 'game/qa/run_locked_cards_qa.js', results: ['game/qa/locked_cards_qa_results.json'], screenshots: ['game/qa/locked_cards_screenshots'] },
   { id: 'main_menu', script: 'game/qa/run_main_menu_qa.js', results: ['game/qa/main_menu_qa_results.json'], screenshots: ['game/qa/main_menu_screenshots'] },
+  { id: 'save_integrity', script: 'game/qa/run_save_integrity_qa.js', results: ['game/qa/save_integrity_qa_results.json'], screenshots: ['game/qa/save_integrity_screenshots'] },
   { id: 'ch05', script: 'game/qa/run_ch05_qa.js', results: ['game/qa/ch05_qa_results.json'], screenshots: ['game/qa/ch05_screenshots'] },
   { id: 'ch06', script: 'game/qa/run_ch06_qa.js', results: ['game/qa/ch06_qa_results.json'], screenshots: ['game/qa/ch06_screenshots'] },
   { id: 'ch06_inventory', script: 'game/qa/run_ch06_inventory_qa.js', results: ['game/qa/ch06_inventory_qa_results.json'], screenshots: ['game/qa/ch06_inventory_screenshots'] },
