@@ -338,7 +338,8 @@ async function suite(name, base) {
   const stamp1 = await page.evaluate(() => document.getElementById('draftStamp').dataset.text);
   check(b, 'HAND-OFF: the existing draft stamp now names Chapter 1 as a draft', /\nCHAPTER-01: CHAPTER 1 - HOUSE OF TOMORROW \[DRAFT\] - BUILD /.test(stamp1), stamp1);
   await shot(page, '10b_handoff_chapter_01.png');
-  // The autosave spans chapters: a reload resumes in Chapter 1 with the Prologue's state.
+  // The autosave spans chapters: a reload resumes in Chapter 1 with the Prologue's state. The only other record is the
+  // backup of the earlier playthrough this one's ?new replaced (docs/120: ?new keeps it, as the menu's NEW GAME does).
   await page.close();
   let errors2;
   ({ page, errors: errors2 } = await open(context, url + '?nomenu'));
@@ -348,7 +349,7 @@ async function suite(name, base) {
   check(b, 'HAND-OFF: a reload restores the one autosave in Chapter 1 with the Prologue\'s inventory, flags and NOTES (no separate Chapter 1 save)', s.save === 'restored'
     && s.node === 'chapter-01:house_arrival' && JSON.stringify(reloaded.inventory) === JSON.stringify(before.inventory) && JSON.stringify(reloaded.flags) === JSON.stringify(before.flags)
     && reloaded.transcript.length === after.transcript.length
-    && await page.evaluate(() => Object.keys(localStorage).filter((k) => /^cyoa-save:/.test(k)).join()) === 'cyoa-save:the-acceptable-error', s);
+    && await page.evaluate(() => Object.keys(localStorage).filter((k) => /^cyoa-save:/.test(k)).sort().join()) === 'cyoa-save:the-acceptable-error,cyoa-save:the-acceptable-error:replaced', s);
   errors = errors.concat(errors2);
   // Real authored Chapter 1, following the path without a retained plant: dinner, portrait,
   // fake bathroom and the showroom-reset escape. This exercises the shared game shell.

@@ -25,7 +25,7 @@
     kept: { role: 'alertdialog', asks: true, text: 'YOUR VISITOR RECORD CANNOT BE REPLACED.\nYOUR EXISTING RECORD WILL BE KEPT.\nBEGIN WITHOUT SAVING?', buttons: [['NO: GO BACK', 'no'], ['YES: BEGIN UNSAVED', 'yes']] },
     unreachable: { role: 'alertdialog', asks: true, text: 'VISITOR RECORDS CANNOT BE REACHED.\nBEGIN WITHOUT SAVING?', buttons: [['NO: GO BACK', 'no'], ['YES: BEGIN UNSAVED', 'yes']] }
   };
-  var on = null; // { kind, node, until }
+  var on = null; // { kind, node, until, from: what had the focus before the plate }
 
   function el(tag, parent, style, attrs) {
     var n = document.createElement(tag);
@@ -47,7 +47,8 @@
     ['focus', 'pointerenter'].forEach(function (t) { b.addEventListener(t, function () { paint(true); }); });
     ['blur', 'pointerleave'].forEach(function (t) { b.addEventListener(t, function () { paint(document.activeElement === b && t !== 'blur'); }); });
     b.addEventListener('keydown', function (e) { if (e.repeat) e.preventDefault(); });
-    b.addEventListener('click', function () { clear(); if (act) act(); });
+    // An answer goes where it leads; DISMISS gives the focus back to whatever had it.
+    b.addEventListener('click', function () { var to = on && on.from; clear(); if (act) act(); else if (to && to.isConnected) to.focus({ preventScroll: true }); });
     paint(false);
     return w;
   }
@@ -57,6 +58,7 @@
     var lines = G.text.wrap(k.text, BOX.w - 2 * BOX.pad, 'dialogue');
     var h = 2 * BOX.pad + lines.length * BOX.line + BOX.gap + BOX.button;
     var node = el('div', stage, { left: BOX.x, top: BOX.y + 130 - h, width: BOX.w, height: h, background: C.face, boxShadow: 'inset 0 0 0 4px ' + C.edge + ', inset 0 0 0 8px ' + C.bevel, visibility: 'hidden' }, { id: 'saveNotice', role: k.role, 'data-kind': kind, 'aria-label': 'Visitor record' });
+    node.addEventListener('focusin', function (e) { if (on && e.relatedTarget && !node.contains(e.relatedTarget)) on.from = e.relatedTarget; });
     if (k.asks) node.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); clear(); answers.no(); } });
     stage.insertBefore(node, document.getElementById('itemNotice') || null);
     var cv = el('canvas', node, { left: BOX.pad, top: BOX.pad }, { 'aria-hidden': 'true' });

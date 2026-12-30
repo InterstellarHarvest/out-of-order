@@ -311,7 +311,7 @@
     // The question before an unsaved visit: its text, then NO and YES as two rows of the screen (real buttons, drawn as
     // the SETTINGS switches are).
     var answers = ANSWERS.map(function (a, i) {
-      var b = el('button', 'menu-switch', screen, { type: 'button', 'aria-label': a.aria, 'data-answer': a.key });
+      var b = el('button', 'menu-answer', screen, { type: 'button', 'aria-label': a.aria, 'data-answer': a.key });
       b.style.left = (SCREEN.x / 2 - 4) + 'px';
       b.style.top = ((SCREEN.top + (SCREEN.lines - 2 + i) * SCREEN.pitch - 8) / 2) + 'px';
       b.style.width = (SCREEN.width / 2 + 8) + 'px';

@@ -208,7 +208,9 @@ add('quota-during-play', async (x) => {
   await take(page, 'reconsider'); await shows(page, 'failed');
   const n = await notice(page); await x.shot(page, 'notice-failed');
   x.check('the first step that is not saved says so, once, without taking the focus', n.role === 'alert' && n.text === 'YOUR VISITOR RECORD COULD NOT BE SAVED. PROGRESS MAY BE LOST.' && same(n.buttons, ['DISMISS']) && n.focus === null, n);
-  await page.click('#saveNotice button');
+  const card = await page.evaluate(() => document.activeElement.className);
+  await page.focus('#saveNotice button'); await page.keyboard.press('Enter');
+  x.check('DISMISS by keyboard gives the focus back to the card that had it', /choice/.test(card) && await page.evaluate(() => /choice/.test(document.activeElement.className)));
   for (let i = 0; i < 3; i++) await take(page);
   x.check('dismissed, it does not return with every step; the last good record is untouched', !await notice(page) && same(await x.disk(), { [KEY]: ADV }) && await saving(page) === 'failing');
   await x.set('filler', null); await take(page); await shows(page, 'again'); await x.synced(page);
@@ -400,7 +402,37 @@ add('config-back-by-the-ending', async (x) => {
   await x.seed({ [KEY]: DEAD }); x.srv.faults = [{ match: 'end-presentations.review.js', times: 3 }]; const page = await x.tab(); await menuAt(page, x.site); await plate(page, 'continue'); await ready(page, ['true']);
   x.check('missing at boot, there again by the time a death is on the stage: the popup opens after all', await retryRestores(x, page, 'retry').catch((e) => String(e)) === true);
 }, { errors: /503|Loading failed/i });
-add('death-controls-unsaved', async (x) => {
+// The shortest way from the opening to a death with both restore points, found with the game's own rules, for a visit whose
+// seed the browser's random numbers are made to give (the public site takes no ?seed=).
+function wayToADeath(seed) {
+  const b = Rules.begin(story, { seed }), q = [{ s: b.state, p: Rules.trackPoints(story, null, null, null, b), path: [] }], seen = new Set();
+  for (let c; (c = q.shift());) for (const k of Rules.view(story, c.s).cards) {
+    let r; try { r = Rules.step(story, c.s, { choice: k.id }); } catch (e) { continue; }
+    const p = Rules.trackPoints(story, c.p, c.s, { choice: k.id }, r), path = c.path.concat(k.id), s = r.state;
+    if (story.chapters[s.chapter].nodes[s.node].end) { const why = Rules.endCause(story, s); if (['retry', 'checkpoint'].every((w) => Rules.canRestore(story, s, p, w, why))) return { path, s, p }; }
+    const key = s.node + J(s.flags) + s.inventory.join(); if (!seen.has(key)) { seen.add(key); q.push({ s, p, path }); }
+  }
+}
+add('unsaved-death', async (x) => {
+  await x.seed({ [KEY]: ADV }); await x.fill(200000); const page = await x.tab(), way = wayToADeath('qa0');
+  await page.addInitScript(() => { const r = crypto.getRandomValues.bind(crypto); crypto.getRandomValues = (a) => { r(a); if (a instanceof Uint32Array && a.length === 2) { a[0] = 946; a[1] = 0; } return a; }; });
+  await menuAt(page, x.site); await plate(page, 'newGame'); await confirms(page); await plate(page, 'newGame'); await asks(page); await page.click('[data-answer=yes]'); await ready(page, ['true']); await settle(page);
+  await x.set('filler', null);
+  for (const id of way.path) await take(page, id);
+  const popup = () => page.waitForFunction(() => window.CYOA_GAME.endPresentation.isOpen(), null, { timeout: T }).then(() => page.evaluate(() => Array.from(document.querySelectorAll('#endPresentation button')).map((b) => b.dataset.label + ':' + b.dataset.available)));
+  const had = await popup();
+  x.check('an unsaved visit played across a chapter to a death (' + way.path.length + ' steps): RETRY and CHECKPOINT work, EXIT is not offered (there is nothing to come back to)', same(await state(page), way.s) && same(had, ['RETRY:true', 'CHECKPOINT:true', 'EXIT:false']), had);
+  const to = (kind) => Rules.restoreFrom(story, way.s, way.p, kind).state;
+  await page.click('#endPresentation button:nth-of-type(1)'); await settle(page);
+  const retried = same(await state(page), to('retry')); const last = way.path[way.path.length - 1];
+  await take(page, last).catch(() => {}); const again = await page.evaluate(() => window.CYOA_GAME.endPresentation.isOpen());
+  if (again) { await page.click('#endPresentation button:nth-of-type(2)'); await settle(page); }
+  const s = await state(page); await take(page);
+  x.check('RETRY and CHECKPOINT go where they should', retried && (!again || (s.chapter === way.s.chapter && s.node === to('checkpoint').node && same(s.inventory, to('checkpoint').inventory))), { retried, again, node: s.node });
+  x.check('through all of it, with free storage, not one byte on file has changed; it is still unsaved', same(await x.disk(), { [KEY]: ADV }) && await saving(page) === 'unsaved');
+  await go(page, x.site); x.check('and a reload finds the kept record', same(await state(page), read(ADV)));
+});
+add('death-exit', async (x) => {
   await x.seed({ [KEY]: DEAD }); const page = await x.tab(); await menuAt(page, x.site); await plate(page, 'continue'); await ready(page, ['true']); await settle(page);
   const b = () => page.evaluate(() => Array.from(document.querySelectorAll('#endPresentation button')).map((b) => b.dataset.label + ':' + b.dataset.available));
   x.check('RETRY, CHECKPOINT and EXIT on a saved death', same(await b(), ['RETRY:true', 'CHECKPOINT:true', 'EXIT:true']), await b());
