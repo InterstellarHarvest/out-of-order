@@ -58,7 +58,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // docs/119: Chapter 9 integration, pinned to the storyboard review branch integration/ch09-gameplay-20261229 (its activation commit, the
 // last that changes story/). Chapter 7 is untouched by it. Before it: storyboard main 28b984b, the merge of PR #102: art filed by chapter
 // and location (docs/118).
-const LOCK_PIN = '9a4186e569c86a9076da539671bc312d1c011461';
+const LOCK_PIN = 'd2776eef7552d324ced51dccc6af7058e1f8c122'; // storyboard main d2776ee, the merge of PR #105 (story/ as 9a4186e of its branch)
 const REGISTERED = 'c325308624d511033fa981ee63e46cf896cfd6bc'; // the storyboard revision the PNGs and conditional references were copied from
 const SHA_SET = 'c4c31403d853a7d1d407fdb25c46f56e2d79a3a01878c666c4881b49de6dfaae'; // sha256 of the 161 sorted SHA-256s of CH7_INSTALLATION_MANIFEST_20261219.json records
 const REF_SET = 'df06911c8bb6ea6aca3268c09d2fdb1dfc4faa3b2f99f93150ff3ccfad2d0ed6'; // sha256 of the 69 sorted SHA-256s of CH7_CONDITIONAL_ART_PROPOSAL_20261219.json references

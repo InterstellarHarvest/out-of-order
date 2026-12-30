@@ -50,7 +50,7 @@ const J = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 // Pins. Never edit to make a test pass.
-const LOCK_PIN = '9a4186e569c86a9076da539671bc312d1c011461'; // storyboard integration/ch09-gameplay-20261229: the last commit that changes story/ (the activation fce67ab and its one sign paragraph, on storyboard main ef2e7cd, PR #104)
+const LOCK_PIN = 'd2776eef7552d324ced51dccc6af7058e1f8c122'; // storyboard main d2776ee, the merge of PR #105 (story/ as 9a4186e of its branch: the activation fce67ab and its one sign paragraph)
 const REGISTERED = 'fce67abe79ce5403af3b769549701b69e706ee67'; // the storyboard revision the PNGs were copied from (the activation commit)
 const SHA_SET = 'c9c923e10e624d4333ba9e1658dc548007d7f198da8c5aae40cd68beac630a8a'; // sha256 of the 12 sorted native SHA-256s of CH9_APPROVED_ART_BINDINGS.json (art branch 614588ca)
 const MAIN = '7961a19352aa9f3caa8d99c1126e482de84be733'; // game main before Chapter 9

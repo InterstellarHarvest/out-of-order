@@ -4,12 +4,12 @@
 
 **Authorization:** owner, 2026-12-29. The Chapter 9 narrative, all 12 images, the SIGNED FOR popup and gameplay integration on review branches in both repositories are owner-approved (storyboard art branch `614588ca`, `CH9_APPROVED_ART_BINDINGS.json`; storyboard main `ef2e7cd0`, PR #104).
 
-**Not authorized:** merging either pull request, publishing the storyboard, or deploying the public game. Merging this branch deploys the public game.
+**Merge and deployment authorized by the owner, 2026-12-29:** storyboard PR #105, then this PR, which deploys the public game, then the artwork reconciliation (section 12). The owner accepted every implementation decision of this record, and ruled that the DRAFT PLAYABLE PREVIEW banner stays exactly as it is: final release preparation is a separate phase.
 
 **Branches:**
 - **Game:** `agent/ch09-gameplay-integration-20261229`, from `main` `7961a19`.
 - **Storyboard:** `integration/ch09-gameplay-20261229`, from `main` `ef2e7cd0`, draft PR #105. Its record is storyboard docs/161.
-- **Pin:** the game pins storyboard **`9a4186e569c86a9076da539671bc312d1c011461`**, the last commit on that branch to change `story/` (the activation `fce67abe` and one sign paragraph).
+- **Pin:** the game pins storyboard **`d2776eef7552d324ced51dccc6af7058e1f8c122`**, the merge commit of PR #105 on its `main` (owner approval 2026-12-29). Its `story/` is identical to the reviewed `9a4186e5`, so only revision stamps changed here.
 - **Content:** `6917da6d3c78` (main) → **`32f44aeb1bb0`** (version 53429423).
 
 **Result:** Chapter 9 is the final chapter. Its 40 nodes, 12 approved native files, three hidden checks, one fatality and two surviving endings are playable from Chapter 8's front door. The game now runs from the Prologue to an ending.
