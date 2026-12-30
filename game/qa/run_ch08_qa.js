@@ -381,8 +381,8 @@ const server = http.createServer((req, res) => {
     await Promise.all(Array.from({ length: WORKERS }, async () => { const w = await page0(); for (let j = jobs.shift(); j; j = jobs.shift()) await j(w.page); await w.ctx.close(); }));
 
     // coverage ---------------------------------------------------------------------------------------------------------
-    const want = PROV.images.map((i) => i.path).concat([B04A, STREET]), missed = want.filter((p) => !shown.has(p));
-    check(B, 'coverage', 'all 39 approved Chapter 8 images and the residential street were shown and compared (items: decoded at native size)', want.length === 40 && !missed.length, missed);
+    const want = PROV.images.map((i) => i.path).concat([B04A, STREET], require('./final_release.js').added.filter((r) => r.path.includes('/Ch8_')).map((r) => r.path)), missed = want.filter((p) => !shown.has(p));
+    check(B, 'coverage', 'all 39 approved Chapter 8 images, the residential street and the FR64 lighting band (docs/121) were shown and compared (items: decoded at native size)', want.length === 41 && !missed.length, missed);
     check(B, 'coverage', 'all 60 nodes were presented', Object.keys(N).every((n) => nodesSeen.has(n)), Object.keys(N).filter((n) => !nodesSeen.has(n)));
     check(B, 'console', 'no page or console errors, no missing file', errs.length === 0, errs.slice(0, 5));
     await browser.close();

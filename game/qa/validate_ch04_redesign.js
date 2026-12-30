@@ -69,7 +69,9 @@ const MAIN_OTHER_ASSETS = 'a40fb6a91332e6039e1a4dfabb7cde7e658ee1ae9922b03382c2b
 const MAIN_SCENE_STATES = '8238dd62564cfdc9f6d74d8be896ee3eef1197642779da1486d2b43a43c320e5';
 const MAIN_KEPT_ART_STATES = '85da8e02ca4e60ca4d669ef120f310edfef541e98c5970e91a791da9998392b6'; // all but the 3 reconciled scene keys
 
+const FR = require('./final_release.js'); // docs/121: FR50 corrected the installed, unbound bridal lavatory base (SOLD sticker) at its path
 const R = Layout.relocate(J(RECEIPT_FILE));
+R.frames = R.frames.map((f) => ({ ...f, sha256: FR.sha(f.path, f.sha256), gitBlobSha: FR.gitBlob(f.path, f.gitBlobSha), bytes: FR.byPath.has(f.path) ? FR.byPath.get(f.path).bytes : f.bytes }));
 const CR = Layout.relocate(J(CONT_RECEIPT_FILE));
 const C4 = 'chapter-04:';
 const REDESIGNED = [...new Set(R.frames.map((f) => f.scene))];
@@ -156,8 +158,8 @@ for (const f of R.frames) {
 const MAIN_ART = J('game/qa/fixtures/ch04_redesign_main_art_blobs.json');
 // docs/118 rewrote the image paths inside the provenance files and nothing else: with the paths put back, each is main's byte for byte.
 const asBefore = (p) => { const b = fs.readFileSync(path.join(ROOT, p)); return /\.json$/.test(p) ? Buffer.from(Layout.beforeText(b.toString('utf8'))) : b; };
-const changed = Object.entries(MAIN_ART.files).map(([p, blob]) => [Layout.now(p), blob]).filter(([p, blob]) => !fs.existsSync(path.join(ROOT, p)) || gitBlob(asBefore(p)) !== blob).map(([p]) => p);
-check('legacy', 'all ' + Object.keys(MAIN_ART.files).length + ' files under art/ at game main f8bb064 are present and byte-identical, apart from the reconciled dispatch file',
+const changed = Object.entries(MAIN_ART.files).map(([p, blob]) => [Layout.now(p), blob]).filter(([p, blob]) => !fs.existsSync(path.join(ROOT, p)) || gitBlob(asBefore(p)) !== FR.gitBlob(p, blob)).map(([p]) => p);
+check('legacy', 'all ' + Object.keys(MAIN_ART.files).length + ' files under art/ at game main f8bb064 are present and byte-identical, apart from the reconciled dispatch file (and at their corrected bytes where docs/121 corrected them)',
   same(changed, ['art/grand_bellevue.conditional-art.json']), changed);
 const COND = J('art/grand_bellevue.conditional-art.json');
 const refById = Object.fromEntries(COND.references.map((r) => [r.id, r]));

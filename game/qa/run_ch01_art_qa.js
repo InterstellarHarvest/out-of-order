@@ -327,9 +327,10 @@ async function run(name, base) {
     C('reload: pedestal again', a.dom.overlay === 'scene:house_of_tomorrow/foyer#named_plant_pedestal', a.dom);
     await go(['give_named_plant_to_house']);
     a = await probe();
-    C('handover: plant gone once, resident registered, public exit with no pedestal', a.node === 'chapter-01:exit_named_plant' && !a.inv.includes('desk_plant')
-      && a.flags.plant_registered_as_resident === true && a.dom.scene === SC('public_exit') && !a.dom.overlay, a);
-    await px('public exit (single door open) 4x', 'scene', sceneLayers(ST('public_exit.png')));
+    C('handover: plant gone once, resident registered, and the pedestal stays in view through the public exit (docs/121, FR41)', a.node === 'chapter-01:exit_named_plant' && !a.inv.includes('desk_plant')
+      && a.flags.plant_registered_as_resident === true && a.dom.scene === SC('public_exit')
+      && a.dom.overlay === 'scene:house_of_tomorrow/public_exit#named_plant_pedestal', a);
+    await px('public exit (single door open) + pedestal 4x', 'scene', sceneLayers(ST('public_exit.png'), ST('states/foyer_named_plant_pedestal.png')));
     await shot('public_exit');
   });
 

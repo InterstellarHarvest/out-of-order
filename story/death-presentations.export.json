@@ -26,11 +26,11 @@
         "generatedPath": "art/deaths/Ch1_house_of_tomorrow/rest_assured_voluntary.png",
         "proposedPath": "art/deaths/Ch1_house_of_tomorrow/rest_assured_voluntary.png",
         "selectedSource": {
-          "repository": "InterstellarHarvest/CYOA",
-          "branch": "agent/rest-assured-death-visual-proof",
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "agent/final-release-art-integration-20261230",
           "path": "art/deaths/Ch1_house_of_tomorrow/rest_assured_voluntary.png",
-          "gitBlob": "fe223d11d2b579777507762a2ddf885d6851d6c9",
-          "sha256": "7f469efa40548568af5dfe3c11602b9c6293282d9574caa5f36fc37113e72d9c",
+          "gitBlob": "97e702224aed661af559cac820e349c91bee4e1f",
+          "sha256": "ff3fe764d998506f5618f0833d6257f53dbe8fdd79158b654d46e0564e57609d",
           "dimensions": "314x206"
         }
       },

@@ -268,9 +268,10 @@ const server = http.createServer((req, res) => {
     const entranceNodes = Object.keys(N).filter((id) => N[id].mode === 'narrative' && N[id].scene === 'catering/entrance');
     const tray = (story.assets.sceneStates['catering/entrance'] || []).find((st) => st.id === 'tray_extended');
     check(B, 'coverage', 'the entrance default is never on screen: every entrance narrative node always shows the extended tray', entranceNodes.length === 3 && tray && !tray.if && entranceNodes.every((id) => tray.at.includes('chapter-06:' + id)), entranceNodes);
-    const want = PROV.images.filter((i) => i.path !== ENTRANCE).map((i) => i.path).concat(COND.references.filter((r) => !r.unbound).map((r) => r.path));
+    const want = PROV.images.filter((i) => i.path !== ENTRANCE).map((i) => i.path).concat(COND.references.filter((r) => !r.unbound).map((r) => r.path))
+      .concat(require('./final_release.js').added.filter((r) => r.path.includes('/Ch6_')).map((r) => r.path)); // + the empty-hook landing (docs/121, FR59)
     const missed = want.filter((p) => !shown.has(p));
-    check(B, 'coverage', 'every other Chapter 6 image (75 records + 7 bound Focus alternates) was shown in play and pixel-compared (' + want.length + ')', !missed.length, missed);
+    check(B, 'coverage', 'every other Chapter 6 image (75 records + 8 bound Focus alternates + the empty-hook landing) was shown in play and pixel-compared (' + want.length + ')', !missed.length, missed);
     await ctx.close();
     check(B, 'console', 'no page or console errors', errs.length === 0, errs.slice(0, 5));
     await browser.close();

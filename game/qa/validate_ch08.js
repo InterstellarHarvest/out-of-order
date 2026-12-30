@@ -35,6 +35,7 @@ const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '../..');
 const Rules = require('../js/rules.js');
+const FR = require('./final_release.js'); // the approved final release corrections (docs/121): FR64, FR65
 const { story, build } = require('../content/story.generated.js');
 
 const results = [];
@@ -121,7 +122,7 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
     && /^[0-9a-f]{40}$/.test(i.source.commit) && /^docs\/chapter-08\/artwork\/review\//.test(i.source.path) && !/preview|_[2-9]x|enlarg/i.test(i.source.path) && i.source.gitBlob === i.gitBlob));
   const foot = imgs.find((i) => i.key === 'scenes:neighborhood/service_footway');
   check(g, 'the service footway is the approved C02 v02 frame; no v01 candidate is named', foot && foot.sha256 === FOOTWAY_V02 && /C02_service_footway_v02_/.test(foot.source.path) && !imgs.some((i) => /C02_[a-z_]*v01/.test(i.source.path)), foot && foot.source.path);
-  for (const i of imgs) {
+  for (const i of FR.current(imgs)) {
     const f = path.join(ROOT, i.path), ok = fs.existsSync(f), buf = ok ? fs.readFileSync(f) : Buffer.alloc(0), p = ok ? png(buf) : {}, rec = record(i.key);
     const alpha = ok && ALPHA.includes(i.kind) ? alphaValues(buf) : null;
     check(g, i.key + ': installed byte for byte at its suggested path, native ' + SIZE[i.kind].join('x') + (ALPHA.includes(i.kind) ? ' RGBA, binary alpha, no hidden colour' : ' opaque') + '; the record integrated at this path, its notes naming these bytes first',
@@ -132,7 +133,7 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
   const onDisk = [];
   const walkDir = (d) => fs.existsSync(path.join(ROOT, d)) && fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walkDir(d + '/' + e.name) : onDisk.push(d + '/' + e.name)));
   ['scenes', 'focus', 'items', 'deaths'].forEach((t) => walkDir('art/' + t + '/Ch8_there_goes_the_neighborhood'));
-  check(g, 'the Chapter 8 art folders hold exactly the 39 approved files, nothing else', same(onDisk.sort(), imgs.map((i) => i.path).concat(COND.references.map((r) => r.path)).sort()), onDisk.length);
+  check(g, 'the Chapter 8 art folders hold exactly the 39 approved files and the FR64 lighting band (docs/121), nothing else', same(onDisk.sort(), imgs.map((i) => i.path).concat(COND.references.map((r) => r.path), FR.added.filter((r) => r.path.includes('/Ch8_')).map((r) => r.path)).sort()) && onDisk.length === 40, onDisk.length);
 }
 
 // 2. Conditional artwork --------------------------------------------------------------------------------------------
@@ -157,7 +158,7 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
   check(g, 'scope: Prologue + Chapters 1-9 in the allowlist, the lock and the build; nothing unconsumed', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
   check(g, 'the projection is pinned to storyboard ' + LOCK_PIN.slice(0, 7), LOCK.revision === LOCK_PIN, LOCK.revision);
   check(g, 'Chapter 8 keeps its canonical title and opens at ch8_arrival', (build.chapters.find((c) => c.id === CH) || {}).title === 'Chapter 8 — There Goes the Neighborhood' && C8.title === 'There Goes the Neighborhood' && C8.start === 'ch8_arrival');
-  check(g, 'no pending binding remains (Chapter 8 reconciled, docs/117 section 13; Chapter 9 too, docs/119 section 13); its conditional-art file is listed last', !('pendingArtBindings' in SET) && SET.conditionalArt.length === 4 && SET.conditionalArt[3] === COND_FILE);
+  check(g, 'no pending binding remains (Chapter 8 reconciled, docs/117 section 13; Chapter 9 too, docs/119 section 13); its conditional-art file is listed, before the final release corrections (docs/121)', !('pendingArtBindings' in SET) && SET.conditionalArt.length === 5 && SET.conditionalArt[3] === COND_FILE && SET.conditionalArt[4] === 'art/final_release.conditional-art.json');
   const prof = J('tools/story-import/ch08-arrival-profiles.json'), reads = new Set();
   scanJson(N, (k, v) => { if ((k === 'has' || k === 'lacks') && typeof v === 'string') reads.add(v); if ((k === 'show' || k === 'use') && v && typeof v === 'object' && !Array.isArray(v)) Object.keys(v).forEach((i) => reads.add(i)); });
   const kit = [...reads].filter((i) => !CH8_ITEMS.includes(i)).sort();
@@ -168,8 +169,8 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
 // 4. Build ------------------------------------------------------------------------------------------------------------
 {
   const g = 'build', mine = build.art.filter((a) => /neighborhood\/|\/ch8_/.test(a.path));
-  check(g, 'the build has the 34 story images (38 less the four deaths) integrated at their canonical paths, unbound, and B04a as a conditional reference; no binding remains in the build (Chapter 9 reconciled, docs/119 section 13)', mine.length === 35 && mine.filter((a) => a.conditional === COND_FILE).length === 1 && mine.filter((a) => !a.conditional && a.binding === undefined && a.status === 'integrated').length === 34 && build.art.every((a) => !a.binding || a.binding === 'art/home.provenance.json'), mine.length);
-  for (const i of PROV.images) {
+  check(g, 'the build has the 34 story images (38 less the four deaths) integrated at their canonical paths, unbound, B04a as a conditional reference and the FR64 lighting band as another (docs/121); no binding remains in the build (Chapter 9 reconciled, docs/119 section 13)', mine.length === 36 && mine.filter((a) => a.conditional === COND_FILE).length === 1 && mine.filter((a) => a.conditional === 'art/final_release.conditional-art.json').length === 1 && mine.filter((a) => !a.conditional && a.binding === undefined && a.status === 'integrated').length === 34 && build.art.every((a) => !a.binding || a.binding === 'art/home.provenance.json'), mine.length);
+  for (const i of FR.current(PROV.images)) {
     const b = build.art.filter((a) => a.path === i.path);
     if (i.kind === 'death-screen') check(g, i.key + ' left build.art (the death runtime shows it)', b.length === 0);
     else check(g, i.key + ' is built from its canonical path (no binding) at the approved bytes, integrated', b.length && b.every((a) => a.sha256 === i.sha256 && a.kind === i.kind && a.binding === undefined && a.status === 'integrated'));

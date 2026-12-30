@@ -34,6 +34,7 @@ const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '../..');
 const Rules = require('../js/rules.js');
+const FR = require('./final_release.js'); // the approved final release corrections (docs/121): FR59, FR60
 const { story, build } = require('../content/story.generated.js');
 
 const results = [];
@@ -86,6 +87,12 @@ const LOCK = J('story/canon.lock.json');
 const CH6 = story.chapters['chapter-06'];
 const N = CH6 ? CH6.nodes : {};
 const DEATHS = require('../content/death-presentations.generated.js').entries;
+// FR59: every state of the maintenance landing, in order, as built.
+const LANDING = 'art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing', LANDING_AT = ['ch6_scullery_walkway', 'ch6_pressure_handle_step', 'ch6_pressure_handle_hook', 'ch6_scullery_tray', 'ch6_scullery_tray_success'].map((n) => 'chapter-06:' + n);
+const FR59 = [
+  { id: 'maintenance_landing', layer: 'replace', path: LANDING + '.png', at: LANDING_AT, if: { notFlag: 'ch6_handwasher_restored', flagIs: ['ch6_pressure_handle_retrieved', false] } },
+  { id: 'maintenance_landing_retrieved', layer: 'replace', path: LANDING + '_retrieved.png', at: LANDING_AT, if: { flag: 'ch6_pressure_handle_retrieved', notFlag: 'ch6_handwasher_restored' } },
+  { id: 'maintenance_landing_standby', layer: 'replace', path: LANDING + '_standby.png', at: ['chapter-06:ch6_scullery_walkway'], if: { flag: 'ch6_handwasher_restored' } }];
 
 function record(key) {
   const g = key.slice(0, key.indexOf(':')), [id, v] = key.slice(key.indexOf(':') + 1).split('#');
@@ -141,14 +148,15 @@ function alphaValues(buf) {
 
 // 1b. Inventory enhancement artwork (docs/115) -------------------------------------------------------------------------
 {
-  const g = 'inventory-art', P = J(INV_PROV), imgs = P.images;
+  const g = 'inventory-art', P = J(INV_PROV), imgs = P.images; // FR60 (docs/121) corrected the voucher close-up: its bytes are checked against the correction
   check(g, 'the inventory provenance records the eight owner-approved item images, reconciled (it began as their pending binding)', P.schema === 'cyoa-art-provenance-v1' && imgs.length === 8
     && /^RECONCILED \(game docs\/115 section 9, 2026-12-13\)/.test(P.binding) && P.binding.includes(INV_RECONCILED) && /Earlier, PENDING INTEGRATION/.test(P.binding)
     && same(imgs.map((i) => i.key).sort(), CH6_ITEMS.flatMap((id) => ['items:' + id + '#inspect', 'items:' + id + '#slot']).sort()));
   const shas = [...new Set(imgs.map((i) => i.sha256))].sort();
   check(g, '8 distinct images, exactly the pinned set', shas.length === 8 && sha256(Buffer.from(shas.join('\n'))) === INV_SHA_SET, sha256(Buffer.from(shas.join('\n'))));
   const byPath = new Map(build.art.map((a) => [a.path, a]));
-  for (const i of imgs) {
+  check(g, 'each was registered from its inventory review at the enhancement revision', imgs.every((i) => i.registered.revision === REGISTERED_AT && /^assets\/selected\/pending-integration\/items\//.test(i.registered.path) && /^docs\/chapter-06\/artwork\/review\/inventory-157\//.test(i.source.path)));
+  for (const i of FR.current(imgs)) {
     const f = path.join(ROOT, i.path), ok = fs.existsSync(f), buf = ok ? fs.readFileSync(f) : Buffer.alloc(0), p = ok ? png(buf) : {}, rec = record(i.key);
     const named = rec && (/SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(rec.notes || '')) || [])[1];
     const slot = /#slot$/.test(i.key), alpha = ok && slot ? alphaValues(buf) : null;
@@ -156,7 +164,7 @@ function alphaValues(buf) {
       ok && sha256(buf) === i.sha256 && gitBlob(buf) === i.gitBlob && buf.length === i.bytes && p.depth === 8
       && (slot ? (p.w === 96 && p.h === 96 && p.type === 6 && alpha && same(alpha.vals, [0, 255]) && alpha.hidden === 0) : (p.w === 565 && p.h === 451 && (p.type === 2 || (p.type === 3 && !p.trns))))
       && rec && rec.status === 'integrated' && rec.assetPath === i.path && rec.suggestedFilename === i.path && named === i.sha256
-      && i.registered.revision === REGISTERED_AT && /^assets\/selected\/pending-integration\/items\//.test(i.registered.path) && /^docs\/chapter-06\/artwork\/review\/inventory-157\//.test(i.source.path) && i.source.gitBlob === i.gitBlob, { path: i.path, rec: rec && rec.status, alpha });
+      && i.source.gitBlob === i.gitBlob, { path: i.path, rec: rec && rec.status, alpha });
     const b = byPath.get(i.path);
     check(g, i.key + ': built from its canonical path, integrated, unbound', b && !b.binding && b.sha256 === i.sha256 && b.status === 'integrated');
   }
@@ -201,7 +209,7 @@ function alphaValues(buf) {
   // Chapters 7 (docs/116) and 8 (docs/117) add their conditional-art files and move the lock past the reconciliation; their own
   // pending bindings are reconciled too (docs/116 section 14, docs/117 section 13). Chapter 9 (docs/119) adds no conditional-art file; its
   // images are reconciled too (docs/119 section 13).
-  check(g, 'no Chapter 6 pending binding remains (the 76 Chapter 6 records reconciled in docs/114 section 14, the eight inventory images in docs/115 section 9, Chapter 7 in docs/116 section 14, Chapter 8 in docs/117 section 13, Chapter 9 in docs/119 section 13); the conditional-art files are listed', !('pendingArtBindings' in SET) && same(SET.conditionalArt, ['art/grand_bellevue.conditional-art.json', 'art/catering.conditional-art.json', 'art/transportation.conditional-art.json', 'art/neighborhood.conditional-art.json']));
+  check(g, 'no Chapter 6 pending binding remains (the 76 Chapter 6 records reconciled in docs/114 section 14, the eight inventory images in docs/115 section 9, Chapter 7 in docs/116 section 14, Chapter 8 in docs/117 section 13, Chapter 9 in docs/119 section 13); the conditional-art files are listed', !('pendingArtBindings' in SET) && same(SET.conditionalArt, ['art/grand_bellevue.conditional-art.json', 'art/catering.conditional-art.json', 'art/transportation.conditional-art.json', 'art/neighborhood.conditional-art.json', 'art/final_release.conditional-art.json']));
   check(g, '15 Chapter 6 cast display names, each used (6 portrait titles, 9 voices from the text)', same(Object.fromEntries(Object.entries(story.cast).filter(([k]) => /^ch6_/.test(k)).map(([k, v]) => [k, v.name]).sort()), Object.fromEntries(Object.entries(CAST).sort())));
   check(g, 'the six speakers have a portrait over their own conversation background', ['ch6_catering_supervisor', 'ch6_restroom_attendant', 'ch6_diner', 'ch6_beverage_representative', 'ch6_food_presenter', 'ch6_digestive_demonstrator'].every((s) => {
     const p = story.assets.portraits[s]; return p && p.poses.default && Object.keys(p.backgrounds).length === 1 && /^catering\//.test(Object.keys(p.backgrounds)[0]); }));
@@ -223,6 +231,7 @@ function alphaValues(buf) {
   for (const [sid, rec] of Object.entries(ART.scenes).filter(([k]) => /^catering\//.test(k))) {
     const built = (story.assets.sceneStates || {})[sid] || [];
     const want = (rec.states || []).map((st) => Object.assign({ id: st.id, layer: st.layer, path: st.suggestedFilename }, st.selection));
+    if (sid === 'catering/industrial_scullery') check(g, 'FR59 (docs/121): the maintenance landing has two exclusive pictures, handle on its hook until it is taken and an empty hook after', same(built.filter((st) => /^maintenance_landing/.test(st.id)), FR59));
     check(g, 'scene ' + sid + ': its ' + want.length + ' canonical states are built with their selections (at / if) and approved files', same(built, want), { built, want });
   }
   for (const [sk, list] of Object.entries(COND.states)) {

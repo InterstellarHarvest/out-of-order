@@ -691,7 +691,7 @@
       "mode": "dialogue",
       "scene": "pavilion_reboot/record_printer",
       "speaker": "pavilion_attendant",
-      "pose": "quiet",
+      "pose": "quiet_printer",
       "text": [
         {
           "desc": "For the first time, the attendant stops studying the slip and looks directly at you."

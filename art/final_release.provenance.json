@@ -1,0 +1,643 @@
+{
+  "schema": "cyoa-art-provenance-v1",
+  "handoff": "The 22 owner-approved final release artwork files, FR42-48, FR50-54, FR59, FR60 and FR62-65 (game docs/121, storyboard docs/162). FR41 installs no file: it shows the existing foyer pedestal layer once more.",
+  "sourceRepo": "InterstellarHarvest/out-of-order",
+  "copied": "byte-for-byte from the approved package docs/artwork-polish; no decode, re-encode, resize or metadata change",
+  "supersedes": "14 files replace an earlier approved image at the same path. The chapter provenance files keep the record of that image unchanged; `supersedes` names its bytes here and the game revision that still holds them. game/qa/final_release.js joins the two.",
+  "images": [
+    {
+      "issue": "FR42",
+      "action": "replace",
+      "kind": "portrait-view",
+      "key": "portraits:house:idle#views:house_of_tomorrow/dining",
+      "path": "art/portraits/Ch1_house_of_tomorrow/house/dining_conversation.png",
+      "sha256": "0e3aa7ad8a0fe628ffc1b80638abeea6e9b7f9e834a97b9b5dea32eeff519a78",
+      "gitBlob": "d520dbe3b17ac48ef5facaba8668149c2c6d5a03",
+      "bytes": 197154,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/A/v01/FR42.png",
+        "gitBlob": "d520dbe3b17ac48ef5facaba8668149c2c6d5a03"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "assets/selected/art/portraits/Ch1_house_of_tomorrow/house/dining_conversation.png"
+      },
+      "supersedes": {
+        "sha256": "33d7ed46c679bfbf9708edf84608cdf256a1eb22a213b55dd57825b9b6ec1f7a",
+        "gitBlob": "3d657c52c73dcaa7d01d5ab41412bbae300a4a74",
+        "bytes": 202869,
+        "game": "7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e"
+      }
+    },
+    {
+      "issue": "FR43",
+      "action": "replace",
+      "kind": "portrait-view",
+      "key": "portraits:house:idle#views:house_of_tomorrow/lounge",
+      "path": "art/portraits/Ch1_house_of_tomorrow/house/lounge_conversation.png",
+      "sha256": "8421714949c65cf6746fc231706a3589aec9a578a9bff9abab9fa876dc467115",
+      "gitBlob": "c4b0e46af2b1fe1d053dd6d985c4d16b0e50420a",
+      "bytes": 188312,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/A/v01/FR43.png",
+        "gitBlob": "c4b0e46af2b1fe1d053dd6d985c4d16b0e50420a"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "assets/selected/art/portraits/Ch1_house_of_tomorrow/house/lounge_conversation.png"
+      },
+      "supersedes": {
+        "sha256": "a3d55c565d98fa92a8829100e3f0d255b72ff2963b30dd505be687df3a358bbb",
+        "gitBlob": "ec20a4577c08982d7ba87b34ebfa609b5816036c",
+        "bytes": 194798,
+        "game": "7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e"
+      }
+    },
+    {
+      "issue": "FR44",
+      "action": "replace",
+      "kind": "death-screen",
+      "key": "deathScreens:house_of_tomorrow/rest_assured",
+      "path": "art/deaths/Ch1_house_of_tomorrow/rest_assured_voluntary.png",
+      "sha256": "ff3fe764d998506f5618f0833d6257f53dbe8fdd79158b654d46e0564e57609d",
+      "gitBlob": "97e702224aed661af559cac820e349c91bee4e1f",
+      "bytes": 105779,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/A/v01/FR44.png",
+        "gitBlob": "97e702224aed661af559cac820e349c91bee4e1f"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "assets/selected/art/deaths/Ch1_house_of_tomorrow/rest_assured_voluntary.png"
+      },
+      "supersedes": {
+        "sha256": "7f469efa40548568af5dfe3c11602b9c6293282d9574caa5f36fc37113e72d9c",
+        "gitBlob": "fe223d11d2b579777507762a2ddf885d6851d6c9",
+        "bytes": 105486,
+        "game": "7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e"
+      }
+    },
+    {
+      "issue": "FR45",
+      "action": "replace",
+      "kind": "scene",
+      "key": "scenes:workplace/exit",
+      "path": "art/scenes/Ch0_the_last_good_day/workplace/personal_effects_exit.png",
+      "sha256": "7092610d593d4c998f286fc0a9ef409e3d58384c669160891f22d8f33bdce704",
+      "gitBlob": "cf8781191c3d7323183d5b40bc662fd0174570bb",
+      "bytes": 65433,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/B/v01/FR45.png",
+        "gitBlob": "cf8781191c3d7323183d5b40bc662fd0174570bb"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "assets/selected/art/scenes/Ch0_the_last_good_day/workplace/personal_effects_exit.png"
+      },
+      "supersedes": {
+        "sha256": "ecf8f4af9d76304c2404be1de7e9e5713662675f9b13baab0bc15afd2e3dbc04",
+        "gitBlob": "c08ec7099603f07a572f0d1f33802aa3834ef8e5",
+        "bytes": 57323,
+        "game": "7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e"
+      }
+    },
+    {
+      "issue": "FR46",
+      "action": "replace",
+      "kind": "item-slot",
+      "key": "items:wc_key#slot",
+      "path": "art/items/Ch0_the_last_good_day/bathroom_pass_slot.png",
+      "sha256": "586cd7fe45df4a9e0e563ec9b2f500cc1000001c974a732bb7c0176abdc9b8db",
+      "gitBlob": "3d8585fde2b953c8e592f457c80cde60b036ce3b",
+      "bytes": 8130,
+      "width": 96,
+      "height": 96,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/B/v01/FR46.png",
+        "gitBlob": "3d8585fde2b953c8e592f457c80cde60b036ce3b"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "assets/selected/art/items/Ch0_the_last_good_day/bathroom_pass_slot.png"
+      },
+      "supersedes": {
+        "sha256": "5ad9b6f94328d645173b4f0476f4bdde0bac07d4415ab2c7afcba36e8494355d",
+        "gitBlob": "8941c2e67b761f525d70fa0629f8120d2930fd37",
+        "bytes": 8985,
+        "game": "7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e"
+      }
+    },
+    {
+      "issue": "FR47",
+      "action": "replace",
+      "kind": "scene",
+      "key": "scenes:biology_park/groundskeeper",
+      "path": "art/scenes/Ch2_biology_park/planting/groundskeeper.png",
+      "sha256": "b1419c4c929eef9ba6a3b051b0edda3ccb2683b7e323672d67ea3c99a0499af7",
+      "gitBlob": "b9e428dfddec59a3826ec57f7c1fa59abe8aa7fe",
+      "bytes": 83239,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/B/v01/FR47.png",
+        "gitBlob": "b9e428dfddec59a3826ec57f7c1fa59abe8aa7fe"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "assets/selected/art/scenes/Ch2_biology_park/planting/groundskeeper.png"
+      },
+      "supersedes": {
+        "sha256": "5f3ff412dff5b710bfbbe7a33c6f4b4de0ee815208b7854c393b546212371e95",
+        "gitBlob": "175c2c3f6701daeee3750982c311187b670ebdad",
+        "bytes": 64429,
+        "game": "7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e"
+      }
+    },
+    {
+      "issue": "FR48",
+      "action": "add",
+      "kind": "portrait",
+      "key": "portraits:pavilion_attendant:quiet_printer",
+      "path": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/quiet_printer.png",
+      "sha256": "25bf408b5ce26bb8c86270eb2d6098fbc53a9db43d4397c6780236d2aaafccb3",
+      "gitBlob": "caf837f20b46cac9769bae8cbb468a265ce2f3fd",
+      "bytes": 56224,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGBA",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/B/v01/FR48.png",
+        "gitBlob": "caf837f20b46cac9769bae8cbb468a265ce2f3fd"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "assets/selected/art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/quiet_printer.png"
+      }
+    },
+    {
+      "issue": "FR50",
+      "action": "replace",
+      "kind": "scene-state",
+      "key": "scenes:grand_bellevue/bridal_lavatory#states:redesign_20261201_base",
+      "path": "art/scenes/Ch4_something_old_something_sold/bridal_suite/bridal_lavatory_redesign_20261201_base.png",
+      "sha256": "a67cafda954bc7aacee6f15ea5f983f09d28d0c8b61c5a70537c1f0b4662ae26",
+      "gitBlob": "04f353576d53d3201e3ce73ea5734c0bdd3c7b39",
+      "bytes": 32775,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/C/v01/FR50.png",
+        "gitBlob": "04f353576d53d3201e3ce73ea5734c0bdd3c7b39"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "assets/selected/art/scenes/Ch4_something_old_something_sold/bridal_suite/bridal_lavatory_redesign_20261201_base.png"
+      },
+      "supersedes": {
+        "sha256": "dd319695373e354bd2574c8a72c1980f15012508efadf35cab6f58a7c4a00e09",
+        "gitBlob": "ec5eb3b658822e4213e42bc08bf73c7d0d6b07e2",
+        "bytes": 34488,
+        "game": "7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e"
+      }
+    },
+    {
+      "issue": "FR51",
+      "action": "replace",
+      "kind": "scene",
+      "key": "scenes:security_park/control_cabinet",
+      "path": "art/scenes/Ch5_for_your_protection/pavilion/control_cabinet.png",
+      "sha256": "9cab5b1f153e02915e254e9bf08ad7eadbf1a23b5dc7833f0ffa62ba63320b46",
+      "gitBlob": "f4c55728ab2224df2b3f5866b38291cf1ba6a98c",
+      "bytes": 21935,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/C/v01/FR51.png",
+        "gitBlob": "f4c55728ab2224df2b3f5866b38291cf1ba6a98c"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "assets/selected/art/scenes/Ch5_for_your_protection/pavilion/control_cabinet.png"
+      },
+      "supersedes": {
+        "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0",
+        "gitBlob": "d0516e2baa1f636f01bd156bc776f064943d41ab",
+        "bytes": 22480,
+        "game": "7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e"
+      }
+    },
+    {
+      "issue": "FR52",
+      "action": "replace",
+      "kind": "scene",
+      "key": "scenes:security_park/fence_mechanism",
+      "path": "art/scenes/Ch5_for_your_protection/fence/fence_mechanism.png",
+      "sha256": "23652e6846b00fc6a5795e7ad83a735cbfae4f637da80f3119aece57cb0313fa",
+      "gitBlob": "b71713b5aea34149b69a279289a65d0737660bfb",
+      "bytes": 63777,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/C/v01/FR52.png",
+        "gitBlob": "b71713b5aea34149b69a279289a65d0737660bfb"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "assets/selected/art/scenes/Ch5_for_your_protection/fence/fence_mechanism.png"
+      },
+      "supersedes": {
+        "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3",
+        "gitBlob": "760786a8af6f9002e8524e4dd3cc05df81c5878e",
+        "bytes": 83949,
+        "game": "7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e"
+      }
+    },
+    {
+      "issue": "FR53",
+      "action": "replace",
+      "kind": "scene",
+      "key": "scenes:security_park/boathouse_storage_cage",
+      "path": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_storage_cage.png",
+      "sha256": "5f7458506ce3e06b022ce5804fbb58ed964c7904265effda7ad9afe3d5470ab4",
+      "gitBlob": "fc5058bb3b4ffb8996b42e897fbaf358f79f738c",
+      "bytes": 56453,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/C/v01/FR53.png",
+        "gitBlob": "fc5058bb3b4ffb8996b42e897fbaf358f79f738c"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "assets/selected/art/scenes/Ch5_for_your_protection/boathouse/boathouse_storage_cage.png"
+      },
+      "supersedes": {
+        "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa",
+        "gitBlob": "bc5f262b2b289c0ce51da39ff1024e919d7b17c0",
+        "bytes": 58561,
+        "game": "7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e"
+      }
+    },
+    {
+      "issue": "FR54",
+      "action": "replace",
+      "kind": "scene",
+      "key": "scenes:security_park/boathouse_collection_bay",
+      "path": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_collection_bay.png",
+      "sha256": "8847afddb182a2df7d7e354ebcc863f4d83aefdd1ece7a1fda819661b1761759",
+      "gitBlob": "53bfacd4bbd7d23264f97cf88bd95975643d5a7f",
+      "bytes": 75116,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/C/v01/FR54.png",
+        "gitBlob": "53bfacd4bbd7d23264f97cf88bd95975643d5a7f"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "assets/selected/art/scenes/Ch5_for_your_protection/boathouse/boathouse_collection_bay.png"
+      },
+      "supersedes": {
+        "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa",
+        "gitBlob": "bc5f262b2b289c0ce51da39ff1024e919d7b17c0",
+        "bytes": 58561,
+        "game": "7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e"
+      }
+    },
+    {
+      "issue": "FR59",
+      "action": "add",
+      "kind": "scene-state",
+      "key": "scenes:catering/industrial_scullery#states:maintenance_landing_retrieved",
+      "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing_retrieved.png",
+      "sha256": "3cc0dcd2ac40e5844c2ae877c195869698394e0faca09ecf19f5d4fae8075789",
+      "gitBlob": "acb9cc37557ae69f36e3931af04dd9a44731c84e",
+      "bytes": 84848,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/D/v01/FR59.png",
+        "gitBlob": "acb9cc37557ae69f36e3931af04dd9a44731c84e"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "assets/selected/art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing_retrieved.png"
+      }
+    },
+    {
+      "issue": "FR60",
+      "action": "replace",
+      "kind": "item-inspect",
+      "key": "items:ch6_complimentary_dinner_voucher#inspect",
+      "path": "art/items/Ch6_at_your_service/ch6_complimentary_dinner_voucher_inspect.png",
+      "sha256": "f17207afd33b398eb7406746b04372809c5125c09e27c89a6d0cddf0707b2be4",
+      "gitBlob": "fcdb445ca93021970c2f2d44dd5c144e959f9198",
+      "bytes": 142796,
+      "width": 565,
+      "height": 451,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/D/v01/FR60.png",
+        "gitBlob": "fcdb445ca93021970c2f2d44dd5c144e959f9198"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "assets/selected/art/items/Ch6_at_your_service/ch6_complimentary_dinner_voucher_inspect.png"
+      },
+      "supersedes": {
+        "sha256": "b945c29050eb7ddccc339d71eaf344ae2d40ac35630e7b5383b10a0f687f071b",
+        "gitBlob": "2b4f251b053764341a3413ffc45ee021ca01c41a",
+        "bytes": 139850,
+        "game": "7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e"
+      }
+    },
+    {
+      "issue": "FR62",
+      "action": "replace",
+      "kind": "scene",
+      "key": "scenes:transportation/auto_approach",
+      "path": "art/scenes/Ch7_going_nowhere/car/auto_approach.png",
+      "sha256": "6bcadeac78cf966e1fee8de099b4a15e3c942758438e350adbdd3bff7d30d946",
+      "gitBlob": "0c1f985524ba10ce0ac8ba072133380dd1e5f0c6",
+      "bytes": 136400,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/D/v01/FR62-Base.png",
+        "gitBlob": "0c1f985524ba10ce0ac8ba072133380dd1e5f0c6"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "assets/selected/art/scenes/Ch7_going_nowhere/car/auto_approach.png"
+      },
+      "supersedes": {
+        "sha256": "89f1047d022d23c563ba888acd847f62f8bde7dafb99aed7576337ef1bb709e7",
+        "gitBlob": "a04b9dec0a02574469a0532488348692861f8767",
+        "bytes": 134550,
+        "game": "7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e"
+      }
+    },
+    {
+      "issue": "FR62",
+      "action": "add",
+      "kind": "conditional-scene",
+      "conditional": "auto_approach_fedora",
+      "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_fedora.png",
+      "sha256": "14a5c04c9a932217a31e2a1df37b67cd98595801436680c0284a7da2c59d4dc6",
+      "gitBlob": "7c7a083fe130ba397fea0445b6ce5e7db5ab76c9",
+      "bytes": 136379,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/D/v01/FR62-Hat.png",
+        "gitBlob": "7c7a083fe130ba397fea0445b6ce5e7db5ab76c9"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/final-release/chapter-07/auto_approach_fedora.png"
+      }
+    },
+    {
+      "issue": "FR62",
+      "action": "add",
+      "kind": "conditional-scene",
+      "conditional": "auto_approach_periscope_taken",
+      "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_periscope_taken.png",
+      "sha256": "c126b6e7b58aabd10cd470a89e8fe7afd847f05f81a9c0e60ad96eae704ebaa9",
+      "gitBlob": "ce373bb1420665ddb21cdc7abc6dbd8ff02eb410",
+      "bytes": 135754,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/D/v01/FR62-Taken.png",
+        "gitBlob": "ce373bb1420665ddb21cdc7abc6dbd8ff02eb410"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/final-release/chapter-07/auto_approach_periscope_taken.png"
+      }
+    },
+    {
+      "issue": "FR62",
+      "action": "add",
+      "kind": "conditional-scene",
+      "conditional": "auto_approach_wood",
+      "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_wood.png",
+      "sha256": "1f308f482af941445f3498f2e2a7ae44c68feb488b614bea194e572fb946bfa3",
+      "gitBlob": "d4b69fb70bdadce8a5116435a124aabe3f501b6e",
+      "bytes": 136441,
+      "width": 314,
+      "height": 206,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/D/v01/FR62-Ball.png",
+        "gitBlob": "d4b69fb70bdadce8a5116435a124aabe3f501b6e"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/final-release/chapter-07/auto_approach_wood.png"
+      }
+    },
+    {
+      "issue": "FR63",
+      "action": "add",
+      "kind": "conditional-focus",
+      "conditional": "car_toilet_convenience_manual",
+      "path": "art/focus/Ch7_going_nowhere/car/car_toilet_convenience_manual.png",
+      "sha256": "475e6ee12a6c2d97c6fb848a212ef9eec1ed6cef8832bd6cfbf8cbf55f465f07",
+      "gitBlob": "5db0725bb1035d1df3860909db6bab887603b2c8",
+      "bytes": 123965,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/D/v01/FR63-Manual.png",
+        "gitBlob": "5db0725bb1035d1df3860909db6bab887603b2c8"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/final-release/chapter-07/car_toilet_convenience_manual.png"
+      }
+    },
+    {
+      "issue": "FR63",
+      "action": "add",
+      "kind": "conditional-focus",
+      "conditional": "car_toilet_convenience_purge",
+      "path": "art/focus/Ch7_going_nowhere/car/car_toilet_convenience_purge.png",
+      "sha256": "a636742ff969736cd6c102de994b87047032a8121f5a37b4ba4f20fbf40090de",
+      "gitBlob": "f8e97c649764c40e70b054926ff18d5e2033f3d3",
+      "bytes": 124008,
+      "width": 564,
+      "height": 278,
+      "colorType": "RGB",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/D/v01/FR63-Purge.png",
+        "gitBlob": "f8e97c649764c40e70b054926ff18d5e2033f3d3"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/final-release/chapter-07/car_toilet_convenience_purge.png"
+      }
+    },
+    {
+      "issue": "FR64",
+      "action": "add",
+      "kind": "conditional-scene",
+      "conditional": "street_lighting_band",
+      "path": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/street_lighting_band.png",
+      "sha256": "4eff6bf9af02c2246fcd31f68e9f16d3f30538836c81e2c627bf2083e186bdb4",
+      "gitBlob": "8b90923528fb57dec2d0663ced0a453ee641078f",
+      "bytes": 22474,
+      "width": 314,
+      "height": 206,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/E/v01/FR64.png",
+        "gitBlob": "8b90923528fb57dec2d0663ced0a453ee641078f"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/final-release/chapter-08/street_lighting_band.png"
+      }
+    },
+    {
+      "issue": "FR65",
+      "action": "replace",
+      "kind": "focus",
+      "key": "focus:neighborhood/news_sample",
+      "path": "art/focus/Ch8_there_goes_the_neighborhood/shops/news_sample.png",
+      "sha256": "c966188ce604cdd434514be55b8cdc1914f71864d70bfd6b17c1a9b55237c584",
+      "gitBlob": "58f03b5fc61d91dc813f6a7590889186d22f0099",
+      "bytes": 49411,
+      "width": 564,
+      "height": 278,
+      "colorType": "indexed",
+      "source": {
+        "repo": "InterstellarHarvest/out-of-order",
+        "ref": "art/final-release-polish-20261230",
+        "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+        "path": "docs/artwork-polish/E/v01/FR65.png",
+        "gitBlob": "58f03b5fc61d91dc813f6a7590889186d22f0099"
+      },
+      "registered": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "assets/selected/art/focus/Ch8_there_goes_the_neighborhood/shops/news_sample.png"
+      },
+      "supersedes": {
+        "sha256": "13756be12bcfaaa66ac34244d57ebeef3b7fd19a9b0a97cfcc1a89d8b9366b96",
+        "gitBlob": "a158d49b7ae598f0363457cb9d019a3a439f1d00",
+        "bytes": 49130,
+        "game": "7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e"
+      }
+    }
+  ]
+}

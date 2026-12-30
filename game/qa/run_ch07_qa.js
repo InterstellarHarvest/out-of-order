@@ -366,7 +366,8 @@ const server = http.createServer((req, res) => {
     const want = PROV.images.map((i) => i.path);
     const missed = want.filter((p) => !shown.has(p));
     check(B, 'coverage', 'every Chapter 7 image of the provenance (' + want.length + ': scenes, states, portraits, the whole view, Focus, items, deaths) was shown and pixel-compared (items: decoded at native size)', !missed.length, missed);
-    const refs = COND.references.filter((r) => !r.unbound).map((r) => r.path);
+    const refs = COND.references.filter((r) => !r.unbound).map((r) => r.path)
+      .concat(require('./final_release.js').added.filter((r) => r.path.includes('/Ch7_')).map((r) => r.path)); // + the counter details and selector close-ups (docs/121, FR62, FR63)
     const refMissed = refs.filter((p) => !shown.has(p) && !typed.has(p));
     check(B, 'coverage', 'every bound conditional reference (' + refs.length + ') was on screen: ' + refs.filter((p) => shown.has(p)).length + ' at rest (pixel-compared), the rest as their text beat typed', !refMissed.length, refMissed);
     check(B, 'coverage', 'no unbound result cue (owner ruling 4) was ever on screen', COND.references.filter((r) => r.unbound).every((r) => !shown.has(r.path) && !typed.has(r.path)));

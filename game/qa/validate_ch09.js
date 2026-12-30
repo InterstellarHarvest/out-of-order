@@ -152,7 +152,7 @@ const inputs = (s) => { const v = Rules.view(story, s); return v.cards.filter((c
   check(g, 'scope: Prologue + Chapters 1-9 in the allowlist, the lock and the build; nothing unconsumed', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
   check(g, 'the projection is pinned to storyboard ' + LOCK_PIN.slice(0, 7), LOCK.revision === LOCK_PIN, LOCK.revision);
   check(g, 'Chapter 9 keeps its canonical title and opens at ch9_front_door', (build.chapters.find((c) => c.id === CH) || {}).title === 'Chapter 9 — Home, Sweet Home' && C9.title === 'Home, Sweet Home' && C9.start === START_NODE);
-  check(g, 'no pending binding remains (Chapter 9 reconciled, docs/119 section 13); no conditional-art file was added', !('pendingArtBindings' in SET) && SET.conditionalArt.length === 4 && !SET.conditionalArt.some((f) => /home/.test(f)));
+  check(g, 'no pending binding remains (Chapter 9 reconciled, docs/119 section 13); no conditional-art file was added for it (the fifth, docs/121, touches no Chapter 9 surface)', !('pendingArtBindings' in SET) && SET.conditionalArt.length === 5 && !/chapter-09|"base": "home/.test(fs.readFileSync(path.join(ROOT, SET.conditionalArt[4]), 'utf8')) && !SET.conditionalArt.some((f) => /home/.test(f)));
   const items = new Set(), flags = new Set();
   scanJson(N, (k, v) => { if ((k === 'has' || k === 'lacks') && typeof v === 'string') items.add(v); if ((k === 'show' || k === 'use') && v && typeof v === 'object' && !Array.isArray(v)) Object.keys(v).forEach((i) => items.add(i));
     if ((k === 'flag' || k === 'notFlag') && typeof v === 'string') flags.add(v); if (k === 'flagIs' && Array.isArray(v)) flags.add(v[0]); });

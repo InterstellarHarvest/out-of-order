@@ -27,6 +27,7 @@ const vm = require('vm');
 const crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '../..');
 const Rules = require('../js/rules.js');
+const FR = require('./final_release.js'); // the approved final release corrections (docs/121): FR51-FR54
 const { story, build } = require('../content/story.generated.js');
 
 const results = [];
@@ -79,9 +80,9 @@ function png(buf) { return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), d
   check(g, '66 distinct images, exactly the pinned set', shas.length === 66 && sha256(Buffer.from(shas.join('\n'))) === SHA_SET);
   check(g, 'every image was copied from the pinned registration and has an immutable review source commit', imgs.every((i) => i.registered.revision === REGISTERED && /^[0-9a-f]{40}$/.test(i.source.commit) && /^docs\/chapter-05\/art-review\//.test(i.source.path) && i.source.gitBlob === i.gitBlob));
   const reuses = imgs.filter((i) => i.reuse);
-  check(g, '17 intentional reuses, each exactly its anchor\'s bytes, anchors integrated, reuses still reused', reuses.length === 17 && reuses.every((i) => { const a = imgs.find((x) => x.key === i.reuse); return a && !a.reuse && a.sha256 === i.sha256 && record(a.key).status === 'integrated' && record(i.key).status === 'reused'; }));
+  check(g, '17 intentional reuses as approved, each exactly its anchor\'s bytes, anchors integrated; 13 still reused, the four corrected ones (FR51-FR54, docs/121) now integrated with a picture of their own', reuses.length === 17 && reuses.every((i) => { const a = imgs.find((x) => x.key === i.reuse); return a && !a.reuse && a.sha256 === i.sha256 && record(a.key).status === 'integrated' && record(i.key).status === (FR.byPath.has(i.path) ? 'integrated' : 'reused'); }) && same(reuses.filter((i) => FR.byPath.has(i.path)).map((i) => FR.byPath.get(i.path).issue).sort(), ['FR51', 'FR52', 'FR53', 'FR54']));
   check(g, 'the 17 reuses are scenes; distinct anchors 39 + 1 state + 26 others = 66', reuses.every((i) => i.kind === 'scene') && new Set(imgs.filter((i) => i.kind === 'scene' && !i.reuse).map((i) => i.sha256)).size === 39);
-  for (const i of imgs) {
+  for (const i of FR.current(imgs)) {
     const f = path.join(ROOT, i.path), ok = fs.existsSync(f), buf = ok ? fs.readFileSync(f) : Buffer.alloc(0), p = ok ? png(buf) : {}, rec = record(i.key);
     const named = rec && (/SHA-256[^0-9a-f]{0,3}([0-9a-f]{64})/.exec(String(rec.notes || '')) || [])[1];
     const opaque = SIZE[i.kind] && !['portrait-pose', 'item-slot'].includes(i.kind);
@@ -116,7 +117,7 @@ function png(buf) { return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), d
 // 3. Build ------------------------------------------------------------------------------------------------------
 {
   const g = 'build', byPath = new Map(build.art.map((a) => [a.path, a]));
-  for (const i of PROV.images.filter((x) => x.kind !== 'death-screen')) {
+  for (const i of FR.current(PROV.images).filter((x) => x.kind !== 'death-screen')) {
     const b = byPath.get(i.path);
     check(g, i.key + ' is built from its canonical path (no binding) at the approved bytes, ' + STATUS(i), b && b.binding === undefined && b.sha256 === i.sha256 && b.status === STATUS(i));
   }
