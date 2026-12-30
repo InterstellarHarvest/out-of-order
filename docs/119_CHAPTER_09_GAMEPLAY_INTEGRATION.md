@@ -168,14 +168,56 @@ The two surviving endings are not deaths. They have no popup and no restore poin
 
 ## 8. Transitions and saves
 
-- **Form 27B-6** plays once at the boundary, with ten chapters and `09 HOME, SWEET HOME` typed as the new row.
+- **Form 27B-6** plays once at the boundary, with ten chapters and `09 HOME SWEET HOME` typed as the new row (the form prints titles without commas).
 - **The front door** crosses with inventory, item marks, flags, checks and seed unchanged. The four Chapter 8 fatal endings do not lead on.
 - **Saves from main.** 109 Chapter 8 saves written by game main `7961a19` migrate at the same node with everything kept. Its four recorded walks still reach the front door, which now continues into Chapter 9. A save resting on main's last screen, the front door with BEGIN AGAIN, now offers CONTINUE.
 - **BEGIN AGAIN** at any Chapter 9 ending starts a new playthrough at the Prologue.
 
 ## 9. QA
 
-RESULTS_PLACEHOLDER
+All runs were local: macOS, Node 20.20.2, Chromium + Firefox, muted. No paid CI was used; CI skips draft PRs. Every result below is on the final build, content `32f44aeb1bb0`.
+
+| Chapter 9 | Result |
+|---|---|
+| **`validate_ch09` (new)** | **220/220**: 8,234 states of the chapter from 30 arrival profiles, 644 final clocks, 1,000 endings |
+| **`run_ch09_qa` (new)** | **Chromium 476/476, Firefox 476/476** |
+| The hold, measured in the browser | one hold per ending C, six seconds (6.0 to 6.4 s allowed), typed and with the typing skipped; a click, Enter, Space, skip and choose during it change nothing; a reload during or after it is not held again |
+
+| Content job (every step of `qa.yml`) | Result |
+|---|---|
+| Import, `sync.js verify`, `verify --online`, glyph ink | pass |
+| Story import suite | 111/111 |
+| `validate_ch08`, `validate_ch07`, `validate_ch06`, `validate_ch06_inventory` | 291/291, 767/767, 389/389, 233/233 |
+| `validate_ch05`, `validate_ch04_redesign`, `validate_ch03` | 270/270, 533/533, 453/453 |
+| `validate_story`, `validate_route` (v1 and v2), `validate_ch02_routes` | 195/195, 49/49 and 49/49, 157/157 |
+| `validate_ch01_art`, `validate_ch02_art`, `validate_art_layout` | 261/261, 326/326, 12/12 |
+| `validate_locked_cards`, `validate_main_menu`, `validate_death_controls` | 13/13, 20/20, 45/45 |
+| `validate_presentation_capabilities`, `validate_assets`, `qa-sync`, CI artifact policy | 33/33, 62/62, pass, 272/272 |
+
+| Earlier chapters in the browser (Chromium + Firefox) | Result |
+|---|---|
+| `run_ch08_qa` | 610/610 in each (it now crosses the front door into Chapter 9) |
+| `run_ch07_qa` | 630/630 in each |
+| `run_ch06_qa`, `run_ch06_inventory_qa` | 187/187 in each, 166/166 |
+| `run_ch05_qa`, `run_ch04_qa` | 65/65 in each, 112/112 in each |
+| `run_ch03_qa`, `run_ch02_routes_qa`, `run_ch02_art_qa` | 248/248, 346/346, 224/224 |
+| `run_ch01_routes_qa`, `run_ch01_art_qa` | 154/154, 164/164 |
+| `run_story_qa` (the whole story, now to a Chapter 9 ending) | 76/76 in each |
+| `run_death_controls_qa`, `run_end_presentation_qa`, `run_presentation_qa` | 106/106, pass, 28/28 |
+| `run_printer_preload_qa`, `run_locked_cards_qa`, `run_main_menu_qa` | 60/60, 147/147, 64/64 |
+| `validate_assets` with browsers, M2 reception fixture, polish lab | 100/100, 528/528, 143/143 |
+| Layout lab | only its 8 known failures, as on main |
+
+| Other | Result |
+|---|---|
+| Review starts: full rebuild | 648 starts, 69 of them Chapter 9 |
+| Public site rehearsal (`tools/pages/site.js build` and `check`; nothing deployed) | pass: 861 files, all ten chapters preload, 685 images decode |
+| Storyboard PR #105 | all 29 review steps pass locally and in its CI |
+
+- **How the runs were split.** Independent suites ran at the same time. For the long suites Chromium and Firefox ran as separate processes. No check was skipped or shortened.
+- **Updated expectations in older suites.** Chapter 8's front door now leads into Chapter 9, and chapter lists, totals and pins include Chapter 9. The one pending art binding is Chapter 9's. No check was removed. One named exception was added in the form earlier chapters use: the card id `done` in the engine-vocabulary check.
+- **`qa-sync`** used a made-up Chapter 9 as its unauthorized chapter. It now uses a made-up Chapter 10.
+- **Faults found by the new suites during the work**, both fixed and described in section 3: the empty passage that stalled the game at the parcel hatch, and the sign that ran into the narration.
 
 ## 10. Reviewing
 
@@ -187,10 +229,20 @@ RESULTS_PLACEHOLDER
    - **Chapter 9 inventory**, **hidden rolls** (each check, passing and failing) and the **fatal ending**.
 3. Each start stands one input before its moment, and its note names that input. Twelve starts use one of the walk's arrival profiles, because no genuine review playthrough carries that item or flag; they say so.
 4. To play from the beginning, open `/game/index.html`.
+5. Screenshots: branch [`review/ch09-gameplay-captures-20261229`](https://github.com/InterstellarHarvest/out-of-order/tree/review/ch09-gameplay-captures-20261229), screenshots only, never merged. Sections 4 to 7 there show the final clock, the hold, both endings and the fatality.
 
 ## 11. Remaining issues
 
-REMAINING_PLACEHOLDER
+None of these blocks the merge. Items 1 to 3 are for the owner to confirm.
+
+1. **Applied without a ruling, in the form of earlier rulings.** The sign paragraph in the household notice, the two importer-contract corrections, the curly quotation marks and the empty-passage fix (section 3). Each is recorded and reversible.
+2. **The suspension notice is read in the hall.** A choice's result is typed after the move to the next scene, as everywhere in the game. So AUTOMATIC SERVICES SUSPENDED and the line after it appear in the hall, above the ending's own paragraph, not at the clock.
+3. **The form prints `09 HOME SWEET HOME`.** Form 27B-6 prints titles without commas, as it does for Chapter 4.
+4. **A sign's own line breaks are paragraph breaks.** Each line of a multi-line sign stands alone with a blank line between, as in Chapter 8.
+5. **Rooms do not change after small actions.** The plant on the sill, the jug, the boathook and the opened parcel hatch are told in text. This follows the approved artwork plan, whose only variants are the two bathroom states.
+6. **The preview banner.** The game still shows "DRAFT PLAYABLE PREVIEW - NOT APPROVED CANON" (owner's ruling of 2026-12-27: until final release preparation). Chapter 9 completes the story, so that decision is now due.
+7. **No end screen.** Each ending offers BEGIN AGAIN, as authored. There are no credits or closing card.
+8. **Older open items, unrelated to Chapter 9:** issue #42 (a Firefox timing race in the M2 fixture; it passed in this run) and the layout lab's 8 known failures. Both exist on main.
 
 ## 12. Merge and reconciliation (after the owner's approval)
 
