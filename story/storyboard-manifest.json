@@ -53,6 +53,12 @@
       "title": "Chapter 8 — There Goes the Neighborhood",
       "file": "chapters/chapter-08.draft.json",
       "status": "draft"
+    },
+    {
+      "id": "chapter-09",
+      "title": "Chapter 9 — Home, Sweet Home",
+      "file": "chapters/chapter-09.draft.json",
+      "status": "draft"
     }
   ],
   "items": "items.draft.json",

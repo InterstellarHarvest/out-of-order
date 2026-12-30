@@ -1,6 +1,6 @@
 {
   "schema": "cyoa-story-sync-config-v1",
-  "about": "Which canonical storyboard chapters this game build consumes (docs/97). Chapter 3 (the approved reboot) was added on explicit owner authorization (Nate, 2026-11-20; docs/104), Chapter 4 on Nate's authorization of game issue #27 (2026-11-26; docs/107), Chapter 5 on Nate's authorization of its gameplay integration on review branches (2026-12-04; docs/109), Chapter 6 on the owner's authorization of its gameplay integration on review branches (2026-12-09; docs/114), Chapter 7 on the owner's approval of its artwork, popup copy and gameplay integration on review branches (2026-12-19; docs/116), and Chapter 8 on the owner's approval of its narrative, artwork, popup copy and gameplay integration on review branches (2026-12-27; docs/117): add a chapter here only on such an authorization. deathPresentations: the canonical death-popup export (public docs/104) is projected for the consumed chapters only and compiled to a runtime module (docs/98).",
+  "about": "Which canonical storyboard chapters this game build consumes (docs/97). Chapter 3 (the approved reboot) was added on explicit owner authorization (Nate, 2026-11-20; docs/104), Chapter 4 on Nate's authorization of game issue #27 (2026-11-26; docs/107), Chapter 5 on Nate's authorization of its gameplay integration on review branches (2026-12-04; docs/109), Chapter 6 on the owner's authorization of its gameplay integration on review branches (2026-12-09; docs/114), Chapter 7 on the owner's approval of its artwork, popup copy and gameplay integration on review branches (2026-12-19; docs/116), Chapter 8 on the owner's approval of its narrative, artwork, popup copy and gameplay integration on review branches (2026-12-27; docs/117), and Chapter 9 on the owner's approval of its narrative, artwork, popup copy and gameplay integration on review branches (2026-12-29; docs/119): add a chapter here only on such an authorization. deathPresentations: the canonical death-popup export (public docs/104) is projected for the consumed chapters only and compiled to a runtime module (docs/98).",
   "repo": "InterstellarHarvest/CYOA-storyboard",
   "gameRepo": "InterstellarHarvest/out-of-order",
   "chapters": [
@@ -12,7 +12,8 @@
     "chapter-05",
     "chapter-06",
     "chapter-07",
-    "chapter-08"
+    "chapter-08",
+    "chapter-09"
   ],
   "gameOwned": [
     "story/runtime-settings.json"

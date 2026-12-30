@@ -1361,6 +1361,39 @@
       },
       "popupStatus": "owner-approved",
       "readyForGameplay": true
+    },
+    {
+      "id": "chapter-09:ch9_f01",
+      "when": {
+        "end": "chapter-09:ch9_f01"
+      },
+      "title": "SIGNED FOR",
+      "body": [
+        "Your delivery has reached the correct address."
+      ],
+      "narrativeBeat": "Your delivery has reached the correct address.",
+      "artwork": {
+        "id": "home/ch9_signed_for",
+        "status": "approved",
+        "dimensions": [
+          314,
+          206
+        ],
+        "scale": 2,
+        "selectedPath": "docs/chapter-09/artwork/review/batch-d/Ch9_home_sweet_home/deaths/D02_signed_for_v01_314x206.png",
+        "generatedPath": null,
+        "proposedPath": "art/deaths/Ch9_home_sweet_home/ch9_signed_for.png",
+        "selectedSource": {
+          "repository": "InterstellarHarvest/CYOA-storyboard",
+          "branch": "art/ch09-home-sweet-home-review-20261229",
+          "path": "docs/chapter-09/artwork/review/batch-d/Ch9_home_sweet_home/deaths/D02_signed_for_v01_314x206.png",
+          "gitBlob": "825a3c59b310b2a54391338e0c7ec9cf9cc45a85",
+          "sha256": "0339b47c3eecb0360cd43951f32b2e8e682811fb4f018aab0a44eba8aaeb0d08",
+          "dimensions": "314x206"
+        }
+      },
+      "popupStatus": "owner-approved",
+      "readyForGameplay": true
     }
   ]
 }

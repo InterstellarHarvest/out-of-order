@@ -195,12 +195,13 @@ function alphaValues(buf) {
 // 3. Registry and scope -----------------------------------------------------------------------------------------
 {
   const g = 'registry', CFG = J('tools/story-sync/config.json'), SET = J('story/runtime-settings.json');
-  const all = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05', 'chapter-06', 'chapter-07', 'chapter-08'];
-  check(g, 'scope: Prologue + Chapters 1-8 in the allowlist, the lock and the build (Chapter 7 since docs/116, Chapter 8 since docs/117); nothing unconsumed', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
+  const all = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05', 'chapter-06', 'chapter-07', 'chapter-08', 'chapter-09'];
+  check(g, 'scope: Prologue + Chapters 1-9 in the allowlist, the lock and the build (Chapter 7 since docs/116, Chapter 8 since docs/117, Chapter 9 since docs/119); nothing unconsumed', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
   check(g, 'Chapter 6 keeps its canonical title', (build.chapters.find((c) => c.id === 'chapter-06') || {}).title === 'Chapter 6 — At Your Service' && CH6.title === 'At Your Service');
   // Chapters 7 (docs/116) and 8 (docs/117) add their conditional-art files and move the lock past the reconciliation; their own
-  // pending bindings are reconciled too (docs/116 section 14, docs/117 section 13).
-  check(g, 'no pending binding remains (the 76 Chapter 6 records reconciled in docs/114 section 14, the eight inventory images in docs/115 section 9, Chapter 7 in docs/116 section 14, Chapter 8 in docs/117 section 13); the conditional-art files are listed', !('pendingArtBindings' in SET) && same(SET.conditionalArt, ['art/grand_bellevue.conditional-art.json', 'art/catering.conditional-art.json', 'art/transportation.conditional-art.json', 'art/neighborhood.conditional-art.json']));
+  // pending bindings are reconciled too (docs/116 section 14, docs/117 section 13). Chapter 9 (docs/119) adds no conditional-art file; its
+  // images are bound pending integration until its own reconciliation.
+  check(g, 'no Chapter 6 pending binding remains (the 76 Chapter 6 records reconciled in docs/114 section 14, the eight inventory images in docs/115 section 9, Chapter 7 in docs/116 section 14, Chapter 8 in docs/117 section 13; only Chapter 9\'s file is pending, docs/119); the conditional-art files are listed', same(SET.pendingArtBindings || [], ['art/home.provenance.json']) && same(SET.conditionalArt, ['art/grand_bellevue.conditional-art.json', 'art/catering.conditional-art.json', 'art/transportation.conditional-art.json', 'art/neighborhood.conditional-art.json']));
   check(g, '15 Chapter 6 cast display names, each used (6 portrait titles, 9 voices from the text)', same(Object.fromEntries(Object.entries(story.cast).filter(([k]) => /^ch6_/.test(k)).map(([k, v]) => [k, v.name]).sort()), Object.fromEntries(Object.entries(CAST).sort())));
   check(g, 'the six speakers have a portrait over their own conversation background', ['ch6_catering_supervisor', 'ch6_restroom_attendant', 'ch6_diner', 'ch6_beverage_representative', 'ch6_food_presenter', 'ch6_digestive_demonstrator'].every((s) => {
     const p = story.assets.portraits[s]; return p && p.poses.default && Object.keys(p.backgrounds).length === 1 && /^catering\//.test(Object.keys(p.backgrounds)[0]); }));
@@ -275,14 +276,14 @@ function alphaValues(buf) {
         && was.choices.length === 1 && was.choices[0].restart === true && same(now.choices, [{ id: 'continue_to_chapter_06_' + id, kind: 'continue', text: 'CONTINUE', chapter: 'chapter-06' }]));
     }
     // Chapter 7's and Chapter 8's own assets, items, flags and voices (transportation/*, ch7_*, docs/116; neighborhood/*, ch8_*,
-    // docs/117) are left out the same way.
-    const keepAssets = (st) => { const a = JSON.parse(JSON.stringify(st.assets)); const drop = (o) => Object.keys(o || {}).forEach((k) => { if (/^catering\/|^ch6_|catering|^transportation\/|^ch7_|transportation|neighborhood\//.test(k)) delete o[k]; }); ['scenes', 'portraits', 'focus', 'sceneStates', 'artStates'].forEach((k) => drop(a[k])); return a; };
+    // docs/117) are left out the same way; so are Chapter 9's assets and flags (home/*, ch9_*, docs/119; it has no item or voice).
+    const keepAssets = (st) => { const a = JSON.parse(JSON.stringify(st.assets)); const drop = (o) => Object.keys(o || {}).forEach((k) => { if (/^catering\/|^ch6_|catering|^transportation\/|^ch7_|transportation|neighborhood\/|^home\//.test(k)) delete o[k]; }); ['scenes', 'portraits', 'focus', 'sceneStates', 'artStates'].forEach((k) => drop(a[k])); return a; };
     check(g, 'every earlier asset (scenes, states, portraits, Focus, conditional art) is unchanged; Chapter 6 only adds its own', same(keepAssets(story), keepAssets(main)));
     // Chapter 7's items and the legacy items its tally names, built name-only as `unobtainable` (owner ruling 3, docs/116).
     const ch7Item = (k) => /^ch[78]_/.test(k) || story.items[k].unobtainable === true;
     const earlierItems = Object.fromEntries(Object.entries(story.items).filter(([k]) => !CH6_ITEMS.includes(k) && !ch7Item(k)));
-    check(g, 'earlier items unchanged; Chapter 6 adds exactly its four collectibles (docs/115); initial flags only gain Chapter 6\'s (and Chapter 7\'s and 8\'s)', same(earlierItems, main.items) && same(Object.keys(story.items).filter((k) => !main.items[k] && !ch7Item(k)).sort(), CH6_ITEMS.slice().sort()) && Object.keys(main.initialState.flags).every((f) => story.initialState.flags[f] === main.initialState.flags[f])
-      && Object.keys(story.initialState.flags).filter((f) => !(f in main.initialState.flags)).every((f) => /^ch[678]_/.test(f)));
+    check(g, 'earlier items unchanged; Chapter 6 adds exactly its four collectibles (docs/115); initial flags only gain Chapter 6\'s (and Chapter 7\'s, 8\'s and 9\'s)', same(earlierItems, main.items) && same(Object.keys(story.items).filter((k) => !main.items[k] && !ch7Item(k)).sort(), CH6_ITEMS.slice().sort()) && Object.keys(main.initialState.flags).every((f) => story.initialState.flags[f] === main.initialState.flags[f])
+      && Object.keys(story.initialState.flags).filter((f) => !(f in main.initialState.flags)).every((f) => /^ch[6789]_/.test(f)));
     check(g, 'the earlier cast is unchanged; Chapter 6 only adds its 15 voices (Chapter 7 its own)', Object.keys(main.cast).every((k) => same(main.cast[k], story.cast[k])) && Object.keys(story.cast).filter((k) => !main.cast[k] && !/^ch7_/.test(k)).length === 15);
   }
 }
@@ -377,9 +378,9 @@ const restore = (id) => { const m = Rules.migrate(story, START[id].save); if (!m
   const g = 'walk', imp = fs.readFileSync(path.join(ROOT, 'tools/story-import/import.js'), 'utf8');
   check(g, 'the importer walks Chapter 6 behind a second barrier, as a witness chapter with 60 seeded playthroughs per entry and the arrival profiles',
     /witness \? \['chapter-05', 'chapter-06'\]/.test(imp) && /CH06_WITNESS = \{ chapters: \['chapter-06'\], playthroughs: 60 \}/.test(imp) && /CH07_WITNESS = \{ chapters: \['chapter-06', 'chapter-07'\], playthroughs: 60 \}/.test(imp)
-    && /barrierEntries: ch05Entries\(story\)\.concat\(ch06Entries\(story\), ch07Entries\(story\), ch08Entries\(story\)\)/.test(imp));
+    && /barrierEntries: ch05Entries\(story\)\.concat\(ch06Entries\(story\), ch07Entries\(story\), ch08Entries\(story\), ch09Entries\(story\)\)/.test(imp));
   const w = build.stats && build.stats.witness;
-  check(g, 'the build was validated by that walk: 9 chapters, 61 endings (Chapter 8 since docs/117), Chapters 6 and 7 witnessed, both proofs hold for each (docs/116)', build.stats && build.stats.chapters === 9 && build.stats.endingsReached === 61
+  check(g, 'the build was validated by that walk: 10 chapters, 64 endings (Chapter 9 since docs/119), Chapters 6 and 7 witnessed, both proofs hold for each (docs/116)', build.stats && build.stats.chapters === 10 && build.stats.endingsReached === 64
     && w && same(w.chapters, ['chapter-06', 'chapter-07']) && w.proofs.length === 2 && w.proofs[1].nodes === 181 && w.proofs[1].noDeadEnd && w.proofs[1].canFinish && w.proofs[0].nodes === 174 && w.proofs[0].noDeadEnd && w.proofs[0].canFinish && w.playthroughs > 0 && /every combination/.test(w.notProven), build.stats);
 }
 

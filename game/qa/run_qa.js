@@ -106,7 +106,9 @@ const PROVENANCE = ['art/house_of_tomorrow.provenance.json', 'art/house_of_tomor
   // Chapter 7 (docs/116): its 166 records (bound pending integration, reconciled in section 14) and its 69 conditional references (5 unbound), pinned the same way.
   'art/transportation.provenance.json', 'art/transportation.conditional-art.json',
   // Chapter 8 (docs/117): its 38 records (bound pending integration, reconciled in section 13) and its one conditional Focus reference (B04a), pinned the same way.
-  'art/neighborhood.provenance.json', 'art/neighborhood.conditional-art.json'];
+  'art/neighborhood.provenance.json', 'art/neighborhood.conditional-art.json',
+  // Chapter 9 (docs/119): its 12 records (bound pending integration; it has no conditional reference), pinned the same way.
+  'art/home.provenance.json'];
 const Layout = require('./art_layout.js'); // docs/118: earlier commits and receipts name the art by its path before the move
 const REDESIGN_RECEIPT = 'docs/108_ch04_storyboard_integration_receipt_20261201.json';
 // Game issue #37 (docs/113): the 19 approved v06 main-menu sprites are pinned by the menu manifest's own SHA-256s; the

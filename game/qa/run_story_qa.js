@@ -496,7 +496,7 @@ async function suite(name, base) {
     for (const c of path7 || []) { await take(page, c); await settle(page, true); }
     s = await info(page);
     // docs/117: Chapter 7's surviving exit hands off into Chapter 8 (it offered BEGIN AGAIN only until Chapter 8 existed);
-    // BEGIN AGAIN is checked on Chapter 8's surviving ending, the front door (no Chapter 9).
+    // BEGIN AGAIN was checked on Chapter 8's surviving ending, the front door, until Chapter 9 existed.
     check(b, 'Chapter 7\'s surviving final exit offers exactly one CONTINUE into Chapter 8, no death popup', !!path7 && s.node === 'chapter-07:ch7_final_exit' && s.cards.length === 1 && s.cards[0].kind === 'continue'
       && s.cards[0].id === 'continue_to_chapter_08_ch7_final_exit' && !(await page.evaluate(() => document.body.dataset.endPresentation)), { path7, s });
     const inv7 = s.inv.join();
@@ -508,8 +508,22 @@ async function suite(name, base) {
     const path8 = await pathTo('ch8_front_door');
     for (const c of path8 || []) { await take(page, c); await settle(page, true); }
     s = await info(page);
-    check(b, 'Chapter 8\'s surviving ending, the front door, offers BEGIN AGAIN only, no death popup', !!path8 && s.node === 'chapter-08:ch8_front_door' && s.cards.length === 1 && s.cards[0].kind === 'system'
-      && !(await page.evaluate(() => document.body.dataset.endPresentation)), { path8, s });
+    // docs/119: Chapter 8's front door hands off into Chapter 9 (it offered BEGIN AGAIN only until Chapter 9 existed). BEGIN AGAIN is
+    // checked on a surviving ending of Chapter 9, the last chapter: this walk never disputed the recorded arrival, so its dice-free
+    // path ends at ending D (ch9_ending_frustrated).
+    check(b, 'Chapter 8\'s surviving ending, the front door, offers exactly one CONTINUE into Chapter 9, no death popup', !!path8 && s.node === 'chapter-08:ch8_front_door' && s.cards.length === 1 && s.cards[0].kind === 'continue'
+      && s.cards[0].id === 'continue_to_chapter_09_ch8_front_door' && !(await page.evaluate(() => document.body.dataset.endPresentation)), { path8, s });
+    const inv8 = s.inv.join();
+    await take(page, s.cards[0].id);
+    await page.waitForFunction(() => !document.getElementById('printTransition'), null, { timeout: 60000 });
+    await settle(page, false);
+    s = await info(page);
+    check(b, '... its CONTINUE enters Chapter 9 at ch9_front_door with the inventory carried', s.node === 'chapter-09:ch9_front_door' && s.inv.join() === inv8, s);
+    const path9 = await pathTo('ch9_ending_frustrated');
+    for (const c of path9 || []) { await take(page, c); await settle(page, true); }
+    s = await info(page);
+    check(b, 'Chapter 9\'s surviving ending D, the last screen of the game, offers BEGIN AGAIN only, no death popup', !!path9 && s.node === 'chapter-09:ch9_ending_frustrated' && s.cards.length === 1 && s.cards[0].kind === 'system'
+      && !(await page.evaluate(() => document.body.dataset.endPresentation)), { path9, s });
     await take(page, s.cards[0].id);
   }
   s = await info(page);

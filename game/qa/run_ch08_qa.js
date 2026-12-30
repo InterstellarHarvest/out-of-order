@@ -19,7 +19,8 @@
 //   inventory   each pickup's ITEM RECEIVED notice, approved slot and inspect art; READ on the evening bulletin; the full kit scrolls
 //   fatal       each fatality: its popup with its approved art at exact 2x (628x412), its approved copy, RETRY, CHECKPOINT, EXIT, the
 //               darkened frozen backdrop
-//   exit        the front door: END CHAPTER 8., BEGIN AGAIN only, and it starts a new playthrough
+//   exit        the front door: END CHAPTER 8., one CONTINUE, and it enters Chapter 9 through the printer with everything carried
+//               (docs/119; BEGIN AGAIN and a new playthrough until Chapter 9 existed)
 //   console     no page or console errors, no missing file
 //   NODE_PATH=<playwright install> node game/qa/run_ch08_qa.js
 //   QA_WORKERS=3   pages playing at once in each browser (default 3)
@@ -267,12 +268,12 @@ const server = http.createServer((req, res) => {
       check(B, 'walks', id + ': ' + START[id].route.length + ' keyboard inputs, ' + reloads + ' reloads, node, inventory and flags as the engine says at every step, to the closed front door', !wrong.length && end.node === 'ch8_front_door', wrong.slice(0, 3));
       await verifyArt(page, id + ' front door', true);
       await page.screenshot({ path: path.join(OUT, B + '-front-door-' + id + '.png') });
-      // exit: BEGIN AGAIN, standing on the front door ----------------------------------------------------------------------------
-      const g = await page.evaluate(() => ({ node: window.CYOA_GAME.state.node, cards: window.CYOA_GAME.ui.cards.map((c) => c.text), open: window.CYOA_GAME.endPresentation.isOpen(), text: window.CYOA_GAME.state.transcript.filter((e) => e.node === 'ch8_front_door' && e.src === 'text').map((e) => e.runs.map((r) => r.text).join(' ')).join('\n') }));
-      check(B, 'exit', id + ': the front door says END CHAPTER 8. and offers only BEGIN AGAIN, no death popup', g.node === 'ch8_front_door' && /END CHAPTER 8\./.test(g.text) && g.cards.length === 1 && /BEGIN AGAIN/.test(g.cards[0]) && !g.open, g);
-      await page.evaluate(() => window.CYOA_GAME.focusCard(0)); await page.keyboard.press('Enter'); await page.waitForFunction(() => window.CYOA_GAME.state.chapter === 'prologue-00', null, { timeout: 20000 }); await settle(page);
+      // exit: the CONTINUE into Chapter 9 (docs/119), standing on the front door ---------------------------------------------------
+      const g = await page.evaluate(() => ({ node: window.CYOA_GAME.state.node, cards: window.CYOA_GAME.ui.cards.map((c) => ({ kind: c.kind, text: c.text })), open: window.CYOA_GAME.endPresentation.isOpen(), text: window.CYOA_GAME.state.transcript.filter((e) => e.node === 'ch8_front_door' && e.src === 'text').map((e) => e.runs.map((r) => r.text).join(' ')).join('\n') }));
+      check(B, 'exit', id + ': the front door says END CHAPTER 8. and offers only CONTINUE into Chapter 9, no death popup', g.node === 'ch8_front_door' && /END CHAPTER 8\./.test(g.text) && g.cards.length === 1 && g.cards[0].kind === 'continue' && /CONTINUE/.test(g.cards[0].text) && !g.open, g);
+      await page.evaluate(() => window.CYOA_GAME.focusCard(0)); await page.keyboard.press('Enter'); await page.waitForFunction(() => window.CYOA_GAME.state.chapter === 'chapter-09', null, { timeout: 20000 }); await page.waitForFunction((c) => +(document.body.dataset.printerCount || 0) === c + 1 && !document.getElementById('printTransition'), end.count, { timeout: 60000 }); await settle(page);
       const n = await st(page);
-      check(B, 'exit', id + ': BEGIN AGAIN starts a new playthrough at the Prologue: empty inventory, no Chapter 8 flag, no printer', n.chapter === 'prologue-00' && n.inv.length === 0 && Object.keys(n.flags).filter((f) => /^ch8_/.test(f)).every((f) => JSON.stringify(n.flags[f]) === JSON.stringify(story.initialState.flags[f])), { node: n.node, inv: n.inv });
+      check(B, 'exit', id + ': its CONTINUE enters Chapter 9 at its opening node after the printer: the inventory and every Chapter 8 flag carried, no new playthrough', n.chapter === 'chapter-09' && n.node === story.chapters['chapter-09'].start && n.steps === end.steps + 1 && n.count === end.count + 1 && n.printer === 'done' && JSON.stringify(n.inv) === JSON.stringify(end.inv) && Object.keys(end.flags).filter((f) => /^ch8_/.test(f)).length > 0 && Object.keys(end.flags).filter((f) => /^ch8_/.test(f)).every((f) => JSON.stringify(n.flags[f]) === JSON.stringify(end.flags[f])), { node: n.node, inv: n.inv, was: end.inv, printer: n.printer });
     });
 
     const openPopup = async (p) => { for (let i = 0; i < 80 && !(await p.evaluate(() => window.CYOA_GAME.endPresentation.isOpen())); i++) { await p.keyboard.press('Enter'); await p.waitForTimeout(250); }
