@@ -2269,7 +2269,7 @@
     "security_park/boathouse_collection_bay": {
       "title": "BOATHOUSE COLLECTION BAY",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
       "assetPath": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_collection_bay.png",
       "suggestedFilename": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_collection_bay.png",
@@ -2327,7 +2327,7 @@
     "security_park/boathouse_storage_cage": {
       "title": "BOATHOUSE STORAGE CAGE",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
       "assetPath": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_storage_cage.png",
       "suggestedFilename": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_storage_cage.png",
@@ -2387,7 +2387,7 @@
     "security_park/control_cabinet": {
       "title": "CONTROL CABINET",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
       "assetPath": "art/scenes/Ch5_for_your_protection/pavilion/control_cabinet.png",
       "suggestedFilename": "art/scenes/Ch5_for_your_protection/pavilion/control_cabinet.png",
@@ -2477,7 +2477,7 @@
     "security_park/fence_mechanism": {
       "title": "FENCE MECHANISM",
       "kind": "scene",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "314x206",
       "assetPath": "art/scenes/Ch5_for_your_protection/fence/fence_mechanism.png",
       "suggestedFilename": "art/scenes/Ch5_for_your_protection/fence/fence_mechanism.png",
@@ -3648,7 +3648,7 @@
           "id": "maintenance_landing_retrieved",
           "title": "MAINTENANCE LANDING (DISHWASHER RUNNING, HANDLE TAKEN)",
           "kind": "scene-state",
-          "status": "approved",
+          "status": "integrated",
           "dimensions": "314x206",
           "layer": "replace",
           "selection": {
@@ -6343,7 +6343,7 @@
     "pavilion_attendant:quiet_printer": {
       "title": "PAVILION ATTENDANT — HONEST QUIET, AT THE RECORD PRINTER",
       "kind": "portrait",
-      "status": "approved",
+      "status": "integrated",
       "dimensions": "564x278",
       "assetPath": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/quiet_printer.png",
       "suggestedFilename": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/quiet_printer.png",
@@ -7227,7 +7227,7 @@
       "slot": {
         "title": "FACILITIES KEY — APPROVED M2 ART — INVENTORY SLOT",
         "kind": "item-slot",
-        "status": "approved",
+        "status": "integrated",
         "dimensions": "96x96",
         "prompt": "Exact owner-approved final release correction FR46; do not regenerate, redraw, resample or re-encode. Native 96x96 transparent RGBA, displayed at exactly 1x.",
         "assetPath": "art/items/Ch0_the_last_good_day/bathroom_pass_slot.png",

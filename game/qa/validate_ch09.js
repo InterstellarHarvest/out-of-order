@@ -37,6 +37,7 @@ const zlib = require('zlib');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '../..');
+const FR = require('./final_release.js'); // the approved final release corrections (docs/121), undone for the comparisons with earlier builds
 const Rules = require('../js/rules.js');
 const { story, build } = require('../content/story.generated.js');
 
@@ -54,7 +55,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // Reconciled (docs/119 section 13): the storyboard gave each record its production assetPath and was published from game main 272fc6a as
 // integrating the 12 records; the pending binding is gone. Before it: storyboard main d2776ee, the merge of PR #105 (story/ as 9a4186e of
 // its branch: the activation fce67ab and its one sign paragraph).
-const LOCK_PIN = 'fa13b6e2a8a315a0915fd75d422d6d09ba74f7e9'; // storyboard main fa13b6e, the merge of PR #106, the Chapter 9 art reconciliation
+const LOCK_PIN = '78e3bfb6e9ca32ac7dcf71626febe01e7fb98e96'; // storyboard review branch integration/final-release-art-20261230 78e3bfb, the final release artwork (docs/121; re-pin to storyboard main after its merge); before it: storyboard main fa13b6e, the merge of PR #106, the Chapter 9 art reconciliation
 const REGISTERED = 'fce67abe79ce5403af3b769549701b69e706ee67'; // the storyboard revision the PNGs were copied from (the activation commit)
 const SHA_SET = 'c9c923e10e624d4333ba9e1658dc548007d7f198da8c5aae40cd68beac630a8a'; // sha256 of the 12 sorted native SHA-256s of CH9_APPROVED_ART_BINDINGS.json (art branch 614588ca)
 const MAIN = '7961a19352aa9f3caa8d99c1126e482de84be733'; // game main before Chapter 9
@@ -253,20 +254,21 @@ const inputs = (s) => { const v = Rules.view(story, s); return v.cards.filter((c
   try { const b = { module: { exports: {} } }; vm.runInNewContext(execFileSync('git', ['show', MAIN + ':game/content/story.generated.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }), b); main = Layout.relocate(b.module.exports.story); } catch (e) { main = null; }
   check(g, 'game main ' + MAIN.slice(0, 7) + '\'s build is readable (git)', !!main);
   if (main) {
-    check(g, 'Prologue and Chapters 1-7: every node identical to game main', Object.keys(main.chapters).filter((c) => c !== CH8).every((c) => same(story.chapters[c], main.chapters[c])));
+    const was0 = FR.before(story); // the final release artwork corrections (docs/121) undone; validate_final_release.js proves them
+    check(g, 'Prologue and Chapters 1-7: every node identical to game main', Object.keys(main.chapters).filter((c) => c !== CH8).every((c) => same(was0.chapters[c], main.chapters[c])));
     const m8 = main.chapters[CH8].nodes, changed = Object.keys(N8).filter((id) => !same(N8[id], m8[id])), was = m8[EXIT8], now = N8[EXIT8];
     check(g, 'Chapter 8: only ch8_front_door changed', same(changed, [EXIT8]) && same(Object.keys(N8), Object.keys(m8)), changed);
     check(g, 'ch8_front_door: its one BEGIN AGAIN became exactly one CONTINUE into chapter-09; narration unchanged, END CHAPTER 8. included', same(Object.assign({}, now, { choices: null }), Object.assign({}, was, { choices: null })) && was.choices.length === 1 && was.choices[0].restart === true
       && same(now.choices, [{ id: CONTINUE, kind: 'continue', text: 'CONTINUE', chapter: CH }]) && now.text[now.text.length - 1] === 'END CHAPTER 8.' && now.end === true);
     const keep = (st) => { const a = JSON.parse(JSON.stringify(st.assets)); ['scenes', 'portraits', 'focus', 'sceneStates', 'artStates'].forEach((k) => Object.keys(a[k] || {}).forEach((x) => { if (/^(scene:|focus:)?home\//.test(x)) delete a[k][x]; })); return a; };
-    check(g, 'every earlier asset binding is unchanged; Chapter 9 only adds its own', same(keep(story), keep(main)));
+    check(g, 'every earlier asset binding is unchanged; Chapter 9 only adds its own', same(keep(was0), keep(main)));
     check(g, 'items and cast are exactly game main\'s: Chapter 9 adds neither', same(story.items, main.items) && same(main.cast, story.cast));
     const f0 = main.initialState.flags, f1 = story.initialState.flags, add = Object.keys(f1).filter((f) => !(f in f0));
     check(g, 'initial flags only gain Chapter 9\'s (29)', Object.keys(f0).every((f) => same(f1[f], f0[f])) && add.length === 29 && add.every((f) => /^ch9_/.test(f)), add.length);
     // Every earlier art file, not only those the build names.
     const ls = (rev) => execFileSync('git', ['ls-tree', '-r', rev, 'art'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }).trim().split('\n').map((l) => l.split(/\s+/)).filter((x) => /\.png$/.test(x[3])).map((x) => [x[3], x[2]]);
-    const old = ls(MAIN), bad = old.filter(([p, blob]) => { const f = path.join(ROOT, p); return !fs.existsSync(f) || gitBlob(fs.readFileSync(f)) !== blob; });
-    check(g, 'every earlier approved PNG is byte for byte game main\'s (' + old.length + ' files)', old.length > 500 && bad.length === 0, bad.slice(0, 5));
+    const old = ls(MAIN), bad = old.filter(([p, blob]) => { const f = path.join(ROOT, p); return !fs.existsSync(f) || gitBlob(fs.readFileSync(f)) !== FR.gitBlob(p, blob); });
+    check(g, 'every earlier approved PNG is byte for byte game main\'s, but for the recorded corrections (' + old.length + ' files)', old.length > 500 && bad.length === 0, bad.slice(0, 5));
     // The engine: only the files the hold and the quotation marks need.
     const blobAt = (rev, p) => { try { return execFileSync('git', ['rev-parse', rev + ':' + p], { cwd: ROOT, encoding: 'utf8' }).trim(); } catch (e) { return null; } };
     const js = fs.readdirSync(path.join(ROOT, 'game/js')).sort(), diff = js.filter((f) => gitBlob(fs.readFileSync(path.join(ROOT, 'game/js', f))) !== blobAt(MAIN, 'game/js/' + f));

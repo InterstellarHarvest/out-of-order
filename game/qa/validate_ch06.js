@@ -273,8 +273,9 @@ function alphaValues(buf) {
   try { const box = { module: { exports: {} } }; vm.runInNewContext(execFileSync('git', ['show', MAIN + ':game/content/story.generated.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }), box); main = Layout.relocate(box.module.exports.story); } catch (e) { main = null; }
   check(g, 'game main ' + MAIN.slice(0, 7) + '\'s build is readable (git)', !!main);
   if (main) {
+    const was0 = FR.before(story); // the final release artwork corrections (docs/121) undone; validate_final_release.js proves them
     const earlier = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04'];
-    check(g, 'Prologue and Chapters 1-4: every node identical to game main', earlier.every((c) => same(story.chapters[c], main.chapters[c])));
+    check(g, 'Prologue and Chapters 1-4: every node identical to game main', earlier.every((c) => same(was0.chapters[c], main.chapters[c])));
     const c5 = JSON.parse(JSON.stringify(story.chapters['chapter-05']));
     const changed = Object.keys(c5.nodes).filter((id) => !same(c5.nodes[id], main.chapters['chapter-05'].nodes[id]));
     check(g, 'Chapter 5: only the four surviving endings changed', same(changed.sort(), Object.keys(EXITS5).sort()), changed);
@@ -287,7 +288,7 @@ function alphaValues(buf) {
     // Chapter 7's and Chapter 8's own assets, items, flags and voices (transportation/*, ch7_*, docs/116; neighborhood/*, ch8_*,
     // docs/117) are left out the same way; so are Chapter 9's assets and flags (home/*, ch9_*, docs/119; it has no item or voice).
     const keepAssets = (st) => { const a = JSON.parse(JSON.stringify(st.assets)); const drop = (o) => Object.keys(o || {}).forEach((k) => { if (/^catering\/|^ch6_|catering|^transportation\/|^ch7_|transportation|neighborhood\/|^home\//.test(k)) delete o[k]; }); ['scenes', 'portraits', 'focus', 'sceneStates', 'artStates'].forEach((k) => drop(a[k])); return a; };
-    check(g, 'every earlier asset (scenes, states, portraits, Focus, conditional art) is unchanged; Chapter 6 only adds its own', same(keepAssets(story), keepAssets(main)));
+    check(g, 'every earlier asset (scenes, states, portraits, Focus, conditional art) is unchanged; Chapter 6 only adds its own', same(keepAssets(was0), keepAssets(main)));
     // Chapter 7's items and the legacy items its tally names, built name-only as `unobtainable` (owner ruling 3, docs/116).
     const ch7Item = (k) => /^ch[78]_/.test(k) || story.items[k].unobtainable === true;
     const earlierItems = Object.fromEntries(Object.entries(story.items).filter(([k]) => !CH6_ITEMS.includes(k) && !ch7Item(k)));

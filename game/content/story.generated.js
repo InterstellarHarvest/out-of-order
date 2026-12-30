@@ -37,8 +37,8 @@
       },
       {
         "path": "story/artwork.draft.json",
-        "sha256": "1e26a2060197e9d67b3c69d1c851cd5214c728f03d1bf53a02743767f8f674d0",
-        "gitBlob": "9641318afe26f8a6dd0dee2d799b3b2daafeecbc"
+        "sha256": "d3ce7289b565d4bef5847e9c633ea026f7b26d134079d2dee46a56a4362ca793",
+        "gitBlob": "cdf9958ae9804c9ea219d109ec25ebd7444d42fb"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
@@ -1173,7 +1173,7 @@
         "kind": "item-slot",
         "id": "wc_key",
         "path": "art/items/Ch0_the_last_good_day/bathroom_pass_slot.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "586cd7fe45df4a9e0e563ec9b2f500cc1000001c974a732bb7c0176abdc9b8db"
       },
       {
@@ -1747,7 +1747,7 @@
         "kind": "portrait-pose",
         "id": "pavilion_attendant:quiet_printer",
         "path": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/quiet_printer.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "25bf408b5ce26bb8c86270eb2d6098fbc53a9db43d4397c6780236d2aaafccb3"
       },
       {
@@ -2637,7 +2637,7 @@
         "kind": "scene-replace",
         "id": "catering/industrial_scullery#maintenance_landing_retrieved",
         "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing_retrieved.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "3cc0dcd2ac40e5844c2ae877c195869698394e0faca09ecf19f5d4fae8075789"
       },
       {
@@ -4226,7 +4226,7 @@
         "kind": "scene",
         "id": "security_park/boathouse_collection_bay",
         "path": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_collection_bay.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "8847afddb182a2df7d7e354ebcc863f4d83aefdd1ece7a1fda819661b1761759"
       },
       {
@@ -4254,7 +4254,7 @@
         "kind": "scene",
         "id": "security_park/boathouse_storage_cage",
         "path": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_storage_cage.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "5f7458506ce3e06b022ce5804fbb58ed964c7904265effda7ad9afe3d5470ab4"
       },
       {
@@ -4296,7 +4296,7 @@
         "kind": "scene",
         "id": "security_park/control_cabinet",
         "path": "art/scenes/Ch5_for_your_protection/pavilion/control_cabinet.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "9cab5b1f153e02915e254e9bf08ad7eadbf1a23b5dc7833f0ffa62ba63320b46"
       },
       {
@@ -4359,7 +4359,7 @@
         "kind": "scene",
         "id": "security_park/fence_mechanism",
         "path": "art/scenes/Ch5_for_your_protection/fence/fence_mechanism.png",
-        "status": "approved",
+        "status": "integrated",
         "sha256": "23652e6846b00fc6a5795e7ad83a735cbfae4f637da80f3119aece57cb0313fa"
       },
       {

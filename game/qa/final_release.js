@@ -40,4 +40,18 @@ function gitBlob(file, approved) {
   return c.gitBlob;
 }
 
-module.exports = { PROV, byPath, current, sha, gitBlob, added: PROV.images.filter((r) => !r.supersedes) };
+// The built story as it was before the corrections: every recorded binding change (game/qa/fixtures/final_release_bindings.json)
+// undone, and nothing else. It throws when the story does not hold exactly the recorded correction, so a suite that compares
+// `before(story)` with an earlier game main still pins every node, state and path.
+const BINDINGS = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/final_release_bindings.json'), 'utf8')).bindings;
+function before(story) {
+  const s = JSON.parse(JSON.stringify(story));
+  for (const b of BINDINGS) {
+    const at = b.at.slice(0, -1).reduce((o, k) => o[k], s), key = b.at[b.at.length - 1];
+    if (JSON.stringify(at[key]) !== JSON.stringify(b.now)) throw new Error('final release binding ' + b.at.join(' > ') + ' is not the recorded one');
+    if ('was' in b) at[key] = b.was; else delete at[key];
+  }
+  return s;
+}
+
+module.exports = { PROV, BINDINGS, before, byPath, current, sha, gitBlob, added: PROV.images.filter((r) => !r.supersedes) };

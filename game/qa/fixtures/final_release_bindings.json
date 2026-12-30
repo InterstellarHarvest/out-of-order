@@ -1,0 +1,296 @@
+{
+ "$comment": "Every binding of the built story that the final release artwork corrections changed (game docs/121): what it was in game main 7996ae8 (absent when the correction added it) and what it is now. game/qa/final_release.js `before` undoes exactly these for the suites that compare the earlier chapters with earlier game mains.",
+ "bindings": [
+  {
+   "at": [
+    "assets",
+    "portraits",
+    "pavilion_attendant",
+    "poses",
+    "quiet_printer"
+   ],
+   "now": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/quiet_printer.png"
+  },
+  {
+   "at": [
+    "assets",
+    "sceneStates",
+    "catering/industrial_scullery"
+   ],
+   "was": [
+    {
+     "id": "standby",
+     "layer": "replace",
+     "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_standby.png",
+     "at": [
+      "chapter-06:ch6_scullery_washer",
+      "chapter-06:ch6_pressure_cabinet",
+      "chapter-06:ch6_pressure_restore",
+      "chapter-06:ch6_pressure_handle_keep"
+     ],
+     "if": {
+      "flag": "ch6_handwasher_restored"
+     }
+    },
+    {
+     "id": "maintenance_landing",
+     "layer": "replace",
+     "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing.png",
+     "at": [
+      "chapter-06:ch6_scullery_walkway",
+      "chapter-06:ch6_pressure_handle_step",
+      "chapter-06:ch6_pressure_handle_hook",
+      "chapter-06:ch6_scullery_tray",
+      "chapter-06:ch6_scullery_tray_success"
+     ],
+     "if": {
+      "notFlag": "ch6_handwasher_restored"
+     }
+    },
+    {
+     "id": "maintenance_landing_standby",
+     "layer": "replace",
+     "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing_standby.png",
+     "at": [
+      "chapter-06:ch6_scullery_walkway"
+     ],
+     "if": {
+      "flag": "ch6_handwasher_restored"
+     }
+    }
+   ],
+   "now": [
+    {
+     "id": "standby",
+     "layer": "replace",
+     "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_standby.png",
+     "at": [
+      "chapter-06:ch6_scullery_washer",
+      "chapter-06:ch6_pressure_cabinet",
+      "chapter-06:ch6_pressure_restore",
+      "chapter-06:ch6_pressure_handle_keep"
+     ],
+     "if": {
+      "flag": "ch6_handwasher_restored"
+     }
+    },
+    {
+     "id": "maintenance_landing",
+     "layer": "replace",
+     "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing.png",
+     "at": [
+      "chapter-06:ch6_scullery_walkway",
+      "chapter-06:ch6_pressure_handle_step",
+      "chapter-06:ch6_pressure_handle_hook",
+      "chapter-06:ch6_scullery_tray",
+      "chapter-06:ch6_scullery_tray_success"
+     ],
+     "if": {
+      "notFlag": "ch6_handwasher_restored",
+      "flagIs": [
+       "ch6_pressure_handle_retrieved",
+       false
+      ]
+     }
+    },
+    {
+     "id": "maintenance_landing_retrieved",
+     "layer": "replace",
+     "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing_retrieved.png",
+     "at": [
+      "chapter-06:ch6_scullery_walkway",
+      "chapter-06:ch6_pressure_handle_step",
+      "chapter-06:ch6_pressure_handle_hook",
+      "chapter-06:ch6_scullery_tray",
+      "chapter-06:ch6_scullery_tray_success"
+     ],
+     "if": {
+      "flag": "ch6_pressure_handle_retrieved",
+      "notFlag": "ch6_handwasher_restored"
+     }
+    },
+    {
+     "id": "maintenance_landing_standby",
+     "layer": "replace",
+     "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing_standby.png",
+     "at": [
+      "chapter-06:ch6_scullery_walkway"
+     ],
+     "if": {
+      "flag": "ch6_handwasher_restored"
+     }
+    }
+   ]
+  },
+  {
+   "at": [
+    "assets",
+    "sceneStates",
+    "house_of_tomorrow/public_exit"
+   ],
+   "now": [
+    {
+     "id": "named_plant_pedestal",
+     "layer": "overlay",
+     "path": "art/scenes/Ch1_house_of_tomorrow/foyer/foyer_named_plant_pedestal.png",
+     "at": [
+      "chapter-01:exit_named_plant"
+     ],
+     "if": {
+      "flag": "plant_registered_as_resident"
+     }
+    }
+   ]
+  },
+  {
+   "at": [
+    "assets",
+    "artStates",
+    "scene:transportation/auto_approach"
+   ],
+   "now": [
+    {
+     "id": "wood_waiting",
+     "ref": "auto_approach_wood",
+     "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_wood.png",
+     "at": [
+      "chapter-07:ch7_auto_approach"
+     ],
+     "if": {
+      "flag": "ch7_wood_in_transit"
+     },
+     "region": [
+      152,
+      136,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "periscope_taken",
+     "ref": "auto_approach_periscope_taken",
+     "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_periscope_taken.png",
+     "at": [
+      "chapter-07:ch7_auto_approach"
+     ],
+     "if": {
+      "flag": "ch7_periscope_acquired"
+     },
+     "region": [
+      278,
+      125,
+      24,
+      28
+     ]
+    },
+    {
+     "id": "fedora_left_reach",
+     "ref": "auto_approach_fedora",
+     "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_fedora.png",
+     "at": [
+      "chapter-07:ch7_auto_approach"
+     ],
+     "if": {
+      "passed": "ch7_hat_retrieval_reach",
+      "lacks": "ch7_brown_fedora"
+     },
+     "region": [
+      226,
+      125,
+      21,
+      15
+     ]
+    },
+    {
+     "id": "fedora_left_boathook",
+     "ref": "auto_approach_fedora",
+     "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_fedora.png",
+     "at": [
+      "chapter-07:ch7_auto_approach"
+     ],
+     "if": {
+      "passed": "ch7_hat_retrieval_boathook",
+      "lacks": "ch7_brown_fedora"
+     },
+     "region": [
+      226,
+      125,
+      21,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    "assets",
+    "artStates",
+    "focus:transportation/car_toilet/convenience"
+   ],
+   "now": [
+    {
+     "id": "selector_manual",
+     "ref": "car_toilet_convenience_manual",
+     "path": "art/focus/Ch7_going_nowhere/car/car_toilet_convenience_manual.png",
+     "at": [
+      "chapter-07:ch7_car_toilet"
+     ],
+     "if": {
+      "flagIs": [
+       "ch7_car_sanitation_mode",
+       "manual"
+      ]
+     }
+    },
+    {
+     "id": "selector_purge",
+     "ref": "car_toilet_convenience_purge",
+     "path": "art/focus/Ch7_going_nowhere/car/car_toilet_convenience_purge.png",
+     "at": [
+      "chapter-07:ch7_car_toilet"
+     ],
+     "if": {
+      "flagIs": [
+       "ch7_car_sanitation_mode",
+       "purge"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "at": [
+    "assets",
+    "artStates",
+    "scene:neighborhood/street_lighting"
+   ],
+   "now": [
+    {
+     "id": "rubber_band",
+     "ref": "street_lighting_band",
+     "path": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/street_lighting_band.png",
+     "at": [
+      "chapter-08:ch8_lighting_passed"
+     ],
+     "if": {
+      "flagIs": [
+       "ch8_lighting_route",
+       "band"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "at": [
+    "chapters",
+    "chapter-03",
+    "nodes",
+    "attendant_honest",
+    "pose"
+   ],
+   "was": "quiet",
+   "now": "quiet_printer"
+  }
+ ]
+}
