@@ -6,7 +6,7 @@ Game 7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e · Storyboard cdc281f6ec6e58d09275
 |A|FR41 existing layer, FR42 dining, FR43 lounge, FR44 shared fatality|v01 approved by Nate|
 |B|FR45–48, runtime overlap confirmed|v01 approved by Nate|
 |C|FR50–54|v01 approved by Nate|
-|D|FR59 binding, FR60, FR62, FR63 subject to browser evidence|Queued|
+|D|FR59 binding, FR60, FR62, FR63 confirmed in Chromium|v01 awaiting Nate|
 |E|FR64, FR65 subject to fitted review|Queued|
 
 FR49 and FR55 verification only. FR56–58 deferred. FR61 belongs to narrative. Keep the automobile red and Chapter 9 unchanged.
@@ -128,3 +128,68 @@ New exterior based on boathouse, fence and Property Return. The carriage is abse
 - [FR54.png](C/v01/FR54.png) · `8847afddb182a2df7d7e354ebcc863f4d83aefdd1ece7a1fda819661b1761759` · 44 colors · approved by Nate
 
 Nate approved all five FR50–54 candidates at f8ab7a73591f06106de76e9869405003ae2ddda5.
+
+## Batch D · Chapters 6–7 · v01
+
+Parent e207bde1fc5a98f66f4e60531464b22ad0042d02 records C approval. Nate’s decision pending on each of FR59, FR60, FR62 and FR63. All paths below are review candidates only. Source hashes matched the generated preview manifest at 32f44aeb1bb0. Coordinates are zero-based native x, y, width, height. No changes to either main or to gameplay.
+
+### FR59 · Chapter 6 · [4× landing](D/v01/FR59-4x.png)
+
+Use the existing standby shelf rectangle [159,147,18,13] over the active landing. FR59.png is the exact 314×206 composite, with 117 changed pixels. The spray remains active and the standby placard is absent. Reuse the existing donor by region if supported or bind this composite as a separate replacement. Preserve the original landing before retrieval. In catering/industrial_scullery use the maintenance_landing node list (ch6_scullery_walkway, ch6_pressure_handle_step, ch6_pressure_handle_hook, ch6_scullery_tray, ch6_scullery_tray_success). Select the empty active shelf when ch6_pressure_handle_retrieved is true and ch6_handwasher_restored is false. Keep existing standby when restored, including after keeping the handle. No cabinet changes.
+
+### FR60 · Chapter 6 · [2× voucher](D/v01/FR60-2x.png)
+
+ch6_banquet_voucher awards ch6_complimentary_dinner_voucher. Replace only its 565×451 inspection image. Copied row 126 over x10–558 inclusive on row 127. Exactly 549 pixels changed. Ticket, type, number and 96×96 slot are untouched.
+
+### FR61 · Chapter 7 · narrative only
+
+The red car remains unchanged. Coordinate the opening adjective of ch7_automobile separately with narrative.
+
+### FR62 · Chapter 7 · [4× approach](D/v01/FR62-4x.png) · [all eight states](D/v01/FR62-States.png)
+
+For ch7_auto_approach only, update transportation/auto_approach with FR62-Base (brass finish). Use the following 314×206 opaque region sources, with conditions copied from the close Lost Property view. The hat and ball use the approved sprites fitted to the wide perspective. Taken rebuilds the floor and tabletop behind the instrument and its tag. No shoe, sign, close scene, inventory or attendant changes.
+
+- Taken [278,125,24,28] when ch7_periscope_acquired.
+- Hat [226,125,21,15] when the player lacks ch7_brown_fedora and passed either ch7_hat_retrieval_reach or ch7_hat_retrieval_boathook. Keep two rules sharing the same source.
+- Ball [152,136,9,10] when ch7_wood_in_transit. Collection clears the flag.
+
+### FR63 · Chapter 7 · [2× selector](D/v01/FR63-2x.png)
+
+Chromium at 1920×1080 confirmed identical original portrait captures after Manual, Purge, unchanged and Automatic (SHA-256 27498a2395647836e461ba4f3514eff0b83fadb1fe865ed17992e8d29c24c453). The correct distinct wide overlays loaded. At ch7_car_toilet only, bind two 564×278 replacements to focus:transportation/car_toilet/convenience using ch7_car_sanitation_mode equal to manual or purge. Automatic and default retain the original. Only the empty slot changes (233 and 232 pixels respectively). Keep wide overlays, lamps, text, plate and tool logic intact. Coordinate FR30 separately.
+
+### Local evidence and limits
+
+Direct-start fixtures using the existing rules and temporary in-memory bindings passed 36 serialization and restore checks. Eight landing checks cover step and hook through return before switching, standby and keeping the handle. Sixteen approach checks cover every combination with both hat methods, keeping or leaving the hat and recovering or leaving the ball. Every composite matched its expected pixels. Twelve selector checks exercise both tools with success and failure, Manual, Purge, unchanged and Automatic. Chromium candidate captures differed by mode, retained Purge when unchanged and returned to the original for Automatic. Unrelated missing browser assets were stubbed. Repeat in the integrated build with real saves and complete assets.
+
+### Original sources · SHA-256
+
+- `art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing.png` · `89011168661208c0b7ebf8cf92e5104fa9598369832fe249e5c5d7f0dc97f5cb`
+- `art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing_standby.png` · `4e350ab0e3cb2ce33ed47a95cbf583bf6172f7430b912459045eadf0c79a2afb`
+- `art/focus/Ch6_at_your_service/scullery/pressure_cabinet.png` · `cf070e0e97127bee08a920c1a878d626d9b2d38efc6fc671d5d66b6e277aadcb`
+- `art/focus/Ch6_at_your_service/scullery/pressure_cabinet_handle_installed.png` · `56ff93f208ed47bfd7029b6d1cde81fd0579d7394035381711e979927876f722`
+- `art/focus/Ch6_at_your_service/scullery/pressure_cabinet_handwasher_priority.png` · `e91bb23397996fcc8d7df2632306b3f50147c06f59481d6f8d99557b94374d0d`
+- `art/focus/Ch6_at_your_service/scullery/pressure_cabinet_handle_removed.png` · `efd0b92728208771d65762262c47f6a181784adc1079138ec8ea439e4c3a915e`
+- `art/items/Ch6_at_your_service/ch6_complimentary_dinner_voucher_inspect.png` · `b945c29050eb7ddccc339d71eaf344ae2d40ac35630e7b5383b10a0f687f071b`
+- `art/items/Ch6_at_your_service/ch6_complimentary_dinner_voucher_slot.png` · `7ccd9fb864b843ba8282b3938f39733ec851859656303fbcbcc591459fe85a5b`
+- `art/scenes/Ch7_going_nowhere/car/auto_approach.png` · `89f1047d022d23c563ba888acd847f62f8bde7dafb99aed7576337ef1bb709e7`
+- `art/scenes/Ch7_going_nowhere/car/automobile.png` · `167e158abd4b645dbe61829e5f5651294d493d6d9377843dc66cfbc07e47341d`
+- `art/scenes/Ch7_going_nowhere/car/automobile_door_open.png` · `f37ca40a6f5fe1ee529b8a44128cd2c45367116c924f7d5e33963e2aeb2edcf3`
+- `art/scenes/Ch7_going_nowhere/concourse/lost_property.png` · `b9a66a12703ffec48a1738d5debec87f0d12a317be3c88179e270dac059c865e`
+- `art/scenes/Ch7_going_nowhere/concourse/lost_property_fedora.png` · `f79ab5f97a190e5c34c21ba0b4f817bafdba019e4a566b5a2c0f5e862f55f1ec`
+- `art/scenes/Ch7_going_nowhere/concourse/lost_property_periscope_taken.png` · `2e8f45289864604c3646d4e9367e55a8e53a18f57c62007f24ce4ba3c8614a4b`
+- `art/scenes/Ch7_going_nowhere/concourse/lost_property_wood.png` · `414dd2bbcb6324854dcdf4894d8a00c1b8febd4487c330db4e39c6d316f6b06d`
+- `art/focus/Ch7_going_nowhere/car/car_toilet_convenience.png` · `fbd7c884e131574c7d98030d2123c201122334ff47a1569a5f3b4b84757c6a41`
+- `art/scenes/Ch7_going_nowhere/car/car_toilet.png` · `15f27674d9e8e5a6a3b150f8b93550b3e8b5861808cb62495fff4fbf16f68440`
+- `art/scenes/Ch7_going_nowhere/car/toilet_selector_manual.png` · `3565993a4078ba9d015ad163aaef0bca21b5d55149f1ae9363c757cc7a424014`
+- `art/scenes/Ch7_going_nowhere/car/toilet_selector_purge.png` · `7c50afcfd27ca50b0e49c029b62979bbedc6037241dc0e4b1f9335b1f03dfdbb`
+
+### Native candidates · SHA-256
+
+- [FR59.png](D/v01/FR59.png) · `3cc0dcd2ac40e5844c2ae877c195869698394e0faca09ecf19f5d4fae8075789`
+- [FR60.png](D/v01/FR60.png) · `f17207afd33b398eb7406746b04372809c5125c09e27c89a6d0cddf0707b2be4`
+- [FR62-Base.png](D/v01/FR62-Base.png) · `6bcadeac78cf966e1fee8de099b4a15e3c942758438e350adbdd3bff7d30d946`
+- [FR62-Taken.png](D/v01/FR62-Taken.png) · `c126b6e7b58aabd10cd470a89e8fe7afd847f05f81a9c0e60ad96eae704ebaa9`
+- [FR62-Ball.png](D/v01/FR62-Ball.png) · `1f308f482af941445f3498f2e2a7ae44c68feb488b614bea194e572fb946bfa3`
+- [FR62-Hat.png](D/v01/FR62-Hat.png) · `14a5c04c9a932217a31e2a1df37b67cd98595801436680c0284a7da2c59d4dc6`
+- [FR63-Manual.png](D/v01/FR63-Manual.png) · `475e6ee12a6c2d97c6fb848a212ef9eec1ed6cef8832bd6cfbf8cbf55f465f07`
+- [FR63-Purge.png](D/v01/FR63-Purge.png) · `a636742ff969736cd6c102de994b87047032a8121f5a37b4ba4f20fbf40090de`
