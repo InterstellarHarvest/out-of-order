@@ -305,7 +305,7 @@ None of these blocks the merge. Items 1 to 3 are for the owner to confirm.
 | Storyboard: live files against `fa13b6e2` | 39 of 39 checked files identical; Chromium and Firefox: 10 chapters, all 40 Chapter 9 nodes with decoded artwork, 12 records integrated, both bathroom states, the hold, the approved fatality, no error |
 | Game: every published file against `7c857d18` | 863 of 863 identical |
 | Game: live content | `32f44aeb1bb0` |
-| Old saves on the live game (18 saves written by the previous public build, at least two from every chapter, Prologue to Chapter 8) | Chromium 54/54, Firefox 54/54: each loads at its node with inventory, marks and flags; an old front-door save crosses into Chapter 9 after the printer with everything intact; the preview banner is on screen at every one |
+| Old saves on the live game (18 saves written by the previous public build: one each from the Prologue and Chapters 1 and 2, two each from Chapters 3 to 6, three from Chapter 7, four from Chapter 8) | Chromium 54/54, Firefox 54/54: each loads at its node with inventory, marks and flags; an old front-door save crosses into Chapter 9 after the printer with everything intact; the preview banner is on screen at every one |
 | `run_ch09_qa` driven against the live game | Chromium 476/476, Firefox 476/476 |
 
 The live Chapter 9 run covers: the printer hand-off; four whole walks to both surviving endings; every item interaction and roll; both bathroom states; SIGNED FOR with its approved picture, RETRY and CHECKPOINT; ending C only with the dispute, its six-second hold and "Nobody applauds."; ending D with and without the dispute, on the flooded bathroom; BEGIN AGAIN from both endings; no console error or failed request.
