@@ -2,8 +2,8 @@
 
 2026-12-31. Follow-up to docs/126 (register FR03). For the Final Release PMO and the owner.
 
-Branch `agent/final-release-asset-recovery-2a-20261231`, based on Batch 2 commit `6981067d`. The implementation commit is the
-parent of the commit that adds this report; the exact head is in the hand-over message.
+Branch `agent/final-release-asset-recovery-2a-20261231`, based on Batch 2 commit `6981067d`. Implementation and tests:
+`7315fbe13f6b2bf5361c234f8afa56a36292dce0`. The commits after it change only this report; the head is in the hand-over message.
 
 ## 1. What changed
 
@@ -105,4 +105,5 @@ Generated content (hash `bda2d36be529`), storyboard pin `db9718d3`, artwork, sav
 The owner has approved adding `game/qa/run_asset_recovery_qa.js` to the comprehensive automatic browser gate. It is **not** wired
 into CI here.
 
-Elapsed: about 15 minutes, including this report.
+Elapsed: implementation, tests and this report were ready at 13 min 22 s; the push was verified at 24 min 40 s, past the 15-minute
+maximum. No testing was done in between.
