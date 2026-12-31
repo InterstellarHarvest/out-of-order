@@ -916,6 +916,12 @@
     els.cards[i].node.focus({ preventScroll: true });
   }
   G.focusCard = focusCard;
+  // Any part of an open card outside the choice window (the wheel, the thumb and lookFurther leave the focus where it is).
+  function cutOff(i) {
+    var card = ui.cards[i];
+    var h = C().viewport.height;
+    return G.flow.phase === 'choosing' && !!card && card.height <= h && (card.y < ui.choiceScroll || card.y + card.height > ui.choiceScroll + h);
+  }
   // Past the last open card the arrows scroll on to the locked ones, and back: these are seen, never focused (docs/128).
   function lookFurther(d) {
     var last = ui.cards[ui.cards.length - 1];
@@ -935,8 +941,25 @@
     // A choice is a spoken line, not a push-button: it never presses. It is taken on click,
     // Enter or Space, and only while the flow is waiting for a choice.
     btn.addEventListener('click', function () { G.flow.choose(Number(btn.dataset.index)); });
+    // Never a choice that cannot be read (docs/129): with the focused card out of sight, Enter or Space only brings it back.
+    // That press is spent, however long it is held; the next one chooses. Clicks of any kind are left alone.
+    var spent = false;
+    function bringBack(e) {
+      e.preventDefault();
+      if (cutOff(Number(btn.dataset.index))) focusCard(Number(btn.dataset.index));
+    }
+    btn.addEventListener('keyup', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (spent || (e.key === ' ' && cutOff(Number(btn.dataset.index)))) bringBack(e); // Space chooses as it is let go
+      spent = false;
+    });
     btn.addEventListener('keydown', function (e) {
       var idx = Number(btn.dataset.index);
+      if (e.key === 'Enter' || e.key === ' ') {
+        spent = (e.repeat && spent) || cutOff(idx);
+        if (spent) bringBack(e);
+        return;
+      }
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
         if (G.flow.phase === 'choosing' && idx === ui.cards.length - 1 && (ui.locked || []).length && lookFurther(e.key === 'ArrowDown' ? 1 : -1)) return;
@@ -2156,6 +2179,9 @@
 
   G.buildStage = function () {
     stage = document.getElementById('stage');
+    // The keyboard's focus marks (game.css) go when the mouse is used, even on the control that already had the focus.
+    document.addEventListener('pointerdown', function () { stage.dataset.pointer = ''; }, true);
+    document.addEventListener('keydown', function () { delete stage.dataset.pointer; }, true);
     buildApertures();
     var shell = keptImg('shell', '', stage, { id: 'shell', src: G.url('art/ui/shell/layout-final.png'), width: '1920', height: '1080', alt: '', draggable: 'false' });
     shell.style.position = 'absolute';
