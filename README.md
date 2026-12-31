@@ -1,13 +1,57 @@
-# Out of Order — development repository
+# Out of Order
+
+*Your position has been discontinued. You still need the restroom.*
+
+[Play Out of Order in your browser](https://interstellarharvest.github.io/out-of-order/)
+
+**DRAFT PLAYABLE PREVIEW**
+
+The applause lasts exactly six seconds. You file the timing sheet and head for the restroom. A cheerful drone intercepts you with congratulations, a pink slip and a pencil on a chain.
+
+In this darkly comic, retro-futuristic adventure, you choose what to say, what to carry and which instructions to ignore. Somewhere between the House of Tomorrow and your own front door, there must be a working toilet.
+
+### Visitor instructions
+
+Your objective is on the desk. Choose a card to speak or act. Click the text while it’s typing to finish the passage. Scroll over the text or cards to see more.
+
+**Even when there’s only one card, you can still check your pockets.** Click a possession to inspect it. Look for READ, SHOW or USE. What you can do depends on where you are. Use the arrows beside your possessions to see more.
+
+<details>
+<summary>Controls, visitor records and unfortunate incidents</summary>
+
+- **Keyboard.** Tab and Shift+Tab move between controls. Use ↑ and ↓ to move through choices. Enter or Space activates a visible choice. If it has scrolled out of view, the first press brings it back.
+- **NOTES and FILES.** The typewriter opens NOTES so you can reread your visit. The file box opens FILES. The button beside them changes with the situation. Press Escape to close a panel or an inspection.
+- **SETTINGS.** At the entrance, switch the chapter printer on or off and choose reduced motion. To skip a printout, click it or press Space.
+- **Credits.** Press the red light beside SETTINGS. Press it again to turn the page. After the last page, one more press returns you to the kiosk.
+- **Visitor records.** The game normally saves automatically in this browser. Return in the same browser profile and choose CONTINUE. NEW GAME replaces the current visit. If you choose to play without saving, leaving or reloading ends that visit.
+- **Unfortunate incidents.** When available, RETRY takes you back to the decision that led to your predicament. CHECKPOINT takes you back to the start of the chapter. BEGIN AGAIN starts a new visit.
+
+</details>
+
+### Acknowledgments
+
+Out of Order uses Jersey 15, Press Start 2P and Tiny5. The [font licenses](art/ui/fonts/licenses/) include the copyright notices for all three typefaces.
+
+**Production tools**
+
+ChatGPT assisted with editorial and visual review. Claude Code assisted with implementation, integration and testing.
+
+---
+
+## Development repository
+
+> **For developers and reviewers. The documents linked from here on give away the story.** The rest of this page is the record of how the game was planned and built, kept as it was written. Statements about milestones M1 and M2, about what is authorized and about what governs are **historical**: the game now runs from the Prologue through Chapter 9, and the pages linked here no longer set its scope or authority.
 
 **Official game title:** *Out of Order* (owner-approved 2026-11-19)  
 **Repository:** `InterstellarHarvest/out-of-order` (renamed 2026-11-19)  
-**Phase:** M2 — Reception vertical slice  
-**Status:** Bounded game implementation is authorized for the reception slice defined in `docs/47_M2_RECEPTION_VERTICAL_SLICE_CHARTER.md`. This does not authorize full-game production or an engine rewrite.
+**Phase (historical):** M2 — Reception vertical slice<br>
+**Status (historical, M2):** Bounded game implementation is authorized for the reception slice defined in `docs/47_M2_RECEPTION_VERTICAL_SLICE_CHARTER.md`. This does not authorize full-game production or an engine rewrite.
 
 This repository preserves ideas and decisions for a retro-futuristic, branching pulp adventure. It is deliberately a **notebook, not a locked game-design bible**. Rejected and superseded ideas are kept because they may become useful later.
 
-The previous working title was retired on 2026-11-19. `CYOA` remains in technical schemas and internal keys for compatibility; the public [CYOA-storyboard](https://interstellarharvest.github.io/CYOA-storyboard/) repository and Pages URL retain their existing names. The approved v06 main-menu artwork is staged byte-exactly on the [menu review branch](https://github.com/InterstellarHarvest/out-of-order/tree/review/out-of-order-menu-intake/art/ui/main_menu); engine integration is deferred.\n\n## Current direction
+The previous working title was retired on 2026-11-19. `CYOA` remains in technical schemas and internal keys for compatibility; the public [CYOA-storyboard](https://interstellarharvest.github.io/CYOA-storyboard/) repository and Pages URL retain their existing names. The approved v06 main-menu artwork is staged byte-exactly on the [menu review branch](https://github.com/InterstellarHarvest/out-of-order/tree/review/out-of-order-menu-intake/art/ui/main_menu); engine integration is deferred. (Historical: the menu has since been integrated.)
+
+### Original direction (historical)
 
 An ordinary person, inadvertently granted inappropriate authority through coincidence or bureaucratic nonsense, is drawn into an alternate retro-futuristic world where strangeness is commonplace. The tone begins absurd and funny, turns disturbing, and remains unpredictable. Humanity's remarkable technology works, but civilization may have misunderstood *what it actually does*. **The Exchange**—a system believed to transport objects but perhaps exchanging them with equivalents—is the leading story hypothesis, not established canon.
 
@@ -27,11 +71,11 @@ The contract also covers:
 - layered, animation-friendly NPC portraits.
 
 The inspiration from *Choose Your Own Adventure: House of Danger* concerns consequential choices, occasional chance, and useful acquired objects—not a deck-building, combat-card, or roguelike card-game interface.
-## Play it
+### Playing from a checkout
 
-<https://interstellarharvest.github.io/out-of-order/> (main, Prologue through Chapter 9, the final chapter), or open `game/index.html` in a checkout: see [game/README.md](game/README.md).
+Open `game/index.html` in Chrome or Firefox; no server, install or build is needed. The public page is built from `main`. [game/README.md](game/README.md) documents the historical reception fixture.
 
-## Repository layout
+### Repository layout
 
 ```
 art/
@@ -54,11 +98,11 @@ docs/  design/                    design notes, decisions, contracts
 
 **Masters never go into git:** PSDs, font files and anything in a `source/` or `originals/` folder stay local (see `.gitignore`). Everything before this layout, including candidate art and the sprite package's build history, is kept in the `archive/*` tags.
 
-## CURRENT M2 AUTHORITY — START HERE
+### M2 authority (historical)
 
-**M2 is authorized:** [Reception Vertical Slice Charter](docs/47_M2_RECEPTION_VERTICAL_SLICE_CHARTER.md). M1's approved UI, assets and interaction rules remain the foundation; [docs/45](docs/45_M1_OWNER_DIRECTION_INTERACTION_AND_DIALOGUE_FLOW.md) governs interaction details. The old roadmap's milestone numbering is historical where it conflicts with this charter.
+**M2 was authorized by the** [Reception Vertical Slice Charter](docs/47_M2_RECEPTION_VERTICAL_SLICE_CHARTER.md). M1's approved UI, assets and interaction rules remain the foundation; [docs/45](docs/45_M1_OWNER_DIRECTION_INTERACTION_AND_DIALOGUE_FLOW.md) governs interaction details. The old roadmap's milestone numbering is historical where it conflicts with this charter.
 
-## APPROVED M1 LAYOUT / UI
+### Approved M1 layout and UI (historical)
 **[M1 Canonical UI Design Contract (owner-locked 2026-10-30)](docs/17_M1_CANONICAL_UI_DESIGN_CONTRACT.md)** is the sole governing source for mockups and visual review. The [portrait-border and inventory-arrow precision note](docs/19_M1_PORTRAIT_AND_ARROW_PRECISION.md) clarifies two repeatedly missed proportions. Older interface documents are historical notes and MUST NOT override this contract.
 
 16:9 · upper 70% scene / 30% rail · 7 unnumbered inventory slots with separate one-slot arrow controls · right-rail scroll indicator **without arrow buttons** strictly below portrait/above utilities · portrait fills entire rail width · distinct objective housing · decorative right end-cap · no decorative frame text · nothing enters scene or portrait apertures · medium-thickness, slightly absurd 1960s-future hardware.
@@ -95,7 +139,7 @@ docs/  design/                    design notes, decisions, contracts
 
 **Current M1 dynamic-component lock:** [Approved pixel component art + runtime v6](docs/34_M1_DYNAMIC_COMPONENT_ART_LOCK.md). Choice frames, slot, inventory arrows, utility raised/recessed states and pixel-text look are now owner-locked; integration/QA only.
 
-## Project documents
+### Project documents
 - [Creative brief](docs/00_CREATIVE_BRIEF.md) · [World and story](docs/01_WORLD_AND_STORY.md) · [Visual explorations](docs/02_VISUAL_UI_EXPLORATION.md) · [Interaction brainstorming](docs/03_INTERACTION_NOTES.md)
 - [Idea archive](docs/04_IDEA_ARCHIVE.md) · [Decision register](docs/05_DECISIONS_AND_OPEN_QUESTIONS.md) · [Living roadmap](docs/06_LIVING_ROADMAP.md)
 - [M1 Canonical UI Design Contract](docs/17_M1_CANONICAL_UI_DESIGN_CONTRACT.md)
@@ -103,11 +147,11 @@ docs/  design/                    design notes, decisions, contracts
 
 [Visual QA of post-lock mockups (not yet approved)](docs/18_M1_VISUAL_QA_AFTER_LOCK.md)
 
-## Working rules
+### Working rules (historical, M1 and M2)
 - Owner-selected design decisions take precedence over assistant speculation; the canonical UI contract is currently LOCKED.
 - Preserve rejected/superseded ideas in history, but never resurface their instructions as active requirements.
 - Bounded implementation of the M2 reception vertical slice is authorized by `docs/47`. Do not expand that authorization into full-game production, unrelated systems, or an engine rewrite.
 - References to existing media are inspirations, not materials for copying.
 - Keep milestone plan flexible and the story premise provisional.
 
-Design checkpoint: October 30, 2026.
+Design checkpoint: October 30, 2026 (historical).
