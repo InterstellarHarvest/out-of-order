@@ -34,8 +34,8 @@ const { createRequire } = require('module');
 const ROOT = path.resolve(__dirname, '../..');
 let pw;
 try { pw = createRequire(__filename)('playwright'); } catch (_) { console.error('Playwright required; set NODE_PATH to its installation directory'); process.exit(2); }
+const Moments = require('./timing_moments.js'); // docs/125: the lower display's whole sequence, recorded in the page
 const OUT = path.join(__dirname, 'main_menu_screenshots');
-fs.mkdirSync(OUT, { recursive: true });
 const box = {};
 box.REVIEW_STARTS = require(path.join(ROOT, 'tools/review/review-starts.js')).load(); // the file and its parts
 const START = Object.fromEntries(box.REVIEW_STARTS.starts.map((s) => [s.id, s]));
@@ -55,7 +55,33 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 });
 
-(async () => {
+// The lower display (docs/125). Reading it after the status was typed could come too late: the flicker lasts 0.74 s, and
+// a busy browser had already finished it. Every change is now recorded in the page from before the menu exists.
+// `low`: the settled display, as read by the caller.
+function lowerChecks(c, seq, low) {
+  const cues = MAN.startupTimingMs.settingsFlickerAfterTyping, last = cues[cues.length - 1];
+  c('SETTINGS cannot be seen or used while the status is being typed (looked at on every character)', seq.whileTyping.length >= 20
+    && seq.whileTyping.every((x) => x.lower === 'off' && x.vis === 'hidden' && x.tab === -1 && x.disabled === 'true' && x.light === 'true'), { n: seq.whileTyping.length, bad: seq.whileTyping.filter((x) => x.lower !== 'off' || x.vis !== 'hidden').slice(0, 2) });
+  const order = seq.changes.filter((x) => x.what === 'typing' || x.what === 'lower').map((x) => x.what + ':' + x.to).join();
+  const f = seq.changes.findIndex((x) => x.what === 'lower' && x.to === 'flicker'), r = seq.changes.findIndex((x) => x.what === 'lower' && x.to === 'ready');
+  const during = f >= 0 && r > f ? seq.changes.slice(f, r) : [];
+  const looks = during.filter((x) => x.what === 'look').map((x) => x.to).join();
+  const took = during.length ? seq.changes[r].t - seq.changes[f].t : null;
+  c('the lower display flickers: only after the last character, lit and unlit in turn by the manifest\'s cues, settling after the last cue', /typing:done,lower:flicker,lower:ready$/.test(order) && order.split('lower:flicker').length === 2
+    && looks === 'lit,unlit,lit,unlit,lit' && took >= last - 5, { order, looks, took, last });
+  c('SETTINGS is not on until the status is typed, then flickers on and settles lit in the narrow lower display; the red light becomes CREDITS', f >= 0 && r > f && low.look === 'lit' && low.vis === 'visible'
+    && low.sTab === 0 && low.sLabel === 'Settings' && low.lDis === 'false' && low.lLabel === 'Credits', { order, low });
+}
+const lowerReady = (page) => page.waitForFunction(() => document.getElementById('mainMenu').dataset.lower === 'ready', null, { timeout: 5000 });
+
+const readLower = (page) => page.evaluate(() => { const m = document.getElementById('mainMenu'); const r = (k) => { const b = m.querySelector('[data-plate="' + k + '"]').getBoundingClientRect(); return [b.x, b.y, b.width, b.height]; };
+  const s = m.querySelector('[data-plate=settings]'), l = m.querySelector('[data-plate=credits]'), c = m.querySelector('.menu-readout canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+  let ink = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) ink++;
+  return { settings: r('settings'), credits: r('credits'), look: s.dataset.look, vis: getComputedStyle(s).visibility, sTab: s.tabIndex, sLabel: s.getAttribute('aria-label'), lDis: l.getAttribute('aria-disabled'), lLabel: l.getAttribute('aria-label'),
+    lines: m.querySelector('.menu-readout').dataset.lines, ink, canvas: [c.width, c.height] }; });
+
+async function main() {
+  fs.mkdirSync(OUT, { recursive: true });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const BASE = 'http://127.0.0.1:' + server.address().port;
   const KEY = 'cyoa-save:' + box.REVIEW_STARTS.story;
@@ -98,6 +124,7 @@ const server = http.createServer((req, res) => {
     // first + newgame -----------------------------------------------------------------------------------
     {
       const { ctx, page } = await fresh();
+      await Moments.recordLower(page);
       await open(page, null);
       const t0 = Date.now();
       const at = async () => ({ t: Date.now() - t0, m: await menu(page), lamp: await page.evaluate(() => Array.from(document.querySelectorAll('#mainMenu .menu-layer')).slice(1).map((i) => +i.style.opacity)) });
@@ -124,15 +151,9 @@ const server = http.createServer((req, res) => {
       const L = MAN.layoutPercentOfCanvas;
       check(B, 'placement', 'CONTINUE and NEW GAME sit at the manifest\'s percentages of the painting (within 1 px at 1920x1080)', near(done.cont.r, want(L.continue)) && near(done.neu.r, want(L.newGame)), { cont: done.cont.r, neu: done.neu.r, want: [want(L.continue), want(L.newGame)] });
       // lower: SETTINGS and the red light come on only after the status is typed (settingsFlickerAfterTyping).
-      const atTyped = await page.evaluate(() => document.getElementById('mainMenu').dataset.lower);
-      await page.waitForFunction(() => document.getElementById('mainMenu').dataset.lower === 'ready', null, { timeout: 5000 });
-      const low = await page.evaluate(() => { const m = document.getElementById('mainMenu'); const r = (k) => { const b = m.querySelector('[data-plate="' + k + '"]').getBoundingClientRect(); return [b.x, b.y, b.width, b.height]; };
-        const s = m.querySelector('[data-plate=settings]'), l = m.querySelector('[data-plate=credits]'), c = m.querySelector('.menu-readout canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
-        let ink = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) ink++;
-        return { settings: r('settings'), credits: r('credits'), look: s.dataset.look, vis: getComputedStyle(s).visibility, sTab: s.tabIndex, sLabel: s.getAttribute('aria-label'), lDis: l.getAttribute('aria-disabled'), lLabel: l.getAttribute('aria-label'),
-          lines: m.querySelector('.menu-readout').dataset.lines, ink, canvas: [c.width, c.height] }; });
-      check(B, 'lower', 'SETTINGS is not on until the status is typed, then flickers on and settles lit in the narrow lower display; the red light becomes CREDITS', atTyped !== 'ready' && low.look === 'lit' && low.vis === 'visible'
-        && low.sTab === 0 && low.sLabel === 'Settings' && low.lDis === 'false' && low.lLabel === 'Credits', { atTyped, low });
+      await lowerReady(page);
+      const low = await readLower(page);
+      lowerChecks((n, ok, d) => check(B, 'lower', n, ok, d), await Moments.lowerSequence(page), low);
       check(B, 'placement', 'SETTINGS and the red light sit at the manifest\'s percentages of the painting (within 1 px)', near(low.settings, want(L.settings)) && near(low.credits, want(L.creditsHitTarget)), { low, want: [want(L.settings), want(L.creditsHitTarget)] });
       check(B, 'lower', 'the kiosk screen is the manifest\'s 428x506 readout canvas, drawn in the approved letterforms, with the blank line after NO VISITOR RECORD ON FILE.', low.canvas.join() === '428,506' && low.ink > 2000
         && low.lines === 'NO VISITOR RECORD|ON FILE.||PRESS NEW GAME|TO BEGIN YOUR VISIT.', { lines: low.lines, ink: low.ink });
@@ -350,4 +371,7 @@ const server = http.createServer((req, res) => {
   const failed = results.filter((r) => !r.ok);
   console.log('main menu QA ' + (results.length - failed.length) + '/' + results.length + (failed.length ? ' FAILED' : ' passed') + ' (screenshots: ' + OUT + ')');
   process.exit(failed.length ? 1 : 0);
-})().catch((e) => { console.error(e); process.exit(1); });
+}
+
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
+else module.exports = { lowerChecks, lowerReady, readLower };
