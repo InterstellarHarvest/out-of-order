@@ -1,6 +1,6 @@
 {
   "schema": "cyoa-conditional-art-v1",
-  "about": "GAME-OWNED conditional art dispatch for Chapter 7 (game docs/116): exactly the storyboard proposal docs/chapter-07/artwork/CH7_CONDITIONAL_ART_PROPOSAL_20261219.json (written by tools/sync/ch7-art-integration.mjs from the binding authority CH7_CANONICAL_BINDINGS_20261219.json). Scene surface only: whole-frame alternates in priority order (destination x display monorail media, beat-timed door / head / indicator moments), and region patches of approved deltas (cabin window, lamp, selector, water, cups, curtain; lost-property props; monorail floor panel and left screen) whose rectangles the storyboard tool computed and proved exact. References whose bytes are a canonical record share that record's production file (path) instead of a second copy; the others are copied byte for byte from tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/. Five references are installed, verified and unbound (folded result cues: taxi map button held, rear service instructions, the two baggage hat-test frames, both suspension benches raised).",
+  "about": "GAME-OWNED conditional art dispatch for Chapter 7 (game docs/116): exactly the storyboard proposal docs/chapter-07/artwork/CH7_CONDITIONAL_ART_PROPOSAL_20261219.json (written by tools/sync/ch7-art-integration.mjs from the binding authority CH7_CANONICAL_BINDINGS_20261219.json). Scene surface only: whole-frame alternates in priority order (destination x display monorail media, beat-timed door / head / indicator moments), and region patches of approved deltas (cabin window, lamp, selector, water, cups, curtain; lost-property props; monorail floor panel and left screen) whose rectangles the storyboard tool computed and proved exact. References whose bytes are a canonical record share that record's production file (path) instead of a second copy; the others are copied byte for byte from tools/prologue-art-lab/assets/approved/conditional-production-references/chapter-07/. Five references are installed, verified and unbound (folded result cues: taxi map button held, rear service instructions, the two baggage hat-test frames, both suspension benches raised). Since 2026-12-31 (owner-approved extension of FR62, game docs/121) the Lost Property counter has a third left-hat state, fedora_left_boathook_use, for the hat caught with USE on the boathook from the inventory: the same reference and rectangle.",
   "storyboard": {
     "repo": "InterstellarHarvest/CYOA-storyboard",
     "revision": "c325308624d511033fa981ee63e46cf896cfd6bc"
@@ -1462,6 +1462,25 @@
         ],
         "if": {
           "passed": "ch7_hat_retrieval_boathook",
+          "lacks": "ch7_brown_fedora"
+        },
+        "region": [
+          219,
+          121,
+          18,
+          14
+        ]
+      },
+      {
+        "id": "fedora_left_boathook_use",
+        "ref": "lost_property_fedora",
+        "at": [
+          "chapter-07:ch7_lost_property",
+          "chapter-07:ch7_lost_hat",
+          "chapter-07:ch7_unclaimed"
+        ],
+        "if": {
+          "passed": "ch7_hat_retrieval_boathook_hat",
           "lacks": "ch7_brown_fedora"
         },
         "region": [

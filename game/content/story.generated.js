@@ -7,8 +7,8 @@
     "channel": "preview",
     "story": "the-acceptable-error",
     "storySchema": "cyoa-story-v2",
-    "contentHash": "a8830b8ba1961c765684025358e6a556d20c8a3e3215bc7333e145e50cd322ad",
-    "version": 176697529,
+    "contentHash": "12db51379f114ef9b108f12019ac20f34308e61277681acea93765e89170f33f",
+    "version": 19772692,
     "sources": [
       {
         "path": "art/catering.conditional-art.json",
@@ -17,8 +17,8 @@
       },
       {
         "path": "art/final_release.conditional-art.json",
-        "sha256": "74a72582ed80d4729cbed23686099416b7803bd5777027dc89141a4e97d66081",
-        "gitBlob": "8771f6dc4fe897e22c5018751db73469f41a82f7"
+        "sha256": "e626d3d56640b8770a9c5825f7d8d7b8e7a369ddf6dda8752cf10b68c35a25e1",
+        "gitBlob": "8d99439a354f5a7779ca54b8f3cebebe9b5b3004"
       },
       {
         "path": "art/grand_bellevue.conditional-art.json",
@@ -32,8 +32,8 @@
       },
       {
         "path": "art/transportation.conditional-art.json",
-        "sha256": "9264f0e4889dba3a8cdd0db4b2e2db075b5b9b123eea519d0c52e9a665bff117",
-        "gitBlob": "d8fcae53565f2b3617a97cd955a693888eb5da4b"
+        "sha256": "bbd2451772607464b791d2c8d0d172ee843fda6082d41fa35cd5597b3d84a66a",
+        "gitBlob": "5e917104e927b3386c41d565bbb6974e637069c8"
       },
       {
         "path": "story/artwork.draft.json",
@@ -5118,7 +5118,7 @@
       "chapters": 10,
       "nodes": 954,
       "choices": 2210,
-      "reachableStates": 179814,
+      "reachableStates": 179826,
       "endings": 64,
       "endingStates": 357,
       "endingsReached": 64,
@@ -5151,7 +5151,7 @@
             "extraFlags": 0,
             "extraChecks": 0,
             "extraItems": 0,
-            "states": 12275
+            "states": 12287
           }
         ],
         "playthroughs": 4260,
@@ -5265,7 +5265,7 @@
   var STORY = {
     "schema": "cyoa-story-v2",
     "id": "the-acceptable-error",
-    "version": 176697529,
+    "version": 19772692,
     "profile": "production",
     "save": true,
     "start": "prologue-00",
@@ -10773,6 +10773,26 @@
               18,
               14
             ]
+          },
+          {
+            "id": "fedora_left_boathook_use",
+            "ref": "lost_property_fedora",
+            "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_fedora.png",
+            "at": [
+              "chapter-07:ch7_lost_property",
+              "chapter-07:ch7_lost_hat",
+              "chapter-07:ch7_unclaimed"
+            ],
+            "if": {
+              "passed": "ch7_hat_retrieval_boathook_hat",
+              "lacks": "ch7_brown_fedora"
+            },
+            "region": [
+              219,
+              121,
+              18,
+              14
+            ]
           }
         ],
         "scene:transportation/monorail_interior": [
@@ -12187,6 +12207,24 @@
             ],
             "if": {
               "passed": "ch7_hat_retrieval_boathook",
+              "lacks": "ch7_brown_fedora"
+            },
+            "region": [
+              226,
+              125,
+              21,
+              15
+            ]
+          },
+          {
+            "id": "fedora_left_boathook_use",
+            "ref": "auto_approach_fedora",
+            "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_fedora.png",
+            "at": [
+              "chapter-07:ch7_auto_approach"
+            ],
+            "if": {
+              "passed": "ch7_hat_retrieval_boathook_hat",
               "lacks": "ch7_brown_fedora"
             },
             "region": [

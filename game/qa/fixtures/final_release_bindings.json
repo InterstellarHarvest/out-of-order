@@ -1,5 +1,5 @@
 {
- "$comment": "Every binding of the built story that the final release artwork corrections changed (game docs/121): what it was in game main 7996ae8 (absent when the correction added it) and what it is now. game/qa/final_release.js `before` undoes exactly these for the suites that compare the earlier chapters with earlier game mains.",
+ "$comment": "Every binding of the built story that the final release artwork corrections changed (game docs/121), with the left hat of its 2026-12-31 extension: what it was in game main 7996ae8 (absent when the correction added it) and what it is now. game/qa/final_release.js `before` undoes exactly these for the suites that compare the earlier chapters with earlier game mains.",
  "bindings": [
   {
    "at": [
@@ -217,6 +217,211 @@
       125,
       21,
       15
+     ]
+    },
+    {
+     "id": "fedora_left_boathook_use",
+     "ref": "auto_approach_fedora",
+     "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_fedora.png",
+     "at": [
+      "chapter-07:ch7_auto_approach"
+     ],
+     "if": {
+      "passed": "ch7_hat_retrieval_boathook_hat",
+      "lacks": "ch7_brown_fedora"
+     },
+     "region": [
+      226,
+      125,
+      21,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    "assets",
+    "artStates",
+    "scene:transportation/lost_property"
+   ],
+   "was": [
+    {
+     "id": "wood_waiting",
+     "ref": "lost_property_wood",
+     "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_wood.png",
+     "at": [
+      "chapter-07:ch7_lost_property",
+      "chapter-07:ch7_lost_hat",
+      "chapter-07:ch7_unclaimed"
+     ],
+     "if": {
+      "flag": "ch7_wood_in_transit"
+     },
+     "region": [
+      87,
+      125,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "periscope_taken",
+     "ref": "lost_property_periscope_taken",
+     "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_periscope_taken.png",
+     "at": [
+      "chapter-07:ch7_lost_property",
+      "chapter-07:ch7_lost_hat",
+      "chapter-07:ch7_unclaimed"
+     ],
+     "if": {
+      "flag": "ch7_periscope_acquired"
+     },
+     "region": [
+      199,
+      112,
+      20,
+      21
+     ]
+    },
+    {
+     "id": "fedora_left_reach",
+     "ref": "lost_property_fedora",
+     "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_fedora.png",
+     "at": [
+      "chapter-07:ch7_lost_property",
+      "chapter-07:ch7_lost_hat",
+      "chapter-07:ch7_unclaimed"
+     ],
+     "if": {
+      "passed": "ch7_hat_retrieval_reach",
+      "lacks": "ch7_brown_fedora"
+     },
+     "region": [
+      219,
+      121,
+      18,
+      14
+     ]
+    },
+    {
+     "id": "fedora_left_boathook",
+     "ref": "lost_property_fedora",
+     "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_fedora.png",
+     "at": [
+      "chapter-07:ch7_lost_property",
+      "chapter-07:ch7_lost_hat",
+      "chapter-07:ch7_unclaimed"
+     ],
+     "if": {
+      "passed": "ch7_hat_retrieval_boathook",
+      "lacks": "ch7_brown_fedora"
+     },
+     "region": [
+      219,
+      121,
+      18,
+      14
+     ]
+    }
+   ],
+   "now": [
+    {
+     "id": "wood_waiting",
+     "ref": "lost_property_wood",
+     "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_wood.png",
+     "at": [
+      "chapter-07:ch7_lost_property",
+      "chapter-07:ch7_lost_hat",
+      "chapter-07:ch7_unclaimed"
+     ],
+     "if": {
+      "flag": "ch7_wood_in_transit"
+     },
+     "region": [
+      87,
+      125,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "periscope_taken",
+     "ref": "lost_property_periscope_taken",
+     "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_periscope_taken.png",
+     "at": [
+      "chapter-07:ch7_lost_property",
+      "chapter-07:ch7_lost_hat",
+      "chapter-07:ch7_unclaimed"
+     ],
+     "if": {
+      "flag": "ch7_periscope_acquired"
+     },
+     "region": [
+      199,
+      112,
+      20,
+      21
+     ]
+    },
+    {
+     "id": "fedora_left_reach",
+     "ref": "lost_property_fedora",
+     "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_fedora.png",
+     "at": [
+      "chapter-07:ch7_lost_property",
+      "chapter-07:ch7_lost_hat",
+      "chapter-07:ch7_unclaimed"
+     ],
+     "if": {
+      "passed": "ch7_hat_retrieval_reach",
+      "lacks": "ch7_brown_fedora"
+     },
+     "region": [
+      219,
+      121,
+      18,
+      14
+     ]
+    },
+    {
+     "id": "fedora_left_boathook",
+     "ref": "lost_property_fedora",
+     "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_fedora.png",
+     "at": [
+      "chapter-07:ch7_lost_property",
+      "chapter-07:ch7_lost_hat",
+      "chapter-07:ch7_unclaimed"
+     ],
+     "if": {
+      "passed": "ch7_hat_retrieval_boathook",
+      "lacks": "ch7_brown_fedora"
+     },
+     "region": [
+      219,
+      121,
+      18,
+      14
+     ]
+    },
+    {
+     "id": "fedora_left_boathook_use",
+     "ref": "lost_property_fedora",
+     "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_fedora.png",
+     "at": [
+      "chapter-07:ch7_lost_property",
+      "chapter-07:ch7_lost_hat",
+      "chapter-07:ch7_unclaimed"
+     ],
+     "if": {
+      "passed": "ch7_hat_retrieval_boathook_hat",
+      "lacks": "ch7_brown_fedora"
+     },
+     "region": [
+      219,
+      121,
+      18,
+      14
      ]
     }
    ]
