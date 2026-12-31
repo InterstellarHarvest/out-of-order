@@ -172,6 +172,8 @@ jobs:
         run: node game/qa/validate_ch08.js
       - name: Chapter 9 Home, Sweet Home (12 approved PNGs vs provenance, both bathroom states at their nodes and the fatal node's cylinder, registry, build bindings, counts, approved popup and ending text, the six-second hold and what the validator refuses, Chapters 0-7 unchanged and Chapter 8 only its hand-off, the four engine files, Chapter 8 -> 9 bridge, every review target, ending C only on ch8_arrival_disputed across every state, every item rule, four check ids both ways, the death with RETRY / CHECKPOINT, exhaustive walk policy, 109 Chapter 8 saves of game main + Chapter 9 save / resume; docs/119)
         run: node game/qa/validate_ch09.js
+      - name: Final editorial revision (docs/122) - only the approved changes since game main 7996ae8, and a playthrough to each
+        run: node game/qa/editorial_revision.js && node game/qa/editorial_revision_routes.js --verify
       - name: Locked cards (only item-gated or attempted actions, never story-state guards; refused by the rules; view is pure; owner cases from docs/123; game issue #29)
         run: node game/qa/validate_locked_cards.js
       - name: Main menu art and design lock (20 approved v06 files vs the manifest, design lock, menu code uses the manifest geometry and timing; game issue #37)

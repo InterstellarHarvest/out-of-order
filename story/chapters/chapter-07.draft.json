@@ -10514,7 +10514,7 @@
       "mode": "narrative",
       "scene": "transportation/automobile",
       "text": [
-        "A cream-colored automobile revolves slowly on a polished platform. Tail fins, chrome and an enormous panoramic windshield. You look inside. Two upholstered benches face one another across a folding table. No steering wheel. No pedals.",
+        "A red automobile revolves slowly on a polished platform. Tail fins, chrome and an enormous panoramic windshield. You look inside. Two upholstered benches face one another across a folding table. No steering wheel. No pedals.",
         "NOW EVERYONE CAN BE A PASSENGER."
       ],
       "choices": [
@@ -10702,7 +10702,14 @@
           "to": "ch7_automobile"
         }
       ],
-      "speaker": "ch7_car_salesman"
+      "speaker": "ch7_car_salesman",
+      "effects": [
+        {
+          "set": {
+            "ch7_car_toilet_known": true
+          }
+        }
+      ]
     },
     "ch7_car_exterior_inspect": {
       "mode": "narrative",
@@ -10729,20 +10736,65 @@
       "mode": "narrative",
       "scene": "transportation/automobile",
       "text": [
-        "The salesman presses a button on his remote. The revolving platform stops. The passenger door opens."
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_copy",
+              "car_door"
+            ]
+          },
+          "text": "The passenger door is still open."
+        },
+        {
+          "if": {
+            "flag": "ch7_car_toilet_known"
+          },
+          "text": [
+            "The salesman presses a button on his remote. The revolving platform stops. The passenger door opens."
+          ]
+        },
+        {
+          "text": [
+            "The salesman presses a button on his remote. The revolving platform stops. The passenger door opens. One bench has a small control panel at the end."
+          ]
+        }
       ],
       "choices": [
+        {
+          "id": "bench",
+          "kind": "action",
+          "text": "SIT ON THE BENCH WITH THE CONTROL PANEL.",
+          "to": "ch7_car_board_toilet",
+          "if": {
+            "notFlag": "ch7_car_toilet_known"
+          }
+        },
         {
           "id": "toilet",
           "kind": "action",
           "text": "SIT ON THE TOILET-EQUIPPED BENCH.",
-          "to": "ch7_car_board_toilet"
+          "to": "ch7_car_board_toilet",
+          "if": {
+            "flag": "ch7_car_toilet_known"
+          }
+        },
+        {
+          "id": "opposite_bench",
+          "kind": "action",
+          "text": "SIT ON THE OPPOSITE BENCH.",
+          "to": "ch7_car_board_opposite",
+          "if": {
+            "notFlag": "ch7_car_toilet_known"
+          }
         },
         {
           "id": "opposite",
           "kind": "action",
           "text": "SIT OPPOSITE.",
-          "to": "ch7_car_board_opposite"
+          "to": "ch7_car_board_opposite",
+          "if": {
+            "flag": "ch7_car_toilet_known"
+          }
         },
         {
           "id": "inspect",
@@ -10755,6 +10807,29 @@
           "kind": "spoken",
           "text": "I'VE CHANGED MY MIND.",
           "to": "ch7_automobile"
+        }
+      ],
+      "effects": [
+        {
+          "set": {
+            "ch7_return_copy": false
+          }
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_via",
+              "car_door"
+            ]
+          },
+          "set": {
+            "ch7_return_copy": "car_door"
+          }
+        },
+        {
+          "set": {
+            "ch7_return_via": false
+          }
         }
       ]
     },
@@ -10772,10 +10847,22 @@
           "to": "ch7_car_chauffeur_inner"
         },
         {
+          "id": "panel_cushion",
+          "kind": "action",
+          "text": "LIFT THE CUSHION ABOVE THE CONTROL PANEL.",
+          "to": "ch7_car_toilet",
+          "if": {
+            "notFlag": "ch7_car_toilet_known"
+          }
+        },
+        {
           "id": "cushion",
           "kind": "action",
           "text": "LIFT THE TOILET CUSHION.",
-          "to": "ch7_car_toilet"
+          "to": "ch7_car_toilet",
+          "if": {
+            "flag": "ch7_car_toilet_known"
+          }
         },
         {
           "id": "table",
@@ -10787,7 +10874,12 @@
           "id": "back",
           "kind": "action",
           "text": "RETURN TO THE PASSENGER DOOR.",
-          "to": "ch7_car_door"
+          "to": "ch7_car_door",
+          "effects": {
+            "set": {
+              "ch7_return_via": "car_door"
+            }
+          }
         }
       ]
     },
@@ -10822,12 +10914,37 @@
           ]
         },
         {
+          "id": "panel",
+          "kind": "spoken",
+          "text": "WHAT DOES THE PANEL ON THE BENCH DO?",
+          "to": "ch7_car_chauffeur",
+          "if": {
+            "notFlag": "ch7_car_toilet_asked",
+            "flagIs": [
+              "ch7_car_toilet_known",
+              false
+            ]
+          },
+          "effects": {
+            "set": {
+              "ch7_car_toilet_asked": true
+            }
+          },
+          "result": [
+            {
+              "who": "ch7_automatic_chauffeur",
+              "say": "Simply lift the cushion above it. Please do not interrupt the automatic sanitation procedure."
+            }
+          ]
+        },
+        {
           "id": "toilet",
           "kind": "spoken",
           "text": "HOW DO I USE THE TOILET?",
           "to": "ch7_car_chauffeur",
           "if": {
-            "notFlag": "ch7_car_toilet_asked"
+            "notFlag": "ch7_car_toilet_asked",
+            "flag": "ch7_car_toilet_known"
           },
           "effects": {
             "set": {
@@ -10901,12 +11018,37 @@
           ]
         },
         {
+          "id": "panel",
+          "kind": "spoken",
+          "text": "WHAT DOES THE PANEL ON THE BENCH DO?",
+          "to": "ch7_car_chauffeur_inner",
+          "if": {
+            "notFlag": "ch7_car_toilet_asked",
+            "flagIs": [
+              "ch7_car_toilet_known",
+              false
+            ]
+          },
+          "effects": {
+            "set": {
+              "ch7_car_toilet_asked": true
+            }
+          },
+          "result": [
+            {
+              "who": "ch7_automatic_chauffeur",
+              "say": "Simply lift the cushion above it. Please do not interrupt the automatic sanitation procedure."
+            }
+          ]
+        },
+        {
           "id": "toilet",
           "kind": "spoken",
           "text": "HOW DO I USE THE TOILET?",
           "to": "ch7_car_chauffeur_inner",
           "if": {
-            "notFlag": "ch7_car_toilet_asked"
+            "notFlag": "ch7_car_toilet_asked",
+            "flag": "ch7_car_toilet_known"
           },
           "effects": {
             "set": {
@@ -10953,7 +11095,56 @@
       "mode": "focus",
       "scene": "transportation/car_toilet",
       "text": [
-        "You lift the cushion. The concealed porcelain toilet has two unlit lamps: AVAILABLE IN MOTION / SANITATION IN PROGRESS. A recessed control reads MANUAL OVERRIDE. The handle is missing."
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_copy",
+              "car_selector_automatic"
+            ]
+          },
+          "text": "The selector now reads AUTOMATIC."
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_copy",
+              "car_selector_manual"
+            ]
+          },
+          "text": "The selector now reads MANUAL."
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_copy",
+              "car_selector_purge"
+            ]
+          },
+          "text": "The selector now reads PURGE."
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_copy",
+              "car_selector_unchanged"
+            ]
+          },
+          "text": "You leave the selector as it is."
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_copy",
+              "car_cushion_raised"
+            ]
+          },
+          "text": "The cushion is still raised."
+        },
+        {
+          "text": [
+            "You lift the cushion. The concealed porcelain toilet has two unlit lamps: AVAILABLE IN MOTION / SANITATION IN PROGRESS. A recessed control reads MANUAL OVERRIDE. The handle is missing."
+          ]
+        }
       ],
       "choices": [
         {
@@ -10975,7 +11166,79 @@
           "to": "ch7_car_interior"
         }
       ],
-      "focus": "transportation/car_toilet/convenience"
+      "focus": "transportation/car_toilet/convenience",
+      "effects": [
+        {
+          "set": {
+            "ch7_car_toilet_known": true
+          }
+        },
+        {
+          "set": {
+            "ch7_return_copy": false
+          }
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_via",
+              "car_selector_automatic"
+            ]
+          },
+          "set": {
+            "ch7_return_copy": "car_selector_automatic"
+          }
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_via",
+              "car_selector_manual"
+            ]
+          },
+          "set": {
+            "ch7_return_copy": "car_selector_manual"
+          }
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_via",
+              "car_selector_purge"
+            ]
+          },
+          "set": {
+            "ch7_return_copy": "car_selector_purge"
+          }
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_via",
+              "car_selector_unchanged"
+            ]
+          },
+          "set": {
+            "ch7_return_copy": "car_selector_unchanged"
+          }
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_via",
+              "car_cushion_raised"
+            ]
+          },
+          "set": {
+            "ch7_return_copy": "car_cushion_raised"
+          }
+        },
+        {
+          "set": {
+            "ch7_return_via": false
+          }
+        }
+      ]
     },
     "ch7_car_selector": {
       "mode": "narrative",
@@ -11085,7 +11348,12 @@
           "id": "back",
           "kind": "action",
           "text": "LEAVE THE SELECTOR ALONE.",
-          "to": "ch7_car_toilet"
+          "to": "ch7_car_toilet",
+          "effects": {
+            "set": {
+              "ch7_return_via": "car_cushion_raised"
+            }
+          }
         }
       ],
       "use": {
@@ -11185,7 +11453,8 @@
           "to": "ch7_car_toilet",
           "effects": {
             "set": {
-              "ch7_car_sanitation_mode": "automatic"
+              "ch7_car_sanitation_mode": "automatic",
+              "ch7_return_via": "car_selector_automatic"
             }
           }
         },
@@ -11196,7 +11465,8 @@
           "to": "ch7_car_toilet",
           "effects": {
             "set": {
-              "ch7_car_sanitation_mode": "manual"
+              "ch7_car_sanitation_mode": "manual",
+              "ch7_return_via": "car_selector_manual"
             }
           }
         },
@@ -11207,7 +11477,8 @@
           "to": "ch7_car_toilet",
           "effects": {
             "set": {
-              "ch7_car_sanitation_mode": "purge"
+              "ch7_car_sanitation_mode": "purge",
+              "ch7_return_via": "car_selector_purge"
             }
           }
         },
@@ -11215,7 +11486,12 @@
           "id": "back",
           "kind": "action",
           "text": "LEAVE THE SETTING UNCHANGED.",
-          "to": "ch7_car_toilet"
+          "to": "ch7_car_toilet",
+          "effects": {
+            "set": {
+              "ch7_return_via": "car_selector_unchanged"
+            }
+          }
         }
       ]
     },
@@ -11286,7 +11562,12 @@
           "id": "back",
           "kind": "action",
           "text": "RETURN TO THE TOILET.",
-          "to": "ch7_car_toilet"
+          "to": "ch7_car_toilet",
+          "effects": {
+            "set": {
+              "ch7_return_via": "car_cushion_raised"
+            }
+          }
         }
       ],
       "use": {
@@ -11395,7 +11676,18 @@
       "mode": "narrative",
       "scene": "transportation/car_interior",
       "text": [
-        "A substantial pale green washable curtain follows a curved rail around the toilet-equipped bench.",
+        {
+          "desc": "A substantial pale green washable curtain follows a curved rail around the toilet-equipped bench.",
+          "if": {
+            "flag": "ch7_car_toilet_known"
+          }
+        },
+        {
+          "desc": "A substantial pale green washable curtain follows a curved rail around the bench with the control panel.",
+          "if": {
+            "notFlag": "ch7_car_toilet_known"
+          }
+        },
         {
           "who": "ch7_automatic_chauffeur",
           "say": "Your privacy is assured. I will, of course, continue monitoring your activities."
@@ -11447,6 +11739,16 @@
           "who": "ch7_automatic_chauffeur",
           "say": "Welcome aboard! Passenger detected. Personal convenience facilities are unavailable until we are underway."
         },
+        {
+          "who": "ch7_automatic_chauffeur",
+          "say": "Your toilet is situated beneath the cushion above the control panel.",
+          "if": {
+            "flagIs": [
+              "ch7_return_copy",
+              "car_toilet_introduction"
+            ]
+          }
+        },
         "You are pleased to encounter a piece of equipment that appears to address your particular requirements."
       ],
       "choices": [
@@ -11483,6 +11785,26 @@
             }
           ]
         }
+      ],
+      "effects": [
+        {
+          "set": {
+            "ch7_return_copy": false
+          }
+        },
+        {
+          "if": {
+            "notFlag": "ch7_car_toilet_known"
+          },
+          "set": {
+            "ch7_return_copy": "car_toilet_introduction"
+          }
+        },
+        {
+          "set": {
+            "ch7_car_toilet_known": true
+          }
+        }
       ]
     },
     "ch7_car_board_opposite": {
@@ -11493,7 +11815,17 @@
           "who": "ch7_automatic_chauffeur",
           "say": "Welcome aboard! Please make yourself comfortable."
         },
-        "You have an excellent view of a toilet. This is not quite the relationship you had hoped for."
+        {
+          "who": "ch7_automatic_chauffeur",
+          "say": "Your toilet is situated beneath the cushion above the control panel.",
+          "if": {
+            "flagIs": [
+              "ch7_return_copy",
+              "car_toilet_introduction"
+            ]
+          }
+        },
+        "You have an excellent view of the cushion. This is not quite the relationship you had hoped for."
       ],
       "choices": [
         {
@@ -11529,30 +11861,63 @@
             }
           ]
         }
+      ],
+      "effects": [
+        {
+          "set": {
+            "ch7_return_copy": false
+          }
+        },
+        {
+          "if": {
+            "notFlag": "ch7_car_toilet_known"
+          },
+          "set": {
+            "ch7_return_copy": "car_toilet_introduction"
+          }
+        },
+        {
+          "set": {
+            "ch7_car_toilet_known": true
+          }
+        }
       ]
     },
     "ch7_car_first_road": {
       "mode": "narrative",
       "scene": "transportation/car_interior",
       "text": [
-        "The salesman waves. The automobile begins moving.",
         {
-          "who": "ch7_automatic_chauffeur",
-          "say": "We are now demonstrating our Ideal Road Surface."
-        },
-        "The absence of discomfort is quite impressive.",
-        {
-          "desc": "AVAILABLE IN MOTION illuminates in green.",
           "if": {
-            "notFlag": "ch7_car_toilet_disabled"
-          }
+            "flagIs": [
+              "ch7_return_copy",
+              "car_first_road"
+            ]
+          },
+          "text": "The automobile glides along the Ideal Road Surface."
         },
         {
-          "who": "ch7_automatic_chauffeur",
-          "say": "Welcome to the wonderful world of automatic motoring!",
-          "if": {
-            "flag": "ch7_car_entertainment_on"
-          }
+          "text": [
+            "The salesman waves. The automobile begins moving.",
+            {
+              "who": "ch7_automatic_chauffeur",
+              "say": "We are now demonstrating our Ideal Road Surface."
+            },
+            "The absence of discomfort is quite impressive.",
+            {
+              "desc": "AVAILABLE IN MOTION illuminates in green.",
+              "if": {
+                "notFlag": "ch7_car_toilet_disabled"
+              }
+            },
+            {
+              "who": "ch7_automatic_chauffeur",
+              "say": "Welcome to the wonderful world of automatic motoring!",
+              "if": {
+                "flag": "ch7_car_entertainment_on"
+              }
+            }
+          ]
         }
       ],
       "choices": [
@@ -11599,7 +11964,8 @@
           },
           "effects": {
             "set": {
-              "ch7_curtain_closed": true
+              "ch7_curtain_closed": true,
+              "ch7_return_via": "car_first_road"
             }
           }
         },
@@ -11613,8 +11979,32 @@
           },
           "effects": {
             "set": {
-              "ch7_curtain_closed": false
+              "ch7_curtain_closed": false,
+              "ch7_return_via": "car_first_road"
             }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "set": {
+            "ch7_return_copy": false
+          }
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_via",
+              "car_first_road"
+            ]
+          },
+          "set": {
+            "ch7_return_copy": "car_first_road"
+          }
+        },
+        {
+          "set": {
+            "ch7_return_via": false
           }
         }
       ]
@@ -11667,7 +12057,7 @@
         {
           "id": "purge",
           "kind": "action",
-          "text": "SIT DOWN ON THE TOILET.",
+          "text": "START TO SIT DOWN ON THE TOILET.",
           "to": "ch7_car_purge",
           "if": {
             "flagIs": [
@@ -11834,7 +12224,7 @@
         {
           "id": "handle",
           "kind": "action",
-          "text": "USE DETACHABLE SELECTOR HANDLE.",
+          "text": "USE THE HANDLE TO SWITCH TO MANUAL.",
           "if": {
             "has": "ch6_detachable_selector_handle",
             "notFlag": "ch7_car_handle_attempted"
@@ -13577,8 +13967,25 @@
       "scene": "transportation/automobile",
       "text": [
         {
-          "who": "ch7_car_salesman",
-          "say": "Well! What did you think? Remarkable, isn’t it? Four minutes ago you were standing right here, wondering what it would be like to experience the future. And now here you are!"
+          "if": {
+            "flagIs": [
+              "ch7_return_copy",
+              "car_feedback"
+            ]
+          },
+          "text": [
+            {
+              "desc": "The salesman waits for your verdict."
+            }
+          ]
+        },
+        {
+          "text": [
+            {
+              "who": "ch7_car_salesman",
+              "say": "Well! What did you think? Remarkable, isn’t it? Four minutes ago you were standing right here, wondering what it would be like to experience the future. And now here you are!"
+            }
+          ]
         }
       ],
       "choices": [
@@ -13592,7 +13999,8 @@
           },
           "effects": {
             "set": {
-              "ch7_car_feedback_nowhere_asked": true
+              "ch7_car_feedback_nowhere_asked": true,
+              "ch7_return_via": "car_feedback"
             }
           },
           "result": [
@@ -13651,6 +14059,11 @@
               "set": {
                 "ch7_car_actual_malfunction": true
               }
+            },
+            {
+              "set": {
+                "ch7_return_via": "car_feedback"
+              }
             }
           ],
           "result": [
@@ -13694,7 +14107,8 @@
           },
           "effects": {
             "set": {
-              "ch7_car_feedback_taxi_asked": true
+              "ch7_car_feedback_taxi_asked": true,
+              "ch7_return_via": "car_feedback"
             }
           },
           "result": [
@@ -13712,13 +14126,45 @@
           ]
         },
         {
+          "id": "taxi_stand",
+          "kind": "action",
+          "text": "FOLLOW THE SALESMAN'S DIRECTIONS TO THE TAXI STAND.",
+          "to": "ch7_taxi",
+          "if": {
+            "flag": "ch7_car_feedback_taxi_asked"
+          }
+        },
+        {
           "id": "leave",
           "kind": "action",
           "text": "LEAVE.",
           "to": "ch7_auto_approach"
         }
       ],
-      "speaker": "ch7_car_salesman"
+      "speaker": "ch7_car_salesman",
+      "effects": [
+        {
+          "set": {
+            "ch7_return_copy": false
+          }
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_via",
+              "car_feedback"
+            ]
+          },
+          "set": {
+            "ch7_return_copy": "car_feedback"
+          }
+        },
+        {
+          "set": {
+            "ch7_return_via": false
+          }
+        }
+      ]
     },
     "ch7_taxi": {
       "mode": "narrative",
@@ -13757,7 +14203,8 @@
       "effects": {
         "set": {
           "ch7_taxi_destination": "unset",
-          "ch7_taxi_payment": "unset"
+          "ch7_taxi_payment": "unset",
+          "ch7_taxi_confirm_seen": false
         }
       }
     },
@@ -13855,15 +14302,33 @@
       "scene": "transportation/taxi_driver",
       "text": [
         {
-          "who": "ch7_taxi_driver",
-          "say": "Home! Certainly, sir! And where is home?"
+          "if": {
+            "flagIs": [
+              "ch7_return_copy",
+              "taxi_home"
+            ]
+          },
+          "text": [
+            {
+              "who": "ch7_taxi_driver",
+              "say": "Shall I take you to the Municipal Transportation Exchange, sir?"
+            }
+          ]
         },
         {
-          "act": "You provide your address. The mechanical street directory revolves."
-        },
-        {
-          "who": "ch7_taxi_driver",
-          "say": "Address located! Unfortunately, your residence is situated outside my authorized operating area. The nearest authorized destination is the Municipal Transportation Exchange. Would you like me to take you there?"
+          "text": [
+            {
+              "who": "ch7_taxi_driver",
+              "say": "Home! Certainly, sir! And where is home?"
+            },
+            {
+              "act": "You provide your address. The mechanical street directory revolves."
+            },
+            {
+              "who": "ch7_taxi_driver",
+              "say": "Address located! Unfortunately, your residence is situated outside my authorized operating area. The nearest authorized destination is the Municipal Transportation Exchange. Would you like me to take you there?"
+            }
+          ]
         }
       ],
       "choices": [
@@ -13877,7 +14342,8 @@
           },
           "effects": {
             "set": {
-              "ch7_taxi_distance_asked": true
+              "ch7_taxi_distance_asked": true,
+              "ch7_return_via": "taxi_home"
             }
           },
           "result": [
@@ -13944,7 +14410,30 @@
             }
           }
         }
-      }
+      },
+      "effects": [
+        {
+          "set": {
+            "ch7_return_copy": false
+          }
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_via",
+              "taxi_home"
+            ]
+          },
+          "set": {
+            "ch7_return_copy": "taxi_home"
+          }
+        },
+        {
+          "set": {
+            "ch7_return_via": false
+          }
+        }
+      ]
     },
     "ch7_taxi_exception": {
       "mode": "dialogue",
@@ -13970,7 +14459,12 @@
               "who": "ch7_taxi_driver",
               "say": "Unfortunately, your circumstances have not altered your geographical location."
             }
-          ]
+          ],
+          "effects": {
+            "set": {
+              "ch7_return_via": "taxi_home"
+            }
+          }
         },
         {
           "id": "toilet",
@@ -13986,7 +14480,12 @@
               "who": "ch7_taxi_driver",
               "say": "Unfortunately, your circumstances have not altered your geographical location."
             }
-          ]
+          ],
+          "effects": {
+            "set": {
+              "ch7_return_via": "taxi_home"
+            }
+          }
         },
         {
           "id": "day",
@@ -14002,7 +14501,12 @@
               "who": "ch7_taxi_driver",
               "say": "Unfortunately, your circumstances have not altered your geographical location."
             }
-          ]
+          ],
+          "effects": {
+            "set": {
+              "ch7_return_via": "taxi_home"
+            }
+          }
         }
       ],
       "speaker": "ch7_taxi_driver"
@@ -14454,6 +14958,11 @@
               "ch7_taxi_ticket_origin",
               "ch7_taxi_home"
             ]
+          },
+          "effects": {
+            "set": {
+              "ch7_return_via": "taxi_home"
+            }
           }
         },
         {
@@ -14749,7 +15258,7 @@
             }
           ],
           "result": [
-            "You extend the little periscope behind his head. For once, you have found a practical application for something you picked up today.\n",
+            "You extend the little periscope behind his head.\n",
             "SERVICE INSTRUCTIONS\nDO NOT ADJUST PERSONALITY\nDO NOT LUBRICATE SMILE\nIN THE EVENT OF NAVIGATIONAL ERROR, REQUEST A RETURN TO THE LAST RECOGNIZED LOCATION.",
             "This final instruction may prove useful."
           ]
@@ -14776,7 +15285,7 @@
             }
           ],
           "result": [
-            "You extend the little periscope behind his head. For once, you have found a practical application for something you picked up today.\n",
+            "You extend the little periscope behind his head.\n",
             "SERVICE INSTRUCTIONS\nDO NOT ADJUST PERSONALITY\nDO NOT LUBRICATE SMILE\nIN THE EVENT OF NAVIGATIONAL ERROR, REQUEST A RETURN TO THE LAST RECOGNIZED LOCATION.",
             "This final instruction may prove useful."
           ]
@@ -14960,28 +15469,62 @@
       "scene": "transportation/taxi_driver",
       "text": [
         {
-          "who": "ch7_taxi_driver",
-          "say": "Splendid!"
-        },
-        {
-          "who": "ch7_taxi_driver",
-          "say": "Municipal Transportation Exchange.",
           "if": {
             "flagIs": [
-              "ch7_taxi_destination",
-              "exchange"
+              "ch7_return_copy",
+              "taxi_confirm"
             ]
-          }
+          },
+          "text": [
+            {
+              "who": "ch7_taxi_driver",
+              "say": "Municipal Transportation Exchange.",
+              "if": {
+                "flagIs": [
+                  "ch7_taxi_destination",
+                  "exchange"
+                ]
+              }
+            },
+            {
+              "who": "ch7_taxi_driver",
+              "say": "Pedestrian exit.",
+              "if": {
+                "flagIs": [
+                  "ch7_taxi_destination",
+                  "local"
+                ]
+              }
+            }
+          ]
         },
         {
-          "who": "ch7_taxi_driver",
-          "say": "Pedestrian exit.",
-          "if": {
-            "flagIs": [
-              "ch7_taxi_destination",
-              "local"
-            ]
-          }
+          "text": [
+            {
+              "who": "ch7_taxi_driver",
+              "say": "Splendid!"
+            },
+            {
+              "who": "ch7_taxi_driver",
+              "say": "Municipal Transportation Exchange.",
+              "if": {
+                "flagIs": [
+                  "ch7_taxi_destination",
+                  "exchange"
+                ]
+              }
+            },
+            {
+              "who": "ch7_taxi_driver",
+              "say": "Pedestrian exit.",
+              "if": {
+                "flagIs": [
+                  "ch7_taxi_destination",
+                  "local"
+                ]
+              }
+            }
+          ]
         }
       ],
       "choices": [
@@ -15070,6 +15613,28 @@
           "set": {
             "ch7_taxi_dest_valid": true
           }
+        },
+        {
+          "set": {
+            "ch7_return_copy": false
+          }
+        },
+        {
+          "if": {
+            "flag": "ch7_taxi_confirm_seen",
+            "flagIs": [
+              "ch7_taxi_dest_valid",
+              true
+            ]
+          },
+          "set": {
+            "ch7_return_copy": "taxi_confirm"
+          }
+        },
+        {
+          "set": {
+            "ch7_taxi_confirm_seen": true
+          }
         }
       ]
     },
@@ -15078,42 +15643,59 @@
       "scene": "transportation/taxi_driver",
       "text": [
         {
-          "who": "ch7_taxi_driver",
-          "say": "Excellent! I have all the information necessary to commence your journey."
-        },
-        {
-          "act": "A small printer beneath the dashboard produces a strip of paper. The driver tears it off and examines it."
-        },
-        {
-          "who": "ch7_taxi_driver",
-          "say": "One passenger. One destination. No luggage."
-        },
-        {
-          "act": "He glances at your belongings."
-        },
-        {
-          "who": "ch7_taxi_driver",
-          "say": "No luggage of any conventional description, at least."
-        },
-        {
-          "who": "ch7_taxi_driver",
-          "say": "Your transportation is complimentary. Please deposit your ticket in the receptacle when you are seated.",
           "if": {
             "flagIs": [
-              "ch7_taxi_payment",
-              "ticket"
+              "ch7_return_copy",
+              "taxi_ready"
             ]
-          }
+          },
+          "text": [
+            {
+              "desc": "The driver waits."
+            }
+          ]
         },
         {
-          "who": "ch7_taxi_driver",
-          "say": "Your fare of thirty-five cents will be billed to your residential address. Rest assured that our accounting department knows exactly where you live!",
-          "if": {
-            "flagIs": [
-              "ch7_taxi_payment",
-              "deferred"
-            ]
-          }
+          "text": [
+            {
+              "who": "ch7_taxi_driver",
+              "say": "Excellent! I have all the information necessary to commence your journey."
+            },
+            {
+              "act": "A small printer beneath the dashboard produces a strip of paper. The driver tears it off and examines it."
+            },
+            {
+              "who": "ch7_taxi_driver",
+              "say": "One passenger. One destination. No luggage."
+            },
+            {
+              "act": "He glances at your belongings."
+            },
+            {
+              "who": "ch7_taxi_driver",
+              "say": "No luggage of any conventional description, at least."
+            },
+            {
+              "who": "ch7_taxi_driver",
+              "say": "Your transportation is complimentary. Please deposit your ticket in the receptacle when you are seated.",
+              "if": {
+                "flagIs": [
+                  "ch7_taxi_payment",
+                  "ticket"
+                ]
+              }
+            },
+            {
+              "who": "ch7_taxi_driver",
+              "say": "Your fare of thirty-five cents will be billed to your residential address. Rest assured that our accounting department knows exactly where you live!",
+              "if": {
+                "flagIs": [
+                  "ch7_taxi_payment",
+                  "deferred"
+                ]
+              }
+            }
+          ]
         }
       ],
       "choices": [
@@ -15165,7 +15747,8 @@
           },
           "effects": {
             "set": {
-              "ch7_taxi_duration_asked": true
+              "ch7_taxi_duration_asked": true,
+              "ch7_return_via": "taxi_ready"
             }
           },
           "result": [
@@ -15201,7 +15784,8 @@
           },
           "effects": {
             "set": {
-              "ch7_taxi_no_toilet_asked": true
+              "ch7_taxi_no_toilet_asked": true,
+              "ch7_return_via": "taxi_ready"
             }
           },
           "result": [
@@ -15250,7 +15834,30 @@
           ]
         }
       ],
-      "speaker": "ch7_taxi_driver"
+      "speaker": "ch7_taxi_driver",
+      "effects": [
+        {
+          "set": {
+            "ch7_return_copy": false
+          }
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_via",
+              "taxi_ready"
+            ]
+          },
+          "set": {
+            "ch7_return_copy": "taxi_ready"
+          }
+        },
+        {
+          "set": {
+            "ch7_return_via": false
+          }
+        }
+      ]
     },
     "ch7_taxi_underway": {
       "mode": "narrative",
@@ -16661,52 +17268,65 @@
       "mode": "narrative",
       "scene": "transportation/monorail_interior",
       "text": [
-        "You climb the staircase. The carriage door slides open. There is nobody else aboard. You step inside. The door closes.",
         {
-          "who": "ch7_monorail_announcement",
-          "say": "Welcome aboard the Monorail of Tomorrow! Your personalized journey is about to commence. Please make yourself comfortable while we take care of everything else."
-        },
-        "The compartment vibrates gently.",
-        {
-          "who": "ch7_monorail_announcement",
-          "say": "We are now departing."
-        },
-        "The platform seems to slip away. You feel yourself pressed gently into the seat. For the first time today, you feel as though things might finally be going your way.",
-        {
-          "desc": "The familiar city skyline emerges beyond the window.",
           "if": {
             "flagIs": [
-              "ch7_mono_destination",
-              "city"
+              "ch7_return_copy",
+              "mono_depart"
             ]
-          }
+          },
+          "text": "The compartment vibrates gently."
         },
         {
-          "desc": "The scenery gives way to neat lawns and residential streets.",
-          "if": {
-            "flagIs": [
-              "ch7_mono_destination",
-              "residential"
-            ]
-          }
-        },
-        {
-          "desc": "An elevated railway and covered walkways appear in the distance.",
-          "if": {
-            "flagIs": [
-              "ch7_mono_destination",
-              "exchange"
-            ]
-          }
-        },
-        {
-          "desc": "The windows reveal an orderly stretch of riverside parkland.",
-          "if": {
-            "flagIs": [
-              "ch7_mono_destination",
-              "riverside"
-            ]
-          }
+          "text": [
+            "You climb the staircase. The carriage door slides open. There is nobody else aboard. You step inside. The door closes.",
+            {
+              "who": "ch7_monorail_announcement",
+              "say": "Welcome aboard the Monorail of Tomorrow! Your personalized journey is about to commence. Please make yourself comfortable while we take care of everything else."
+            },
+            "The compartment vibrates gently.",
+            {
+              "who": "ch7_monorail_announcement",
+              "say": "We are now departing."
+            },
+            "The platform seems to slip away. You feel yourself pressed gently into the seat. For the first time today, you feel as though things might finally be going your way.",
+            {
+              "desc": "The familiar city skyline emerges beyond the window.",
+              "if": {
+                "flagIs": [
+                  "ch7_mono_destination",
+                  "city"
+                ]
+              }
+            },
+            {
+              "desc": "The scenery gives way to neat lawns and residential streets.",
+              "if": {
+                "flagIs": [
+                  "ch7_mono_destination",
+                  "residential"
+                ]
+              }
+            },
+            {
+              "desc": "An elevated railway and covered walkways appear in the distance.",
+              "if": {
+                "flagIs": [
+                  "ch7_mono_destination",
+                  "exchange"
+                ]
+              }
+            },
+            {
+              "desc": "The windows reveal an orderly stretch of riverside parkland.",
+              "if": {
+                "flagIs": [
+                  "ch7_mono_destination",
+                  "riverside"
+                ]
+              }
+            }
+          ]
         }
       ],
       "choices": [
@@ -16737,7 +17357,8 @@
           },
           "effects": {
             "set": {
-              "ch7_mono_indicator_checked": true
+              "ch7_mono_indicator_checked": true,
+              "ch7_return_via": "mono_depart"
             }
           },
           "result": [
@@ -16803,7 +17424,8 @@
           },
           "effects": {
             "set": {
-              "ch7_mono_compartment_checked": true
+              "ch7_mono_compartment_checked": true,
+              "ch7_return_via": "mono_depart"
             }
           },
           "result": [
@@ -16815,6 +17437,29 @@
           "kind": "action",
           "text": "SIT BACK AND ENJOY THE JOURNEY.",
           "to": "ch7_mono_scenery"
+        }
+      ],
+      "effects": [
+        {
+          "set": {
+            "ch7_return_copy": false
+          }
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_via",
+              "mono_depart"
+            ]
+          },
+          "set": {
+            "ch7_return_copy": "mono_depart"
+          }
+        },
+        {
+          "set": {
+            "ch7_return_via": false
+          }
         }
       ]
     },
@@ -17685,9 +18330,22 @@
       "mode": "narrative",
       "scene": "transportation/monorail_motion_assembly",
       "text": [
-        "Behind the panel are electrical cables, rubber hoses and a substantial mechanical linkage. Beyond it you see the concrete floor of a dimly illuminated room. The concrete floor isn’t moving. You look back at the windows. You haven’t gone anywhere.",
-        "PASSENGER MOTION ASSEMBLY\nSIMULATED ACCELERATION\nSIMULATED BRAKING\nSIMULATED CORNERING\nKEEP CLEAR DURING TRANSPORTATION.",
-        "Apparently, the only thing being transported is your sense of perspective."
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_copy",
+              "mono_assembly"
+            ]
+          },
+          "text": "PASSENGER MOTION ASSEMBLY\nSIMULATED ACCELERATION\nSIMULATED BRAKING\nSIMULATED CORNERING\nKEEP CLEAR DURING TRANSPORTATION."
+        },
+        {
+          "text": [
+            "Behind the panel are electrical cables, rubber hoses and a substantial mechanical linkage. Beyond it you see the concrete floor of a dimly illuminated room. The concrete floor isn’t moving. You look back at the windows. You haven’t gone anywhere.",
+            "PASSENGER MOTION ASSEMBLY\nSIMULATED ACCELERATION\nSIMULATED BRAKING\nSIMULATED CORNERING\nKEEP CLEAR DURING TRANSPORTATION.",
+            "Apparently, the only thing being transported is your sense of perspective."
+          ]
+        }
       ],
       "choices": [
         {
@@ -17701,7 +18359,8 @@
           },
           "effects": {
             "set": {
-              "ch7_monorail_walkway_known": true
+              "ch7_monorail_walkway_known": true,
+              "ch7_return_via": "mono_assembly"
             }
           },
           "result": [
@@ -17742,7 +18401,8 @@
           },
           "effects": {
             "set": {
-              "ch7_mono_help_called": true
+              "ch7_mono_help_called": true,
+              "ch7_return_via": "mono_assembly"
             }
           },
           "result": [
@@ -17773,11 +18433,34 @@
           "to": "ch7_mono_arrival"
         }
       ],
-      "effects": {
-        "set": {
-          "ch7_mono_stationary_known": true
+      "effects": [
+        {
+          "set": {
+            "ch7_mono_stationary_known": true
+          }
+        },
+        {
+          "set": {
+            "ch7_return_copy": false
+          }
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_via",
+              "mono_assembly"
+            ]
+          },
+          "set": {
+            "ch7_return_copy": "mono_assembly"
+          }
+        },
+        {
+          "set": {
+            "ch7_return_via": false
+          }
         }
-      },
+      ],
       "use": {
         "ch7_pocket_periscope": {
           "kind": "action",
@@ -17788,7 +18471,8 @@
           },
           "effects": {
             "set": {
-              "ch7_monorail_walkway_known": true
+              "ch7_monorail_walkway_known": true,
+              "ch7_return_via": "mono_assembly"
             }
           },
           "result": [
@@ -17815,7 +18499,8 @@
           },
           "effects": {
             "set": {
-              "ch7_mono_motion_stopped": true
+              "ch7_mono_motion_stopped": true,
+              "ch7_return_via": "mono_assembly"
             }
           },
           "result": [
@@ -17843,7 +18528,12 @@
           "id": "leave",
           "kind": "action",
           "text": "LEAVE THE MACHINERY ALONE.",
-          "to": "ch7_mono_assembly"
+          "to": "ch7_mono_assembly",
+          "effects": {
+            "set": {
+              "ch7_return_via": "mono_assembly"
+            }
+          }
         }
       ]
     },
@@ -27212,7 +27902,20 @@
       "mode": "narrative",
       "scene": "transportation/pneumatic_capsule",
       "text": [
-        "You climb inside the capsule. The attendant lowers the padded restraint without checking its fit."
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_copy",
+              "pneumatic_loading"
+            ]
+          },
+          "text": "The lid is still open."
+        },
+        {
+          "text": [
+            "You climb inside the capsule. The attendant lowers the padded restraint without checking its fit."
+          ]
+        }
       ],
       "choices": [
         {
@@ -27225,7 +27928,8 @@
           },
           "effects": {
             "set": {
-              "ch7_pneumatic_tight": true
+              "ch7_pneumatic_tight": true,
+              "ch7_return_via": "pneumatic_loading"
             }
           },
           "result": [
@@ -27243,7 +27947,8 @@
           },
           "effects": {
             "set": {
-              "ch7_pneumatic_secured": true
+              "ch7_pneumatic_secured": true,
+              "ch7_return_via": "pneumatic_loading"
             }
           },
           "result": [
@@ -35083,6 +35788,27 @@
           "set": {
             "ch7_inventory_tally": 0
           }
+        },
+        {
+          "set": {
+            "ch7_return_copy": false
+          }
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_via",
+              "pneumatic_loading"
+            ]
+          },
+          "set": {
+            "ch7_return_copy": "pneumatic_loading"
+          }
+        },
+        {
+          "set": {
+            "ch7_return_via": false
+          }
         }
       ]
     },
@@ -35688,7 +36414,18 @@
         {
           "desc": "You remember what the attendant said about the Central Parcel Office not being authorized to receive living contents.",
           "if": {
-            "notFlag": "ch7_pneumatic_priority"
+            "notFlag": "ch7_pneumatic_priority",
+            "flag": "ch7_pneumatic_central_seen"
+          }
+        },
+        {
+          "desc": "You had rather hoped to be delivered to a house.",
+          "if": {
+            "notFlag": "ch7_pneumatic_priority",
+            "flagIs": [
+              "ch7_pneumatic_central_seen",
+              false
+            ]
           }
         },
         {
@@ -36108,7 +36845,7 @@
       "mode": "narrative",
       "scene": "transportation/pneumatic_receiving",
       "text": [
-        "You emerge at your assigned receiving terminal."
+        "You look over the rim of the capsule."
       ],
       "choices": [
         {
@@ -36135,12 +36872,25 @@
       "mode": "narrative",
       "scene": "transportation/pneumatic_dispatch",
       "text": [
-        "After another thoroughly unpleasant journey, the capsule comes to rest. You hear someone press a button outside. The lid opens. The dispatch attendant peers down at you.",
         {
-          "who": "ch7_pneumatic_attendant",
-          "say": "Ah! You're back! Unfortunately, the intended recipient was unavailable to accept delivery."
+          "if": {
+            "flagIs": [
+              "ch7_return_copy",
+              "pneumatic_returned"
+            ]
+          },
+          "text": "The attendant waits for you to get out."
         },
-        "You stare at him."
+        {
+          "text": [
+            "After another thoroughly unpleasant journey, the capsule comes to rest. You hear someone press a button outside. The lid opens. The dispatch attendant peers down at you.",
+            {
+              "who": "ch7_pneumatic_attendant",
+              "say": "Ah! You're back! Unfortunately, the intended recipient was unavailable to accept delivery."
+            },
+            "You stare at him."
+          ]
+        }
       ],
       "choices": [
         {
@@ -36153,7 +36903,8 @@
           },
           "effects": {
             "set": {
-              "ch7_return_recipient_asked": true
+              "ch7_return_recipient_asked": true,
+              "ch7_return_via": "pneumatic_returned"
             }
           },
           "result": [
@@ -36169,11 +36920,41 @@
           "text": "YOU SAID IT WOULD OPEN AUTOMATICALLY.",
           "to": "ch7_pneumatic_returned",
           "if": {
-            "notFlag": "ch7_return_automatic_asked"
+            "notFlag": "ch7_return_automatic_asked",
+            "flag": "ch7_pneumatic_how_out_asked"
           },
           "effects": {
             "set": {
-              "ch7_return_automatic_asked": true
+              "ch7_return_automatic_asked": true,
+              "ch7_return_via": "pneumatic_returned"
+            }
+          },
+          "result": [
+            {
+              "who": "ch7_pneumatic_attendant",
+              "say": "And it has!"
+            },
+            {
+              "desc": "He gestures toward the open lid."
+            }
+          ]
+        },
+        {
+          "id": "automatic_unpromised",
+          "kind": "spoken",
+          "text": "ISN'T IT SUPPOSED TO OPEN AUTOMATICALLY?",
+          "to": "ch7_pneumatic_returned",
+          "if": {
+            "notFlag": "ch7_return_automatic_asked",
+            "flagIs": [
+              "ch7_pneumatic_how_out_asked",
+              false
+            ]
+          },
+          "effects": {
+            "set": {
+              "ch7_return_automatic_asked": true,
+              "ch7_return_via": "pneumatic_returned"
             }
           },
           "result": [
@@ -36200,19 +36981,55 @@
             "You leave the dispatch area feeling considerably less grateful than he seems to think you should be."
           ]
         }
+      ],
+      "effects": [
+        {
+          "set": {
+            "ch7_return_copy": false
+          }
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_via",
+              "pneumatic_returned"
+            ]
+          },
+          "set": {
+            "ch7_return_copy": "pneumatic_returned"
+          }
+        },
+        {
+          "set": {
+            "ch7_return_via": false
+          }
+        }
       ]
     },
     "ch7_residential_collection": {
       "mode": "narrative",
       "scene": "transportation/residential_collection_point",
       "text": [
-        "You climb out of the capsule into a small municipal building lined with parcel lockers. Beyond the glass doors, you can see houses, parked cars and neatly trimmed hedges.",
-        "Actual houses. Not demonstration houses.",
         {
-          "who": "ch7_pneumatic_announcement",
-          "say": "Welcome to your designated Residential Collection Point. We hope your contents have arrived in satisfactory condition."
+          "if": {
+            "flagIs": [
+              "ch7_return_copy",
+              "residential_collection"
+            ]
+          },
+          "text": "The glass doors lead out to the street."
         },
-        "You straighten your clothes. For the first time since entering the World of Transportation, you appear to have been transported somewhere useful."
+        {
+          "text": [
+            "You climb out of the capsule into a small municipal building lined with parcel lockers. Beyond the glass doors, you can see houses, parked cars and neatly trimmed hedges.",
+            "Actual houses. Not demonstration houses.",
+            {
+              "who": "ch7_pneumatic_announcement",
+              "say": "Welcome to your designated Residential Collection Point. We hope your contents have arrived in satisfactory condition."
+            },
+            "You straighten your clothes. For the first time since entering the World of Transportation, you appear to have been transported somewhere useful."
+          ]
+        }
       ],
       "choices": [
         {
@@ -36225,7 +37042,8 @@
           },
           "effects": {
             "set": {
-              "ch7_residential_map_seen": true
+              "ch7_residential_map_seen": true,
+              "ch7_return_via": "residential_collection"
             }
           },
           "result": [
@@ -36237,6 +37055,29 @@
           "kind": "action",
           "text": "LEAVE THE COLLECTION POINT.",
           "to": "ch7_residential_exit"
+        }
+      ],
+      "effects": [
+        {
+          "set": {
+            "ch7_return_copy": false
+          }
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch7_return_via",
+              "residential_collection"
+            ]
+          },
+          "set": {
+            "ch7_return_copy": "residential_collection"
+          }
+        },
+        {
+          "set": {
+            "ch7_return_via": false
+          }
         }
       ]
     },
@@ -45770,8 +46611,7 @@
       "text": [
         "You begin to recognize the streets. Somewhere beyond the next few blocks is your house.\n\nYour furniture.\n\nYour belongings.\n\nYour toilet.",
         "You have never thought of your own home as a particularly remarkable technological achievement. Today, it seems like paradise.",
-        "You keep walking.",
-        "END CHAPTER 7."
+        "You keep walking."
       ],
       "choices": [
         {

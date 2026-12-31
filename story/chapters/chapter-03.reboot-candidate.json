@@ -77,7 +77,7 @@
       "speaker": "pavilion_attendant",
       "pose": "idle",
       "text": [
-        "Good morning! Welcome to the People's Pavilion."
+        "Welcome to the People's Pavilion!"
       ],
       "choices": [
         {
@@ -231,7 +231,7 @@
       "pose": "excited",
       "text": [
         {
-          "desc": "You hold up the House of Tomorrow family photograph. Three empty chairs surround a fourth containing only your lap and torso. Your head is outside the frame. The camera zooms in on the paper."
+          "desc": "You hold up the House of Tomorrow family photograph. Three empty chairs fill the picture. At the right edge, your shoes are plainly visible. Your head is not. The camera zooms in on the paper."
         },
         "A photograph! Marvelous!",
         {
@@ -332,7 +332,7 @@
       "text": [
         "Yes, but you're demonstrating that.",
         {
-          "desc": "The visitor eventually leaves the audience. AUDIENCE PARTICIPATION: 0%. DEMONSTRATION COMPLETE. The stage begins rolling toward a backstage passage."
+          "desc": "The audience now consists of one empty seat. AUDIENCE PARTICIPATION: 0%. DEMONSTRATION COMPLETE. The stage begins rolling toward a backstage passage."
         }
       ],
       "choices": [
@@ -402,7 +402,7 @@
       "mode": "narrative",
       "scene": "pavilion_reboot/exterior_exit",
       "end": true,
-      "text": "The safety net catches you and deposits you into a padded wheeled collection cart. A lid closes. HUMAN SAFETY DEMONSTRATION: SUCCESSFUL.\n\nThe cart rolls through a loading door and tips you onto foam cushions outside the Pavilion. You are unhurt. The door closes. A real toilet flushes somewhere inside.\n\nCHAPTER 3 COMPLETE - PERFECTLY SAFE.",
+      "text": "The safety net catches you and deposits you into a padded wheeled collection cart. A lid closes. HUMAN SAFETY DEMONSTRATION: SUCCESSFUL.\n\nThe cart rolls through a loading door and tips you onto foam cushions outside the Pavilion. You are unhurt. The door closes. A real toilet flushes somewhere inside.\n\nPERFECTLY SAFE.",
       "choices": [
         {
           "id": "continue_to_chapter_04_locomotion_fail",
@@ -672,7 +672,7 @@
       "mode": "narrative",
       "scene": "pavilion_reboot/paper_emergency",
       "end": true,
-      "text": "You tug the receipt. The printer accelerates. You pull harder; more paper shoots out. The ribbon wraps around the attendant's ankles, passes beneath the counter and climbs an ornamental plant. A visitor catches a heel while stepping over it.\n\n\"Stop pulling!\" the attendant shouts. You stop. The printer doesn't. He presses a red button. PAPER EMERGENCY - EVACUATE THE EXPERIENCE AREA.\n\nTwo enormous safety brushes descend and sweep the paper and everyone standing on it toward an exit. The attendant grabs your shoulder. \"I need you to leave immediately! Especially you! Your experience has already happened!\"\n\nThe brushes push you into daylight. Behind the closing doors, he begs everybody not to touch the receipt.\n\nCHAPTER 3 COMPLETE - PAPER EMERGENCY.",
+      "text": "You tug the receipt. The printer accelerates. You pull harder; more paper shoots out. The ribbon wraps around the attendant's ankles, passes beneath the counter and climbs an ornamental plant. A visitor catches a heel while stepping over it.\n\n\"Stop pulling!\" the attendant shouts. You stop. The printer doesn't. He presses a red button. PAPER EMERGENCY - EVACUATE THE EXPERIENCE AREA.\n\nTwo enormous safety brushes descend and sweep the paper and everyone standing on it toward an exit. The attendant grabs your shoulder. \"I need you to leave immediately! Especially you! Your experience has already happened!\"\n\nThe brushes push you into daylight. Behind the closing doors, he begs everybody not to touch the receipt.\n\nPAPER EMERGENCY.",
       "choices": [
         {
           "id": "continue_to_chapter_04_paper_problem_end",
@@ -828,7 +828,7 @@
       "mode": "narrative",
       "scene": "pavilion_reboot/exterior_exit",
       "end": true,
-      "text": "You run for the doorway, but your shoe catches the rubber threshold mat. The attendant grabs your coat. The visitor grabs your arm. Three grown adults form a human chain across the restroom entrance.\n\n\"I've got him!\" cries the visitor. \"So have I!\" says the attendant. \"Well, one of us ought to let go!\" The attendant does. You and the visitor tumble harmlessly onto the bench.\n\nThe restroom closes. THANK YOU FOR YOUR COOPERATION, chimes the machine. The attendant helps you up and escorts you out the Pavilion's public entrance.\n\nCHAPTER 3 COMPLETE - PLEASE LEAVE.",
+      "text": "You run for the doorway, but your shoe catches the rubber threshold mat. The attendant grabs your coat. The visitor grabs your arm. Three grown adults form a human chain across the restroom entrance.\n\n\"I've got him!\" cries the visitor. \"So have I!\" says the attendant. \"Well, one of us ought to let go!\" The attendant does. You and the visitor tumble harmlessly onto the bench.\n\nThe restroom closes. THANK YOU FOR YOUR COOPERATION, chimes the machine. The attendant helps you up and escorts you out the Pavilion's public entrance.\n\nPLEASE LEAVE.",
       "choices": [
         {
           "id": "continue_to_chapter_04_door_dash_fail",
@@ -897,7 +897,7 @@
       "mode": "narrative",
       "scene": "pavilion_reboot/exterior_exit",
       "end": true,
-      "text": "You turn around and walk backward toward the restroom's EXIT THIS WAY sign. The attendant watches, concerned. Your heel crosses the threshold.\n\nEXIT DETECTED. RESTROOM EXPERIENCE SUCCESSFULLY COMPLETED. ELAPSED TIME: ZERO SECONDS. NEW FACILITY RECORD!\n\nThe attendant begins applauding automatically, then realizes what he is doing. A mechanical arm pins FASTEST SATISFIED VISITOR to your coat. The ribbon is not a useful item. The floor carries you outward along the Pavilion's designated exit route.\n\nTHANK YOU FOR YOUR EFFICIENT PARTICIPATION. You try to walk against the floor. PLEASE DO NOT REVERSE A COMPLETED EXPERIENCE.\n\nOutside, you stare at the ribbon. A toilet flushes behind the wall.\n\nCHAPTER 3 COMPLETE - NEW FACILITY RECORD.",
+      "text": "You turn around and walk backward toward the restroom's EXIT THIS WAY sign. The attendant watches, concerned. Your heel crosses the threshold.\n\nEXIT DETECTED. RESTROOM EXPERIENCE SUCCESSFULLY COMPLETED. ELAPSED TIME: ZERO SECONDS. NEW FACILITY RECORD!\n\nThe attendant begins applauding automatically, then realizes what he is doing. A mechanical arm pins FASTEST SATISFIED VISITOR to your coat. The floor carries you outward along the Pavilion's designated exit route.\n\nTHANK YOU FOR YOUR EFFICIENT PARTICIPATION. You try to walk against the floor. PLEASE DO NOT REVERSE A COMPLETED EXPERIENCE.\n\nOutside, you stare at the ribbon. A toilet flushes behind the wall.\n\nNEW FACILITY RECORD.",
       "choices": [
         {
           "id": "continue_to_chapter_04_door_reverse_end",
@@ -916,7 +916,7 @@
       "mode": "narrative",
       "scene": "pavilion_reboot/backstage",
       "end": true,
-      "text": "Behind the exhibits, the People's Pavilion is considerably less impressive.\n\nPainted scenery leans against concrete walls. Electrical cables hang from hooks. Someone has left half a sandwich on a crate labeled SPONTANEOUS HUMAN RESPONSES. Beside it sits an unopened carton: GENUINE SURPRISE - REFILLS.\n\nYou pass discarded certificates, an overturned podium, and a machine that appears to do nothing except applaud itself. Somewhere beyond the wall, a toilet flushes.\n\nYou stop walking. The sound fades. You consider turning around. Then you remember what happened the last several times you tried to get into that bathroom.\n\nAt the end of the corridor stands a plain metal door.\n\nEXIT\n\nNo camera. No scanner. No instructions about who you are. You push the handle. The door opens. For a moment, the simplicity is almost suspicious.\n\nYou step outside. Across the courtyard, another building has a sign displaying the familiar restroom symbol. You stare at it. Then you start walking.\n\nAfter all, that's what you were trying to do when this whole day began.\n\nCHAPTER 3 COMPLETE.",
+      "text": "Behind the exhibits, the People's Pavilion is considerably less impressive.\n\nPainted scenery leans against concrete walls. Electrical cables hang from hooks. Someone has left half a sandwich on a crate labeled SPONTANEOUS HUMAN RESPONSES. Beside it sits an unopened carton: GENUINE SURPRISE - REFILLS.\n\nYou pass discarded certificates, an overturned podium, and a machine that appears to do nothing except applaud itself. Somewhere beyond the wall, a toilet flushes.\n\nYou stop walking. The sound fades. You consider turning around. Then you remember that, according to the man at the door, you've already been.\n\nAt the end of the corridor stands a plain metal door.\n\nEXIT\n\nNo camera. No scanner. No instructions about who you are. You push the handle. The door opens. For a moment, the simplicity is almost suspicious.\n\nYou step outside. Across the courtyard, another building has a sign displaying the familiar restroom symbol. You stare at it. Then you start walking.\n\nAfter all, that's what you were trying to do when this whole day began.",
       "choices": [
         {
           "id": "continue_to_chapter_04_backstage_exit",

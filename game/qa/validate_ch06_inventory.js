@@ -156,7 +156,7 @@ for (const id of Object.keys(SAVES).filter((k) => /^ch5-end-/.test(k))) {
   const cab = find(e, 'ch6_pressure_cabinet');
   check(g, 'the cabinet before retrieval: handle missing, no keep card', cab && /missing/.test(texts(cab)) && !offered(cab, 'ch6_pressure_handle_keep'));
   const stepIn = cab && find(cab, 'ch6_pressure_handle_step'), cab2 = stepIn && find(stepIn, 'ch6_pressure_cabinet');
-  check(g, 'retrieval by the maintenance step still works; the handle is back in place; no keep card before restoring', cab2 && cab2.flags.ch6_pressure_handle_retrieved && /back in place/.test(texts(cab2)) && !offered(cab2, 'ch6_pressure_handle_keep'));
+  check(g, 'retrieval by the maintenance step still works; the handle is back in place; no keep card before restoring', cab2 && cab2.flags.ch6_pressure_handle_retrieved && /The handle is in place\./.test(texts(cab2)) && !offered(cab2, 'ch6_pressure_handle_keep'));
   const hook = Object.assign({}, cab, { inventory: ['park_boathook'] });
   const viaHook = cab && find(hook, 'ch6_pressure_handle_hook');
   check(g, 'retrieval by the boathook still works (carrying only the boathook)', viaHook && viaHook.flags.ch6_pressure_handle_retrieved);
@@ -168,7 +168,7 @@ for (const id of Object.keys(SAVES).filter((k) => /^ch5-end-/.test(k))) {
   check(g, 'keeping it: the selector stays at HANDWASHER PRIORITY; the handle is held', kept && /HANDWASHER PRIORITY/.test(texts(kept)) && kept.inventory.includes('ch6_detachable_selector_handle') && kept.flags.ch6_handwasher_restored);
   const back = kept && find(kept, 'ch6_pressure_cabinet');
   const t = back ? texts(back) : '';
-  check(g, 'the cabinet after keeping it: the socket is empty; never "back in place" or "missing"; no keep / retrieve / restore / dishwasher card', back && /socket is empty/.test(t) && !/back in place|is missing/.test(t)
+  check(g, 'the cabinet after keeping it: the socket is empty; never "in place" or "missing"; no keep / retrieve / restore / dishwasher card', back && /socket is empty/.test(t) && !/handle is (back )?in place|is missing/.test(t)
     && !Rules.view(story, back).cards.some((c) => ['keep_handle', 'retrieve', 'hook', 'handwasher', 'dishwasher'].includes(c.id)), t);
   // The owner-approved handle-removed cabinet (docs/115 section 5): the Focus agrees with the text once the handle is kept.
   const focus = back && Rules.view(story, back).artStates.focus.id;

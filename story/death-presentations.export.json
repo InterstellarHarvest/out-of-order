@@ -214,9 +214,9 @@
       },
       "title": "FINAL OCCUPANCY",
       "body": [
-        "The collection crew reports that Lot Fifty-Three has suffered considerable damage during removal. The associated toilet is declared beyond repair. Your restroom visit is recorded as COMPLETED. The auctioneer considers this an excellent example of customer satisfaction."
+        "Lot Fifty-Three is damaged beyond repair. Your restroom visit is recorded as COMPLETED. The auctioneer reports excellent customer satisfaction."
       ],
-      "narrativeBeat": "The collection crew reports that Lot Fifty-Three has suffered considerable damage during removal. The associated toilet is declared beyond repair. Your restroom visit is recorded as COMPLETED. The auctioneer considers this an excellent example of customer satisfaction.",
+      "narrativeBeat": "Lot Fifty-Three is damaged beyond repair. Your restroom visit is recorded as COMPLETED. The auctioneer reports excellent customer satisfaction.",
       "artwork": {
         "id": "grand_bellevue/final_occupancy",
         "status": "integrated",
@@ -280,9 +280,9 @@
       },
       "title": "FOLDED FOR CONVENIENCE",
       "body": [
-        "Lot Sixty-One has been successfully reduced to its transport dimensions. The collection crew reports that the unit is somewhat heavier than the manufacturer's specifications suggest. The auction clerk adds a note to the manifest: CONTENTS INCLUDED. No further inspection is deemed necessary."
+        "Lot Sixty-One has been reduced to its transport dimensions. The unit is somewhat heavier than specified. The auction clerk amends the manifest: CONTENTS INCLUDED."
       ],
-      "narrativeBeat": "Lot Sixty-One has been successfully reduced to its transport dimensions. The collection crew reports that the unit is somewhat heavier than the manufacturer's specifications suggest. The auction clerk adds a note to the manifest: CONTENTS INCLUDED. No further inspection is deemed necessary.",
+      "narrativeBeat": "Lot Sixty-One has been reduced to its transport dimensions. The unit is somewhat heavier than specified. The auction clerk amends the manifest: CONTENTS INCLUDED.",
       "artwork": {
         "id": "grand_bellevue/folded_for_convenience",
         "status": "integrated",
@@ -643,9 +643,9 @@
       },
       "title": "PLEASE REMAIN DISPERSED",
       "body": [
-        "The crust closes around your shoulders. THANK YOU FOR YOUR COOPERATION."
+        "The path will reopen in ten minutes. Please allow twenty-four hours for the pedestrian to set."
       ],
-      "narrativeBeat": "The crust closes around your shoulders. THANK YOU FOR YOUR COOPERATION.",
+      "narrativeBeat": "The path will reopen in ten minutes. Please allow twenty-four hours for the pedestrian to set.",
       "artwork": {
         "id": "security_park/please_remain_dispersed",
         "status": "integrated",

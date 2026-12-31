@@ -306,9 +306,10 @@ const { CHAIR, STAPLER_CHAIR } = T;
   // -> 6609368f313a (Chapter 8 integration, docs/117: the Chapter 7 -> 8 hand-off, Chapter 8 and its art, by intentional canon pull).
   // -> 4f7d5842133c (Chapter 8 sign paragraphs, docs/117 section 5: blank lines around its standalone signs only, by intentional canon pull).
   // -> 6917da6d3c78 (docs/118: the art/ folders by chapter and location; image paths only, every other story byte as before, by intentional canon pull).
-  // -> 32f44aeb1bb0 (Chapter 9 integration, docs/119: the Chapter 8 -> 9 hand-off, Chapter 9 and its art, by intentional canon pull)
-  // -> a8830b8ba196 (final release artwork, docs/121: picture bindings only, by intentional canon pull).
-  check(g, 'generated story unchanged (content a8830b8ba196); the validator never sees attempt or points', gen.build.contentHash.slice(0, 12) === 'a8830b8ba196');
+  // -> 32f44aeb1bb0 (Chapter 9 integration, docs/119: the Chapter 8 -> 9 hand-off, Chapter 9 and its art, by intentional canon pull).
+  // -> a8830b8ba196 (the final release artwork alone, docs/121: picture bindings only, by intentional canon pull);
+  //    aeb858467dce (the final editorial revision alone, docs/122: approved wording, first / return copy and eleven cards, by intentional canon pull).
+  check(g, 'generated story unchanged (content aeb858467dce); the validator never sees attempt or points', gen.build.contentHash.slice(0, 12) === 'aeb858467dce');
   const src = fs.readFileSync(path.join(__dirname, '../js/rules.js'), 'utf8');
   check(g, 'step() reads attempt only for the roll namespace; nothing in step() writes it', (src.match(/\.attempt = /g) || []).length === 3 && /s\.attempt = \(state\.attempt \|\| 0\) \+ 1/.test(src));
 }

@@ -227,7 +227,7 @@ const found = {};
       checks.every((c) => c.sides === 6 && c.need === NEED[src] && same(c.mods, mods)), checks);
     check(g, src + ': the only inventory use entry for its injector is at its own exit, keyed to its own item id',
       Object.entries(n).filter(([, x]) => x.use && Object.keys(x.use).some((i) => /antidote/.test(i))).every(([id, x]) => id !== k.at || Object.keys(x.use).join() === k.item));
-    check(g, src + ': READ shows the expiry (' + k.expiry + ')', new RegExp('EXPIRATION: ' + k.expiry).test(n[k.readFocus].text));
+    check(g, src + ': READ shows the expiry (' + k.expiry + ')', n[k.readFocus].text.includes('EXPIRATION STATUS: ' + k.expiry));
     check(g, src + ': both kit focus nodes are scene pickups wired to their real cards', n[k.focus].scenePickup && n[k.focus].scenePickup.item === k.item
       && n[k.focus].scenePickup.useChoice === k.direct && n[k.focus].scenePickup.readChoice === k.read && n[k.focus].scenePickup.closeChoice === k.close
       && n[k.readFocus].scenePickup.readChoice === null && n[k.readFocus].scenePickup.useChoice === k.afterRead && n[k.readFocus].scenePickup.closeChoice === k.closeRead);
@@ -283,7 +283,7 @@ const found = {};
     && back3.checks[k.useCheck] && back3.checks[k.useCheck].ok === used.checks[k.useCheck].ok && !Rules.view(story, back3).items.some((i) => i.id === k.item));
   const readHeld = Rules.step(story, back2, { item: k.item, verb: 'read' }).state;
   check(g, 'a held injector can be inspected and read through the ordinary inventory (its expiry text then shows)',
-    /EXPIRED 1977/.test(Rules.describe ? Rules.describe(story, readHeld, k.item) : JSON.stringify(story.items[k.item].description)) && (readHeld.items[k.item] || []).includes('read'));
+    /EXPIRED DECADES AGO\./.test(Rules.describe ? Rules.describe(story, readHeld, k.item) : JSON.stringify(story.items[k.item].description)) && (readHeld.items[k.item] || []).includes('read'));
   // Healthy player: using a dose changes no infection and creates none.
   const healthy = found.walkway_pass_forest_overhead_biology_appeal_spore_free;
   const atPublic = R.stepAll(story, healthy.entry, R.ROUTES.find((x) => x.name === 'walkway_pass_forest_overhead_biology_appeal_spore_free').steps.slice(0, -1));

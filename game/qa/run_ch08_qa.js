@@ -19,7 +19,7 @@
 //   inventory   each pickup's ITEM RECEIVED notice, approved slot and inspect art; READ on the evening bulletin; the full kit scrolls
 //   fatal       each fatality: its popup with its approved art at exact 2x (628x412), its approved copy, RETRY, CHECKPOINT, EXIT, the
 //               darkened frozen backdrop
-//   exit        the front door: END CHAPTER 8., one CONTINUE, and it enters Chapter 9 through the printer with everything carried
+//   exit        the front door: one CONTINUE, and it enters Chapter 9 through the printer with everything carried
 //               (docs/119; BEGIN AGAIN and a new playthrough until Chapter 9 existed)
 //   console     no page or console errors, no missing file
 //   NODE_PATH=<playwright install> node game/qa/run_ch08_qa.js
@@ -152,7 +152,7 @@ const server = http.createServer((req, res) => {
     };
     // The text panel (docs/117 section 5): each sign the node always shows is a paragraph of its own; no line is wider than the
     // panel, no paragraph taller than it, and the last page of the passage is on show to its end (nothing cut off or left to scroll).
-    const signLines = (id) => { const n = N8[id]; return n ? [].concat(n.text).filter((r) => typeof r === 'string' && /[A-Z]/.test(r) && !/[a-z]/.test(r) && r.trim()[0] !== '"' && r !== 'END CHAPTER 8.').flatMap((r) => r.split('\n').filter(Boolean)) : []; };
+    const signLines = (id) => { const n = N8[id]; return n ? [].concat(n.text).filter((r) => typeof r === 'string' && /[A-Z]/.test(r) && !/[a-z]/.test(r) && r.trim()[0] !== '"').flatMap((r) => r.split('\n').filter(Boolean)) : []; };
     const panelFits = async (page, label) => {
       const node = await page.evaluate(() => window.CYOA_GAME.state.node);
       const r = await page.evaluate((signs) => {
@@ -270,7 +270,7 @@ const server = http.createServer((req, res) => {
       await page.screenshot({ path: path.join(OUT, B + '-front-door-' + id + '.png') });
       // exit: the CONTINUE into Chapter 9 (docs/119), standing on the front door ---------------------------------------------------
       const g = await page.evaluate(() => ({ node: window.CYOA_GAME.state.node, cards: window.CYOA_GAME.ui.cards.map((c) => ({ kind: c.kind, text: c.text })), open: window.CYOA_GAME.endPresentation.isOpen(), text: window.CYOA_GAME.state.transcript.filter((e) => e.node === 'ch8_front_door' && e.src === 'text').map((e) => e.runs.map((r) => r.text).join(' ')).join('\n') }));
-      check(B, 'exit', id + ': the front door says END CHAPTER 8. and offers only CONTINUE into Chapter 9, no death popup', g.node === 'ch8_front_door' && /END CHAPTER 8\./.test(g.text) && g.cards.length === 1 && g.cards[0].kind === 'continue' && /CONTINUE/.test(g.cards[0].text) && !g.open, g);
+      check(B, 'exit', id + ': the front door names no chapter and offers only CONTINUE into Chapter 9, no death popup', g.node === 'ch8_front_door' && !/END CHAPTER/.test(g.text) && g.cards.length === 1 && g.cards[0].kind === 'continue' && /CONTINUE/.test(g.cards[0].text) && !g.open, g);
       await page.evaluate(() => window.CYOA_GAME.focusCard(0)); await page.keyboard.press('Enter'); await page.waitForFunction(() => window.CYOA_GAME.state.chapter === 'chapter-09', null, { timeout: 20000 }); await page.waitForFunction((c) => +(document.body.dataset.printerCount || 0) === c + 1 && !document.getElementById('printTransition'), end.count, { timeout: 60000 }); await settle(page);
       const n = await st(page);
       check(B, 'exit', id + ': its CONTINUE enters Chapter 9 at its opening node after the printer: the inventory and every Chapter 8 flag carried, no new playthrough', n.chapter === 'chapter-09' && n.node === story.chapters['chapter-09'].start && n.steps === end.steps + 1 && n.count === end.count + 1 && n.printer === 'done' && JSON.stringify(n.inv) === JSON.stringify(end.inv) && Object.keys(end.flags).filter((f) => /^ch8_/.test(f)).length > 0 && Object.keys(end.flags).filter((f) => /^ch8_/.test(f)).every((f) => JSON.stringify(n.flags[f]) === JSON.stringify(end.flags[f])), { node: n.node, inv: n.inv, was: end.inv, printer: n.printer });

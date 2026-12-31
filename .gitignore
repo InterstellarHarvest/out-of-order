@@ -49,6 +49,10 @@ game/qa/save_store_results.json
 game/qa/save_integrity_qa_results.json
 game/qa/save_integrity_screenshots/
 
+# Final editorial revision QA run output (docs/122): never committed
+game/qa/editorial_qa_results.json
+game/qa/editorial_screenshots/
+
 # Presentation capabilities QA run output (storyboard docs/137): never committed
 game/qa/presentation_qa_results.json
 game/qa/presentation_screenshots/

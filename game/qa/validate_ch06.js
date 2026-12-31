@@ -269,14 +269,17 @@ function alphaValues(buf) {
 // 6. Chapters 0-5 against game main --------------------------------------------------------------------------------
 {
   const g = 'earlier';
+  // The final editorial revision (docs/122) sits on top: its recorded parts, and only those, are put back as game main 7996ae8 built them.
+  // The story as it stood before the two approved revisions since (docs/124): the final editorial revision (docs/122) undone first, then the
+  // final release artwork corrections (docs/121). Each is undone exactly, and its own suite proves every change it made.
+  const storyBefore = require('./final_release.js').before(require('./editorial_revision.js').before(story));
   let main = null;
   try { const box = { module: { exports: {} } }; vm.runInNewContext(execFileSync('git', ['show', MAIN + ':game/content/story.generated.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }), box); main = Layout.relocate(box.module.exports.story); } catch (e) { main = null; }
   check(g, 'game main ' + MAIN.slice(0, 7) + '\'s build is readable (git)', !!main);
   if (main) {
-    const was0 = FR.before(story); // the final release artwork corrections (docs/121) undone; validate_final_release.js proves them
     const earlier = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04'];
-    check(g, 'Prologue and Chapters 1-4: every node identical to game main', earlier.every((c) => same(was0.chapters[c], main.chapters[c])));
-    const c5 = JSON.parse(JSON.stringify(story.chapters['chapter-05']));
+    check(g, 'Prologue and Chapters 1-4: every node identical to game main', earlier.every((c) => same(storyBefore.chapters[c], main.chapters[c])));
+    const c5 = JSON.parse(JSON.stringify(storyBefore.chapters['chapter-05']));
     const changed = Object.keys(c5.nodes).filter((id) => !same(c5.nodes[id], main.chapters['chapter-05'].nodes[id]));
     check(g, 'Chapter 5: only the four surviving endings changed', same(changed.sort(), Object.keys(EXITS5).sort()), changed);
     for (const id of Object.keys(EXITS5)) {
@@ -288,13 +291,13 @@ function alphaValues(buf) {
     // Chapter 7's and Chapter 8's own assets, items, flags and voices (transportation/*, ch7_*, docs/116; neighborhood/*, ch8_*,
     // docs/117) are left out the same way; so are Chapter 9's assets and flags (home/*, ch9_*, docs/119; it has no item or voice).
     const keepAssets = (st) => { const a = JSON.parse(JSON.stringify(st.assets)); const drop = (o) => Object.keys(o || {}).forEach((k) => { if (/^catering\/|^ch6_|catering|^transportation\/|^ch7_|transportation|neighborhood\/|^home\//.test(k)) delete o[k]; }); ['scenes', 'portraits', 'focus', 'sceneStates', 'artStates'].forEach((k) => drop(a[k])); return a; };
-    check(g, 'every earlier asset (scenes, states, portraits, Focus, conditional art) is unchanged; Chapter 6 only adds its own', same(keepAssets(was0), keepAssets(main)));
+    check(g, 'every earlier asset (scenes, states, portraits, Focus, conditional art) is unchanged; Chapter 6 only adds its own', same(keepAssets(storyBefore), keepAssets(main)));
     // Chapter 7's items and the legacy items its tally names, built name-only as `unobtainable` (owner ruling 3, docs/116).
-    const ch7Item = (k) => /^ch[78]_/.test(k) || story.items[k].unobtainable === true;
-    const earlierItems = Object.fromEntries(Object.entries(story.items).filter(([k]) => !CH6_ITEMS.includes(k) && !ch7Item(k)));
-    check(g, 'earlier items unchanged; Chapter 6 adds exactly its four collectibles (docs/115); initial flags only gain Chapter 6\'s (and Chapter 7\'s, 8\'s and 9\'s)', same(earlierItems, main.items) && same(Object.keys(story.items).filter((k) => !main.items[k] && !ch7Item(k)).sort(), CH6_ITEMS.slice().sort()) && Object.keys(main.initialState.flags).every((f) => story.initialState.flags[f] === main.initialState.flags[f])
-      && Object.keys(story.initialState.flags).filter((f) => !(f in main.initialState.flags)).every((f) => /^ch[6789]_/.test(f)));
-    check(g, 'the earlier cast is unchanged; Chapter 6 only adds its 15 voices (Chapter 7 its own)', Object.keys(main.cast).every((k) => same(main.cast[k], story.cast[k])) && Object.keys(story.cast).filter((k) => !main.cast[k] && !/^ch7_/.test(k)).length === 15);
+    const ch7Item = (k) => /^ch[78]_/.test(k) || storyBefore.items[k].unobtainable === true;
+    const earlierItems = Object.fromEntries(Object.entries(storyBefore.items).filter(([k]) => !CH6_ITEMS.includes(k) && !ch7Item(k)));
+    check(g, 'earlier items unchanged; Chapter 6 adds exactly its four collectibles (docs/115); initial flags only gain Chapter 6\'s (and Chapter 7\'s, 8\'s and 9\'s)', same(earlierItems, main.items) && same(Object.keys(storyBefore.items).filter((k) => !main.items[k] && !ch7Item(k)).sort(), CH6_ITEMS.slice().sort()) && Object.keys(main.initialState.flags).every((f) => storyBefore.initialState.flags[f] === main.initialState.flags[f])
+      && Object.keys(storyBefore.initialState.flags).filter((f) => !(f in main.initialState.flags)).every((f) => /^ch[6789]_/.test(f)));
+    check(g, 'the earlier cast is unchanged; Chapter 6 only adds its 15 voices (Chapter 7 its own)', Object.keys(main.cast).every((k) => same(main.cast[k], storyBefore.cast[k])) && Object.keys(storyBefore.cast).filter((k) => !main.cast[k] && !/^ch7_/.test(k)).length === 15);
   }
 }
 

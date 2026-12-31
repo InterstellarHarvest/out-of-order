@@ -192,13 +192,13 @@ const TO_CUSTOMS = ['accept_seed_courier', 'carry_seeds_to_customs', 'carry_seal
 const KIT = {
   public: { at: 'public_exit_staging', open: 'open_public_wall_aid', focus: 'public_kit_focus', readFocus: 'public_kit_read_focus', item: 'botanical_antidote_public',
     direct: 'use_public_from_open_kit', read: 'read_public_expiry', afterRead: 'use_public_after_read', close: 'close_public_kit_and_take', closeRead: 'close_public_read_kit_and_take',
-    useCheck: 'ch2_public_inventory_use', directCheck: 'ch2_public_kit_direct', readCheck: 'ch2_public_kit_read_use', handled: 'public_kit_handled', leave: 'leave_through_public_door', end: 'end_public', expiry: '1977' },
+    useCheck: 'ch2_public_inventory_use', directCheck: 'ch2_public_kit_direct', readCheck: 'ch2_public_kit_read_use', handled: 'public_kit_handled', leave: 'leave_through_public_door', end: 'end_public', expiry: 'LONG OVERDUE.' },
   maintenance: { at: 'maintenance_exit_staging', open: 'open_maintenance_aid', focus: 'maintenance_kit_focus', readFocus: 'maintenance_kit_read_focus', item: 'botanical_antidote_maintenance',
     direct: 'use_maintenance_from_open_kit', read: 'read_maintenance_expiry', afterRead: 'use_maintenance_after_read', close: 'close_maintenance_kit_and_take', closeRead: 'close_maintenance_read_kit_and_take',
-    useCheck: 'ch2_maintenance_inventory_use', directCheck: 'ch2_maintenance_kit_direct', readCheck: 'ch2_maintenance_kit_read_use', handled: 'maintenance_kit_handled', leave: 'leave_through_maintenance_door', end: 'end_maintenance', expiry: '1969' },
+    useCheck: 'ch2_maintenance_inventory_use', directCheck: 'ch2_maintenance_kit_direct', readCheck: 'ch2_maintenance_kit_read_use', handled: 'maintenance_kit_handled', leave: 'leave_through_maintenance_door', end: 'end_maintenance', expiry: 'LONG OVERDUE.' },
   customs: { at: 'customs_exit', open: 'open_customs_aid', focus: 'customs_kit_focus', readFocus: 'customs_kit_read_focus', item: 'botanical_antidote_customs',
     direct: 'use_customs_from_open_kit', read: 'read_customs_expiry', afterRead: 'use_customs_after_read', close: 'close_customs_kit_and_take', closeRead: 'close_customs_read_kit_and_take',
-    useCheck: 'ch2_customs_inventory_use', directCheck: 'ch2_customs_kit_direct', readCheck: 'ch2_customs_kit_read_use', handled: 'customs_kit_handled', leave: 'leave_cargo_checkpoint', end: 'end_customs', expiry: '1981' }
+    useCheck: 'ch2_customs_inventory_use', directCheck: 'ch2_customs_kit_direct', readCheck: 'ch2_customs_kit_read_use', handled: 'customs_kit_handled', leave: 'leave_cargo_checkpoint', end: 'end_customs', expiry: 'LONG OVERDUE.' }
 };
 const TO_KIT = { public: TO_PUBLIC, maintenance: TO_MAINT, customs: TO_CUSTOMS };
 // lifecycle: direct | read | take; infection: spore | thorn; cure: true (pass) / false (fail).

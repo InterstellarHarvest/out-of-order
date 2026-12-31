@@ -144,7 +144,7 @@ function png(buf) { return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), d
   const checks = new Set();
   const scan = (v) => { if (Array.isArray(v)) v.forEach(scan); else if (v && typeof v === 'object') { if (v.check && v.check.id) checks.add(v.check.id); Object.values(v).forEach(scan); } };
   scan(N);
-  check(g, '181 nodes, 294 player cards (300 less the six removed), 4 contextual SHOW / USE, 24 hidden-d6 check ids', nodes.length === 181 && cards === 294 && entries === 4 && checks.size === 24, { nodes: nodes.length, cards, entries, checks: checks.size });
+  check(g, '181 nodes, 296 player cards (300 less the six removed, plus the two GO BACK AND EXAMINE THE BIN of docs/122), 4 contextual SHOW / USE, 24 hidden-d6 check ids', nodes.length === 181 && cards === 296 && entries === 4 && checks.size === 24, { nodes: nodes.length, cards, entries, checks: checks.size });
   const deaths = Object.keys(N).filter((id) => N[id].end && require('../content/death-presentations.generated.js').entries.some((e) => e.id === 'chapter-05:' + id));
   // docs/114: the four surviving endings hand off with one CONTINUE into Chapter 6 (validate_ch06.js proves the bridge); the
   // twelve fatal endings keep BEGIN AGAIN only.

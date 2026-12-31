@@ -332,11 +332,24 @@
       "mode": "focus",
       "scene": "home/utility_cupboard",
       "text": [
-        "The service clock has closed the waste outlet to keep your bath full. You trace the lines on the little diagram inside the cover. The bath, the floor drain and the toilet all empty through the same valve.",
-        "Two ivory buttons sit beneath the dial.",
-        "\n\nBATH FINISHED     BATH NOT REQUIRED\n\n",
-        "Beside them is a brass slot.",
-        "\n\nLOCAL SERVICES\nONE MANUAL OPERATION\n\n"
+        {
+          "if": {
+            "flagIs": [
+              "ch9_return_copy",
+              "clock"
+            ]
+          },
+          "text": "BATH FINISHED     BATH NOT REQUIRED\n\nLOCAL SERVICES\nONE MANUAL OPERATION"
+        },
+        {
+          "text": [
+            "The service clock has closed the waste outlet to keep your bath full. You trace the lines on the little diagram inside the cover. The bath, the floor drain and the toilet all empty through the same valve.",
+            "Two ivory buttons sit beneath the dial.",
+            "\n\nBATH FINISHED     BATH NOT REQUIRED\n\n",
+            "Beside them is a brass slot.",
+            "\n\nLOCAL SERVICES\nONE MANUAL OPERATION\n\n"
+          ]
+        }
       ],
       "choices": [
         {
@@ -380,7 +393,30 @@
           },
           "to": "ch9_token_offer"
         }
-      }
+      },
+      "effects": [
+        {
+          "set": {
+            "ch9_return_copy": false
+          }
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch9_return_via",
+              "clock"
+            ]
+          },
+          "set": {
+            "ch9_return_copy": "clock"
+          }
+        },
+        {
+          "set": {
+            "ch9_return_via": false
+          }
+        }
+      ]
     },
     "ch9_finished": {
       "mode": "focus",
@@ -395,7 +431,12 @@
           "id": "back",
           "kind": "action",
           "text": "LOOK AT THE OTHER CONTROLS.",
-          "to": "ch9_clock"
+          "to": "ch9_clock",
+          "effects": {
+            "set": {
+              "ch9_return_via": "clock"
+            }
+          }
         }
       ],
       "focus": "home/service_clock"
@@ -474,7 +515,12 @@
           "id": "keep",
           "kind": "action",
           "text": "KEEP THE TOKEN.",
-          "to": "ch9_clock"
+          "to": "ch9_clock",
+          "effects": {
+            "set": {
+              "ch9_return_via": "clock"
+            }
+          }
         }
       ]
     },
@@ -505,7 +551,7 @@
       "scene": "home/bathroom",
       "text": [
         "The water has gone. Your little yellow duck lies on its side beneath the radiator.",
-        "You lift the toilet lid again.",
+        "You lift the toilet lid.",
         "The bowl gives a polite cough.",
         "A metal cylinder rises from the opening and lodges upright in the bowl. You recognize the Exposition emblem stamped on the end.",
         "A little red band appears around its cap.",
@@ -533,7 +579,7 @@
       "scene": "home/bathroom",
       "text": [
         "A folded pink slip is visible through the little window in the cylinder.",
-        "It is caught upright in the white porcelain. The pipe below it keeps producing short, regular thumps.",
+        "The cylinder is wedged upright in the bowl. The pipe below it keeps producing short, regular thumps.",
         "The red band remains visible.",
         "\n\nKEEP CLEAR DURING DELIVERY\n\n"
       ],
@@ -1374,21 +1420,34 @@
       "mode": "narrative",
       "scene": "home/kitchen",
       "text": [
-        "You go to the kitchen.",
-        "The handle is still missing from the drawer you have been meaning to mend. You reach into the cupboard above it and take out a jug.",
-        "The kitchen tap runs perfectly well.",
         {
           "if": {
-            "has": "desk_plant",
-            "notFlag": "ch9_plant_home"
+            "flagIs": [
+              "ch9_return_copy",
+              "kitchen"
+            ]
           },
-          "desc": "There is a good spot for a plant on the windowsill."
+          "text": "You turn back to the jug."
         },
         {
-          "if": {
-            "has": "ch6_concentrated_emergency_dinner"
-          },
-          "desc": "You remember the emergency dinner. You have another emergency to attend to first."
+          "text": [
+            "You go to the kitchen.",
+            "The handle is still missing from the drawer you have been meaning to mend. In the cupboard above it is a jug.",
+            "The kitchen tap runs perfectly well.",
+            {
+              "if": {
+                "has": "desk_plant",
+                "notFlag": "ch9_plant_home"
+              },
+              "desc": "There is a good spot for a plant on the windowsill."
+            },
+            {
+              "if": {
+                "has": "ch6_concentrated_emergency_dinner"
+              },
+              "desc": "You remember the emergency dinner. You have another emergency to attend to first."
+            }
+          ]
         }
       ],
       "choices": [
@@ -1469,7 +1528,30 @@
             }
           }
         }
-      }
+      },
+      "effects": [
+        {
+          "set": {
+            "ch9_return_copy": false
+          }
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch9_return_via",
+              "kitchen"
+            ]
+          },
+          "set": {
+            "ch9_return_copy": "kitchen"
+          }
+        },
+        {
+          "set": {
+            "ch9_return_via": false
+          }
+        }
+      ]
     },
     "ch9_kitchen_plant": {
       "mode": "narrative",
@@ -1501,7 +1583,12 @@
           "id": "continue",
           "kind": "action",
           "text": "BACK TO THE JUG.",
-          "to": "ch9_kitchen"
+          "to": "ch9_kitchen",
+          "effects": {
+            "set": {
+              "ch9_return_via": "kitchen"
+            }
+          }
         }
       ]
     },
@@ -1509,7 +1596,7 @@
       "mode": "narrative",
       "scene": "home/kitchen",
       "text": [
-        "You look again at the headline.",
+        "You look at the headline.",
         "\n\nHALF A MILLION BEGIN NEW LIFE OF LEISURE!\n\n",
         "You look at the jug.",
         "You never knew leisure could be such hard work."
@@ -1519,7 +1606,12 @@
           "id": "continue",
           "kind": "action",
           "text": "BACK TO THE JUG.",
-          "to": "ch9_kitchen"
+          "to": "ch9_kitchen",
+          "effects": {
+            "set": {
+              "ch9_return_via": "kitchen"
+            }
+          }
         }
       ]
     },

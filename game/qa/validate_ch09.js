@@ -55,7 +55,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // Reconciled (docs/119 section 13): the storyboard gave each record its production assetPath and was published from game main 272fc6a as
 // integrating the 12 records; the pending binding is gone. Before it: storyboard main d2776ee, the merge of PR #105 (story/ as 9a4186e of
 // its branch: the activation fce67ab and its one sign paragraph).
-const LOCK_PIN = '78e3bfb6e9ca32ac7dcf71626febe01e7fb98e96'; // storyboard review branch integration/final-release-art-20261230 78e3bfb, the final release artwork (docs/121; re-pin to storyboard main after its merge); before it: storyboard main fa13b6e, the merge of PR #106, the Chapter 9 art reconciliation
+const LOCK_PIN = '62e8715892178d255feb85becd52d0485c98aa3f'; // the final editorial revision (review branch, not published; docs/122); before it: storyboard main fa13b6e, the merge of PR #106, the Chapter 9 art reconciliation
 const REGISTERED = 'fce67abe79ce5403af3b769549701b69e706ee67'; // the storyboard revision the PNGs were copied from (the activation commit)
 const SHA_SET = 'c9c923e10e624d4333ba9e1658dc548007d7f198da8c5aae40cd68beac630a8a'; // sha256 of the 12 sorted native SHA-256s of CH9_APPROVED_ART_BINDINGS.json (art branch 614588ca)
 const MAIN = '7961a19352aa9f3caa8d99c1126e482de84be733'; // game main before Chapter 9
@@ -198,15 +198,15 @@ const inputs = (s) => { const v = Rules.view(story, s); return v.cards.filter((c
   check(g, 'ending C is the approved text, word for word, and has no popup', same(N[GOOD].text, ENDING_C) && !D9.some((e) => e.id === CH + ':' + GOOD));
   check(g, 'ending D ends "' + ENDING_D_LAST + '" after the allocation slip, and has no popup', N[BAD].text.length === 7 && N[BAD].text[6] === ENDING_D_LAST && N[BAD].text[4] === '\n\nALTERNATIVE SANITARY FACILITIES AVAILABLE\nAT YOUR PLACE OF EMPLOYMENT\n\n' && !D9.some((e) => e.id === CH + ':' + BAD));
   check(g, 'neither surviving ending says what happened next: no flush, relief, applause or epilogue', !/flush|relie|sigh|at last|finally/i.test(N[GOOD].text.join(' ')) && N[GOOD].text[4] === 'Nobody applauds.' && !/END CHAPTER|THE END/i.test(JSON.stringify([N[GOOD].text, N[BAD].text])));
-  check(g, 'the cylinder stands upright in both lines (owner ruling 2026-12-29); no line says it lies across', N.ch9_capsule.text[3] === 'A metal cylinder rises from the opening and lodges upright in the bowl. You recognize the Exposition emblem stamped on the end.' && N.ch9_capsule_focus.text[1] === 'It is caught upright in the white porcelain. The pipe below it keeps producing short, regular thumps.'
+  check(g, 'the cylinder stands upright in both lines (owner ruling 2026-12-29; the close-up as ED037 words it, docs/122); no line says it lies across', N.ch9_capsule.text[3] === 'A metal cylinder rises from the opening and lodges upright in the bowl. You recognize the Exposition emblem stamped on the end.' && N.ch9_capsule_focus.text[1] === 'The cylinder is wedged upright in the bowl. The pipe below it keeps producing short, regular thumps.'
     && !/lodges across|caught across/.test(JSON.stringify(N)));
   // Signs (the Chapter 8 typography ruling): a run in capitals only is its own paragraph, whichever conditional runs are shown.
   const val = (r) => (typeof r === 'string' ? r : r.desc || ''), isSign = (s) => /[A-Z]/.test(s) && !/[a-z]/.test(s) && s.trim()[0] !== '"', joined = []; let signs = 0;
-  const runsOf = (id, a) => { if (!Array.isArray(a)) return; const cond = a.map((r, i) => (r.if ? i : -1)).filter((i) => i >= 0); signs += a.filter((r) => isSign(val(r))).length;
+  const runsOf = (id, a) => { if (!Array.isArray(a)) return; if (a.some((r) => r.text !== undefined)) return a.forEach((r) => runsOf(id, [].concat(r.text !== undefined ? r.text : r))); const cond = a.map((r, i) => (r.if ? i : -1)).filter((i) => i >= 0); signs += a.filter((r) => isSign(val(r))).length;
     for (let m = 0; m < 1 << cond.length; m++) { const s = a.filter((r, i) => !cond.includes(i) || (m >> cond.indexOf(i)) & 1).map(val);
       for (let i = 1; i < s.length; i++) if ((isSign(s[i]) || isSign(s[i - 1])) && !/\n$/.test(s[i - 1]) && !/^\n/.test(s[i])) joined.push(id + ': ' + s[i - 1].slice(-30) + ' + ' + s[i].slice(0, 30)); } };
   Object.entries(N).forEach(([id, n]) => { runsOf(id, n.text); actions(n).forEach((e) => [e, e.pass, e.fail].forEach((o) => o && runsOf(id, o.result))); });
-  check(g, 'every standalone sign (32) is its own paragraph, whichever conditional runs are shown; the household notice\'s status lines end with their blank line', signs === 32 && joined.length === 0 && /PENDING\n\n$/.test(N.ch9_hall_notice.text[2]), { signs, joined: joined.slice(0, 5) });
+  check(g, 'every standalone sign (33: 32, and the clock\'s panel alone on a return, docs/122) is its own paragraph, whichever conditional runs are shown; the household notice\'s status lines end with their blank line', signs === 33 && joined.length === 0 && /PENDING\n\n$/.test(N.ch9_hall_notice.text[2]), { signs, joined: joined.slice(0, 5) });
   check(g, 'Chapter 9 is the last chapter and no card leaves it', build.chapters[build.chapters.length - 1].id === CH && !/"chapter":/.test(JSON.stringify(N)));
   check(g, 'nobody else is home: no conversation, speaker, portrait or Chapter 9 cast entry', nodes.every((n) => n.mode !== 'dialogue' && !n.speaker && !n.portrait) && !Object.keys(story.cast).some((k) => /^ch9_|home|resident|spouse|wife|husband|child/.test(k)) && !PROV.images.some((i) => /portrait/.test(i.kind)));
   check(g, 'Chapter 9 adds no item: every item it gives or takes was obtainable before', !Object.keys(story.items).some((k) => /^ch9_/.test(k)));
@@ -250,20 +250,23 @@ const inputs = (s) => { const v = Rules.view(story, s); return v.cards.filter((c
 // 7. Prologue - Chapter 8 against game main ---------------------------------------------------------------------------------
 {
   const g = 'earlier';
+  // The final editorial revision (docs/122) sits on top: its recorded parts, and only those, are put back as game main 7996ae8 built them.
+  // The story as it stood before the two approved revisions since (docs/124): the final editorial revision (docs/122) undone first, then the
+  // final release artwork corrections (docs/121). Each is undone exactly, and its own suite proves every change it made.
+  const storyBefore = require('./final_release.js').before(require('./editorial_revision.js').before(story));
   let main = null;
   try { const b = { module: { exports: {} } }; vm.runInNewContext(execFileSync('git', ['show', MAIN + ':game/content/story.generated.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }), b); main = Layout.relocate(b.module.exports.story); } catch (e) { main = null; }
   check(g, 'game main ' + MAIN.slice(0, 7) + '\'s build is readable (git)', !!main);
   if (main) {
-    const was0 = FR.before(story); // the final release artwork corrections (docs/121) undone; validate_final_release.js proves them
-    check(g, 'Prologue and Chapters 1-7: every node identical to game main', Object.keys(main.chapters).filter((c) => c !== CH8).every((c) => same(was0.chapters[c], main.chapters[c])));
-    const m8 = main.chapters[CH8].nodes, changed = Object.keys(N8).filter((id) => !same(N8[id], m8[id])), was = m8[EXIT8], now = N8[EXIT8];
-    check(g, 'Chapter 8: only ch8_front_door changed', same(changed, [EXIT8]) && same(Object.keys(N8), Object.keys(m8)), changed);
+    check(g, 'Prologue and Chapters 1-7: every node identical to game main', Object.keys(main.chapters).filter((c) => c !== CH8).every((c) => same(storyBefore.chapters[c], main.chapters[c])));
+    const m8 = main.chapters[CH8].nodes, changed = Object.keys(storyBefore.chapters['chapter-08'].nodes).filter((id) => !same(storyBefore.chapters['chapter-08'].nodes[id], m8[id])), was = m8[EXIT8], now = storyBefore.chapters['chapter-08'].nodes[EXIT8];
+    check(g, 'Chapter 8: only ch8_front_door changed', same(changed, [EXIT8]) && same(Object.keys(storyBefore.chapters['chapter-08'].nodes), Object.keys(m8)), changed);
     check(g, 'ch8_front_door: its one BEGIN AGAIN became exactly one CONTINUE into chapter-09; narration unchanged, END CHAPTER 8. included', same(Object.assign({}, now, { choices: null }), Object.assign({}, was, { choices: null })) && was.choices.length === 1 && was.choices[0].restart === true
       && same(now.choices, [{ id: CONTINUE, kind: 'continue', text: 'CONTINUE', chapter: CH }]) && now.text[now.text.length - 1] === 'END CHAPTER 8.' && now.end === true);
     const keep = (st) => { const a = JSON.parse(JSON.stringify(st.assets)); ['scenes', 'portraits', 'focus', 'sceneStates', 'artStates'].forEach((k) => Object.keys(a[k] || {}).forEach((x) => { if (/^(scene:|focus:)?home\//.test(x)) delete a[k][x]; })); return a; };
-    check(g, 'every earlier asset binding is unchanged; Chapter 9 only adds its own', same(keep(was0), keep(main)));
-    check(g, 'items and cast are exactly game main\'s: Chapter 9 adds neither', same(story.items, main.items) && same(main.cast, story.cast));
-    const f0 = main.initialState.flags, f1 = story.initialState.flags, add = Object.keys(f1).filter((f) => !(f in f0));
+    check(g, 'every earlier asset binding is unchanged; Chapter 9 only adds its own', same(keep(storyBefore), keep(main)));
+    check(g, 'items and cast are exactly game main\'s: Chapter 9 adds neither', same(storyBefore.items, main.items) && same(main.cast, storyBefore.cast));
+    const f0 = main.initialState.flags, f1 = storyBefore.initialState.flags, add = Object.keys(f1).filter((f) => !(f in f0));
     check(g, 'initial flags only gain Chapter 9\'s (29)', Object.keys(f0).every((f) => same(f1[f], f0[f])) && add.length === 29 && add.every((f) => /^ch9_/.test(f)), add.length);
     // Every earlier art file, not only those the build names.
     const ls = (rev) => execFileSync('git', ['ls-tree', '-r', rev, 'art'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }).trim().split('\n').map((l) => l.split(/\s+/)).filter((x) => /\.png$/.test(x[3])).map((x) => [x[3], x[2]]);

@@ -91,10 +91,11 @@ const SUPERSEDED = ['9207bfdc140dd115783adba2f042ce756d51a288c053a3113f9a46f479e
 // adds Nate's approved Temporary Staff Pass grant (public docs/153); 36a72dc (game issue #27) replaces only the seven
 // endings' BEGIN AGAIN cards with the CONTINUE hand-off into Chapter 4 that records ch3_exit_route.
 const NARRATIVE_SHA256 = '2fdcb088e1a54816081ee5ab780c341e3fc2c0d7957ca61cede67e1fde9d8375';
-// Final release correction FR48 (docs/121): blob d8f594ce changes one value in that file, the Attendant's pose at
-// attendant_honest (quiet -> quiet_printer, the approved printer pose). No word changes: putting the pose back in the
-// projection must give the projection of the approved narrative above, exactly.
-const FR48_SHA256 = '98da61d27ffe861db39be01afa1b035338eaa30f3a7fea84922c9da5763fdfe0';
+// Two approved revisions sit on top of it (docs/124). The final release artwork's FR48 (docs/121) changes one value, the Attendant's pose
+// at attendant_honest (quiet -> quiet_printer, the approved printer pose): blob d8f594ce, sha256 98da61d2. On top of that the final
+// editorial revision (docs/122) changes the wording of eight nodes; the storyboard's record (docs/162) undoes it to d8f594ce byte for byte.
+// SOURCE_SHA256 is the pinned file with both.
+const SOURCE_SHA256 = '75ee05e2280bc09e07265b4594b2b9b4596ca8c9cf7e284e7a5fc0a5f9bee0c9';
 // sha256 of story/chapters/chapter-03.reboot-candidate.json as projected from the approved narrative (game main 7996ae8).
 const PROJECTION_SHA256 = '05bd81ccfec93f4b1780e25b1e0795ddbb8d7cbb79bd50decd93f81a5e466edc';
 const FR48 = require('./final_release.js').PROV.images.find((r) => r.issue === 'FR48');
@@ -199,17 +200,23 @@ check('registry', 'the canonical Paper Emergency record names v04 first and keep
 
 // 3. Narrative fidelity ----------------------------------------------------------------------------
 const lockEntry = LOCK.files['story/chapters/chapter-03.reboot-candidate.json'];
-check('narrative', 'Chapter 3 is consumed from the locked approved narrative (source sha256 of blob d8f594cecd59: 36a72dc0065f, i.e. 857ffdf + the staff-pass grant + the Chapter 4 hand-off, with the FR48 pose), not the archived 62-node legacy file or the review-only layout',
-  LOCK.chapters.includes('chapter-03') && lockEntry && lockEntry.source === 'story/chapters/chapter-03.reboot-candidate.json' && lockEntry.sourceSha256 === FR48_SHA256
+check('narrative', 'Chapter 3 is consumed from the locked approved narrative (blob 36a72dc0065f: 857ffdf + the staff-pass grant + the Chapter 4 hand-off) with the FR48 pose and the final editorial revision on top, not the archived 62-node legacy file or the review-only layout',
+  LOCK.chapters.includes('chapter-03') && lockEntry && lockEntry.source === 'story/chapters/chapter-03.reboot-candidate.json' && lockEntry.sourceSha256 === SOURCE_SHA256
   && !lockEntry.strippedStoryboardOnly && !LOCK.files['story/chapters/chapter-03.draft.json'] && !LOCK.files['story/chapter-03.reboot-review-layout.json'], lockEntry);
 const proj = J('story/chapters/chapter-03.reboot-candidate.json');
 check('narrative', 'the projection is the whole approved chapter: 34 nodes, start pavilion_arrival, title and scene', Object.keys(proj.nodes).length === 34 && proj.start === 'pavilion_arrival'
   && CH3.start === 'pavilion_arrival' && CH3.title === proj.title && CH3.scene === proj.scene && Object.keys(CH3.nodes).length === 34);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 {
-  const text = fs.readFileSync(path.join(ROOT, 'story/chapters/chapter-03.reboot-candidate.json'), 'utf8'), at = Object.keys(proj.nodes).filter((id) => proj.nodes[id].pose === 'quiet_printer');
-  check('narrative', 'FR48: the printer pose is used at attendant_honest only; with that one pose put back, the projection is the approved narrative\'s (' + NARRATIVE_SHA256.slice(0, 12) + ') byte for byte',
-    same(at, ['attendant_honest']) && text.split('"quiet_printer"').length === 2 && sha256(Buffer.from(text.replace('"quiet_printer"', '"quiet"'))) === PROJECTION_SHA256, sha256(Buffer.from(text.replace('"quiet_printer"', '"quiet"'))));
+  const REV = require('./editorial_revision.js'), rel = 'story/chapters/chapter-03.reboot-candidate.json';
+  const text = fs.readFileSync(path.join(ROOT, rel), 'utf8'), at = Object.keys(proj.nodes).filter((id) => proj.nodes[id].pose === 'quiet_printer');
+  // The projection as game main has it (the approved narrative's), and this one with the two revisions put back: the pose, and
+  // the nodes the editorial record names in this chapter.
+  const approved = REV.fileBefore(rel), was = JSON.parse(approved), back = JSON.parse(text.replace('"quiet_printer"', '"quiet"'));
+  const edited = Object.keys(REV.record().nodes).filter((k) => k.indexOf('chapter-03:') === 0).map((k) => k.split(':')[1]);
+  edited.forEach((id) => { back.nodes[id] = was.nodes[id]; });
+  check('narrative', 'FR48 and the editorial revision: the printer pose is used at attendant_honest only; with that one pose and the ' + edited.length + ' recorded editorial nodes put back, the projection is the approved narrative\'s (' + NARRATIVE_SHA256.slice(0, 12) + '), every node and key in its place',
+    same(at, ['attendant_honest']) && text.split('"quiet_printer"').length === 2 && sha256(Buffer.from(approved)) === PROJECTION_SHA256 && edited.length > 0 && !edited.includes('attendant_honest') && same(back, was), { edited, projection: sha256(Buffer.from(approved)) });
 }
 const fidelity = [];
 for (const [id, n] of Object.entries(proj.nodes)) {
