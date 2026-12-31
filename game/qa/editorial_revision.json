@@ -5,7 +5,7 @@
   "game": "7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e",
   "content": "32f44aeb1bb0"
  },
- "content": "7d41a0bae12f",
+ "content": "bda2d36be529",
  "nodes": {
   "prologue-00:personal_effects_handoff": {
    "ids": [
@@ -1077,7 +1077,7 @@
    "sha256": "4333fcb0c790c15dabf3f89e8e348a9926c81bf94841f6d8cb2bd9e6a12d67dd"
   },
   "story/chapters/chapter-03.reboot-candidate.json": {
-   "sha256": "871f2291e218821fb2d48ec30f9d1f58b048038496d1cc93481369b4ecfb627a"
+   "sha256": "8361d9b0ce8f723c8092ce419ddd3e3edc4b7a4098be3951a3c71bd131036a19"
   },
   "story/chapters/chapter-04.wip.json": {
    "sha256": "f38f178df049e0027e946a0fe77fea121e911b3a0540b1ed90873fb12c261c43"
@@ -1101,7 +1101,7 @@
    "sha256": "f420929f4586cb100c5565f1c764de2928f5ed37f31b58649382c782c59cd08b"
   },
   "story/death-presentations.export.json": {
-   "sha256": "89d33f1ec294e856c8bd96bba3fc09b68e9b96dda66382a3ecfda144d01adeaf"
+   "sha256": "803bda4e87ce72e581fc2380f298cf21b1ad4abd2b7a2cd676abde22241b2334"
   },
   "story/items.draft.json": {
    "sha256": "89c0e34cd34ddedb49e27fede76ad707e8faa16a1ee38a42e11cb3e3658066a7"

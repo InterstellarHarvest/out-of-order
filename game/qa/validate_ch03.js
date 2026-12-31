@@ -95,7 +95,7 @@ const NARRATIVE_SHA256 = '2fdcb088e1a54816081ee5ab780c341e3fc2c0d7957ca61cede67e
 // at attendant_honest (quiet -> quiet_printer, the approved printer pose): blob d8f594ce, sha256 98da61d2. On top of that the final
 // editorial revision (docs/122) changes the wording of eight nodes; the storyboard's record (docs/162) undoes it to d8f594ce byte for byte.
 // SOURCE_SHA256 is the pinned file with both.
-const SOURCE_SHA256 = '75ee05e2280bc09e07265b4594b2b9b4596ca8c9cf7e284e7a5fc0a5f9bee0c9';
+const SOURCE_SHA256 = '86457962ac969ae0e72b52ec0f016a3aa7c138d6d05b7f1fcf77aecdac1db52b';
 // sha256 of story/chapters/chapter-03.reboot-candidate.json as projected from the approved narrative (game main 7996ae8).
 const PROJECTION_SHA256 = '05bd81ccfec93f4b1780e25b1e0795ddbb8d7cbb79bd50decd93f81a5e466edc';
 const FR48 = require('./final_release.js').PROV.images.find((r) => r.issue === 'FR48');

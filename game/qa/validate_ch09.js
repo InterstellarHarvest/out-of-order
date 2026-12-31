@@ -55,7 +55,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // Reconciled (docs/119 section 13): the storyboard gave each record its production assetPath and was published from game main 272fc6a as
 // integrating the 12 records; the pending binding is gone. Before it: storyboard main d2776ee, the merge of PR #105 (story/ as 9a4186e of
 // its branch: the activation fce67ab and its one sign paragraph).
-const LOCK_PIN = '62e8715892178d255feb85becd52d0485c98aa3f'; // the final editorial revision (review branch, not published; docs/122); before it: storyboard main fa13b6e, the merge of PR #106, the Chapter 9 art reconciliation
+const LOCK_PIN = 'db9718d305899e8b4908aa4f07fbee4789611ef3'; // the combined final release candidate (storyboard review branch integration/final-release-combined-20261231 db9718d, not published; docs/124): the final release artwork (docs/121, reviewed alone at 78e3bfb), the final editorial revision (docs/122, reviewed alone at 62e8715) and the two corrections of 2026-12-31; re-pin to storyboard main after its merge; before it: storyboard main fa13b6e, the merge of PR #106, the Chapter 9 art reconciliation
 const REGISTERED = 'fce67abe79ce5403af3b769549701b69e706ee67'; // the storyboard revision the PNGs were copied from (the activation commit)
 const SHA_SET = 'c9c923e10e624d4333ba9e1658dc548007d7f198da8c5aae40cd68beac630a8a'; // sha256 of the 12 sorted native SHA-256s of CH9_APPROVED_ART_BINDINGS.json (art branch 614588ca)
 const MAIN = '7961a19352aa9f3caa8d99c1126e482de84be733'; // game main before Chapter 9
