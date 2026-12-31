@@ -144,7 +144,7 @@
   function open(opts) {
     var save = (opts && opts.save) || 'none';
     reduced = G.settings ? G.settings.reducedMotion() : !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    return G.decodeImages(images()).then(function () {
+    return G.watch(G.decodeImages(images())).then(function () {
       return new Promise(function (resolve, reject) { build(save, resolve, reject, (opts && opts.prepare) || null, (opts && opts.ask) || null); });
     });
   }

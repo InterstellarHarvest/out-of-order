@@ -115,6 +115,7 @@
     document.body.dataset.ready = 'error';
     document.body.dataset.error = err && err.message ? err.message : String(err);
     console.error(err);
+    G.lost(err); // the notice and its RELOAD (docs/126): the state on file is the last committed step, so a reload resumes it
   }
 
   // Saves (docs/120) ------------------------------------------------------------------------------
@@ -134,6 +135,21 @@
     session = s;
     saving = s === 'saved';
     document.body.dataset.saving = s;
+    tellRecovery();
+  }
+  // What the recovery notice (game/index.html, docs/126) must say before a RELOAD that would lose this visit, and the
+  // write it lets finish first. It covers the save notices, so their approved words are said there too.
+  function tellRecovery() { if (window.CYOA_RECOVERY) window.CYOA_RECOVERY.refresh(); }
+  if (window.CYOA_RECOVERY) {
+    window.CYOA_RECOVERY.warning = function () {
+      if (G.flow !== F || !G.state) return '';
+      if (session === 'stale') return 'THIS VISIT IS NO LONGER BEING SAVED.';
+      if (session === 'unsaved') return 'THIS VISIT IS NOT BEING SAVED.\nRELOADING WILL END IT.';
+      return failing ? 'YOUR VISITOR RECORD COULD NOT BE SAVED.\nPROGRESS MAY BE LOST.' : '';
+    };
+    window.CYOA_RECOVERY.saved = function () {
+      return new Promise(function (done) { (function wait() { if (!writing && !queued) done(); else setTimeout(wait, 20); })(); });
+    };
   }
   function envelope() { return Rules.serialize(story, G.state, { presented: shown, points: tracking ? points : undefined }); }
   function save() {
@@ -156,6 +172,7 @@
         document.body.dataset.saving = 'failing';
         if (!failing) G.saveNotice.show('failed');
         failing = true;
+        tellRecovery();
       }
       flush();
     });
@@ -165,6 +182,7 @@
     document.body.dataset.saving = 'saved';
     if (failing) G.saveNotice.show('resumed');
     failing = false;
+    tellRecovery();
   }
   function overtaken() {
     queued = null;
@@ -215,7 +233,7 @@
     var pts = tracked() ? Rules.trackPoints(story, null, null, null, b) : undefined;
     var begun = function (s) { visit = { begun: b }; setSession(s); return { ok: true }; };
     // The opening's art first: a new game that cannot be shown replaces nothing.
-    return G.preloadChapter(b.state.chapter).then(function () {
+    return G.watch(G.preloadChapter(b.state.chapter)).then(function () {
       if (!story.save || (opts && opts.unsaved)) return begun('unsaved');
       return records().write(Rules.serialize(story, b.state, { presented: 0, points: pts }), backupKey).then(function (r) {
         if (r.ok) return begun('saved');
@@ -486,6 +504,11 @@
       return preloadView(chapter).then(function () {
         applyView(view());
         return G.captureStage({ exclude: [root] });
+      }, function (err) {
+        // The chapter's art is lost (docs/126): the printer stays where it is, under the notice, and never goes on to a
+        // scene that is not there, whether it was playing, skipped or itself unavailable.
+        failed(err);
+        return new Promise(function () {});
       });
     };
   }
@@ -522,7 +545,7 @@
     return h ? G.preloadKeys([G.artKey.scene(h)]) : Promise.resolve();
   }
   function preloadView(chapter) {
-    return G.preloadChapter(chapter).then(preloadHeld);
+    return G.watch(G.preloadChapter(chapter).then(preloadHeld));
   }
   function fadeTick(now) {
     if (!fading) return;

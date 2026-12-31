@@ -118,5 +118,13 @@
     if (on.ms && on.until === Infinity) on.until = now + on.ms;
   }
 
+  // The recovery notice (game/index.html, docs/126) in the game's own faces, once they are here; without them it keeps its
+  // plain text.
+  if (window.CYOA_RECOVERY) window.CYOA_RECOVERY.draw = function (canvas, text, ink, role) {
+    var fonts = Object.keys(window.M1_LAB_DATA.fonts);
+    if (!fonts.every(function (id) { return G.image('font:' + id); })) return false;
+    try { G.text.label(canvas, text, ink, role); return true; } catch (e) { return false; }
+  };
+
   G.saveNotice = { show: show, drop: drop, clear: clear, tick: tick, kinds: KINDS, box: BOX, waiting: function () { return waiting.map(function (w) { return w.kind; }); } };
 })();

@@ -4,6 +4,174 @@
 <meta charset="utf-8">
 <title>Out of Order</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- What a player sees when something the game needs does not arrive (docs/126). It is written into the page itself, with
+     its own colours and the system's type, so no missing file can take it away. -->
+<script>
+(function () {
+  'use strict';
+  var R = (window.CYOA_RECOVERY = {});
+  // retryMs: the pause before each further attempt (so three attempts in all); stallMs: how long nothing at all may arrive
+  // before the player is told. A stall is not a failure: what was asked for is still waited for, and the notice goes when it comes.
+  var POLICY = (R.policy = { retryMs: [600, 1800], stallMs: 45000 });
+  // PROVISIONAL wording, for the owner's review.
+  var TEXT = (R.text = { lines: ['THE REQUESTED MATERIALS', 'COULD NOT BE DELIVERED.', '', 'PLEASE RELOAD TO TRY AGAIN.'], button: 'RELOAD' });
+  // Scripts the page can do without, or that the game asks for again itself (js/main.js, js/end-presentation.js).
+  var NOT_FATAL = /(^|\/)(reception|story\.generated|death-presentations\.generated|end-presentations\.review)\.js$/;
+  var on = null; // { kind: 'slow' | 'lost', node, button, note, from }
+  var waits = 0, quiet = 0, clock = null, leaving = false;
+
+  function el(tag, parent, css, attrs) {
+    var n = document.createElement(tag);
+    n.style.cssText = css || '';
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  // One line of text: real text always; drawn over in the game's own faces when they are there (R.draw, js/save-notice.js).
+  function write(parent, text, ink, role) {
+    parent.textContent = '';
+    var said = el('span', parent);
+    said.textContent = text || '\u00a0';
+    if (!text || !R.draw) return;
+    var cv = document.createElement('canvas');
+    if (!R.draw(cv, text, ink, role)) return;
+    cv.style.cssText = 'display:block;margin:0 auto;image-rendering:pixelated;pointer-events:none';
+    cv.setAttribute('aria-hidden', 'true');
+    said.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap';
+    parent.appendChild(cv);
+  }
+  function warn() {
+    var text = '';
+    try { text = (R.warning && R.warning()) || ''; } catch (e) { /* the notice itself matters more */ }
+    if (on.warned === text) return;
+    on.warned = text;
+    on.note.textContent = '';
+    on.note.style.display = text ? 'block' : 'none';
+    if (text) text.split('\n').forEach(function (t) { write(el('div', on.note, 'position:relative;min-height:26px'), t, 'dark', 'dialogue'); });
+  }
+  function fit() {
+    if (on) on.panel.style.transform = 'scale(' + Math.max(0.6, Math.min(1, window.innerWidth / 1920, window.innerHeight / 1080)) + ')';
+  }
+  function show(kind) {
+    if (on) { on.kind = kind; on.node.dataset.kind = kind; warn(); return; }
+    var node = el('div', document.body || document.documentElement, 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(10,20,24,0.72)',
+      { id: 'assetRecovery', 'data-kind': kind });
+    var panel = el('div', node, 'box-sizing:border-box;width:636px;flex:none;padding:32px 24px 28px;text-align:center;background:#e8dfc6;color:#203037;box-shadow:inset 0 0 0 4px #19393e,inset 0 0 0 8px #abc3b9;font:bold 22px/28px "Courier New",Courier,monospace',
+      { role: 'alertdialog', 'aria-modal': 'true', 'aria-label': 'Out of Order', 'aria-describedby': 'assetRecoveryText assetRecoveryNote' });
+    var text = el('div', panel, '', { id: 'assetRecoveryText' });
+    TEXT.lines.forEach(function (t) { write(el('div', text, 'position:relative;min-height:' + (t ? 28 : 14) + 'px;line-height:' + (t ? 28 : 14) + 'px'), t, 'dark', 'dialogue'); });
+    var note = el('div', panel, 'display:none;margin-top:14px', { id: 'assetRecoveryNote' });
+    var b = el('button', panel, 'position:relative;display:inline-block;margin:22px 0 0;padding:0 28px;height:44px;border:0;border-radius:0;outline:none;cursor:pointer;font:inherit', { type: 'button', 'data-recovery': 'reload' });
+    // Focus and hover share one look, as everywhere in the game: the light edge.
+    var paint = function (lit) {
+      b.style.background = lit ? '#244348' : '#bacdc0';
+      b.style.color = lit ? '#f4efda' : '#203037';
+      b.style.boxShadow = 'inset 0 0 0 4px ' + (lit ? '#f4efda' : '#244348');
+      write(b, TEXT.button, lit ? 'light' : 'dark', 'labels');
+    };
+    b.addEventListener('focus', function () { paint(true); });
+    b.addEventListener('blur', function () { paint(false); });
+    b.addEventListener('click', reload);
+    on = { kind: kind, node: node, panel: panel, button: b, note: note, warned: '', from: document.activeElement };
+    paint(false);
+    warn();
+    fit();
+    window.addEventListener('resize', fit);
+    BLOCKED.forEach(function (t) { window.addEventListener(t, guard, { capture: true, passive: false }); });
+    var stage = document.getElementById('stageFrame');
+    if (stage) stage.inert = true;
+    b.focus({ preventScroll: true });
+  }
+  function hide() {
+    if (!on) return;
+    var was = on;
+    on = null;
+    window.removeEventListener('resize', fit);
+    BLOCKED.forEach(function (t) { window.removeEventListener(t, guard, { capture: true }); });
+    var stage = document.getElementById('stageFrame');
+    if (stage) stage.inert = false;
+    was.node.remove();
+    if (was.from && was.from.isConnected && was.from.focus) was.from.focus({ preventScroll: true });
+  }
+  // Nothing under the notice hears the player. A key held from before (skipping the printer, say) presses nothing here.
+  var BLOCKED = ['keydown', 'keyup', 'keypress', 'pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'dblclick', 'touchstart', 'wheel'];
+  function guard(e) {
+    if (!on) return;
+    var mine = on.button.contains(e.target);
+    if (/^key/.test(e.type)) {
+      e.stopImmediatePropagation();
+      if (e.key === 'Tab' || (!mine && (e.key === 'Enter' || e.key === ' '))) { e.preventDefault(); on.button.focus({ preventScroll: true }); }
+      else if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
+      return;
+    }
+    if (mine) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+  }
+  // The page again, once the last step is on file (js/story-flow.js; a second and a half at most).
+  function reload() {
+    if (leaving) return;
+    leaving = true;
+    var again = function () { location.reload(); };
+    var saved = null;
+    try { saved = R.saved && R.saved(); } catch (e) { /* reload all the same */ }
+    if (!saved) return again();
+    Promise.race([saved, new Promise(function (r) { setTimeout(r, 1500); })]).then(again, again);
+  }
+
+  // Something the game cannot go on without is lost: for good, until RELOAD.
+  R.fail = function () { show('lost'); };
+  R.isOpen = function () { return on ? on.kind : null; };
+  R.refresh = function () { if (on) warn(); };
+  // Something arrived, or was refused: the wait is not a stall.
+  R.progress = function () { quiet = 0; if (on && on.kind === 'slow') hide(); };
+  // Watches a required wait. Counted in ticks, not by the clock, so a computer that slept has not "waited".
+  R.watch = function (p) {
+    var end = function () {
+      if (--waits) return;
+      clearInterval(clock);
+      clock = null;
+      R.progress();
+    };
+    waits++;
+    quiet = 0;
+    if (!clock) clock = setInterval(function () { quiet += 1000; if (quiet >= POLICY.stallMs && !on) show('slow'); }, 1000);
+    p.then(end, end);
+    return p;
+  };
+
+  // The page's own files, until js/main.js takes over (R.booted). A script the game needs is not asked for again by itself:
+  // the ones after it may not run without it, and none may run twice. Loading stops there and the player reloads.
+  R.watch(new Promise(function (done) { R.booted = done; }));
+  var styles = null; // a promise while the stylesheet is being asked for again
+  R.styles = function () { return styles; };
+  function restyle(link, n) {
+    return new Promise(function (ok, no) {
+      if (n >= POLICY.retryMs.length) return no(new Error('Missing stylesheet: ' + link.getAttribute('href')));
+      setTimeout(function () {
+        var next = document.createElement('link');
+        next.rel = 'stylesheet';
+        next.href = link.getAttribute('href').split('?')[0] + '?again=' + (n + 1);
+        next.onload = function () { R.progress(); ok(); };
+        next.onerror = function () { R.progress(); next.remove(); restyle(link, n + 1).then(ok, no); };
+        document.head.appendChild(next);
+      }, POLICY.retryMs[n]);
+    });
+  }
+  var started = false;
+  document.addEventListener('load', function () { if (!started) R.progress(); }, true);
+  document.addEventListener('error', function (e) {
+    var t = e.target, src = t && t.getAttribute && (t.getAttribute('src') || t.getAttribute('href') || '');
+    if (started || !src || /[?&]again=/.test(src)) return;
+    if (t.tagName === 'LINK') { styles = restyle(t, 0); styles.catch(R.fail); }
+    else if (t.tagName === 'SCRIPT' && !NOT_FATAL.test(src)) { started = true; console.error('Missing script: ' + src); R.fail(); window.stop(); }
+  }, true);
+  // Everything arrived and the game still did not start (a script cut short, say).
+  window.addEventListener('load', function () { if (!started) { started = true; R.fail(); } });
+  var booted = R.booted;
+  R.booted = function () { started = true; booted(); };
+})();
+</script>
 <link rel="stylesheet" href="game.css">
 </head>
 <body>

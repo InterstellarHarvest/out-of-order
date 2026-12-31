@@ -112,6 +112,9 @@
 
     // An imported story's Narrative B overlay (js/surfaces.js), decoded before ready like the rest.
     if (G.storyMode) items.push({ name: G.NARRATIVE_ART.image, url: G.url(G.NARRATIVE_ART.path) });
+    // The stage's own two frames (js/stage.js draws them as elements of their own): without the shell there is no game to
+    // look at, so they are required like the rest (docs/126).
+    if (G.storyMode) ['layout-final', 'item-overlay'].forEach(function (n) { items.push({ name: 'shell:' + n, url: G.url('art/ui/shell/' + n + '.png') }); });
 
     // Ending-presentation art (js/end-presentation.js): only when its review gate is on.
     if (G.storyMode && G.endPresentation) items = items.concat(G.endPresentation.bootImages());
@@ -141,17 +144,46 @@
   function failed(err) {
     document.body.dataset.ready = 'error';
     document.body.dataset.error = err.message;
+    G.lost(err); // the notice and its RELOAD (docs/126)
     throw err;
   }
 
   // Which story plays (docs/84): the imported one (game/content/story.generated.js, built from the
   // storyboard JSON by tools/story-import) by default; the M2 reception slice, the regression
   // fixture, with ?story=reception (js/dev-switches.js), or on any page that does not load generated content (the
-  // polish lab). The reception keeps its own v1 flow (js/flow.js) exactly as before.
-  G.storyMode = !!window.CYOA_STORY && !(G.dev && G.dev.get('story') === 'reception');
+  // polish lab). The reception keeps its own v1 flow (js/flow.js) exactly as before. A page that names the generated story
+  // plays that story or nothing: when it did not arrive the reception never takes its place (docs/126).
+  var STORY = 'content/story.generated.js';
+  var named = !!window.CYOA_RECOVERY && !!document.querySelector('script[src="' + STORY + '"]'); // the game's own page
+  G.storyMode = (named || !!window.CYOA_STORY) && !(G.dev && G.dev.get('story') === 'reception');
 
-  // The death popups' configuration is asked for again before anything else when it did not load (docs/120, FR77).
-  if (G.storyMode && G.endPresentation && G.endPresentation.missing()) G.endPresentation.ensure().then(boot);
+  // The story is only data (it sets two names, and nothing has read them yet), so it can safely be asked for again: twice,
+  // after the same pauses as an image, and never once it is there.
+  function haveStory() { return !!window.CYOA_STORY && !!window.CYOA_STORY_BUILD; }
+  function askStory(n) {
+    if (haveStory()) return Promise.resolve();
+    var waits = window.CYOA_RECOVERY ? window.CYOA_RECOVERY.policy.retryMs : [600, 1800];
+    if (n >= waits.length) return Promise.reject(new Error('Missing story: ' + STORY));
+    return new Promise(function (done) {
+      setTimeout(function () {
+        var s = document.createElement('script');
+        s.src = STORY + '?again=' + (n + 1);
+        s.onload = s.onerror = function () { s.remove(); done(); };
+        document.head.appendChild(s);
+      }, waits[n]);
+    }).then(function () { return askStory(n + 1); });
+  }
+
+  // What did not load with the page is asked for again before anything else: the story, the death popups' configuration
+  // (docs/120, FR77; the game starts without it) and the stylesheet (game/index.html).
+  var first = [];
+  if (G.storyMode && named && !haveStory()) first.push(askStory(0));
+  if (G.storyMode && G.endPresentation && G.endPresentation.missing()) first.push(G.endPresentation.ensure());
+  if (window.CYOA_RECOVERY) {
+    window.CYOA_RECOVERY.booted();
+    if (window.CYOA_RECOVERY.styles()) first.push(window.CYOA_RECOVERY.styles());
+  }
+  if (first.length) G.watch(Promise.all(first)).then(boot, failed);
   else boot();
 
   function boot() {
@@ -173,7 +205,7 @@
     } catch (err) {
       failed(err);
     }
-    G.loadImages(list).then(function () {
+    G.watch(G.loadImages(list)).then(function () {
       G.buildStage();
       fit();
       window.addEventListener('resize', fit);
