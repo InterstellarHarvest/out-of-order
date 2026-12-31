@@ -477,6 +477,68 @@ add('stalled-stylesheet', async (x, page) => {
   x.check('the stylesheet comes after all: the notice goes and the menu opens, styled, without a reload', page.navs === 3 && await page.evaluate(() => getComputedStyle(document.getElementById('stage')).width === '1920px' && !document.getElementById('stageFrame').inert));
 });
 
+// RETRY and CHECKPOINT while the art they lead to is lost (docs/134, FR84). "Folded for convenience": RETRY goes back to the auction, with the ring;
+// CHECKPOINT to the start of Chapter 4, without it. That start still shows Chapter 3's last scene, which a visit continued at the auction
+// has not loaded: the one picture a restore can have to ask for. RETRY's picture is always there: every fatal decision is in the death's own
+// chapter, whose art is loaded before the death can be reached. So RETRY is shown to ask for nothing, and its art is lost on the next visit.
+const POD = START['ch4-fatal-lot61'], HELD = 'art/scenes/Ch3_the_peoples_pavilion/';
+const BACK = (() => { const m = load(POD.save), r = Rules.step(story, m.state, POD.next), p = Rules.trackPoints(story, m.points, m.state, POD.next, r); return { retry: Rules.restoreFrom(story, r.state, p, 'retry'), checkpoint: Rules.restoreFrom(story, r.state, p, 'checkpoint') }; })();
+const plain = (v) => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x));
+// What stands on the stage and on file, against what the rules say this restore gives: every field of the state and both restore points.
+async function restored(page, kind) {
+  const want = BACK[kind], d = load((await disk(page)).save), s = await page.evaluate(() => ({ state: window.CYOA_GAME.state, points: window.CYOA_GAME.flow.points(), cards: window.CYOA_GAME.ui.cards.map((c) => c.id), scene: (document.querySelector('#sceneArt') || {}).naturalWidth || 0 }));
+  return { state: plain(s.state) === plain(want.state), points: plain(s.points) === plain(want.points), file: !!d && plain(d.state) === plain(want.state), filePoints: !!d && plain(d.points) === plain(want.points), cards: plain(s.cards) === plain(Rules.view(story, want.state).cards.map((c) => c.id)), scene: s.scene > 0 };
+}
+const all6 = (r) => Object.values(r).every(Boolean);
+const onFile = (d, kind) => { const m = load(d.save); return !!m && plain(m.state) === plain(BACK[kind].state) && plain(m.points) === plain(BACK[kind].points); };
+async function die(x, page) { // the real decision, then the real popup
+  await resume(page, x.site); await page.evaluate((id) => { const g = window.CYOA_GAME; g.flow.choose(g.ui.cards.findIndex((c) => c.id === id)); }, POD.next.choice); return await settle(page) === 'popup' && (await state(page)).node === 'fatal_lot61_folded';
+}
+const press = async (page, kind, twice) => { const b = await page.locator('#endControl' + (kind === 'retry' ? 0 : 1)).boundingBox(), p = [b.x + b.width / 2, b.y + b.height / 2]; await (twice ? page.mouse.dblclick(...p) : page.mouse.click(...p)); return p; };
+async function goesOn(x, page, kind) { // the next real step counts once, in the game and on file
+  const want = Rules.step(story, BACK[kind].state, { choice: Rules.view(story, BACK[kind].state).cards[0].id }).state; await cont(page); await settle(page); const s = await state(page), d = load((await disk(page)).save);
+  x.check('the next step is taken once and saved', plain(s) === plain(want) && !!d && plain(d.state) === plain(want), { s: brief(s), want: brief(want) });
+}
+// The same record in a new visit: nothing in memory, nothing in the browser's cache.
+async function anotherVisit(x, page, fn) {
+  const raw = (await disk(page)).save, ctx = await page.context().browser().newContext({ viewport: { width: 1920, height: 1080 }, reducedMotion: 'reduce' }), p = await ctx.newPage(); p.setDefaultTimeout(T); p.on('pageerror', (e) => x.errors.push(String(e)));
+  await p.addInitScript(() => { new MutationObserver((l) => l.forEach((m) => m.addedNodes.forEach((a) => { if (a.id === 'assetRecovery') window.__recoverySeen = (window.__recoverySeen || 0) + 1; }))).observe(document, { childList: true, subtree: true }); });
+  await p.goto(x.srv.base + '/blank'); await p.evaluate(([k, v]) => { localStorage.setItem(k, v); localStorage.setItem('cyoa-settings', '{"printer":"off","motion":"reduced"}'); }, [KEY, raw]); try { await fn(p, raw); } finally { await ctx.close(); }
+}
+for (const kind of ['retry', 'checkpoint']) add('restore-' + kind + '-healthy', async (x, page) => {
+  x.check('the popup opens on the real death', await die(x, page)); const before = x.srv.asked(HELD).length; await press(page, kind); await settle(page); const r = await restored(page, kind);
+  x.check(kind + ' with nothing lost: the state, both restore points, the cards and the record are what the rules give', all6(r), r);
+  x.check(kind === 'retry' ? 'no picture was asked for' : 'the held scene is asked for now, for the first time', x.srv.asked(HELD).length === before + (kind === 'retry' ? 0 : 1), x.srv.asked(HELD)); await goesOn(x, page, kind);
+}, { save: POD.save });
+add('restore-retry-temporary', async (x, page) => {
+  const from = Object.entries(story.chapters).flatMap(([c, ch]) => Object.entries(ch.nodes).map(([id, n]) => [c, id, n, JSON.stringify(n)])), far = require('./fatalities.js').EXPECTED.filter((d) => { const [dc, dn] = d.split(':'), by = from.filter(([, id, , t]) => id !== dn && t.includes('"' + dn + '"')); return !by.length || by.some(([c, , n]) => c !== dc || story.assets.textLedScenes.includes(n.scene)); });
+  x.check('all 42 deaths: the decision before them is in the same chapter, in a scene with its own picture', !far.length, far);
+  await die(x, page); const n = Object.keys(x.srv.hits).length; x.srv.faults = [{ match: 'art/' }]; await press(page, 'retry', true); await settle(page); const r = await restored(page, 'retry');
+  x.check('RETRY, pressed twice, with every picture refused: restored once, playable, nothing asked for, nothing said', all6(r) && Object.keys(x.srv.hits).length === n && !x.srv.faults[0].hits && await seenEver(page) === 0, { r, hits: x.srv.faults[0].hits });
+  await anotherVisit(x, page, async (p) => { x.srv.faults = [{ match: 'art/scenes/Ch4', times: 1 }]; await resume(p, x.site); const q = await restored(p, 'retry'); x.check('on the next visit its art is refused once: the same place, nothing said', all6(q) && x.srv.faults[0].hits === 1 && await seenEver(p) === 0, q); await goesOn(x, p, 'retry'); });
+}, { save: POD.save });
+add('restore-retry-persistent', async (x, page) => {
+  await die(x, page); await press(page, 'retry'); await settle(page);
+  await anotherVisit(x, page, async (p, raw) => {
+    await open(p, x.site); await menuLit(p); x.srv.faults = [{ match: 'art/scenes/Ch4' }]; await plate(p, 'continue'); await told(p); const r = await recovery(p);
+    x.check('after RETRY, on the next visit its art is refused every time: the notice, and the record as it was', LOST(r, true) && x.srv.faults[0].hits >= 3 && (await disk(p)).save === raw, r);
+    x.srv.faults = []; await p.keyboard.press('Enter'); await resume(p); const q = await restored(p, 'retry'); x.check('RELOAD, then CONTINUE: the same place as without a fault', all6(q), q); await goesOn(x, p, 'retry');
+  });
+}, { save: POD.save });
+add('restore-checkpoint-temporary', async (x, page) => {
+  await die(x, page); x.srv.faults = [{ match: HELD, times: 1 }]; const none = x.srv.asked(HELD).length; await press(page, 'checkpoint', true); await settle(page); const r = await restored(page, 'checkpoint');
+  x.check('CHECKPOINT, pressed twice, with the held scene refused once: asked for again, restored once, playable, nothing said', none === 0 && x.srv.faults[0].hits === 1 && x.srv.asked(HELD)[0] >= 2 && all6(r) && await seenEver(page) === 0, { r, asked: x.srv.asked(HELD) }); await goesOn(x, page, 'checkpoint');
+}, { save: POD.save });
+add('restore-checkpoint-persistent', async (x, page) => {
+  await die(x, page); x.srv.faults = [{ match: HELD }]; const p = await press(page, 'checkpoint'); await told(page); const r = await recovery(page);
+  x.check('CHECKPOINT with the held scene refused every time: three attempts, then the notice', LOST(r, true) && !r.note && x.srv.asked(HELD).join() === '3', { r, asked: x.srv.asked(HELD) }); await x.shot(page, 'restore-checkpoint');
+  await page.mouse.dblclick(...p); await page.keyboard.press('Escape'); await page.keyboard.press('Tab'); await page.waitForTimeout(300);
+  x.check('the restore is on file, once, with its restore points; nothing under the notice answers', onFile(await disk(page), 'checkpoint') && plain(await state(page)) === plain(BACK.checkpoint.state) && LOST(await recovery(page)));
+  await page.keyboard.press('Enter'); await menuLit(page); await plate(page, 'continue'); await told(page);
+  x.check('RELOAD while it is still lost: CONTINUE says so again, and the record is the same', LOST(await recovery(page), true) && onFile(await disk(page), 'checkpoint'));
+  x.srv.faults = []; await page.keyboard.press('Enter'); await resume(page); const q = await restored(page, 'checkpoint'); x.check('RELOAD, then CONTINUE, once it is back: the same place as without a fault', all6(q), q); await goesOn(x, page, 'checkpoint');
+}, { save: POD.save });
+
 // Running ------------------------------------------------------------------------------------------------------------
 const results = [];
 (async () => {
