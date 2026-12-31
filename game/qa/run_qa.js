@@ -253,7 +253,9 @@ function staticChecks() {
   const changedSinceStart = git('diff', '--name-only', '--diff-filter=MDRTC', START_SHA, '--', ...M1_PROTECTED).split('\n').filter(Boolean);
   // The lab's own regenerated QA results and screenshots are output, not M1 source.
   // docs/118: art filed into a chapter folder counts as unchanged only while its bytes equal the M2 start's.
-  const onlyMoved = (f) => Layout.was(f) !== f && git('rev-parse', `${START_SHA}:${Layout.was(f)}`) === git('hash-object', f);
+  // docs/121: the bathroom key (FR46) must be the approved correction of exactly the M2 start's bytes.
+  // Git reports a corrected file as its old path deleted, not as a rename, so either path is followed to where the file is now.
+  const onlyMoved = (f) => { const now = Layout.now(f), was = Layout.was(now); return was !== now && fs.existsSync(path.join(ROOT, now)) && FR.gitBlob(now, git('rev-parse', `${START_SHA}:${was}`)) === git('hash-object', now); };
   const outside = changedSinceStart.filter((f) => !MAINTENANCE.includes(f) && !onlyMoved(f) && !/^tools\/layout-lab\/qa\/(qa_results\.json|screenshots\/)/.test(f));
   check(b, 'M1 UI art, actions, items, design and lab are unchanged since M2 began, apart from the owner\'s recorded edits', outside.length === 0, outside);
   // The owner's item-inspector column overlay (docs/45 section 7) is pinned by hash and used
