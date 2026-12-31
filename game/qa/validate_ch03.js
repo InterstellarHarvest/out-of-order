@@ -90,7 +90,8 @@ const SUPERSEDED = ['9207bfdc140dd115783adba2f042ce756d51a288c053a3113f9a46f479e
 // The locked approved narrative (docs/111): blob 857ffdf1bc94 of story/chapters/chapter-03.reboot-candidate.json; d0591d6
 // adds Nate's approved Temporary Staff Pass grant (public docs/153); 36a72dc (game issue #27) replaces only the seven
 // endings' BEGIN AGAIN cards with the CONTINUE hand-off into Chapter 4 that records ch3_exit_route.
-const NARRATIVE_SHA256 = '2fdcb088e1a54816081ee5ab780c341e3fc2c0d7957ca61cede67e1fde9d8375';
+// The final editorial revision (docs/121) sits on top; the storyboard's record (docs/162) rebuilds blob 36a72dc from it byte for byte.
+const NARRATIVE_SHA256 = '75ee05e2280bc09e07265b4594b2b9b4596ca8c9cf7e284e7a5fc0a5f9bee0c9';
 
 // A PNG decoder for the 8-bit, non-interlaced RGB / RGBA files used here (the alpha contract needs pixels).
 function decodePng(buf) {
@@ -192,7 +193,7 @@ check('registry', 'the canonical Paper Emergency record names v04 first and keep
 
 // 3. Narrative fidelity ----------------------------------------------------------------------------
 const lockEntry = LOCK.files['story/chapters/chapter-03.reboot-candidate.json'];
-check('narrative', 'Chapter 3 is consumed from the locked approved narrative (source sha256 of blob 36a72dc0065f: 857ffdf + the staff-pass grant + the Chapter 4 hand-off), not the archived 62-node legacy file or the review-only layout',
+check('narrative', 'Chapter 3 is consumed from the locked approved narrative (source sha256 of blob 36a72dc0065f: 857ffdf + the staff-pass grant + the Chapter 4 hand-off, then the final editorial revision), not the archived 62-node legacy file or the review-only layout',
   LOCK.chapters.includes('chapter-03') && lockEntry && lockEntry.source === 'story/chapters/chapter-03.reboot-candidate.json' && lockEntry.sourceSha256 === NARRATIVE_SHA256
   && !lockEntry.strippedStoryboardOnly && !LOCK.files['story/chapters/chapter-03.draft.json'] && !LOCK.files['story/chapter-03.reboot-review-layout.json'], lockEntry);
 const proj = J('story/chapters/chapter-03.reboot-candidate.json');

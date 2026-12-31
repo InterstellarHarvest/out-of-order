@@ -20,7 +20,7 @@
 //   inventory   SHOW / USE gestures go where the engine says (no echo for a line-less one); each pickup's ITEM RECEIVED notice
 //               and approved slot art; each Chapter 7 item's approved inspect art
 //   fatal       each of the eight deaths: its popup with its approved art at exact 2x (628x412), RETRY, CHECKPOINT, EXIT
-//   exit        ch7_final_exit from each of its three ways in: END CHAPTER 7., one CONTINUE (into Chapter 8, docs/117)
+//   exit        ch7_final_exit from each of its three ways in: one CONTINUE (into Chapter 8, docs/117)
 //   glyph       the taxi fare sign (cent -> c) and the empty manual toilet (* -> -) are presented with no error
 //   console     no page or console errors
 //   NODE_PATH=<playwright install> node game/qa/run_ch07_qa.js
@@ -328,7 +328,7 @@ const server = http.createServer((req, res) => {
       if (/^ch7-exit-via-/.test(id)) {
         const g = await page.evaluate(() => ({ node: window.CYOA_GAME.state.node, cards: window.CYOA_GAME.ui.cards.map((c) => ({ kind: c.kind, text: c.text })),
           text: window.CYOA_GAME.state.transcript.filter((e) => e.node === 'ch7_final_exit' && e.src === 'text').map((e) => e.runs.map((r) => r.text).join(' ')).join('\n') }));
-        check(B, 'exit', id + ': ch7_final_exit says END CHAPTER 7. and offers only CONTINUE into Chapter 8', g.node === 'ch7_final_exit' && /END CHAPTER 7\./.test(g.text) && g.cards.length === 1 && g.cards[0].kind === 'continue' && /CONTINUE/.test(g.cards[0].text), g);
+        check(B, 'exit', id + ': ch7_final_exit names no chapter and offers only CONTINUE into Chapter 8', g.node === 'ch7_final_exit' && !/END CHAPTER/.test(g.text) && g.cards.length === 1 && g.cards[0].kind === 'continue' && /CONTINUE/.test(g.cards[0].text), g);
       }
       if (EXPECT[id].node === 'ch7_taxi_fare_sign' || EXPECT[id].node === 'ch7_car_manual_empty') {
         // The fare sign is narration; *SIGH* is a spoken card's text on that node.

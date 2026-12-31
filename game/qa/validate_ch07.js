@@ -58,7 +58,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // docs/119: Chapter 9 integration, pinned to the storyboard review branch integration/ch09-gameplay-20261229 (its activation commit, the
 // last that changes story/). Chapter 7 is untouched by it. Before it: storyboard main 28b984b, the merge of PR #102: art filed by chapter
 // and location (docs/118).
-const LOCK_PIN = 'fa13b6e2a8a315a0915fd75d422d6d09ba74f7e9'; // storyboard main fa13b6e, the merge of PR #106 (the Chapter 9 art reconciliation, docs/119 section 13); before it d2776ee, the merge of PR #105
+const LOCK_PIN = '62e8715892178d255feb85becd52d0485c98aa3f'; // the final editorial revision (review branch, not published; docs/121); before it: storyboard main fa13b6e, the merge of PR #106 (the Chapter 9 art reconciliation, docs/119 section 13); before it d2776ee, the merge of PR #105
 const REGISTERED = 'c325308624d511033fa981ee63e46cf896cfd6bc'; // the storyboard revision the PNGs and conditional references were copied from
 const SHA_SET = 'c4c31403d853a7d1d407fdb25c46f56e2d79a3a01878c666c4881b49de6dfaae'; // sha256 of the 161 sorted SHA-256s of CH7_INSTALLATION_MANIFEST_20261219.json records
 const REF_SET = 'df06911c8bb6ea6aca3268c09d2fdb1dfc4faa3b2f99f93150ff3ccfad2d0ed6'; // sha256 of the 69 sorted SHA-256s of CH7_CONDITIONAL_ART_PROPOSAL_20261219.json references
@@ -267,28 +267,30 @@ const FATAL = Object.keys(N).filter((id) => N[id].end && DEATHS.some((e) => e.id
 // 7. Prologue - Chapter 6 against game main --------------------------------------------------------------------------------
 {
   const g = 'earlier';
+  // The final editorial revision (docs/121) sits on top: its recorded parts, and only those, are put back as game main 7996ae8 built them.
+  const storyBefore = require('./editorial_revision.js').before(story);
   let main = null;
   try { const box = { module: { exports: {} } }; vm.runInNewContext(execFileSync('git', ['show', MAIN + ':game/content/story.generated.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }), box); main = Layout.relocate(box.module.exports.story); } catch (e) { main = null; }
   check(g, 'game main ' + MAIN.slice(0, 7) + '\'s build is readable (git)', !!main);
   if (main) {
     const earlier = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05'];
-    check(g, 'Prologue and Chapters 1-5: every node identical to game main', earlier.every((c) => same(story.chapters[c], main.chapters[c])));
-    const changed = Object.keys(N6).filter((id) => !same(N6[id], main.chapters['chapter-06'].nodes[id]));
-    check(g, 'Chapter 6: only the four surviving departures changed', same(changed.sort(), Object.keys(DEPARTURES6).sort()) && same(Object.keys(N6).sort(), Object.keys(main.chapters['chapter-06'].nodes).sort()), changed);
+    check(g, 'Prologue and Chapters 1-5: every node identical to game main', earlier.every((c) => same(storyBefore.chapters[c], main.chapters[c])));
+    const changed = Object.keys(storyBefore.chapters['chapter-06'].nodes).filter((id) => !same(storyBefore.chapters['chapter-06'].nodes[id], main.chapters['chapter-06'].nodes[id]));
+    check(g, 'Chapter 6: only the four surviving departures changed', same(changed.sort(), Object.keys(DEPARTURES6).sort()) && same(Object.keys(storyBefore.chapters['chapter-06'].nodes).sort(), Object.keys(main.chapters['chapter-06'].nodes).sort()), changed);
     for (const id of Object.keys(DEPARTURES6)) {
-      const was = main.chapters['chapter-06'].nodes[id], now = N6[id];
+      const was = main.chapters['chapter-06'].nodes[id], now = storyBefore.chapters['chapter-06'].nodes[id];
       check(g, 'Chapter 6 ' + id + ': its one BEGIN AGAIN became exactly one CONTINUE into chapter-07; narration and effects unchanged', same(Object.assign({}, now, { choices: null }), Object.assign({}, was, { choices: null }))
         && was.choices.length === 1 && was.choices[0].restart === true && same(now.choices, [{ id: 'continue_to_chapter_07_' + id, kind: 'continue', text: 'CONTINUE', chapter: CH }]));
     }
     const keepAssets = (st) => { const a = JSON.parse(JSON.stringify(st.assets)); const drop = (o) => Object.keys(o || {}).forEach((k) => { if (/transportation\/|^ch7_|neighborhood\/|^home\//.test(k)) delete o[k]; }); ['scenes', 'portraits', 'focus', 'sceneStates', 'artStates'].forEach((k) => drop(a[k])); return a; };
-    check(g, 'every earlier asset (scenes, states, portraits, Focus, conditional art) is unchanged; Chapter 7 only adds its own', same(keepAssets(story), keepAssets(main)));
+    check(g, 'every earlier asset (scenes, states, portraits, Focus, conditional art) is unchanged; Chapter 7 only adds its own', same(keepAssets(storyBefore), keepAssets(main)));
     const ch8 = (k) => /^ch[89]_/.test(k); // Chapter 8's own additions are validate_ch08.js's (docs/117), Chapter 9's flags validate_ch09.js's (docs/119)
-    const added = Object.keys(story.items).filter((k) => !main.items[k] && !ch8(k)).sort();
-    check(g, 'earlier items unchanged; Chapter 7 adds its five items and the 16 never-obtainable names (ruling 3)', Object.keys(main.items).every((k) => same(story.items[k], main.items[k]))
-      && same(added, CH7_ITEMS.concat(Object.keys(story.items).filter((k) => story.items[k].unobtainable)).sort()), added);
-    check(g, 'initial flags only gain Chapter 7\'s (238)', Object.keys(main.initialState.flags).every((f) => story.initialState.flags[f] === main.initialState.flags[f])
-      && Object.keys(story.initialState.flags).filter((f) => !(f in main.initialState.flags) && !ch8(f)).every((f) => /^ch7_/.test(f)) && Object.keys(story.initialState.flags).filter((f) => !(f in main.initialState.flags) && !ch8(f)).length === 238);
-    check(g, 'the earlier cast is unchanged; Chapter 7 only adds its 19', Object.keys(main.cast).every((k) => same(main.cast[k], story.cast[k])) && Object.keys(story.cast).filter((k) => !main.cast[k]).every((k) => /^ch7_/.test(k)) && Object.keys(story.cast).filter((k) => !main.cast[k]).length === 19);
+    const added = Object.keys(storyBefore.items).filter((k) => !main.items[k] && !ch8(k)).sort();
+    check(g, 'earlier items unchanged; Chapter 7 adds its five items and the 16 never-obtainable names (ruling 3)', Object.keys(main.items).every((k) => same(storyBefore.items[k], main.items[k]))
+      && same(added, CH7_ITEMS.concat(Object.keys(storyBefore.items).filter((k) => storyBefore.items[k].unobtainable)).sort()), added);
+    check(g, 'initial flags only gain Chapter 7\'s (238)', Object.keys(main.initialState.flags).every((f) => storyBefore.initialState.flags[f] === main.initialState.flags[f])
+      && Object.keys(storyBefore.initialState.flags).filter((f) => !(f in main.initialState.flags) && !ch8(f)).every((f) => /^ch7_/.test(f)) && Object.keys(storyBefore.initialState.flags).filter((f) => !(f in main.initialState.flags) && !ch8(f)).length === 238);
+    check(g, 'the earlier cast is unchanged; Chapter 7 only adds its 19', Object.keys(main.cast).every((k) => same(main.cast[k], storyBefore.cast[k])) && Object.keys(storyBefore.cast).filter((k) => !main.cast[k]).every((k) => /^ch7_/.test(k)) && Object.keys(storyBefore.cast).filter((k) => !main.cast[k]).length === 19);
   }
 }
 
@@ -462,7 +464,7 @@ const bucketOf = (n) => (n === 0 ? 'none' : n <= 3 ? 'light' : n <= 7 ? 'moderat
   check(g, 'three ways lead to ch7_final_exit (the exchange, the residential collection point, the central parcel office)', same(ways, ['ch7_exchange_depart', 'ch7_parcel_exit', 'ch7_residential_exit']), ways);
   for (const s of S7.filter((x) => /^ch7-exit-via-/.test(x.id))) {
     const st = restore(s.id).state, r = Rules.step(story, st, s.next).state, v = Rules.view(story, r);
-    check(g, s.id + ': reaches ch7_final_exit (END CHAPTER 7.), which offers only CONTINUE into Chapter 8', r.node === 'ch7_final_exit' && v.cards.length === 1 && v.cards[0].kind === 'continue' && v.cards[0].text === 'CONTINUE' && enter(r).state.node === 'ch8_arrival' && ways.includes(st.node));
+    check(g, s.id + ': reaches ch7_final_exit, which offers only CONTINUE into Chapter 8', r.node === 'ch7_final_exit' && v.cards.length === 1 && v.cards[0].kind === 'continue' && v.cards[0].text === 'CONTINUE' && enter(r).state.node === 'ch8_arrival' && ways.includes(st.node));
   }
 }
 

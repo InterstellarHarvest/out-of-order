@@ -204,7 +204,7 @@ async function kit(b, page, base, x) {
     await waitPickup(page, k.readFocus);
     snap = await snapshot(page);
     const t = snap.s.transcript.slice(-3).map((e) => e.runs.map((q) => q.text).join(' ')).join(' ');
-    check(b, x.route, 'READ LABEL reveals the expiry ' + k.expiry + ' in the same inspector; READ is then spent', new RegExp('EXPIRATION: ' + k.expiry).test(t)
+    check(b, x.route, 'READ LABEL reveals the expiry ' + k.expiry + ' in the same inspector; READ is then spent', t.includes('EXPIRATION STATUS: ' + k.expiry)
       && (await page.evaluate(() => document.getElementById('util-0').getAttribute('aria-disabled'))) === 'true', t.slice(0, 200));
     await page.screenshot({ path: path.join(OUT, b + '_' + x.route + '_label.png') });
   } else {

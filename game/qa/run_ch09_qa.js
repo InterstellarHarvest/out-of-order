@@ -160,7 +160,7 @@ const server = http.createServer((req, res) => {
     };
     // The text panel (docs/117 section 5, kept for Chapter 9): each sign the node always shows is a paragraph of its own; no line is wider than the
     // panel, no paragraph taller than it, and the last page of the passage is on show to its end (nothing cut off or left to scroll).
-    const signLines = (id) => { const n = N8[id]; return n ? [].concat(n.text).filter((r) => typeof r === 'string' && /[A-Z]/.test(r) && !/[a-z]/.test(r) && r.trim()[0] !== '"' && r !== 'END CHAPTER 8.').flatMap((r) => r.split('\n').filter(Boolean)) : []; };
+    const signLines = (id) => { const n = N8[id]; return n ? [].concat(n.text).filter((r) => typeof r === 'string' && /[A-Z]/.test(r) && !/[a-z]/.test(r) && r.trim()[0] !== '"').flatMap((r) => r.split('\n').filter(Boolean)) : []; };
     const panelFits = async (page, label) => {
       const node = await page.evaluate(() => window.CYOA_GAME.state.node);
       const r = await page.evaluate((signs) => {
