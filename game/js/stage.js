@@ -91,6 +91,60 @@
   function show(node, on) {
     node.style.display = on ? '' : 'none';
   }
+  // Real text for a surface drawn on canvas (docs/128): visually hidden paragraphs beside the drawing, which assistive
+  // technology can read back at any time. set(list) keeps every paragraph already there and only adds what is new, a
+  // paragraph that has grown included, so a live region says a thing once and repeated renders say nothing.
+  G.readable = function (parent, id) {
+    var box = el('div', 'visually-hidden', parent, id ? { id: id } : null);
+    var said = [];
+    return {
+      node: box,
+      set: function (list) {
+        for (var i = 0; i < list.length; i++) {
+          if (said[i] === list[i]) continue;
+          if (said[i] !== undefined && list[i].indexOf(said[i]) === 0) {
+            el('span', '', box.children[i]).textContent = list[i].slice(said[i].length);
+          } else {
+            while (box.children.length > i) box.removeChild(box.lastChild);
+            said.length = i;
+            el('p', '', box).textContent = list[i];
+          }
+          said[i] = list[i];
+        }
+        while (box.children.length > list.length) box.removeChild(box.lastChild);
+        said.length = list.length;
+      }
+    };
+  };
+
+  // Which part of the stage takes input (docs/128). The menu, the printer and the death popup each cover the whole stage:
+  // while any of them is open everything on the stage except the latest one is inert, whatever is added meanwhile, and the
+  // stage is live again only when the last of them has gone. Returns what ends this one's hold.
+  var covers = [], coverWatch = null;
+  function uncover() {
+    var top = covers[covers.length - 1];
+    Array.prototype.forEach.call(document.getElementById('stage').children, function (n) {
+      var off = !!top && n !== top;
+      if (!!n.inert !== off) n.inert = off;
+    });
+  }
+  G.isolate = function (root) {
+    covers.push(root);
+    if (!coverWatch) {
+      coverWatch = new MutationObserver(uncover);
+      coverWatch.observe(document.getElementById('stage'), { childList: true });
+    }
+    uncover();
+    return function () {
+      var i = covers.indexOf(root);
+      if (i === -1) return;
+      covers.splice(i, 1);
+      if (!covers.length) { coverWatch.disconnect(); coverWatch = null; }
+      uncover();
+      // The focus went with what was closed: back to what is being read, or the choices.
+      if (!covers.length && (!document.activeElement || document.activeElement === document.body) && G.flow && G.flow.focusHome) G.flow.focusHome();
+    };
+  };
   function clamp(v, lo, hi) {
     return Math.min(Math.max(v, lo), hi);
   }
@@ -397,13 +451,14 @@
     if (els.portraitNpc) els.portraitNpc.dataset.art = on.pose;
     els.sceneArt.dataset.art = on.scene;
     els.portraitFrontFx = fxLayer(els.portrait, 'portraitFrontFx', pr);
-    els.overlay = el('div', 'aperture overlay', stage, { id: 'overlay', tabindex: '-1' });
+    els.overlay = el('div', 'aperture overlay', stage, { id: 'overlay', tabindex: '-1', role: 'dialog' });
     place(els.overlay, sc[0], sc[1], sc[2], sc[3]);
     // NOTES/FILES (docs/60, docs/63): the static panel image for the overlay on show, 1:1 at the
     // overlay's origin (renderOverlay puts it in), with a transparent canvas above it that draws
     // only the dynamic title and text.
     els.overlayPanel = null;
     els.overlayCanvas = el('canvas', 'layer', els.overlay, { id: 'overlayCanvas', 'aria-hidden': 'true' });
+    els.overlaySaid = G.readable(els.overlay);
     place(els.overlayCanvas, 0, 0, sc[2], sc[3]);
     show(els.overlay, false);
     els.overlay.addEventListener('wheel', function (e) {
@@ -590,8 +645,10 @@
     parts.forEach(function (p) {
       if (!SPEECH_FACE[p.who]) throw new Error('Unknown speaker role: ' + p.who);
       if (p.label) s.parts.push({ text: p.label + ':', role: 'labels', who: p.who, voice: p.voice });
-      s.parts.push({ text: p.who === 'thought' ? G.thoughtText(p.text) : p.text, role: SPEECH_FACE[p.who], who: p.who, voice: p.voice });
+      s.parts.push({ text: p.who === 'thought' ? G.thoughtText(p.text) : p.text, role: SPEECH_FACE[p.who], who: p.who, voice: p.voice, speaker: p.speaker });
     });
+    // History shown again (a load, a return to the scene) is there to read back, and is not announced as new.
+    els.speech.setAttribute('aria-live', opts && opts.instant ? 'off' : 'polite');
     rewrap();
     var typesFrom = -1;
     if (!(opts && opts.instant)) for (var k = firstNew; k < s.parts.length; k++) if (s.parts[k].who === 'npc') { typesFrom = k; break; }
@@ -669,7 +726,8 @@
 
   function buildSpeech() {
     var t = S();
-    els.speech = el('div', 'hit-area', stage, { id: 'speechText', tabindex: '0', role: 'log', 'aria-label': 'Dialogue. Click to finish the line; scroll to read back.' });
+    els.speech = el('div', 'hit-area', stage, { id: 'speechText', tabindex: '0', role: 'log', 'aria-label': 'Dialogue' });
+    els.speechSaid = G.readable(els.speech);
     els.speechCanvas = el('canvas', '', els.speech, { 'aria-hidden': 'true' });
     els.indicator = el('div', 'speech-indicator', stage, { id: 'speechIndicator' });
     place(els.speech, t.x, t.y, t.width, t.height);
@@ -685,6 +743,24 @@
       else return;
       e.preventDefault();
     });
+  }
+
+  // The dialogue as real text: each part once all of it has been typed (at once when it is skipped), under the names NOTES
+  // gives (a voice's NAME: line, the portrait's speaker, YOU), said when the speaker changes.
+  function spokenParts(s) {
+    var done = s.typing ? s.revealed : Infinity, out = [], last = null, name = '', n = 0, li = 0;
+    for (var i = 0; i < s.parts.length; i++) {
+      var p = s.parts[i];
+      for (; li < s.lines.length && s.lines[li].part === i; li++) n += s.lines[li].text.length;
+      if (n > done) break;
+      if (p.role === 'labels') { name = p.text + ' '; last = p.text; continue; }
+      var who = p.who === 'thought' ? null : p.who === 'npc' ? (p.voice ? last : p.speaker ? p.speaker + ':' : null) : 'YOU:';
+      if (!name && who && who !== last) name = who + ' ';
+      out.push(name + p.text);
+      name = '';
+      last = who;
+    }
+    return out;
   }
 
   function renderSpeech() {
@@ -704,7 +780,7 @@
     els.speech.dataset.scroll = s.scrollLine;
     els.speech.dataset.view = view;
     els.speech.dataset.typing = s.typing ? 'true' : 'false';
-    els.speech.setAttribute('aria-label', s.parts.length ? s.parts[s.parts.length - 1].text : 'Dialogue');
+    els.speechSaid.set(spokenParts(s));
 
     var ind = L.speech.indicator;
     var max = speechMaxScroll();
@@ -840,9 +916,17 @@
     els.cards[i].node.focus({ preventScroll: true });
   }
   G.focusCard = focusCard;
+  // Past the last open card the arrows scroll on to the locked ones, and back: these are seen, never focused (docs/128).
+  function lookFurther(d) {
+    var last = ui.cards[ui.cards.length - 1];
+    if (d < 0 && last.y >= ui.choiceScroll && last.y + last.height <= ui.choiceScroll + C().viewport.height) return false;
+    G.setChoiceScroll(ui.choiceScroll + d * 84);
+    return true;
+  }
 
   function makeCard(i) {
     var btn = el('button', 'hit choice', els.viewport, { type: 'button', 'data-index': i });
+    if (els.locked[0]) els.viewport.insertBefore(btn, els.locked[0].node); // read in the order they are shown: the open ones first
     var parts = {
       node: btn,
       art: el('canvas', 'sprite', btn, { 'aria-hidden': 'true' }),
@@ -855,12 +939,16 @@
       var idx = Number(btn.dataset.index);
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
+        if (G.flow.phase === 'choosing' && idx === ui.cards.length - 1 && (ui.locked || []).length && lookFurther(e.key === 'ArrowDown' ? 1 : -1)) return;
         if (G.flow.phase === 'choosing') focusCard(clamp(idx + (e.key === 'ArrowDown' ? 1 : -1), 0, ui.cards.length - 1));
       } else if (e.key === 'Home' || e.key === 'End') {
         e.preventDefault();
         if (G.flow.phase === 'choosing') focusCard(e.key === 'Home' ? 0 : ui.cards.length - 1);
       }
     });
+    // Tab reaches a card outside the window too: it is scrolled in. Never for a press of the mouse, which must find the card
+    // where it is.
+    btn.addEventListener('focus', function () { if (G.flow.phase === 'choosing' && btn.matches(':focus-visible')) focusCard(Number(btn.dataset.index)); });
     els.cards[i] = parts;
     return parts;
   }
@@ -942,7 +1030,7 @@
       var sending = m && m.kind === 'send' && i === m.index;
       var gone = !mo || (sending && rise > 0 && top - rise + card.height <= edge);
       if (sending && gone && !m.vanishedAt) m.vanishedAt = now;
-      var on = !inspecting && !gone && top < vp.height && top + card.height > 0 && away < c.cardWidth;
+      var on = !inspecting && !gone && away < c.cardWidth; // one outside the window is clipped away, and still there to be read and reached
       show(parts.node, on);
       parts.node.dataset.index = i;
       parts.node.dataset.choice = card.id;
@@ -974,6 +1062,9 @@
   }
   G.renderChoices = renderChoices;
 
+  // Closed with a full stop, unless it already ends as a sentence does.
+  function sentence(t) { return /[.!?\u2026]["'\u201d\u2019)]*$/.test(t) ? t : t + '.'; }
+
   // A locked card is a disabled button: in the accessibility tree with its words and reason, never focusable by Tab
   // or the arrow keys, no click handler, no hover or press feedback. It moves with the open cards (in, clear, send).
   function makeLocked(j) {
@@ -999,14 +1090,14 @@
       var top = card.y - ui.choiceScroll;
       var away = 0;
       if (mo && mo.away) { var eased = mo.entering ? mo.away * mo.away : 1 - (1 - mo.away) * (1 - mo.away); away = Math.round((eased * c.cardWidth) / 2) * 2; }
-      var on = !inspecting && !!mo && top < vp.height && top + card.height > 0 && away < c.cardWidth;
+      var on = !inspecting && !!mo && away < c.cardWidth; // outside the window: as the open cards
       show(parts.node, on);
       parts.node.dataset.choice = card.id;
       parts.node.dataset.locked = card.why;
       parts.node.dataset.sprite = card.sprite;
       if (card.kind) parts.node.dataset.kind = card.kind;
       else delete parts.node.dataset.kind;
-      parts.node.setAttribute('aria-label', card.text + '. Unavailable: ' + card.reason.toLowerCase() + '.');
+      parts.node.setAttribute('aria-label', sentence(card.text) + ' Unavailable: ' + sentence(card.reason.toLowerCase()));
       place(parts.node, away, top, c.cardWidth, card.height);
       var clipTop = Math.max(0, -top);
       var clipBottom = Math.max(0, top + card.height - vp.height);
@@ -1189,8 +1280,11 @@
     return !!ui.inv.slide;
   };
 
-  function renderArrow(id, comp) {
+  function renderArrow(id, comp, moves) {
     var node = els[id];
+    // Nothing further that way: no stop for the keyboard (the arrow still presses, as before).
+    node.tabIndex = moves ? 0 : -1;
+    node.setAttribute('aria-disabled', moves ? 'false' : 'true');
     var down = !!ui.pressed[id];
     place(node, comp.x, comp.y, comp.displayWidth, comp.displayHeight);
     node.dataset.state = down ? 'down' : 'up';
@@ -1230,6 +1324,9 @@
       slot.node.dataset.item = id || '';
       slot.node.tabIndex = id ? 0 : -1;
       slot.node.setAttribute('aria-label', id ? port().item(id).name : 'Empty slot');
+      slot.node.setAttribute('aria-disabled', id ? 'false' : 'true');
+      if (id) slot.node.setAttribute('aria-expanded', ui.inspector && ui.inspector.id === id ? 'true' : 'false');
+      else slot.node.removeAttribute('aria-expanded');
       slot.node.dataset.open = ui.inspector && ui.inspector.id === id ? 'true' : 'false';
       slot.node.dataset.selected = id && G.selectedItem() === id ? 'true' : 'false';
       var def = id && port().item(id);
@@ -1243,8 +1340,8 @@
       }
     }
     els.slots.slice(used).forEach(function (s) { show(s.node, false); });
-    renderArrow('inv-left', inv.leftArrow);
-    renderArrow('inv-right', inv.rightArrow);
+    renderArrow('inv-left', inv.leftArrow, ui.inv.start > 0);
+    renderArrow('inv-right', inv.rightArrow, ui.inv.start < maxInvStart());
   }
   G.renderInventory = renderInventory;
 
@@ -1325,6 +1422,7 @@
         glyphOff: el('canvas', 'glyph', btn, { 'aria-hidden': 'true' })
       };
       els.utility[i] = parts;
+      parts.why = el('span', 'visually-hidden', layer, { id: id + '-why' });
       bindPress(btn, id, renderUtility, function () {
         var a = utilityActions()[i];
         if (a.enabled) G.flow.utility(a.action);
@@ -1354,6 +1452,12 @@
       parts.node.setAttribute('aria-label', a.blank ? 'No action' : a.label);
       parts.node.setAttribute('aria-disabled', a.enabled ? 'false' : 'true');
       parts.node.tabIndex = a.blank ? -1 : 0;
+      // The tooltip's reason; and, with an item open, what the item is: the focus comes to these buttons, not to the text.
+      var why = a.blank || a.enabled ? '' : a.why || 'NOT AVAILABLE HERE';
+      if (parts.why.textContent !== why) parts.why.textContent = why;
+      var by = (ui.inspector && i === 0 ? 'inspectSaid ' : '') + (why ? id + '-why' : '');
+      if (by) parts.node.setAttribute('aria-describedby', by.trim());
+      else parts.node.removeAttribute('aria-describedby');
       var src = G.spriteUrl(comp.spriteFamily + (down ? '_down' : '_up'));
       if (parts.img.getAttribute('src') !== src) parts.img.setAttribute('src', src);
       // A blank button is the bare physical button: no glyph, no tooltip, it never presses.
@@ -1494,7 +1598,9 @@
   };
 
   function buildInspector() {
-    els.inspector = el('div', 'layer', stage, { id: 'inspector' });
+    els.inspector = el('div', 'layer', stage, { id: 'inspector', role: 'dialog', 'aria-label': 'Item' });
+    els.inspectSaid = G.readable(els.inspector, 'inspectSaid');
+    els.inspectSaid.node.setAttribute('aria-live', 'polite'); // READ can change the description while it is open
     // The art area: holds either the item's own inspect image or the placeholder canvas.
     els.inspectArt = el('div', 'sprite-abs art-aperture', els.inspector, { id: 'inspectArt', 'aria-hidden': 'true' });
     place(els.inspectArt, INSPECT_RECT[0] + TU.inspector.artDx, INSPECT_RECT[1] + TU.inspector.artDy, INSPECT_RECT[2], INSPECT_RECT[3]);
@@ -1513,7 +1619,7 @@
       'aria-hidden': 'true'
     });
     place(els.inspectColumn, 0, 0, 1920, 1080);
-    els.inspectClose = el('button', 'hit', els.inspector, { id: 'inspectClose', type: 'button', 'aria-label': 'Close the item' });
+    els.inspectClose = el('button', 'hit', els.inspector, { id: 'inspectClose', type: 'button', 'aria-label': 'Close the item', 'aria-describedby': 'inspectSaid' });
     // The 44x44 button is the hit area; the one static sprite inside it (the preloaded image) is
     // passive (pointer-events: none) and never changes. A release on the button, Enter / Space,
     // Escape or activating the open item again closes the inspector.
@@ -1617,15 +1723,18 @@
     }
   }
 
+  // Its title and its text.
+  function inspectorWords() {
+    var from = ui.inspector.presentation, pickup = ui.inspector.scenePickup, id = ui.inspector.id;
+    return from ? [from.title, from.text] : pickup ? [pickup.title, pickup.description] : [port().item(id).name, port().description(id)];
+  }
   function inspectorLines() {
-    var id = ui.inspector.id;
-    var pickup = ui.inspector.scenePickup;
     var width = C().viewport.width - C().text.offsetX - 24;
     // A scene-owned kit is only granted to inventory on X/Escape close. Its
     // physical source, title and narration come from the current authored node.
-    var pres = ui.inspector.presentation;
-    var lines = [{ text: pres ? pres.title : pickup ? pickup.title : port().item(id).name, role: 'labels', ink: 'dark' }];
-    T.wrap(pres ? pres.text : pickup ? pickup.description : port().description(id), width, 'dialogue').forEach(function (t, i) {
+    var words = inspectorWords();
+    var lines = [{ text: words[0], role: 'labels', ink: 'dark' }];
+    T.wrap(words[1], width, 'dialogue').forEach(function (t, i) {
       lines.push({ text: t, role: 'dialogue', ink: 'dark', gap: i === 0 ? 10 : 0 });
     });
     return lines;
@@ -1644,6 +1753,10 @@
 
   function renderInspector() {
     var on = !!ui.inspector;
+    if (on) {
+      els.inspectSaid.set(inspectorWords());
+      els.inspector.setAttribute('aria-label', inspectorWords()[0]);
+    }
     show(els.inspector, on);
     show(els.inspectText, on);
     if (!on) return;
@@ -1731,6 +1844,19 @@
     return lines;
   }
 
+  // The same entries as real text, a speaker's NAME: line with what is said.
+  function overlayWords() {
+    var out = [overlayTitle()], name = '';
+    function add(text, role) {
+      if (role === 'labels') { name = text + ' '; return; }
+      out.push(name + text);
+      name = '';
+    }
+    if (ui.overlay === 'notes') port().notes(add);
+    else port().files().forEach(function (t) { add(t); });
+    return out;
+  }
+
   function overlayView(lines) {
     // How many rows fit from `start`, with gaps.
     var h = OV().bodyHeight;
@@ -1792,6 +1918,7 @@
     // Dark ink on the cream reading surface.
     T.draw(text, shown.map(function (l, i) { return { text: l.text, role: l.role, gap: i ? l.gap : 0 }; }), 'dark', OV().lineHeight, OV().bodyWidth, OV().bodyHeight, undefined, 'dialogue');
     ctx.drawImage(text, OV().bodyX, OV().bodyY);
+    els.overlaySaid.set(overlayWords());
     c.dataset.kind = ui.overlay;
     c.dataset.title = title;
     c.dataset.lines = lines.length;

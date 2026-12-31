@@ -37,6 +37,7 @@
   // loaded (FR77: a visit without it must not write a save without them). Only ?nodeathpopups turns them off.
   var tracking = true;
   var points = null;
+  var unheld = null; // a presentation hold still to come or going on: { entry: its transcript entry, runs: those before its end }
 
   // The port js/stage.js reads the story through (story-v2) -------------------------------------
   function view() { return Rules.view(story, G.state); }
@@ -57,6 +58,8 @@
       G.state.transcript.forEach(function (e, i) {
         var lead = i === 0 ? 18 : 14;
         var runs = e.runs;
+        // What follows a held silence is not in the notes before it has been told (docs/128).
+        if (unheld && i >= unheld.entry) { if (i > unheld.entry) return; runs = runs.slice(0, unheld.runs); }
         if (!runs.length) return;
         if (e.mode !== 'dialogue') { last = null; return add(G.narrationText(runs), 'dialogue', lead); }
         dialogueParts(runs).forEach(function (p, k) {
@@ -89,6 +92,13 @@
   function voiceOf(r) {
     var c = r.role === 'speech' && r.who && r.who !== 'you' ? story.cast[r.who] : null;
     return c && !c.portrait ? r.who : null;
+  }
+  // The parts of paragraphs that are transcript entries from `at` on, each with its speaker's name as NOTES has it.
+  function spokenParts(paras, at) {
+    return paras.reduce(function (a, p, k) {
+      var e = G.state.transcript[at + k];
+      return a.concat(dialogueParts(p).map(function (x) { if (x.who === 'npc' && !x.voice && e) x.speaker = speakerName(e); return x; }));
+    }, []);
   }
   function dialogueParts(runs) {
     var out = [];
@@ -394,7 +404,7 @@
     if (v.mode === 'dialogue') {
       G.clearSpeech();
       var parts = [];
-      idx.forEach(function (i) { parts = parts.concat(dialogueParts(t[i].runs)); });
+      idx.forEach(function (i) { parts = parts.concat(spokenParts([t[i].runs], i)); });
       G.addSpeechParts(parts, { instant: true });
       G.surfaces.show(null);
     } else if (v.mode === 'narrative') {
@@ -447,7 +457,7 @@
       case 'echo':
         // docs/137 C2: an echo from a voice-led dialogue is shown where that dialogue is, on Narrative B.
         if (ev.surface && ev.surface !== 'dialogue') return present({ t: 'text', surface: ev.surface, paras: ev.paras });
-        G.addSpeechParts(ev.paras.reduce(function (a, p) { return a.concat(dialogueParts(p)); }, []));
+        G.addSpeechParts(spokenParts(ev.paras, shown));
         shown += ev.paras.length;
         setPhase('reply-beat');
         return later(G.layout.choices.feedback.send.beatMs, next);
@@ -581,7 +591,7 @@
       return next();
     }
     if (surface === 'dialogue') {
-      G.addSpeechParts(ev.paras.reduce(function (a, p) { return a.concat(dialogueParts(p)); }, []));
+      G.addSpeechParts(spokenParts(ev.paras, shown));
       shown += ev.paras.length;
       after = next;
       return setPhase('typing');
@@ -601,6 +611,7 @@
     // text up to the end of the held run.
     var hold = null;
     if (ev.hold && texts[ev.hold.para]) {
+      unheld = { entry: typingFrom + ev.hold.para, runs: ev.hold.run + 1 };
       hold = { ms: ev.hold.ms, prefix: G.narrationText(ev.paras[ev.hold.para].slice(0, ev.hold.run + 1)),
         index: texts.slice(0, ev.hold.para).filter(function (t) { return t !== ''; }).length };
     }
@@ -630,6 +641,7 @@
       setPhase('holding');
       later(h.ms, function () {
         var more = function () {
+          told();
           if (!rest.length) return afterGroup();
           G.surfaces.appendB(rest);
           after = afterGroup;
@@ -641,6 +653,11 @@
         setPhase('typing');
       });
     };
+  }
+  // The words after the hold are out: the notes have them too, open ones included.
+  function told() {
+    unheld = null;
+    if (G.ui.overlay) G.renderOverlay();
   }
   function afterGroup() {
     if (group && group.next < group.groups.length) return continueCard();
@@ -869,18 +886,30 @@
       G.renderAll();
       return;
     }
+    var id = G.ui.inspector.id;
     G.ui.inspector = null;
     G.renderAll();
     refreshCards();
+    // Back to the item it was opened from, while it is there; otherwise the choices have the focus.
+    var slot = id && F.phase === 'choosing' && document.querySelector('#invWindow button[data-item="' + id + '"]');
+    if (slot && slot.style.display !== 'none') slot.focus({ preventScroll: true });
+  };
+  // Where the focus belongs when what covered the stage has gone: the choices, or the text being told.
+  F.focusHome = function () {
+    if (!G.state || modal()) return;
+    if (F.phase === 'choosing' && G.ui.cards.length) return G.focusCard(0);
+    (G.surfaces.mode() ? G.surfaces.focusTarget() : document.getElementById('speechText')).focus({ preventScroll: true });
   };
 
   F.utility = function (action) {
-    if (modal()) return;
+    if (modal() || !G.state) return; // no game behind the menu yet: nothing to note or file
     if (action === 'notes' || action === 'files') {
+      var inside = G.els.overlay.contains(document.activeElement);
       G.ui.overlay = G.ui.overlay === action ? null : action;
       G.ui.overlayScroll = action === 'notes' ? 1e9 : 0;
       G.renderOverlay();
       if (G.ui.overlay) G.els.overlay.focus({ preventScroll: true });
+      else if (inside) document.getElementById(action === 'notes' ? 'util-1' : 'util-2').focus({ preventScroll: true });
       return;
     }
     if (F.phase !== 'choosing') return;
@@ -902,7 +931,7 @@
       pendingEvents = null;
       r.events.forEach(function (ev) {
         if (ev.t === 'text') {
-          G.addSpeechParts(ev.paras.reduce(function (a, p) { return a.concat(dialogueParts(p)); }, []));
+          G.addSpeechParts(spokenParts(ev.paras, shown));
           shown += ev.paras.length;
         }
       });
@@ -1104,7 +1133,7 @@
       else if (G.ui.overlay) F.utility(G.ui.overlay);
       return;
     }
-    if ((e.key === 'Enter' || e.key === ' ') && F.phase === 'typing' && !e.target.closest('button')) {
+    if ((e.key === 'Enter' || e.key === ' ') && F.phase === 'typing' && !e.defaultPrevented && !e.target.closest('button')) {
       e.preventDefault();
       F.skip();
     }

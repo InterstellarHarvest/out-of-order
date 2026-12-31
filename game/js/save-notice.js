@@ -80,6 +80,8 @@
     G.text.draw(cv, lines, 'dark', BOX.line, BOX.w - 2 * BOX.pad, lines.length * BOX.line, undefined, 'dialogue');
     var said = document.createElement('span');
     said.className = 'visually-hidden';
+    said.id = 'saveNoticeText';
+    node.setAttribute('aria-describedby', said.id);
     node.appendChild(said);
     var x = BOX.pad;
     k.buttons.forEach(function (b) { x += button(node, x, h - BOX.pad - BOX.button, b, answers) + BOX.gap; });

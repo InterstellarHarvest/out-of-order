@@ -89,6 +89,8 @@
     els.hitB.className = 'hit-area';
     els.hitB.tabIndex = 0;
     els.hitB.setAttribute('role', 'log');
+    els.hitB.setAttribute('aria-label', 'Narration');
+    els.saidB = G.readable(els.hitB);
     var b = box('narrative');
     place(els.hitB, b.x, b.y, b.width, b.height);
     els.hitB.addEventListener('click', function () { G.flow.skip(); });
@@ -109,6 +111,8 @@
     els.hitA.className = 'hit-area';
     els.hitA.tabIndex = 0;
     els.hitA.setAttribute('role', 'log');
+    els.hitA.setAttribute('aria-label', 'Description');
+    els.saidA = G.readable(els.hitA);
     var a = box('focus');
     place(els.hitA, a.x, a.y, a.width, a.height);
     els.hitA.addEventListener('click', function () { G.flow.skip(); });
@@ -139,12 +143,29 @@
     return n;
   }
 
+  // The surfaces as real text (docs/128): js/stage.js G.readable, in the log each surface already is. A paragraph is there
+  // once all of it has been typed (at once when typing is skipped), and stays to be read back; one that is still being
+  // typed, waits behind a CONTINUE or follows a held silence is not. `done` counts characters of `lines`.
+  function saidOf(paras, L, done, partial) {
+    var out = [];
+    for (var i = 0; i < paras.length; i++) {
+      if (chars(L.lines, 0, L.starts[i + 1]) <= done) { out.push(paras[i]); continue; }
+      // What a page or a hold has already shown of a paragraph that goes on.
+      var part = partial ? partial(i) : '';
+      if (part) out.push(part);
+      break;
+    }
+    return out;
+  }
+  // Text that is shown again (a load, a return to the scene) is there to read back, and is not announced as new.
+  function announces(node, on) { node.setAttribute('aria-live', on ? 'polite' : 'off'); }
+
   // Narrative B --------------------------------------------------------------------------------
   function layoutB() {
     var b = box('narrative');
     var L = linesOf(B.paras, b);
     var newRow = B.newFrom < B.paras.length ? L.starts[B.newFrom] : L.lines.length;
-    return { b: b, lines: L.lines, newRow: newRow, base: chars(L.lines, 0, newRow) + (B.kept || 0), total: chars(L.lines, 0, L.lines.length) };
+    return { b: b, lines: L.lines, starts: L.starts, newRow: newRow, base: chars(L.lines, 0, newRow) + (B.kept || 0), total: chars(L.lines, 0, L.lines.length) };
   }
   function maxScrollB(Lb) { return Math.max(0, Lb.lines.length - Lb.b.cap); }
   function scrollB(d) {
@@ -181,7 +202,7 @@
     els.hitB.dataset.scroll = B.scroll;
     els.hitB.dataset.typing = B.typing ? 'true' : 'false';
     els.hitB.dataset.text = B.paras.join('\n');
-    els.hitB.setAttribute('aria-label', B.paras.length ? B.paras[B.paras.length - 1] : 'Narration');
+    els.saidB.set(saidOf(B.paras, Lb, B.typing ? B.revealed : Infinity, function (i) { return i === B.paras.length - 1 ? B.held : ''; }));
   }
 
   // The scene's narration so far, all shown (a rebuild after a scene change, a return or a load).
@@ -189,6 +210,7 @@
     ensure();
     texts = solid(texts);
     B = { paras: texts.slice(), newFrom: texts.length, scroll: 0, typing: false, typeStart: 0, revealed: 0 };
+    announces(els.hitB, false);
     var Lb = layoutB();
     B.scroll = maxScrollB(Lb);
     renderB();
@@ -196,7 +218,9 @@
   // New paragraphs, typed on below what is there.
   function appendB(texts) {
     ensure();
+    announces(els.hitB, true);
     B.kept = 0;
+    B.held = '';
     B.newFrom = B.paras.length;
     solid(texts).forEach(function (t) { B.paras.push(t); });
     var Lb = layoutB();
@@ -214,6 +238,7 @@
     if (last < 0 || text.indexOf(B.paras[last]) !== 0) return appendB([text]);
     var before = layoutB();
     B.kept = before.total - chars(before.lines, 0, before.newRow);
+    B.held = B.paras[last];
     B.paras[last] = text;
     var Lb = layoutB();
     B.revealed = Lb.base;
@@ -277,7 +302,7 @@
       }
     });
     var newRow = A.newFrom < A.paras.length ? L.starts[A.newFrom] : L.lines.length;
-    return { b: b, pages: pages.length ? pages : [{ from: 0, lines: [], seg: 0 }], newRow: newRow };
+    return { b: b, L: L, pages: pages.length ? pages : [{ from: 0, lines: [], seg: 0 }], newRow: newRow };
   }
   function renderA() {
     if (!els.layerA) return;
@@ -293,12 +318,16 @@
     els.hitA.dataset.segment = page.seg;
     els.hitA.dataset.typing = A.typing ? 'true' : 'false';
     els.hitA.dataset.text = A.paras.join('\n');
-    els.hitA.setAttribute('aria-label', page.lines.join(' ') || 'Description');
+    els.hitA.dataset.pageText = page.lines.join(' ');
+    var before = chars(P.L.lines, 0, page.from), until = before + (A.typing ? A.revealed : chars(page.lines, 0, page.lines.length));
+    var end = A.typing ? page.from : page.from + page.lines.length + (P.L.lines[page.from] === '' ? 1 : 0); // rows shown whole
+    els.saidA.set(saidOf(A.paras, P.L, until, function (i) { return P.L.lines.slice(P.L.starts[i], Math.max(P.L.starts[i], end)).join(' '); }));
   }
   // breaks: the semantic page starts of a paged close-up (paragraph indices), or null.
   function setA(texts, breaks) {
     ensure();
     texts = solid(texts);
+    announces(els.hitA, false);
     A = { paras: texts.slice(), breaks: breaks || null, newFrom: texts.length, page: 0, typing: false, typeStart: 0, revealed: 0 };
     var P = pagesA();
     A.page = P.pages.length - 1;
@@ -307,6 +336,7 @@
   // New description text: the page where it starts, typed from its first character on that page.
   function appendA(texts) {
     ensure();
+    announces(els.hitA, true);
     A.newFrom = A.paras.length;
     solid(texts).forEach(function (t) { A.paras.push(t); });
     var P = pagesA();

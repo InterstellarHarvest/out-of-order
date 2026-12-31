@@ -280,8 +280,12 @@
     // Title and body: independent text canvases in the game's faces.
     var T = L.title;
     var tw = measure(e.title, T.role, T.scale);
-    var title = textCanvas('endTitle', root, Math.round(W / 2 - tw / 2), T.y, tw, face(T.role).lineHeight * T.scale, [{ text: e.title, x: 0, y: 0 }], T.role, T.scale, C.ink);
-    title.setAttribute('role', 'heading');
+    textCanvas('endTitle', root, Math.round(W / 2 - tw / 2), T.y, tw, face(T.role).lineHeight * T.scale, [{ text: e.title, x: 0, y: 0 }], T.role, T.scale, C.ink);
+    // The same words as real text (docs/128): the dialog's name, and what it says.
+    var said = el('div', { id: 'endSaid', class: 'visually-hidden' }, root);
+    el('h2', { id: 'endSaidTitle' }, said).textContent = e.title;
+    var story = el('div', { id: 'endSaidText' }, said);
+    [e.subtitle].concat(e.body).filter(Boolean).forEach(function (t) { el('p', {}, story).textContent = t; });
     // The text column: the canonical subtitle first (when the layout has a slot for it), then the
     // canonical narrative. Its bottom is recorded; past the layout's limit it is flagged, never cut.
     var B = L.body;
@@ -364,6 +368,7 @@
     plate.hidden = false;
     place(plate, N.x, N.y, nw + 20, lh + 16);
     textCanvas('endNoticeText', plate, 10, 8, nw, lh, [{ text: msg, x: 0, y: 0 }], N.role, N.scale, open.entry.palette.noticeInk).style.pointerEvents = 'none';
+    el('span', { class: 'visually-hidden' }, plate).textContent = msg;
     plate.setAttribute('aria-label', msg);
   }
 
@@ -371,7 +376,7 @@
   function openFor(entry, key, cause) {
     var stage = document.getElementById('stage');
     var frame = G.captureStage();
-    var root = el('div', { id: 'endPresentation', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'endTitle', tabindex: '-1' });
+    var root = el('div', { id: 'endPresentation', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'endSaidTitle', 'aria-describedby': 'endSaidText', tabindex: '-1' });
     place(root, 0, 0, W, H);
     root.dataset.entry = entry.id;
     root.dataset.copyStatus = entry.copyStatus || '';
@@ -382,9 +387,8 @@
     root.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); });
     root.addEventListener('wheel', function (ev) { ev.preventDefault(); ev.stopPropagation(); }, { passive: false });
     var before = document.activeElement;
-    var siblings = Array.prototype.slice.call(stage.children).filter(function (n) { return !n.inert; });
-    siblings.forEach(function (n) { n.inert = true; });
     stage.appendChild(root);
+    var release = G.isolate(root);
     // Keys act on keydown only; their keyup is swallowed too, so the game never sees either half.
     var onKey = function (ev) {
       if (!open) return;
@@ -409,7 +413,7 @@
     };
     window.addEventListener('keydown', onKey, true);
     window.addEventListener('keyup', onKey, true);
-    open = { entry: entry, root: root, buttons: buttons, before: before, key: key, keyHandler: onKey, inerted: siblings };
+    open = { entry: entry, root: root, buttons: buttons, before: before, key: key, keyHandler: onKey, release: release };
     document.body.dataset.endPresentation = entry.id;
     root.focus({ preventScroll: true });
     log.push({ t: 'open', id: entry.id, key: key, cause: cause });
@@ -421,7 +425,7 @@
     window.removeEventListener('keydown', o.keyHandler, true);
     window.removeEventListener('keyup', o.keyHandler, true);
     if (o.root.parentNode) o.root.parentNode.removeChild(o.root);
-    o.inerted.forEach(function (n) { n.inert = false; });
+    o.release();
     delete document.body.dataset.endPresentation;
     if (o.before && document.contains(o.before) && o.before.focus) o.before.focus({ preventScroll: true });
     log.push({ t: 'close', id: o.entry.id, why: why });

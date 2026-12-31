@@ -101,6 +101,7 @@
 
   var reduced = false;
   var root = null;
+  var release = null; // gives the stage back (js/stage.js, G.isolate)
 
   function url(name) { return G.url(DIR + 'sprites/' + name + '.png'); }
   // Everything the menu shows is decoded before it appears (G.decodeImages; one request per url).
@@ -151,7 +152,8 @@
 
   function build(save, resolve, fail, prepare, ask) {
     var stage = document.getElementById('stage');
-    root = el('div', 'main-menu', stage, { id: 'mainMenu', role: 'dialog', 'aria-label': 'Out of Order' });
+    root = el('div', 'main-menu', stage, { id: 'mainMenu', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Out of Order' });
+    release = G.isolate ? G.isolate(root) : null; // the game is already on the stage under it (docs/128)
     var kiosk = el('div', 'menu-canvas', root);
     var s = Math.max(1920 / W, 1080 / H);
     kiosk.style.transform = 'translate(' + ((1920 - W * s) / 2) + 'px,' + ((1080 - H * s) / 2) + 'px) scale(' + s + ')';
@@ -552,6 +554,8 @@
   function close() {
     if (root && root.parentNode) root.parentNode.removeChild(root);
     root = null;
+    if (release) release();
+    release = null;
   }
 
   G.mainMenu = {

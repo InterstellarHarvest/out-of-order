@@ -312,6 +312,7 @@
     return { decoded: decoded, mount: mount };
     function mount() {
     stageEl.appendChild(root);
+    var release = G.isolate ? G.isolate(root) : function () {};
     var lengths = rows.map(function (row) { return row.strokes.map(function (p) { var len = p.getTotalLength(); p.style.strokeDasharray = String(len); return len; }); });
 
     function positionFor(index, w, mouthY, k) {
@@ -426,6 +427,7 @@
       var end = function () {
         if (root.parentNode) root.parentNode.removeChild(root);
         cur = null;
+        release();
         if (opts.onDone) opts.onDone({ skipped: !!skipped });
       };
       wantNext();
