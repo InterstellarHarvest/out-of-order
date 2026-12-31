@@ -239,6 +239,100 @@ add('recovery-over-menu', async (x, page) => {
   x.check('the recovery notice over the menu keeps the focus on RELOAD', f.every((k) => k === 'reload'), f); await Promise.all([page.waitForEvent('framenavigated'), page.keyboard.press('Enter')]); await page.waitForLoadState(); await menuLit(page); x.check('and RELOAD still works', await page.evaluate(() => !document.getElementById('assetRecovery')));
 });
 
+// Keyboard focus marks on the mechanical controls, and no choice taken out of sight (docs/129).
+const SMALL = { size: [1366, 768] }, FULL = 'ch6-show-park-maintenance-cloth-wc-compromise';
+const tabTo = async (page, id, key) => { for (let i = 0; i < 30; i++) { if (await active(page) === id) return true; await page.keyboard.press(key || 'Tab'); } return false; };
+// Every control marked now, and where everything is.
+const marks = (page) => page.evaluate(() => Array.from(document.querySelectorAll('#stage button')).filter((b) => b.offsetWidth && (getComputedStyle(b, '::after').boxShadow !== 'none' || getComputedStyle(b).boxShadow !== 'none' || getComputedStyle(b).outlineStyle !== 'none')).map((b) => b.id || b.dataset.item || b.dataset.choice || b.className));
+const places = (page) => page.evaluate(() => JSON.stringify(Array.from(document.querySelectorAll('#stage button:not(.choice)')).map((b) => { const r = b.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })));
+// The keyboard reaches `sel` and it alone is marked, inside its own box; the mouse marks nothing, nor leaves a mark.
+async function marked(x, page, what, sel, id, name) {
+  const clip = await clipOf(page, sel, 14), clean = async () => { await page.evaluate(() => document.activeElement.blur()); await page.mouse.move(5, 5); await page.waitForTimeout(80); };
+  await clean(); const was = await places(page); await x.shot(page, name + '-before', clip);
+  const n = await same(x, page, clip, async () => { await tabTo(page, id); });
+  x.check(what + ': reached with Tab, plainly marked (' + n + ' pixels), it alone, and nothing moves', await active(page) === id && n > 150 && J(await marks(page)) === J([id.replace('item:', '')]) && await places(page) === was, { on: await active(page), n, marks: await marks(page) });
+  const m = await page.evaluate((sel) => { const b = document.querySelector(sel), s = getComputedStyle(b, '::after'), r = b.getBoundingClientRect(); return { inset: s.boxShadow.split('inset').length - 1, parts: s.boxShadow.split(/,(?![^(]*\))/).length, events: s.pointerEvents, hit: b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)), still: s.animationName + s.transitionDuration }; }, sel);
+  x.check(what + ': the mark lies wholly inside the control, does not move and takes no press', m.inset === 3 && m.parts === 3 && m.events === 'none' && m.hit && m.still === 'none0s', m);
+  await x.shot(page, name + '-after', clip);
+  if (name === 'slot') x.check('a filled slot: the item is drawn over the mark, never under it', await page.evaluate((sel) => { const b = document.querySelector(sel); return getComputedStyle(b).isolation === 'isolate' && Array.from(b.querySelectorAll('.item-art')).every((i) => getComputedStyle(i).zIndex === '1') && getComputedStyle(b, '::after').zIndex === 'auto'; }, sel));
+  const at = [clip.x + clip.width / 2, clip.y + clip.height / 2]; await page.mouse.move(...at); await page.mouse.down(); const held = await marks(page); await page.mouse.up(); await page.waitForTimeout(150);
+  x.check(what + ': pressed with the mouse while the keyboard\'s mark was on it, the mark goes', !held.length && !(await marks(page)).length, [held, await marks(page)]);
+}
+const SLOT = async (x, page) => {
+  await at(x, page, FULL); const id = await page.evaluate(() => document.querySelector('#invWindow .slot[aria-disabled=false]').dataset.item), sel = '#invWindow .slot[data-item="' + id + '"]';
+  await marked(x, page, 'a filled slot', sel, 'item:' + id, 'slot'); await page.keyboard.press('Escape'); await page.waitForTimeout(150);
+  x.check('closed with Escape, the item gives the focus back, marked again for the keyboard', await active(page) === 'item:' + id && J(await marks(page)) === J([id]), [await active(page), await marks(page)]);
+  await page.keyboard.press('Enter'); await page.waitForTimeout(150); x.check('Enter opens the item', await page.evaluate((id) => (window.CYOA_GAME.ui.inspector || {}).id === id, id)); await page.keyboard.press('Escape');
+  await at(x, page, 'ch9-redeem-folded-ticket'); const empty = await page.evaluate(() => { const b = Array.from(document.querySelectorAll('#invWindow .slot[aria-disabled=true]')).find((b) => b.offsetWidth); if (!b) return null; const tab = b.tabIndex; b.focus(); return { tab, ring: getComputedStyle(b, '::after').boxShadow }; });
+  x.check('an empty slot is not reached by Tab, and is not marked even if given the focus', empty && empty.tab === -1 && empty.ring === 'none', empty);
+};
+add('inventory-focus', SLOT); add('inventory-focus-small', SLOT, SMALL);
+add('inventory-arrow-focus', async (x, page) => {
+  await at(x, page, FULL); const s = () => page.evaluate(() => ['inv-left', 'inv-right'].map((i) => document.getElementById(i).getAttribute('aria-disabled') === 'false'));
+  let on = await s(); if (!on[1]) for (let i = 0; i < 12 && !(await s())[1]; i++) await page.evaluate(() => window.CYOA_GAME.stepInventory(-1)); await page.waitForTimeout(400); on = await s();
+  const off = on[0] ? null : await page.evaluate(() => { const b = document.getElementById('inv-left'); const tab = b.tabIndex; b.focus(); return { tab, ring: getComputedStyle(b, '::after').boxShadow }; });
+  x.check('an arrow with nothing its way is not reached by Tab and never marked', on[1] && off && off.tab === -1 && off.ring === 'none', { on, off });
+  await marked(x, page, 'an arrow', '#inv-right', 'inv-right', 'arrow');
+  const a = await page.evaluate(() => window.CYOA_GAME.ui.inv.start); const there = await tabTo(page, 'inv-left', 'Shift+Tab'), on2 = await active(page); await page.keyboard.press('Enter'); await page.waitForTimeout(400); const z = await page.evaluate(() => window.CYOA_GAME.ui.inv.start);
+  x.check('Enter on an arrow turns the inventory', a > 0 && there && z === a - 1, { from: a, to: z, there, on: on2 });
+});
+const UTIL = async (x, page) => {
+  await at(x, page, FULL);
+  for (const [sel, name] of [['util-1', 'NOTES'], ['util-2', 'FILES']]) {
+    await marked(x, page, name, '#' + sel, sel, name.toLowerCase()); x.check(name + ': the mouse opened it', await page.evaluate(() => !!window.CYOA_GAME.ui.overlay)); await page.keyboard.press('Escape'); await page.waitForTimeout(150);
+    x.check(name + ': Escape closes it and the focus is back where it was', await active(page) === sel && !(await page.evaluate(() => window.CYOA_GAME.ui.overlay)), await active(page));
+    await page.keyboard.press('Enter'); await page.waitForTimeout(100); x.check(name + ': Enter opens it', await page.evaluate(() => !!window.CYOA_GAME.ui.overlay)); await page.keyboard.press('Escape');
+  }
+  const z = await page.evaluate(() => { const b = document.getElementById('util-0'); b.focus(); return b.dataset.action + ' ' + getComputedStyle(b, '::after').boxShadow; }); x.check('the first button, which was not approved for it, has no mark', / none$/.test(z), z);
+};
+add('utility-focus', UTIL); add('utility-focus-small', UTIL, SMALL);
+add('inspector-close-focus', async (x, page) => {
+  await at(x, page, FULL); const id = await page.evaluate(() => { const b = document.querySelector('#invWindow .slot[aria-disabled=false]'); b.focus(); return b.dataset.item; }); await page.keyboard.press('Enter'); await page.waitForTimeout(250);
+  const seen = await tabTo(page, 'inspectClose'); await page.keyboard.press('Enter'); await page.waitForTimeout(150);
+  x.check('the close button is reached with Tab, Enter closes, the slot has the focus and its mark', seen && !(await page.evaluate(() => window.CYOA_GAME.ui.inspector)) && await active(page) === 'item:' + id && J(await marks(page)) === J([id]), [await active(page), await marks(page)]);
+  await page.keyboard.press('Enter'); await page.waitForTimeout(250); await marked(x, page, 'the close button', '#inspectClose', 'inspectClose', 'close');
+  x.check('the mouse closed it, and what it gives the focus back to is not marked', !(await page.evaluate(() => window.CYOA_GAME.ui.inspector)) && !(await marks(page)).length, await marks(page));
+});
+add('card-unmarked', async (x, page) => {
+  await at(x, page, 'ch5-dog-yard'); const clip = await clipOf(page, '#choiceViewport', 0); await page.evaluate(() => document.activeElement.blur()); await x.shot(page, 'card-before', clip);
+  const n = await same(x, page, clip, async () => { await tabTo(page, 'card0'); }); x.check('a choice with the keyboard\'s focus looks exactly as it did (' + n + ' pixels differ)', n === 0 && await active(page) === 'card0' && !(await marks(page)).length); await x.shot(page, 'card-after', clip);
+  const locked = await page.evaluate(() => Array.from(document.querySelectorAll('.choice.locked')).filter((b) => b.offsetWidth).map((b) => { b.focus(); return [b.getAttribute('aria-disabled'), b.tabIndex, getComputedStyle(b).boxShadow, getComputedStyle(b, '::after').boxShadow].join(' '); }));
+  x.check('a locked one is unavailable, out of the way of Tab, and unmarked even if given the focus', locked.length > 0 && locked.every((l) => l === 'true -1 none none'), locked);
+});
+
+const card = (page) => page.evaluate(() => { const g = window.CYOA_GAME, w = document.getElementById('choiceViewport').getBoundingClientRect(), a = document.activeElement, r = a.getBoundingClientRect(); return { focus: a.dataset.choice || a.id || 'body', seen: Math.round(100 * Math.max(0, Math.min(r.bottom, w.bottom) - Math.max(r.top, w.top)) / r.height) / 100, node: g.state.node, steps: g.state.steps, phase: document.body.dataset.phase, scroll: g.ui.choiceScroll }; });
+async function away(x, page, id) { // the first card has the focus, and the wheel takes the list to its end
+  await at(x, page, id); await tabTo(page, 'card0'); const w = await clipOf(page, '#choiceViewport', 0); await page.mouse.move(w.x + 60, w.y + 60); for (let i = 0; i < 14; i++) await page.mouse.wheel(0, 100); await page.waitForTimeout(150);
+  const c = await card(page), disk = await x.disk(); x.check(id + ': the focused choice is out of sight', c.seen === 0 && c.focus !== 'body', c); return { c, disk };
+}
+const kept1 = (a, b) => b.node === a.node && b.steps === a.steps && b.phase === 'choosing' && b.focus === a.focus && b.seen === 1;
+const OFF = (key) => async (x, page) => {
+  for (const id of ['ch4-boiler-access', 'ch5-dog-yard']) {
+    const { c, disk } = await away(x, page, id); await page.keyboard.press(key); await page.waitForTimeout(300); const b = await card(page);
+    x.check(key + ' brings it back whole, keeps the focus, chooses nothing and saves nothing', kept1(c, b) && await x.disk() === disk, { before: c, after: b }); x.keep(key + ' ' + id, { before: c, after: b });
+    x.check('and still nothing marks it', !(await marks(page)).length, await marks(page));
+    await page.keyboard.press(key); await page.waitForTimeout(100); const d = await page.evaluate(() => [document.body.dataset.phase, window.CYOA_GAME.state.steps]); x.check('the next press chooses it, once', d[0] !== 'choosing' && d[1] === c.steps + 1, d);
+  }
+  await at(x, page, 'ch5-dog-yard'); await tabTo(page, 'card0'); const s = await card(page); await page.keyboard.press(key); await page.waitForTimeout(100);
+  x.check('a choice in full view is still taken with one press', s.seen === 1 && await page.evaluate(() => window.CYOA_GAME.state.steps) === s.steps + 1, s);
+};
+add('offscreen-enter', OFF('Enter')); add('offscreen-space', OFF('Space')); add('offscreen-enter-small', OFF('Enter'), SMALL);
+add('offscreen-held-key', async (x, page) => {
+  for (const key of ['Enter', 'Space']) {
+    const { c } = await away(x, page, 'ch4-boiler-access'); for (let i = 0; i < 6; i++) { await page.keyboard.down(key); await page.waitForTimeout(40); } // from the second on: auto-repeat
+    const held = await card(page); await page.keyboard.up(key); await page.waitForTimeout(200); const b = await card(page); x.check(key + ' held down only brings it back, and letting go does nothing', kept1(c, held) && kept1(c, b), { held, b });
+    await page.keyboard.press(key); await page.waitForTimeout(100); x.check('a fresh ' + key + ' then chooses, once', await page.evaluate(() => window.CYOA_GAME.state.steps) === c.steps + 1);
+  }
+  await at(x, page, 'ch4-boiler-access'); await tabTo(page, 'card0'); const s = await card(page), w = await clipOf(page, '#choiceViewport', 0); await page.mouse.move(w.x + 60, w.y + 60); await page.keyboard.down('Space'); for (let i = 0; i < 14; i++) await page.mouse.wheel(0, 100); await page.waitForTimeout(150); const gone = await card(page); await page.keyboard.up('Space'); await page.waitForTimeout(150);
+  x.check('Space pressed in view, let go after the wheel took the card away: brought back, not chosen', gone.seen === 0 && kept1(s, await card(page)), { gone, now: await card(page) });
+  const { c } = await away(x, page, 'ch4-boiler-access'); await page.keyboard.press('Enter'); await page.keyboard.press('Space'); await page.waitForTimeout(100); x.check('Enter spent, then Space: a new press, one choice', await page.evaluate(() => window.CYOA_GAME.state.steps) === c.steps + 1);
+});
+add('offscreen-partly', async (x, page) => {
+  await at(x, page, 'ch5-bin-teaspoon'); await page.keyboard.press('Tab'); await page.keyboard.press('End'); for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowDown'); await page.waitForTimeout(100); const c = await card(page), l = await page.evaluate(() => { const w = document.getElementById('choiceViewport').getBoundingClientRect(), r = Array.from(document.querySelectorAll('.choice.locked')).filter((b) => b.offsetWidth).pop().getBoundingClientRect(); return r.bottom <= w.bottom + 1 && r.top >= w.top - 1; });
+  x.check('the arrows still go on to the locked choices; the open one with the focus is left partly in view', l && c.seen > 0 && c.seen < 1, { c, l }); await page.keyboard.press('Enter'); await page.waitForTimeout(150); x.check('Enter shows it whole first, and chooses nothing', kept1(c, await card(page)), await card(page));
+  const { c: d } = await away(x, page, 'ch5-dog-yard'); await page.evaluate(() => document.activeElement.click()); await page.waitForTimeout(100); x.check('a click made by a program or an assistive tool is not held up', await page.evaluate(() => window.CYOA_GAME.state.steps) === d.steps + 1);
+});
+
 (async () => {
   const wanted = process.argv.slice(2), chosen = cases.filter((c) => !wanted.length || wanted.some((w) => c.name.includes(w)));
   if (!chosen.length) throw new Error('no such case; there are: ' + cases.map((c) => c.name).join(', '));
