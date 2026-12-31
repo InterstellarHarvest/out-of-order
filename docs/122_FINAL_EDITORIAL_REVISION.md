@@ -20,12 +20,38 @@
 
 `game/qa/editorial_revision.json` holds every changed node with its decisions and hash. `editorial_revision.js` checks that nothing else in the game differs from main, and rebuilds the story as it was, so every earlier chapter proof still runs on the text it was approved for. Assertions that quoted replaced wording now quote the approved wording.
 
-`editorial_revision_routes.json` holds a real playthrough to every changed line, conditional line and conditional card: 248 of them, all replayed by `--verify`. `run_editorial_revision_qa.js` shows each one in Chromium and Firefox. It is not in CI's browser shards.
+`editorial_revision_routes.json` holds a real playthrough to every changed line, conditional line and conditional card: 248 of them (269 with section 3a), all replayed by `--verify`. `run_editorial_revision_qa.js` shows each one in Chromium and Firefox. It is not in CI's browser shards.
 
 ## 3. Two things looked at and left alone
 
 - **Staff lavatory, second visit (ED041).** The cleared-room picture waits for "She begins removing boxes.", which the second visit no longer says. The picture still shows, because the game counts the lines already in the transcript.
-- **Antidote used straight from the open kit (FR17).** It has no authored line today, before or after the revision. The player returns to the exit and its approved follow-up passage. No copy was added.
+- **Antidote used straight from the open kit (FR17).** It has no authored line today, before or after the revision. The player returns to the exit and its approved follow-up passage. No copy was added. **Superseded on 2026-12-31: see section 3a.**
+
+## 3a. Correction, 2026-12-31: the antidote used straight from the kit
+
+Owner-approved extension of FR17, on branch `agent/final-release-antidote-20261231` (from `ddb8247`). Storyboard `agent/final-release-antidote-20261231`, commit `65d0ab802c71d9d8e643404fb23feb73391f8c39`, pulled with `sync.js pull --from-git`; storyboard docs/162 section 3a has the table of cards and lines. Content on this branch: `aeb858467dce` → `7d41a0bae12f`.
+
+**What the player sees.** USE ANTIDOTE in the open kit, label read or not, now shows one line before the exit's own follow-up passage:
+
+- infected before the dose and the check passes: the cure line;
+- infected and it fails: the no-effect line;
+- clean before the dose, either way: "The injector clicks. You feel exactly as you did before, only punctured."
+
+They are the inventory action's lines, copied in the storyboard by program. Nothing else differs: with the six cards' new effects and results taken out, every one of the 48 playthroughs below ends in the same state, roll for roll, with the same exit passage.
+
+**Proof.**
+
+| Check | Result |
+|---|---|
+| `validate_ch02_routes.js`, new group `kit feedback` | 58 checks. 48 genuine playthroughs from the shared route catalogue (`KIT_FEEDBACK_ROUTES`): three kits, label unread and read, clean / spores / thorn / both before the dose, the check passing and failing. Each: the right line, once, first; then the exit's passage exactly as before; the card's own check with this playthrough's roll; infection cleared on a pass and unchanged on a fail; the kit spent; the rest of the state identical to the story without the change |
+| The same group on the story before the correction | 54 of 58 fail (the screen said only the exit's passage) |
+| `run_ch02_routes_qa.js`, new `feedback_…` scenarios | The same 48 in Chromium and Firefox through the kit's own USE ANTIDOTE button: the line is on the screen once, before the exit's passage; the game stands where the rules do; a reload repeats nothing |
+| `editorial_revision.json` | 146 nodes (143 + the three unread kit nodes, under FR17); the flag `ch2_dosed_while_infected` is read at six more nodes; every dice check, item and card is still unchanged |
+| `editorial_revision_routes.json` | 269 playthroughs (248 + the three kit nodes + 18 result lines that must come from the open kit, not from the inventory) |
+
+No test uses a made-up state: every playthrough is a new game on a fixed seed with its own rolls.
+
+**Not done on this branch.** The review starts are not rebuilt, and the chapter suites still pin the earlier storyboard commit and content. That belongs to the combined candidate (docs/124), where both are rebuilt once.
 
 ## 4. Results
 

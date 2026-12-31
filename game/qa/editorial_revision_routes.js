@@ -13,11 +13,15 @@ const fs = require('fs'), path = require('path');
 const Rules = require('../js/rules.js'), { story } = require('../content/story.generated.js'), R = require('./ch02_routes.js');
 const RECORD = require('./editorial_revision.json'), FILE = path.join(__dirname, 'editorial_revision_routes.json');
 const T = (id, node, re, not) => ({ id, node, re, not }), C = (id, node, card, not) => ({ id, node, card, not });
+// The same, for a line that must come from one particular node (the open kit, as opposed to the inventory action at the exit).
+const F = (id, from, node, re) => ({ id, from, node, re });
 const KITS = { public: 'public_exit_staging', maintenance: 'maintenance_exit_staging', customs: 'customs_exit' };
 const CONDITIONAL = [
   T('FR12', 'orientation_storage', /finds nothing it is authorized to put away/), T('FR13', 'comfort_offer', /./),
   T('ED007', 'end_public', /./),
   ...Object.values(KITS).flatMap((n) => [T('FR17', n, /You feel exactly as you did before, only punctured\./), T('FR17', n, /unsettling biological sensations fade/), T('FR17', n, /expired medicine has no effect/)]),
+  // The FR17 extension of 2026-12-31: the same three lines when the dose is used straight from the open kit, label unread and read.
+  ...Object.entries(KITS).flatMap(([k, n]) => [k + '_kit_focus', k + '_kit_read_focus'].flatMap((from) => [F('FR17', from, n, /You feel exactly as you did before, only punctured\./), F('FR17', from, n, /unsettling biological sensations fade/), F('FR17', from, n, /expired medicine has no effect/)])),
   T('ED041', 'hotel_staff_lavatory_move_boxes', /It's still sold\./), T('ED041', 'hotel_staff_lavatory_move_boxes', /She begins removing boxes/), T('ED041', 'hotel_staff_lavatory_storage', /./),
   T('ED040', 'hotel_boiler_pressure_intro', /./),
   T('FR23', 'hotel_seashell_room', /Still three shells/), C('FR23', 'hotel_seashell_instructions', 'instructions_first_try', 'instructions_retry'), C('FR23', 'hotel_seashell_instructions', 'instructions_retry', 'instructions_first_try'), C('FR23', 'hotel_seashell_complaint', 'complaint_first_try', 'complaint_second_try'), C('FR23', 'hotel_seashell_complaint', 'complaint_second_try', 'complaint_first_try'),
@@ -42,13 +46,13 @@ for (const [key, ids] of Object.entries(RECORD.nodes)) {
   const lead = (v) => v[0].trim().split('\n')[0].slice(0, 60);
   variants.forEach((v) => SCENARIOS.push(T(id, node, new RegExp(esc(nz(lead(v)))))));
 }
-const keyOf = (g) => g.node + ' | ' + (g.card ? 'card ' + g.card + (g.not ? ' without ' + g.not : '') : String(g.re) + (g.not ? ' without ' + g.not : ''));
+const keyOf = (g) => g.node + ' | ' + (g.card ? 'card ' + g.card + (g.not ? ' without ' + g.not : '') : String(g.re) + (g.not ? ' without ' + g.not : '')) + (g.from ? ' from ' + g.from : '');
 const SEEN = new Set(), LIST = SCENARIOS.filter((g) => !SEEN.has(keyOf(g)) && SEEN.add(keyOf(g)));
 const CHAPTER = {}; Object.entries(story.chapters).forEach(([c, x]) => Object.keys(x.nodes).forEach((n) => { CHAPTER[n] = CHAPTER[n] ? [].concat(CHAPTER[n], c) : c; }));
 // What one step put on screen at the node it arrived at (its results and its text), and the cards it offers.
 function shownBy(before, after) { return nz(after.transcript.slice(before.transcript.length).map((p) => p.runs.map((r) => r.text).join(' ')).join(' ')); }
 function matches(g, before, after, cards) {
-  if (after.node !== g.node) return false;
+  if (after.node !== g.node || (g.from && before.node !== g.from)) return false;
   if (g.card) return cards.includes(g.card) && !(g.not && cards.includes(g.not));
   if (after.transcript.length < before.transcript.length) return false;
   const t = shownBy(before, after); return g.re.test(t) && !(g.not && g.not.test(t));
@@ -100,7 +104,7 @@ if (require.main === module) {
       const item = R.HOUSE[from.house].item, log = [], step = Rules.step; Rules.step = (a, b, i) => { log.push(i); return step(a, b, i); };
       try { s = R.enterChapter2(story, R.houseExit(story, from.house, +from.seed)); } finally { Rules.step = step; }
       inputs = log; delete from.house; void item;
-      if (rnd(2)) { const pre = [].concat(R.BUREAU, rnd(2) ? R.G.review : []), K = R.KIT_ROUTES[rnd(R.KIT_ROUTES.length)]; const list = rnd(3) ? K.steps.slice(0, K.steps.length - 1) : pre; for (const q of list) { const i = typeof q === 'string' ? { choice: q } : q; if (i.choice && !Rules.view(story, s).cards.some((c) => c.id === i.choice)) break; const b = s; s = Rules.step(story, s, i).state; inputs.push(i); note(b); } }
+      if (rnd(2)) { const pre = [].concat(R.BUREAU, rnd(2) ? R.G.review : []), ALL = R.KIT_ROUTES.concat(R.KIT_FEEDBACK_ROUTES), K = ALL[rnd(ALL.length)]; const list = rnd(3) ? K.steps.slice(0, K.steps.length - 1) : pre; for (const q of list) { const i = typeof q === 'string' ? { choice: q } : q; if (i.choice && !Rules.view(story, s).cards.some((c) => c.id === i.choice)) break; const b = s; s = Rules.step(story, s, i).state; inputs.push(i); note(b); } }
     } else s = open(from, S);
     plays++;
     function note(b) { const cards = Rules.view(story, s).cards.map((c) => c.id); open_ = open_.filter((g) => { if (!matches(g, b, s, cards)) return true; found[keyOf(g)] = { id: g.id, from, inputs: inputs.slice() }; return false; }); }

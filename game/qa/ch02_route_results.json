@@ -1,7 +1,7 @@
 {
   "schema": "cyoa-ch02-route-validation-v1",
-  "total": 157,
-  "passed": 157,
+  "total": 215,
+  "passed": 215,
   "failed": 0,
   "groups": {
     "handoff": {
@@ -23,6 +23,10 @@
     "antidote": {
       "total": 42,
       "passed": 42
+    },
+    "kit feedback": {
+      "total": 58,
+      "passed": 58
     },
     "coverage": {
       "total": 3,
@@ -663,7 +667,7 @@
     },
     {
       "group": "antidote",
-      "name": "public: READ shows the expiry (1977)",
+      "name": "public: READ shows the expiry (LONG OVERDUE.)",
       "ok": true
     },
     {
@@ -683,7 +687,7 @@
     },
     {
       "group": "antidote",
-      "name": "maintenance: READ shows the expiry (1969)",
+      "name": "maintenance: READ shows the expiry (LONG OVERDUE.)",
       "ok": true
     },
     {
@@ -703,7 +707,7 @@
     },
     {
       "group": "antidote",
-      "name": "customs: READ shows the expiry (1981)",
+      "name": "customs: READ shows the expiry (LONG OVERDUE.)",
       "ok": true
     },
     {
@@ -859,6 +863,296 @@
     {
       "group": "antidote",
       "name": "a healthy player using a dose is not infected by it",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "public: the inventory action still says the approved lines",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "public use_public_from_open_kit: its two result lists, and the note of an infection before the dose, are the inventory action's own, word for word",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "public use_public_after_read: its two result lists, and the note of an infection before the dose, are the inventory action's own, word for word",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "maintenance: the inventory action still says the approved lines",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "maintenance use_maintenance_from_open_kit: its two result lists, and the note of an infection before the dose, are the inventory action's own, word for word",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "maintenance use_maintenance_after_read: its two result lists, and the note of an infection before the dose, are the inventory action's own, word for word",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "customs: the inventory action still says the approved lines",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "customs use_customs_from_open_kit: its two result lists, and the note of an infection before the dose, are the inventory action's own, word for word",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "customs use_customs_after_read: its two result lists, and the note of an infection before the dose, are the inventory action's own, word for word",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_public_direct_none_pass (seed 1): the neutral line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_public_direct_none_fail (seed 2): the neutral line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_public_direct_spore_pass (seed 4): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_public_direct_spore_fail (seed 6): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_public_direct_thorn_pass (seed 47): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_public_direct_thorn_fail (seed 14): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_public_direct_both_pass (seed 44): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_public_direct_both_fail (seed 23): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_public_read_none_pass (seed 2): the neutral line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_public_read_none_fail (seed 1): the neutral line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_public_read_spore_pass (seed 10): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_public_read_spore_fail (seed 4): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_public_read_thorn_pass (seed 23): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_public_read_thorn_fail (seed 14): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_public_read_both_pass (seed 23): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_public_read_both_fail (seed 51): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_maintenance_direct_none_pass (seed 7): the neutral line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_maintenance_direct_none_fail (seed 1): the neutral line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_maintenance_direct_spore_pass (seed 16): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_maintenance_direct_spore_fail (seed 10): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_maintenance_direct_thorn_pass (seed 152): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_maintenance_direct_thorn_fail (seed 5): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_maintenance_direct_both_pass (seed 114): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_maintenance_direct_both_fail (seed 23): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_maintenance_read_none_pass (seed 1): the neutral line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_maintenance_read_none_fail (seed 5): the neutral line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_maintenance_read_spore_pass (seed 28): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_maintenance_read_spore_fail (seed 10): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_maintenance_read_thorn_pass (seed 14): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_maintenance_read_thorn_fail (seed 5): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_maintenance_read_both_pass (seed 34): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_maintenance_read_both_fail (seed 23): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_customs_direct_none_pass (seed 1): the neutral line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_customs_direct_none_fail (seed 3): the neutral line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_customs_direct_spore_pass (seed 2): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_customs_direct_spore_fail (seed 4): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_customs_direct_thorn_pass (seed 5): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_customs_direct_thorn_fail (seed 23): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_customs_direct_both_pass (seed 11): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_customs_direct_both_fail (seed 17): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_customs_read_none_pass (seed 3): the neutral line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_customs_read_none_fail (seed 1): the neutral line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_customs_read_spore_pass (seed 4): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_customs_read_spore_fail (seed 2): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_customs_read_thorn_pass (seed 34): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_customs_read_thorn_fail (seed 5): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_customs_read_both_pass (seed 17): the cure line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "feedback_customs_read_both_fail (seed 11): the no-effect line, once, then the exit's passage; the roll, the infection, the kit and everything else as before",
+      "ok": true
+    },
+    {
+      "group": "kit feedback",
+      "name": "all 48 are played: 3 kits x label unread and read x clean, spores, thorn, both x pass and fail",
       "ok": true
     },
     {

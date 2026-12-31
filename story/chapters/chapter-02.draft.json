@@ -2367,6 +2367,24 @@
           "id": "use_public_from_open_kit",
           "kind": "action",
           "text": "USE THE ANTIDOTE DIRECTLY FROM THE OPEN KIT.",
+          "effects": [
+            {
+              "if": {
+                "flag": "spore_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "if": {
+                "flag": "thorn_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            }
+          ],
           "check": {
             "id": "ch2_public_kit_direct",
             "sides": 6,
@@ -2402,6 +2420,17 @@
                   "thorn_infected": false
                 }
               }
+            ],
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
             ]
           },
           "fail": {
@@ -2411,7 +2440,18 @@
                 "public_kit_handled": true,
                 "public_kit_spent": true
               }
-            }
+            },
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ]
           }
         },
         {
@@ -2449,6 +2489,24 @@
           "id": "use_public_after_read",
           "kind": "action",
           "text": "USE THE EXPIRED ANTIDOTE ANYWAY.",
+          "effects": [
+            {
+              "if": {
+                "flag": "spore_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "if": {
+                "flag": "thorn_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            }
+          ],
           "check": {
             "id": "ch2_public_kit_read_use",
             "sides": 6,
@@ -2484,6 +2542,17 @@
                   "thorn_infected": false
                 }
               }
+            ],
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
             ]
           },
           "fail": {
@@ -2493,7 +2562,18 @@
                 "public_kit_handled": true,
                 "public_kit_spent": true
               }
-            }
+            },
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ]
           }
         },
         {
@@ -2537,6 +2617,24 @@
           "id": "use_maintenance_from_open_kit",
           "kind": "action",
           "text": "USE THE ANTIDOTE DIRECTLY FROM THE OPEN KIT.",
+          "effects": [
+            {
+              "if": {
+                "flag": "spore_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "if": {
+                "flag": "thorn_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            }
+          ],
           "check": {
             "id": "ch2_maintenance_kit_direct",
             "sides": 6,
@@ -2572,6 +2670,17 @@
                   "thorn_infected": false
                 }
               }
+            ],
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
             ]
           },
           "fail": {
@@ -2581,7 +2690,18 @@
                 "maintenance_kit_handled": true,
                 "maintenance_kit_spent": true
               }
-            }
+            },
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ]
           }
         },
         {
@@ -2619,6 +2739,24 @@
           "id": "use_maintenance_after_read",
           "kind": "action",
           "text": "USE THE EXPIRED ANTIDOTE ANYWAY.",
+          "effects": [
+            {
+              "if": {
+                "flag": "spore_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "if": {
+                "flag": "thorn_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            }
+          ],
           "check": {
             "id": "ch2_maintenance_kit_read_use",
             "sides": 6,
@@ -2654,6 +2792,17 @@
                   "thorn_infected": false
                 }
               }
+            ],
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
             ]
           },
           "fail": {
@@ -2663,7 +2812,18 @@
                 "maintenance_kit_handled": true,
                 "maintenance_kit_spent": true
               }
-            }
+            },
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ]
           }
         },
         {
@@ -2707,6 +2867,24 @@
           "id": "use_customs_from_open_kit",
           "kind": "action",
           "text": "USE THE ANTIDOTE DIRECTLY FROM THE OPEN KIT.",
+          "effects": [
+            {
+              "if": {
+                "flag": "spore_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "if": {
+                "flag": "thorn_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            }
+          ],
           "check": {
             "id": "ch2_customs_kit_direct",
             "sides": 6,
@@ -2742,6 +2920,17 @@
                   "thorn_infected": false
                 }
               }
+            ],
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
             ]
           },
           "fail": {
@@ -2751,7 +2940,18 @@
                 "customs_kit_handled": true,
                 "customs_kit_spent": true
               }
-            }
+            },
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ]
           }
         },
         {
@@ -2789,6 +2989,24 @@
           "id": "use_customs_after_read",
           "kind": "action",
           "text": "USE THE EXPIRED ANTIDOTE ANYWAY.",
+          "effects": [
+            {
+              "if": {
+                "flag": "spore_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "if": {
+                "flag": "thorn_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            }
+          ],
           "check": {
             "id": "ch2_customs_kit_read_use",
             "sides": 6,
@@ -2824,6 +3042,17 @@
                   "thorn_infected": false
                 }
               }
+            ],
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
             ]
           },
           "fail": {
@@ -2833,7 +3062,18 @@
                 "customs_kit_handled": true,
                 "customs_kit_spent": true
               }
-            }
+            },
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ]
           }
         },
         {
