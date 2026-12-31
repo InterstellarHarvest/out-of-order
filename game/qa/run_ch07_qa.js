@@ -360,6 +360,90 @@ const server = http.createServer((req, res) => {
       await page.screenshot({ path: path.join(OUT, B + '-' + id + '.png') });
     }
 
+    // the left hat (docs/121: FR62 and its extension of 2026-12-31) ---------------------------------------------------------
+    // The fedora is caught three ways, each with a check of its own; caught and then left with the attendant, it lies on the
+    // Lost Property counter, in the close-up and in the wide view of the automobile approach. Every playthrough here is a
+    // genuine one (a review start and this playthrough's own dice), except the one step named SYNTHETIC.
+    {
+      const HAT = 'ch7_brown_fedora', WIDE = 'art/scenes/Ch7_going_nowhere/car/auto_approach', NEAR = 'art/scenes/Ch7_going_nowhere/concourse/lost_property';
+      const WAYS = [['REACH', { choice: 'reach' }, 'ch7_hat_retrieval_reach'], ['HOOK', { choice: 'hook' }, 'ch7_hat_retrieval_boathook'], ['USE BOATHOOK', { item: 'park_boathook', verb: 'use' }, 'ch7_hat_retrieval_boathook_hat']]
+        .map(([way, input, checkId]) => [way, input, checkId, Object.keys(START).find((k) => /^ch7-take-brown-fedora-at-business-hat/.test(k) && JSON.stringify(START[k].next) === JSON.stringify(input))]);
+      check(B, 'hat', 'a genuine start for each of the three ways to catch the fedora', WAYS.every((w) => w[3]), WAYS.map((w) => w[3]));
+      const go = async (choice) => {
+        if (!await page.evaluate((id) => window.CYOA_GAME.ui.cards.some((c) => c.id === id && !c.locked), choice)) throw new Error('no card ' + choice + ' at ' + (await st(page)).node);
+        await take(page, { choice }); await settle(page); await pageOn(page); await settle(page);
+      };
+      const game = () => page.evaluate(() => { const g = window.CYOA_GAME.state; return { node: g.node, hat: g.inventory.includes('ch7_brown_fedora'), checks: Object.fromEntries(Object.entries(g.checks).filter(([k]) => /hat_retrieval/.test(k)).map(([k, v]) => [k, v.ok])), scope: !!g.flags.ch7_periscope_acquired, wood: !!g.flags.ch7_wood_in_transit }; });
+      const reload = async () => { await imagesIdle(page); await page.goto(BASE + '/game/index.html?nomenu'); await ready(page); await settle(page); };
+      // What the two pictures show: `hat` on the counter or not, and exactly the other details named.
+      const look = async (label, hat, also) => {
+        const L = await verifyArt(page, B, 'hat ' + label), base = L.node === 'ch7_auto_approach' ? WIDE : NEAR, got = L.want.regions.map((r) => r.path).sort();
+        const want = [hat && base + '_fedora.png'].concat((also || []).map((k) => base + '_' + k + '.png')).filter(Boolean).sort();
+        check(B, 'hat', label + ' (' + L.node + '): ' + (hat ? 'the hat is on the counter' : 'no hat is drawn') + ((also || []).length ? ', with ' + also.join(' and ') : ''), L.want.scene === base + '.png' && JSON.stringify(got) === JSON.stringify(want), { got, want });
+      };
+      for (const [way, input, checkId, id] of WAYS.filter((w) => w[3])) for (const leave of [true, false]) {
+        const tag = way + (leave ? ', then left' : ', then carried away');
+        await load(page, id); await settle(page);
+        await take(page, input); await settle(page); await pageOn(page); await settle(page);
+        const g0 = await game();
+        check(B, 'hat', tag + ': caught on this playthrough\'s own roll, by ' + checkId + ' alone', g0.node === 'ch7_auto_approach' && g0.hat && JSON.stringify(g0.checks) === JSON.stringify({ [checkId]: true }), g0);
+        await look(tag + ': wide view, hat in hand', false);
+        await go('lost'); await look(tag + ': close-up, hat in hand', false);
+        await go('fedora'); await look(tag + ': showing it to the attendant', false);
+        await go(leave ? 'leave' : 'keep');
+        const g1 = await game();
+        check(B, 'hat', tag + ': ' + (leave ? 'it is no longer carried' : 'it is still carried'), g1.node === 'ch7_lost_property' && g1.hat === !leave, g1);
+        await look(tag + ': close-up', leave);
+        await go('back'); await look(tag + ': wide view', leave);
+        await reload(); await look(tag + ': wide view after a reload', leave);
+        await go('lost'); await look(tag + ': close-up on a second visit', leave);
+        await reload(); await look(tag + ': close-up after a reload', leave);
+        // The periscope on the same playthrough: its own detail goes, and the hat stays as it was.
+        await go('unclaimed'); await look(tag + ': the unclaimed shelf', leave);
+        await go('take'); const g2 = await game();
+        check(B, 'hat', tag + ': the periscope is taken on the same playthrough', g2.scope && !g2.wood, g2);
+        await look(tag + ': the unclaimed shelf, periscope taken', leave, ['periscope_taken']);
+        await go('leave'); await go('back'); await look(tag + ': wide view, periscope taken', leave, ['periscope_taken']);
+        if (!leave) continue;
+        // SYNTHETIC, and the only such step: the waiting ball belongs to another errand (the pneumatic post), so its flag is
+        // set in this genuine save, to see all three details on the counter at once.
+        const raw = JSON.parse(await page.evaluate((k) => localStorage.getItem(k), KEY));
+        raw.state.flags.ch7_wood_in_transit = true;
+        await imagesIdle(page); await page.goto(BASE + SEED); await page.evaluate(([k, v]) => { localStorage.clear(); localStorage.setItem(k, v); }, [KEY, JSON.stringify(raw)]);
+        await page.goto(BASE + '/game/index.html?nomenu'); await ready(page); await settle(page);
+        await look('SYNTHETIC ball flag, ' + tag + ': wide view, ball waiting and periscope taken', true, ['periscope_taken', 'wood']);
+        await go('lost'); await look('SYNTHETIC ball flag, ' + tag + ': close-up, ball waiting and periscope taken', true, ['periscope_taken', 'wood']);
+      }
+      // Never tried.
+      await load(page, WAYS[0][3]); await settle(page); await go('decline');
+      await look('hat left to its journey: wide view', false); await go('lost'); await look('hat left to its journey: close-up', false);
+      // Tried and missed: a playthrough whose own REACH roll fails, found with the game's rules among the review starts.
+      const miss = (() => {
+        for (const id of Object.keys(START).filter((k) => /^ch7-/.test(k))) {
+          const m = Rules.migrate(story, START[id].save); if (!m.ok || m.state.chapter !== CH) continue;
+          let q = [{ s: m.state, path: [] }]; const seen = new Set([m.state.node]);
+          for (let d = 0; d < 7 && q.length; d++) {
+            const nq = [];
+            for (const c of q) {
+              if (c.s.node === 'ch7_business_hat' && !c.s.flags.ch7_hat_attempted) { const r = Rules.step(story, c.s, { choice: 'reach' }).state; if (!r.checks.ch7_hat_retrieval_reach.ok) return { id, path: c.path }; continue; }
+              if (N[c.s.node].end) continue;
+              for (const k of Rules.view(story, c.s).cards) { if (k.locked) continue; let r; try { r = Rules.step(story, c.s, { choice: k.id }).state; } catch (e) { continue; } if (r.chapter !== CH || seen.has(r.node)) continue; seen.add(r.node); nq.push({ s: r, path: c.path.concat(k.id) }); }
+            }
+            q = nq;
+          }
+        }
+        return null;
+      })();
+      check(B, 'hat', 'a genuine playthrough whose REACH misses exists among the review starts', !!miss, miss);
+      if (miss) {
+        await load(page, miss.id); await settle(page); await pageOn(page); await settle(page);
+        for (const c of miss.path) await go(c);
+        await go('reach'); const gm = await game();
+        check(B, 'hat', 'REACH missed on this playthrough\'s own roll (' + miss.id + ' + ' + miss.path.join(' > ') + '): nothing is carried', gm.node === 'ch7_auto_approach' && !gm.hat && JSON.stringify(gm.checks) === JSON.stringify({ ch7_hat_retrieval_reach: false }), gm);
+        await look('missed: wide view', false); await go('lost'); await look('missed: close-up', false); await reload(); await look('missed: close-up after a reload', false);
+      }
+    }
+
     // coverage ---------------------------------------------------------------------------------------------------------
     // The monorail booth and pneumatic dispatch frames show behind their conversations (the scene aperture shows the scene in
     // every mode); the information desk reuses the concourse frame.

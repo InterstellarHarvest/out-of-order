@@ -63,7 +63,9 @@ const LOCK_PIN = '78e3bfb6e9ca32ac7dcf71626febe01e7fb98e96'; // storyboard revie
 const REGISTERED = 'c325308624d511033fa981ee63e46cf896cfd6bc'; // the storyboard revision the PNGs and conditional references were copied from
 const SHA_SET = 'c4c31403d853a7d1d407fdb25c46f56e2d79a3a01878c666c4881b49de6dfaae'; // sha256 of the 161 sorted SHA-256s of CH7_INSTALLATION_MANIFEST_20261219.json records
 const REF_SET = 'df06911c8bb6ea6aca3268c09d2fdb1dfc4faa3b2f99f93150ff3ccfad2d0ed6'; // sha256 of the 69 sorted SHA-256s of CH7_CONDITIONAL_ART_PROPOSAL_20261219.json references
-const PROPOSAL_STATES = '9e72d4921a216075f848953c73f7b1bfdaf6d04c1608537881833e06a5567ee7'; // sha256 of that proposal's states (id, ref, at, if, beat, until, region)
+// sha256 of that proposal's states (id, ref, at, if, beat, until, region). 9e72d492... (133 states) as integrated with Chapter 7; since the
+// owner-approved extension of FR62 (docs/121, 2026-12-31) the proposal has a 134th: the hat caught with USE on the boathook, left behind.
+const PROPOSAL_STATES = '349b9261a27f5833fb63d070787c68ad7491c8841a90a23740b266fe14c86235';
 const MAIN = '86870011cfd5a1f547cc30e49b53a5a81ff3f89f'; // game main before Chapter 7
 const KINDS = { scene: 60, 'scene-replace': 63, 'portrait-pose': 8, 'portrait-background': 8, 'portrait-view': 1, focus: 3, 'item-slot': 5, 'item-inspect': 5, 'death-screen': 8 };
 const SIZE = { scene: [314, 206], 'scene-replace': [314, 206], 'death-screen': [314, 206], 'portrait-pose': [564, 278], 'portrait-background': [564, 278], 'portrait-view': [564, 278], focus: [564, 278], 'item-slot': [96, 96], 'item-inspect': [565, 451] };
@@ -165,8 +167,12 @@ const scanJson = (v, fn) => JSON.stringify(v, (k, x) => { fn(k, x); return x; })
   check(g, 'owner ruling 4: the five result-cue references are installed and unbound (each says why); the other 64 are bound', same(refs.filter((r) => r.unbound).map((r) => r.id).sort(), RESULT_CUES)
     && refs.filter((r) => r.unbound).every((r) => typeof r.unbound === 'string' && r.unbound.length > 40) && refs.filter((r) => !r.unbound).length === 64);
   const strip = (st) => Object.fromEntries(Object.entries(st).map(([k, v]) => [k, v.map((x) => ({ id: x.id, ref: x.ref, at: x.at, if: x.if, beat: x.beat, until: x.until, region: x.region }))]));
-  check(g, 'the states are exactly the storyboard proposal (133 states over 9 scenes)', sha256(Buffer.from(JSON.stringify(strip(COND.states)))) === PROPOSAL_STATES
-    && Object.values(COND.states).reduce((n, l) => n + l.length, 0) === 133 && Object.keys(COND.states).length === 9);
+  check(g, 'the states are exactly the storyboard proposal (134 states over 9 scenes)', sha256(Buffer.from(JSON.stringify(strip(COND.states)))) === PROPOSAL_STATES
+    && Object.values(COND.states).reduce((n, l) => n + l.length, 0) === 134 && Object.keys(COND.states).length === 9);
+  // The 134th is the only difference from the 133 integrated with Chapter 7: without it the states are those, exactly.
+  const LATER = 'fedora_left_boathook_use', earlier = Object.fromEntries(Object.entries(COND.states).map(([k, v]) => [k, v.filter((x) => x.id !== LATER)]));
+  check(g, 'without the later left-hat state they are the 133 integrated with Chapter 7, byte for byte', sha256(Buffer.from(JSON.stringify(strip(earlier)))) === '9e72d4921a216075f848953c73f7b1bfdaf6d04c1608537881833e06a5567ee7'
+    && Object.values(COND.states).flat().filter((x) => x.id === LATER).length === 1);
   const used = new Set(Object.values(COND.states).flatMap((l) => l.map((s) => s.ref)));
   check(g, 'every bound reference is used by a state; no state names an unbound one', refs.filter((r) => !r.unbound).every((r) => used.has(r.id)) && RESULT_CUES.every((id) => !used.has(id)));
 }

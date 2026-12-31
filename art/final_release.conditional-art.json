@@ -1,6 +1,6 @@
 {
   "schema": "cyoa-conditional-art-v1",
-  "about": "GAME-OWNED conditional art dispatch for the final release corrections FR62, FR63 and FR64 (game docs/121): exactly the storyboard proposal docs/final-release/FINAL_RELEASE_CONDITIONAL_ART_162.json. Three regions over the automobile approach show what the Lost Property counter shows from close by, under the same conditions; the sanitation selector close-up follows ch7_car_sanitation_mode; the street lamp is lit once the rubber band holds its button. Six approved images, copied byte for byte.",
+  "about": "GAME-OWNED conditional art dispatch for the final release corrections FR62, FR63 and FR64 (game docs/121): exactly the storyboard proposal docs/final-release/FINAL_RELEASE_CONDITIONAL_ART_162.json. Three regions over the automobile approach show what the Lost Property counter shows from close by, under the same conditions; the sanitation selector close-up follows ch7_car_sanitation_mode; the street lamp is lit once the rubber band holds its button. Six approved images, copied byte for byte. Since 2026-12-31 (owner-approved extension of FR62) the left hat has a third state, fedora_left_boathook_use, for the hat caught with USE on the boathook from the inventory: the same image and rectangle.",
   "storyboard": {
     "repo": "InterstellarHarvest/CYOA-storyboard",
     "revision": "75081737ec98f2148992de3d39d987748670a7f9"
@@ -192,6 +192,23 @@
         ],
         "if": {
           "passed": "ch7_hat_retrieval_boathook",
+          "lacks": "ch7_brown_fedora"
+        },
+        "region": [
+          226,
+          125,
+          21,
+          15
+        ]
+      },
+      {
+        "id": "fedora_left_boathook_use",
+        "ref": "auto_approach_fedora",
+        "at": [
+          "chapter-07:ch7_auto_approach"
+        ],
+        "if": {
+          "passed": "ch7_hat_retrieval_boathook_hat",
           "lacks": "ch7_brown_fedora"
         },
         "region": [

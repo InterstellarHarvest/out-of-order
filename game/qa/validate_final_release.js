@@ -55,16 +55,31 @@ for (const n of ['exit_martin', 'exit_service_clean', 'exit_showroom_reset']) ch
 const LAND = 'art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing', got = { ch6_pressure_handle_retrieved: true }, on = { ch6_handwasher_restored: true };
 for (const n of ['ch6_scullery_walkway', 'ch6_pressure_handle_step', 'ch6_pressure_handle_hook', 'ch6_scullery_tray', 'ch6_scullery_tray_success']) check('selection', 'FR59 ' + n + ': handle on its shelf, then an empty shelf once taken', drawn(at('chapter-06:' + n)).scene === LAND + '.png' && drawn(at('chapter-06:' + n, { flags: got })).scene === LAND + '_retrieved.png' && P('FR59') === LAND + '_retrieved.png');
 check('selection', 'FR59: the landing is on standby after the handwasher is restored, taken or not', [on, { ...on, ...got }].every((f) => drawn(at('chapter-06:ch6_scullery_walkway', { flags: f })).scene === LAND + '_standby.png'));
-// FR62: all eight combinations, both recorded ways to get the hat.
+// FR62: all eight combinations, and every way to get the hat. The fedora is caught by the REACH card, the USE BOATHOOK card, or USE
+// on the boathook from the inventory, each with a check of its own (the third was not drawn before the extension of 2026-12-31).
+const HAT = 'ch7_brown_fedora', CATCHES = [];
+for (const c of [...N('chapter-07:ch7_business_hat').choices, ...Object.values(N('chapter-07:ch7_business_hat').use || {})]) if (c.check && JSON.stringify(c.pass.effects).includes('"give":["' + HAT + '"]')) CATCHES.push(c.check.id);
+check('selection', 'FR62: the story has three ways to catch the fedora, each with its own check', same(CATCHES, ['ch7_hat_retrieval_reach', 'ch7_hat_retrieval_boathook', 'ch7_hat_retrieval_boathook_hat']), CATCHES);
 const car = (k) => 'art/scenes/Ch7_going_nowhere/car/auto_approach' + k + '.png';
-for (const wood of [false, true]) for (const scope of [false, true]) for (const hat of [null, 'ch7_hat_retrieval_reach', 'ch7_hat_retrieval_boathook']) for (const carried of hat ? [false, true] : [false]) {
+for (const wood of [false, true]) for (const scope of [false, true]) for (const hat of [null, ...CATCHES]) for (const carried of hat ? [false, true] : [false]) {
   const d = drawn(at('chapter-07:ch7_auto_approach', { flags: { ch7_wood_in_transit: wood, ch7_periscope_acquired: scope }, checks: hat ? { [hat]: { roll: 6, bonus: 0, ok: true } } : {}, inv: carried ? ['ch7_brown_fedora'] : [] }));
   const want = [wood && car('_wood'), scope && car('_periscope_taken'), hat && !carried && car('_fedora')].filter(Boolean).sort();
   check('selection', 'FR62: ball ' + (wood ? 'waiting' : 'absent') + ', periscope ' + (scope ? 'taken' : 'on the counter') + ', hat ' + (hat ? (carried ? 'carried' : 'left') + ' (' + hat + ')' : 'never caught'), d.scene === car('') && same(d.regions, want), d);
 }
-check('selection', 'FR62: a missed hat is never on the counter', same(drawn(at('chapter-07:ch7_auto_approach', { checks: { ch7_hat_retrieval_reach: { roll: 1, bonus: 0, ok: false } } })).regions, []));
+for (const hat of CATCHES) check('selection', 'FR62: a missed hat is never on the counter (' + hat + ')', same(drawn(at('chapter-07:ch7_auto_approach', { checks: { [hat]: { roll: 1, bonus: 0, ok: false } } })).regions, []));
+// The close-up of the counter, at its three nodes, shows the same three things under the same conditions as the wide view.
+const lost = (k) => 'art/scenes/Ch7_going_nowhere/concourse/lost_property' + k + '.png';
+let apart = [];
+for (const node of ['ch7_lost_property', 'ch7_lost_hat', 'ch7_unclaimed']) for (const wood of [false, true]) for (const scope of [false, true]) for (const hat of [null, ...CATCHES]) for (const how of hat ? ['left', 'carried', 'missed'] : ['never']) {
+  const o = { flags: { ch7_wood_in_transit: wood, ch7_periscope_acquired: scope }, checks: hat ? { [hat]: { roll: how === 'missed' ? 1 : 6, bonus: 0, ok: how !== 'missed' } } : {}, inv: how === 'carried' ? [HAT] : [] };
+  const near = drawn(at('chapter-07:' + node, o)), wide = drawn(at('chapter-07:ch7_auto_approach', o)), there = how === 'left';
+  const want = [wood && lost('_wood'), scope && lost('_periscope_taken'), there && lost('_fedora')].filter(Boolean).sort();
+  if (near.scene !== lost('') || !same(near.regions, want) || wide.regions.includes(car('_fedora')) !== there || near.regions.length !== wide.regions.length) apart.push([node, wood, scope, hat, how, near.regions, wide.regions]);
+}
+check('selection', 'FR62: the counter close-up at its three nodes, 120 combinations of ball, periscope and hat (never tried, missed, carried, left; each way of catching it): the hat is drawn exactly when it was caught and left, and the wide view agrees every time', apart.length === 0, apart.slice(0, 4));
 check('selection', 'FR62: the wide view and the counter use the same conditions', [['wood_waiting', 'auto_approach_wood'], ['periscope_taken', 'auto_approach_periscope_taken']].every(([id, ref]) => { const x = COND.states['scene:transportation/auto_approach'].find((s) => s.id === id), l = A.artStates['scene:transportation/lost_property']; return x && x.ref === ref && l.some((s) => same(s.if, x.if)); })
-  && COND.states['scene:transportation/auto_approach'].filter((s) => /^fedora/.test(s.id)).every((x) => A.artStates['scene:transportation/lost_property'].some((s) => s.id === x.id && same(s.if, x.if))));
+  && COND.states['scene:transportation/auto_approach'].filter((s) => /^fedora/.test(s.id)).every((x) => A.artStates['scene:transportation/lost_property'].some((s) => s.id === x.id && same(s.if, x.if)))
+  && [COND.states['scene:transportation/auto_approach'], A.artStates['scene:transportation/lost_property']].every((l) => same(l.filter((s) => /^fedora/.test(s.id)).map((s) => s.if.passed), CATCHES)));
 // FR63
 const conv = 'art/focus/Ch7_going_nowhere/car/car_toilet_convenience';
 for (const [mode, file] of [[undefined, conv + '.png'], ['automatic', conv + '.png'], ['manual', conv + '_manual.png'], ['purge', conv + '_purge.png']]) check('selection', 'FR63: selector ' + (mode || 'never set') + ' -> ' + path.basename(file), drawn(at('chapter-07:ch7_car_toilet', { flags: mode ? { ch7_car_sanitation_mode: mode } : {} })).focus === file);
