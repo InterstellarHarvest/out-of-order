@@ -13,12 +13,18 @@
   // retryMs: the pause before each further attempt (so three attempts in all); stallMs: how long nothing at all may arrive
   // before the player is told. A stall is not a failure: what was asked for is still waited for, and the notice goes when it comes.
   var POLICY = (R.policy = { retryMs: [600, 1800], stallMs: 45000 });
-  // PROVISIONAL wording, for the owner's review.
+  // saveMs: how long a RELOAD waits for a step still being saved. rearmMs: how long a warning that comes up later must have
+  // been on show before RELOAD can be the answer to it (docs/127).
+  POLICY.saveMs = 1500;
+  POLICY.rearmMs = 700;
+  // Owner-approved wording 2026-12-31.
   var TEXT = (R.text = { lines: ['THE REQUESTED MATERIALS', 'COULD NOT BE DELIVERED.', '', 'PLEASE RELOAD TO TRY AGAIN.'], button: 'RELOAD' });
   // Scripts the page can do without, or that the game asks for again itself (js/main.js, js/end-presentation.js).
   var NOT_FATAL = /(^|\/)(reception|story\.generated|death-presentations\.generated|end-presentations\.review)\.js$/;
   var on = null; // { kind: 'slow' | 'lost', node, button, note, from }
   var waits = 0, quiet = 0, clock = null, leaving = false;
+  var asked = null; // the RELOAD waiting for a step to be saved: { clock }
+  var press = null; // the press RELOAD is answering: { at, told: the warning on show when it began }
 
   function el(tag, parent, css, attrs) {
     var n = document.createElement(tag);
@@ -45,6 +51,7 @@
     try { text = (R.warning && R.warning()) || ''; } catch (e) { /* the notice itself matters more */ }
     if (on.warned === text) return;
     on.warned = text;
+    on.since = performance.now();
     on.note.textContent = '';
     on.note.style.display = text ? 'block' : 'none';
     if (text) text.split('\n').forEach(function (t) { write(el('div', on.note, 'position:relative;min-height:26px'), t, 'dark', 'dialogue'); });
@@ -53,6 +60,7 @@
     if (on) on.panel.style.transform = 'scale(' + Math.max(0.6, Math.min(1, window.innerWidth / 1920, window.innerHeight / 1080)) + ')';
   }
   function show(kind) {
+    freeStyles(kind);
     if (on) { on.kind = kind; on.node.dataset.kind = kind; warn(); return; }
     var node = el('div', document.body || document.documentElement, 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(10,20,24,0.72)',
       { id: 'assetRecovery', 'data-kind': kind });
@@ -60,7 +68,7 @@
       { role: 'alertdialog', 'aria-modal': 'true', 'aria-label': 'Out of Order', 'aria-describedby': 'assetRecoveryText assetRecoveryNote' });
     var text = el('div', panel, '', { id: 'assetRecoveryText' });
     TEXT.lines.forEach(function (t) { write(el('div', text, 'position:relative;min-height:' + (t ? 28 : 14) + 'px;line-height:' + (t ? 28 : 14) + 'px'), t, 'dark', 'dialogue'); });
-    var note = el('div', panel, 'display:none;margin-top:14px', { id: 'assetRecoveryNote' });
+    var note = el('div', panel, 'display:none;margin-top:14px', { id: 'assetRecoveryNote', 'aria-live': 'assertive' });
     var b = el('button', panel, 'position:relative;display:inline-block;margin:22px 0 0;padding:0 28px;height:44px;border:0;border-radius:0;outline:none;cursor:pointer;font:inherit', { type: 'button', 'data-recovery': 'reload' });
     // Focus and hover share one look, as everywhere in the game: the light edge.
     var paint = function (lit) {
@@ -75,6 +83,7 @@
     on = { kind: kind, node: node, panel: panel, button: b, note: note, warned: '', from: document.activeElement };
     paint(false);
     warn();
+    on.since = -Infinity; // what the notice says from the start needs no second look
     fit();
     window.addEventListener('resize', fit);
     BLOCKED.forEach(function (t) { window.addEventListener(t, guard, { capture: true, passive: false }); });
@@ -86,6 +95,9 @@
     if (!on) return;
     var was = on;
     on = null;
+    settle(); // a RELOAD still waiting is over with the notice it was pressed on
+    press = null;
+    R.unsure = false;
     window.removeEventListener('resize', fit);
     BLOCKED.forEach(function (t) { window.removeEventListener(t, guard, { capture: true }); });
     var stage = document.getElementById('stageFrame');
@@ -100,23 +112,46 @@
     var mine = on.button.contains(e.target);
     if (/^key/.test(e.type)) {
       e.stopImmediatePropagation();
+      if (mine && e.type === 'keydown' && !e.repeat && (e.key === 'Enter' || e.key === ' ')) pressed();
       if (e.key === 'Tab' || (!mine && (e.key === 'Enter' || e.key === ' '))) { e.preventDefault(); on.button.focus({ preventScroll: true }); }
       else if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
       return;
     }
-    if (mine) return;
+    if (mine) { if (e.type === 'pointerdown') pressed(); return; }
     e.stopImmediatePropagation();
     e.preventDefault();
   }
-  // The page again, once the last step is on file (js/story-flow.js; a second and a half at most).
+  // The page again, once the last step is on file (docs/127). One press is enough when nothing is lost by it, or when the
+  // warning was already on show as the press began. A danger found out after that (the step cannot be saved, another tab has
+  // taken over, or POLICY.saveMs has gone by without an answer) stops the RELOAD: the notice says so, and only a new press
+  // leaves. A held key, the end of the same press or the second half of a double click is no new press.
+  function pressed() { press = { at: performance.now(), told: on.warned }; }
+  function saving() { try { return !!(R.saving && R.saving()); } catch (e) { return false; } } // js/story-flow.js
+  function settle() {
+    if (!asked) return;
+    clearInterval(asked.clock);
+    asked = null;
+    if (on) on.button.removeAttribute('aria-disabled');
+  }
   function reload() {
-    if (leaving) return;
-    leaving = true;
-    var again = function () { location.reload(); };
-    var saved = null;
-    try { saved = R.saved && R.saved(); } catch (e) { /* reload all the same */ }
-    if (!saved) return again();
-    Promise.race([saved, new Promise(function (r) { setTimeout(r, 1500); })]).then(again, again);
+    if (!press) pressed(); // a press that is no key or pointer (a screen reader's)
+    var p = press;
+    press = null;
+    if (leaving || asked) return;
+    if (on.warned && (p.told !== on.warned || p.at - on.since < POLICY.rearmMs)) return;
+    var told = on.warned;
+    var go = function () {
+      settle();
+      R.unsure = saving(); // still no answer: neither saved nor failed, and the warning says that (js/story-flow.js)
+      warn();
+      if (on.warned && on.warned !== told) return;
+      leaving = true;
+      location.reload();
+    };
+    if (!saving() || R.unsure) return go(); // nothing to wait for, or the player has been told and leaves all the same
+    var from = performance.now();
+    on.button.setAttribute('aria-disabled', 'true');
+    asked = { clock: setInterval(function () { if (!saving() || performance.now() - from >= POLICY.saveMs) go(); }, 20) };
   }
 
   // Something the game cannot go on without is lost: for good, until RELOAD.
@@ -124,7 +159,7 @@
   R.isOpen = function () { return on ? on.kind : null; };
   R.refresh = function () { if (on) warn(); };
   // Something arrived, or was refused: the wait is not a stall.
-  R.progress = function () { quiet = 0; if (on && on.kind === 'slow') hide(); };
+  R.progress = function () { quiet = 0; if (on && on.kind === 'slow' && !unstyled) hide(); };
   // Watches a required wait. Counted in ticks, not by the clock, so a computer that slept has not "waited".
   R.watch = function (p) {
     var end = function () {
@@ -158,8 +193,24 @@
       }, POLICY.retryMs[n]);
     });
   }
+  // A stylesheet nobody answers for keeps the browser from drawing anything at all, this notice included (docs/127). So when
+  // the notice comes up it is taken out of the page's way and asked for once more from a script, which holds no drawing up.
+  // The game may go on loading behind the notice, but starts only once the stylesheet is there (js/main.js, R.styles).
+  var styled = false, unstyled = false;
+  function freeStyles(kind) {
+    var link = document.querySelector('link[rel="stylesheet"]');
+    if (styled || unstyled || styles || !link) return;
+    unstyled = true;
+    link.remove();
+    if (kind === 'lost') return; // loading has stopped: only RELOAD is left
+    styles = restyle(link, 0);
+    styles.then(function () { unstyled = false; R.progress(); }, R.fail);
+  }
   var started = false;
-  document.addEventListener('load', function () { if (!started) R.progress(); }, true);
+  document.addEventListener('load', function (e) {
+    if (e.target.tagName === 'LINK') styled = true;
+    if (!started) R.progress();
+  }, true);
   document.addEventListener('error', function (e) {
     var t = e.target, src = t && t.getAttribute && (t.getAttribute('src') || t.getAttribute('href') || '');
     if (started || !src || /[?&]again=/.test(src)) return;

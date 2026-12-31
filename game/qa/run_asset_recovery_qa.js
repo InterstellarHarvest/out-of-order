@@ -9,6 +9,7 @@
 const fs = require('fs'), os = require('os'), path = require('path'), http = require('http'), vm = require('vm');
 const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '../..');
+process.env.PW_TEST_SCREENSHOT_NO_FONTS_READY = '1'; // a picture of a page whose stylesheet never comes: not to wait for its fonts
 const pw = require('playwright');
 const box = {}; box.window = box;
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'game/content/story.generated.js'), 'utf8'), box);
@@ -321,6 +322,159 @@ add('unsaved-visit', async (x, page) => {
   x.check('a visit that is not saved: the notice says so before RELOAD, and nothing is written', LOST(r, true) && r.note === 'THIS VISIT IS NOT BEING SAVED. RELOADING WILL END IT.' && (await disk(page)).keys === '', r);
   await open(page, x.dev + '?story=reception'); await isReady(page, ['true']);
   x.check('?story=reception still plays the fixture on a development address', (await playing(page)).story === 'reception' && await recovery(page) === null);
+});
+
+// RELOAD while a step is still being saved (docs/127). The write is held up by another page of the same origin, which keeps
+// a transaction open on the save guard's own database: the game's code runs as it is, and really has to wait.
+const DB = ['cyoa-save-guard', 'heads'];
+const holdWrites = (x) => x.blank.evaluate(([db, st]) => new Promise((ok, no) => {
+  const q = indexedDB.open(db, 1); q.onerror = no;
+  q.onsuccess = () => {
+    window.__hold = true; let told = false;
+    const s = q.result.transaction(st, 'readwrite').objectStore(st);
+    const spin = () => { s.get('-').onsuccess = () => { if (!told) { told = true; ok(); } if (window.__hold) spin(); else q.result.close(); }; };
+    spin();
+  };
+}), DB);
+const letGo = (x) => x.blank.evaluate(() => { window.__hold = false; });
+const UNSURE = 'YOUR VISITOR RECORD HAS NOT BEEN CONFIRMED. RECENT PROGRESS MAY BE LOST.', NOTSAVED = 'YOUR VISITOR RECORD COULD NOT BE SAVED. PROGRESS MAY BE LOST.', STALE = 'THIS VISIT IS NO LONGER BEING SAVED.', UNSAVED = 'THIS VISIT IS NOT BEING SAVED. RELOADING WILL END IT.';
+const pending = (page) => page.evaluate(() => window.CYOA_RECOVERY.saving());
+const noted = (page, t) => page.waitForFunction((t) => { const n = document.getElementById('assetRecoveryNote'); return n && Array.from(n.querySelectorAll('span')).map((s) => s.textContent.trim()).join(' ') === t; }, t, { timeout: T });
+const refuseWrites = (page, part) => page.evaluate((part) => { const s = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k.includes(part)) throw new DOMException('simulated', 'QuotaExceededError'); return s.call(this, k, v); }; }, part);
+const reloadBox = async (page) => { const b = await page.locator('[data-recovery=reload]').boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+// To the notice with that step's write still waiting. Only the pauses between the image's three attempts are shortened here.
+async function stuckAtNine(x, page) {
+  await resume(page, x.site); await page.evaluate(() => window.CYOA_RECOVERY.policy.retryMs.splice(0, 2, 50, 50));
+  page.navs = 0; page.on('framenavigated', (f) => { if (f === page.mainFrame()) page.navs++; });
+  await holdWrites(x); x.srv.faults = [Object.assign({}, NINE)]; await cont(page); await told(page);
+  const r = await recovery(page);
+  x.check('the notice is up, the step is not on file yet, and nothing is claimed about it', LOST(r, true) && !r.note && await pending(page) && (await disk(page)).save === DOOR, r);
+}
+const stays = async (x, page, what, note, save) => { const r = await recovery(page), d = await disk(page); x.check(what, page.navs === 0 && LOST(r, true) && r.note === note && !await page.getAttribute('[data-recovery=reload]', 'aria-disabled') && save(d.save), { navs: page.navs, r }); };
+const once = async (x, page, what) => { await page.waitForFunction(() => !document.getElementById('assetRecovery') && document.body && document.body.dataset.ready === 'menu', null, { timeout: T }); await page.waitForTimeout(400); x.check(what, page.navs === 1, page.navs); };
+const isDoor = (s) => s === DOOR, isNext = (s) => same(load(s).state, NEXT);
+
+add('reload-plain', async (x, page) => {
+  await resume(page, x.site); page.navs = 0; page.on('framenavigated', (f) => { if (f === page.mainFrame()) page.navs++; });
+  x.srv.faults = [Object.assign({}, NINE)]; await cont(page); await told(page);
+  x.check('the step is on file before RELOAD', !await pending(page) && isNext((await disk(page)).save));
+  x.srv.faults = []; const at = Date.now(); await page.mouse.click(...await reloadBox(page)); await page.waitForEvent('framenavigated').catch(() => {}); x.note('RELOAD took ' + (Date.now() - at) + ' ms');
+  await once(x, page, 'nothing outstanding: one press, one reload, at once');
+}, { save: DOOR });
+add('reload-pending', async (x, page) => {
+  await stuckAtNine(x, page); x.srv.faults = [];
+  const p = await reloadBox(page); await page.mouse.dblclick(...p); await page.mouse.click(...p);
+  await page.waitForTimeout(500); const r = await recovery(page);
+  x.check('RELOAD waits for the step: the notice stays, the focus too, nothing underneath answers', page.navs === 0 && LOST(r, true) && !r.note && await page.getAttribute('[data-recovery=reload]', 'aria-disabled') === 'true', r);
+  await letGo(x); await once(x, page, 'the step is saved and the page reloads by itself, once, after three presses');
+  x.check('the step is on file, and CONTINUE resumes it', isNext((await disk(page)).save) && await resume(page) === 'choosing' && same(await state(page), NEXT));
+}, { save: DOOR });
+add('reload-timeout', async (x, page) => {
+  await stuckAtNine(x, page); x.srv.faults = [];
+  await page.keyboard.down('Enter'); // and held
+  for (const end = Date.now() + 2600; Date.now() < end;) { await page.keyboard.down('Enter'); await page.waitForTimeout(40); }
+  await page.keyboard.up('Enter');
+  await stays(x, page, 'no answer in time: no reload, though Enter is held all along; the notice says the step is not confirmed and RELOAD can be used again', UNSURE, isDoor);
+  await x.shot(page, 'not-confirmed');
+  await letGo(x); await noted(page, ''); await page.waitForTimeout(1200);
+  await stays(x, page, 'the step is saved after all: the warning goes, and no reload comes of the old press', '', isNext);
+  await page.keyboard.press('Enter'); await once(x, page, 'a new press reloads, once');
+}, { save: DOOR });
+add('reload-timeout-leave', async (x, page) => {
+  await stuckAtNine(x, page); x.srv.faults = [];
+  await page.keyboard.press('Space'); await noted(page, UNSURE); await page.waitForTimeout(800); await page.keyboard.press('Space');
+  await once(x, page, 'still no answer, and the player who has been told can leave: one reload'); await letGo(x);
+  x.check('the last good record stands', isDoor((await disk(page)).save));
+}, { save: DOOR });
+add('reload-late-failure', async (x, page) => {
+  await stuckAtNine(x, page); x.srv.faults = [];
+  await page.keyboard.press('Enter'); await noted(page, UNSURE);
+  await noted(page, NOTSAVED); // the save guard itself gives up after five seconds
+  await stays(x, page, 'the unanswered step is given up by the save guard: the warning now says it could not be saved; no reload', NOTSAVED, isDoor); await letGo(x);
+}, { save: DOOR });
+add('reload-failed', async (x, page) => {
+  await stuckAtNine(x, page); x.srv.faults = []; await refuseWrites(page, KEY);
+  const p = await reloadBox(page); await page.mouse.move(...p); await page.mouse.down(); await page.mouse.up(); await letGo(x); await noted(page, NOTSAVED); await page.mouse.down({ clickCount: 2 }); await page.mouse.up({ clickCount: 2 });
+  await page.waitForTimeout(300);
+  await stays(x, page, 'the step fails after RELOAD is pressed: the approved warning, no reload, and the second half of a double click confirms nothing', NOTSAVED, isDoor);
+  await page.waitForTimeout(600); await page.keyboard.press('Enter'); await once(x, page, 'a new press leaves, once');
+  x.check('the last good record stands', isDoor((await disk(page)).save));
+}, { save: DOOR });
+add('reload-held-space', async (x, page) => {
+  await stuckAtNine(x, page); x.srv.faults = []; await refuseWrites(page, KEY);
+  await page.keyboard.down('Space'); await letGo(x); await noted(page, NOTSAVED); await page.waitForTimeout(900); await page.keyboard.up('Space'); await page.waitForTimeout(300);
+  await stays(x, page, 'Space pressed before the warning and let go after it does not confirm it', NOTSAVED, isDoor);
+  await page.keyboard.press('Space'); await once(x, page, 'a new press does');
+}, { save: DOOR });
+add('reload-overtaken', async (x, page) => {
+  await stuckAtNine(x, page); x.srv.faults = [];
+  await page.keyboard.press('Enter'); await x.blank.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, OLD]); await letGo(x); await noted(page, STALE); await page.waitForTimeout(1700);
+  await stays(x, page, 'another tab takes the record over while RELOAD waits: the notice says so, no reload, the newer record untouched', STALE, (s) => s === OLD);
+  await page.keyboard.press('Enter'); await once(x, page, 'a new press leaves, once');
+  x.check('and the newer record is still what is on file', (await disk(page)).save === OLD);
+}, { save: DOOR });
+// The shortest way from a state out of its chapter, by the game's own rules.
+function wayOut(from) {
+  const seen = new Set(), line = [[from, []]];
+  while (line.length) {
+    const [s, way] = line.shift(), k = s.node + JSON.stringify([s.flags, s.inventory]);
+    if (seen.has(k)) continue; seen.add(k);
+    for (const c of Rules.view(story, s).cards) {
+      let to; try { to = Rules.step(story, s, { choice: c.id }).state; } catch (e) { continue; }
+      if (to.chapter !== s.chapter) return way.concat(c.id);
+      if (!story.chapters[to.chapter].nodes[to.node].end) line.push([to, way.concat(c.id)]);
+    }
+  }
+  throw new Error('no way out');
+}
+add('unsaved-consent', async (x, page) => {
+  x.srv.faults = [{ match: 'death-presentations.generated.js' }, { match: 'end-presentations.review.js' }]; // BEGIN AGAIN on the stage, without the popup
+  await resume(page, x.site); await page.waitForSelector('#saveNotice[data-kind=recovery]', { timeout: T });
+  await refuseWrites(page, ':replaced'); await page.evaluate(() => window.CYOA_GAME.flow.choose(0)); await page.waitForSelector('#saveNotice[data-kind=kept]', { timeout: T });
+  x.check('the finished record cannot be backed up, so the game asks; nothing is changed', (await disk(page)).save === DEAD && await page.evaluate(() => document.activeElement.getAttribute('aria-label')) === 'NO: GO BACK');
+  page.navs = 0; page.on('framenavigated', (f) => { if (f === page.mainFrame()) page.navs++; });
+  await page.click('#saveNotice button:nth-of-type(2)'); await page.waitForFunction((n) => window.CYOA_GAME.state.node !== n, load(DEAD).state.node, { timeout: T }); await settle(page);
+  // The opening's art is already in memory, so the first picture that can fail is Chapter 1's: the prologue is played, unsaved.
+  const way = wayOut(await state(page)), first = (await state(page)).chapter; x.srv.hits = {}; x.srv.faults = [{ match: 'art/scenes/Ch1_' }];
+  for (const id of way) {
+    await page.evaluate((id) => { const g = window.CYOA_GAME; g.flow.choose(g.ui.cards.findIndex((c) => c.id === id)); }, id);
+    if (id !== way[way.length - 1]) await settle(page);
+  }
+  await told(page);
+  const r = await recovery(page), d = await disk(page), asks = x.srv.asked('art/scenes/Ch1_');
+  x.check('YES: BEGIN UNSAVED, the prologue is played, and Chapter 1\'s art is refused three times: the notice, with the approved unsaved warning', (await state(page)).chapter !== first && LOST(r, true) && r.note === UNSAVED && await page.evaluate(() => document.body.dataset.saving) === 'unsaved' && asks.length > 0 && asks.every((n) => n >= 3), { r, asks });
+  await x.shot(page, 'deliberately-unsaved');
+  x.note('asked for more than three times: ' + (Object.keys(x.srv.hits).filter((k) => /Ch1_/.test(k) && x.srv.hits[k] > 3).join() || 'none'));
+  x.check('nothing was written: the record is as it was, and there is no other', d.save === DEAD && d.keys === KEY, d.keys);
+  x.srv.faults = []; await page.keyboard.press('Enter'); await once(x, page, 'RELOAD works at the first press: the warning was there before it');
+  const after = await disk(page);
+  x.check('the record is still whole, and CONTINUE opens it', after.save === DEAD && after.keys === KEY && await resume(page) !== 'notice' && (await state(page)).node === load(DEAD).state.node);
+}, { save: DEAD });
+// Whether the notice is really painted: the colours of a picture of the page, at its panel and at the button.
+async function painted(x, page) {
+  const at = await page.evaluate(() => { const c = document.querySelector('#assetRecovery > div').getBoundingClientRect(), b = document.querySelector('[data-recovery=reload]').getBoundingClientRect(); return [[c.x + 14, c.y + 14], [b.x + 10, b.y + 10]]; });
+  const png = (await page.screenshot({ timeout: 6000 })).toString('base64');
+  return x.blank.evaluate(async ([png, at]) => {
+    const i = new Image(); i.src = 'data:image/png;base64,' + png; await i.decode();
+    const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0);
+    let ink = 0; const d = g.getImageData(at[0][0], at[0][1], 580, 110).data; for (let n = 0; n < d.length; n += 4) if (d[n] < 90) ink++;
+    return { panel: Array.from(g.getImageData(at[0][0], at[0][1], 1, 1).data).slice(0, 3).join(), button: Array.from(g.getImageData(at[1][0], at[1][1], 1, 1).data).slice(0, 3).join(), ink };
+  }, [png, at]);
+}
+add('stalled-stylesheet', async (x, page) => {
+  await page.clock.install(); page.navs = 0; page.on('framenavigated', (f) => { if (f === page.mainFrame()) page.navs++; });
+  const stall = async () => { await page.waitForFunction(() => window.CYOA_RECOVERY && document.body); await page.waitForTimeout(400); await page.clock.runFor(47000); await told(page); await page.waitForTimeout(300); };
+  x.srv.faults = [{ match: 'game.css', how: 'hang' }]; await open(page, x.site); await stall();
+  const r = await recovery(page), p = await painted(x, page);
+  x.check('a stylesheet nobody answers for: the notice is really painted, its words readable, RELOAD focused and on top', !!r && r.kind === 'slow' && r.text === MATERIALS && r.focused && r.onTop && p.panel === '232,223,198' && p.button === '36,67,72' && p.ink > 500, { r, p });
+  await x.shot(page, 'stalled-stylesheet');
+  x.check('no game is started without its stylesheet', !(await playing(page)).stage);
+  await page.keyboard.press('Enter'); await page.waitForFunction(() => !document.getElementById('assetRecovery')); await stall();
+  x.check('RELOAD by keyboard reloads', page.navs === 2, page.navs);
+  await page.mouse.click(...await reloadBox(page)); await page.waitForFunction(() => !document.getElementById('assetRecovery')); await stall();
+  x.check('and by mouse', page.navs === 3, page.navs);
+  x.srv.release(); await page.waitForSelector('#assetRecovery', { state: 'detached', timeout: T }); await menuLit(page);
+  x.check('the stylesheet comes after all: the notice goes and the menu opens, styled, without a reload', page.navs === 3 && await page.evaluate(() => getComputedStyle(document.getElementById('stage')).width === '1920px' && !document.getElementById('stageFrame').inert));
 });
 
 // Running ------------------------------------------------------------------------------------------------------------

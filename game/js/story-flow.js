@@ -138,18 +138,20 @@
     tellRecovery();
   }
   // What the recovery notice (game/index.html, docs/126) must say before a RELOAD that would lose this visit, and the
-  // write it lets finish first. It covers the save notices, so their approved words are said there too.
+  // step it lets finish first (docs/127). It covers the save notices, so their approved words are said there too.
   function tellRecovery() { if (window.CYOA_RECOVERY) window.CYOA_RECOVERY.refresh(); }
   if (window.CYOA_RECOVERY) {
     window.CYOA_RECOVERY.warning = function () {
       if (G.flow !== F || !G.state) return '';
       if (session === 'stale') return 'THIS VISIT IS NO LONGER BEING SAVED.';
       if (session === 'unsaved') return 'THIS VISIT IS NOT BEING SAVED.\nRELOADING WILL END IT.';
-      return failing ? 'YOUR VISITOR RECORD COULD NOT BE SAVED.\nPROGRESS MAY BE LOST.' : '';
+      if (failing) return 'YOUR VISITOR RECORD COULD NOT BE SAVED.\nPROGRESS MAY BE LOST.';
+      // A RELOAD has waited for this step and there is still no answer: it has neither failed nor been saved. PROVISIONAL wording.
+      return window.CYOA_RECOVERY.unsure && (writing || queued) ? 'YOUR VISITOR RECORD HAS NOT BEEN CONFIRMED.\nRECENT PROGRESS MAY BE LOST.' : '';
     };
-    window.CYOA_RECOVERY.saved = function () {
-      return new Promise(function (done) { (function wait() { if (!writing && !queued) done(); else setTimeout(wait, 20); })(); });
-    };
+    // Whether a step is still on its way to the file. Asking also looks whether the record is still this visit's. That the
+    // writing is over does not say it worked: what became of it is in the warning.
+    window.CYOA_RECOVERY.saving = function () { look(); return writing || !!queued; };
   }
   function envelope() { return Rules.serialize(story, G.state, { presented: shown, points: tracking ? points : undefined }); }
   function save() {
