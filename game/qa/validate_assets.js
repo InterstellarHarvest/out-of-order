@@ -44,7 +44,8 @@ const PINS = {
   'art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png': 'fb010301d2df0c06d0cedaff6e35e60661e18764c9e5d9ed755ad78b0ac5fd53',
   'art/scenes/Ch0_the_last_good_day/conference_hall/reception_background.png': '16fe3a96d4304efdbd820981ae8d24039b176d30e28b6c0feee8b2baa08c3c74',
   'art/portraits/Ch0_the_last_good_day/receptionist/receptionist_idle.png': '761a45d4aa3037173684b815fde75d8d7a7694d541aff6d55dbd863f7e312e2d',
-  'art/items/Ch0_the_last_good_day/bathroom_pass_slot.png': '5ad9b6f94328d645173b4f0476f4bdde0bac07d4415ab2c7afcba36e8494355d',
+  // corrected with the owner's approval (docs/121, FR46): the pin follows the recorded correction of 5ad9b6f9
+  'art/items/Ch0_the_last_good_day/bathroom_pass_slot.png': require('./final_release.js').sha('art/items/Ch0_the_last_good_day/bathroom_pass_slot.png', '5ad9b6f94328d645173b4f0476f4bdde0bac07d4415ab2c7afcba36e8494355d'),
   'art/items/Ch0_the_last_good_day/bathroom_pass_inspect.png': '9c8527a3fd85cfeddc01ce4a85b74b04cb54063ffc30100be19497e73e7fa722'
 };
 
@@ -132,7 +133,8 @@ function audit(story) {
   // A second exception (public docs/137 C3, game issue #27): an approved scene reused under other scene keys. Every key
   // is a scene key, and all but exactly one (the source) are records the build reports as `reused`.
   // Chapter 7 (game docs/116) adds reuses between a scene and a scene state (`scene:<S>#<state>`), recorded the same way.
-  const REUSED = new Set((story === STORIES.imported ? require('../content/story.generated.js').build.art : []).filter((a) => (a.kind === 'scene' || a.kind === 'scene-replace') && a.status === 'reused').map((a) => 'scene:' + a.id));
+  // FR41 (game docs/121): the foyer's pedestal overlay reused at the public exit is recorded the same way.
+  const REUSED = new Set((story === STORIES.imported ? require('../content/story.generated.js').build.art : []).filter((a) => (a.kind === 'scene' || a.kind === 'scene-replace' || a.kind === 'scene-overlay') && a.status === 'reused').map((a) => 'scene:' + a.id));
   const reusedScene = (ks) => ks.every((k) => /^scene:[a-z0-9_]+\/[a-z0-9_]+(#[a-z0-9_]+)?$/.test(k)) && ks.filter((k) => !REUSED.has(k)).length === 1;
   // A third exception (game issue #32, docs/108 section 4): the game-owned conditional-art dispatch RE-TIMES one canonical
   // scene state at a text beat (the storyboard selection is per node). Exactly two keys, `scene:<S>#<state>` and

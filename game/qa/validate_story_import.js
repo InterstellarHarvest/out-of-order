@@ -28,24 +28,34 @@ const os = require('os');
 const path = require('path');
 const { was, relocate } = require('./art_layout.js'); // docs/118: these checks sort images by the folder names before the art/ move
 const ROOT = path.resolve(__dirname, '../..');
+// docs/121: the approved final release corrections. FR.current() maps a chapter's record of a corrected file to its corrected
+// bytes; FR.added are the new images: the Attendant's printer pose (Pavilion), the empty-shelf landing (Chapter 6), and six
+// conditional references from their own dispatch file.
+const FR = require('./final_release.js');
+const FR_COND = 'art/final_release.conditional-art.json';
+const frRefs = JSON.parse(fs.readFileSync(path.join(ROOT, FR_COND), 'utf8')).references;
+const frCond = (a) => a.conditional === FR_COND;
+const frOk = (art) => { const c = art.filter(frCond); return c.length === 6 && c.every((a) => a.status === 'approved' && !a.binding && frRefs.some((x) => x.path === a.path && x.sha256 === a.sha256))
+  && FR.PROV.images.filter((x) => !/#states:redesign_|^deathScreens:/.test(x.key || '')).every((x) => art.some((a) => a.path === x.path && a.sha256 === x.sha256)); };
 // docs/114: Chapter 6's 69 story images (18 scenes, 26 states, 6 poses, 6 conversation backgrounds, 13 Focus A), first bound
 // pending integration by art/catering.provenance.json, reconciled in docs/114 section 14: integrated at their canonical paths,
 // with no binding; its 7 death screens reach the popup through the death runtime, not build.art.
-const CH6_PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/catering.provenance.json'), 'utf8')).images;
+const CH6_PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/catering.provenance.json'), 'utf8')).images.concat(FR.added.filter((r) => /^scenes:catering\//.test(r.key || '')));
 // docs/115: the Chapter 6 inventory continuity enhancement adds 8 item images (4 slots + 4 inspections), owner-approved, first
 // bound pending integration by art/catering.inventory.provenance.json, reconciled in docs/115 section 9: integrated at their
 // canonical paths, with no binding.
 const INV_PROV_PATH = 'art/catering.inventory.provenance.json';
-const INV_PROV = JSON.parse(fs.readFileSync(path.join(ROOT, INV_PROV_PATH), 'utf8')).images;
+const INV_PROV = FR.current(JSON.parse(fs.readFileSync(path.join(ROOT, INV_PROV_PATH), 'utf8')).images);
 const invArt = (a) => !a.conditional && INV_PROV.some((r) => r.path === a.path);
 const invOk = (art) => INV_PROV.length === 8 && INV_PROV.every((r) => /^items:ch6_[a-z_]+#(slot|inspect)$/.test(r.key))
   && art.filter(invArt).length === 8 && art.filter(invArt).every((a) => !a.binding && a.status === 'integrated' && INV_PROV.some((r) => r.path === a.path && r.sha256 === a.sha256));
-const ch6Art = (a) => !a.conditional && /catering/.test(was(a.path)) && !invArt(a);
+const frNew = (a, folder) => FR.added.some((r) => r.path === a.path) && a.path.includes(folder); // new files have no path before the art/ move
+const ch6Art = (a) => !a.conditional && (/catering/.test(was(a.path)) || frNew(a, '/Ch6_at_your_service/')) && !invArt(a);
 // docs/116: Chapter 7 (Going Nowhere) was bound PENDING INTEGRATION by art/transportation.provenance.json until its reconciliation
 // (docs/116 section 14): its 158 story images are at their canonical paths with no binding, 153 integrated and the 5 owner-resolved
 // reuses `reused`, at the provenance bytes; its 8 death screens reach the popup through the death runtime, not build.art; plus 64
 // approved conditional references from art/transportation.conditional-art.json.
-const CH7_PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/transportation.provenance.json'), 'utf8')).images;
+const CH7_PROV = FR.current(JSON.parse(fs.readFileSync(path.join(ROOT, 'art/transportation.provenance.json'), 'utf8')).images);
 const ch7Art = (a) => (!a.conditional && CH7_PROV.some((r) => r.path === a.path)) || a.conditional === 'art/transportation.conditional-art.json';
 const ch7Ok = (art) => { const c = art.filter(ch7Art), story = c.filter((a) => !a.conditional), cond = c.filter((a) => a.conditional);
   return story.length === 158 && story.every((a) => !a.binding && ['integrated', 'reused'].includes(a.status) && CH7_PROV.some((r) => r.path === a.path && r.sha256 === a.sha256))
@@ -55,7 +65,7 @@ const ch7Ok = (art) => { const c = art.filter(ch7Art), story = c.filter((a) => !
 // reconciliation (docs/117 section 13): its 34 story images are integrated at their canonical paths and the provenance bytes with no
 // binding; its 4 death screens reach the popup through the death runtime, not build.art; plus the one approved conditional reference
 // (the emptied bottle return).
-const CH8_PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/neighborhood.provenance.json'), 'utf8')).images;
+const CH8_PROV = FR.current(JSON.parse(fs.readFileSync(path.join(ROOT, 'art/neighborhood.provenance.json'), 'utf8')).images);
 const ch8Art = (a) => (!a.conditional && CH8_PROV.some((r) => r.path === a.path)) || a.conditional === 'art/neighborhood.conditional-art.json';
 const ch8Ok = (art) => { const c = art.filter(ch8Art), story = c.filter((a) => !a.conditional), cond = c.filter((a) => a.conditional);
   return story.length === 34 && !story.some((a) => a.kind === 'death-screen') && story.every((a) => !a.binding && a.status === 'integrated' && CH8_PROV.some((r) => r.path === a.path && r.sha256 === a.sha256))
@@ -67,7 +77,7 @@ const CH9_PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/home.provenance
 const ch9Art = (a) => !a.conditional && CH9_PROV.some((r) => r.path === a.path);
 const ch9Ok = (art) => { const story = art.filter(ch9Art);
   return CH9_PROV.length === 12 && story.length === 11 && !story.some((a) => a.kind === 'death-screen') && story.every((a) => !a.binding && a.status === 'integrated' && CH9_PROV.some((r) => r.path === a.path && r.sha256 === a.sha256)); };
-const CH5_PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/security_park.provenance.json'), 'utf8')).images;
+const CH5_PROV = FR.current(JSON.parse(fs.readFileSync(path.join(ROOT, 'art/security_park.provenance.json'), 'utf8')).images);
 const ch5Status = (a) => { const r = CH5_PROV.find((x) => x.path === a.path); return r && (r.reuse ? 'reused' : 'integrated'); };
 const { build: buildOnce, verify } = require(path.join(ROOT, 'tools/story-import/import.js'));
 const Rules = require(path.join(ROOT, 'game/js/rules.js'));
@@ -188,9 +198,10 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   // source (19) until the reconciliation (docs/117 section 13).
   // docs/119: + chapter-09 = 19 (it has no conditional-art dispatch). Its pending binding (art/home.provenance.json) was a source (20)
   // until the reconciliation (docs/119 section 13).
+  // docs/121: + the final release corrections' conditional-art dispatch = 20.
   check(g, 'the build records content hash, version, schema and every source file hash (conditional art is a build source)', b.ok && /^[0-9a-f]{64}$/.test(b.meta.contentHash) && b.meta.version > 0
-    && b.meta.storySchema === 'cyoa-story-v2' && b.meta.sources.length === 19
-    && JSON.stringify(b.meta.sources.filter((s) => /^art\//.test(s.path)).map((s) => s.path).sort()) === JSON.stringify(['art/catering.conditional-art.json', 'art/grand_bellevue.conditional-art.json', 'art/neighborhood.conditional-art.json', 'art/transportation.conditional-art.json'])
+    && b.meta.storySchema === 'cyoa-story-v2' && b.meta.sources.length === 20
+    && JSON.stringify(b.meta.sources.filter((s) => /^art\//.test(s.path)).map((s) => s.path).sort()) === JSON.stringify(['art/catering.conditional-art.json', FR_COND, 'art/grand_bellevue.conditional-art.json', 'art/neighborhood.conditional-art.json', 'art/transportation.conditional-art.json'])
     && b.meta.sources.every((s) => /^[0-9a-f]{64}$/.test(s.sha256) && /^[0-9a-f]{40}$/.test(s.gitBlob)));
   check(g, 'storyboard box positions (storyboard-layout.json) are never read', b.ok && !b.meta.sources.some((s) => /layout/.test(s.path)));
   // docs/92 adds the 28 bound Chapter 1 House images (the 29th, the default chair, is unbound).
@@ -202,12 +213,12 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   // + 2 Batch B House views (lounge, dining; public docs/107 section 9) = 30 House images.
   // docs/104: + the 29 Pavilion images (14 scenes, 8 conversation backgrounds, 7 poses), `integrated` since the
   // integration-status reconciliation (section 11: game build abaf917 published by sync.js publish).
-  const pavilionArt = (a) => /pavilion_reboot\//.test(was(a.path));
-  check(g, 'every art file is recorded with its artwork status and sha256 (28 integrated Prologue + 30 integrated House + 45 integrated Biology Park + 29 integrated Pavilion images, 61 Chapter 4 + Staff Pass images ' + CH4_STATUS + ' at their production paths, ' + REDESIGN_SHOWN + ' shown Chapter 4 redesign + quiet alias frames ' + REDESIGN_STATUS + ', 23 conditional references, 9 reused; Chapter 5: 71 story images reconciled with no binding, 54 integrated + 17 reused; its 12 death screens via the death runtime; Chapter 6: 69 story images reconciled, integrated with no binding; its 7 death screens via the death runtime, 8 conditional references; docs/115: 8 inventory images reconciled, integrated with no binding; docs/116: Chapter 7\'s 158 story images reconciled with no binding, 153 integrated + 5 reused, its 8 death screens via the death runtime, 64 conditional references; docs/117: Chapter 8\'s 34 story images reconciled, integrated with no binding, its 4 death screens via the death runtime, 1 conditional reference; docs/119: Chapter 9\'s 11 story images integrated at their canonical paths with no binding)', b.ok
+  const pavilionArt = (a) => /pavilion_reboot\//.test(was(a.path)) || frNew(a, '/Ch3_the_peoples_pavilion/');
+  check(g, 'every art file is recorded with its artwork status and sha256 (29 integrated Prologue (28 + the corrected bathroom pass slot, no longer a reuse; docs/121) + 30 integrated House + 45 integrated Biology Park + 30 integrated Pavilion images (29 + the FR48 printer pose), 61 Chapter 4 + Staff Pass images ' + CH4_STATUS + ' at their production paths, ' + REDESIGN_SHOWN + ' shown Chapter 4 redesign + quiet alias frames ' + REDESIGN_STATUS + ', 23 conditional references, 9 reused; Chapter 5: 71 story images reconciled with no binding, 58 integrated + 13 reused; its 12 death screens via the death runtime; Chapter 6: 70 story images reconciled, integrated with no binding; its 7 death screens via the death runtime, 8 conditional references; docs/115: 8 inventory images reconciled, integrated with no binding; docs/116: Chapter 7\'s 158 story images reconciled with no binding, 153 integrated + 5 reused, its 8 death screens via the death runtime, 64 conditional references; docs/117: Chapter 8\'s 34 story images reconciled, integrated with no binding, its 4 death screens via the death runtime, 1 conditional reference; docs/119: Chapter 9\'s 11 story images integrated at their canonical paths with no binding)', b.ok
     && ch7Ok(b.meta.art) && ch8Ok(b.meta.art) && ch9Ok(b.meta.art)
-    && b.meta.art.filter((a) => a.status === 'integrated' && !houseArt(a) && !parkArt(a) && !pavilionArt(a) && !ch4Art(a) && !redesignArt(a) && !ch5Art(a) && !ch6Art(a) && !invArt(a) && !ch7Art(a) && !ch8Art(a) && !ch9Art(a)).length === 28 && b.meta.art.filter((a) => a.status === 'integrated' && houseArt(a)).length === 30
+    && b.meta.art.filter((a) => a.status === 'integrated' && !houseArt(a) && !parkArt(a) && !pavilionArt(a) && !ch4Art(a) && !redesignArt(a) && !ch5Art(a) && !ch6Art(a) && !invArt(a) && !ch7Art(a) && !ch8Art(a) && !ch9Art(a)).length === 29 && frOk(b.meta.art) && b.meta.art.filter((a) => a.status === 'integrated' && houseArt(a)).length === 30
     && b.meta.art.filter((a) => a.status === 'integrated' && parkArt(a)).length === 45
-    && b.meta.art.filter((a) => a.status === 'integrated' && pavilionArt(a)).length === 29 && b.meta.art.filter(pavilionArt).length === 29
+    && b.meta.art.filter((a) => a.status === 'integrated' && pavilionArt(a)).length === 30 && b.meta.art.filter(pavilionArt).length === 30 // 29 + the printer pose (docs/121)
     // Game issue #27: Chapter 4 + Staff Pass, reconciled (docs/107 section 11): 61 story images at their production paths
     // with no binding, the 4 docs/137 C3 reuse keys at their sources' files (reused, unbound), and 26 shown conditional
     // references (28 conditional + 2 INSPECT, of which 4 are installed but bound to no moment), each at its approved bytes.
@@ -216,19 +227,19 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
     // Game issue #32: the redesign frames the storyboard selects, at no binding; 23 shown conditional references (26, less the 7
     // superseded by the redesign, now installed but unbound, plus the 4 that re-time a canonical redesign state at a beat).
     && b.meta.art.filter(redesignArt).length === REDESIGN_SHOWN && b.meta.art.filter(redesignArt).every((a) => a.status === REDESIGN_STATUS && !a.binding)
-    && b.meta.art.filter((a) => a.conditional && !ch7Art(a) && !ch8Art(a)).length === 31 // 23 + Chapter 6's 7 bound Focus alternates (docs/114) + the handle-removed cabinet (docs/115)
+    && b.meta.art.filter((a) => a.conditional && !ch7Art(a) && !ch8Art(a) && !frCond(a)).length === 31 // 23 + Chapter 6's 7 bound Focus alternates (docs/114) + the handle-removed cabinet (docs/115)
     // docs/109 section 10: Chapter 5's 71 story images (56 scenes, 1 scene state, 2 poses, 2 conversation backgrounds, 5 slots,
     // 5 inspections), reconciled: no binding, 54 integrated and 17 reused; its 12 death screens are not in build.art; nothing is bound.
     && b.meta.art.filter(ch5Art).length === 71 && b.meta.art.filter(ch5Art).every((a) => !a.binding && a.status === ch5Status(a))
-    && b.meta.art.filter(ch5Art).filter((a) => a.status === 'reused').length === 17
+    && b.meta.art.filter(ch5Art).filter((a) => a.status === 'reused').length === 13 // 17 less the four corrected (docs/121)
     // docs/114 section 14: Chapter 6's 69 story images, reconciled: integrated at the provenance bytes with no binding; its 7 death
     // screens are not in build.art; nothing is bound.
-    && b.meta.art.filter(ch6Art).length === 69 && b.meta.art.filter(ch6Art).every((a) => !a.binding && a.status === 'integrated' && CH6_PROV.some((r) => r.path === a.path && r.sha256 === a.sha256))
+    && b.meta.art.filter(ch6Art).length === 70 && b.meta.art.filter(ch6Art).every((a) => !a.binding && a.status === 'integrated' && CH6_PROV.some((r) => r.path === a.path && r.sha256 === a.sha256))
     // docs/115 section 9: the 8 Chapter 6 inventory images, reconciled: integrated at the provenance bytes with no binding.
     // docs/116 section 14: Chapter 7 too; docs/117 section 13: Chapter 8 too. No reconciled death screen is in build.art. docs/119 section 13:
     // Chapter 9 too: nothing is bound.
     && !b.meta.art.some((a) => a.kind === 'death-screen') && !b.meta.art.some((a) => a.binding) && invOk(b.meta.art)
-    && b.meta.art.filter((a) => a.status === 'reused' && !ch5Art(a) && !ch7Art(a)).length === 9 && b.meta.art.every((a) => a.sha256));
+    && b.meta.art.filter((a) => a.status === 'reused' && !ch5Art(a) && !ch7Art(a)).length === 9 /* 9 before: less the bathroom pass slot, + the pedestal at the public exit (docs/121) */ && b.meta.art.every((a) => a.sha256));
 })();
 
 // 2. Content changes reach the game without engine edits ----------------------------------------
@@ -616,12 +627,12 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   const b = build();
   const gen = b.meta.art.filter((a) => a.status === 'integrated');
   // The House images (docs/92) are pinned twice: by this sha256 and by art/house_of_tomorrow.provenance.json.
-  const prov = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/house_of_tomorrow.provenance.json'), 'utf8')).images.filter((r) => r.id !== 'house_of_tomorrow/chair#default_unrestrained')
-    .concat(JSON.parse(fs.readFileSync(path.join(ROOT, 'art/house_of_tomorrow.batch_b.provenance.json'), 'utf8')).images); // + Batch B lounge/dining views
+  const prov = FR.current(JSON.parse(fs.readFileSync(path.join(ROOT, 'art/house_of_tomorrow.provenance.json'), 'utf8')).images.filter((r) => r.id !== 'house_of_tomorrow/chair#default_unrestrained')
+    .concat(JSON.parse(fs.readFileSync(path.join(ROOT, 'art/house_of_tomorrow.batch_b.provenance.json'), 'utf8')).images)); // + Batch B lounge/dining views
   const houseOk = prov.every((r) => gen.some((a) => a.path === r.path && a.sha256 === r.sha256));
   // docs/102: + the 45 Biology Park story images, pinned by art/biology_park.provenance.json (the 5 death images
   // reach the popup through the death runtime and are checked by validate_ch02_art.js).
-  const park = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/biology_park.provenance.json'), 'utf8')).images.filter((r) => r.kind !== 'death-screen');
+  const park = FR.current(JSON.parse(fs.readFileSync(path.join(ROOT, 'art/biology_park.provenance.json'), 'utf8')).images).filter((r) => r.kind !== 'death-screen');
   const parkOk = park.length === 45 && park.every((r) => gen.some((a) => a.path === r.path && a.sha256 === r.sha256));
   // docs/104 section 8: + the 29 Pavilion images, integrated at their canonical production paths since the
   // integration-status reconciliation (no pending binding), pinned by art/pavilion_reboot.provenance.json.
@@ -633,23 +644,24 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
     .flatMap((f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')).images);
   const cond = ['art/grand_bellevue.conditional-art.json', 'art/catering.conditional-art.json'].flatMap((f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')).references); // + Chapter 6's (docs/114)
   // docs/116: Chapter 7's story images (reconciled, docs/116 section 14) and conditional references are proved by ch7Ok; Chapter 8's (reconciled, docs/117 section 13) by ch8Ok; Chapter 9's (reconciled, docs/119 section 13) by ch9Ok.
-  const appr = b.meta.art.filter((a) => a.status === 'approved' && !ch7Art(a) && !ch8Art(a) && !ch9Art(a));
+  const appr = b.meta.art.filter((a) => a.status === 'approved' && !ch7Art(a) && !ch8Art(a) && !ch9Art(a) && !frCond(a));
   // Game issue #32: every redesign frame the build uses is at the bytes the storyboard integration receipt pins (30 frames).
   const receipt = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/108_ch04_storyboard_integration_receipt_20261201.json'), 'utf8')).frames
     .concat(JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/108_ch04_continuity_owner_approval_receipt_20261202.json'), 'utf8')).aliases.map((x) => ({ path: x.assetPath, sha256: x.sha256 })))
-    .map(relocate); // docs/118: the receipts name the paths before the art/ move
+    .map(relocate) // docs/118: the receipts name the paths before the art/ move
+    .map((r) => ({ ...r, sha256: FR.sha(r.path, r.sha256) })); // docs/121: FR50 corrected the bridal lavatory frame
   const redesignOk = receipt.length === 34 && b.meta.art.filter(redesignArt).length === REDESIGN_SHOWN
     && b.meta.art.filter(redesignArt).every((a) => a.status === REDESIGN_STATUS && !a.binding && receipt.some((r) => r.path === a.path && r.sha256 === a.sha256));
   const ch4Ok = b.meta.art.filter(ch4Art).every((a) => a.status === CH4_STATUS && !a.binding && ch4Prov.some((r) => r.path === a.path && r.sha256 === a.sha256));
   // docs/114 section 14: Chapter 6's 69 story images are integrated at their provenance bytes, with no binding.
-  const ch6Ok = b.meta.art.filter(ch6Art).length === 69 && b.meta.art.filter(ch6Art).every((a) => !a.binding && a.status === 'integrated' && CH6_PROV.some((r) => r.path === a.path && r.sha256 === a.sha256));
+  const ch6Ok = b.meta.art.filter(ch6Art).length === 70 && b.meta.art.filter(ch6Art).every((a) => !a.binding && a.status === 'integrated' && CH6_PROV.some((r) => r.path === a.path && r.sha256 === a.sha256));
   // docs/115 section 9: the 8 Chapter 6 inventory images are integrated at their provenance bytes, with no binding.
   const apprOk = ch4Ok && ch8Ok(b.meta.art) && ch9Ok(b.meta.art) && invOk(b.meta.art) && appr.every((a) => (CH4_STATUS === 'approved' && ch4Art(a)) || (REDESIGN_STATUS === 'approved' && redesignArt(a)) || (a.conditional && cond.some((r) => r.path === a.path && r.sha256 === a.sha256)));
   const pavOk = pav.length === 29 && pav.every((r) => gen.some((a) => a.path === r.path && a.sha256 === r.sha256 && !a.binding));
   // docs/109 section 10: Chapter 5's 71 story images (54 integrated + 17 reused) at their provenance bytes, with no binding.
   const ch5Ok = b.meta.art.filter(ch5Art).length === 71 && b.meta.art.filter(ch5Art).every((a) => !a.binding && a.status === ch5Status(a) && CH5_PROV.some((r) => r.path === a.path && r.sha256 === a.sha256));
-  check(g, 'the build records every story image with its artwork status and sha256 (28 integrated Prologue + 30 integrated House + 45 integrated Biology Park + 29 integrated Pavilion images matching their provenance; 61 Chapter 4 + Staff Pass images ' + CH4_STATUS + ' at their pinned bytes with no binding; ' + REDESIGN_SHOWN + ' Chapter 4 redesign + quiet alias frames ' + REDESIGN_STATUS + ' at their receipt bytes; 54 Chapter 5 story images integrated + 17 reused at their provenance bytes; 69 Chapter 6 story images integrated at their provenance bytes with no binding; 8 Chapter 6 inventory images integrated at their provenance bytes with no binding (docs/115 section 9); Chapter 7\'s 158 story images reconciled (153 integrated + 5 reused, no binding) at their provenance bytes and its 64 conditional references (docs/116 section 14); Chapter 8\'s 34 story images integrated at their provenance bytes with no binding and its 1 conditional reference (docs/117 section 13); Chapter 9\'s 11 story images integrated at their provenance bytes with no binding (docs/119 section 13); otherwise approved only as a conditional reference; none generated)', ch7Ok(b.meta.art) && gen.length === 132 + (CH4_STATUS === 'integrated' ? 61 : 0) + (REDESIGN_STATUS === 'integrated' ? REDESIGN_SHOWN : 0) + 54 /* docs/109 section 10: Chapter 5's integrated story images (17 more are reused) */ + 69 /* docs/114 section 14: Chapter 6's integrated story images */ + 8 /* docs/115 section 9: the Chapter 6 inventory images */ + 153 /* docs/116 section 14: Chapter 7's integrated story images (5 more are reused) */ + 34 /* docs/117 section 13: Chapter 8's integrated story images */ + 11 /* docs/119 section 13: Chapter 9's integrated story images */
-    && appr.length === 31 /* docs/114: + Chapter 6's 7 conditional references; docs/115: + the handle-removed reference */ + (CH4_STATUS === 'approved' ? 61 : 0) + (REDESIGN_STATUS === 'approved' ? REDESIGN_SHOWN : 0) && apprOk && ch5Ok && ch6Ok && redesignOk && prov.length === 30 && houseOk && parkOk && pavOk
+  check(g, 'the build records every story image with its artwork status and sha256 (29 integrated Prologue (28 + the corrected bathroom pass slot, no longer a reuse; docs/121) + 30 integrated House + 45 integrated Biology Park + 30 integrated Pavilion images matching their provenance, corrected ones at their corrected bytes (docs/121); 61 Chapter 4 + Staff Pass images ' + CH4_STATUS + ' at their pinned bytes with no binding; ' + REDESIGN_SHOWN + ' Chapter 4 redesign + quiet alias frames ' + REDESIGN_STATUS + ' at their receipt bytes; 58 Chapter 5 story images integrated + 13 reused at their provenance bytes; 70 Chapter 6 story images integrated at their provenance bytes with no binding; 8 Chapter 6 inventory images integrated at their provenance bytes with no binding (docs/115 section 9); Chapter 7\'s 158 story images reconciled (153 integrated + 5 reused, no binding) at their provenance bytes and its 64 conditional references (docs/116 section 14); Chapter 8\'s 34 story images integrated at their provenance bytes with no binding and its 1 conditional reference (docs/117 section 13); Chapter 9\'s 11 story images integrated at their provenance bytes with no binding (docs/119 section 13); otherwise approved only as a conditional reference; none generated)', ch7Ok(b.meta.art) && gen.length === 134 /* 132 + the bathroom pass slot and the Attendant's printer pose (docs/121) */ + (CH4_STATUS === 'integrated' ? 61 : 0) + (REDESIGN_STATUS === 'integrated' ? REDESIGN_SHOWN : 0) + 58 /* docs/109 section 10, docs/121: Chapter 5's integrated story images (13 more are reused) */ + 70 /* docs/114 section 14, docs/121: Chapter 6's integrated story images */ + 8 /* docs/115 section 9: the Chapter 6 inventory images */ + 153 /* docs/116 section 14: Chapter 7's integrated story images (5 more are reused) */ + 34 /* docs/117 section 13: Chapter 8's integrated story images */ + 11 /* docs/119 section 13: Chapter 9's integrated story images */
+    && appr.length === 31 /* docs/114: + Chapter 6's 7 conditional references; docs/115: + the handle-removed reference */ + (CH4_STATUS === 'approved' ? 61 : 0) + (REDESIGN_STATUS === 'approved' ? REDESIGN_SHOWN : 0) && apprOk && frOk(b.meta.art) && ch5Ok && ch6Ok && redesignOk && prov.length === 30 && houseOk && parkOk && pavOk
     && b.meta.art.every((a) => /^[0-9a-f]{64}$/.test(a.sha256) && typeof a.status === 'string') && !b.meta.art.some((a) => a.status === 'generated'),
     b.meta.art.map((a) => a.status));
   const t = copySource(STORY).edit('artwork.draft.json', (j) => {

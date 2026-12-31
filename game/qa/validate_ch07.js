@@ -36,6 +36,7 @@ const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '../..');
 const Rules = require('../js/rules.js');
+const FR = require('./final_release.js'); // the approved final release corrections (docs/121): FR62, FR63
 const { story, build } = require('../content/story.generated.js');
 
 const results = [];
@@ -58,7 +59,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // docs/119: Chapter 9 integration, pinned to the storyboard review branch integration/ch09-gameplay-20261229 (its activation commit, the
 // last that changes story/). Chapter 7 is untouched by it. Before it: storyboard main 28b984b, the merge of PR #102: art filed by chapter
 // and location (docs/118).
-const LOCK_PIN = 'fa13b6e2a8a315a0915fd75d422d6d09ba74f7e9'; // storyboard main fa13b6e, the merge of PR #106 (the Chapter 9 art reconciliation, docs/119 section 13); before it d2776ee, the merge of PR #105
+const LOCK_PIN = '78e3bfb6e9ca32ac7dcf71626febe01e7fb98e96'; // storyboard review branch integration/final-release-art-20261230 78e3bfb, the final release artwork (docs/121; re-pin to storyboard main after its merge); before it: storyboard main fa13b6e, the merge of PR #106 (the Chapter 9 art reconciliation, docs/119 section 13); before it d2776ee, the merge of PR #105
 const REGISTERED = 'c325308624d511033fa981ee63e46cf896cfd6bc'; // the storyboard revision the PNGs and conditional references were copied from
 const SHA_SET = 'c4c31403d853a7d1d407fdb25c46f56e2d79a3a01878c666c4881b49de6dfaae'; // sha256 of the 161 sorted SHA-256s of CH7_INSTALLATION_MANIFEST_20261219.json records
 const REF_SET = 'df06911c8bb6ea6aca3268c09d2fdb1dfc4faa3b2f99f93150ff3ccfad2d0ed6'; // sha256 of the 69 sorted SHA-256s of CH7_CONDITIONAL_ART_PROPOSAL_20261219.json references
@@ -136,7 +137,7 @@ const scanJson = (v, fn) => JSON.stringify(v, (k, x) => { fn(k, x); return x; })
   check(g, 'every image was copied from the pinned registration and names its review source commit and bytes', imgs.every((i) => i.registered.revision === REGISTERED && /^assets\/selected\/pending-integration\//.test(i.registered.path)
     && /^[0-9a-f]{40}$/.test(i.source.commit) && /^docs\/chapter-07\/artwork\/review\//.test(i.source.path) && i.source.gitBlob === i.gitBlob));
   check(g, 'the five owner-resolved reuses (fb7c632) name their target\'s file, and only those', same(Object.fromEntries(imgs.filter((i) => i.alsoKeys).map((i) => [i.key, i.alsoKeys]).sort()), Object.fromEntries(Object.entries(REUSES).sort())));
-  for (const i of imgs) {
+  for (const i of FR.current(imgs)) { // FR62 (docs/121) corrected the wide Automatic view
     const f = path.join(ROOT, i.path), ok = fs.existsSync(f), buf = ok ? fs.readFileSync(f) : Buffer.alloc(0), p = ok ? png(buf) : {}, rec = record(i.key);
     const alpha = ok && ALPHA.includes(i.kind) ? alphaValues(buf) : null;
     check(g, i.key + ': installed byte for byte at its suggested path, native ' + SIZE[i.kind].join('x') + (ALPHA.includes(i.kind) ? ' RGBA, binary alpha, no hidden colour' : ' opaque') + '; the record integrated at this path, its notes naming these bytes first',
@@ -177,7 +178,7 @@ const scanJson = (v, fn) => JSON.stringify(v, (k, x) => { fn(k, x); return x; })
   check(g, 'scope: Prologue + Chapters 1-9 in the allowlist, the lock and the build; nothing unconsumed', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
   check(g, 'the projection is pinned to storyboard ' + LOCK_PIN.slice(0, 7), LOCK.revision === LOCK_PIN, LOCK.revision);
   check(g, 'Chapter 7 keeps its canonical title and opens at ch7_arrival', (build.chapters.find((c) => c.id === CH) || {}).title === 'Chapter 7 — Going Nowhere' && C7.title === 'Going Nowhere' && C7.start === 'ch7_arrival');
-  check(g, 'Chapter 7 has no pending binding (reconciled, docs/116 section 14; Chapter 8 too, docs/117 section 13; Chapter 9 too, docs/119 section 13); the conditional-art files are listed', !('pendingArtBindings' in SET) && same(SET.conditionalArt, ['art/grand_bellevue.conditional-art.json', 'art/catering.conditional-art.json', COND_FILE, 'art/neighborhood.conditional-art.json']), [SET.pendingArtBindings, SET.conditionalArt]);
+  check(g, 'Chapter 7 has no pending binding (reconciled, docs/116 section 14; Chapter 8 too, docs/117 section 13; Chapter 9 too, docs/119 section 13); the conditional-art files are listed', !('pendingArtBindings' in SET) && same(SET.conditionalArt, ['art/grand_bellevue.conditional-art.json', 'art/catering.conditional-art.json', COND_FILE, 'art/neighborhood.conditional-art.json', 'art/final_release.conditional-art.json']), [SET.pendingArtBindings, SET.conditionalArt]);
   check(g, '19 Chapter 7 cast display names (9 portrait titles, 10 voices from the text)', same(Object.fromEntries(Object.entries(story.cast).filter(([k]) => /^ch7_/.test(k)).map(([k, v]) => [k, v.name]).sort()), Object.fromEntries(Object.entries(CAST).sort())));
   const speakers = new Set(Object.values(N).filter((n) => n.mode === 'dialogue').map((n) => n.speaker));
   check(g, 'the nine portrait speakers each have their portrait on a Chapter 7 background (or whole view); every Chapter 7 speaker has a cast name', PORTRAITS.every((s) => {
@@ -200,7 +201,7 @@ const scanJson = (v, fn) => JSON.stringify(v, (k, x) => { fn(k, x); return x; })
   const built = build.art.filter((a) => paths.has(a.path) && !a.conditional);
   check(g, 'the 158 story-art records (166 less the eight deaths) are built from their canonical paths, unbound: 153 integrated, 5 reused; no binding remains in the build (Chapter 9 reconciled, docs/119 section 13)', built.length === 158
     && built.every((a) => a.binding === undefined) && built.filter((a) => a.status === 'integrated').length === 153 && built.filter((a) => a.status === 'reused').length === 5 && build.art.every((a) => !a.binding), built.length);
-  for (const i of PROV.images) {
+  for (const i of FR.current(PROV.images)) {
     const b = built.filter((a) => a.path === i.path);
     if (i.kind === 'death-screen') check(g, i.key + ' left build.art (the death runtime shows it)', b.length === 0);
     else check(g, i.key + ' is built from its canonical path (no binding) at the approved bytes, integrated', b.length && b.every((a) => a.sha256 === i.sha256 && a.binding === undefined) && b.some((a) => a.status === 'integrated'));
@@ -271,8 +272,9 @@ const FATAL = Object.keys(N).filter((id) => N[id].end && DEATHS.some((e) => e.id
   try { const box = { module: { exports: {} } }; vm.runInNewContext(execFileSync('git', ['show', MAIN + ':game/content/story.generated.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }), box); main = Layout.relocate(box.module.exports.story); } catch (e) { main = null; }
   check(g, 'game main ' + MAIN.slice(0, 7) + '\'s build is readable (git)', !!main);
   if (main) {
+    const was0 = FR.before(story); // the final release artwork corrections (docs/121) undone; validate_final_release.js proves them
     const earlier = ['prologue-00', 'chapter-01', 'chapter-02', 'chapter-03', 'chapter-04', 'chapter-05'];
-    check(g, 'Prologue and Chapters 1-5: every node identical to game main', earlier.every((c) => same(story.chapters[c], main.chapters[c])));
+    check(g, 'Prologue and Chapters 1-5: every node identical to game main', earlier.every((c) => same(was0.chapters[c], main.chapters[c])));
     const changed = Object.keys(N6).filter((id) => !same(N6[id], main.chapters['chapter-06'].nodes[id]));
     check(g, 'Chapter 6: only the four surviving departures changed', same(changed.sort(), Object.keys(DEPARTURES6).sort()) && same(Object.keys(N6).sort(), Object.keys(main.chapters['chapter-06'].nodes).sort()), changed);
     for (const id of Object.keys(DEPARTURES6)) {
@@ -281,7 +283,7 @@ const FATAL = Object.keys(N).filter((id) => N[id].end && DEATHS.some((e) => e.id
         && was.choices.length === 1 && was.choices[0].restart === true && same(now.choices, [{ id: 'continue_to_chapter_07_' + id, kind: 'continue', text: 'CONTINUE', chapter: CH }]));
     }
     const keepAssets = (st) => { const a = JSON.parse(JSON.stringify(st.assets)); const drop = (o) => Object.keys(o || {}).forEach((k) => { if (/transportation\/|^ch7_|neighborhood\/|^home\//.test(k)) delete o[k]; }); ['scenes', 'portraits', 'focus', 'sceneStates', 'artStates'].forEach((k) => drop(a[k])); return a; };
-    check(g, 'every earlier asset (scenes, states, portraits, Focus, conditional art) is unchanged; Chapter 7 only adds its own', same(keepAssets(story), keepAssets(main)));
+    check(g, 'every earlier asset (scenes, states, portraits, Focus, conditional art) is unchanged; Chapter 7 only adds its own', same(keepAssets(was0), keepAssets(main)));
     const ch8 = (k) => /^ch[89]_/.test(k); // Chapter 8's own additions are validate_ch08.js's (docs/117), Chapter 9's flags validate_ch09.js's (docs/119)
     const added = Object.keys(story.items).filter((k) => !main.items[k] && !ch8(k)).sort();
     check(g, 'earlier items unchanged; Chapter 7 adds its five items and the 16 never-obtainable names (ruling 3)', Object.keys(main.items).every((k) => same(story.items[k], main.items[k]))
@@ -407,6 +409,9 @@ const bucketOf = (n) => (n === 0 ? 'none' : n <= 3 ? 'light' : n <= 7 ? 'moderat
     const body = JSON.stringify(N[t.node].text || '');
     const order = [...until].concat(L.filter((x) => x.at.includes(here) && x.beat !== undefined).map((x) => x.beat)).filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => body.indexOf(a) - body.indexOf(b));
     const moments = order.map((_, j) => (nk, text) => nk !== here || order.indexOf(text) < j).concat([() => true]);
+    // A Focus A close-up (FR63, docs/121: the sanitation selector) is drawn on its own surface: the focus selection must name it.
+    const F = N[t.node].mode === 'focus' ? story.assets.artStates['focus:' + N[t.node].focus] || [] : [], close = F.find((x) => x.ref.replace(/_/g, '-') === ref);
+    if (close) return Rules.artAt(story, t).focus.id === close.id;
     return moments.some((m) => { const sel = Rules.artAt(story, t, m).scene;
       return [sel.id].concat(sel.regions).filter(Boolean).some((id) => (L.find((x) => x.id === id) || {}).ref.replace(/_/g, '-') === ref); });
   };

@@ -68,6 +68,10 @@ try {
   const buf = execFileSync('git', ['show', STUDY + ':' + A1_PATH], { cwd: ROOT, maxBuffer: 64 << 20 });
   if (require('crypto').createHash('sha256').update(buf).digest('hex') === A1_SHA) A1 = buf;
 } catch (e) { A1 = null; }
+// A1 shows the picture that was approved with it. FR44 (docs/121) corrected that picture at its path, so the parity
+// check first proves A1 holds exactly the superseded picture, then expects the corrected one in its place.
+const ART0 = (() => { const c = require('./final_release.js').byPath.get(ENTRY.art.path), b = execFileSync('git', ['cat-file', 'blob', c.supersedes.gitBlob], { cwd: ROOT, maxBuffer: 64 << 20 });
+  if (require('crypto').createHash('sha256').update(b).digest('hex') !== c.supersedes.sha256) throw new Error('the superseded ' + ENTRY.art.path + ' is not the recorded one'); return b; })();
 if (!A1) console.log('SKIP A1 parity: the pinned study commit ' + STUDY.slice(0, 8) + ' is not in this clone (geometry is still measured directly)');
 
 // Real states --------------------------------------------------------------------------------------
@@ -244,7 +248,7 @@ async function run(name, base) {
       && (i.getBoundingClientRect().width < i.naturalWidth || i.getBoundingClientRect().height < i.naturalHeight) && i.getBoundingClientRect().width > 0).map((i) => { const b = i.getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; }));
     M.downscaledBoxes = downscaled.length;
     // Pixel measurements on the canonical screenshot.
-    const px = await A.run(async ({ shot, a1, art, frame, popup, downscaled }) => {
+    const px = await A.run(async ({ shot, a1, art, art0, frame, popup, downscaled }) => {
       const inDown = (x, y) => downscaled.some((d) => x >= d[0] && x < d[0] + d[2] && y >= d[1] && y < d[1] + d[3]);
       const S = await pixels(shot); const N = await pixels(art); const F = await pixels(frame);
       const out = {};
@@ -293,7 +297,9 @@ async function run(name, base) {
       out.darkRatio = +(sb / sf).toFixed(4);
       // A1 parity: the popup region (incl. shadow) pixel for pixel, title rows reported apart.
       if (a1) {
-        const A1 = await pixels(a1);
+        const A1 = await pixels(a1), N0 = await pixels(art0); let a1Art = 0;
+        const inArt = (x, y) => x >= 312 && x < 940 && y >= 205 && y < 617;
+        for (let y = 205; y < 617; y++) for (let x = 312; x < 940; x++) { const a = at(A1, x, y), o = at(N0, (x - 312) >> 1, (y - 205) >> 1); if (a[0] !== o[0] || a[1] !== o[1] || a[2] !== o[2]) a1Art++; }
         // The control label faces (owner-locked labels RETRY / CHECKPOINT / EXIT replace the
         // mockup's; EXIT is drawn in the unavailable ink) are reported apart, like the title row.
         const label = (x, y) => [570, 840, 1110].some((bx) => x >= bx + 8 && x < bx + 232 && y >= 669 + 13 && y < 669 + 58);
@@ -301,17 +307,17 @@ async function run(name, base) {
         const textCol = (x, y) => x >= 960 && x < 1620 && y >= 245 && y < 639;
         let n = 0, diff = 0, titleDiff = 0, labelDiff = 0, textDiff = 0, diffOutsideTitle = [];
         for (let y = 135; y < 787; y++) for (let x = 280; x < 1652; x++) {
-          const a = at(S, x, y), b = at(A1, x, y); n++;
+          const a = at(S, x, y), b = inArt(x, y) ? at(N, (x - 312) >> 1, (y - 205) >> 1) : at(A1, x, y); n++;
           if (a[0] !== b[0] || a[1] !== b[1] || a[2] !== b[2]) {
             if (y >= 160 && y < 190) titleDiff++; else if (label(x, y)) labelDiff++; else if (textCol(x, y)) textDiff++; else { diff++; if (diffOutsideTitle.length < 5) diffOutsideTitle.push([x, y]); }
           }
         }
         let bg = 0, bgDiff = 0;
         for (let y = 0; y < 1080; y += 2) for (let x = 0; x < 1920; x += 2) { if (inside(x, y)) continue; bg++; const a = at(S, x, y), b = at(A1, x, y); if (a[0] !== b[0] || a[1] !== b[1] || a[2] !== b[2]) bgDiff++; }
-        out.a1 = { popupPixels: n, diffOutsideTitle: diff, sample: diffOutsideTitle, titleRowDiff: titleDiff, controlLabelDiff: labelDiff, textColumnDiff: textDiff, backdropSampled: bg, backdropDiffer: bgDiff };
+        out.a1 = { a1ArtDiffersFromSuperseded: a1Art, popupPixels: n, diffOutsideTitle: diff, sample: diffOutsideTitle, titleRowDiff: titleDiff, controlLabelDiff: labelDiff, textColumnDiff: textDiff, backdropSampled: bg, backdropDiffer: bgDiff };
       }
       return out;
-    }, { downscaled, shot: b64(canonical), a1: A1 ? b64(A1) : null, art: b64(fs.readFileSync(path.join(ROOT, ENTRY.art.path))), frame: b64(endingFrame), popup: { notice: await page.evaluate(() => { const b = document.getElementById('endNotice').getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; }) } });
+    }, { downscaled, shot: b64(canonical), a1: A1 ? b64(A1) : null, art: b64(fs.readFileSync(path.join(ROOT, ENTRY.art.path))), art0: b64(ART0), frame: b64(endingFrame), popup: { notice: await page.evaluate(() => { const b = document.getElementById('endNotice').getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; }) } });
     M.canonical = px;
     C('popup frame edge at 280,135 .. 1639,774 (1360x640), nothing of it outside; centre y=455', px.corners.every((c) => c === '#19393e') && px.outside.every((c) => c !== '#19393e') && px.centreY === 455, px);
     C('12px popup shadow to 1651,786', px.shadow[0] === '#101e22' && px.shadow[1] === '#101e22' && px.shadow[2], px.shadow);
@@ -325,7 +331,7 @@ async function run(name, base) {
       px.backdrop.inexactElsewhere === 0 && px.backdrop.lighter === 0 && px.backdrop.exact / px.backdrop.blocks >= 0.97, px.backdrop);
     C('backdrop darkened to 35% of the real frame (65% darker): luminance ratio 0.35 +- 0.01', Math.abs(px.darkRatio - 0.35) <= 0.01, px.darkRatio);
     if (px.a1) {
-      C('A1 parity: every popup pixel (frame, shadow, art, separator, control boxes) identical to the approved A1 except the title row, the control label faces and the canonical text column', px.a1.diffOutsideTitle === 0, px.a1);
+      C('A1 parity: every popup pixel (frame, shadow, art, separator, control boxes) identical to the approved A1 except the title row, the control label faces and the canonical text column; its picture is exactly the one FR44 superseded, and the corrected one stands in its place (docs/121)', px.a1.diffOutsideTitle === 0 && px.a1.a1ArtDiffersFromSuperseded === 0, px.a1);
       C('A1 parity: the text column differs (canonical draft subtitle + narrative replace the mockup copy; measured for owner review)', px.a1.textColumnDiff > 0, px.a1);
       C('A1 parity: the control label faces differ only because the owner-locked labels / EXIT\'s unavailable ink replace the mockup\'s', px.a1.controlLabelDiff > 0 && px.a1.controlLabelDiff < 12000, px.a1);
       C('A1 parity: the title row differs only because the brief\'s title adds a period (re-centred)', px.a1.titleRowDiff > 0 && px.a1.titleRowDiff < 4000, px.a1);
@@ -528,9 +534,9 @@ function engineCauses() {
   const buf = fs.readFileSync(path.join(ROOT, ENTRY.art.path));
   // Game issue #27: + the four Chapter 4 deaths (6 -> 10). docs/109: + the twelve Chapter 5 deaths (10 -> 22).
   // docs/116: + the eight Chapter 7 deaths (29 -> 37). docs/117: + the four Chapter 8 deaths (37 -> 41). docs/119: + Chapter 9's one death (41 -> 42).
-  check('node', g, 'every canonical death entry is opted in (canonical *: 42, with Chapters 4-9; docs/114, docs/116, docs/117, docs/119); the shared chapter-01:exit_chair_fatal art is the approved native PNG (sha256 7f469efa..., 314x206, 2x)', ENTRIES.length === CANON.entries.length && ENTRIES.length === 42 && ENTRIES.filter((e) => /^chapter-05:/.test(e.id)).length === 12 && ENTRIES.filter((e) => /^chapter-06:/.test(e.id)).length === 7 && ENTRIES.filter((e) => /^chapter-07:/.test(e.id)).length === 8 && ENTRIES.filter((e) => /^chapter-08:/.test(e.id)).length === 4 && ENTRIES.filter((e) => /^chapter-09:/.test(e.id)).length === 1 && !!ENTRY
+  check('node', g, 'every canonical death entry is opted in (canonical *: 42, with Chapters 4-9; docs/114, docs/116, docs/117, docs/119); the shared chapter-01:exit_chair_fatal art is the approved native PNG (as corrected, docs/121 FR44; before it 7f469efa..., 314x206, 2x)', ENTRIES.length === CANON.entries.length && ENTRIES.length === 42 && ENTRIES.filter((e) => /^chapter-05:/.test(e.id)).length === 12 && ENTRIES.filter((e) => /^chapter-06:/.test(e.id)).length === 7 && ENTRIES.filter((e) => /^chapter-07:/.test(e.id)).length === 8 && ENTRIES.filter((e) => /^chapter-08:/.test(e.id)).length === 4 && ENTRIES.filter((e) => /^chapter-09:/.test(e.id)).length === 1 && !!ENTRY
     && JSON.stringify(ENTRY.when) === JSON.stringify({ end: 'chapter-01:exit_chair_fatal' })
-    && require('crypto').createHash('sha256').update(buf).digest('hex') === ENTRY.art.sha256 && ENTRY.art.sha256 === '7f469efa40548568af5dfe3c11602b9c6293282d9574caa5f36fc37113e72d9c'
+    && require('crypto').createHash('sha256').update(buf).digest('hex') === ENTRY.art.sha256 && ENTRY.art.sha256 === require('./final_release.js').sha(ENTRY.art.path, '7f469efa40548568af5dfe3c11602b9c6293282d9574caa5f36fc37113e72d9c')
     && buf.readUInt32BE(16) === 314 && buf.readUInt32BE(20) === 206 && ENTRY.art.scale === 2);
   check('node', g, 'the game keeps NO story-authored popup field: no title, subtitle, body, art or when in end-presentations.review.js', DATA.entries.every((r) => ['title', 'subtitle', 'body', 'art', 'when'].every((k) => !(k in r))));
   const ce = CANON.entries.map((e) => JSON.stringify([e.id, e.when, e.title, e.subtitle, e.body])).join(), ee = EXPORT.entries.map((e) => JSON.stringify([e.id, e.when, e.title, e.subtitle, e.body])).join();

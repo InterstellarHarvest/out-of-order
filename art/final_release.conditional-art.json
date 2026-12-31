@@ -1,0 +1,249 @@
+{
+  "schema": "cyoa-conditional-art-v1",
+  "about": "GAME-OWNED conditional art dispatch for the final release corrections FR62, FR63 and FR64 (game docs/121): exactly the storyboard proposal docs/final-release/FINAL_RELEASE_CONDITIONAL_ART_162.json. Three regions over the automobile approach show what the Lost Property counter shows from close by, under the same conditions; the sanitation selector close-up follows ch7_car_sanitation_mode; the street lamp is lit once the rubber band holds its button. Six approved images, copied byte for byte.",
+  "storyboard": {
+    "repo": "InterstellarHarvest/CYOA-storyboard",
+    "revision": "75081737ec98f2148992de3d39d987748670a7f9"
+  },
+  "references": [
+    {
+      "id": "auto_approach_wood",
+      "surface": "scene",
+      "base": "transportation/auto_approach",
+      "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_wood.png",
+      "sha256": "1f308f482af941445f3498f2e2a7ae44c68feb488b614bea194e572fb946bfa3",
+      "gitBlob": "d4b69fb70bdadce8a5116435a124aabe3f501b6e",
+      "width": 314,
+      "height": 206,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/final-release/chapter-07/auto_approach_wood.png",
+        "review": {
+          "repo": "InterstellarHarvest/out-of-order",
+          "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+          "path": "docs/artwork-polish/D/v01/FR62-Ball.png",
+          "gitBlob": "d4b69fb70bdadce8a5116435a124aabe3f501b6e"
+        }
+      }
+    },
+    {
+      "id": "auto_approach_periscope_taken",
+      "surface": "scene",
+      "base": "transportation/auto_approach",
+      "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_periscope_taken.png",
+      "sha256": "c126b6e7b58aabd10cd470a89e8fe7afd847f05f81a9c0e60ad96eae704ebaa9",
+      "gitBlob": "ce373bb1420665ddb21cdc7abc6dbd8ff02eb410",
+      "width": 314,
+      "height": 206,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/final-release/chapter-07/auto_approach_periscope_taken.png",
+        "review": {
+          "repo": "InterstellarHarvest/out-of-order",
+          "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+          "path": "docs/artwork-polish/D/v01/FR62-Taken.png",
+          "gitBlob": "ce373bb1420665ddb21cdc7abc6dbd8ff02eb410"
+        }
+      }
+    },
+    {
+      "id": "auto_approach_fedora",
+      "surface": "scene",
+      "base": "transportation/auto_approach",
+      "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_fedora.png",
+      "sha256": "14a5c04c9a932217a31e2a1df37b67cd98595801436680c0284a7da2c59d4dc6",
+      "gitBlob": "7c7a083fe130ba397fea0445b6ce5e7db5ab76c9",
+      "width": 314,
+      "height": 206,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/final-release/chapter-07/auto_approach_fedora.png",
+        "review": {
+          "repo": "InterstellarHarvest/out-of-order",
+          "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+          "path": "docs/artwork-polish/D/v01/FR62-Hat.png",
+          "gitBlob": "7c7a083fe130ba397fea0445b6ce5e7db5ab76c9"
+        }
+      }
+    },
+    {
+      "id": "car_toilet_convenience_manual",
+      "surface": "focus",
+      "base": "transportation/car_toilet/convenience",
+      "path": "art/focus/Ch7_going_nowhere/car/car_toilet_convenience_manual.png",
+      "sha256": "475e6ee12a6c2d97c6fb848a212ef9eec1ed6cef8832bd6cfbf8cbf55f465f07",
+      "gitBlob": "5db0725bb1035d1df3860909db6bab887603b2c8",
+      "width": 564,
+      "height": 278,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/final-release/chapter-07/car_toilet_convenience_manual.png",
+        "review": {
+          "repo": "InterstellarHarvest/out-of-order",
+          "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+          "path": "docs/artwork-polish/D/v01/FR63-Manual.png",
+          "gitBlob": "5db0725bb1035d1df3860909db6bab887603b2c8"
+        }
+      }
+    },
+    {
+      "id": "car_toilet_convenience_purge",
+      "surface": "focus",
+      "base": "transportation/car_toilet/convenience",
+      "path": "art/focus/Ch7_going_nowhere/car/car_toilet_convenience_purge.png",
+      "sha256": "a636742ff969736cd6c102de994b87047032a8121f5a37b4ba4f20fbf40090de",
+      "gitBlob": "f8e97c649764c40e70b054926ff18d5e2033f3d3",
+      "width": 564,
+      "height": 278,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/final-release/chapter-07/car_toilet_convenience_purge.png",
+        "review": {
+          "repo": "InterstellarHarvest/out-of-order",
+          "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+          "path": "docs/artwork-polish/D/v01/FR63-Purge.png",
+          "gitBlob": "f8e97c649764c40e70b054926ff18d5e2033f3d3"
+        }
+      }
+    },
+    {
+      "id": "street_lighting_band",
+      "surface": "scene",
+      "base": "neighborhood/street_lighting",
+      "path": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/street_lighting_band.png",
+      "sha256": "4eff6bf9af02c2246fcd31f68e9f16d3f30538836c81e2c627bf2083e186bdb4",
+      "gitBlob": "8b90923528fb57dec2d0663ced0a453ee641078f",
+      "width": 314,
+      "height": 206,
+      "source": {
+        "repo": "InterstellarHarvest/CYOA-storyboard",
+        "revision": "75081737ec98f2148992de3d39d987748670a7f9",
+        "path": "tools/prologue-art-lab/assets/approved/conditional-production-references/final-release/chapter-08/street_lighting_band.png",
+        "review": {
+          "repo": "InterstellarHarvest/out-of-order",
+          "commit": "896fb9b76186d7cef98809c800de170c4907d0d8",
+          "path": "docs/artwork-polish/E/v01/FR64.png",
+          "gitBlob": "8b90923528fb57dec2d0663ced0a453ee641078f"
+        }
+      }
+    }
+  ],
+  "states": {
+    "scene:transportation/auto_approach": [
+      {
+        "id": "wood_waiting",
+        "ref": "auto_approach_wood",
+        "at": [
+          "chapter-07:ch7_auto_approach"
+        ],
+        "if": {
+          "flag": "ch7_wood_in_transit"
+        },
+        "region": [
+          152,
+          136,
+          9,
+          10
+        ]
+      },
+      {
+        "id": "periscope_taken",
+        "ref": "auto_approach_periscope_taken",
+        "at": [
+          "chapter-07:ch7_auto_approach"
+        ],
+        "if": {
+          "flag": "ch7_periscope_acquired"
+        },
+        "region": [
+          278,
+          125,
+          24,
+          28
+        ]
+      },
+      {
+        "id": "fedora_left_reach",
+        "ref": "auto_approach_fedora",
+        "at": [
+          "chapter-07:ch7_auto_approach"
+        ],
+        "if": {
+          "passed": "ch7_hat_retrieval_reach",
+          "lacks": "ch7_brown_fedora"
+        },
+        "region": [
+          226,
+          125,
+          21,
+          15
+        ]
+      },
+      {
+        "id": "fedora_left_boathook",
+        "ref": "auto_approach_fedora",
+        "at": [
+          "chapter-07:ch7_auto_approach"
+        ],
+        "if": {
+          "passed": "ch7_hat_retrieval_boathook",
+          "lacks": "ch7_brown_fedora"
+        },
+        "region": [
+          226,
+          125,
+          21,
+          15
+        ]
+      }
+    ],
+    "focus:transportation/car_toilet/convenience": [
+      {
+        "id": "selector_manual",
+        "ref": "car_toilet_convenience_manual",
+        "at": [
+          "chapter-07:ch7_car_toilet"
+        ],
+        "if": {
+          "flagIs": [
+            "ch7_car_sanitation_mode",
+            "manual"
+          ]
+        }
+      },
+      {
+        "id": "selector_purge",
+        "ref": "car_toilet_convenience_purge",
+        "at": [
+          "chapter-07:ch7_car_toilet"
+        ],
+        "if": {
+          "flagIs": [
+            "ch7_car_sanitation_mode",
+            "purge"
+          ]
+        }
+      }
+    ],
+    "scene:neighborhood/street_lighting": [
+      {
+        "id": "rubber_band",
+        "ref": "street_lighting_band",
+        "at": [
+          "chapter-08:ch8_lighting_passed"
+        ],
+        "if": {
+          "flagIs": [
+            "ch8_lighting_route",
+            "band"
+          ]
+        }
+      }
+    ]
+  }
+}

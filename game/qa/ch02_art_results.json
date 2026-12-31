@@ -1,0 +1,1661 @@
+{
+  "schema": "cyoa-ch02-art-validation-v1",
+  "total": 326,
+  "passed": 326,
+  "groups": {
+    "intake": {
+      "total": 153,
+      "passed": 153
+    },
+    "registry": {
+      "total": 101,
+      "passed": 101
+    },
+    "bindings": {
+      "total": 5,
+      "passed": 5
+    },
+    "routes": {
+      "total": 66,
+      "passed": 66
+    },
+    "scope": {
+      "total": 1,
+      "passed": 1
+    }
+  },
+  "routes": 57,
+  "states": 982,
+  "results": [
+    {
+      "group": "intake",
+      "name": "the provenance record pins 50 images (docs/108: 50 approved Chapter 2 records)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "28 scenes, 2 portrait backgrounds, 2 portraits, 5 item slots, 5 item inspects, 3 Focus A, 5 death screens",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/deaths/Ch2_biology_park/classified_as_compost.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/deaths/Ch2_biology_park/classified_as_compost.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/deaths/Ch2_biology_park/classified_as_compost.png: byte-identical to its selection 29cf835:A-classified-as-compost.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/deaths/Ch2_biology_park/new_arrival.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/deaths/Ch2_biology_park/new_arrival.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/deaths/Ch2_biology_park/new_arrival.png: byte-identical to its selection 29cf835:B-new-arrival.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/deaths/Ch2_biology_park/personal_growth.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/deaths/Ch2_biology_park/personal_growth.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/deaths/Ch2_biology_park/personal_growth.png: byte-identical to its selection 29cf835:C-personal-growth.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/deaths/Ch2_biology_park/reclassified.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/deaths/Ch2_biology_park/reclassified.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/deaths/Ch2_biology_park/reclassified.png: byte-identical to its selection 29cf835:D-reclassified.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/deaths/Ch2_biology_park/site_improvement.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/deaths/Ch2_biology_park/site_improvement.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/deaths/Ch2_biology_park/site_improvement.png: byte-identical to its selection 29cf835:E-site-improvement.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/focus/Ch2_biology_park/customs/aid_box_open.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/focus/Ch2_biology_park/customs/aid_box_open.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/focus/Ch2_biology_park/customs/aid_box_open.png: byte-identical to its selection 7ea47f6:A-public-aid-box-focus.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/focus/Ch2_biology_park/maintenance/decontamination_kit_open.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/focus/Ch2_biology_park/maintenance/decontamination_kit_open.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/focus/Ch2_biology_park/maintenance/decontamination_kit_open.png: byte-identical to its selection 7ea47f6:D-maintenance-decontamination-focus.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/focus/Ch2_biology_park/customs/exposure_dispenser_open.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/focus/Ch2_biology_park/customs/exposure_dispenser_open.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/focus/Ch2_biology_park/customs/exposure_dispenser_open.png: byte-identical to its selection 7ea47f6:G-customs-exposure-dispenser-focus.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/acting_director_badge_inspect.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/acting_director_badge_inspect.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/acting_director_badge_inspect.png: byte-identical to its selection db91a0a:B-acting-director-badge-inspect.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/acting_director_badge_slot.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/acting_director_badge_slot.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/acting_director_badge_slot.png: byte-identical to its selection db91a0a:A-acting-director-badge-slot.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_customs_inspect.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_customs_inspect.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_customs_inspect.png: byte-identical to its selection 2711cb1:I-customs-antidote-inspect-background-polish-v01.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_customs_slot.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_customs_slot.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_customs_slot.png: byte-identical to its selection 7ea47f6:H-customs-antidote-slot.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_maintenance_inspect.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_maintenance_inspect.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_maintenance_inspect.png: byte-identical to its selection 7ea47f6:F-maintenance-antidote-inspect.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_maintenance_slot.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_maintenance_slot.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_maintenance_slot.png: byte-identical to its selection 7ea47f6:E-maintenance-antidote-slot.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_public_inspect.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_public_inspect.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_public_inspect.png: byte-identical to its selection 7ea47f6:C-public-antidote-inspect.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_public_slot.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_public_slot.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_public_slot.png: byte-identical to its selection 7ea47f6:B-public-antidote-slot.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/certified_seed_canister_inspect.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/certified_seed_canister_inspect.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/certified_seed_canister_inspect.png: byte-identical to its selection db91a0a:D-certified-seed-canister-inspect.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/certified_seed_canister_slot.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/certified_seed_canister_slot.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/items/Ch2_biology_park/certified_seed_canister_slot.png: byte-identical to its selection db91a0a:C-certified-seed-canister-slot.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/concourse/concourse_crash_background.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/concourse/concourse_crash_background.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/concourse/concourse_crash_background.png: byte-identical to its selection 9b0d3a3:D-concourse-portrait-background.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/portraits/Ch2_biology_park/courtesy_conductor/courtesy_conductor_talking.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/portraits/Ch2_biology_park/courtesy_conductor/courtesy_conductor_talking.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/portraits/Ch2_biology_park/courtesy_conductor/courtesy_conductor_talking.png: byte-identical to its selection 9b0d3a3:E-courtesy-conductor-talking.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/groundskeeper_background.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/groundskeeper_background.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/groundskeeper_background.png: byte-identical to its selection 24434cb:F-groundskeeper-background.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/portraits/Ch2_biology_park/groundskeeper/groundskeeper_idle.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/portraits/Ch2_biology_park/groundskeeper/groundskeeper_idle.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/portraits/Ch2_biology_park/groundskeeper/groundskeeper_idle.png: byte-identical to its selection 24434cb:G-groundskeeper-foreground.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/tram/abandoned_station.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/tram/abandoned_station.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/tram/abandoned_station.png: byte-identical to its selection 9b0d3a3:F-abandoned-station.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/customs/agricultural_customs.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/customs/agricultural_customs.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/customs/agricultural_customs.png: byte-identical to its selection a9b3817:D-agricultural-customs.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/control_tower/authorization_archive.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/control_tower/authorization_archive.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/control_tower/authorization_archive.png: byte-identical to its selection 009c5af:A-authorization-archive.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/central_flower.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/central_flower.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/central_flower.png: byte-identical to its selection 009c5af:B-central-flower.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/concourse/concourse_crash.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/concourse/concourse_crash.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/concourse/concourse_crash.png: byte-identical to its selection 9b0d3a3:C-concourse-crash.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/control_tower/control_tower.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/control_tower/control_tower.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/control_tower/control_tower.png: byte-identical to its selection ed098ee:A-control-tower.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/entrance/conveniences_bureau.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/entrance/conveniences_bureau.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/entrance/conveniences_bureau.png: byte-identical to its selection 24434cb:A-conveniences-bureau.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/damaged_walkway.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/damaged_walkway.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/damaged_walkway.png: byte-identical to its selection ed098ee:D-damaged-walkway.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/concourse/exposition_concourse.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/concourse/exposition_concourse.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/concourse/exposition_concourse.png: byte-identical to its selection a9b3817:E-exposition-concourse.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/entrance/formal_entrance.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/entrance/formal_entrance.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/entrance/formal_entrance.png: byte-identical to its selection 24434cb:C-formal-entrance.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/groundskeeper.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/groundskeeper.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/groundskeeper.png: byte-identical to its selection 896fb9b:FR47.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/jungle_junction.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/jungle_junction.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/jungle_junction.png: byte-identical to its selection 24434cb:E-jungle-junction.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/maintenance/lower_irrigation.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/maintenance/lower_irrigation.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/maintenance/lower_irrigation.png: byte-identical to its selection a9b3817:A-lower-irrigation.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/maintenance/maintenance_exit.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/maintenance/maintenance_exit.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/maintenance/maintenance_exit.png: byte-identical to its selection a9b3817:C-maintenance-exit.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/moving_forest.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/moving_forest.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/moving_forest.png: byte-identical to its selection ed098ee:E-moving-forest.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/tram/overgrown_tram.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/tram/overgrown_tram.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/tram/overgrown_tram.png: byte-identical to its selection ed098ee:F-overgrown-tram.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/planting_hopper.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/planting_hopper.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/planting_hopper.png: byte-identical to its selection 009c5af:F-planting-hopper.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/planting_machine.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/planting_machine.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/planting_machine.png: byte-identical to its selection 009c5af:D-planting-machine.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/customs/public_exit.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/customs/public_exit.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/customs/public_exit.png: byte-identical to its selection a9b3817:B-public-exit.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/tram/reserve_siding.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/tram/reserve_siding.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/tram/reserve_siding.png: byte-identical to its selection 9b0d3a3:A-reserve-siding.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/tram/reserve_tram.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/tram/reserve_tram.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/tram/reserve_tram.png: byte-identical to its selection 9b0d3a3:B-reserve-tram.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/control_tower/sensor_gallery.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/control_tower/sensor_gallery.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/control_tower/sensor_gallery.png: byte-identical to its selection ed098ee:G-sensor-gallery.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/maintenance/service_entry.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/maintenance/service_entry.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/maintenance/service_entry.png: byte-identical to its selection 24434cb:D-service-entry.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/sorting_conveyor.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/sorting_conveyor.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/sorting_conveyor.png: byte-identical to its selection 009c5af:E-sorting-conveyor.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/spore_garden.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/spore_garden.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/spore_garden.png: byte-identical to its selection ed098ee:B-spore-garden.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/tram/tour_tram.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/tram/tour_tram.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/tram/tour_tram.png: byte-identical to its selection ed098ee:C-tour-tram.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/translator_machine.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/translator_machine.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/gardens/translator_machine.png: byte-identical to its selection 009c5af:C-translator-machine.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/waste_chute.png: sha256, git blob, bytes, size and colour type as recorded and as the contract requires",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/waste_chute.png: copied from an immutable registered selection (full commit, review path, no originals/source masters)",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "art/scenes/Ch2_biology_park/planting/waste_chute.png: byte-identical to its selection 009c5af:G-waste-chute.png",
+      "ok": true
+    },
+    {
+      "group": "intake",
+      "name": "every source selection was available and compared byte for byte (50/50)",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "deathScreens:biology_park/classified_as_compost is registered at art/deaths/Ch2_biology_park/classified_as_compost.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "deathScreens:biology_park/new_arrival is registered at art/deaths/Ch2_biology_park/new_arrival.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "deathScreens:biology_park/personal_growth is registered at art/deaths/Ch2_biology_park/personal_growth.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "deathScreens:biology_park/reclassified is registered at art/deaths/Ch2_biology_park/reclassified.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "deathScreens:biology_park/site_improvement is registered at art/deaths/Ch2_biology_park/site_improvement.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "focus:biology_park/public_exit/aid_box_open is registered at art/focus/Ch2_biology_park/customs/aid_box_open.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "focus:biology_park/maintenance_exit/decontamination_kit_open is registered at art/focus/Ch2_biology_park/maintenance/decontamination_kit_open.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "focus:biology_park/agricultural_customs/exposure_dispenser_open is registered at art/focus/Ch2_biology_park/customs/exposure_dispenser_open.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "items:acting_director_badge#inspect is registered at art/items/Ch2_biology_park/acting_director_badge_inspect.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "items:acting_director_badge#slot is registered at art/items/Ch2_biology_park/acting_director_badge_slot.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "items:botanical_antidote_customs#inspect is registered at art/items/Ch2_biology_park/botanical_antidote_customs_inspect.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "items:botanical_antidote_customs#slot is registered at art/items/Ch2_biology_park/botanical_antidote_customs_slot.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "items:botanical_antidote_maintenance#inspect is registered at art/items/Ch2_biology_park/botanical_antidote_maintenance_inspect.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "items:botanical_antidote_maintenance#slot is registered at art/items/Ch2_biology_park/botanical_antidote_maintenance_slot.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "items:botanical_antidote_public#inspect is registered at art/items/Ch2_biology_park/botanical_antidote_public_inspect.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "items:botanical_antidote_public#slot is registered at art/items/Ch2_biology_park/botanical_antidote_public_slot.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "items:certified_seed_canister#inspect is registered at art/items/Ch2_biology_park/certified_seed_canister_inspect.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "items:certified_seed_canister#slot is registered at art/items/Ch2_biology_park/certified_seed_canister_slot.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/concourse_crash#portraitBackground is registered at art/scenes/Ch2_biology_park/concourse/concourse_crash_background.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "portraits:courtesy_conductor:talking is registered at art/portraits/Ch2_biology_park/courtesy_conductor/courtesy_conductor_talking.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/groundskeeper#portraitBackground is registered at art/scenes/Ch2_biology_park/planting/groundskeeper_background.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "portraits:groundskeeper:idle is registered at art/portraits/Ch2_biology_park/groundskeeper/groundskeeper_idle.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/abandoned_station is registered at art/scenes/Ch2_biology_park/tram/abandoned_station.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/agricultural_customs is registered at art/scenes/Ch2_biology_park/customs/agricultural_customs.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/authorization_archive is registered at art/scenes/Ch2_biology_park/control_tower/authorization_archive.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/central_flower is registered at art/scenes/Ch2_biology_park/gardens/central_flower.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/concourse_crash is registered at art/scenes/Ch2_biology_park/concourse/concourse_crash.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/control_tower is registered at art/scenes/Ch2_biology_park/control_tower/control_tower.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/conveniences_bureau is registered at art/scenes/Ch2_biology_park/entrance/conveniences_bureau.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/damaged_walkway is registered at art/scenes/Ch2_biology_park/gardens/damaged_walkway.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/exposition_concourse is registered at art/scenes/Ch2_biology_park/concourse/exposition_concourse.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/formal_entrance is registered at art/scenes/Ch2_biology_park/entrance/formal_entrance.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/groundskeeper is registered at art/scenes/Ch2_biology_park/planting/groundskeeper.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/jungle_junction is registered at art/scenes/Ch2_biology_park/gardens/jungle_junction.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/lower_irrigation is registered at art/scenes/Ch2_biology_park/maintenance/lower_irrigation.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/maintenance_exit is registered at art/scenes/Ch2_biology_park/maintenance/maintenance_exit.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/moving_forest is registered at art/scenes/Ch2_biology_park/gardens/moving_forest.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/overgrown_tram is registered at art/scenes/Ch2_biology_park/tram/overgrown_tram.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/planting_hopper is registered at art/scenes/Ch2_biology_park/planting/planting_hopper.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/planting_machine is registered at art/scenes/Ch2_biology_park/planting/planting_machine.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/public_exit is registered at art/scenes/Ch2_biology_park/customs/public_exit.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/reserve_siding is registered at art/scenes/Ch2_biology_park/tram/reserve_siding.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/reserve_tram is registered at art/scenes/Ch2_biology_park/tram/reserve_tram.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/sensor_gallery is registered at art/scenes/Ch2_biology_park/control_tower/sensor_gallery.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/service_entry is registered at art/scenes/Ch2_biology_park/maintenance/service_entry.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/sorting_conveyor is registered at art/scenes/Ch2_biology_park/planting/sorting_conveyor.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/spore_garden is registered at art/scenes/Ch2_biology_park/gardens/spore_garden.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/tour_tram is registered at art/scenes/Ch2_biology_park/tram/tour_tram.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/translator_machine is registered at art/scenes/Ch2_biology_park/gardens/translator_machine.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "scenes:biology_park/waste_chute is registered at art/scenes/Ch2_biology_park/planting/waste_chute.png with a selected status",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "deathScreens:biology_park/classified_as_compost: the death runtime hands the popup exactly this file and hash",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "deathScreens:biology_park/new_arrival: the death runtime hands the popup exactly this file and hash",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "deathScreens:biology_park/personal_growth: the death runtime hands the popup exactly this file and hash",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "deathScreens:biology_park/reclassified: the death runtime hands the popup exactly this file and hash",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "deathScreens:biology_park/site_improvement: the death runtime hands the popup exactly this file and hash",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/focus/Ch2_biology_park/customs/aid_box_open.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/focus/Ch2_biology_park/maintenance/decontamination_kit_open.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/focus/Ch2_biology_park/customs/exposure_dispenser_open.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/items/Ch2_biology_park/acting_director_badge_inspect.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/items/Ch2_biology_park/acting_director_badge_slot.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_customs_inspect.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_customs_slot.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_maintenance_inspect.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_maintenance_slot.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_public_inspect.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/items/Ch2_biology_park/botanical_antidote_public_slot.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/items/Ch2_biology_park/certified_seed_canister_inspect.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/items/Ch2_biology_park/certified_seed_canister_slot.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/concourse/concourse_crash_background.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/portraits/Ch2_biology_park/courtesy_conductor/courtesy_conductor_talking.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/planting/groundskeeper_background.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/portraits/Ch2_biology_park/groundskeeper/groundskeeper_idle.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/tram/abandoned_station.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/customs/agricultural_customs.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/control_tower/authorization_archive.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/gardens/central_flower.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/concourse/concourse_crash.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/control_tower/control_tower.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/entrance/conveniences_bureau.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/gardens/damaged_walkway.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/concourse/exposition_concourse.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/entrance/formal_entrance.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/planting/groundskeeper.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/gardens/jungle_junction.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/maintenance/lower_irrigation.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/maintenance/maintenance_exit.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/gardens/moving_forest.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/tram/overgrown_tram.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/planting/planting_hopper.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/planting/planting_machine.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/customs/public_exit.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/tram/reserve_siding.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/tram/reserve_tram.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/control_tower/sensor_gallery.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/maintenance/service_entry.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/planting/sorting_conveyor.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/gardens/spore_garden.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/tram/tour_tram.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/gardens/translator_machine.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "art/scenes/Ch2_biology_park/planting/waste_chute.png is used by the generated story",
+      "ok": true
+    },
+    {
+      "group": "registry",
+      "name": "no review/ or pending-integration path is used at runtime",
+      "ok": true
+    },
+    {
+      "group": "bindings",
+      "name": "every Chapter 2 scene, scene state, conversation layer and Focus A key resolves to production art (35 keys)",
+      "ok": true
+    },
+    {
+      "group": "bindings",
+      "name": "every Chapter 2 item has slot and inspect art (5 items)",
+      "ok": true
+    },
+    {
+      "group": "bindings",
+      "name": "every Biology Park file the story uses is pinned in the provenance record",
+      "ok": true
+    },
+    {
+      "group": "bindings",
+      "name": "all five Chapter 2 deaths carry selected art in the runtime (no empty frame left)",
+      "ok": true
+    },
+    {
+      "group": "bindings",
+      "name": "death popup copy is Story Director-approved and ready for gameplay (popupStatus owner-approved, readyForGameplay)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "review_tower_trace_courier_carry: every state shows only pinned production art (16 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "director_badge_tower_cease_maintenance: every state shows only pinned production art (15 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "director_refers_dispute_then_appeal: every state shows only pinned production art (18 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "stapler_jam_pass: every state shows only pinned production art (15 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "stapler_jam_fail_sorter_escape: every state shows only pinned production art (16 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "stapler_jam_fail_sorter_fatal: every state shows only pinned production art (6 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "stapler_jam_fail_sorter_fatal: ends at fatal_sorter with its own popup image",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "hopper_fatal: every state shows only pinned production art (5 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "hopper_fatal: ends at fatal_hopper with its own popup image",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "spore_infected_thorn_infected_breakout_fatal: every state shows only pinned production art (17 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "spore_infected_thorn_infected_breakout_fatal: ends at fatal_transformation with its own popup image",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "spore_only_breakout_fatal: every state shows only pinned production art (16 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "spore_only_breakout_fatal: ends at fatal_transformation with its own popup image",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "walkway_pass_forest_overhead_biology_appeal_spore_free: every state shows only pinned production art (19 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "walkway_fail_forest_fall_markers: every state shows only pinned production art (19 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "forest_markers_sensor_gallery_thorn_free: every state shows only pinned production art (19 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "thorn_pass_uninfected_breakout_fail_chute_pass: every state shows only pinned production art (21 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "uninfected_breakout_fail_chute_fatal: every state shows only pinned production art (16 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "uninfected_breakout_fail_chute_fatal: ends at fatal_planting with its own popup image",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "planting_breakout_pass_infected_survives: every state shows only pinned production art (18 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "stapler_form_interlock_consumes_stapler: every state shows only pinned production art (17 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "equipment_interlock_registered: every state shows only pinned production art (17 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "director_override_interlock: every state shows only pinned production art (19 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "tram_roof_pass_reserve_power_pass_courier_destroy: every state shows only pinned production art (20 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "tram_roof_fall_forest_courier_rupture_infected: every state shows only pinned production art (20 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "courier_rupture_dust_avoided: every state shows only pinned production art (18 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "tram_brake_forest_thorn_infected_appeal_pass: every state shows only pinned production art (18 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "tram_rescue_reserve_power_fail_maintenance: every state shows only pinned production art (16 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "tram_siding_walk_tracks: every state shows only pinned production art (21 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "reserve_spur_robot_concourse: every state shows only pinned production art (14 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "reserve_spur_silent_station: every state shows only pinned production art (15 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "cables_pass_root_door_maintenance: every state shows only pinned production art (18 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "cables_fail_duct_pass: every state shows only pinned production art (18 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "cables_fail_duct_fatal: every state shows only pinned production art (15 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "cables_fail_duct_fatal: ends at fatal_roots with its own popup image",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "staple_loop_pass_tower_bypass: every state shows only pinned production art (18 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "staple_loop_fail_late_tower_contaminated_archive: every state shows only pinned production art (19 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "clicker_jam: every state shows only pinned production art (18 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "rubber_ball_jam: every state shows only pinned production art (18 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_public_direct_spore_cured: every state shows only pinned production art (18 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_public_direct_spore_not_cured: every state shows only pinned production art (18 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_public_read_spore_cured: every state shows only pinned production art (19 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_public_read_spore_not_cured: every state shows only pinned production art (19 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_public_take_spore_cured: every state shows only pinned production art (19 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_public_take_spore_not_cured: every state shows only pinned production art (19 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_maintenance_direct_spore_cured: every state shows only pinned production art (20 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_maintenance_direct_spore_not_cured: every state shows only pinned production art (20 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_maintenance_read_spore_cured: every state shows only pinned production art (21 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_maintenance_read_spore_not_cured: every state shows only pinned production art (21 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_maintenance_take_spore_cured: every state shows only pinned production art (21 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_maintenance_take_spore_not_cured: every state shows only pinned production art (21 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_customs_direct_spore_cured: every state shows only pinned production art (18 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_customs_direct_spore_not_cured: every state shows only pinned production art (18 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_customs_read_spore_cured: every state shows only pinned production art (19 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_customs_read_spore_not_cured: every state shows only pinned production art (19 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_customs_take_spore_cured: every state shows only pinned production art (19 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_customs_take_spore_not_cured: every state shows only pinned production art (19 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_public_take_thorn_cured: every state shows only pinned production art (22 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_public_take_thorn_not_cured: every state shows only pinned production art (22 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_maintenance_take_thorn_cured: every state shows only pinned production art (24 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_maintenance_take_thorn_not_cured: every state shows only pinned production art (24 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_customs_take_thorn_cured: every state shows only pinned production art (22 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "kit_customs_take_thorn_not_cured: every state shows only pinned production art (22 states)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "every real route was played (33 + 24)",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "all five deaths are reached on real routes, each with a different image",
+      "ok": true
+    },
+    {
+      "group": "routes",
+      "name": "every one of the 50 images is shown on at least one real route (nothing installed unused)",
+      "ok": true
+    },
+    {
+      "group": "scope",
+      "name": "Chapter 3 is consumed only as the approved reboot, with no death entry; Chapter 4 follows it with its four deaths, Chapter 5 with its twelve, Chapter 6 with its seven, Chapter 7 with its eight, Chapter 8 with its four, Chapter 9 with its one (docs/119); nothing beyond (lock, story, death runtime)",
+      "ok": true
+    }
+  ]
+}

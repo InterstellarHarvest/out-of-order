@@ -108,7 +108,10 @@ const PROVENANCE = ['art/house_of_tomorrow.provenance.json', 'art/house_of_tomor
   // Chapter 8 (docs/117): its 38 records (bound pending integration, reconciled in section 13) and its one conditional Focus reference (B04a), pinned the same way.
   'art/neighborhood.provenance.json', 'art/neighborhood.conditional-art.json',
   // Chapter 9 (docs/119): its 12 records (reconciled, section 13; it has no conditional reference), pinned the same way.
-  'art/home.provenance.json'];
+  'art/home.provenance.json',
+  // Final release corrections (docs/121): 14 corrected images at their places, 8 new ones (6 of them conditional references).
+  'art/final_release.provenance.json', 'art/final_release.conditional-art.json'];
+const FR = require('./final_release.js');
 const Layout = require('./art_layout.js'); // docs/118: earlier commits and receipts name the art by its path before the move
 const REDESIGN_RECEIPT = 'docs/108_ch04_storyboard_integration_receipt_20261201.json';
 // Game issue #37 (docs/113): the 19 approved v06 main-menu sprites are pinned by the menu manifest's own SHA-256s; the
@@ -250,7 +253,9 @@ function staticChecks() {
   const changedSinceStart = git('diff', '--name-only', '--diff-filter=MDRTC', START_SHA, '--', ...M1_PROTECTED).split('\n').filter(Boolean);
   // The lab's own regenerated QA results and screenshots are output, not M1 source.
   // docs/118: art filed into a chapter folder counts as unchanged only while its bytes equal the M2 start's.
-  const onlyMoved = (f) => Layout.was(f) !== f && git('rev-parse', `${START_SHA}:${Layout.was(f)}`) === git('hash-object', f);
+  // docs/121: the bathroom key (FR46) must be the approved correction of exactly the M2 start's bytes.
+  // Git reports a corrected file as its old path deleted, not as a rename, so either path is followed to where the file is now.
+  const onlyMoved = (f) => { const now = Layout.now(f), was = Layout.was(now); return was !== now && fs.existsSync(path.join(ROOT, now)) && FR.gitBlob(now, git('rev-parse', `${START_SHA}:${was}`)) === git('hash-object', now); };
   const outside = changedSinceStart.filter((f) => !MAINTENANCE.includes(f) && !onlyMoved(f) && !/^tools\/layout-lab\/qa\/(qa_results\.json|screenshots\/)/.test(f));
   check(b, 'M1 UI art, actions, items, design and lab are unchanged since M2 began, apart from the owner\'s recorded edits', outside.length === 0, outside);
   // The owner's item-inspector column overlay (docs/45 section 7) is pinned by hash and used
@@ -271,6 +276,7 @@ function staticChecks() {
   // Game issue #32 (docs/108): the 30 approved Chapter 4 redesign frames are pinned by the storyboard integration receipt,
   // including the 6 canonically unbound bases the build installs but does not show.
   JSON.parse(fs.readFileSync(path.join(ROOT, REDESIGN_RECEIPT), 'utf8')).frames.forEach((r) => { provenanceArt[Layout.now(r.path)] = r.sha256; });
+  FR.PROV.images.forEach((r) => { provenanceArt[r.path] = r.sha256; }); // docs/121: a corrected file has the corrected bytes only
   JSON.parse(fs.readFileSync(path.join(ROOT, MENU_MANIFEST), 'utf8')).files.forEach((r) => { provenanceArt['art/ui/main_menu/' + r.path] = r.sha256; });
   Object.keys(MENU_DATA).forEach((f) => { provenanceArt[f] = MENU_DATA[f]; });
   const pinnedByProvenance = (f) => f in provenanceArt && fs.existsSync(path.join(ROOT, f)) && sha256(fs.readFileSync(path.join(ROOT, f))) === provenanceArt[f];
@@ -421,8 +427,8 @@ function staticChecks() {
     if (sha256(fs.readFileSync(path.join(ROOT, 'art/actions', a.file))) !== a.sha256) glyphBad.push(a.file);
   });
   check(b, 'all action glyphs match actions.json hashes', glyphBad.length === 0, glyphBad);
-  check(b, 'bathroom pass slot art is byte-identical to the M2 start commit',
-    git('rev-parse', `${START_SHA}:${Layout.was(PASS_PATH)}`) === git('hash-object', PASS_PATH));
+  check(b, 'bathroom pass slot art is the approved correction (docs/121, FR46) of exactly the M2 start commit\'s file',
+    FR.gitBlob(PASS_PATH, git('rev-parse', `${START_SHA}:${Layout.was(PASS_PATH)}`)) === git('hash-object', PASS_PATH) && FR.byPath.get(PASS_PATH).issue === 'FR46');
   check(b, 'the locked geometry contract is unchanged', git('rev-parse', `${START_SHA}:design/ui_locked_component_contract_v1.json`)
     === git('hash-object', 'design/ui_locked_component_contract_v1.json'));
   const route = Rules.validate(content, Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'art/ui/sprites/fonts/locked_pixel_font_atlas.json'))).mapping));

@@ -236,7 +236,8 @@ async function run(b, base) {
   const missed = [...ALL].filter((p) => !seen.has(p));
   check(b, 'tour', 'every Chapter 3 scene (14) and conversation pair (' + [...ALL].filter((x) => /^pair:/.test(x)).length + ') shown and pixel-compared in this browser', !missed.length, missed);
   const images = new Set(); [...seen].forEach((k) => { if (/^pair:/.test(k)) { const [id, bg, pose] = k.slice(5).split('|'); images.add(A.portraits[id].backgrounds[bg]); images.add(A.portraits[id].poses[pose]); } else images.add(k); });
-  check(b, 'tour', 'all 29 approved Chapter 3 images displayed in this browser', PROV.images.every((r) => images.has(r.path)), PROV.images.filter((r) => !images.has(r.path)).map((r) => r.path));
+  const want = PROV.images.concat(require('./final_release.js').added.filter((r) => r.path.includes('/Ch3_'))); // + the printer pose (docs/121, FR48)
+  check(b, 'tour', 'all 29 approved Chapter 3 images and the printer pose displayed in this browser', want.length === 30 && want.every((r) => images.has(r.path)), want.filter((r) => !images.has(r.path)).map((r) => r.path));
 
   // 2. Incidental voices: dialogue box and NOTES ---------------------------------------------------------
   await scenario('voices', async ({ page, C: Ck, shot }) => {

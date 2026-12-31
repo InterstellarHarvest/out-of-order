@@ -186,6 +186,8 @@ jobs:
         run: node game/qa/validate_assets.js
       - name: Art folders (every story image in its chapter and location folder, the 712 moved images byte-identical, 579 saves from before the move; docs/118)
         run: node game/qa/validate_art_layout.js
+      - name: Final release artwork (22 approved files, the 19 corrections' bindings, the right picture on both sides of every condition; docs/121)
+        run: node game/qa/validate_final_release.js
       - name: CI artifact policy (upload paths match the artifact index; retention and conditions, docs/100)
         run: node tools/ci/check-qa-artifacts.js
       - name: Results

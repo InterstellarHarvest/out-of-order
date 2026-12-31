@@ -377,12 +377,20 @@ const server = http.createServer((req, res) => {
       check(B, 'inventory', prof + ': all ' + inv.length + ' carried items scroll into the strip with their slot art', inv.length >= 14 && !miss.length, { miss, n: inv.length });
       await p.screenshot({ path: path.join(OUT, B + '-inventory-full-kit.png') });
     }
-    jobs.push(kitScroll, ...IDS.filter((k) => START[k].next).map((id) => (p) => moment(p, id)));
+    // FR64 (docs/121): the rubber band left on the lever lights the lamp, before and after a reload, and the ball stays carried.
+    async function bandRoute(p) {
+      const id = 'ch8-node-lighting-band-offer', BAND = 'art/scenes/Ch8_there_goes_the_neighborhood/residential_street/street_lighting_band.png';
+      await load(p, id); await settle(p); await pageOn(p); await take(p, START[id].next); await settle(p); await pageOn(p); await take(p, { choice: 'band' }); await settle(p);
+      const see = async (tag) => { const L = await verifyArt(p, id + ' then band' + tag); const n = await p.evaluate(() => ({ node: window.CYOA_GAME.state.node, ball: window.CYOA_GAME.state.inventory.includes('rubber_band_ball') }));
+        check(B, 'art', 'FR64: ch8_lighting_passed by the rubber band shows the lit lamp and keeps the ball' + tag, n.node === 'ch8_lighting_passed' && n.ball && L.want.scene === BAND && L.dom.scene === BAND, { n, want: L.want.scene, dom: L.dom.scene }); };
+      await see(''); await imagesIdle(p); await p.reload(); await ready(p); await settle(p); await see(' (reloaded)');
+    }
+    jobs.push(bandRoute, kitScroll, ...IDS.filter((k) => START[k].next).map((id) => (p) => moment(p, id)));
     await Promise.all(Array.from({ length: WORKERS }, async () => { const w = await page0(); for (let j = jobs.shift(); j; j = jobs.shift()) await j(w.page); await w.ctx.close(); }));
 
     // coverage ---------------------------------------------------------------------------------------------------------
-    const want = PROV.images.map((i) => i.path).concat([B04A, STREET]), missed = want.filter((p) => !shown.has(p));
-    check(B, 'coverage', 'all 39 approved Chapter 8 images and the residential street were shown and compared (items: decoded at native size)', want.length === 40 && !missed.length, missed);
+    const want = PROV.images.map((i) => i.path).concat([B04A, STREET], require('./final_release.js').added.filter((r) => r.path.includes('/Ch8_')).map((r) => r.path)), missed = want.filter((p) => !shown.has(p));
+    check(B, 'coverage', 'all 39 approved Chapter 8 images, the residential street and the FR64 lighting band (docs/121) were shown and compared (items: decoded at native size)', want.length === 41 && !missed.length, missed);
     check(B, 'coverage', 'all 60 nodes were presented', Object.keys(N).every((n) => nodesSeen.has(n)), Object.keys(N).filter((n) => !nodesSeen.has(n)));
     check(B, 'console', 'no page or console errors, no missing file', errs.length === 0, errs.slice(0, 5));
     await browser.close();

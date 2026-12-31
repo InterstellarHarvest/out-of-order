@@ -7,13 +7,18 @@
     "channel": "preview",
     "story": "the-acceptable-error",
     "storySchema": "cyoa-story-v2",
-    "contentHash": "32f44aeb1bb0b85201f095d75de64947128b34a9fc093ff16d583e39966c6180",
-    "version": 53429423,
+    "contentHash": "a8830b8ba1961c765684025358e6a556d20c8a3e3215bc7333e145e50cd322ad",
+    "version": 176697529,
     "sources": [
       {
         "path": "art/catering.conditional-art.json",
         "sha256": "2c5b66d86a792c188c01d3817e99be6f51e54a873fed2f78103d2204720b59b4",
         "gitBlob": "fb028e3b76e915750ea8409395d2eb879af08a27"
+      },
+      {
+        "path": "art/final_release.conditional-art.json",
+        "sha256": "74a72582ed80d4729cbed23686099416b7803bd5777027dc89141a4e97d66081",
+        "gitBlob": "8771f6dc4fe897e22c5018751db73469f41a82f7"
       },
       {
         "path": "art/grand_bellevue.conditional-art.json",
@@ -32,8 +37,8 @@
       },
       {
         "path": "story/artwork.draft.json",
-        "sha256": "2360a32bcb407789393697d9a3946ae87fefdfb120333aa66c056f72038082d3",
-        "gitBlob": "8e6bd278fdc526624140ea3cf43678e2f30182e8"
+        "sha256": "d3ce7289b565d4bef5847e9c633ea026f7b26d134079d2dee46a56a4362ca793",
+        "gitBlob": "cdf9958ae9804c9ea219d109ec25ebd7444d42fb"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
@@ -47,8 +52,8 @@
       },
       {
         "path": "story/chapters/chapter-03.reboot-candidate.json",
-        "sha256": "05bd81ccfec93f4b1780e25b1e0795ddbb8d7cbb79bd50decd93f81a5e466edc",
-        "gitBlob": "840746698438873f26a0f8ba8407226375500fe2"
+        "sha256": "a7847ac21af7d6fc9501aeb2cc24f0a58c01be6b0b3033af56d6c6cfdcc4b9a3",
+        "gitBlob": "9f20a2153b0aebdbc01bc1337085d5e67b0de983"
       },
       {
         "path": "story/chapters/chapter-04.wip.json",
@@ -87,8 +92,8 @@
       },
       {
         "path": "story/death-presentations.export.json",
-        "sha256": "f1726023dc9cbde563d4c0b9de954d562f4a24ffcc1b963395de40365e76a408",
-        "gitBlob": "6677ed87cfc0e4137c9983c8c10504c9614a6d51"
+        "sha256": "bd2790c69be88f9c5fbec895a9425a7bb1a8b329496d895a0e0076e82ece95a7",
+        "gitBlob": "134d640d6f254b4a78e6059a11a30ccce8ec13f7"
       },
       {
         "path": "story/items.draft.json",
@@ -97,8 +102,8 @@
       },
       {
         "path": "story/runtime-settings.json",
-        "sha256": "2ce4f03086c9db2d6128e72742776f03a51a5581e4a1dbe2d638ae75b4067996",
-        "gitBlob": "3677dbb5d637f71bc7d9d59718332de0a9577e8f"
+        "sha256": "826e1d89bab54a039fee976906c5d1e97426b431b0f4c95bf6ebace54bbd2512",
+        "gitBlob": "9b624d6b30ca05cb0b59aa61070fcd483608cb55"
       },
       {
         "path": "story/storyboard-manifest.json",
@@ -291,6 +296,22 @@
         "status": "approved",
         "sha256": "1dbc4d0f3c6a63916586b4ec3644968e6517e94c776f524a4b959acedb5e9c22",
         "conditional": "art/neighborhood.conditional-art.json"
+      },
+      {
+        "kind": "focus-reference",
+        "id": "car_toilet_convenience_manual",
+        "path": "art/focus/Ch7_going_nowhere/car/car_toilet_convenience_manual.png",
+        "status": "approved",
+        "sha256": "475e6ee12a6c2d97c6fb848a212ef9eec1ed6cef8832bd6cfbf8cbf55f465f07",
+        "conditional": "art/final_release.conditional-art.json"
+      },
+      {
+        "kind": "focus-reference",
+        "id": "car_toilet_convenience_purge",
+        "path": "art/focus/Ch7_going_nowhere/car/car_toilet_convenience_purge.png",
+        "status": "approved",
+        "sha256": "a636742ff969736cd6c102de994b87047032a8121f5a37b4ba4f20fbf40090de",
+        "conditional": "art/final_release.conditional-art.json"
       },
       {
         "kind": "focus-reference",
@@ -636,7 +657,7 @@
         "id": "neighborhood/news_sample",
         "path": "art/focus/Ch8_there_goes_the_neighborhood/shops/news_sample.png",
         "status": "integrated",
-        "sha256": "13756be12bcfaaa66ac34244d57ebeef3b7fd19a9b0a97cfcc1a89d8b9366b96"
+        "sha256": "c966188ce604cdd434514be55b8cdc1914f71864d70bfd6b17c1a9b55237c584"
       },
       {
         "kind": "focus",
@@ -756,7 +777,7 @@
         "id": "ch6_complimentary_dinner_voucher",
         "path": "art/items/Ch6_at_your_service/ch6_complimentary_dinner_voucher_inspect.png",
         "status": "integrated",
-        "sha256": "b945c29050eb7ddccc339d71eaf344ae2d40ac35630e7b5383b10a0f687f071b"
+        "sha256": "f17207afd33b398eb7406746b04372809c5125c09e27c89a6d0cddf0707b2be4"
       },
       {
         "kind": "item-inspect",
@@ -1196,8 +1217,8 @@
         "kind": "item-slot",
         "id": "wc_key",
         "path": "art/items/Ch0_the_last_good_day/bathroom_pass_slot.png",
-        "status": "reused",
-        "sha256": "5ad9b6f94328d645173b4f0476f4bdde0bac07d4415ab2c7afcba36e8494355d"
+        "status": "integrated",
+        "sha256": "586cd7fe45df4a9e0e563ec9b2f500cc1000001c974a732bb7c0176abdc9b8db"
       },
       {
         "kind": "item-slot",
@@ -1768,6 +1789,13 @@
       },
       {
         "kind": "portrait-pose",
+        "id": "pavilion_attendant:quiet_printer",
+        "path": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/quiet_printer.png",
+        "status": "integrated",
+        "sha256": "25bf408b5ce26bb8c86270eb2d6098fbc53a9db43d4397c6780236d2aaafccb3"
+      },
+      {
+        "kind": "portrait-pose",
         "id": "pavilion_presenter:alarmed",
         "path": "art/portraits/Ch3_the_peoples_pavilion/pavilion_presenter/alarmed.png",
         "status": "integrated",
@@ -1827,7 +1855,7 @@
         "id": "house@house_of_tomorrow/dining",
         "path": "art/portraits/Ch1_house_of_tomorrow/house/dining_conversation.png",
         "status": "integrated",
-        "sha256": "33d7ed46c679bfbf9708edf84608cdf256a1eb22a213b55dd57825b9b6ec1f7a"
+        "sha256": "0e3aa7ad8a0fe628ffc1b80638abeea6e9b7f9e834a97b9b5dea32eeff519a78"
       },
       {
         "kind": "portrait-view",
@@ -1841,7 +1869,7 @@
         "id": "house@house_of_tomorrow/lounge",
         "path": "art/portraits/Ch1_house_of_tomorrow/house/lounge_conversation.png",
         "status": "integrated",
-        "sha256": "a3d55c565d98fa92a8829100e3f0d255b72ff2963b30dd505be687df3a358bbb"
+        "sha256": "8421714949c65cf6746fc231706a3589aec9a578a9bff9abab9fa876dc467115"
       },
       {
         "kind": "portrait-view",
@@ -1855,6 +1883,13 @@
         "id": "house_of_tomorrow/foyer#named_plant_pedestal",
         "path": "art/scenes/Ch1_house_of_tomorrow/foyer/foyer_named_plant_pedestal.png",
         "status": "integrated",
+        "sha256": "e1c42ce00d5fe2ad95d98f74529abb3796be4e2be8ecd9f023844851afa4b4d2"
+      },
+      {
+        "kind": "scene-overlay",
+        "id": "house_of_tomorrow/public_exit#named_plant_pedestal",
+        "path": "art/scenes/Ch1_house_of_tomorrow/foyer/foyer_named_plant_pedestal.png",
+        "status": "reused",
         "sha256": "e1c42ce00d5fe2ad95d98f74529abb3796be4e2be8ecd9f023844851afa4b4d2"
       },
       {
@@ -1891,6 +1926,30 @@
         "path": "art/scenes/Ch1_house_of_tomorrow/utility_exit/utility_exit_returns_display.png",
         "status": "integrated",
         "sha256": "a6df04106deb0da8fb62600b05b3ee9d9a24bc1cf39d008b7b60bfaa63fd9c30"
+      },
+      {
+        "kind": "scene-reference",
+        "id": "auto_approach_fedora",
+        "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_fedora.png",
+        "status": "approved",
+        "sha256": "14a5c04c9a932217a31e2a1df37b67cd98595801436680c0284a7da2c59d4dc6",
+        "conditional": "art/final_release.conditional-art.json"
+      },
+      {
+        "kind": "scene-reference",
+        "id": "auto_approach_periscope_taken",
+        "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_periscope_taken.png",
+        "status": "approved",
+        "sha256": "c126b6e7b58aabd10cd470a89e8fe7afd847f05f81a9c0e60ad96eae704ebaa9",
+        "conditional": "art/final_release.conditional-art.json"
+      },
+      {
+        "kind": "scene-reference",
+        "id": "auto_approach_wood",
+        "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_wood.png",
+        "status": "approved",
+        "sha256": "1f308f482af941445f3498f2e2a7ae44c68feb488b614bea194e572fb946bfa3",
+        "conditional": "art/final_release.conditional-art.json"
       },
       {
         "kind": "scene-reference",
@@ -2438,6 +2497,14 @@
       },
       {
         "kind": "scene-reference",
+        "id": "street_lighting_band",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/street_lighting_band.png",
+        "status": "approved",
+        "sha256": "4eff6bf9af02c2246fcd31f68e9f16d3f30538836c81e2c627bf2083e186bdb4",
+        "conditional": "art/final_release.conditional-art.json"
+      },
+      {
+        "kind": "scene-reference",
         "id": "taxi_arrival_forward",
         "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_arrival_forward.png",
         "status": "approved",
@@ -2612,6 +2679,13 @@
       },
       {
         "kind": "scene-replace",
+        "id": "catering/industrial_scullery#maintenance_landing_retrieved",
+        "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing_retrieved.png",
+        "status": "integrated",
+        "sha256": "3cc0dcd2ac40e5844c2ae877c195869698394e0faca09ecf19f5d4fae8075789"
+      },
+      {
+        "kind": "scene-replace",
         "id": "catering/industrial_scullery#maintenance_landing_standby",
         "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing_standby.png",
         "status": "integrated",
@@ -2706,7 +2780,7 @@
         "id": "grand_bellevue/bridal_lavatory#redesign_20261201_base",
         "path": "art/scenes/Ch4_something_old_something_sold/bridal_suite/bridal_lavatory_redesign_20261201_base.png",
         "status": "integrated",
-        "sha256": "dd319695373e354bd2574c8a72c1980f15012508efadf35cab6f58a7c4a00e09"
+        "sha256": "a67cafda954bc7aacee6f15ea5f983f09d28d0c8b61c5a70537c1f0b4662ae26"
       },
       {
         "kind": "scene-replace",
@@ -3420,7 +3494,7 @@
         "id": "biology_park/groundskeeper",
         "path": "art/scenes/Ch2_biology_park/planting/groundskeeper.png",
         "status": "integrated",
-        "sha256": "5f3ff412dff5b710bfbbe7a33c6f4b4de0ee815208b7854c393b546212371e95"
+        "sha256": "b1419c4c929eef9ba6a3b051b0edda3ccb2683b7e323672d67ea3c99a0499af7"
       },
       {
         "kind": "scene",
@@ -4196,8 +4270,8 @@
         "kind": "scene",
         "id": "security_park/boathouse_collection_bay",
         "path": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_collection_bay.png",
-        "status": "reused",
-        "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa"
+        "status": "integrated",
+        "sha256": "8847afddb182a2df7d7e354ebcc863f4d83aefdd1ece7a1fda819661b1761759"
       },
       {
         "kind": "scene",
@@ -4224,8 +4298,8 @@
         "kind": "scene",
         "id": "security_park/boathouse_storage_cage",
         "path": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_storage_cage.png",
-        "status": "reused",
-        "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa"
+        "status": "integrated",
+        "sha256": "5f7458506ce3e06b022ce5804fbb58ed964c7904265effda7ad9afe3d5470ab4"
       },
       {
         "kind": "scene",
@@ -4266,8 +4340,8 @@
         "kind": "scene",
         "id": "security_park/control_cabinet",
         "path": "art/scenes/Ch5_for_your_protection/pavilion/control_cabinet.png",
-        "status": "reused",
-        "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0"
+        "status": "integrated",
+        "sha256": "9cab5b1f153e02915e254e9bf08ad7eadbf1a23b5dc7833f0ffa62ba63320b46"
       },
       {
         "kind": "scene",
@@ -4329,8 +4403,8 @@
         "kind": "scene",
         "id": "security_park/fence_mechanism",
         "path": "art/scenes/Ch5_for_your_protection/fence/fence_mechanism.png",
-        "status": "reused",
-        "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3"
+        "status": "integrated",
+        "sha256": "23652e6846b00fc6a5795e7ad83a735cbfae4f637da80f3119aece57cb0313fa"
       },
       {
         "kind": "scene",
@@ -4582,7 +4656,7 @@
         "id": "transportation/auto_approach",
         "path": "art/scenes/Ch7_going_nowhere/car/auto_approach.png",
         "status": "integrated",
-        "sha256": "89f1047d022d23c563ba888acd847f62f8bde7dafb99aed7576337ef1bb709e7"
+        "sha256": "6bcadeac78cf966e1fee8de099b4a15e3c942758438e350adbdd3bff7d30d946"
       },
       {
         "kind": "scene",
@@ -5037,16 +5111,16 @@
         "id": "workplace/exit",
         "path": "art/scenes/Ch0_the_last_good_day/workplace/personal_effects_exit.png",
         "status": "integrated",
-        "sha256": "ecf8f4af9d76304c2404be1de7e9e5713662675f9b13baab0bc15afd2e3dbc04"
+        "sha256": "7092610d593d4c998f286fc0a9ef409e3d58384c669160891f22d8f33bdce704"
       }
     ],
     "stats": {
       "chapters": 10,
       "nodes": 954,
       "choices": 2210,
-      "reachableStates": 179540,
+      "reachableStates": 179814,
       "endings": 64,
-      "endingStates": 351,
+      "endingStates": 357,
       "endingsReached": 64,
       "checks": 147,
       "runsAlwaysShown": [
@@ -5070,14 +5144,14 @@
             "round": 0,
             "extraFlags": 0,
             "extraChecks": 0,
-            "states": 9353
+            "states": 9460
           },
           {
             "round": 1,
             "extraFlags": 0,
             "extraChecks": 0,
             "extraItems": 0,
-            "states": 12108
+            "states": 12275
           }
         ],
         "playthroughs": 4260,
@@ -5191,7 +5265,7 @@
   var STORY = {
     "schema": "cyoa-story-v2",
     "id": "the-acceptable-error",
-    "version": 53429423,
+    "version": 176697529,
     "profile": "production",
     "save": true,
     "start": "prologue-00",
@@ -7395,6 +7469,7 @@
           "poses": {
             "idle": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/idle.png",
             "alarmed": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/alarmed.png",
+            "quiet_printer": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/quiet_printer.png",
             "quiet": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/quiet.png"
           },
           "background": "pavilion_reboot/courtesy_stage",
@@ -7565,6 +7640,19 @@
               ],
               "notFlag": "house_storage_recovered",
               "lacks": "timing_clicker"
+            }
+          }
+        ],
+        "house_of_tomorrow/public_exit": [
+          {
+            "id": "named_plant_pedestal",
+            "layer": "overlay",
+            "path": "art/scenes/Ch1_house_of_tomorrow/foyer/foyer_named_plant_pedestal.png",
+            "at": [
+              "chapter-01:exit_named_plant"
+            ],
+            "if": {
+              "flag": "plant_registered_as_resident"
             }
           }
         ],
@@ -8334,6 +8422,26 @@
               "chapter-06:ch6_scullery_tray_success"
             ],
             "if": {
+              "notFlag": "ch6_handwasher_restored",
+              "flagIs": [
+                "ch6_pressure_handle_retrieved",
+                false
+              ]
+            }
+          },
+          {
+            "id": "maintenance_landing_retrieved",
+            "layer": "replace",
+            "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing_retrieved.png",
+            "at": [
+              "chapter-06:ch6_scullery_walkway",
+              "chapter-06:ch6_pressure_handle_step",
+              "chapter-06:ch6_pressure_handle_hook",
+              "chapter-06:ch6_scullery_tray",
+              "chapter-06:ch6_scullery_tray_success"
+            ],
+            "if": {
+              "flag": "ch6_pressure_handle_retrieved",
               "notFlag": "ch6_handwasher_restored"
             }
           },
@@ -12014,6 +12122,124 @@
             ],
             "if": {
               "flag": "ch8_service_token_taken"
+            }
+          }
+        ],
+        "scene:transportation/auto_approach": [
+          {
+            "id": "wood_waiting",
+            "ref": "auto_approach_wood",
+            "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_wood.png",
+            "at": [
+              "chapter-07:ch7_auto_approach"
+            ],
+            "if": {
+              "flag": "ch7_wood_in_transit"
+            },
+            "region": [
+              152,
+              136,
+              9,
+              10
+            ]
+          },
+          {
+            "id": "periscope_taken",
+            "ref": "auto_approach_periscope_taken",
+            "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_periscope_taken.png",
+            "at": [
+              "chapter-07:ch7_auto_approach"
+            ],
+            "if": {
+              "flag": "ch7_periscope_acquired"
+            },
+            "region": [
+              278,
+              125,
+              24,
+              28
+            ]
+          },
+          {
+            "id": "fedora_left_reach",
+            "ref": "auto_approach_fedora",
+            "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_fedora.png",
+            "at": [
+              "chapter-07:ch7_auto_approach"
+            ],
+            "if": {
+              "passed": "ch7_hat_retrieval_reach",
+              "lacks": "ch7_brown_fedora"
+            },
+            "region": [
+              226,
+              125,
+              21,
+              15
+            ]
+          },
+          {
+            "id": "fedora_left_boathook",
+            "ref": "auto_approach_fedora",
+            "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_fedora.png",
+            "at": [
+              "chapter-07:ch7_auto_approach"
+            ],
+            "if": {
+              "passed": "ch7_hat_retrieval_boathook",
+              "lacks": "ch7_brown_fedora"
+            },
+            "region": [
+              226,
+              125,
+              21,
+              15
+            ]
+          }
+        ],
+        "focus:transportation/car_toilet/convenience": [
+          {
+            "id": "selector_manual",
+            "ref": "car_toilet_convenience_manual",
+            "path": "art/focus/Ch7_going_nowhere/car/car_toilet_convenience_manual.png",
+            "at": [
+              "chapter-07:ch7_car_toilet"
+            ],
+            "if": {
+              "flagIs": [
+                "ch7_car_sanitation_mode",
+                "manual"
+              ]
+            }
+          },
+          {
+            "id": "selector_purge",
+            "ref": "car_toilet_convenience_purge",
+            "path": "art/focus/Ch7_going_nowhere/car/car_toilet_convenience_purge.png",
+            "at": [
+              "chapter-07:ch7_car_toilet"
+            ],
+            "if": {
+              "flagIs": [
+                "ch7_car_sanitation_mode",
+                "purge"
+              ]
+            }
+          }
+        ],
+        "scene:neighborhood/street_lighting": [
+          {
+            "id": "rubber_band",
+            "ref": "street_lighting_band",
+            "path": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/street_lighting_band.png",
+            "at": [
+              "chapter-08:ch8_lighting_passed"
+            ],
+            "if": {
+              "flagIs": [
+                "ch8_lighting_route",
+                "band"
+              ]
             }
           }
         ]
@@ -17875,7 +18101,7 @@
             "mode": "dialogue",
             "scene": "pavilion_reboot/record_printer",
             "speaker": "pavilion_attendant",
-            "pose": "quiet",
+            "pose": "quiet_printer",
             "backdrop": "pavilion_reboot/record_printer",
             "text": [
               {
