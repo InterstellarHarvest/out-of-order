@@ -2532,10 +2532,178 @@
  "ch7_car_chauffeur_inner | card panel": {
   "id": "FR29",
   "from": {
-   "start": "ch7-use-flathead-screwdriver-at-car-selector"
+   "start": "ch7-take-single-journey-ticket-at-information-2"
   },
   "inputs": [
-   { "item": "ch7_flathead_screwdriver", "verb": "use"
+   { "item": "termination_notice", "verb": "show"
+   },
+   { "choice": "monorail"
+   },
+   { "choice": "express"
+   },
+   { "choice": "back"
+   },
+   { "choice": "information"
+   },
+   { "choice": "quick"
+   },
+   { "choice": "time"
+   },
+   { "choice": "home"
+   },
+   { "choice": "walk"
+   },
+   { "choice": "bus"
+   },
+   { "choice": "timetable"
+   },
+   { "choice": "back"
+   },
+   { "choice": "transport"
+   },
+   { "choice": "mono"
+   },
+   { "choice": "map"
+   },
+   { "choice": "back"
+   },
+   { "choice": "booth"
+   },
+   { "choice": "fare"
+   },
+   { "choice": "back"
+   },
+   { "choice": "booth"
+   },
+   { "choice": "home"
+   },
+   { "choice": "residential"
+   },
+   { "choice": "cancel"
+   },
+   { "choice": "booth"
+   },
+   { "choice": "choose"
+   },
+   { "choice": "city"
+   },
+   { "choice": "cancel"
+   },
+   { "choice": "platform"
+   },
+   { "choice": "cancel"
+   },
+   { "choice": "platform"
+   },
+   { "choice": "cancel"
+   },
+   { "choice": "map"
+   },
+   { "choice": "riverside"
+   },
+   { "choice": "back"
+   },
+   { "choice": "closer"
+   },
+   { "choice": "back"
+   },
+   { "choice": "booth"
+   },
+   { "choice": "one"
+   },
+   { "choice": "back"
+   },
+   { "choice": "back"
+   },
+   { "choice": "mono"
+   },
+   { "choice": "booth"
+   },
+   { "choice": "back"
+   },
+   { "choice": "booth"
+   },
+   { "item": "ch7_single_journey_ticket", "verb": "show"
+   },
+   { "choice": "where"
+   },
+   { "choice": "choose"
+   },
+   { "choice": "riverside"
+   },
+   { "choice": "board"
+   },
+   { "choice": "window"
+   },
+   { "choice": "attendant"
+   },
+   { "choice": "birds"
+   },
+   { "choice": "information"
+   },
+   { "choice": "comfort"
+   },
+   { "choice": "ignore"
+   },
+   { "choice": "continue"
+   },
+   { "choice": "normal"
+   },
+   { "choice": "emergency"
+   },
+   { "choice": "pull"
+   },
+   { "choice": "step"
+   },
+   { "choice": "exit"
+   },
+   { "choice": "crates"
+   },
+   { "choice": "trolley"
+   },
+   { "choice": "conveyor"
+   },
+   { "choice": "indicator"
+   },
+   { "choice": "back_receiving"
+   },
+   { "choice": "public"
+   },
+   { "choice": "sidewalks"
+   },
+   { "choice": "controls"
+   },
+   { "choice": "leisure"
+   },
+   { "choice": "reduce"
+   },
+   { "choice": "equal"
+   },
+   { "choice": "signs"
+   },
+   { "choice": "business"
+   },
+   { "choice": "run"
+   },
+   { "choice": "lost"
+   },
+   { "choice": "unclaimed"
+   },
+   { "choice": "take"
+   },
+   { "choice": "lost"
+   },
+   { "choice": "leave"
+   },
+   { "choice": "back"
+   },
+   { "choice": "auto"
+   },
+   { "choice": "auto"
+   },
+   { "choice": "door"
+   },
+   { "choice": "inspect"
    },
    { "choice": "chauffeur"
    }
@@ -2888,54 +3056,22 @@
  "ch7_car_board_opposite | /Your toilet is situated beneath the cushion above the control panel/": {
   "id": "FR29",
   "from": {
-   "start": "ch7-scene-car-interior"
+   "start": "ch7-scene-executive-sidewalk"
   },
   "inputs": [
-   { "choice": "cancel"
-   },
    { "choice": "back"
    },
-   { "choice": "mono"
+   { "choice": "leisurely"
    },
-   { "choice": "back"
-   },
-   { "choice": "sidewalks"
-   },
-   { "choice": "controls"
-   },
-   { "choice": "leisure"
-   },
-   { "choice": "back"
-   },
-   { "choice": "walk"
-   },
-   { "choice": "reverse"
-   },
-   { "choice": "decline"
+   { "choice": "wait"
    },
    { "choice": "lost"
    },
    { "choice": "back"
    },
+   { "choice": "lost"
+   },
    { "choice": "back"
-   },
-   { "choice": "baggage"
-   },
-   { "choice": "carousel"
-   },
-   { "choice": "unclaimed"
-   },
-   { "choice": "enquiries"
-   },
-   { "choice": "walk"
-   },
-   { "choice": "exit"
-   },
-   { "choice": "pedestrian"
-   },
-   { "choice": "notice"
-   },
-   { "choice": "return"
    },
    { "choice": "pedestrian"
    },
@@ -2945,29 +3081,37 @@
    },
    { "choice": "information"
    },
-   { "choice": "home"
-   },
-   { "choice": "walk"
-   },
-   { "item": "termination_notice", "verb": "show"
-   },
-   { "choice": "time"
-   },
-   { "choice": "express"
-   },
-   { "choice": "monorail"
-   },
-   { "choice": "bus"
-   },
-   { "choice": "back"
-   },
-   { "choice": "quick"
+   { "choice": "notice"
    },
    { "choice": "back"
    },
    { "choice": "back"
+   },
+   { "choice": "city"
+   },
+   { "choice": "return"
+   },
+   { "choice": "city"
+   },
+   { "choice": "return"
    },
    { "choice": "enter"
+   },
+   { "choice": "back"
+   },
+   { "choice": "pedestrian"
+   },
+   { "choice": "return"
+   },
+   { "choice": "city"
+   },
+   { "choice": "return"
+   },
+   { "choice": "enter"
+   },
+   { "choice": "board"
+   },
+   { "choice": "back"
    },
    { "choice": "transport"
    },
@@ -2975,19 +3119,29 @@
    },
    { "choice": "arrivals"
    },
-   { "choice": "mechanism"
-   },
-   { "choice": "wait"
+   { "choice": "button"
    },
    { "choice": "label"
    },
-   { "choice": "button"
+   { "choice": "mechanism"
    },
    { "choice": "return"
    },
-   { "choice": "map"
+   { "choice": "dispatch"
    },
-   { "choice": "residential"
+   { "choice": "leave"
+   },
+   { "choice": "dispatch"
+   },
+   { "choice": "ticket"
+   },
+   { "choice": "home"
+   },
+   { "choice": "central"
+   },
+   { "choice": "home"
+   },
+   { "choice": "exchange"
    },
    { "choice": "select"
    },
@@ -2995,67 +3149,33 @@
    },
    { "choice": "scale"
    },
-   { "choice": "upright"
+   { "choice": "fragile"
+   },
+   { "choice": "tighten"
+   },
+   { "choice": "secure"
    },
    { "choice": "cancel"
+   },
+   { "choice": "dispatch"
+   },
+   { "choice": "leave"
    },
    { "choice": "capsule"
    },
-   { "choice": "lid"
-   },
    { "choice": "out"
    },
-   { "choice": "vents"
-   },
-   { "choice": "restraint"
-   },
    { "choice": "leave"
    },
-   { "choice": "map"
-   },
-   { "choice": "home"
-   },
-   { "choice": "central"
-   },
-   { "choice": "residential"
-   },
-   { "choice": "back"
-   },
-   { "choice": "exchange"
-   },
-   { "choice": "select"
-   },
-   { "choice": "cancel"
-   },
    { "choice": "leave"
-   },
-   { "choice": "mono"
-   },
-   { "choice": "structure"
-   },
-   { "choice": "track"
-   },
-   { "choice": "machinery"
-   },
-   { "choice": "increase"
-   },
-   { "choice": "back"
-   },
-   { "choice": "sidewalks"
-   },
-   { "choice": "controls"
-   },
-   { "choice": "equal"
-   },
-   { "choice": "signs"
-   },
-   { "choice": "locked"
-   },
-   { "choice": "back"
-   },
-   { "choice": "leisurely"
    },
    { "choice": "walk"
+   },
+   { "choice": "reverse"
+   },
+   { "choice": "experience"
+   },
+   { "choice": "six"
    },
    { "choice": "auto"
    },
@@ -3070,12 +3190,96 @@
  "ch7_car_board_toilet | /Your toilet is situated beneath the cushion above the control panel/": {
   "id": "FR29",
   "from": {
-   "start": "ch7-use-flathead-screwdriver-at-car-selector"
+   "start": "ch7-scene-departures-panel"
   },
   "inputs": [
-   { "item": "ch7_flathead_screwdriver", "verb": "use"
+   { "choice": "wait"
+   },
+   { "choice": "desk"
+   },
+   { "choice": "express"
+   },
+   { "item": "termination_notice", "verb": "show"
    },
    { "choice": "back"
+   },
+   { "choice": "information"
+   },
+   { "choice": "quick"
+   },
+   { "choice": "monorail"
+   },
+   { "choice": "bus"
+   },
+   { "choice": "back"
+   },
+   { "choice": "back"
+   },
+   { "choice": "information"
+   },
+   { "choice": "time"
+   },
+   { "choice": "home"
+   },
+   { "choice": "relevance"
+   },
+   { "choice": "back"
+   },
+   { "choice": "board"
+   },
+   { "choice": "wait_again"
+   },
+   { "choice": "side"
+   },
+   { "choice": "take"
+   },
+   { "choice": "back"
+   },
+   { "choice": "back"
+   },
+   { "choice": "back"
+   },
+   { "choice": "city"
+   },
+   { "choice": "continue"
+   },
+   { "choice": "back"
+   },
+   { "choice": "return"
+   },
+   { "choice": "enter"
+   },
+   { "choice": "board"
+   },
+   { "choice": "side"
+   },
+   { "choice": "mechanism"
+   },
+   { "choice": "screwdriver"
+   },
+   { "choice": "wait_again"
+   },
+   { "choice": "desk"
+   },
+   { "choice": "back"
+   },
+   { "choice": "information"
+   },
+   { "choice": "back"
+   },
+   { "choice": "transport"
+   },
+   { "choice": "sidewalks"
+   },
+   { "choice": "business"
+   },
+   { "choice": "run"
+   },
+   { "choice": "auto"
+   },
+   { "choice": "auto"
+   },
+   { "choice": "door"
    },
    { "choice": "bench"
    }
@@ -3140,172 +3344,20 @@
  "ch7_car_privacy | /bench with the control panel/": {
   "id": "FR29",
   "from": {
-   "start": "ch7-state-monorail-interior-scanlines-residential"
+   "start": "ch7-art-lost-property-periscope-taken"
   },
   "inputs": [
-   { "choice": "window"
-   },
-   { "choice": "attendant"
-   },
-   { "choice": "information"
-   },
-   { "choice": "birds"
-   },
-   { "choice": "comfort"
-   },
-   { "choice": "ignore"
-   },
-   { "choice": "indicator"
-   },
-   { "choice": "trim"
-   },
-   { "choice": "contrast"
-   },
-   { "choice": "hold_gray"
-   },
-   { "choice": "normal"
-   },
-   { "choice": "panel"
-   },
-   { "choice": "connections"
+   { "choice": "other"
    },
    { "choice": "leave"
    },
-   { "choice": "switch"
-   },
-   { "choice": "leave"
-   },
-   { "choice": "switch"
-   },
-   { "choice": "stop"
-   },
-   { "choice": "seat"
-   },
-   { "choice": "wrong"
-   },
-   { "choice": "stationary"
-   },
-   { "choice": "tv"
-   },
-   { "choice": "start"
-   },
    { "choice": "back"
-   },
-   { "choice": "mono"
-   },
-   { "choice": "structure"
-   },
-   { "choice": "track"
-   },
-   { "choice": "back"
-   },
-   { "choice": "post"
-   },
-   { "choice": "back"
-   },
-   { "choice": "pneumatic"
-   },
-   { "choice": "leave"
-   },
-   { "choice": "walk"
-   },
-   { "choice": "ready"
-   },
-   { "choice": "walk"
    },
    { "choice": "lost"
    },
    { "choice": "back"
    },
-   { "choice": "back"
-   },
-   { "choice": "taxi"
-   },
-   { "choice": "back"
-   },
-   { "choice": "pneumatic"
-   },
-   { "choice": "arrivals"
-   },
-   { "choice": "label"
-   },
-   { "choice": "wait"
-   },
-   { "choice": "button"
-   },
-   { "choice": "mechanism"
-   },
-   { "choice": "return"
-   },
-   { "choice": "capsule"
-   },
-   { "choice": "vents"
-   },
-   { "choice": "out"
-   },
-   { "choice": "restraint"
-   },
-   { "choice": "lid"
-   },
-   { "choice": "leave"
-   },
-   { "choice": "arrivals"
-   },
-   { "choice": "return"
-   },
-   { "choice": "map"
-   },
-   { "choice": "residential"
-   },
-   { "choice": "select"
-   },
-   { "choice": "cancel"
-   },
-   { "choice": "capsule"
-   },
-   { "choice": "leave"
-   },
-   { "choice": "arrivals"
-   },
-   { "choice": "return"
-   },
-   { "choice": "dispatch"
-   },
-   { "choice": "home"
-   },
-   { "choice": "home"
-   },
-   { "choice": "central"
-   },
-   { "choice": "exchange"
-   },
-   { "choice": "select"
-   },
-   { "choice": "contents"
-   },
-   { "choice": "cancel"
-   },
-   { "choice": "leave"
-   },
-   { "choice": "mono"
-   },
-   { "choice": "back"
-   },
-   { "choice": "walk"
-   },
-   { "choice": "reverse"
-   },
-   { "choice": "easy"
-   },
-   { "choice": "again"
-   },
    { "choice": "auto"
-   },
-   { "choice": "auto"
-   },
-   { "choice": "door"
-   },
-   { "choice": "cancel"
    },
    { "choice": "auto"
    },
@@ -3313,7 +3365,23 @@
    },
    { "choice": "inspect"
    },
+   { "choice": "chauffeur"
+   },
+   { "choice": "back"
+   },
+   { "choice": "chauffeur"
+   },
+   { "choice": "back"
+   },
+   { "choice": "chauffeur"
+   },
+   { "choice": "panel"
+   },
+   { "choice": "back"
+   },
    { "choice": "table"
+   },
+   { "choice": "ref"
    },
    { "choice": "privacy"
    }
@@ -12552,16 +12620,42 @@
  "ch7_car_first_road | /The salesman waves\\. The automobile begins moving\\./": {
   "id": "ED030",
   "from": {
-   "start": "ch7-use-flathead-screwdriver-at-car-selector"
+   "start": "ch7-state-car-toilet-underseat"
   },
   "inputs": [
-   { "item": "ch7_flathead_screwdriver", "verb": "use"
+   { "choice": "override"
+   },
+   { "item": "ch6_detachable_selector_handle", "verb": "use"
+   },
+   { "choice": "automatic"
+   },
+   { "choice": "lower"
    },
    { "choice": "back"
    },
-   { "choice": "bench"
+   { "choice": "opposite"
    },
-   { "choice": "change"
+   { "choice": "door"
+   },
+   { "choice": "approach"
+   },
+   { "choice": "lost"
+   },
+   { "choice": "unclaimed"
+   },
+   { "choice": "leave"
+   },
+   { "choice": "back"
+   },
+   { "choice": "auto"
+   },
+   { "choice": "salesman"
+   },
+   { "choice": "work"
+   },
+   { "choice": "ride"
+   },
+   { "choice": "opposite"
    },
    { "choice": "launch"
    }
