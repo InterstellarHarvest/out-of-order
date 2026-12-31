@@ -1,0 +1,31 @@
+Focused regression of Batch 1A. "commit 506bbe6 dirty" = that commit with this batch's changes in the working tree, committed as 84e703a while the later suites ran; no game or test file changed in between.
+
+## content
+commit 506bbe626dc4b8728ba61b51a0eb6138355f937e dirty=8 2026-12-31T06:12:15Z
+PASS save_store 11s load[28.53 18.91 13.83] :: Save store: 75/75 passed
+PASS main_menu 0s load[30.71 19.73 14.18] :: main menu art + lock 21/21 passed
+PASS death_controls 6s load[30.71 19.73 14.18] :: Death controls (points, restore, dice, chapters, saves): 45/45 passed
+PASS ch09 25s load[34.98 20.79 14.59] :: Chapter 9 validation: 220/220 passed (intake 19/19, states 45/45, registry 6/6, build 18/18, narrative 16/16, hold 13/13, earlier 10/10, bridge 27/27, walks 20/20, starts 15/15, endings 7/7, inventory 8/8, deaths 4/4, wa
+PASS artifacts 0s load[33.67 21.61 15.06] :: CI artifact policy 281/281 passed
+PASS import_verify 162s load[33.67 21.61 15.06] :: OK up to date (preview, content 32f44aeb1bb0)
+PASS sync_verify 0s load[23.10 22.39 16.57] :: OK story/ = canonical InterstellarHarvest/CYOA-storyboard @ fa13b6e2a8a3 (lock hashes)
+PASS story 4s load[23.10 22.39 16.57] :: story validation 195/195 passed {"reception":{"total":12,"passed":12},"fixture":{"total":40,"passed":40},"mutants":{"total":65,"passed":65},"checks":{"total":18,"passed":18},"saves":{"total":9,"passed":9},"presentation":
+PASS story_import 4165s load[23.10 22.39 16.57] ::   builds: 54 distinct, 10 identical rebuilds reused (docs/105)
+DONE 2026-12-31T07:25:08Z
+
+## browser
+commit 506bbe626dc4b8728ba61b51a0eb6138355f937e dirty=10 2026-12-31T06:50:20Z
+PASS site_check 22s load[14.24 13.98 16.10] :: site OK
+PASS main_menu 219s load[14.49 14.06 16.08] :: main menu QA 64/64 passed (screenshots: <repo>/game/qa/main_menu_screenshots)
+PASS death_controls 110s load[15.23 14.29 15.69] :: Death controls in the browser: 106/106 passed (chromium 53/53, firefox 53/53)
+PASS end_presentation 76s load[12.52 13.93 15.41] :: measures {"chromium":{"downscaledBoxes":5,"canonical":{"corners":["#19393e","#19393e","#19393e","#19393e"],"outside":["#212121","#4f493d"],"shadow":["#101e22","#101e22",true],"centreY":455,"artBad":0,"separator":["#b4aa9
+PASS story 896s load[12.08 13.46 15.10] :: story browser QA 152/152 passed
+PASS ch09 1272s load[7.38 7.93 10.47] :: Chapter 9 browser QA: 952/952 passed {"printer":{"total":32,"passed":32},"art":{"total":246,"passed":246},"walks":{"total":8,"passed":8},"endings":{"total":40,"passed":40},"exit":{"total":8,"passed":8},"hold":{"total":34
+PASS printer_preload 415s load[7.51 8.34 9.29] :: printer preload QA 60/60 passed (screenshots: <repo>/game/qa/printer_preload_screenshots)
+FAIL reception 143s load[5.13 6.44 8.03] :: 520/528 passed {"static":{"total":44,"passed":44},"chromium":{"total":242,"passed":242},"firefox":{"total":242,"passed":234}}
+PASS save_integrity 362s load[3.86 5.47 7.39] :: Save integrity: 466/466 checks in chromium + firefox passed (359 s)
+DONE 2026-12-31T07:48:55Z
+
+## reception, reruns side by side with released main 7996ae8 (Firefox)
+batch 1A: 286/286, 286/286
+main:     286/286, 286/286

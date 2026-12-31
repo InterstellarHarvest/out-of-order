@@ -151,3 +151,13 @@ This is how the game has always treated content it does not know, and each earli
 1. **Preferred: fix forward.** Correct the fault on the new content.
 2. **If only the engine is at fault,** revert Batch 1 and 1A together and keep the content. Saves open in both directions (docs/123 section 11). Never revert 1A alone.
 3. **If the content must go back,** revert the merge commit on game `main`, then the storyboard's, and accept the table above. Declaring the 11 flags in the old content first would open 1,267 of 1,304 such saves in the same test; the other 37 had taken one of the 11 new cards. That build does not exist and would need its own check.
+
+## Correction, 31 December 2026 (Batch 6B)
+
+Added later; everything above is the report as delivered.
+
+- The combined candidate took in the Batch 1A **implementation**, commit `84e703a`. It was present in the game that was tested here.
+- The commit after it, `5832c777f70679d79ab43f89a2418702094e1022`, holds the Batch 1A report and evidence (docs/123, 21 files, no code). It
+  was **left out** of this integration, although section 1 names it. References to docs/123 above therefore pointed to files that were not in
+  the candidate.
+- Batch 6B restored those 21 files, byte for byte, on `agent/final-release-qa-consolidation-20261231` (docs/133). No game file changed with them.

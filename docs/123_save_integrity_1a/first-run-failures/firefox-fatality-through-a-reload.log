@@ -1,0 +1,1 @@
+FAIL [firefox / fatality-through-a-reload] a fatality with both files missing at boot (asked 8 times) and again at the death (4 more): the approved warning, RETURN TO MENU and DISMISS, the focus left on the card {"kind":"recovery","role":"alert","text":"RECOVERY OPTIONS COULD NOT BE LOADED.","buttons":["RETURN TO MENU","DISMISS"],"focus":null}

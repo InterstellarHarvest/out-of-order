@@ -1,0 +1,26 @@
+{
+ "batch 1 (506bbe6) / chromium": {
+  "writes": 60,
+  "medianMs": 5.2,
+  "p95Ms": 5.7,
+  "maxMs": 6.3
+ },
+ "batch 1 (506bbe6) / firefox": {
+  "writes": 60,
+  "medianMs": 4,
+  "p95Ms": 6,
+  "maxMs": 8
+ },
+ "batch 1A / chromium": {
+  "writes": 60,
+  "medianMs": 7.3,
+  "p95Ms": 10.3,
+  "maxMs": 19.7
+ },
+ "batch 1A / firefox": {
+  "writes": 60,
+  "medianMs": 10,
+  "p95Ms": 12,
+  "maxMs": 14
+ }
+}

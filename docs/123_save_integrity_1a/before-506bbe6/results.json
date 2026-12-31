@@ -1,0 +1,696 @@
+{
+  "total": 102,
+  "passed": 52,
+  "failed": 50,
+  "content": 53429423,
+  "browsers": [
+    "chromium",
+    "firefox"
+  ],
+  "notes": [
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_frustrated-skipped",
+      "ending": "ch9_ending_frustrated",
+      "typed": false,
+      "msToItsCard": 863
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_private-skipped",
+      "ending": "ch9_ending_private",
+      "typed": false,
+      "msToItsCard": 6896
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_private-typed",
+      "ending": "ch9_ending_private",
+      "typed": true,
+      "msToItsCard": 14809
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_frustrated-typed",
+      "ending": "ch9_ending_frustrated",
+      "typed": true,
+      "msToItsCard": 15268
+    },
+    {
+      "browser": "chromium",
+      "case": "stale-view-at-first-look-simulated",
+      "firstLookStale": {
+        "msToTheMenu": 1618
+      }
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_frustrated-skipped",
+      "ending": "ch9_ending_frustrated",
+      "typed": false,
+      "msToItsCard": 849
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_private-skipped",
+      "ending": "ch9_ending_private",
+      "typed": false,
+      "msToItsCard": 6853
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_private-typed",
+      "ending": "ch9_ending_private",
+      "typed": true,
+      "msToItsCard": 14737
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_frustrated-typed",
+      "ending": "ch9_ending_frustrated",
+      "typed": true,
+      "msToItsCard": 15107
+    },
+    {
+      "browser": "firefox",
+      "case": "stale-view-at-first-look-simulated",
+      "firstLookStale": {
+        "msToTheMenu": 1799
+      }
+    }
+  ],
+  "results": [
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_frustrated-skipped",
+      "name": "surviving ending ch9_ending_frustrated, typing skipped, with the popups' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_frustrated-skipped",
+      "name": "no recovery warning there, on show or waiting, then or in the three seconds after",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_frustrated-skipped",
+      "name": "nor after a reload at the ending",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_frustrated-skipped",
+      "name": "BEGIN AGAIN is still protected: the finished record whole in the backup, exactly the new playthrough the rules begin on file, and no question in a normal replay",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_frustrated-skipped",
+      "name": "no page or console errors but the expected ones",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_private-skipped",
+      "name": "surviving ending ch9_ending_private, typing skipped, with the popups' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved, after its six seconds",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_private-skipped",
+      "name": "no recovery warning there, on show or waiting, then or in the three seconds after",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_private-skipped",
+      "name": "nor after a reload at the ending",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_private-skipped",
+      "name": "BEGIN AGAIN is still protected: the finished record whole in the backup, exactly the new playthrough the rules begin on file, and no question in a normal replay",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_private-skipped",
+      "name": "no page or console errors but the expected ones",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "chapter-end-no-recovery",
+      "name": "a chapter's last node (service_gate_exit) with the popups' files missing: it has an ending cause, and no recovery warning",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "chapter-end-no-recovery",
+      "name": "CONTINUE crosses into the next chapter, saved, still with no warning",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "chapter-end-no-recovery",
+      "name": "no page or console errors but the expected ones",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "fatality-through-a-reload",
+      "name": "a fatality with both files missing at boot (asked 6 times) and again at the death (4 more): the approved warning, RETURN TO MENU and DISMISS, the focus left on the card",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "fatality-through-a-reload",
+      "name": "RETRY and CHECKPOINT are in the record on file all the same",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "fatality-through-a-reload",
+      "name": "DISMISS takes it down, and it does not come back by itself",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "fatality-through-a-reload",
+      "name": "after a reload at the death it is said again; every byte on file is as it was, restore points included",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "fatality-through-a-reload",
+      "name": "RETURN TO MENU: the menu, with the record",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_private-typed",
+      "name": "surviving ending ch9_ending_private, nothing skipped, with the popups' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved, after its six seconds",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_private-typed",
+      "name": "no recovery warning there, on show or waiting, then or in the three seconds after",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "fatality-through-a-reload",
+      "name": "with the files back the popup opens, and RETRY returns to exactly the state before the death",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "fatality-through-a-reload",
+      "name": "no page or console errors but the expected ones",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_frustrated-typed",
+      "name": "surviving ending ch9_ending_frustrated, nothing skipped, with the popups' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_frustrated-typed",
+      "name": "no recovery warning there, on show or waiting, then or in the three seconds after",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_private-typed",
+      "name": "nor after a reload at the ending",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_private-typed",
+      "name": "BEGIN AGAIN is still protected: the finished record whole in the backup, exactly the new playthrough the rules begin on file, and no question in a normal replay",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_private-typed",
+      "name": "no page or console errors but the expected ones",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_frustrated-typed",
+      "name": "nor after a reload at the ending",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_frustrated-typed",
+      "name": "BEGIN AGAIN is still protected: the finished record whole in the backup, exactly the new playthrough the rules begin on file, and no question in a normal replay",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "survivor-ch9_ending_frustrated-typed",
+      "name": "no page or console errors but the expected ones",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "fatality-after-another-tab",
+      "name": "another tab took the record over, then this one died: its warning is still on show, the recovery warning waits; the other tab's record is untouched",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "fatality-unsaved-visit",
+      "name": "a visit the player chose not to save, played across a chapter to a fatality with the files missing: the same words, DISMISS alone",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "fatality-unsaved-visit",
+      "name": "nothing on file has changed and it is still unsaved",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "fatality-unsaved-visit",
+      "name": "no page or console errors but the expected ones",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "fatality-while-saving-fails",
+      "name": "case completed",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "fatality-and-the-question",
+      "name": "BEGIN AGAIN at that death with no room for the backup: the question is asked over the recovery warning, NO focused, and nothing is replaced",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "fatality-after-another-tab",
+      "name": "case completed",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "stale-view-at-continue-simulated",
+      "name": "case completed",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "stale-view-at-first-look-simulated",
+      "name": "a page whose first look shows a replaced record: after 1.5 s it has offered no menu on it and written nothing",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "stale-view-at-first-look-simulated",
+      "name": "it loads itself again once and then shows the record on file (1618 ms to the menu)",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "stale-view-at-first-look-simulated",
+      "name": "CONTINUE is the newest record, never the replaced one",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "stale-view-at-first-look-simulated",
+      "name": "no page or console errors",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "stale-view-in-play-simulated",
+      "name": "a tab in play whose view is held out of date, and which hears no storage event, still cannot roll the record back: its step is refused by the mark",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "stale-view-in-play-simulated",
+      "name": "no page or console errors",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "backup-put-back-by-hand",
+      "name": "the backup copied back over the record with browser tools (no simulation): the next visit loads itself again once (328 ms) and offers it",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "backup-put-back-by-hand",
+      "name": "CONTINUE restores it exactly and it is saved from there",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "backup-put-back-by-hand",
+      "name": "no page or console errors",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "fatality-and-the-question",
+      "name": "case completed",
+      "ok": false
+    },
+    {
+      "browser": "chromium",
+      "case": "fresh-page-reads-the-same-bytes",
+      "name": "the record and the backup, byte for byte: as the playing tab sees them, as a page without game code sees them, after a reload, and from a page opened afterwards",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "fresh-page-reads-the-same-bytes",
+      "name": "no page or console errors",
+      "ok": true
+    },
+    {
+      "browser": "chromium",
+      "case": "write-cut-after-its-claim-simulated",
+      "name": "case completed",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_frustrated-skipped",
+      "name": "surviving ending ch9_ending_frustrated, typing skipped, with the popups' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_frustrated-skipped",
+      "name": "no recovery warning there, on show or waiting, then or in the three seconds after",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_frustrated-skipped",
+      "name": "nor after a reload at the ending",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_frustrated-skipped",
+      "name": "BEGIN AGAIN is still protected: the finished record whole in the backup, exactly the new playthrough the rules begin on file, and no question in a normal replay",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_frustrated-skipped",
+      "name": "no page or console errors but the expected ones",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_private-skipped",
+      "name": "surviving ending ch9_ending_private, typing skipped, with the popups' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved, after its six seconds",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_private-skipped",
+      "name": "no recovery warning there, on show or waiting, then or in the three seconds after",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_private-skipped",
+      "name": "nor after a reload at the ending",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_private-skipped",
+      "name": "BEGIN AGAIN is still protected: the finished record whole in the backup, exactly the new playthrough the rules begin on file, and no question in a normal replay",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_private-skipped",
+      "name": "no page or console errors but the expected ones",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "chapter-end-no-recovery",
+      "name": "a chapter's last node (service_gate_exit) with the popups' files missing: it has an ending cause, and no recovery warning",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "chapter-end-no-recovery",
+      "name": "CONTINUE crosses into the next chapter, saved, still with no warning",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "chapter-end-no-recovery",
+      "name": "no page or console errors but the expected ones",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "fatality-through-a-reload",
+      "name": "a fatality with both files missing at boot (asked 8 times) and again at the death (4 more): the approved warning, RETURN TO MENU and DISMISS, the focus left on the card",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "fatality-through-a-reload",
+      "name": "RETRY and CHECKPOINT are in the record on file all the same",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "fatality-through-a-reload",
+      "name": "DISMISS takes it down, and it does not come back by itself",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "fatality-through-a-reload",
+      "name": "after a reload at the death it is said again; every byte on file is as it was, restore points included",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "fatality-through-a-reload",
+      "name": "RETURN TO MENU: the menu, with the record",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_private-typed",
+      "name": "surviving ending ch9_ending_private, nothing skipped, with the popups' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved, after its six seconds",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_private-typed",
+      "name": "no recovery warning there, on show or waiting, then or in the three seconds after",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "fatality-through-a-reload",
+      "name": "with the files back the popup opens, and RETRY returns to exactly the state before the death",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "fatality-through-a-reload",
+      "name": "no page or console errors but the expected ones",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_frustrated-typed",
+      "name": "surviving ending ch9_ending_frustrated, nothing skipped, with the popups' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_frustrated-typed",
+      "name": "no recovery warning there, on show or waiting, then or in the three seconds after",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_private-typed",
+      "name": "nor after a reload at the ending",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_private-typed",
+      "name": "BEGIN AGAIN is still protected: the finished record whole in the backup, exactly the new playthrough the rules begin on file, and no question in a normal replay",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_private-typed",
+      "name": "no page or console errors but the expected ones",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_frustrated-typed",
+      "name": "nor after a reload at the ending",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_frustrated-typed",
+      "name": "BEGIN AGAIN is still protected: the finished record whole in the backup, exactly the new playthrough the rules begin on file, and no question in a normal replay",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "survivor-ch9_ending_frustrated-typed",
+      "name": "no page or console errors but the expected ones",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "fatality-after-another-tab",
+      "name": "another tab took the record over, then this one died: its warning is still on show, the recovery warning waits; the other tab's record is untouched",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "fatality-unsaved-visit",
+      "name": "a visit the player chose not to save, played across a chapter to a fatality with the files missing: the same words, DISMISS alone",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "fatality-unsaved-visit",
+      "name": "nothing on file has changed and it is still unsaved",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "fatality-unsaved-visit",
+      "name": "no page or console errors but the expected ones",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "fatality-while-saving-fails",
+      "name": "case completed",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "fatality-and-the-question",
+      "name": "BEGIN AGAIN at that death with no room for the backup: the question is asked over the recovery warning, NO focused, and nothing is replaced",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "stale-view-at-continue-simulated",
+      "name": "case completed",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "fatality-after-another-tab",
+      "name": "case completed",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "stale-view-at-first-look-simulated",
+      "name": "a page whose first look shows a replaced record: after 1.5 s it has offered no menu on it and written nothing",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "stale-view-at-first-look-simulated",
+      "name": "it loads itself again once and then shows the record on file (1799 ms to the menu)",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "stale-view-at-first-look-simulated",
+      "name": "CONTINUE is the newest record, never the replaced one",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "stale-view-at-first-look-simulated",
+      "name": "no page or console errors",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "stale-view-in-play-simulated",
+      "name": "a tab in play whose view is held out of date, and which hears no storage event, still cannot roll the record back: its step is refused by the mark",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "stale-view-in-play-simulated",
+      "name": "no page or console errors",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "backup-put-back-by-hand",
+      "name": "the backup copied back over the record with browser tools (no simulation): the next visit loads itself again once (420 ms) and offers it",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "fatality-and-the-question",
+      "name": "case completed",
+      "ok": false
+    },
+    {
+      "browser": "firefox",
+      "case": "backup-put-back-by-hand",
+      "name": "CONTINUE restores it exactly and it is saved from there",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "backup-put-back-by-hand",
+      "name": "no page or console errors",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "fresh-page-reads-the-same-bytes",
+      "name": "the record and the backup, byte for byte: as the playing tab sees them, as a page without game code sees them, after a reload, and from a page opened afterwards",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "fresh-page-reads-the-same-bytes",
+      "name": "no page or console errors",
+      "ok": true
+    },
+    {
+      "browser": "firefox",
+      "case": "write-cut-after-its-claim-simulated",
+      "name": "case completed",
+      "ok": false
+    }
+  ]
+}

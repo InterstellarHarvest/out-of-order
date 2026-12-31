@@ -1,0 +1,10 @@
+# first run; Issue #42; commit 84e703a
+FAIL [firefox] clicks on arriving cards are ignored 
+FAIL [firefox] the misassignment's three choices overflow the box {"max":0,"thumb":{"x":1880,"y":539,"width":20,"height":312,"overflow":false}}
+FAIL [firefox] the wheel scrolls the choices {"c":0,"s":11}
+FAIL [firefox] the thumb tracks the choice scroll 539
+FAIL [firefox] End focuses the last card and scrolls it into view {"idx":"1","scroll":0,"max":0}
+FAIL [firefox] the third card took the practical route 
+FAIL [firefox] the practical route gets its own send-off line 
+FAIL [firefox] early dismiss during fade-in: turns into a fade-out from the current opacity (never reaching 1), removed in proportion {"at":{"t":81,"o":0.15216,"start":0,"css":"0s,none,none"},"mEnd":{"t":160,"o":null,"start":null,"css":"0s,none,none"}}
+520/528 passed {"static":{"total":44,"passed":44},"chromium":{"total":242,"passed":242},"firefox":{"total":242,"passed":234}}
