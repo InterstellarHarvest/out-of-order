@@ -191,6 +191,9 @@
       };
       var menu = function (why) {
         return G.flow.probe().then(function (status) {
+          // A record this page load cannot vouch for (js/save-store.js: its bytes are ones the record's mark says were
+          // replaced). Another page load can settle it, so the page is loaded again before any menu is shown.
+          if (status === 'unreadable' && G.flow.settle && G.flow.settle()) return new Promise(function () { setTimeout(function () { location.reload(); }, G.flow.settle()); });
           return G.mainMenu.open({ save: status, ask: why, prepare: G.flow.prepare });
         }).then(start);
       };
