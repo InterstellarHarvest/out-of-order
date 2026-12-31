@@ -24,6 +24,7 @@
 //   placement    the plates sit at the manifest's percentages of the painting, on the stage
 //   console      no page or console errors
 //   NODE_PATH=<playwright install> node game/qa/run_main_menu_qa.js
+//   ... run_main_menu_qa.js --credits   the credits scenario alone; writes no results file (docs/131)
 // Writes game/qa/main_menu_qa_results.json and game/qa/main_menu_screenshots/ (not committed).
 'use strict';
 const fs = require('fs');
@@ -85,6 +86,7 @@ async function main() {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const BASE = 'http://127.0.0.1:' + server.address().port;
   const KEY = 'cyoa-save:' + box.REVIEW_STARTS.story;
+  const only = process.argv.includes('--credits');
   for (const name of require('./qa-browsers.js')()) {
     const browser = await pw[name].launch();
     const B = name;
@@ -120,6 +122,49 @@ async function main() {
     const game = (page) => page.evaluate(() => ({ chapter: window.CYOA_GAME.state.chapter, node: window.CYOA_GAME.state.node, steps: window.CYOA_GAME.state.steps,
       inv: window.CYOA_GAME.state.inventory.join(), printer: document.body.dataset.printer || null, count: +(document.body.dataset.printerCount || 0), menu: !!document.getElementById('mainMenu'), save: document.body.dataset.save }));
     const choosing = (page) => page.waitForFunction(() => document.body.dataset.phase === 'choosing' && !document.getElementById('printTransition'), null, { timeout: 90000 });
+
+    // credits (also alone: --credits) -------------------------------------------------------------------
+    const credits = async () => {
+      const RECORD = START['ch4-bixby'].save;
+      for (const [who, save, opts] of [['a returning visitor', RECORD], ['a first visit', null], ['a returning visitor, reduced motion', RECORD, { reducedMotion: 'reduce' }]]) {
+        const { ctx, page } = await fresh(opts);
+        await open(page, save);
+        await settled(page);
+        await page.waitForFunction(() => document.getElementById('mainMenu').dataset.lower === 'ready', null, { timeout: 5000 });
+        const cr = () => page.evaluate(() => { const m = document.getElementById('mainMenu'); return { screen: m.dataset.screen, page: m.dataset.creditsPage || null, lines: m.querySelector('.menu-readout').dataset.lines,
+          focus: document.activeElement && document.activeElement.dataset.plate || null, spoken: m.querySelector('.menu-readout .visually-hidden').textContent,
+          label: m.querySelector('[data-plate=credits]').getAttribute('aria-label'), live: m.querySelectorAll('[aria-live], [role=status], [role=log], [role=alert]').length, said: (window.__said || []).splice(0) }; });
+        // Every change to the spoken text, one entry for each: a page must be announced once.
+        await page.evaluate(() => { const n = document.querySelector('#mainMenu .menu-readout .visually-hidden'); window.__said = []; new MutationObserver((l) => l.forEach((m) => { if (m.addedNodes.length) window.__said.push(n.textContent); })).observe(n, { childList: true, characterData: true, subtree: true }) });
+        for (let i = 0; i < (save ? 3 : 2); i++) await page.keyboard.press('ArrowDown'); // CONTINUE (focused) -> NEW GAME -> SETTINGS -> red light; no CONTINUE on a first visit
+        const lit = await cr();
+        const pages = [];
+        for (let i = 0; i < 4; i++) { await page.keyboard.press('Enter'); pages.push(await cr()); if (i === 1) await page.screenshot({ path: path.join(OUT, B + '-credits.png') }); }
+        await page.keyboard.press('Enter');
+        const done = await cr();
+        check(B, 'credits', 'the red light is reached by the arrows after SETTINGS; Enter pages through the four credits pages, then back to the status', lit.focus === 'credits'
+          && pages.map((p) => p.page).join() === '1,2,3,4' && pages.every((p) => p.screen === 'credits') && done.screen === 'status' && (save ? /^VISITOR RECORD/ : /^NO VISITOR RECORD/).test(done.lines), { lit: lit.focus, pages: pages.map((p) => p.page), done: done.screen });
+        check(B, 'credits', 'credits name only the three OFL typefaces and their licence (verified attribution), each page with its footer', /^CREDITS\|/.test(pages[0].lines) && /SIL OPEN FONT LICENSE, VERSION 1\.1\./.test(pages[0].lines.replace(/\|/g, ' '))
+          && /^JERSEY 15\|/.test(pages[1].lines) && /COPYRIGHT 2023 THE SOFT TYPE PROJECT AUTHORS\./.test(pages[1].lines.replace(/\|/g, ' ')) && /^PRESS START 2P\|/.test(pages[2].lines) && /^TINY5\|/.test(pages[3].lines)
+          && /1\/4  RED LIGHT: NEXT$/.test(pages[0].lines) && /4\/4  RED LIGHT: CLOSE$/.test(pages[3].lines) && /^credits, page 2 of 4\. jersey 15/i.test(pages[1].spoken), pages.map((p) => p.lines));
+        // docs/131: the footer's instruction is spoken too, at the end of the same single announcement.
+        const NEXT = ' Press Credits again for the next page.', CLOSE = ' Press Credits again to close.', times = (t, x) => t.split(x.trim()).length - 1;
+        const BODY = ['credits the game is set in three typefaces, each under the sil open font license, version 1.1.', 'jersey 15 copyright 2023 the soft type project authors.',
+          'press start 2p copyright 2012 the press start 2p project authors. reserved font name press start 2p.', 'tiny5 copyright 2022-2024 the tiny5 project authors.'];
+        check(B, 'credits', who + ': each page is spoken whole and once, ending with the one right instruction', pages.every((p, i) => p.spoken === 'Credits, page ' + (i + 1) + ' of 4. ' + BODY[i] + (i < 3 ? NEXT : CLOSE)
+          && p.said.length === 1 && p.said[0] === p.spoken && times(p.spoken, NEXT) === (i < 3 ? 1 : 0) && times(p.spoken, CLOSE) === (i < 3 ? 0 : 1)), pages.map((p) => [p.spoken, p.said.length]));
+        check(B, 'credits', who + ': the instruction is not on the screen, nor in the status before or after; the light keeps its name and the focus; no live region is added', pages.every((p) => !/PRESS CREDITS/i.test(p.lines)
+          && p.focus === 'credits' && p.label === 'Credits' && p.live === lit.live) && !/Press Credits/.test(lit.spoken + done.spoken) && done.focus === 'credits', { live: [lit.live, pages.map((p) => p.live)], lit: lit.spoken, done: done.spoken, focus: done.focus });
+        await page.click('#mainMenu [data-plate=credits]');
+        await page.click('#mainMenu [data-plate=credits]');
+        const two = await cr();
+        await page.keyboard.press('Escape');
+        const esc = await cr();
+        check(B, 'credits', 'a pointer on the red light pages too; Escape leaves the credits for the status; the save untouched', two.page === '2' && esc.screen === 'status' && !/Press Credits/.test(esc.spoken) && esc.focus === 'credits' && (await stored(page)).save === save, { two: two.page, esc: esc.screen, spoken: esc.spoken, focus: esc.focus });
+        await idle(page); await ctx.close();
+      }
+    };
+    if (only) { await credits(); check(B, 'console', 'no page or console errors', errs.length === 0, errs.slice(0, 5)); await browser.close(); continue; }
 
     // first + newgame -----------------------------------------------------------------------------------
     {
@@ -307,33 +352,7 @@ async function main() {
       await idle(page); await ctx.close();
     }
 
-    // credits -------------------------------------------------------------------------------------------
-    {
-      const { ctx, page } = await fresh();
-      await open(page, START['ch4-bixby'].save);
-      await settled(page);
-      await page.waitForFunction(() => document.getElementById('mainMenu').dataset.lower === 'ready', null, { timeout: 5000 });
-      const cr = () => page.evaluate(() => { const m = document.getElementById('mainMenu'); return { screen: m.dataset.screen, page: m.dataset.creditsPage || null, lines: m.querySelector('.menu-readout').dataset.lines,
-        focus: document.activeElement && document.activeElement.dataset.plate || null, spoken: m.querySelector('.menu-readout .visually-hidden').textContent }; });
-      for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowDown'); // CONTINUE (focused) -> NEW GAME -> SETTINGS -> red light
-      const lit = await cr();
-      const pages = [];
-      for (let i = 0; i < 4; i++) { await page.keyboard.press('Enter'); pages.push(await cr()); if (i === 1) await page.screenshot({ path: path.join(OUT, B + '-credits.png') }); }
-      await page.keyboard.press('Enter');
-      const done = await cr();
-      check(B, 'credits', 'the red light is reached by the arrows after SETTINGS; Enter pages through the four credits pages, then back to the status', lit.focus === 'credits'
-        && pages.map((p) => p.page).join() === '1,2,3,4' && pages.every((p) => p.screen === 'credits') && done.screen === 'status' && /^VISITOR RECORD/.test(done.lines), { lit: lit.focus, pages: pages.map((p) => p.page), done: done.screen });
-      check(B, 'credits', 'credits name only the three OFL typefaces and their licence (verified attribution), each page with its footer', /^CREDITS\|/.test(pages[0].lines) && /SIL OPEN FONT LICENSE, VERSION 1\.1\./.test(pages[0].lines.replace(/\|/g, ' '))
-        && /^JERSEY 15\|/.test(pages[1].lines) && /COPYRIGHT 2023 THE SOFT TYPE PROJECT AUTHORS\./.test(pages[1].lines.replace(/\|/g, ' ')) && /^PRESS START 2P\|/.test(pages[2].lines) && /^TINY5\|/.test(pages[3].lines)
-        && /1\/4  RED LIGHT: NEXT$/.test(pages[0].lines) && /4\/4  RED LIGHT: CLOSE$/.test(pages[3].lines) && /^credits, page 2 of 4\. jersey 15/i.test(pages[1].spoken), pages.map((p) => p.lines));
-      await page.click('#mainMenu [data-plate=credits]');
-      await page.click('#mainMenu [data-plate=credits]');
-      const two = await cr();
-      await page.keyboard.press('Escape');
-      const esc = await cr();
-      check(B, 'credits', 'a pointer on the red light pages too; Escape leaves the credits for the status; the save untouched', two.page === '2' && esc.screen === 'status' && (await stored(page)).save === START['ch4-bixby'].save, { two: two.page, esc: esc.screen });
-      await idle(page); await ctx.close();
-    }
+    await credits();
 
     // reduced -------------------------------------------------------------------------------------------
     {
@@ -367,7 +386,7 @@ async function main() {
     await browser.close();
   }
   server.close();
-  fs.writeFileSync(path.join(__dirname, 'main_menu_qa_results.json'), JSON.stringify({ results }, null, 2) + '\n');
+  if (!only) fs.writeFileSync(path.join(__dirname, 'main_menu_qa_results.json'), JSON.stringify({ results }, null, 2) + '\n');
   const failed = results.filter((r) => !r.ok);
   console.log('main menu QA ' + (results.length - failed.length) + '/' + results.length + (failed.length ? ' FAILED' : ' passed') + ' (screenshots: ' + OUT + ')');
   process.exit(failed.length ? 1 : 0);
