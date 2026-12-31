@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Out of Order</title>
+<meta name="description" content="You’ve lost your job. You still need the restroom. Find a working toilet in a retro-futuristic city built for your convenience.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- What a player sees when something the game needs does not arrive (docs/126). It is written into the page itself, with
      its own colours and the system's type, so no missing file can take it away. -->
@@ -89,7 +90,7 @@
   function noPlate() { if (plate) { plate.remove(); plate = null; } }
   setTimeout(standBy, POLICY.graceMs);
   window.addEventListener('resize', fit);
-  // The menu (js/main-menu.js), or a game started without it (js/main.js), is about to be on the stage, whole.
+  // Called when the menu, or a game started without it, is about to be on the stage, whole.
   R.ready = function () {
     if (ready) return;
     ready = true;

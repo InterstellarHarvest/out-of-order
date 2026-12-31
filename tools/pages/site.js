@@ -25,6 +25,7 @@ const EXCLUDE = [/^game\/qa\//, /^game\/js\/dev-switches\.js$/, /\.(md|tsv)$/i, 
 const ROOT_PAGE = `<!doctype html>
 <meta charset="utf-8">
 <title>Out of Order</title>
+<meta name="description" content="You’ve lost your job. You still need the restroom. Find a working toilet in a retro-futuristic city built for your convenience.">
 <meta http-equiv="refresh" content="0; url=game/index.html">
 <link rel="canonical" href="game/index.html">
 <p><a href="game/index.html">Play Out of Order</a></p>

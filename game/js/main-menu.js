@@ -399,7 +399,8 @@
       lines.push({ text: (page + 1) + '/' + CREDITS.length + '  RED LIGHT: ' + (page + 1 < CREDITS.length ? 'NEXT' : 'CLOSE'), ink: 'dim' });
       paintScreen(lines);
       screen.dataset.text = 'CREDITS ' + (page + 1);
-      spoken.textContent = 'Credits, page ' + (page + 1) + ' of ' + CREDITS.length + '. ' + p.join(' ').toLowerCase();
+      spoken.textContent = 'Credits, page ' + (page + 1) + ' of ' + CREDITS.length + '. ' + p.join(' ').toLowerCase()
+        + (page + 1 < CREDITS.length ? ' Press Credits again for the next page.' : ' Press Credits again to close.'); // what the footer's drawing says (docs/131)
     }
 
     // The narrow lower display (SETTINGS) and the red light (CREDITS): shown once the status is typed.
