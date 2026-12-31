@@ -16,7 +16,7 @@
 | Nodes, chapters, fatalities, surviving endings | 954, 10, 42, 2 | the same |
 | Review starting points | 648 | 654 |
 
-Test results, first failures, reruns and evidence are in the acceptance report, on the evidence branch `review/final-release-combined-captures-20261231`.
+Results are in section 6a. The unified acceptance report, the logs of every step and the pictures are on the evidence branch `review/final-release-combined-captures-20261231`.
 
 ## 1. What was merged, in this order
 
@@ -84,7 +84,7 @@ Rebuilt from scratch with `tools/review/build-review-starts.js` for content `bda
 
 The builder makes one start for each new picture that has a moment of its own to review. The artwork corrections add six: the scullery landing with its empty shelf (FR59), the ball, the taken periscope and the hat at the automobile approach (FR62), and the Manual and Purge selectors (FR63). The editorial revision adds lines and cards, which have their own 269 recorded playthroughs instead. The hat correction adds a condition to pictures that already have a start. So no start of `main` is missing, and the combined list is the artwork branch's, name for name.
 
-All 654 open in the candidate without migration, and each one's next step is accepted by the rules. The searches stop at a number of states, never at a time, so the result does not depend on the speed of the machine. A second, independent rebuild in another folder is compared byte for byte in the acceptance report.
+All 654 open in the candidate without migration, and each one's next step is accepted by the rules. The searches stop at a number of states, never at a time, so the result does not depend on the speed of the machine. The 654 playthroughs are the artwork branch's, choice for choice; 90 differ from the editorial branch's, because the six extra pictures change the order of the search. A second, independent rebuild in another folder gave the same five files, byte for byte.
 
 ## 6. Tests changed by the integration itself
 
@@ -94,7 +94,34 @@ All 654 open in the candidate without migration, and each one's next step is acc
 | `validate_ch03.js` | The pinned source hash of Chapter 3; the check of section 3 | Both revisions are in that file |
 | `validate_death_controls.js` | The content hash | `bda2d36be529`; its comment keeps the history |
 | `editorial_revision.js`, `editorial_revision.json` | Section 3; content and two file hashes | Rebuilt with `--build` from the combined storyboard's record |
+| `editorial_revision_routes.json` | Five of the 269 recorded playthroughs, recorded again | They began at the review start `ch8-node-bottle-commit` and use the boathook. The rebuilt start is another genuine playthrough, without it. The gate's first run found this on `12c3855`; fixed in `7eee55c` |
 | `tools/ci/browser-shards.js` | Planning estimates of two suites that grew (Chapter 2 routes 8.5 minutes, Chapter 7 48) | Both shards stay within the 60-minute budget |
+
+## 6a. The combined gate
+
+Every step of `qa.yml`, with the editorial browser suite added, in Chromium and Firefox. The commands were read from the candidate's own `qa.yml`.
+
+| | Steps | Passed first time |
+|---|---|---|
+| Content | 31 | 30 |
+| Browser suites, two browsers | 46 | 43 |
+| Layout lab (both browsers in one run) | 1 | 1, with only its 8 known failures |
+| Editorial suite, two browsers | 2 | 0 |
+| **All** | **80** | **74** |
+
+All six failures are explained, and each passed when repeated:
+
+| Failure | What it was | Repeated |
+|---|---|---|
+| Editorial playthroughs, content and both browsers | **Test data, fixed in `7eee55c`.** Five recorded playthroughs began at a review start that the rebuild replaced (section 6) | 269 of 269; 592 of 592 in each browser |
+| Main menu, one check in each browser | Existing test fault (FR75). The check looks for a 0.75-second flicker after it may have ended; the machine was at load 25 to 31 | 32 of 32, three times in each browser |
+| Reception, Firefox, 7 checks | Existing test fault, Issue #42 (FR04) | See below |
+
+**Reception was examined further, because it still fails now and then when repeated.** Over eight Firefox runs of the candidate, five showed Issue #42; of seven on released `main`, three did. The files that run that scene, `flow.js` and `stage.js`, are `main`'s byte for byte. With the arrival animation held still for the five clicks, which takes the timing out, the whole suite passed 286 of 286 three times on both builds: the game ignores every early click, as it should. A second check, a click during a notice's fade-in, failed in two candidate runs; repeated 80 times on each build, it failed 6 times on both.
+
+**Which commit was tested.** The gate ran on `12c385597b1de68eecfe8228076c612cea1c0212`. `7eee55c04294fe91cb1565c09c83660076140731` changes only `game/qa/editorial_revision_routes.json`, which no step but the repeated ones reads. The layout lab and all repeats ran on `7eee55c`. Commits after it change only this document.
+
+The storyboard candidate passed its 23 static steps, the Chapter 3 candidate check, the Artwork Lab's static check, and all 7 browser suites.
 
 ## 7. After approval
 
