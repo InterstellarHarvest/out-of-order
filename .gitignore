@@ -60,3 +60,7 @@ game/qa/presentation_screenshots/
 # Local viewing clone of the public storyboard (tools/storyboard/serve.js); never committed
 tools/storyboard/local/
 tools/storyboard/Storyboard.app/
+
+# Asset loading and recovery QA output (docs/126): never committed
+game/qa/asset_recovery_qa_results.json
+game/qa/asset_recovery_screenshots/
