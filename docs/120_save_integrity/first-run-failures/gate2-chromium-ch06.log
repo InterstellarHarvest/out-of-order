@@ -1,0 +1,7 @@
+# 2026-12-30T22:33:07.031Z node v20.20.2 load 20.5 17.2 11.5
+# QA_BROWSERS=chromium cwd <repo>
+$ node game/qa/run_ch06_qa.js
+FAIL [chromium / fatal] ch6-fatal-beverage-institutional: its popup opens with its approved art at exact 2x (628x412), RETRY, CHECKPOINT and EXIT {"open":true,"node":"ch6_beverage_institutional_fatal","entry":"chapter-06:ch6_beverage_institutional_fatal","src":"../art/deaths/Ch6_at_your_service/bottomless_refills.png","w":628,"h":412,"nw":0,"controls":["RETRY:true","CHECKPOINT:true","EXIT:true"]}
+Chapter 6 browser QA: 186/187 FAILED {"printer":{"total":15,"passed":15},"art":{"total":121,"passed":121},"glyph":{"total":1,"passed":1},"noreplay":{"total":3,"passed":3},"gestures":{"total":26,"passed":26},"departures":{"total":4,"passed":4},"fatal":{"total":14,"passed":13},"coverage":{"total":2,"passed":2},"console":{"total":1,"passed":1}}
+
+# exit 1 after 1511 s, load 204.8 197.7 135.3

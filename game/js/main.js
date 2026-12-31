@@ -19,9 +19,11 @@
     frame.style.height = Math.floor(1080 * scale) + 'px';
   }
 
-  // QA only (?qa in the URL): read-only access to state, and items to overflow the inventory.
+  // QA only (?qa, a development switch: js/dev-switches.js): items to overflow the reception slice's inventory. Never in
+  // the imported story, whose rules do not know them: a save holding one could not be loaded again.
+  function dev(name) { return !!(G.dev && G.dev.has(name)); }
   function qaHooks() {
-    if (!/[?&]qa\b/.test(location.search)) return;
+    if (!dev('qa') || G.storyMode) return;
     G.debug = {
       addItems: function (n) {
         for (var i = 1; i <= n; i++) {
@@ -144,47 +146,58 @@
 
   // Which story plays (docs/84): the imported one (game/content/story.generated.js, built from the
   // storyboard JSON by tools/story-import) by default; the M2 reception slice, the regression
-  // fixture, with ?story=reception, or on any page that does not load generated content (the
+  // fixture, with ?story=reception (js/dev-switches.js), or on any page that does not load generated content (the
   // polish lab). The reception keeps its own v1 flow (js/flow.js) exactly as before.
-  G.storyMode = !!window.CYOA_STORY && !/[?&]story=reception\b/.test(location.search);
+  G.storyMode = !!window.CYOA_STORY && !(G.dev && G.dev.get('story') === 'reception');
 
-  var list;
-  try {
-    if (G.storyMode) {
-      G.story = window.CYOA_STORY;
-      G.storyBuild = window.CYOA_STORY_BUILD || null;
-      G.flow = G.storyFlow;
-      document.body.dataset.story = G.story.id;
-      document.body.dataset.content = G.storyBuild ? G.storyBuild.contentHash.slice(0, 12) : '';
-      document.body.dataset.channel = G.storyBuild ? G.storyBuild.channel : '';
-    } else {
-      G.story = G.rules.fromV1(G.content);
-      document.body.dataset.story = 'reception';
+  // The death popups' configuration is asked for again before anything else when it did not load (docs/120, FR77).
+  if (G.storyMode && G.endPresentation && G.endPresentation.missing()) G.endPresentation.ensure().then(boot);
+  else boot();
+
+  function boot() {
+    var list;
+    try {
+      if (G.storyMode) {
+        G.story = window.CYOA_STORY;
+        G.storyBuild = window.CYOA_STORY_BUILD || null;
+        G.flow = G.storyFlow;
+        document.body.dataset.story = G.story.id;
+        document.body.dataset.content = G.storyBuild ? G.storyBuild.contentHash.slice(0, 12) : '';
+        document.body.dataset.channel = G.storyBuild ? G.storyBuild.channel : '';
+      } else {
+        G.story = G.rules.fromV1(G.content);
+        document.body.dataset.story = 'reception';
+      }
+      G.registerArt(G.story);
+      list = bootList();
+    } catch (err) {
+      failed(err);
     }
-    G.registerArt(G.story);
-    list = bootList();
-  } catch (err) {
-    failed(err);
+    G.loadImages(list).then(function () {
+      G.buildStage();
+      fit();
+      window.addEventListener('resize', fit);
+      qaHooks();
+      // The main menu (game issue #37) comes first in the imported story, unless a development switch names how to start
+      // (js/dev-switches.js: ?nomenu, ?new, ?nosave or ?seed=). CONTINUE loads the save; NEW GAME starts fresh (Menu ->
+      // Prologue printer). The menu stays up until the printer covers it, or until the game is on the stage. A start without
+      // the menu that would lose a record is refused by the flow, and the menu opens on that question instead (docs/120).
+      var start = function () {
+        return Promise.resolve(G.flow.start()).then(function (r) {
+          if (r && !r.ok) return menu(r.why);
+          document.body.dataset.ready = 'true';
+          closeMenuWhenCovered();
+        });
+      };
+      var menu = function (why) {
+        return G.flow.probe().then(function (status) {
+          return G.mainMenu.open({ save: status, ask: why, prepare: G.flow.prepare });
+        }).then(start);
+      };
+      if (G.storyMode && G.mainMenu && !['nomenu', 'new', 'nosave', 'seed'].some(dev)) return menu();
+      return start();
+    }).catch(failed);
   }
-  G.loadImages(list).then(function () {
-    G.buildStage();
-    fit();
-    window.addEventListener('resize', fit);
-    qaHooks();
-    // The main menu (game issue #37) comes first in the imported story, unless the address already names how to start:
-    // ?nomenu (QA and review tools), ?new, ?nosave or ?seed=. CONTINUE loads the save as before; NEW GAME starts fresh
-    // (Menu -> Prologue printer). The menu stays up until the printer covers it, or until the game is on the stage.
-    var start = function (opts) {
-      return Promise.resolve(G.flow.start(opts)).then(function () {
-        document.body.dataset.ready = 'true';
-        closeMenuWhenCovered();
-      });
-    };
-    if (G.storyMode && G.mainMenu && !/[?&](nomenu|new|nosave)\b|[?&]seed=/.test(location.search)) {
-      return G.mainMenu.open({ save: G.flow.probeSave() }).then(function (c) { return start({ newGame: c.action === 'new' }); });
-    }
-    return start();
-  }).catch(failed);
 
   function closeMenuWhenCovered() {
     if (!G.mainMenu || !G.mainMenu.isOpen()) return;

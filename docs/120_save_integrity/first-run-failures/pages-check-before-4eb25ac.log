@@ -1,0 +1,13 @@
+PASS every art path named by the game scripts is staged (700 paths, 25 scripts)
+PASS no QA output, Markdown or masters staged
+PASS no development switches staged: neither the file nor any mention of it on the page
+PASS root page opens the game
+PASS root page lands on the game, at its main menu
+PASS a new game starts from the menu, and is saved
+PASS development switches do nothing on the public site: the menu opens and the save is byte for byte as it was
+PASS every chapter preloads (prologue-00, chapter-01, chapter-02, chapter-03, chapter-04, chapter-05, chapter-06, chapter-07, chapter-08, chapter-09)
+PASS every registered image decodes (685 keys)
+FAIL no failed request: ["failed /out-of-order/art/ui/chapter_transition/printer-slot-v01.png","failed /out-of-order/art/ui/main_menu/entrance_plaza.png","failed /out-of-order/art/ui/chapter_transition/form-27b6-blank-v01.png"]
+PASS no script error
+1 check(s) failed
+exit 1

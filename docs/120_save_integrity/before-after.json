@@ -1,0 +1,1123 @@
+{
+ "backup-fails-new": {
+  "kind": "simulated",
+  "before/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "stopped": "the probe waited for the game to start; the menu was asking or had gone back to a safe choice",
+   "menu": "ok"
+  },
+  "after/firefox": {
+   "stopped": "the probe waited for the game to start; the menu was asking or had gone back to a safe choice",
+   "menu": "ok"
+  }
+ },
+ "backup-fails-refused": {
+  "kind": "simulated",
+  "before/chromium": {
+   "menu": "refused",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "refused",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "stopped": "the probe waited for the game to start; the menu was asking or had gone back to a safe choice",
+   "menu": "refused"
+  },
+  "after/firefox": {
+   "stopped": "the probe waited for the game to start; the menu was asking or had gone back to a safe choice",
+   "menu": "refused"
+  }
+ },
+ "begin-again": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [],
+   "save": "work_complete #1",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [],
+   "save": "work_complete #1",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE:replaced"
+   ],
+   "save": "work_complete #1",
+   "replaced": "ch9_ending_private #165",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE:replaced"
+   ],
+   "save": "work_complete #1",
+   "replaced": "ch9_ending_private #165",
+   "refused": "unreadable"
+  }
+ },
+ "continue": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "ok",
+   "save": "ch8_pavement_machine #131",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "ok",
+   "save": "ch8_pavement_machine #131",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "save": "ch8_pavement_machine #131",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "save": "ch8_pavement_machine #131",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  }
+ },
+ "death-exit-continue": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_f01 #131",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_f01 #131",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_f01 #131",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_f01 #131",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  }
+ },
+ "denied-native": {
+  "kind": "native",
+  "before/chromium": {
+   "menu": "none",
+   "save": null,
+   "replaced": null,
+   "refused": null
+  },
+  "before/firefox": {
+   "menu": "none",
+   "save": null,
+   "replaced": null,
+   "refused": null
+  },
+  "after/chromium": {
+   "menu": "none",
+   "save": null,
+   "replaced": null,
+   "refused": null
+  },
+  "after/firefox": {
+   "stopped": "the probe waited for the game to start; the menu was asking or had gone back to a safe choice",
+   "menu": "unreadable"
+  }
+ },
+ "new-cancelled": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  }
+ },
+ "new-confirmed": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE:replaced"
+   ],
+   "save": "drone_intercepts #2",
+   "replaced": "ch8_pavement_commit #130",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE:replaced"
+   ],
+   "save": "drone_intercepts #2",
+   "replaced": "ch8_pavement_commit #130",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE:replaced"
+   ],
+   "save": "drone_intercepts #2",
+   "replaced": "ch8_pavement_commit #130",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE:replaced"
+   ],
+   "save": "drone_intercepts #2",
+   "replaced": "ch8_pavement_commit #130",
+   "refused": "unreadable"
+  }
+ },
+ "new-confirmed-twice": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "drone_intercepts #2",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "drone_intercepts #2",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "drone_intercepts #2",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "drone_intercepts #2",
+   "refused": "unreadable"
+  }
+ },
+ "quota-new": {
+  "kind": "native",
+  "before/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": null,
+   "refused": null
+  },
+  "before/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": null,
+   "refused": null
+  },
+  "after/chromium": {
+   "stopped": "the probe waited for the game to start; the menu was asking or had gone back to a safe choice",
+   "menu": "ok"
+  },
+  "after/firefox": {
+   "stopped": "the probe waited for the game to start; the menu was asking or had gone back to a safe choice",
+   "menu": "ok"
+  }
+ },
+ "quota-play": {
+  "kind": "native",
+  "before/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": null,
+   "refused": null
+  },
+  "before/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": null,
+   "refused": null
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": null,
+   "refused": null,
+   "messages": [
+    "saveNotice: YOUR VISITOR RECORD COULD NOT BE SAVED. PROGRESS MAY BE LOST."
+   ]
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": null,
+   "refused": null,
+   "messages": [
+    "saveNotice: YOUR VISITOR RECORD COULD NOT BE SAVED. PROGRESS MAY BE LOST."
+   ]
+  }
+ },
+ "quota-refused": {
+  "kind": "native",
+  "before/chromium": {
+   "menu": "refused",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": null,
+   "refused": null
+  },
+  "before/firefox": {
+   "menu": "refused",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": null,
+   "refused": null
+  },
+  "after/chromium": {
+   "stopped": "the probe waited for the game to start; the menu was asking or had gone back to a safe choice",
+   "menu": "refused"
+  },
+  "after/firefox": {
+   "stopped": "the probe waited for the game to start; the menu was asking or had gone back to a safe choice",
+   "menu": "refused"
+  }
+ },
+ "read-fails": {
+  "kind": "simulated",
+  "before/chromium": {
+   "menu": "none",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "none",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "stopped": "the probe waited for the game to start; the menu was asking or had gone back to a safe choice",
+   "menu": "unreadable"
+  },
+  "after/firefox": {
+   "stopped": "the probe waited for the game to start; the menu was asking or had gone back to a safe choice",
+   "menu": "unreadable"
+  }
+ },
+ "read-fails-nomenu": {
+  "kind": "simulated",
+  "before/chromium": {
+   "menu": "bypassed",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "bypassed",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "unreadable",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "unreadable",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  }
+ },
+ "read-fails-once": {
+  "kind": "simulated",
+  "before/chromium": {
+   "menu": "none",
+   "originalRecordNowAt": [
+    "SAVE:replaced"
+   ],
+   "save": "drone_intercepts #2",
+   "replaced": "ch8_pavement_commit #130",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "none",
+   "originalRecordNowAt": [
+    "SAVE:replaced"
+   ],
+   "save": "drone_intercepts #2",
+   "replaced": "ch8_pavement_commit #130",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "stopped": "the probe waited for the game to start; the menu was asking or had gone back to a safe choice",
+   "menu": "unreadable"
+  },
+  "after/firefox": {
+   "stopped": "the probe waited for the game to start; the menu was asking or had gone back to a safe choice",
+   "menu": "unreadable"
+  }
+ },
+ "refused-new": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "refused",
+   "originalRecordNowAt": [
+    "SAVE:refused"
+   ],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "refused",
+   "originalRecordNowAt": [
+    "SAVE:refused"
+   ],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "refused",
+   "originalRecordNowAt": [
+    "SAVE:refused"
+   ],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "refused",
+   "originalRecordNowAt": [
+    "SAVE:refused"
+   ],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  }
+ },
+ "two-tabs": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "ok",
+   "save": "ch8_pavement_machine #131",
+   "replaced": null,
+   "refused": null
+  },
+  "before/firefox": {
+   "menu": "ok",
+   "save": "ch8_pavement_machine #131",
+   "replaced": null,
+   "refused": null
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "save": "ch8_pavement_information #134",
+   "replaced": null,
+   "refused": null
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "save": "ch8_pavement_information #134",
+   "replaced": null,
+   "refused": null
+  }
+ },
+ "url-clean": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  }
+ },
+ "url-new": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "bypassed",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "bypassed",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  }
+ },
+ "url-new-game-0": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "bypassed",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "bypassed",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  }
+ },
+ "url-newsletter": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  }
+ },
+ "url-nomenu": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "bypassed",
+   "originalRecordNowAt": [],
+   "save": "ch8_pavement_success #131",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "bypassed",
+   "originalRecordNowAt": [],
+   "save": "ch8_pavement_success #131",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  }
+ },
+ "url-noprinter": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  }
+ },
+ "url-nosave": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "bypassed",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "bypassed",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  }
+ },
+ "url-qa": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  }
+ },
+ "url-qa-additems": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "ok",
+   "save": "unreadable",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "ok",
+   "save": "unreadable",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "save": "ch8_pavement_machine #131",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "save": "ch8_pavement_machine #131",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  }
+ },
+ "url-reception": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "bypassed",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "bypassed",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  }
+ },
+ "url-seed": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "bypassed",
+   "originalRecordNowAt": [],
+   "save": "ch8_pavement_success #131",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "bypassed",
+   "originalRecordNowAt": [],
+   "save": "ch8_pavement_success #131",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  }
+ },
+ "url-utm-new": {
+  "kind": "none",
+  "before/chromium": {
+   "menu": "bypassed",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "bypassed",
+   "originalRecordNowAt": [],
+   "save": "drone_intercepts #2",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  }
+ },
+ "write-fails-continue": {
+  "kind": "simulated",
+  "before/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable",
+   "messages": [
+    "saveNotice: YOUR VISITOR RECORD COULD NOT BE SAVED. PROGRESS MAY BE LOST."
+   ]
+  },
+  "after/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable",
+   "messages": [
+    "saveNotice: YOUR VISITOR RECORD COULD NOT BE SAVED. PROGRESS MAY BE LOST."
+   ]
+  }
+ },
+ "write-fails-new": {
+  "kind": "simulated",
+  "before/chromium": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "before/firefox": {
+   "menu": "ok",
+   "originalRecordNowAt": [
+    "SAVE"
+   ],
+   "save": "ch8_pavement_commit #130",
+   "replaced": "ch6_pudding_rescue #91",
+   "refused": "unreadable"
+  },
+  "after/chromium": {
+   "stopped": "the probe waited for the game to start; the menu was asking or had gone back to a safe choice",
+   "menu": "ok"
+  },
+  "after/firefox": {
+   "stopped": "the probe waited for the game to start; the menu was asking or had gone back to a safe choice",
+   "menu": "ok"
+  }
+ },
+ "script-deaths-always": {
+  "kind": "native (server answers 503)",
+  "before/chromium": {
+   "checkpointKept": true,
+   "retryKept": true
+  },
+  "before/firefox": {
+   "checkpointKept": true,
+   "retryKept": true
+  },
+  "after/chromium": {
+   "checkpointKept": true,
+   "retryKept": true
+  },
+  "after/firefox": {
+   "checkpointKept": true,
+   "retryKept": true
+  }
+ },
+ "script-deaths-once": {
+  "kind": "native (server answers 503)",
+  "before/chromium": {
+   "checkpointKept": true,
+   "retryKept": true
+  },
+  "before/firefox": {
+   "checkpointKept": true,
+   "retryKept": true
+  },
+  "after/chromium": {
+   "checkpointKept": true,
+   "retryKept": true
+  },
+  "after/firefox": {
+   "checkpointKept": true,
+   "retryKept": true
+  }
+ },
+ "script-endcfg-always": {
+  "kind": "native (server answers 503)",
+  "before/chromium": {
+   "checkpointKept": false,
+   "retryKept": false
+  },
+  "before/firefox": {
+   "checkpointKept": false,
+   "retryKept": false
+  },
+  "after/chromium": {
+   "checkpointKept": true,
+   "retryKept": true
+  },
+  "after/firefox": {
+   "checkpointKept": true,
+   "retryKept": true
+  }
+ },
+ "script-endcfg-once": {
+  "kind": "native (server answers 503)",
+  "before/chromium": {
+   "checkpointKept": false,
+   "retryKept": false
+  },
+  "before/firefox": {
+   "checkpointKept": true,
+   "retryKept": true
+  },
+  "after/chromium": {
+   "checkpointKept": true,
+   "retryKept": true
+  },
+  "after/firefox": {
+   "checkpointKept": true,
+   "retryKept": true
+  }
+ }
+}

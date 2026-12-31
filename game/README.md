@@ -37,7 +37,10 @@ then open <http://localhost:8137/game/index.html>.
 | `js/stage.js` | Presentation: the art registry `G.ART` (engine S3, docs/83), dialogue box and history, choice cards and thumb, inventory, utility buttons and tooltip, inspector, NOTES/FILES, objective. |
 | `js/pixeltext.js` | Asset paths, the one image cache (`G.decodeImages`, `G.loadImages`, `G.image`) and bitmap text (ported from the lab's `core.js`). |
 | `js/placeholders.js` | Labelled grey dev placeholders, drawn at runtime: only development safety paths now (QA-only slot art, inspect-art fallback). |
-| `js/main.js` | Boot (registers the story's art, decodes everything the stage draws), `G.preloadChapter`, and fit-to-window scaling. `?qa` in the URL exposes QA-only hooks. |
+| `js/save-store.js` | The saved game on disk (docs/120): the only file that reads, backs up or writes it. A record is replaced only after its bytes are in the backup and read back; a tab writes only over the record it last read or wrote, inside one origin-wide IndexedDB transaction. |
+| `js/save-notice.js` | The plate that tells the player a visit is not being saved, is saved again, or was overtaken by another tab (docs/120). |
+| `js/dev-switches.js` | Development switches in the address (`?nomenu`, `?new`, `?nosave`, `?seed=`, `?noprinter`, `?nodeathpopups`, `?story=reception`, `?qa`). Local pages only, and left out of the public site by `tools/pages/site.js` (docs/120). |
+| `js/main.js` | Boot (registers the story's art, decodes everything the stage draws), `G.preloadChapter`, and fit-to-window scaling. `?qa` (a development switch, reception slice only) exposes QA-only hooks. |
 | `qa/validate_route.js` | Node route/state validation: `node game/qa/validate_route.js` (`--v2`: the same checks on the story-v2 engine) |
 | `qa/validate_story.js` | Node story-v2 validation (docs/74): reception compatibility, the fixture, checks, saves, mutants: `node game/qa/validate_story.js` |
 | `qa/validate_assets.js` | Asset contract (docs/72 EF-A1-A3, docs/83): registration, files and PNG class sizes, production paths, the boot list, negative controls: `node game/qa/validate_assets.js`; `--browser` (with `NODE_PATH="$(npm root -g)"`) adds the runtime registry and `G.preloadChapter` in Chromium and Firefox |

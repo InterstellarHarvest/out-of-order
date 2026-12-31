@@ -208,9 +208,9 @@ const server = http.createServer((req, res) => {
       await open(page, bad);
       await settled(page);
       const m = await menu(page);
-      check(B, 'refused', 'an unreadable save: CONTINUE disabled and the kiosk says it could not be read', m.save === 'refused' && m.cont.disabled === 'true' && m.text === 'YOUR VISITOR RECORD\nCOULD NOT BE READ.\n\nIT HAS BEEN SET ASIDE.\nPRESS NEW GAME.', m);
+      check(B, 'refused', 'an unreadable save: CONTINUE disabled and the kiosk says it could not be read', m.save === 'refused' && m.cont.disabled === 'true' && m.text === 'YOUR VISITOR RECORD\nCOULD NOT BE READ.\n\nPRESS NEW GAME\nTO BEGIN A NEW VISIT.', m);
       const badLines = await page.evaluate(() => document.querySelector('#mainMenu .menu-readout').dataset.lines);
-      check(B, 'refused', 'the could-not-be-read status is drawn with one blank line after its opening statement and fits the screen', badLines === 'YOUR VISITOR RECORD|COULD NOT BE READ.||IT HAS BEEN SET|ASIDE.|PRESS NEW GAME.', { badLines });
+      check(B, 'refused', 'the could-not-be-read status is drawn with one blank line after its opening statement and fits the screen', badLines === 'YOUR VISITOR RECORD|COULD NOT BE READ.||PRESS NEW GAME|TO BEGIN A NEW VISIT.', { badLines });
       await page.keyboard.press('Enter'); // NEW GAME is focused; no confirmation for a save that cannot be continued
       await page.waitForFunction(() => !!document.getElementById('printTransition'), null, { timeout: 20000 });
       await page.keyboard.press('Escape');

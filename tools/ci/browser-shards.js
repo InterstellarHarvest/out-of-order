@@ -27,7 +27,7 @@ const SHARD_BUDGET = 60;   // largest estimate a shard may carry: half again of 
 const SHARDS = [
   { name: 'ch00-ch03', mode: 'each', suites: [
     ['assets_browser', 0.1], ['story', 6.5], ['ch01_routes', 2], ['ch01_art', 2.3], ['end_presentation', 0.7],
-    ['death_controls', 0.9], ['ch02_art', 5.7], ['ch02_routes', 4.8], ['ch03', 5.2]] },
+    ['death_controls', 0.9], ['save_integrity', 5], ['ch02_art', 5.7], ['ch02_routes', 4.8], ['ch03', 5.2]] },
   { name: 'ch04-ch05', mode: 'each', suites: [
     ['ch04', 13], ['printer_preload', 3.3], ['locked_cards', 0.6], ['main_menu', 1.7], ['ch05', 8.5],
     ['presentation', 0.3], ['m2_reception', 1.2], ['polish_lab', 0.9]] },

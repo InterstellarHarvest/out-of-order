@@ -40,11 +40,12 @@
   'use strict';
 
   var G = window.CYOA_GAME;
-  var CONFIG = window.CYOA_END_PRESENTATIONS || { entries: [] };
-  var CANON = window.CYOA_DEATH_PRESENTATIONS || { entries: [] };
+  // Where each data source is, to ask for it again when it did not load (ensure()).
+  var SOURCES = [['CYOA_DEATH_PRESENTATIONS', 'content/death-presentations.generated.js'], ['CYOA_END_PRESENTATIONS', 'content/end-presentations.review.js']];
+  var CONFIG, CANON;
   // The popup's own dash fallbacks, plus the game's shared typographic fallbacks (js/glyph-fallback.js, game issue #27):
   // Chapter 5's first popup title is DON’T WHIZ ON THE ELECTRIC FENCE! (docs/109). Any other missing glyph is still an error.
-  var FALLBACK = Object.assign({}, window.CYOA_GLYPH_FALLBACK || {}, CONFIG.glyphFallback || {});
+  var FALLBACK;
   var skipped = []; // opted-in entries that cannot be shown, and why (QA, review)
   // Each opted-in config entry with its canonical copy and art (canonical '*' = every canonical
   // entry). Nothing story-authored is kept here. art null = not selected yet: the popup still opens,
@@ -53,19 +54,45 @@
     return Object.assign({}, r, { id: c.id, when: c.when, title: c.title, subtitle: c.subtitle, body: c.body, art: c.art || null, artStatus: c.artStatus,
       copyStatus: c.popupStatus, readyForGameplay: c.readyForGameplay, revision: CANON.storyboard ? CANON.storyboard.revision : null });
   };
-  var DATA = { entries: [] };
-  (CONFIG.entries || []).forEach(function (r) {
-    if (r.canonical === '*') { (CANON.entries || []).forEach(function (c) { DATA.entries.push(merge(r, c)); }); return; }
-    var c = (CANON.entries || []).filter(function (x) { return x.id === r.canonical; })[0];
-    if (!c) skipped.push({ id: r.canonical, why: 'no canonical entry' });
-    else DATA.entries.push(merge(r, c));
-  });
+  var DATA;
+  function usable(d) { return !!d && Array.isArray(d.entries) && d.entries.length > 0; }
+  function missing() { return !usable(window.CYOA_END_PRESENTATIONS) || !usable(window.CYOA_DEATH_PRESENTATIONS); }
+  function configure() {
+    CONFIG = usable(window.CYOA_END_PRESENTATIONS) ? window.CYOA_END_PRESENTATIONS : { entries: [] };
+    CANON = usable(window.CYOA_DEATH_PRESENTATIONS) ? window.CYOA_DEATH_PRESENTATIONS : { entries: [] };
+    FALLBACK = Object.assign({}, window.CYOA_GLYPH_FALLBACK || {}, CONFIG.glyphFallback || {});
+    skipped = [];
+    DATA = { entries: [] };
+    CONFIG.entries.forEach(function (r) {
+      if (r.canonical === '*') { CANON.entries.forEach(function (c) { DATA.entries.push(merge(r, c)); }); return; }
+      var c = CANON.entries.filter(function (x) { return x.id === r.canonical; })[0];
+      if (!c) skipped.push({ id: r.canonical, why: 'no canonical entry' });
+      else DATA.entries.push(merge(r, c));
+    });
+    enabled = !missing() && (CONFIG.activation === 'always' ? !param(CONFIG.disableWith) : param(CONFIG.gate));
+  }
+  // Asks for a data source that did not load, at most twice each (docs/120, FR77). Resolves true once both are in.
+  function ensure() {
+    var again = function (left) {
+      if (!missing()) { configure(); publish(); return Promise.resolve(true); }
+      if (!left) return Promise.resolve(false);
+      return Promise.all(SOURCES.filter(function (s) { return !usable(window[s[0]]); }).map(function (s) {
+        return new Promise(function (done) {
+          var n = document.createElement('script');
+          n.src = s[1] + '?again=' + left;
+          n.onload = n.onerror = function () { n.remove(); done(); };
+          document.head.appendChild(n);
+        });
+      })).then(function () { return again(left - 1); });
+    };
+    return again(2);
+  }
   var W = 1920;
   var H = 1080;
-  // On in ordinary play when the config says so (owner ruling 2026-11-17, docs/99); ?<disableWith>
-  // turns it off (QA comparison with the authored ending). A config with only a `gate` stays opt-in.
-  var param = function (name) { return !!name && new RegExp('[?&]' + name + '(=|&|$)').test(location.search); };
-  var enabled = CONFIG.activation === 'always' ? !param(CONFIG.disableWith) : param(CONFIG.gate);
+  // On in ordinary play when the config says so (owner ruling 2026-11-17, docs/99); ?<disableWith>, a development
+  // switch (js/dev-switches.js), turns it off (QA comparison with the authored ending). A config with only a `gate` stays opt-in.
+  function param(name) { return !!(name && G.dev && G.dev.has(name)); }
+  var enabled;
   var open = null; // { entry, root, buttons, before, key, keyHandler }
   var shownFor = {}; // state step key -> true: an ending opens its presentation once per page
   var log = []; // QA: what opened and closed, and why
@@ -400,8 +427,11 @@
     log.push({ t: 'close', id: o.entry.id, why: why });
   }
 
+  // enabled: the popups are on. off: the configuration says they are not (never merely that it did not load).
+  function publish() { G.endPresentation.enabled = enabled; G.endPresentation.off = !missing() && !enabled; }
   G.endPresentation = {
-    enabled: enabled,
+    missing: missing,
+    ensure: ensure,
     bootImages: bootImages,
     isOpen: function () { return !!open; },
     // js/story-flow.js: the game is at an authored ending, settled, with its cards on show.
@@ -421,4 +451,6 @@
     entries: function () { return DATA.entries.slice(); },
     skipped: function () { return skipped.slice(); }
   };
+  configure();
+  publish();
 })();

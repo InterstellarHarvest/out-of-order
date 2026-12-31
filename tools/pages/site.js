@@ -4,11 +4,13 @@
 //   node tools/pages/site.js build <dir>   stage the playable game into <dir> (emptied first)
 //   node tools/pages/site.js check <dir>   prove <dir> is complete: every art path the game names exists
 //                                          (exact case: Pages is case-sensitive), and in Chromium the game
-//                                          boots and decodes every registered image with no failed request
+//                                          boots and decodes every registered image with no failed request;
+//                                          the development switches are not in it and a save survives them
 //
 // The site is the game as it plays from a checkout: game/ (without game/qa/), art/ and the layout lab's
 // data bundle, at the same relative paths, plus a root page that opens game/index.html. Only tracked
-// files are staged (git ls-files), so local masters and QA output never reach the site. `check` needs
+// files are staged (git ls-files), so local masters and QA output never reach the site. The development
+// switches (game/js/dev-switches.js; docs/120) are left out, with their line in game/index.html. `check` needs
 // Playwright (NODE_PATH or a local install) with Chromium.
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -16,7 +18,9 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '../..');
 const SOURCES = ['game', 'art', 'tools/layout-lab/data/lab_data.js'];
-const EXCLUDE = [/^game\/qa\//, /\.(md|tsv)$/i, /(^|\/)\.DS_Store$/];
+const DEV = 'game/js/dev-switches.js';
+const DEV_LINE = /<!-- Development only:[^\n]*-->\n<script src="js\/dev-switches\.js"><\/script>\n/;
+const EXCLUDE = [/^game\/qa\//, /^game\/js\/dev-switches\.js$/, /\.(md|tsv)$/i, /(^|\/)\.DS_Store$/];
 
 const ROOT_PAGE = `<!doctype html>
 <meta charset="utf-8">
@@ -41,6 +45,9 @@ function build(dir) {
     fs.copyFileSync(path.join(ROOT, f), to);
     bytes += fs.statSync(to).size;
   }
+  const page = fs.readFileSync(path.join(ROOT, 'game/index.html'), 'utf8');
+  if (!DEV_LINE.test(page)) throw new Error('game/index.html: the development line to leave out was not found');
+  fs.writeFileSync(path.join(dir, 'game/index.html'), page.replace(DEV_LINE, ''));
   fs.writeFileSync(path.join(dir, 'index.html'), ROOT_PAGE);
   fs.writeFileSync(path.join(dir, '.nojekyll'), '');
   console.log('staged ' + files.length + ' files, ' + (bytes / 1048576).toFixed(1) + ' MiB, into ' + dir);
@@ -71,6 +78,7 @@ async function check(dir) {
   const missing = [...named].filter((p) => !have.has(p));
   ok('every art path named by the game scripts is staged (' + named.size + ' paths, ' + scripts.length + ' scripts)', named.size > 0 && missing.length === 0, missing);
   ok('no QA output, Markdown or masters staged', ![...have].some((f) => /^game\/qa\/|\.md$|(^|\/)(source|originals)\/|\.psd$/i.test(f)));
+  ok('no development switches staged: neither the file nor any mention of it on the page', !have.has(DEV) && !/dev-switches/.test(fs.readFileSync(path.join(dir, 'game/index.html'), 'utf8')));
   ok('root page opens the game', have.has('index.html') && have.has('game/index.html'));
 
   // 2. Browser: serve the site under a sub-path, as Pages does, and boot it.
@@ -94,15 +102,42 @@ async function check(dir) {
     const bad = [], errors = [];
     page.on('response', (r) => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url().replace(origin, '')); });
     page.on('requestfailed', (r) => bad.push('failed ' + r.url().replace(origin, '')));
+    // Leaving a page cancels what it is still loading, which would count as a failed request: every page is left only
+    // once nothing has been loading for half a second.
+    let loading = 0, since = Date.now();
+    page.on('request', () => { loading++; });
+    ['requestfinished', 'requestfailed'].forEach((t) => page.on(t, () => { loading--; since = Date.now(); }));
+    const loaded = async () => {
+      for (const end = Date.now() + 60000; loading > 0 || Date.now() - since < 500;) {
+        if (Date.now() > end) throw new Error('still loading after a minute');
+        await new Promise((d) => setTimeout(d, 50));
+      }
+    };
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
     await page.goto(origin + BASE + '/');
     await page.waitForFunction(() => document.body && document.body.dataset.ready, null, { timeout: 60000 });
     ok('root page lands on the game, at its main menu', /\/game\/index\.html$/.test(new URL(page.url()).pathname) && await page.evaluate(() => document.body.dataset.ready) === 'menu', page.url());
-    await page.goto(origin + BASE + '/game/index.html?new');
-    await page.waitForFunction(() => document.body && document.body.dataset.ready && document.body.dataset.ready !== 'menu', null, { timeout: 60000 });
-    ok('a new game starts', await page.evaluate(() => document.body.dataset.ready) === 'true');
+    // NEW GAME from an empty slot, as a visitor starts it.
+    const lit = () => page.waitForFunction(() => { const m = document.getElementById('mainMenu'); return m && m.dataset.lower === 'ready'; }, null, { timeout: 60000 });
+    await lit();
+    await page.click('[data-plate=newGame]');
+    await page.waitForFunction(() => document.body.dataset.ready !== 'menu', null, { timeout: 60000 });
+    ok('a new game starts from the menu, and is saved', await page.evaluate(() => document.body.dataset.ready === 'true' && document.body.dataset.save === 'new' && !!localStorage.getItem('cyoa-save:' + window.CYOA_GAME.story.id)));
+    // No address skips the menu, changes the story or touches the save (docs/120, FR02).
+    const saved = await page.evaluate(() => JSON.stringify(localStorage));
+    const wrong = [];
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // the menu settled at once: only the address matters here
+    for (const q of ['new', 'nomenu', 'nosave', 'seed=review', 'story=reception', 'qa', 'noprinter', 'nodeathpopups', 'new-game=0', 'newsletter=1', 'utm_campaign=x&new', '%6eew', 'qa&new&nomenu&seed=a&story=reception', '#new'].map((x) => (x[0] === '#' ? x : '?' + x))) {
+      await loaded();
+      await page.goto('about:blank');
+      await page.goto(origin + BASE + '/game/index.html' + q);
+      await lit();
+      const s = await page.evaluate(() => ({ ready: document.body.dataset.ready, save: document.getElementById('mainMenu').dataset.save, imported: window.CYOA_GAME.storyMode, dev: !!window.CYOA_GAME.dev || !!window.CYOA_GAME.debug, printer: window.CYOA_GAME.settings.printer(), popups: window.CYOA_GAME.endPresentation.enabled, all: JSON.stringify(localStorage) }));
+      if (s.ready !== 'menu' || s.save !== 'ok' || !s.imported || s.dev || !s.printer || !s.popups || s.all !== saved) wrong.push([q, Object.assign(s, { all: s.all === saved })]);
+    }
+    ok('development switches do nothing on the public site: the menu opens and the save is byte for byte as it was', wrong.length === 0, wrong);
 
     const r = await page.evaluate(async () => {
       const G = window.CYOA_GAME, chapters = Object.keys((G.story && G.story.chapters) || {}), out = { chapters, chapterFailures: [], keys: Object.keys(G.ART).length };
