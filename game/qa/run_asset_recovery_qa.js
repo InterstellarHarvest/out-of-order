@@ -483,27 +483,29 @@ const results = [];
   const wanted = process.argv.slice(2), chosen = cases.filter((c) => !wanted.length || wanted.some((w) => c.name.includes(w)));
   if (!chosen.length) throw new Error('no such case; there are: ' + cases.map((c) => c.name).join(', '));
   if (process.env.SHOTS) fs.mkdirSync(OUT, { recursive: true });
-  for (const name of require('./qa-browsers.js')()) {
+  const browsers = require('./qa-browsers.js')(), R = require('./suite-results.js')('asset_recovery_qa_results.json', { runs: browsers.length * chosen.length, browsers, partial: wanted.length > 0 });
+  for (const name of browsers) {
     const browser = await pw[name].launch(name === 'firefox' ? { firefoxUserPrefs: { 'media.volume_scale': '0.0' } } : { args: ['--mute-audio'] });
     for (const c of chosen) {
       const t0 = Date.now(), srv = await serve(), ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, reducedMotion: c.settings.motion === 'reduced' ? 'reduce' : 'no-preference' });
-      const x = { srv, site: srv.base + '/site/game/index.html', dev: srv.base + '/dev/game/index.html', errors: [], failed: [], urls: [], note: (t) => console.log('  note [' + name + '] ' + t) };
+      const x = { srv, site: srv.base + '/site/game/index.html', dev: srv.base + '/dev/game/index.html', errors: [], failed: [], urls: [], note: (t) => { R.note(name, c.name, t); console.log('  note [' + name + '] ' + t); } };
       let bad = 0, n = 0;
-      x.check = (what, ok, detail) => { n++; if (!ok) bad++; results.push({ browser: name, case: c.name, name: what, ok: !!ok }); if (!ok) console.log('FAIL [' + name + ' / ' + c.name + '] ' + what + (detail === undefined ? '' : ' ' + JSON.stringify(detail).slice(0, 900))); };
+      x.check = (what, ok, detail) => { n++; if (!ok) bad++; results.push({ ok: !!ok }); R.add(name, c.name, what, ok, detail); if (!ok) console.log('FAIL [' + name + ' / ' + c.name + '] ' + what + (detail === undefined ? '' : ' ' + JSON.stringify(detail).slice(0, 900))); };
       x.shot = async (page, f) => { if (process.env.SHOTS) await page.screenshot({ path: path.join(OUT, name + '-' + f + '.png') }); };
       await ctx.addInitScript(() => { new MutationObserver((l) => l.forEach((m) => m.addedNodes.forEach((a) => { if (a.id === 'assetRecovery') window.__recoverySeen = (window.__recoverySeen || 0) + 1; }))).observe(document, { childList: true, subtree: true }); });
       x.blank = await ctx.newPage(); await x.blank.goto(srv.base + '/blank');
       await x.blank.evaluate(([k, v, s]) => { if (v) localStorage.setItem(k, v); localStorage.setItem('cyoa-settings', s); }, [KEY, c.save, JSON.stringify(c.settings)]);
       x.fresh = async () => { const p = await ctx.newPage(); p.setDefaultTimeout(T); p.on('pageerror', (e) => x.errors.push(String(e))); p.on('console', (m) => { if (m.type() === 'error') x.errors.push(m.text()); }); p.on('request', (r) => x.urls.push(r.url())); p.on('requestfailed', (r) => x.failed.push(r.url())); return p; };
       try { await c.fn(x, await x.fresh()); } catch (e) { x.check('ran to its end', false, String(e.message).split('\n')[0]); }
-      await ctx.close(); srv.close();
+      if (bad) await R.picture(ctx, OUT, name + '-' + c.name);
+      await ctx.close(); srv.close(); R.ran(name, c.name, (Date.now() - t0) / 1000);
       console.log(name + ' ' + c.name + ': ' + (n - bad) + '/' + n + ' (' + ((Date.now() - t0) / 1000).toFixed(1) + ' s)');
     }
     await browser.close();
   }
   fs.rmSync(TMP, { recursive: true, force: true });
   const failed = results.filter((r) => !r.ok).length;
-  if (!wanted.length) fs.writeFileSync(path.join(__dirname, 'asset_recovery_qa_results.json'), JSON.stringify({ results }, null, 2) + '\n');
+  const good = R.finish();
   console.log('asset recovery QA ' + (results.length - failed) + '/' + results.length + (failed ? ' FAILED' : ' passed') + (wanted.length ? ' (chosen cases only: ' + chosen.length + ' of ' + cases.length + '; no result file written)' : ''));
-  process.exit(failed ? 1 : 0);
+  process.exit(good ? 0 : 1);
 })().catch((e) => { console.error(e); process.exit(2); });

@@ -66,5 +66,9 @@ game/qa/asset_recovery_qa_results.json
 game/qa/asset_recovery_screenshots/
 
 # Accessibility QA output (docs/128): never committed
+game/qa/accessibility_qa_results.json
 game/qa/accessibility_screenshots/
+
+# Loading and layout QA output (docs/130): never committed
+game/qa/loading_layout_qa_results.json
 game/qa/loading_layout_screenshots/

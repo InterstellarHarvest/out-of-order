@@ -317,6 +317,24 @@ jobs:
         id: save_integrity
         if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' save_integrity ')
         run: node game/qa/run_save_integrity_qa.js
+      - name: Files that fail, are cut short or never come, in the game (retries, the recovery notice, RELOAD and the step being saved, stalled stylesheet; docs/126, docs/127)
+        id: asset_recovery
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' asset_recovery ')
+        env:
+          SHOTS: ${{ github.event_name == 'workflow_dispatch' && inputs.visual_review && '1' || '' }}
+        run: node game/qa/run_asset_recovery_qa.js
+      - name: Accessible text and the keyboard in the game (narration, focus in menus, panels and popups, choices out of view, the six-second hold; docs/128, docs/129)
+        id: accessibility
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' accessibility ')
+        env:
+          SHOTS: ${{ github.event_name == 'workflow_dispatch' && inputs.visual_review && '1' || '' }}
+        run: node game/qa/run_accessibility_qa.js
+      - name: Loading message, shared files and the screens at common window sizes (fast, ordinary and slow starts; docs/130, docs/132)
+        id: loading_layout
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' loading_layout ')
+        env:
+          SHOTS: ${{ github.event_name == 'workflow_dispatch' && inputs.visual_review && '1' || '' }}
+        run: node game/qa/run_loading_layout_qa.js
       - name: Chapter 5 in the game (Chapter 4 -> 5 printer from all three park exits and the route opening, no replay on reload / RETRY / CHECKPOINT, every review moment's scene at exact 4x, B31 aftermath timing, twelve death popups at 2x, inventory scrolling, SHOUT "SIT!". card, glyph fallback, silent SHOW; docs/109)
         id: ch05
         if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch05 ')
@@ -401,6 +419,9 @@ jobs:
             game/qa/locked_cards_qa_results.json
             game/qa/main_menu_qa_results.json
             game/qa/save_integrity_qa_results.json
+            game/qa/asset_recovery_qa_results.json
+            game/qa/accessibility_qa_results.json
+            game/qa/loading_layout_qa_results.json
             game/qa/presentation_qa_results.json
             game/qa/qa_results.json
             tools/m2-reception-polish-lab/qa/qa_results.json
@@ -447,6 +468,9 @@ jobs:
             game/qa/locked_cards_screenshots/*.png
             game/qa/main_menu_screenshots/*.png
             game/qa/save_integrity_screenshots/*.png
+            game/qa/asset_recovery_screenshots/*.png
+            game/qa/accessibility_screenshots/*.png
+            game/qa/loading_layout_screenshots/*.png
             game/qa/presentation_screenshots/*.png
             tools/m2-reception-polish-lab/qa/screenshots/*.png
             tools/layout-lab/qa/screenshots/*.png

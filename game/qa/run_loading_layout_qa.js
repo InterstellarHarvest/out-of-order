@@ -172,18 +172,20 @@ add('screens', async (x, page) => {
   if (!chosen.length) throw new Error('no such case; there are: ' + cases.map((c) => c.name).join(', '));
   await new Promise((r) => server.listen(0, '127.0.0.1', r)); const base = 'http://127.0.0.1:' + server.address().port; if (process.env.SHOTS) fs.mkdirSync(OUT, { recursive: true });
   let all = 0, failed = 0;
-  for (const name of require('./qa-browsers.js')()) {
+  const browsers = require('./qa-browsers.js')(), R = require('./suite-results.js')('loading_layout_qa_results.json', { runs: browsers.length * chosen.reduce((n, c) => n + c.sizes.length, 0), browsers, partial: wanted.length > 0 || ROOT !== HERE });
+  for (const name of browsers) {
     const browser = await pw[name].launch(name === 'firefox' ? { firefoxUserPrefs: { 'media.volume_scale': '0.0' } } : { args: ['--mute-audio'] });
     for (const c of chosen) for (const [width, height] of c.sizes) {
-      const t0 = Date.now(), ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' }), x = { errors: [] }; let n = 0, bad = 0; Object.assign(srv, { faults: {}, hits: {}, held: [] });
+      const t0 = Date.now(), run = c.name + ' ' + width + 'x' + height, ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' }), x = { errors: [] }; let n = 0, bad = 0; Object.assign(srv, { faults: {}, hits: {}, held: [] });
       x.blank = await ctx.newPage(); await x.blank.goto(base + '/blank'); x.put = (save) => x.blank.evaluate(([k, v]) => { localStorage.clear(); if (v) localStorage.setItem(k, v); localStorage.setItem('cyoa-settings', '{"printer":"off","motion":"reduced"}'); return new Promise((d) => { const q = indexedDB.deleteDatabase('cyoa-save-guard'); q.onsuccess = q.onerror = q.onblocked = () => d(); }); }, [KEY, save]);
-      x.note = (t) => console.log('  note [' + name + '] ' + t); x.check = (what, ok, d) => { n++; all++; if (!ok) { bad++; failed++; console.log('FAIL [' + name + ' / ' + c.name + ' ' + width + '] ' + what + (d === undefined ? '' : ' ' + J(d).slice(0, 700))); } };
+      x.note = (t) => { R.note(name, run, t); console.log('  note [' + name + '] ' + t); }; x.check = (what, ok, d) => { n++; all++; R.add(name, run, what, ok, d); if (!ok) { bad++; failed++; console.log('FAIL [' + name + ' / ' + c.name + ' ' + width + '] ' + what + (d === undefined ? '' : ' ' + J(d).slice(0, 700))); } };
       x.shot = async (page, f) => { if (process.env.SHOTS) await page.screenshot({ path: path.join(OUT, name + '-' + width + '-' + f + '.png') }); };
       const page = await ctx.newPage(); page.base = base; page.setDefaultTimeout(T); page.on('pageerror', (e) => x.errors.push(String(e))); await page.addInitScript(WATCH);
       try { await x.put(null); await c.fn(x, page); if (c.name !== 'missing' && c.name !== 'shared-file') x.check('no error was thrown', !x.errors.length, x.errors); } catch (e) { x.check('ran to its end', false, String(e.message).split('\n')[0]); }
-      await ctx.close(); console.log(name + ' ' + c.name + ' ' + width + 'x' + height + ': ' + (n - bad) + '/' + n + ' (' + ((Date.now() - t0) / 1000).toFixed(1) + ' s)');
+      if (bad) await R.picture(ctx, OUT, name + '-' + run);
+      await ctx.close(); R.ran(name, run, (Date.now() - t0) / 1000); console.log(name + ' ' + c.name + ' ' + width + 'x' + height + ': ' + (n - bad) + '/' + n + ' (' + ((Date.now() - t0) / 1000).toFixed(1) + ' s)');
     }
     await browser.close();
   }
-  console.log('loading and layout QA ' + (all - failed) + '/' + all + (failed ? ' FAILED' : ' passed') + ' (' + chosen.length + ' of ' + cases.length + ' cases)'); process.exit(failed ? 1 : 0);
+  const good = R.finish(); console.log('loading and layout QA ' + (all - failed) + '/' + all + (failed ? ' FAILED' : ' passed') + ' (' + chosen.length + ' of ' + cases.length + ' cases)'); process.exit(good ? 0 : 1);
 })().catch((e) => { console.error(e); process.exit(2); });
