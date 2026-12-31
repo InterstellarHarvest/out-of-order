@@ -1,0 +1,1225 @@
+{
+ "commitGated": "c67fbbf1368d6ff7d529b5c6613e5206913335cf",
+ "note": "The later commit 4eb25ac changes only tools/pages/site.js check; the staged site is byte-identical.",
+ "content": [
+  {
+   "result": "PASS",
+   "seconds": 107,
+   "step": "Generated story is up to date with story/ (builds it; not stale, not hand-edited)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 0,
+   "step": "story/ is the projection of its pinned canonical storyboard revision (no hand edits, no stray canon)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 3,
+   "step": "Re-project the pinned revision from the public storyboard and compare byte for byte"
+  },
+  {
+   "result": "PASS",
+   "seconds": 2,
+   "step": "Drift report against public storyboard main (informational; consume with sync.js pull)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 13,
+   "step": "Story sync self-test (projection, refusals, contract, integration report)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 0,
+   "step": "Glyph ink table matches the font atlases"
+  },
+  {
+   "result": "PASS",
+   "seconds": 0,
+   "step": "Route validation (v1 engine)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 0,
+   "step": "Route validation (v2 engine)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 3,
+   "step": "Rules (story engine, fixtures, mutants)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 7887,
+   "step": "Story import acceptance (incl. Focus A, dice checks, content independence)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 4,
+   "step": "Biology Park routes (engine; every Chapter 2 node and check outcome, gating, antidotes)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 68,
+   "step": "Chapter 1 production art (29-image provenance, registry, state-dependent art on real routes)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 5,
+   "step": "Chapter 2 production art (50-image provenance, registry, bindings, every real route, deaths; docs/102)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 1,
+   "step": "Chapter 3 Pavilion (29-image intake vs approved hashes, narrative fidelity, every route variant from real Chapter 2 endings, items, checks, saves; docs/104)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 2,
+   "step": "Chapter 4 main-scene redesign (30 approved frames vs the storyboard receipt, legacy art byte-identical, 109-node + beat dispatch, real routes, saves, unchanged narrative and scope; game issue #32, docs/108)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 2,
+   "step": "Chapter 5 Park Security (83 approved records / 66 PNGs vs provenance, registry, build bindings, B31 aftermath, counts and rulings, Chapter 4 -> 5 bridge on real playthroughs, silent SHOW / quoted card / glyph scope, 12 deaths with RETRY / CHECKPOINT, walk policy, saves; docs/109)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 3,
+   "step": "Chapter 6 At Your Service (76 approved records vs provenance, 10 conditional Focus references, registry, build bindings, counts, Chapters 0-5 unchanged but the hand-off, Chapter 5 -> 6 bridge from all five endings on real playthroughs, silent gestures / middle dot, 7 deaths with RETRY / CHECKPOINT, witness walk policy, 81 saves; docs/114)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 25,
+   "step": "Chapter 6 inventory enhancement in the engine (four collectibles from itemless arrivals over the real bridge, once only, all four through every departure, selector handle, voucher from all five registrations, 106 Chapter 6 saves of game main migrate and keep every pickup reachable; docs/115)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 13,
+   "step": "Chapter 7 Going Nowhere (166 approved records / 161 PNGs vs provenance and the installation manifest, 69 conditional references and the proposal's states, five result cues unbound, registry, build bindings, counts, the five owner rulings, Chapters 0-5 unchanged and Chapter 6 only its hand-off, Chapter 6 -> 7 bridge and inventory continuity on real playthroughs, every review target, SHOW / USE and pickups, 8 deaths with RETRY / CHECKPOINT, the surviving exit, witness walk policy, 123 Chapter 6 saves of game main + Chapter 7 save / resume; docs/116)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 81,
+   "step": "Chapter 8 There Goes the Neighborhood (39 approved PNGs vs provenance and the installation manifest, the emptied bottle return whenever the token was taken, registry, build bindings, counts, approved popup copy, Chapters 0-6 unchanged and Chapter 7 only its hand-off, Chapter 7 -> 8 bridge from all three exits, every review target, every item rule, ten hidden rolls both ways, 4 deaths with RETRY / CHECKPOINT, the front door, exhaustive walk policy, Chapter 7 saves of game main + Chapter 8 save / resume; docs/117)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 10,
+   "step": "Chapter 9 Home, Sweet Home (12 approved PNGs vs provenance, both bathroom states at their nodes and the fatal node's cylinder, registry, build bindings, counts, approved popup and ending text, the six-second hold and what the validator refuses, Chapters 0-7 unchanged and Chapter 8 only its hand-off, the four engine files, Chapter 8 -> 9 bridge, every review target, ending C only on ch8_arrival_disputed across every state, every item rule, four check ids both ways, the death with RETRY / CHECKPOINT, exhaustive walk policy, 109 Chapter 8 saves of game main + Chapter 9 save / resume; docs/119)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 127,
+   "step": "Locked cards (only item-gated or attempted actions, never story-state guards; refused by the rules; view is pure; owner cases from docs/123; game issue #29)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 0,
+   "step": "Main menu art and design lock (20 approved v06 files vs the manifest, design lock, menu code uses the manifest geometry and timing; game issue #37)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 1,
+   "step": "Save store (backup before replacement, two tabs, every failure, the public site without development switches; docs/120)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 2,
+   "step": "Death controls (restore points, attempt-scoped dice, saves; RETRY / CHECKPOINT rules)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 0,
+   "step": "Presentation capabilities C1 text-led / C2 voice-led (import, validator, rules, gameplay-unchanged proof, mutants; storyboard docs/137)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 0,
+   "step": "Assets (static)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 12,
+   "step": "Art folders (every story image in its chapter and location folder, the 712 moved images byte-identical, 579 saves from before the move; docs/118)"
+  },
+  {
+   "result": "PASS",
+   "seconds": 0,
+   "step": "CI artifact policy (upload paths match the artifact index; retention and conditions, docs/100)"
+  }
+ ],
+ "browsers": [
+  {
+   "browser": "chromium",
+   "suite": "ch09",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 645,
+   "finished": "2026-12-30T22:33:07.030Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "ch09",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 671,
+   "finished": "2026-12-30T22:33:32.796Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "ch06",
+   "attempt": 1,
+   "result": "FAIL",
+   "seconds": 1511,
+   "finished": "2026-12-30T22:58:18.414Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "ch06",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 1628,
+   "finished": "2026-12-30T23:00:40.671Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "ch06_inventory",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 190,
+   "finished": "2026-12-30T23:01:28.706Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "ch06_inventory",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 208,
+   "finished": "2026-12-30T23:04:08.915Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "ch07",
+   "attempt": 1,
+   "result": "FAIL",
+   "seconds": 3128,
+   "finished": "2026-12-30T23:14:30.181Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "ch08",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 1266,
+   "finished": "2026-12-30T23:35:36.038Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "ch07",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 4452,
+   "finished": "2026-12-30T23:36:34.264Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "ch08",
+   "attempt": 1,
+   "result": "FAIL",
+   "seconds": 1191,
+   "finished": "2026-12-30T23:56:24.773Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "ch02_art",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 360,
+   "finished": "2026-12-31T00:04:20.944Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "ch02_art",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 400,
+   "finished": "2026-12-31T00:05:00.381Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "ch02_routes",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 295,
+   "finished": "2026-12-31T00:09:15.792Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "ch02_routes",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 328,
+   "finished": "2026-12-31T00:10:28.285Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "ch04",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 775,
+   "finished": "2026-12-31T00:11:15.338Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "ch04",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 836,
+   "finished": "2026-12-31T00:12:16.158Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "story",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 927,
+   "finished": "2026-12-31T00:13:47.627Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "ch08",
+   "attempt": 2,
+   "result": "PASS",
+   "seconds": 930,
+   "finished": "2026-12-31T00:13:55.107Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "story",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 955,
+   "finished": "2026-12-31T00:14:15.399Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "ch03",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 329,
+   "finished": "2026-12-31T00:14:44.556Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "ch01_routes",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 123,
+   "finished": "2026-12-31T00:15:50.201Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "ch03",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 350,
+   "finished": "2026-12-31T00:16:18.750Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "ch01_routes",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 134,
+   "finished": "2026-12-31T00:16:29.486Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "ch01_art",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 139,
+   "finished": "2026-12-31T00:18:08.951Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "printer_preload",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 205,
+   "finished": "2026-12-31T00:18:09.570Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "end_presentation",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 38,
+   "finished": "2026-12-31T00:18:46.579Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "ch01_art",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 159,
+   "finished": "2026-12-31T00:19:08.301Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "death_controls",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 52,
+   "finished": "2026-12-31T00:19:38.505Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "end_presentation",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 49,
+   "finished": "2026-12-31T00:19:57.074Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "main_menu",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 109,
+   "finished": "2026-12-31T00:19:58.238Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "ch05",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 527,
+   "finished": "2026-12-31T00:20:02.302Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "printer_preload",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 247,
+   "finished": "2026-12-31T00:20:25.429Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "death_controls",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 76,
+   "finished": "2026-12-31T00:21:13.537Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "m2_reception",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 87,
+   "finished": "2026-12-31T00:21:24.881Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "ch05",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 571,
+   "finished": "2026-12-31T00:21:46.663Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "save_integrity",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 148,
+   "finished": "2026-12-31T00:22:06.948Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "main_menu",
+   "attempt": 1,
+   "result": "FAIL",
+   "seconds": 126,
+   "finished": "2026-12-31T00:22:31.310Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "polish_lab",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 67,
+   "finished": "2026-12-31T00:22:31.892Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "locked_cards",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 54,
+   "finished": "2026-12-31T00:23:01.267Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "presentation",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 16,
+   "finished": "2026-12-31T00:23:17.550Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "assets_browser",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 2,
+   "finished": "2026-12-31T00:23:19.257Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "m2_reception",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 83,
+   "finished": "2026-12-31T00:23:54.364Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "save_integrity",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 198,
+   "finished": "2026-12-31T00:24:31.499Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "polish_lab",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 62,
+   "finished": "2026-12-31T00:24:56.716Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "locked_cards",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 52,
+   "finished": "2026-12-31T00:25:23.770Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "presentation",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 18,
+   "finished": "2026-12-31T00:25:41.373Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "assets_browser",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 4,
+   "finished": "2026-12-31T00:25:45.284Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "ch06",
+   "attempt": 2,
+   "result": "PASS",
+   "seconds": 1316,
+   "finished": "2026-12-31T00:41:58.640Z"
+  },
+  {
+   "browser": "chromium",
+   "suite": "ch07",
+   "attempt": 2,
+   "result": "PASS",
+   "seconds": 2828,
+   "finished": "2026-12-31T00:45:28.631Z"
+  },
+  {
+   "browser": "firefox",
+   "suite": "main_menu",
+   "attempt": 2,
+   "result": "PASS",
+   "seconds": 117,
+   "finished": "2026-12-31T00:47:49.972Z"
+  },
+  {
+   "browser": "chromium,firefox",
+   "suite": "layout_lab",
+   "attempt": 1,
+   "result": "PASS",
+   "seconds": 542,
+   "finished": "2026-12-31T00:50:56.720Z"
+  }
+ ],
+ "firstGate": {
+  "commit": "5a778b59c3a121e65d813907897c28699b469f7a",
+  "content": [
+   {
+    "result": "PASS",
+    "seconds": 164,
+    "step": "Generated story is up to date with story/ (builds it; not stale, not hand-edited)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 0,
+    "step": "story/ is the projection of its pinned canonical storyboard revision (no hand edits, no stray canon)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 3,
+    "step": "Re-project the pinned revision from the public storyboard and compare byte for byte"
+   },
+   {
+    "result": "PASS",
+    "seconds": 2,
+    "step": "Drift report against public storyboard main (informational; consume with sync.js pull)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 20,
+    "step": "Story sync self-test (projection, refusals, contract, integration report)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 0,
+    "step": "Glyph ink table matches the font atlases"
+   },
+   {
+    "result": "PASS",
+    "seconds": 1,
+    "step": "Route validation (v1 engine)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 1,
+    "step": "Route validation (v2 engine)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 7,
+    "step": "Rules (story engine, fixtures, mutants)"
+   },
+   {
+    "result": "FAIL",
+    "seconds": 3750,
+    "step": "Story import acceptance (incl. Focus A, dice checks, content independence)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 3,
+    "step": "Biology Park routes (engine; every Chapter 2 node and check outcome, gating, antidotes)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 55,
+    "step": "Chapter 1 production art (29-image provenance, registry, state-dependent art on real routes)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 4,
+    "step": "Chapter 2 production art (50-image provenance, registry, bindings, every real route, deaths; docs/102)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 1,
+    "step": "Chapter 3 Pavilion (29-image intake vs approved hashes, narrative fidelity, every route variant from real Chapter 2 endings, items, checks, saves; docs/104)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 2,
+    "step": "Chapter 4 main-scene redesign (30 approved frames vs the storyboard receipt, legacy art byte-identical, 109-node + beat dispatch, real routes, saves, unchanged narrative and scope; game issue #32, docs/108)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 2,
+    "step": "Chapter 5 Park Security (83 approved records / 66 PNGs vs provenance, registry, build bindings, B31 aftermath, counts and rulings, Chapter 4 -> 5 bridge on real playthroughs, silent SHOW / quoted card / glyph scope, 12 deaths with RETRY / CHECKPOINT, walk policy, saves; docs/109)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 2,
+    "step": "Chapter 6 At Your Service (76 approved records vs provenance, 10 conditional Focus references, registry, build bindings, counts, Chapters 0-5 unchanged but the hand-off, Chapter 5 -> 6 bridge from all five endings on real playthroughs, silent gestures / middle dot, 7 deaths with RETRY / CHECKPOINT, witness walk policy, 81 saves; docs/114)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 19,
+    "step": "Chapter 6 inventory enhancement in the engine (four collectibles from itemless arrivals over the real bridge, once only, all four through every departure, selector handle, voucher from all five registrations, 106 Chapter 6 saves of game main migrate and keep every pickup reachable; docs/115)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 10,
+    "step": "Chapter 7 Going Nowhere (166 approved records / 161 PNGs vs provenance and the installation manifest, 69 conditional references and the proposal's states, five result cues unbound, registry, build bindings, counts, the five owner rulings, Chapters 0-5 unchanged and Chapter 6 only its hand-off, Chapter 6 -> 7 bridge and inventory continuity on real playthroughs, every review target, SHOW / USE and pickups, 8 deaths with RETRY / CHECKPOINT, the surviving exit, witness walk policy, 123 Chapter 6 saves of game main + Chapter 7 save / resume; docs/116)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 58,
+    "step": "Chapter 8 There Goes the Neighborhood (39 approved PNGs vs provenance and the installation manifest, the emptied bottle return whenever the token was taken, registry, build bindings, counts, approved popup copy, Chapters 0-6 unchanged and Chapter 7 only its hand-off, Chapter 7 -> 8 bridge from all three exits, every review target, every item rule, ten hidden rolls both ways, 4 deaths with RETRY / CHECKPOINT, the front door, exhaustive walk policy, Chapter 7 saves of game main + Chapter 8 save / resume; docs/117)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 7,
+    "step": "Chapter 9 Home, Sweet Home (12 approved PNGs vs provenance, both bathroom states at their nodes and the fatal node's cylinder, registry, build bindings, counts, approved popup and ending text, the six-second hold and what the validator refuses, Chapters 0-7 unchanged and Chapter 8 only its hand-off, the four engine files, Chapter 8 -> 9 bridge, every review target, ending C only on ch8_arrival_disputed across every state, every item rule, four check ids both ways, the death with RETRY / CHECKPOINT, exhaustive walk policy, 109 Chapter 8 saves of game main + Chapter 9 save / resume; docs/119)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 93,
+    "step": "Locked cards (only item-gated or attempted actions, never story-state guards; refused by the rules; view is pure; owner cases from docs/123; game issue #29)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 0,
+    "step": "Main menu art and design lock (20 approved v06 files vs the manifest, design lock, menu code uses the manifest geometry and timing; game issue #37)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 1,
+    "step": "Save store (backup before replacement, two tabs, every failure, the public site without development switches; docs/120)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 2,
+    "step": "Death controls (restore points, attempt-scoped dice, saves; RETRY / CHECKPOINT rules)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 0,
+    "step": "Presentation capabilities C1 text-led / C2 voice-led (import, validator, rules, gameplay-unchanged proof, mutants; storyboard docs/137)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 0,
+    "step": "Assets (static)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 8,
+    "step": "Art folders (every story image in its chapter and location folder, the 712 moved images byte-identical, 579 saves from before the move; docs/118)"
+   },
+   {
+    "result": "PASS",
+    "seconds": 0,
+    "step": "CI artifact policy (upload paths match the artifact index; retention and conditions, docs/100)"
+   }
+  ],
+  "browsers": [
+   {
+    "browser": "chromium",
+    "suite": "assets_browser",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 1,
+    "finished": "2026-12-30T21:01:20.086Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "assets_browser",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 4,
+    "finished": "2026-12-30T21:01:22.773Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "ch09",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 653,
+    "finished": "2026-12-30T21:12:11.523Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "ch09",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 681,
+    "finished": "2026-12-30T21:12:39.697Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "story",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 694,
+    "finished": "2026-12-30T21:12:54.271Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "story",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 713,
+    "finished": "2026-12-30T21:13:15.901Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "ch01_routes",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 119,
+    "finished": "2026-12-30T21:14:53.452Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "ch01_routes",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 128,
+    "finished": "2026-12-30T21:15:24.044Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "ch01_art",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 133,
+    "finished": "2026-12-30T21:17:06.030Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "end_presentation",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 35,
+    "finished": "2026-12-30T21:17:40.763Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "ch01_art",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 146,
+    "finished": "2026-12-30T21:17:50.397Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "death_controls",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 49,
+    "finished": "2026-12-30T21:18:29.750Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "end_presentation",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 41,
+    "finished": "2026-12-30T21:18:31.013Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "death_controls",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 63,
+    "finished": "2026-12-30T21:19:34.208Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "save_integrity",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 123,
+    "finished": "2026-12-30T21:20:32.647Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "save_integrity",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 168,
+    "finished": "2026-12-30T21:22:22.336Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "ch02_art",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 337,
+    "finished": "2026-12-30T21:26:09.349Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "ch02_art",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 340,
+    "finished": "2026-12-30T21:28:02.084Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "ch02_routes",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 281,
+    "finished": "2026-12-30T21:30:50.353Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "ch02_routes",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 289,
+    "finished": "2026-12-30T21:32:50.962Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "ch06",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 1324,
+    "finished": "2026-12-30T21:34:15.564Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "ch06",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 1381,
+    "finished": "2026-12-30T21:35:40.907Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "ch03",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 307,
+    "finished": "2026-12-30T21:35:57.392Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "ch06_inventory",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 185,
+    "finished": "2026-12-30T21:37:20.122Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "ch03",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 313,
+    "finished": "2026-12-30T21:38:04.298Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "ch06_inventory",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 200,
+    "finished": "2026-12-30T21:39:00.592Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "ch07",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 2761,
+    "finished": "2026-12-30T21:47:19.743Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "ch04",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 742,
+    "finished": "2026-12-30T21:48:19.794Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "ch04",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 754,
+    "finished": "2026-12-30T21:50:38.755Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "printer_preload",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 200,
+    "finished": "2026-12-30T21:51:39.798Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "ch07",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 3036,
+    "finished": "2026-12-30T21:51:55.089Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "locked_cards",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 43,
+    "finished": "2026-12-30T21:52:23.178Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "main_menu",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 104,
+    "finished": "2026-12-30T21:54:06.973Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "printer_preload",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 225,
+    "finished": "2026-12-30T21:54:23.445Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "locked_cards",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 51,
+    "finished": "2026-12-30T21:55:14.502Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "main_menu",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 114,
+    "finished": "2026-12-30T21:57:08.612Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "ch08",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 810,
+    "finished": "2026-12-30T22:00:49.462Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "ch05",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 504,
+    "finished": "2026-12-30T22:02:30.579Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "presentation",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 15,
+    "finished": "2026-12-30T22:02:45.590Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "m2_reception",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 72,
+    "finished": "2026-12-30T22:03:57.959Z"
+   },
+   {
+    "browser": "chromium",
+    "suite": "polish_lab",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 54,
+    "finished": "2026-12-30T22:04:52.167Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "ch08",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 821,
+    "finished": "2026-12-30T22:05:36.051Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "ch05",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 514,
+    "finished": "2026-12-30T22:05:42.962Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "presentation",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 16,
+    "finished": "2026-12-30T22:05:59.391Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "m2_reception",
+    "attempt": 1,
+    "result": "FAIL",
+    "seconds": 73,
+    "finished": "2026-12-30T22:07:12.693Z"
+   },
+   {
+    "browser": "firefox",
+    "suite": "polish_lab",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 48,
+    "finished": "2026-12-30T22:08:01.109Z"
+   },
+   {
+    "browser": "chromium,firefox",
+    "suite": "layout_lab",
+    "attempt": 1,
+    "result": "PASS",
+    "seconds": 402,
+    "finished": "2026-12-30T22:18:16.841Z"
+   }
+  ]
+ },
+ "saveIntegrityNotes": {
+  "chromium": [
+   {
+    "browser": "chromium",
+    "case": "quota-new-game",
+    "saveCharacters": 525602,
+    "charactersFreeBesideTheSave": 200000,
+    "capacityMeasured": 4717193
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-older-writes",
+    "newerTabSteps": 134,
+    "olderTabSteps": 131,
+    "onFileAfterwards": "ch8_pavement_information#134"
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-other-order",
+    "newerTabSteps": 134,
+    "olderTabSteps": 131,
+    "onFileAfterwards": "ch8_pavement_information#134"
+   },
+   {
+    "browser": "chromium",
+    "case": "hold-while-saving-fails",
+    "holdMs": 6017
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-same-moment",
+    "rounds": 8,
+    "wonBy": {
+     "firstTab": 8,
+     "secondTab": 0
+    }
+   },
+   {
+    "browser": "chromium",
+    "case": "earlier-builds",
+    "fixtureSetsTried": 8
+   }
+  ],
+  "firefox": [
+   {
+    "browser": "firefox",
+    "case": "quota-new-game",
+    "saveCharacters": 525602,
+    "charactersFreeBesideTheSave": 200000,
+    "capacityMeasured": 4717193
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-older-writes",
+    "newerTabSteps": 134,
+    "olderTabSteps": 131,
+    "onFileAfterwards": "ch8_pavement_information#134"
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-other-order",
+    "newerTabSteps": 134,
+    "olderTabSteps": 131,
+    "onFileAfterwards": "ch8_pavement_information#134"
+   },
+   {
+    "browser": "firefox",
+    "case": "hold-while-saving-fails",
+    "holdMs": 6009
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-same-moment",
+    "rounds": 8,
+    "wonBy": {
+     "firstTab": 3,
+     "secondTab": 5
+    }
+   },
+   {
+    "browser": "firefox",
+    "case": "earlier-builds",
+    "fixtureSetsTried": 8
+   }
+  ]
+ },
+ "newSuiteAgainstReleasedBuild": {
+  "chromium": {
+   "checks": 66,
+   "checksPassed": 30,
+   "cases": 36,
+   "casesPassed": [
+    "death-exit",
+    "dev-switches",
+    "earlier-builds",
+    "incompatible",
+    "interrupted-start"
+   ]
+  },
+  "firefox": {
+   "checks": 66,
+   "checksPassed": 33,
+   "cases": 36,
+   "casesPassed": [
+    "config-death-presentations-once",
+    "config-end-presentations-once",
+    "death-exit",
+    "dev-switches",
+    "earlier-builds",
+    "incompatible",
+    "interrupted-start"
+   ]
+  }
+ },
+ "firefoxReceptionRace": {
+  "allRuns": {
+   "released": {
+    "pass": 48,
+    "fail": 11
+   },
+   "candidate": {
+    "pass": 44,
+    "fail": 18
+   }
+  },
+  "balancedRuns": {
+   "released": {
+    "pass": 29,
+    "fail": 7
+   },
+   "candidate": {
+    "pass": 27,
+    "fail": 9
+   }
+  }
+ }
+}

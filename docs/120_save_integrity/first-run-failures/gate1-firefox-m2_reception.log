@@ -1,0 +1,13 @@
+# 2026-12-30T22:05:59.391Z node v20.20.2 load 5.1 7.1 7.9
+# QA_BROWSERS=firefox cwd <repo>
+$ node game/qa/run_qa.js
+FAIL [firefox] clicks on arriving cards are ignored 
+FAIL [firefox] the misassignment's three choices overflow the box {"max":0,"thumb":{"x":1880,"y":539,"width":20,"height":312,"overflow":false}}
+FAIL [firefox] the wheel scrolls the choices {"c":0,"s":11}
+FAIL [firefox] the thumb tracks the choice scroll 539
+FAIL [firefox] End focuses the last card and scrolls it into view {"idx":"1","scroll":0,"max":0}
+FAIL [firefox] the third card took the practical route 
+FAIL [firefox] the practical route gets its own send-off line 
+279/286 passed {"static":{"total":44,"passed":44},"firefox":{"total":242,"passed":235}}
+
+# exit 1 after 73 s, load 3.2 6.0 7.4
