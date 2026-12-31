@@ -41,9 +41,24 @@ const WATCH = () => {
   (function f() {
     const g = (i) => document.getElementById(i), s = (g('loadingText') ? 'M' : '') + (g('assetRecovery') ? 'N' : '') || (g('loading') ? 'C' : g('mainMenu') ? 'menu' : g('stage') && g('stage').children.length ? 'STAGE' : 'EMPTY');
     if (seen[seen.length - 1] !== s) { seen.push(s); t[s] = Math.round(performance.now()); }
-    if (document.body && document.body.dataset.ready === 'menu' && s === 'menu') return; requestAnimationFrame(f);
+    requestAnimationFrame(f); // also after the menu: a message that comes late is seen
   })();
 };
+// The timer behind the message, and no other: told by its callback, standBy in game/index.html, never by its 700 ms. Each time
+// that callback runs we note whether the cover was still there and whether the message stood on it straight after. With `hold`
+// the first run waits for __grace.release(), so the order "menu first, timer second" does not depend on the computer's speed.
+// If standBy is ever renamed, `asked` stays empty and the cases below fail: change the name here as well.
+const GRACE = (hold) => {
+  const real = window.setTimeout, has = (i) => !!document.getElementById(i), g = window.__grace = { asked: [], ran: [], release: null };
+  window.setTimeout = function (fn, ms) {
+    if (typeof fn !== 'function' || fn.name !== 'standBy') return real.apply(window, arguments);
+    const from = performance.now(), run = () => { const cover = has('loading'); fn(); g.ran.push({ cover, message: has('loadingText'), after: Math.round(performance.now() - from) }); };
+    g.asked.push(ms); if (hold && g.asked.length === 1) { g.release = run; return real(() => {}, 0); }
+    return real(run, ms);
+  };
+};
+const grace = (page) => page.evaluate(() => ({ asked: window.__grace.asked, ran: window.__grace.ran }));
+const release = () => { srv.faults = {}; srv.held.splice(0).forEach((f) => f()); };
 // Is it painted? The colours of a real picture of the page around its middle: how much is paper, how much is ink.
 async function painted(x, page) {
   const s = page.viewportSize(), png = (await page.screenshot({ timeout: 6000, clip: { x: s.width / 2 - 200, y: s.height / 2 - 30, width: 400, height: 60 } })).toString('base64');
@@ -53,23 +68,43 @@ const said = (page) => page.evaluate(() => { const n = document.getElementById('
 
 const cases = [], add = (name, fn, opts) => cases.push(Object.assign({ name, fn, sizes: [[1920, 1080]] }, opts));
 
+// The menu is ready before the timer runs, however slow the computer: the big picture is held until the 700 ms are long over, the
+// timer until the menu stands.
 add('fast', async (x, page) => {
-  await go(page); await ready(page); await page.waitForTimeout(800); const f = await frames(page), t = await page.evaluate(() => window.__t.menu);
-  x.check('a fast start: the plain cover, then the menu; no message, no empty stage, no notice', /^(EMPTY )?(C )?menu$/.test(f), f); x.note('menu after ' + t + ' ms');
+  srv.faults = { 'entrance_plaza.png': 'hang' }; await page.addInitScript(GRACE, true); await go(page);
+  await page.waitForFunction(() => performance.now() > 1200 && document.getElementById('stage') && document.getElementById('stage').children.length, null, { timeout: T });
+  const p = await painted(x, page), g = await grace(page), at = await page.evaluate(() => Math.round(performance.now()));
+  x.check('the pause before the message is asked for once, 700 ms', J(g.asked) === '[700]' && !g.ran.length, g);
+  x.check('its timer has not run: the plain cover alone, nothing painted on it', await frames(page).then((f) => /^(EMPTY )?C$/.test(f)) && !p.paper, [await frames(page), p]);
+  release(); await ready(page); await page.waitForTimeout(100); const f = await frames(page), t = await page.evaluate(() => window.__t.menu); x.note('start held past ' + at + ' ms, menu after ' + t + ' ms');
+  x.check('the menu before the timer: the plain cover, then the menu; no message, no empty stage, no notice', /^(EMPTY )?C menu$/.test(f), f);
+  await page.evaluate(() => window.__grace.release()); await page.waitForTimeout(300); const late = await grace(page), f2 = await frames(page);
+  x.check('the timer after the menu: no message, and it does not try again', f2 === f && late.ran.length === 1 && !late.ran[0].message && late.asked.length === 1, [f2, late]);
+  x.check('the cover is gone, the stage is live, NEW GAME has the focus', await page.evaluate(() => !document.getElementById('loading') && !document.getElementById('stageFrame').inert) && await active(page) === 'newGame', await active(page));
+  await page.click('#mainMenu [data-plate=credits]'); x.check('the menu answers: Credits opens', await page.waitForFunction(() => /Press Credits again/.test(document.getElementById('mainMenu').textContent), null, { timeout: 5000 }).then(() => true, () => false));
+});
+// Nothing held or delayed. Either order is right, but only as the timer found it: a message if the cover was still there, none if not.
+add('ordinary', async (x, page) => {
+  await page.addInitScript(GRACE, false); await go(page); await ready(page); await page.waitForFunction(() => window.__grace.ran.length, null, { timeout: T }); await page.waitForTimeout(100);
+  const f = await frames(page), g = await grace(page), t = await page.evaluate(() => window.__t.menu), told = g.ran.some((r) => r.message); x.note('menu after ' + t + ' ms, ' + (told ? 'with' : 'without') + ' the message');
+  x.check('an ordinary start: the cover, the message only if the timer put it there, the menu; no empty stage, no notice', (told ? /^(EMPTY )?(C )?(M )?menu$/ : /^(EMPTY )?(C )?menu$/).test(f), [f, g]);
+  x.check('the timer: 700 ms, never early; a message exactly when the cover was still there', g.asked[0] === 700 && g.ran[0].after >= 699 && g.ran.every((r) => r.message === r.cover), g);
   x.check('the cover is gone, the stage is live, NEW GAME has the focus', await page.evaluate(() => !document.getElementById('loading') && !document.getElementById('stageFrame').inert) && await active(page) === 'newGame', await active(page));
   x.check('no file was asked for twice', !Object.values(srv.hits).some((n) => n > 1));
   // Without the menu (development switches): the same, straight to the game.
   await x.put(START['ch6-fatal-pudding'].save); await go(page, '?nomenu&noprinter'); await ready(page, 'true');
   x.check('a start without the menu loses the cover too', await page.evaluate(() => !document.getElementById('loading') && !document.getElementById('stageFrame').inert));
 });
+// The timer runs, untouched, while the big picture is still held; the picture is let go only after everything has been looked at.
 add('slow', async (x, page) => {
-  srv.faults = { 'entrance_plaza.png': 2500 }; await go(page); await message(page); const at = await page.evaluate(() => performance.now()); await page.waitForFunction(() => document.getElementById('stage').children.length, null, { timeout: T });
+  srv.faults = { 'entrance_plaza.png': 'hang' }; await page.addInitScript(GRACE, false); await go(page); await page.waitForFunction(() => window.__grace.ran.some((r) => r.cover), null, { timeout: T }); const g = await grace(page), last = g.ran[g.ran.length - 1];
+  x.check('the start is held: the message comes with the timer, 700 ms, never early', g.asked[0] === 700 && g.ran[0].after >= 699 && last.message, g); if (!last.message) return; x.note('message ' + last.after + ' ms after it was asked for'); await page.waitForFunction(() => document.getElementById('stage').children.length, null, { timeout: T });
   const s = await said(page), p = await painted(x, page); await x.shot(page, 'loading');
-  x.check('the approved message, at once after the pause (' + Math.round(at) + ' ms), painted, centred and small', J(s.words) === J(WORDS) && at >= 700 && at < 1300 && p.paper > 5000 && p.ink > 500 && s.centred && s.share < 0.04, { s, p, at });
+  x.check('the approved message, painted, centred and small', J(s.words) === J(WORDS) && p.paper > 5000 && p.ink > 500 && s.centred && s.share < 0.04, { s, p });
   x.check('a status, nothing to press; the unfinished stage behind it cannot be reached', s.role === 'status' && !s.buttons && s.inert === true && s.onTop);
   for (let i = 0; i < 4; i++) await page.keyboard.press('Tab'); const a = await active(page); await page.keyboard.press('Enter'); await page.mouse.click(1700, 990);
   x.check('Tab, Enter and the mouse find nothing there', (a === 'body' || a === '') && !(await page.evaluate(() => window.CYOA_GAME.ui.overlay)), a);
-  await ready(page); await page.waitForTimeout(100); const f = await frames(page);
+  release(); await ready(page); await page.waitForTimeout(300); const f = await frames(page);
   x.check('cover, message, menu: nothing else between, and the message once', /^(EMPTY )?(C )?M menu$/.test(f), f); await x.shot(page, 'then-menu');
   x.check('the focus is on NEW GAME, one menu, the big picture asked for once', await active(page) === 'newGame' && await page.evaluate(() => document.querySelectorAll('#mainMenu').length) === 1 && asked('entrance_plaza') === 1, await active(page));
   // The lettering carried in the page is what the game itself draws.
