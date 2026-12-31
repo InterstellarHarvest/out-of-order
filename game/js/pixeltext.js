@@ -76,6 +76,19 @@
     });
   }
 
+  // The same file under two names (one picture in two scenes, say) is asked for once, retries included (docs/130): the second
+  // name waits, then takes its own element from what the first left in the cache. Nothing is kept once the first is settled.
+  var asking = {}; // url -> { done, tries }
+  function loadShared(url, waits) {
+    var own = function () { return loadImage(url, waits, 0); };
+    var first = asking[url];
+    if (first) return first.done.then(own, function (reason) { if (first.tries < waits.length) return own(); throw reason; });
+    var over = function () { delete asking[url]; };
+    asking[url] = { done: own(), tries: waits.length };
+    asking[url].done.then(over, over);
+    return asking[url].done;
+  }
+
   // Decodes exactly `list` ([{ name, url }]) into the one image cache that G.image reads (engine S3,
   // docs/83). A name already decoded, or still decoding, from the same url is reused and never
   // requested again; a name already bound to a different url is refused. Resolves with
@@ -101,7 +114,7 @@
       }
       requested.push(item.name);
       bound[item.name] = item.url;
-      pending[item.name] = loadImage(item.url, waits, 0).then(function (img) {
+      pending[item.name] = loadShared(item.url, waits).then(function (img) {
         images[item.name] = img;
         delete pending[item.name];
         return null;

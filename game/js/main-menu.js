@@ -516,6 +516,7 @@
     root.dataset.save = save;
     root.dataset.screen = 'status';
     root.dataset.lower = 'off';
+    if (window.CYOA_RECOVERY) window.CYOA_RECOVERY.ready(); // the loading cover goes as the menu comes (game/index.html)
     document.body.dataset.ready = 'menu'; // the menu is on the stage, decoded (the game itself is not started yet)
     if (reduced) {
       settleAll();

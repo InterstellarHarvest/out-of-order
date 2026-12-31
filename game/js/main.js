@@ -215,6 +215,7 @@
       // Prologue printer). The menu stays up until the printer covers it, or until the game is on the stage. A start without
       // the menu that would lose a record is refused by the flow, and the menu opens on that question instead (docs/120).
       var start = function () {
+        if (window.CYOA_RECOVERY) window.CYOA_RECOVERY.ready(); // without a menu: the loading cover goes here
         return Promise.resolve(G.flow.start()).then(function (r) {
           if (r && !r.ok) return menu(r.why);
           document.body.dataset.ready = 'true';
