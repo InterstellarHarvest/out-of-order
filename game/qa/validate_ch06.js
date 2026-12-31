@@ -260,7 +260,7 @@ function alphaValues(buf) {
 // 6. Chapters 0-5 against game main --------------------------------------------------------------------------------
 {
   const g = 'earlier';
-  // The final editorial revision (docs/121) sits on top: its recorded parts, and only those, are put back as game main 7996ae8 built them.
+  // The final editorial revision (docs/122) sits on top: its recorded parts, and only those, are put back as game main 7996ae8 built them.
   const storyBefore = require('./editorial_revision.js').before(story);
   let main = null;
   try { const box = { module: { exports: {} } }; vm.runInNewContext(execFileSync('git', ['show', MAIN + ':game/content/story.generated.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }), box); main = Layout.relocate(box.module.exports.story); } catch (e) { main = null; }

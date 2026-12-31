@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Real playthroughs to every node and every conditional line and card the final editorial revision changed (docs/121).
+// Real playthroughs to every node and every conditional line and card the final editorial revision changed (docs/122).
 // run_editorial_revision_qa.js shows each one in the browsers.
 //
 //   node game/qa/editorial_revision_routes.js [seconds] [worker]   finds a playthrough for each scenario that has none yet and

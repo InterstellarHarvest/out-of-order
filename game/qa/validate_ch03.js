@@ -90,7 +90,7 @@ const SUPERSEDED = ['9207bfdc140dd115783adba2f042ce756d51a288c053a3113f9a46f479e
 // The locked approved narrative (docs/111): blob 857ffdf1bc94 of story/chapters/chapter-03.reboot-candidate.json; d0591d6
 // adds Nate's approved Temporary Staff Pass grant (public docs/153); 36a72dc (game issue #27) replaces only the seven
 // endings' BEGIN AGAIN cards with the CONTINUE hand-off into Chapter 4 that records ch3_exit_route.
-// The final editorial revision (docs/121) sits on top; the storyboard's record (docs/162) rebuilds blob 36a72dc from it byte for byte.
+// The final editorial revision (docs/122) sits on top; the storyboard's record (docs/162) rebuilds blob 36a72dc from it byte for byte.
 const NARRATIVE_SHA256 = '75ee05e2280bc09e07265b4594b2b9b4596ca8c9cf7e284e7a5fc0a5f9bee0c9';
 
 // A PNG decoder for the 8-bit, non-interlaced RGB / RGBA files used here (the alpha contract needs pixels).

@@ -58,7 +58,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // docs/119: Chapter 9 integration, pinned to the storyboard review branch integration/ch09-gameplay-20261229 (its activation commit, the
 // last that changes story/). Chapter 7 is untouched by it. Before it: storyboard main 28b984b, the merge of PR #102: art filed by chapter
 // and location (docs/118).
-const LOCK_PIN = '62e8715892178d255feb85becd52d0485c98aa3f'; // the final editorial revision (review branch, not published; docs/121); before it: storyboard main fa13b6e, the merge of PR #106 (the Chapter 9 art reconciliation, docs/119 section 13); before it d2776ee, the merge of PR #105
+const LOCK_PIN = '62e8715892178d255feb85becd52d0485c98aa3f'; // the final editorial revision (review branch, not published; docs/122); before it: storyboard main fa13b6e, the merge of PR #106 (the Chapter 9 art reconciliation, docs/119 section 13); before it d2776ee, the merge of PR #105
 const REGISTERED = 'c325308624d511033fa981ee63e46cf896cfd6bc'; // the storyboard revision the PNGs and conditional references were copied from
 const SHA_SET = 'c4c31403d853a7d1d407fdb25c46f56e2d79a3a01878c666c4881b49de6dfaae'; // sha256 of the 161 sorted SHA-256s of CH7_INSTALLATION_MANIFEST_20261219.json records
 const REF_SET = 'df06911c8bb6ea6aca3268c09d2fdb1dfc4faa3b2f99f93150ff3ccfad2d0ed6'; // sha256 of the 69 sorted SHA-256s of CH7_CONDITIONAL_ART_PROPOSAL_20261219.json references
@@ -267,7 +267,7 @@ const FATAL = Object.keys(N).filter((id) => N[id].end && DEATHS.some((e) => e.id
 // 7. Prologue - Chapter 6 against game main --------------------------------------------------------------------------------
 {
   const g = 'earlier';
-  // The final editorial revision (docs/121) sits on top: its recorded parts, and only those, are put back as game main 7996ae8 built them.
+  // The final editorial revision (docs/122) sits on top: its recorded parts, and only those, are put back as game main 7996ae8 built them.
   const storyBefore = require('./editorial_revision.js').before(story);
   let main = null;
   try { const box = { module: { exports: {} } }; vm.runInNewContext(execFileSync('git', ['show', MAIN + ':game/content/story.generated.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }), box); main = Layout.relocate(box.module.exports.story); } catch (e) { main = null; }
@@ -475,7 +475,7 @@ const bucketOf = (n) => (n === 0 ? 'none' : n <= 3 ? 'light' : n <= 7 ? 'moderat
     /CH07_WITNESS = \{ chapters: \['chapter-06', 'chapter-07'\], playthroughs: 60 \}/.test(imp) && /\['chapter-05', 'chapter-06', 'chapter-07'\]/.test(imp) && /ch07Entries\(story\)/.test(imp)
     && /barrierReArrive: story\.chapters\['chapter-07'\] \? \['chapter-07'\]/.test(imp) && /witnessRoutes: ch07Routes\(story\)/.test(imp) && /witnessRounds: story\.chapters\['chapter-07'\] \? 0/.test(imp));
   const routes = J('tools/story-import/ch07-witness-routes.json').routes;
-  check(g, '61 recorded witness routes (60, and the return to the car\'s toilet from AUTOMATIC, docs/121), each from a named arrival profile', routes.length === 61 && routes.every((r) => /^[a-z_]+:(itemless|full-kit|partial-kit)$/.test(r.entry) && r.steps.length > 0));
+  check(g, '61 recorded witness routes (60, and the return to the car\'s toilet from AUTOMATIC, docs/122), each from a named arrival profile', routes.length === 61 && routes.every((r) => /^[a-z_]+:(itemless|full-kit|partial-kit)$/.test(r.entry) && r.steps.length > 0));
   const w = build.stats && build.stats.witness, p7 = w && w.proofs.find((p) => p.chapter === CH);
   check(g, 'the build was validated by that walk: 10 chapters, 64 endings reached (Chapter 9, docs/119); Chapter 7 witnessed with both proofs and its relational cover (8 nodes)', build.stats.chapters === 10 && build.stats.endings === 64 && build.stats.endingsReached === 64
     && w && same(w.chapters, ['chapter-06', CH]) && p7 && p7.nodes === 181 && p7.noDeadEnd && p7.canFinish && p7.relational.length === 8 && /every combination/.test(w.notProven), build.stats);

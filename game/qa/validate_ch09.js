@@ -54,7 +54,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // Reconciled (docs/119 section 13): the storyboard gave each record its production assetPath and was published from game main 272fc6a as
 // integrating the 12 records; the pending binding is gone. Before it: storyboard main d2776ee, the merge of PR #105 (story/ as 9a4186e of
 // its branch: the activation fce67ab and its one sign paragraph).
-const LOCK_PIN = '62e8715892178d255feb85becd52d0485c98aa3f'; // the final editorial revision (review branch, not published; docs/121); before it: storyboard main fa13b6e, the merge of PR #106, the Chapter 9 art reconciliation
+const LOCK_PIN = '62e8715892178d255feb85becd52d0485c98aa3f'; // the final editorial revision (review branch, not published; docs/122); before it: storyboard main fa13b6e, the merge of PR #106, the Chapter 9 art reconciliation
 const REGISTERED = 'fce67abe79ce5403af3b769549701b69e706ee67'; // the storyboard revision the PNGs were copied from (the activation commit)
 const SHA_SET = 'c9c923e10e624d4333ba9e1658dc548007d7f198da8c5aae40cd68beac630a8a'; // sha256 of the 12 sorted native SHA-256s of CH9_APPROVED_ART_BINDINGS.json (art branch 614588ca)
 const MAIN = '7961a19352aa9f3caa8d99c1126e482de84be733'; // game main before Chapter 9
@@ -197,7 +197,7 @@ const inputs = (s) => { const v = Rules.view(story, s); return v.cards.filter((c
   check(g, 'ending C is the approved text, word for word, and has no popup', same(N[GOOD].text, ENDING_C) && !D9.some((e) => e.id === CH + ':' + GOOD));
   check(g, 'ending D ends "' + ENDING_D_LAST + '" after the allocation slip, and has no popup', N[BAD].text.length === 7 && N[BAD].text[6] === ENDING_D_LAST && N[BAD].text[4] === '\n\nALTERNATIVE SANITARY FACILITIES AVAILABLE\nAT YOUR PLACE OF EMPLOYMENT\n\n' && !D9.some((e) => e.id === CH + ':' + BAD));
   check(g, 'neither surviving ending says what happened next: no flush, relief, applause or epilogue', !/flush|relie|sigh|at last|finally/i.test(N[GOOD].text.join(' ')) && N[GOOD].text[4] === 'Nobody applauds.' && !/END CHAPTER|THE END/i.test(JSON.stringify([N[GOOD].text, N[BAD].text])));
-  check(g, 'the cylinder stands upright in both lines (owner ruling 2026-12-29; the close-up as ED037 words it, docs/121); no line says it lies across', N.ch9_capsule.text[3] === 'A metal cylinder rises from the opening and lodges upright in the bowl. You recognize the Exposition emblem stamped on the end.' && N.ch9_capsule_focus.text[1] === 'The cylinder is wedged upright in the bowl. The pipe below it keeps producing short, regular thumps.'
+  check(g, 'the cylinder stands upright in both lines (owner ruling 2026-12-29; the close-up as ED037 words it, docs/122); no line says it lies across', N.ch9_capsule.text[3] === 'A metal cylinder rises from the opening and lodges upright in the bowl. You recognize the Exposition emblem stamped on the end.' && N.ch9_capsule_focus.text[1] === 'The cylinder is wedged upright in the bowl. The pipe below it keeps producing short, regular thumps.'
     && !/lodges across|caught across/.test(JSON.stringify(N)));
   // Signs (the Chapter 8 typography ruling): a run in capitals only is its own paragraph, whichever conditional runs are shown.
   const val = (r) => (typeof r === 'string' ? r : r.desc || ''), isSign = (s) => /[A-Z]/.test(s) && !/[a-z]/.test(s) && s.trim()[0] !== '"', joined = []; let signs = 0;
@@ -205,7 +205,7 @@ const inputs = (s) => { const v = Rules.view(story, s); return v.cards.filter((c
     for (let m = 0; m < 1 << cond.length; m++) { const s = a.filter((r, i) => !cond.includes(i) || (m >> cond.indexOf(i)) & 1).map(val);
       for (let i = 1; i < s.length; i++) if ((isSign(s[i]) || isSign(s[i - 1])) && !/\n$/.test(s[i - 1]) && !/^\n/.test(s[i])) joined.push(id + ': ' + s[i - 1].slice(-30) + ' + ' + s[i].slice(0, 30)); } };
   Object.entries(N).forEach(([id, n]) => { runsOf(id, n.text); actions(n).forEach((e) => [e, e.pass, e.fail].forEach((o) => o && runsOf(id, o.result))); });
-  check(g, 'every standalone sign (33: 32, and the clock\'s panel alone on a return, docs/121) is its own paragraph, whichever conditional runs are shown; the household notice\'s status lines end with their blank line', signs === 33 && joined.length === 0 && /PENDING\n\n$/.test(N.ch9_hall_notice.text[2]), { signs, joined: joined.slice(0, 5) });
+  check(g, 'every standalone sign (33: 32, and the clock\'s panel alone on a return, docs/122) is its own paragraph, whichever conditional runs are shown; the household notice\'s status lines end with their blank line', signs === 33 && joined.length === 0 && /PENDING\n\n$/.test(N.ch9_hall_notice.text[2]), { signs, joined: joined.slice(0, 5) });
   check(g, 'Chapter 9 is the last chapter and no card leaves it', build.chapters[build.chapters.length - 1].id === CH && !/"chapter":/.test(JSON.stringify(N)));
   check(g, 'nobody else is home: no conversation, speaker, portrait or Chapter 9 cast entry', nodes.every((n) => n.mode !== 'dialogue' && !n.speaker && !n.portrait) && !Object.keys(story.cast).some((k) => /^ch9_|home|resident|spouse|wife|husband|child/.test(k)) && !PROV.images.some((i) => /portrait/.test(i.kind)));
   check(g, 'Chapter 9 adds no item: every item it gives or takes was obtainable before', !Object.keys(story.items).some((k) => /^ch9_/.test(k)));
@@ -249,7 +249,7 @@ const inputs = (s) => { const v = Rules.view(story, s); return v.cards.filter((c
 // 7. Prologue - Chapter 8 against game main ---------------------------------------------------------------------------------
 {
   const g = 'earlier';
-  // The final editorial revision (docs/121) sits on top: its recorded parts, and only those, are put back as game main 7996ae8 built them.
+  // The final editorial revision (docs/122) sits on top: its recorded parts, and only those, are put back as game main 7996ae8 built them.
   const storyBefore = require('./editorial_revision.js').before(story);
   let main = null;
   try { const b = { module: { exports: {} } }; vm.runInNewContext(execFileSync('git', ['show', MAIN + ':game/content/story.generated.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }), b); main = Layout.relocate(b.module.exports.story); } catch (e) { main = null; }

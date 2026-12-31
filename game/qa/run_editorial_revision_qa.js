@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Browser evidence for the final editorial revision (docs/121), in the real game, Chromium and Firefox, muted.
+// Browser evidence for the final editorial revision (docs/122), in the real game, Chromium and Firefox, muted.
 //
 //   lines     every changed node and every conditional line and card, each reached by a real playthrough
 //             (editorial_revision_routes.json): the game, given the playthrough's last input, shows exactly the text the rules give,

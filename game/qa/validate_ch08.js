@@ -53,7 +53,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // 4e59bec, the merge of PR #100 (story/ as 20586a4 of its branch).
 // docs/119: Chapter 9 integration, pinned to the storyboard review branch integration/ch09-gameplay-20261229 (its activation commit, the
 // last that changes story/). Chapter 8 changed only at the front door (the hand-off into Chapter 9).
-const LOCK_PIN = '62e8715892178d255feb85becd52d0485c98aa3f'; // the final editorial revision (review branch, not published; docs/121); before it: storyboard main fa13b6e, the merge of PR #106 (the Chapter 9 art reconciliation, docs/119 section 13); before it d2776ee, the merge of PR #105; // before it: storyboard main 28b984b, the merge of PR #102: art filed by chapter and location (docs/118); before it: storyboard main, the merge of PR #101, the Chapter 8 art reconciliation (story/ as 8c953a4 of its branch)
+const LOCK_PIN = '62e8715892178d255feb85becd52d0485c98aa3f'; // the final editorial revision (review branch, not published; docs/122); before it: storyboard main fa13b6e, the merge of PR #106 (the Chapter 9 art reconciliation, docs/119 section 13); before it d2776ee, the merge of PR #105; // before it: storyboard main 28b984b, the merge of PR #102: art filed by chapter and location (docs/118); before it: storyboard main, the merge of PR #101, the Chapter 8 art reconciliation (story/ as 8c953a4 of its branch)
 const REGISTERED = '19aa3af918f32140cb9b6584225e7bb63ea7f458'; // the storyboard revision the PNGs were copied from
 const SHA_SET = '6ae42dd73b55d718b44e55dd385d9d63fa88a076a3ba156c40624f9c0b8aa3ce'; // sha256 of the 39 sorted native SHA-256s of CH8_APPROVED_ART_BINDINGS.json (approval 58ccbbf1)
 const WORDS_SHA = '64e0018be4700b1ac9a95d7aea7948e2c116e8a49bb18fa866168b663cd64a34'; // sha256 of story/chapters/chapter-08.draft.json before the sign paragraphs (game 65e8b1b): the owner-approved text
@@ -212,7 +212,7 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
       for (let i = 1; i < s.length; i++) if ((isSign(s[i]) || isSign(s[i - 1])) && !/\n$/.test(s[i - 1]) && !/^\n/.test(s[i])) joined.push(id + ': ' + s[i - 1].slice(-30) + ' + ' + s[i].slice(0, 30)); } };
   Object.entries(N).forEach(([id, n]) => { runsOf(id, n.text); actions(n).forEach((e) => [e, e.pass, e.fail].forEach((o) => o && runsOf(id, o.result))); });
   check(g, 'every standalone sign (56: 54, less the two arrival notices that became conditional paragraphs, plus their four variants) is its own paragraph, whichever conditional runs are shown', signs === 56 && joined.length === 0, { signs, joined: joined.slice(0, 5) });
-  // The chapter as it stood before the final editorial revision (docs/121, game/qa/editorial_revision.json, which holds every
+  // The chapter as it stood before the final editorial revision (docs/122, game/qa/editorial_revision.json, which holds every
   // change since against its approved decision). docs/119: the one change since the sign paragraphs is the front door's card, its BEGIN AGAIN replaced by exactly one CONTINUE into Chapter 9. Put back, the
   // chapter hashes as approved.
   const draft8 = JSON.parse(require('./editorial_revision.js').fileBefore('story/chapters/chapter-08.draft.json')), doorNow = draft8.nodes.ch8_front_door.choices;
@@ -230,7 +230,7 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
 // 6. Prologue - Chapter 7 against game main ---------------------------------------------------------------------------------
 {
   const g = 'earlier';
-  // The final editorial revision (docs/121) sits on top: its recorded parts, and only those, are put back as game main 7996ae8 built them.
+  // The final editorial revision (docs/122) sits on top: its recorded parts, and only those, are put back as game main 7996ae8 built them.
   const storyBefore = require('./editorial_revision.js').before(story);
   let main = null;
   try { const b = { module: { exports: {} } }; vm.runInNewContext(execFileSync('git', ['show', MAIN + ':game/content/story.generated.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }), b); main = Layout.relocate(b.module.exports.story); } catch (e) { main = null; }
@@ -408,7 +408,7 @@ const enter = (s) => Rules.step(story, s, { choice: Rules.view(story, s).cards[0
   const g = 'exit', s = START['ch8-node-front-door'], st = step(restore(s.id).state, s.next), v = Rules.view(story, st);
   const shown = st.transcript.filter((e) => e.node === 'ch8_front_door' && e.src === 'text').map((e) => e.runs.map((x) => x.text).join(' ')).join('\n');
   check(g, 'one way leads to the front door (the lighting, passed)', same(Object.keys(N).filter((id) => N[id].choices.some((c) => c.to === 'ch8_front_door')), ['ch8_lighting_passed']));
-  check(g, 'the front door names no chapter (docs/121) and offers only CONTINUE into Chapter 9 (docs/119); no death popup is defined for it', st.node === 'ch8_front_door' && v.end && v.cards.length === 1 && v.cards[0].kind === 'continue' && v.cards[0].text === 'CONTINUE' && enter(st).state.chapter === 'chapter-09' && enter(st).state.node === story.chapters['chapter-09'].start && !/END CHAPTER/.test(shown) && !D8.some((e) => e.id === CH + ':ch8_front_door'), shown.slice(-80));
+  check(g, 'the front door names no chapter (docs/122) and offers only CONTINUE into Chapter 9 (docs/119); no death popup is defined for it', st.node === 'ch8_front_door' && v.end && v.cards.length === 1 && v.cards[0].kind === 'continue' && v.cards[0].text === 'CONTINUE' && enter(st).state.chapter === 'chapter-09' && enter(st).state.node === story.chapters['chapter-09'].start && !/END CHAPTER/.test(shown) && !D8.some((e) => e.id === CH + ':ch8_front_door'), shown.slice(-80));
 }
 
 // 14. Walk policy -------------------------------------------------------------------------------------------------------------
