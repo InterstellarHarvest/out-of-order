@@ -224,6 +224,24 @@ const KIT_ROUTES = [];
 ['public', 'maintenance', 'customs'].forEach((src) => ['direct', 'read', 'take'].forEach((lc) => [true, false].forEach((cure) => KIT_ROUTES.push(kitRoute(src, lc, 'spore', cure)))));
 ['public', 'maintenance', 'customs'].forEach((src) => [true, false].forEach((cure) => KIT_ROUTES.push(kitRoute(src, 'take', 'thorn', cure))));
 
+// Antidote feedback (docs/122, the FR17 extension of 2026-12-31): the dose used straight from the open kit, label unread
+// (direct) or read, by a player who was clean, spore-infected, thorn-infected or both before it, the check passing and
+// failing. 48 genuine routes; each ends on the exit, on the step that used the dose.
+const INFECT_BOTH = ['cross_spore_exhibits', 'cross_spore_cloud_direct', 'follow_garden_infected', 'enter_moving_forest', 'push_through_thorns', 'enter_flower_with_thorn'].concat(FLOWER);
+const BEFORE_DOSE = {
+  none: { steps: TO_FLOWER_GRADE, checks: {}, flags: { spore_infected: false, thorn_infected: false } },
+  spore: { steps: INFECT_SPORE, checks: { ch2_spore_direct: false }, flags: { spore_infected: true, thorn_infected: false } },
+  thorn: { steps: INFECT_THORN, checks: { ch2_walkway_crossing: true, ch2_thorn_gap: false }, flags: { spore_infected: false, thorn_infected: true } },
+  both: { steps: INFECT_BOTH, checks: { ch2_spore_direct: false, ch2_thorn_gap: false }, flags: { spore_infected: true, thorn_infected: true } }
+};
+const KIT_FEEDBACK_ROUTES = [];
+['public', 'maintenance', 'customs'].forEach((source) => ['direct', 'read'].forEach((lifecycle) => Object.keys(BEFORE_DOSE).forEach((infection) => [true, false].forEach((pass) => {
+  const k = KIT[source], b = BEFORE_DOSE[infection], checkId = lifecycle === 'direct' ? k.directCheck : k.readCheck;
+  const checks = Object.assign({}, b.checks, source === 'public' ? { ch2_biological_appeal: true } : source === 'maintenance' ? { ch2_translator_cables: true } : {}, { [checkId]: pass });
+  KIT_FEEDBACK_ROUTES.push({ name: 'feedback_' + source + '_' + lifecycle + '_' + infection + '_' + (pass ? 'pass' : 'fail'), house: 'martin', kit: source, lifecycle, infection, pass, checkId, before: b.flags,
+    steps: BUREAU.concat(G.review, b.steps, TO_KIT[source], lifecycle === 'direct' ? [k.open, k.direct] : [k.open, k.read, k.afterRead]), checks, end: k.at });
+}))));
+
 // Plays a House entry from a seed: the state standing on the House exit, or null if the seed's
 // real rolls do not give that exit.
 function houseExit(story, key, seed) {
@@ -255,4 +273,4 @@ function findSeed(story, route, maxSeed) {
   return null;
 }
 
-module.exports = { Rules, stepAll, prologue, HOUSE, ARRIVAL, ROUTES, KIT, KIT_ROUTES, houseExit, enterChapter2, findSeed, BUREAU, G, FLOWER };
+module.exports = { Rules, stepAll, prologue, HOUSE, ARRIVAL, ROUTES, KIT, KIT_ROUTES, KIT_FEEDBACK_ROUTES, houseExit, enterChapter2, findSeed, BUREAU, G, FLOWER };

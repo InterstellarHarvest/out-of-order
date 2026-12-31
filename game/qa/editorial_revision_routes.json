@@ -1219,6 +1219,1962 @@
    }
   ]
  },
+ "public_exit_staging | /You feel exactly as you did before, only punctured\\./ from public_kit_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "100019"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "challenge_termination"
+   },
+   { "choice": "disputed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "no_property_to_declare"
+   },
+   { "choice": "continue_to_reception_empty"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "walk_toward_corridor"
+   },
+   { "choice": "allow_credential_processing"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "decline_housekeeping"
+   },
+   { "choice": "insist_on_bathroom"
+   },
+   { "choice": "refuse_everything"
+   },
+   { "choice": "choose_family_dinner"
+   },
+   { "choice": "examine_empty_settings"
+   },
+   { "choice": "follow_table_clue_to_bedroom"
+   },
+   { "choice": "leave_bedroom_normally"
+   },
+   { "choice": "after_dinner_no_plant"
+   },
+   { "choice": "attend_photo_session"
+   },
+   { "choice": "inspect_album"
+   },
+   { "choice": "close_album"
+   },
+   { "choice": "continue_to_bathroom"
+   },
+   { "choice": "use_bathroom_at_last"
+   },
+   { "choice": "accept_completed_demonstration"
+   },
+   { "choice": "leave_during_reset"
+   },
+   { "choice": "continue_to_chapter_02_exit_showroom_reset"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "request_zero_compliance_review"
+   },
+   { "choice": "enter_from_performance_review"
+   },
+   { "choice": "head_to_tower"
+   },
+   { "choice": "inspect_tower_approvals"
+   },
+   { "choice": "trace_original_requests"
+   },
+   { "choice": "follow_trace_to_flower"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "contest_habitat_order"
+   },
+   { "choice": "appeal_biological_evidence"
+   },
+   { "choice": "leave_after_biological_appeal"
+   },
+   { "choice": "open_public_wall_aid"
+   },
+   { "choice": "use_public_from_open_kit"
+   }
+  ]
+ },
+ "public_exit_staging | /unsettling biological sensations fade/ from public_kit_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "101"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "item": "effects_box_full", "verb": "inspect"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "keep_one"
+   },
+   { "choice": "keep_clicker"
+   },
+   { "choice": "continue_to_reception_kept_one"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "ask_for_restroom"
+   },
+   { "choice": "wait_for_assistance"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "recover_belongings_now"
+   },
+   { "choice": "take_back_house_item"
+   },
+   { "choice": "return_from_cabinet"
+   },
+   { "choice": "refuse_everything"
+   },
+   { "choice": "ask_to_leave_house"
+   },
+   { "choice": "no_plant_first_foyer"
+   },
+   { "choice": "go_to_mandatory_dinner"
+   },
+   { "choice": "reply_for_martin"
+   },
+   { "choice": "look_around_martin_room"
+   },
+   { "choice": "trace_martin_map"
+   },
+   { "choice": "climb_through_service_hatch"
+   },
+   { "choice": "continue_to_chapter_02_exit_martin"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "request_zero_compliance_review"
+   },
+   { "choice": "enter_from_performance_review"
+   },
+   { "choice": "cross_spore_exhibits"
+   },
+   { "choice": "cross_spore_cloud_direct"
+   },
+   { "choice": "follow_garden_infected"
+   },
+   { "choice": "skirt_forest_on_irrigation_grade"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "contest_habitat_order"
+   },
+   { "choice": "appeal_biological_evidence"
+   },
+   { "choice": "present_examiner_interlock"
+   },
+   { "choice": "leave_when_planting_stops"
+   },
+   { "choice": "open_public_wall_aid"
+   },
+   { "choice": "use_public_from_open_kit"
+   }
+  ]
+ },
+ "public_exit_staging | /expired medicine has no effect/ from public_kit_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "104"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "item": "effects_box_full", "verb": "inspect"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "keep_one"
+   },
+   { "choice": "keep_stapler"
+   },
+   { "choice": "continue_to_reception_kept_one"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "ask_for_restroom"
+   },
+   { "choice": "wait_for_assistance"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "recover_belongings_now"
+   },
+   { "choice": "take_back_house_item"
+   },
+   { "choice": "return_from_cabinet"
+   },
+   { "choice": "consider_rest_assured"
+   },
+   { "choice": "enter_rest_assured"
+   },
+   { "choice": "stapler_breakout"
+   },
+   { "choice": "go_direct_service_exit"
+   },
+   { "choice": "force_service_release"
+   },
+   { "choice": "continue_to_chapter_02_exit_service_registered"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "sacrifice_stapler_to_feeder"
+   },
+   { "choice": "grab_sorting_inspection_hatch"
+   },
+   { "choice": "climb_out_of_sorter"
+   },
+   { "choice": "cross_spore_exhibits"
+   },
+   { "choice": "cross_spore_cloud_direct"
+   },
+   { "choice": "follow_garden_infected"
+   },
+   { "choice": "skirt_forest_on_irrigation_grade"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "contest_habitat_order"
+   },
+   { "choice": "appeal_prior_house_equipment"
+   },
+   { "choice": "take_disputed_transfer_corridor"
+   },
+   { "choice": "open_public_wall_aid"
+   },
+   { "choice": "use_public_from_open_kit"
+   }
+  ]
+ },
+ "public_exit_staging | /You feel exactly as you did before, only punctured\\./ from public_kit_read_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "100039"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "no_property_to_declare"
+   },
+   { "choice": "continue_to_reception_empty"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "walk_toward_corridor"
+   },
+   { "choice": "allow_credential_processing"
+   },
+   { "choice": "reject_examiner"
+   },
+   { "choice": "move_on_disputed"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "refuse_everything"
+   },
+   { "choice": "choose_family_dinner"
+   },
+   { "choice": "examine_empty_settings"
+   },
+   { "choice": "leave_after_examining_table"
+   },
+   { "choice": "after_dinner_no_plant"
+   },
+   { "choice": "attend_photo_session"
+   },
+   { "choice": "inspect_album"
+   },
+   { "choice": "close_album"
+   },
+   { "choice": "confront_house_about_album"
+   },
+   { "choice": "let_house_change_subject"
+   },
+   { "choice": "use_bathroom_at_last"
+   },
+   { "choice": "accept_completed_demonstration"
+   },
+   { "choice": "leave_during_reset"
+   },
+   { "choice": "continue_to_chapter_02_exit_showroom_reset"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "request_zero_compliance_review"
+   },
+   { "choice": "enter_from_performance_review"
+   },
+   { "choice": "board_nature_tram"
+   },
+   { "choice": "watch_tram_become_greenhouse"
+   },
+   { "choice": "call_rooted_tram_rescue"
+   },
+   { "choice": "approach_reserve_tram"
+   },
+   { "choice": "follow_track_to_center"
+   },
+   { "choice": "reach_flower_on_foot"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "contest_habitat_order"
+   },
+   { "choice": "appeal_biological_evidence"
+   },
+   { "choice": "leave_after_biological_appeal"
+   },
+   { "choice": "open_public_wall_aid"
+   },
+   { "choice": "read_public_expiry"
+   },
+   { "choice": "use_public_after_read"
+   }
+  ]
+ },
+ "public_exit_staging | /unsettling biological sensations fade/ from public_kit_read_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "101"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "item": "effects_box_full", "verb": "inspect"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "keep_one"
+   },
+   { "choice": "keep_plant"
+   },
+   { "choice": "continue_to_reception_kept_one"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "ask_for_restroom"
+   },
+   { "choice": "wait_for_assistance"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "recover_belongings_now"
+   },
+   { "choice": "take_back_house_item"
+   },
+   { "choice": "return_from_cabinet"
+   },
+   { "choice": "refuse_everything"
+   },
+   { "choice": "ask_to_leave_house"
+   },
+   { "choice": "name_plant_and_leave"
+   },
+   { "choice": "give_named_plant_to_house"
+   },
+   { "choice": "continue_to_chapter_02_exit_named_plant"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "hide_in_supply_hopper"
+   },
+   { "choice": "climb_from_irrigation_trench"
+   },
+   { "choice": "cross_spore_exhibits"
+   },
+   { "choice": "cross_spore_cloud_direct"
+   },
+   { "choice": "follow_garden_infected"
+   },
+   { "choice": "enter_moving_forest"
+   },
+   { "choice": "push_through_thorns"
+   },
+   { "choice": "enter_flower_from_ground"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "contest_habitat_order"
+   },
+   { "choice": "appeal_biological_evidence"
+   },
+   { "choice": "present_examiner_interlock"
+   },
+   { "choice": "leave_when_planting_stops"
+   },
+   { "choice": "open_public_wall_aid"
+   },
+   { "choice": "read_public_expiry"
+   },
+   { "choice": "use_public_after_read"
+   }
+  ]
+ },
+ "public_exit_staging | /expired medicine has no effect/ from public_kit_read_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "102"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "item": "effects_box_full", "verb": "inspect"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "deposit_all"
+   },
+   { "choice": "continue_to_reception_stored"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "ask_for_restroom"
+   },
+   { "choice": "wait_for_assistance"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "consider_rest_assured"
+   },
+   { "choice": "enter_rest_assured"
+   },
+   { "choice": "physical_chair_breakout"
+   },
+   { "choice": "go_direct_service_exit"
+   },
+   { "choice": "force_service_release"
+   },
+   { "choice": "continue_to_chapter_02_exit_service_clean"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "request_zero_compliance_review"
+   },
+   { "choice": "enter_from_performance_review"
+   },
+   { "choice": "cross_spore_exhibits"
+   },
+   { "choice": "cross_spore_cloud_direct"
+   },
+   { "choice": "follow_garden_edge"
+   },
+   { "choice": "enter_moving_forest"
+   },
+   { "choice": "push_through_thorns"
+   },
+   { "choice": "enter_flower_with_thorn"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "interfere_with_translator"
+   },
+   { "choice": "disconnect_biofeedback_cables"
+   },
+   { "choice": "choose_recoil_escape"
+   },
+   { "choice": "run_to_tower_first_visit"
+   },
+   { "choice": "leave_late_tower"
+   },
+   { "choice": "open_public_wall_aid"
+   },
+   { "choice": "read_public_expiry"
+   },
+   { "choice": "use_public_after_read"
+   }
+  ]
+ },
+ "maintenance_exit_staging | /You feel exactly as you did before, only punctured\\./ from maintenance_kit_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "100016"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "walk_past_drone"
+   },
+   { "choice": "declined_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "no_property_to_declare"
+   },
+   { "choice": "continue_to_reception_empty"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "mention_public_sign"
+   },
+   { "choice": "follow_sign_report"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "decline_housekeeping"
+   },
+   { "choice": "insist_on_bathroom"
+   },
+   { "choice": "refuse_everything"
+   },
+   { "choice": "choose_family_dinner"
+   },
+   { "choice": "interrupt_family_dinner"
+   },
+   { "choice": "after_dinner_no_plant"
+   },
+   { "choice": "attend_photo_session"
+   },
+   { "choice": "continue_to_bathroom"
+   },
+   { "choice": "use_bathroom_at_last"
+   },
+   { "choice": "accept_completed_demonstration"
+   },
+   { "choice": "leave_during_reset"
+   },
+   { "choice": "continue_to_chapter_02_exit_showroom_reset"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "accept_instant_vegetation_promotion"
+   },
+   { "choice": "open_formal_park_gate"
+   },
+   { "choice": "enter_authorized_jungle"
+   },
+   { "choice": "head_to_tower"
+   },
+   { "choice": "inspect_tower_approvals"
+   },
+   { "choice": "issue_director_countermand"
+   },
+   { "choice": "order_cease_and_desist"
+   },
+   { "choice": "descend_cease_stairwell"
+   },
+   { "choice": "find_maintenance_service_exit"
+   },
+   { "choice": "open_maintenance_aid"
+   },
+   { "choice": "use_maintenance_from_open_kit"
+   }
+  ]
+ },
+ "maintenance_exit_staging | /unsettling biological sensations fade/ from maintenance_kit_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "105193"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "no_property_to_declare"
+   },
+   { "choice": "continue_to_reception_empty"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "item": "termination_notice", "verb": "show"
+   },
+   { "choice": "continue_after_notice"
+   },
+   { "choice": "reject_examiner"
+   },
+   { "choice": "move_on_disputed"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "accept_refreshments"
+   },
+   { "choice": "decline_drink_and_leave"
+   },
+   { "choice": "no_plant_first_foyer"
+   },
+   { "choice": "go_to_mandatory_dinner"
+   },
+   { "choice": "interrupt_family_dinner"
+   },
+   { "choice": "after_dinner_no_plant"
+   },
+   { "choice": "attend_photo_session"
+   },
+   { "choice": "inspect_album"
+   },
+   { "choice": "close_album"
+   },
+   { "choice": "continue_to_bathroom"
+   },
+   { "choice": "use_bathroom_at_last"
+   },
+   { "choice": "accept_completed_demonstration"
+   },
+   { "choice": "leave_during_reset"
+   },
+   { "choice": "continue_to_chapter_02_exit_showroom_reset"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "request_zero_compliance_review"
+   },
+   { "choice": "enter_from_performance_review"
+   },
+   { "choice": "cross_spore_exhibits"
+   },
+   { "choice": "cross_spore_cloud_direct"
+   },
+   { "choice": "follow_garden_infected"
+   },
+   { "choice": "skirt_forest_on_irrigation_grade"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "interfere_with_translator"
+   },
+   { "choice": "disconnect_biofeedback_cables"
+   },
+   { "choice": "choose_recoil_escape"
+   },
+   { "choice": "take_root_exposed_service_door"
+   },
+   { "choice": "find_maintenance_service_exit"
+   },
+   { "choice": "open_maintenance_aid"
+   },
+   { "choice": "use_maintenance_from_open_kit"
+   }
+  ]
+ },
+ "maintenance_exit_staging | /expired medicine has no effect/ from maintenance_kit_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "101"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "item": "effects_box_full", "verb": "inspect"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "keep_one"
+   },
+   { "choice": "keep_plant"
+   },
+   { "choice": "continue_to_reception_kept_one"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "ask_for_restroom"
+   },
+   { "choice": "wait_for_assistance"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "recover_belongings_now"
+   },
+   { "choice": "take_back_house_item"
+   },
+   { "choice": "return_from_cabinet"
+   },
+   { "choice": "refuse_everything"
+   },
+   { "choice": "ask_to_leave_house"
+   },
+   { "choice": "name_plant_and_leave"
+   },
+   { "choice": "give_named_plant_to_house"
+   },
+   { "choice": "continue_to_chapter_02_exit_named_plant"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "request_zero_compliance_review"
+   },
+   { "choice": "enter_from_performance_review"
+   },
+   { "choice": "cross_spore_exhibits"
+   },
+   { "choice": "cross_spore_cloud_direct"
+   },
+   { "choice": "follow_garden_infected"
+   },
+   { "choice": "skirt_forest_on_irrigation_grade"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "interfere_with_translator"
+   },
+   { "choice": "disconnect_biofeedback_cables"
+   },
+   { "choice": "choose_recoil_escape"
+   },
+   { "choice": "take_root_exposed_service_door"
+   },
+   { "choice": "find_maintenance_service_exit"
+   },
+   { "choice": "open_maintenance_aid"
+   },
+   { "choice": "use_maintenance_from_open_kit"
+   }
+  ]
+ },
+ "maintenance_exit_staging | /You feel exactly as you did before, only punctured\\./ from maintenance_kit_read_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "101"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "item": "effects_box_full", "verb": "inspect"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "deposit_all"
+   },
+   { "choice": "continue_to_reception_stored"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "ask_for_restroom"
+   },
+   { "choice": "wait_for_assistance"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "refuse_everything"
+   },
+   { "choice": "ask_to_leave_house"
+   },
+   { "choice": "no_plant_first_foyer"
+   },
+   { "choice": "go_to_mandatory_dinner"
+   },
+   { "choice": "reply_for_martin"
+   },
+   { "choice": "look_around_martin_room"
+   },
+   { "choice": "trace_martin_map"
+   },
+   { "choice": "climb_through_service_hatch"
+   },
+   { "choice": "continue_to_chapter_02_exit_martin"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "request_zero_compliance_review"
+   },
+   { "choice": "enter_from_performance_review"
+   },
+   { "choice": "cross_spore_exhibits"
+   },
+   { "choice": "vent_spores_into_offices"
+   },
+   { "choice": "cross_vented_garden"
+   },
+   { "choice": "skirt_forest_on_irrigation_grade"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "interfere_with_translator"
+   },
+   { "choice": "disconnect_biofeedback_cables"
+   },
+   { "choice": "choose_recoil_escape"
+   },
+   { "choice": "take_root_exposed_service_door"
+   },
+   { "choice": "find_maintenance_service_exit"
+   },
+   { "choice": "open_maintenance_aid"
+   },
+   { "choice": "read_maintenance_expiry"
+   },
+   { "choice": "use_maintenance_after_read"
+   }
+  ]
+ },
+ "maintenance_exit_staging | /unsettling biological sensations fade/ from maintenance_kit_read_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "115364"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "walk_past_drone"
+   },
+   { "choice": "declined_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "no_property_to_declare"
+   },
+   { "choice": "continue_to_reception_empty"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "ask_for_restroom"
+   },
+   { "choice": "wait_for_assistance"
+   },
+   { "choice": "reject_examiner"
+   },
+   { "choice": "move_on_disputed"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "decline_housekeeping"
+   },
+   { "choice": "insist_on_bathroom"
+   },
+   { "choice": "consider_rest_assured"
+   },
+   { "choice": "avoid_the_chair"
+   },
+   { "choice": "ask_to_leave_house"
+   },
+   { "choice": "no_plant_first_foyer"
+   },
+   { "choice": "go_to_mandatory_dinner"
+   },
+   { "choice": "examine_empty_settings"
+   },
+   { "choice": "leave_after_examining_table"
+   },
+   { "choice": "after_dinner_no_plant"
+   },
+   { "choice": "attend_photo_session"
+   },
+   { "choice": "continue_to_bathroom"
+   },
+   { "choice": "use_bathroom_at_last"
+   },
+   { "choice": "accept_completed_demonstration"
+   },
+   { "choice": "leave_during_reset"
+   },
+   { "choice": "continue_to_chapter_02_exit_showroom_reset"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "hide_in_supply_hopper"
+   },
+   { "choice": "climb_from_irrigation_trench"
+   },
+   { "choice": "cross_spore_exhibits"
+   },
+   { "choice": "cross_spore_cloud_direct"
+   },
+   { "choice": "follow_garden_infected"
+   },
+   { "choice": "enter_moving_forest"
+   },
+   { "choice": "follow_movement_markers"
+   },
+   { "choice": "leave_gallery_for_flower"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "interfere_with_translator"
+   },
+   { "choice": "disconnect_biofeedback_cables"
+   },
+   { "choice": "crawl_clear_of_cable_alarm"
+   },
+   { "choice": "escape_cables_into_irrigation"
+   },
+   { "choice": "find_maintenance_service_exit"
+   },
+   { "choice": "open_maintenance_aid"
+   },
+   { "choice": "read_maintenance_expiry"
+   },
+   { "choice": "use_maintenance_after_read"
+   }
+  ]
+ },
+ "maintenance_exit_staging | /expired medicine has no effect/ from maintenance_kit_read_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "104"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "item": "effects_box_full", "verb": "inspect"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "keep_one"
+   },
+   { "choice": "keep_stapler"
+   },
+   { "choice": "continue_to_reception_kept_one"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "ask_for_restroom"
+   },
+   { "choice": "wait_for_assistance"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "recover_belongings_now"
+   },
+   { "choice": "take_back_house_item"
+   },
+   { "choice": "return_from_cabinet"
+   },
+   { "choice": "consider_rest_assured"
+   },
+   { "choice": "enter_rest_assured"
+   },
+   { "choice": "stapler_breakout"
+   },
+   { "choice": "go_direct_service_exit"
+   },
+   { "choice": "force_service_release"
+   },
+   { "choice": "continue_to_chapter_02_exit_service_registered"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "request_zero_compliance_review"
+   },
+   { "choice": "enter_from_performance_review"
+   },
+   { "choice": "cross_spore_exhibits"
+   },
+   { "choice": "cross_spore_cloud_direct"
+   },
+   { "choice": "follow_garden_infected"
+   },
+   { "choice": "skirt_forest_on_irrigation_grade"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "interfere_with_translator"
+   },
+   { "choice": "disconnect_biofeedback_cables"
+   },
+   { "choice": "choose_recoil_escape"
+   },
+   { "choice": "take_root_exposed_service_door"
+   },
+   { "choice": "find_maintenance_service_exit"
+   },
+   { "choice": "open_maintenance_aid"
+   },
+   { "choice": "read_maintenance_expiry"
+   },
+   { "choice": "use_maintenance_after_read"
+   }
+  ]
+ },
+ "customs_exit | /You feel exactly as you did before, only punctured\\./ from customs_kit_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "101"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "item": "effects_box_full", "verb": "inspect"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "keep_one"
+   },
+   { "choice": "keep_band_ball"
+   },
+   { "choice": "continue_to_reception_kept_one"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "ask_for_restroom"
+   },
+   { "choice": "wait_for_assistance"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "recover_belongings_now"
+   },
+   { "choice": "take_back_house_item"
+   },
+   { "choice": "return_from_cabinet"
+   },
+   { "choice": "refuse_everything"
+   },
+   { "choice": "ask_to_leave_house"
+   },
+   { "choice": "no_plant_first_foyer"
+   },
+   { "choice": "go_to_mandatory_dinner"
+   },
+   { "choice": "reply_for_martin"
+   },
+   { "choice": "look_around_martin_room"
+   },
+   { "choice": "trace_martin_map"
+   },
+   { "choice": "climb_through_service_hatch"
+   },
+   { "choice": "continue_to_chapter_02_exit_martin"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "request_zero_compliance_review"
+   },
+   { "choice": "enter_from_performance_review"
+   },
+   { "choice": "cross_spore_exhibits"
+   },
+   { "choice": "vent_spores_into_offices"
+   },
+   { "choice": "cross_vented_garden"
+   },
+   { "choice": "skirt_forest_on_irrigation_grade"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "accept_seed_courier"
+   },
+   { "choice": "carry_seeds_to_customs"
+   },
+   { "choice": "carry_sealed_seeds_out"
+   },
+   { "choice": "open_customs_aid"
+   },
+   { "choice": "use_customs_from_open_kit"
+   }
+  ]
+ },
+ "customs_exit | /unsettling biological sensations fade/ from customs_kit_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "104"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "item": "effects_box_full", "verb": "inspect"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "keep_one"
+   },
+   { "choice": "keep_stapler"
+   },
+   { "choice": "continue_to_reception_kept_one"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "ask_for_restroom"
+   },
+   { "choice": "wait_for_assistance"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "recover_belongings_now"
+   },
+   { "choice": "take_back_house_item"
+   },
+   { "choice": "return_from_cabinet"
+   },
+   { "choice": "consider_rest_assured"
+   },
+   { "choice": "enter_rest_assured"
+   },
+   { "choice": "stapler_breakout"
+   },
+   { "choice": "go_direct_service_exit"
+   },
+   { "choice": "force_service_release"
+   },
+   { "choice": "continue_to_chapter_02_exit_service_registered"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "request_zero_compliance_review"
+   },
+   { "choice": "enter_from_performance_review"
+   },
+   { "choice": "cross_spore_exhibits"
+   },
+   { "choice": "cross_spore_cloud_direct"
+   },
+   { "choice": "follow_garden_infected"
+   },
+   { "choice": "skirt_forest_on_irrigation_grade"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "accept_seed_courier"
+   },
+   { "choice": "carry_seeds_to_customs"
+   },
+   { "choice": "carry_sealed_seeds_out"
+   },
+   { "choice": "open_customs_aid"
+   },
+   { "choice": "use_customs_from_open_kit"
+   }
+  ]
+ },
+ "customs_exit | /expired medicine has no effect/ from customs_kit_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "101"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "item": "effects_box_full", "verb": "inspect"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "deposit_all"
+   },
+   { "choice": "continue_to_reception_stored"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "ask_for_restroom"
+   },
+   { "choice": "wait_for_assistance"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "refuse_everything"
+   },
+   { "choice": "ask_to_leave_house"
+   },
+   { "choice": "no_plant_first_foyer"
+   },
+   { "choice": "go_to_mandatory_dinner"
+   },
+   { "choice": "interrupt_family_dinner"
+   },
+   { "choice": "after_dinner_no_plant"
+   },
+   { "choice": "attend_photo_session"
+   },
+   { "choice": "inspect_album"
+   },
+   { "choice": "close_album"
+   },
+   { "choice": "confront_house_about_album"
+   },
+   { "choice": "let_house_change_subject"
+   },
+   { "choice": "use_bathroom_at_last"
+   },
+   { "choice": "accept_completed_demonstration"
+   },
+   { "choice": "leave_during_reset"
+   },
+   { "choice": "continue_to_chapter_02_exit_showroom_reset"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "request_zero_compliance_review"
+   },
+   { "choice": "enter_from_performance_review"
+   },
+   { "choice": "cross_spore_exhibits"
+   },
+   { "choice": "cross_spore_cloud_direct"
+   },
+   { "choice": "follow_garden_infected"
+   },
+   { "choice": "skirt_forest_on_irrigation_grade"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "accept_seed_courier"
+   },
+   { "choice": "carry_seeds_to_customs"
+   },
+   { "choice": "carry_sealed_seeds_out"
+   },
+   { "choice": "open_customs_aid"
+   },
+   { "choice": "use_customs_from_open_kit"
+   }
+  ]
+ },
+ "customs_exit | /You feel exactly as you did before, only punctured\\./ from customs_kit_read_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "102"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "item": "effects_box_full", "verb": "inspect"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "deposit_all"
+   },
+   { "choice": "continue_to_reception_stored"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "ask_for_restroom"
+   },
+   { "choice": "wait_for_assistance"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "consider_rest_assured"
+   },
+   { "choice": "enter_rest_assured"
+   },
+   { "choice": "physical_chair_breakout"
+   },
+   { "choice": "go_direct_service_exit"
+   },
+   { "choice": "force_service_release"
+   },
+   { "choice": "continue_to_chapter_02_exit_service_clean"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "request_zero_compliance_review"
+   },
+   { "choice": "enter_from_performance_review"
+   },
+   { "choice": "cross_spore_exhibits"
+   },
+   { "choice": "cross_spore_cloud_direct"
+   },
+   { "choice": "follow_garden_edge"
+   },
+   { "choice": "enter_moving_forest"
+   },
+   { "choice": "climb_forest_observation"
+   },
+   { "choice": "descend_to_flower"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "accept_seed_courier"
+   },
+   { "choice": "carry_seeds_to_customs"
+   },
+   { "choice": "transfer_seeds_to_network"
+   },
+   { "choice": "open_customs_aid"
+   },
+   { "choice": "read_customs_expiry"
+   },
+   { "choice": "use_customs_after_read"
+   }
+  ]
+ },
+ "customs_exit | /unsettling biological sensations fade/ from customs_kit_read_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "104"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "item": "effects_box_full", "verb": "inspect"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "deposit_all"
+   },
+   { "choice": "continue_to_reception_stored"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "ask_for_restroom"
+   },
+   { "choice": "wait_for_assistance"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "consider_rest_assured"
+   },
+   { "choice": "enter_rest_assured"
+   },
+   { "choice": "physical_chair_breakout"
+   },
+   { "choice": "go_direct_service_exit"
+   },
+   { "choice": "force_service_release"
+   },
+   { "choice": "continue_to_chapter_02_exit_service_registered"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "request_zero_compliance_review"
+   },
+   { "choice": "enter_from_performance_review"
+   },
+   { "choice": "cross_spore_exhibits"
+   },
+   { "choice": "cross_spore_cloud_direct"
+   },
+   { "choice": "follow_garden_infected"
+   },
+   { "choice": "enter_moving_forest"
+   },
+   { "choice": "push_through_thorns"
+   },
+   { "choice": "enter_flower_from_ground"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "accept_seed_courier"
+   },
+   { "choice": "carry_seeds_to_customs"
+   },
+   { "choice": "carry_sealed_seeds_out"
+   },
+   { "choice": "open_customs_aid"
+   },
+   { "choice": "read_customs_expiry"
+   },
+   { "choice": "use_customs_after_read"
+   }
+  ]
+ },
+ "customs_exit | /expired medicine has no effect/ from customs_kit_read_focus": {
+  "id": "FR17",
+  "from": {
+   "seed": "101"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "item": "effects_box_full", "verb": "inspect"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "keep_one"
+   },
+   { "choice": "keep_clicker"
+   },
+   { "choice": "continue_to_reception_kept_one"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "ask_for_restroom"
+   },
+   { "choice": "wait_for_assistance"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "recover_belongings_now"
+   },
+   { "choice": "take_back_house_item"
+   },
+   { "choice": "return_from_cabinet"
+   },
+   { "choice": "refuse_everything"
+   },
+   { "choice": "ask_to_leave_house"
+   },
+   { "choice": "no_plant_first_foyer"
+   },
+   { "choice": "go_to_mandatory_dinner"
+   },
+   { "choice": "reply_for_martin"
+   },
+   { "choice": "look_around_martin_room"
+   },
+   { "choice": "trace_martin_map"
+   },
+   { "choice": "climb_through_service_hatch"
+   },
+   { "choice": "continue_to_chapter_02_exit_martin"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "request_zero_compliance_review"
+   },
+   { "choice": "enter_from_performance_review"
+   },
+   { "choice": "cross_spore_exhibits"
+   },
+   { "choice": "cross_spore_cloud_direct"
+   },
+   { "choice": "follow_garden_infected"
+   },
+   { "choice": "skirt_forest_on_irrigation_grade"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "accept_seed_courier"
+   },
+   { "choice": "carry_seeds_to_customs"
+   },
+   { "choice": "carry_sealed_seeds_out"
+   },
+   { "choice": "open_customs_aid"
+   },
+   { "choice": "read_customs_expiry"
+   },
+   { "choice": "use_customs_after_read"
+   }
+  ]
+ },
  "hotel_staff_lavatory_move_boxes | /It's still sold\\./": {
   "id": "ED041",
   "from": {
@@ -5887,6 +7843,122 @@
    }
   ]
  },
+ "public_kit_focus | /The first-aid box swings open, revealing a chunky medical in/": {
+  "id": "FR17",
+  "from": {
+   "seed": "101"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "item": "effects_box_full", "verb": "inspect"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "keep_one"
+   },
+   { "choice": "keep_band_ball"
+   },
+   { "choice": "continue_to_reception_kept_one"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "ask_for_restroom"
+   },
+   { "choice": "wait_for_assistance"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "recover_belongings_now"
+   },
+   { "choice": "take_back_house_item"
+   },
+   { "choice": "return_from_cabinet"
+   },
+   { "choice": "refuse_everything"
+   },
+   { "choice": "ask_to_leave_house"
+   },
+   { "choice": "no_plant_first_foyer"
+   },
+   { "choice": "go_to_mandatory_dinner"
+   },
+   { "choice": "reply_for_martin"
+   },
+   { "choice": "look_around_martin_room"
+   },
+   { "choice": "trace_martin_map"
+   },
+   { "choice": "climb_through_service_hatch"
+   },
+   { "choice": "continue_to_chapter_02_exit_martin"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "accept_instant_vegetation_promotion"
+   },
+   { "choice": "open_formal_park_gate"
+   },
+   { "choice": "enter_authorized_jungle"
+   },
+   { "choice": "board_nature_tram"
+   },
+   { "choice": "watch_tram_become_greenhouse"
+   },
+   { "choice": "climb_rooted_tram_roof"
+   },
+   { "choice": "find_route_from_roof_fall"
+   },
+   { "choice": "climb_forest_observation"
+   },
+   { "choice": "climb_from_gantry"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "contest_habitat_order"
+   },
+   { "choice": "appeal_biological_evidence"
+   },
+   { "choice": "present_examiner_interlock"
+   },
+   { "choice": "leave_when_planting_stops"
+   },
+   { "choice": "open_public_wall_aid"
+   }
+  ]
+ },
  "public_kit_read_focus | /You lift the folded label\\./": {
   "id": "FR16+FR17",
   "from": {
@@ -5999,6 +8071,112 @@
    }
   ]
  },
+ "maintenance_kit_focus | /The industrial decontamination locker swings open, revealing/": {
+  "id": "FR17",
+  "from": {
+   "seed": "101"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "item": "effects_box_full", "verb": "inspect"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "keep_one"
+   },
+   { "choice": "keep_stapler"
+   },
+   { "choice": "continue_to_reception_kept_one"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "ask_for_restroom"
+   },
+   { "choice": "wait_for_assistance"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "recover_belongings_now"
+   },
+   { "choice": "take_back_house_item"
+   },
+   { "choice": "return_from_cabinet"
+   },
+   { "choice": "consider_rest_assured"
+   },
+   { "choice": "enter_rest_assured"
+   },
+   { "choice": "stapler_breakout"
+   },
+   { "choice": "go_direct_service_exit"
+   },
+   { "choice": "force_service_release"
+   },
+   { "choice": "continue_to_chapter_02_exit_service_clean"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "request_zero_compliance_review"
+   },
+   { "choice": "enter_from_performance_review"
+   },
+   { "choice": "cross_spore_exhibits"
+   },
+   { "choice": "cross_spore_cloud_direct"
+   },
+   { "choice": "follow_garden_infected"
+   },
+   { "choice": "skirt_forest_on_irrigation_grade"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "interfere_with_translator"
+   },
+   { "choice": "disconnect_biofeedback_cables"
+   },
+   { "choice": "choose_recoil_escape"
+   },
+   { "choice": "take_root_exposed_service_door"
+   },
+   { "choice": "find_maintenance_service_exit"
+   },
+   { "choice": "open_maintenance_aid"
+   }
+  ]
+ },
  "maintenance_kit_read_focus | /You lift the folded label\\./": {
   "id": "FR16+FR17",
   "from": {
@@ -6094,6 +8272,114 @@
    { "choice": "open_maintenance_aid"
    },
    { "choice": "read_maintenance_expiry"
+   }
+  ]
+ },
+ "customs_kit_focus | /The agricultural exposure dispenser swings open, revealing a/": {
+  "id": "FR17",
+  "from": {
+   "seed": "101"
+  },
+  "inputs": [
+   { "choice": "head_to_restroom"
+   },
+   { "choice": "drone_show_form"
+   },
+   { "choice": "sign_notice"
+   },
+   { "choice": "signed_move_on"
+   },
+   { "choice": "go_to_exit"
+   },
+   { "choice": "take_box_and_leave"
+   },
+   { "item": "effects_box_full", "verb": "inspect"
+   },
+   { "choice": "enter_exposition"
+   },
+   { "choice": "pass_turnstile"
+   },
+   { "choice": "keep_one"
+   },
+   { "choice": "keep_clicker"
+   },
+   { "choice": "continue_to_reception_kept_one"
+   },
+   { "choice": "speak_to_receptionist"
+   },
+   { "choice": "ask_for_restroom"
+   },
+   { "choice": "wait_for_assistance"
+   },
+   { "choice": "accept_for_directions"
+   },
+   { "choice": "move_on_practical"
+   },
+   { "choice": "leave_reception"
+   },
+   { "choice": "continue_to_chapter_01"
+   },
+   { "choice": "enter_show_home"
+   },
+   { "choice": "hear_house_greeting"
+   },
+   { "choice": "permit_housekeeping"
+   },
+   { "choice": "ask_for_bathroom_after_storage"
+   },
+   { "choice": "recover_belongings_now"
+   },
+   { "choice": "take_back_house_item"
+   },
+   { "choice": "return_from_cabinet"
+   },
+   { "choice": "refuse_everything"
+   },
+   { "choice": "ask_to_leave_house"
+   },
+   { "choice": "no_plant_first_foyer"
+   },
+   { "choice": "go_to_mandatory_dinner"
+   },
+   { "choice": "reply_for_martin"
+   },
+   { "choice": "look_around_martin_room"
+   },
+   { "choice": "trace_martin_map"
+   },
+   { "choice": "climb_through_service_hatch"
+   },
+   { "choice": "continue_to_chapter_02_exit_martin"
+   },
+   { "choice": "inspect_closed_conveniences"
+   },
+   { "choice": "see_groundskeeper"
+   },
+   { "choice": "react_to_gardener"
+   },
+   { "choice": "examine_landscape_performance"
+   },
+   { "choice": "request_zero_compliance_review"
+   },
+   { "choice": "enter_from_performance_review"
+   },
+   { "choice": "cross_spore_exhibits"
+   },
+   { "choice": "cross_spore_cloud_direct"
+   },
+   { "choice": "follow_garden_infected"
+   },
+   { "choice": "skirt_forest_on_irrigation_grade"
+   },
+   { "choice": "read_flower_district_decree"
+   },
+   { "choice": "accept_seed_courier"
+   },
+   { "choice": "carry_seeds_to_customs"
+   },
+   { "choice": "carry_sealed_seeds_out"
+   },
+   { "choice": "open_customs_aid"
    }
   ]
  },
