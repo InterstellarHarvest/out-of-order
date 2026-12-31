@@ -409,6 +409,9 @@ const bucketOf = (n) => (n === 0 ? 'none' : n <= 3 ? 'light' : n <= 7 ? 'moderat
     const body = JSON.stringify(N[t.node].text || '');
     const order = [...until].concat(L.filter((x) => x.at.includes(here) && x.beat !== undefined).map((x) => x.beat)).filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => body.indexOf(a) - body.indexOf(b));
     const moments = order.map((_, j) => (nk, text) => nk !== here || order.indexOf(text) < j).concat([() => true]);
+    // A Focus A close-up (FR63, docs/121: the sanitation selector) is drawn on its own surface: the focus selection must name it.
+    const F = N[t.node].mode === 'focus' ? story.assets.artStates['focus:' + N[t.node].focus] || [] : [], close = F.find((x) => x.ref.replace(/_/g, '-') === ref);
+    if (close) return Rules.artAt(story, t).focus.id === close.id;
     return moments.some((m) => { const sel = Rules.artAt(story, t, m).scene;
       return [sel.id].concat(sel.regions).filter(Boolean).some((id) => (L.find((x) => x.id === id) || {}).ref.replace(/_/g, '-') === ref); });
   };
