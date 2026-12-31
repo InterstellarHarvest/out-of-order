@@ -16694,20 +16694,14 @@
  "ch8_shops_approach | /You are back outside the shops\\. Your house is on the next bl/": {
   "id": "ED032",
   "from": {
-   "start": "ch8-node-bottle-commit"
+   "start": "ch8-roll-pavement-plate-pass"
   },
   "inputs": [
-   { "choice": "back"
+   { "choice": "cross_now"
    },
-   { "choice": "bottles"
+   { "choice": "shops"
    },
-   { "choice": "reach"
-   },
-   { "choice": "reconsider"
-   },
-   { "item": "park_boathook", "verb": "use"
-   },
-   { "choice": "back"
+   { "choice": "grocer"
    },
    { "choice": "back"
    }
@@ -16746,22 +16740,24 @@
  "ch8_post_box | /The red post box has a perfectly ordinary letter slot\\./": {
   "id": "ED032",
   "from": {
-   "start": "ch8-node-bottle-commit"
+   "start": "ch8-node-pavement-works"
   },
   "inputs": [
-   { "choice": "back"
+   { "choice": "continue"
    },
-   { "choice": "bottles"
+   { "choice": "information"
    },
-   { "choice": "reach"
-   },
-   { "choice": "reconsider"
-   },
-   { "item": "park_boathook", "verb": "use"
+   { "choice": "replacement"
    },
    { "choice": "back"
    },
-   { "choice": "back"
+   { "choice": "information"
+   },
+   { "choice": "access"
+   },
+   { "choice": "crossing"
+   },
+   { "choice": "shops"
    },
    { "choice": "post"
    }
@@ -16770,18 +16766,30 @@
  "ch8_post_confirmation | /You type in your home address\\./": {
   "id": "ED032",
   "from": {
-   "start": "ch8-node-bottle-commit"
+   "start": "ch8-bridge-footway-around"
   },
   "inputs": [
+   { "choice": "continue_to_chapter_08_ch7_final_exit"
+   },
+   { "choice": "continue"
+   },
+   { "choice": "crossing"
+   },
+   { "choice": "shops"
+   },
+   { "choice": "grocer"
+   },
+   { "choice": "account"
+   },
    { "choice": "back"
+   },
+   { "choice": "back"
+   },
+   { "choice": "grocer"
    },
    { "choice": "bottles"
    },
-   { "choice": "reach"
-   },
-   { "choice": "reconsider"
-   },
-   { "item": "park_boathook", "verb": "use"
+   { "choice": "look"
    },
    { "choice": "back"
    },
@@ -16789,7 +16797,7 @@
    },
    { "choice": "post"
    },
-   { "item": "property_claim_ticket", "verb": "show"
+   { "choice": "claim"
    },
    { "choice": "request"
    }
@@ -16840,50 +16848,62 @@
  "ch8_bridge_control | /A mechanical dial follows the bridge's movement\\./": {
   "id": "ED033",
   "from": {
-   "start": "ch8-node-bottle-commit"
+   "start": "ch8-roll-pavement-plate-pass"
   },
   "inputs": [
-   { "choice": "back"
+   { "choice": "cross_now"
    },
-   { "choice": "bottles"
+   { "choice": "shops"
    },
-   { "choice": "reach"
-   },
-   { "choice": "reconsider"
-   },
-   { "item": "park_boathook", "verb": "use"
-   },
-   { "choice": "back"
-   },
-   { "choice": "back"
-   },
-   { "choice": "post"
-   },
-   { "item": "property_claim_ticket", "verb": "show"
-   },
-   { "choice": "request"
+   { "choice": "grocer"
    },
    { "choice": "back"
    },
    { "choice": "grocer"
    },
+   { "choice": "bottles"
+   },
+   { "choice": "hook"
+   },
+   { "choice": "back"
+   },
    { "choice": "account"
    },
    { "choice": "back"
    },
+   { "choice": "bottles"
+   },
    { "choice": "back"
    },
-   { "choice": "post"
+   { "choice": "back"
+   },
+   { "choice": "grocer"
+   },
+   { "choice": "back"
+   },
+   { "choice": "grocer"
+   },
+   { "choice": "bottles"
+   },
+   { "choice": "back"
+   },
+   { "choice": "bottles"
+   },
+   { "choice": "back"
+   },
+   { "choice": "bottles"
+   },
+   { "choice": "back"
+   },
+   { "choice": "back"
+   },
+   { "choice": "grocer"
    },
    { "choice": "back"
    },
    { "choice": "home"
    },
    { "choice": "junction"
-   },
-   { "choice": "risk"
-   },
-   { "choice": "reconsider"
    },
    { "choice": "control"
    }
@@ -16892,46 +16912,64 @@
  "ch8_bridge_commit | /The bridge lowers\\. You can see the far side quite clearly\\./": {
   "id": "ED033",
   "from": {
-   "start": "ch8-node-bottle-commit"
+   "start": "ch8-roll-pavement-plate-pass"
   },
   "inputs": [
-   { "choice": "back"
+   { "choice": "cross_now"
    },
-   { "choice": "bottles"
+   { "choice": "shops"
    },
-   { "choice": "reach"
-   },
-   { "choice": "reconsider"
-   },
-   { "item": "park_boathook", "verb": "use"
-   },
-   { "choice": "back"
-   },
-   { "choice": "back"
-   },
-   { "choice": "post"
-   },
-   { "item": "property_claim_ticket", "verb": "show"
-   },
-   { "choice": "request"
+   { "choice": "grocer"
    },
    { "choice": "back"
    },
    { "choice": "grocer"
    },
+   { "choice": "bottles"
+   },
+   { "choice": "hook"
+   },
+   { "choice": "back"
+   },
    { "choice": "account"
    },
    { "choice": "back"
    },
+   { "choice": "bottles"
+   },
    { "choice": "back"
    },
-   { "choice": "post"
+   { "choice": "back"
+   },
+   { "choice": "grocer"
+   },
+   { "choice": "back"
+   },
+   { "choice": "grocer"
+   },
+   { "choice": "bottles"
+   },
+   { "choice": "back"
+   },
+   { "choice": "bottles"
+   },
+   { "choice": "back"
+   },
+   { "choice": "bottles"
+   },
+   { "choice": "back"
+   },
+   { "choice": "back"
+   },
+   { "choice": "grocer"
    },
    { "choice": "back"
    },
    { "choice": "home"
    },
    { "choice": "junction"
+   },
+   { "choice": "control"
    },
    { "choice": "risk"
    }
