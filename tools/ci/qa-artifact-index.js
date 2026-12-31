@@ -51,6 +51,7 @@ const SUITES = [
   { id: 'asset_recovery', script: 'game/qa/run_asset_recovery_qa.js', results: ['game/qa/asset_recovery_qa_results.json'], screenshots: ['game/qa/asset_recovery_screenshots'] },
   { id: 'accessibility', script: 'game/qa/run_accessibility_qa.js', results: ['game/qa/accessibility_qa_results.json'], screenshots: ['game/qa/accessibility_screenshots'] },
   { id: 'loading_layout', script: 'game/qa/run_loading_layout_qa.js', results: ['game/qa/loading_layout_qa_results.json'], screenshots: ['game/qa/loading_layout_screenshots'] },
+  { id: 'editorial_revision', script: 'game/qa/run_editorial_revision_qa.js', results: ['game/qa/editorial_qa_results.json'], screenshots: ['game/qa/editorial_screenshots'] },
   { id: 'ch05', script: 'game/qa/run_ch05_qa.js', results: ['game/qa/ch05_qa_results.json'], screenshots: ['game/qa/ch05_screenshots'] },
   { id: 'ch06', script: 'game/qa/run_ch06_qa.js', results: ['game/qa/ch06_qa_results.json'], screenshots: ['game/qa/ch06_screenshots'] },
   { id: 'ch06_inventory', script: 'game/qa/run_ch06_inventory_qa.js', results: ['game/qa/ch06_inventory_qa_results.json'], screenshots: ['game/qa/ch06_inventory_screenshots'] },

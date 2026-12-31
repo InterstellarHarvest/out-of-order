@@ -8,21 +8,25 @@
 //             revision changed (FR74 twice, ED022) are also opened on the game before it, with the bounds of both
 //   terminal  the eleven ways from the residential lane to the final clock (BATCH-E): only a recorded correction offers the
 //             suspension, acceptance is always offered; both endings close on their approved line (the hold itself: run_ch09_qa.js)
+//   coverage  the popup list, the story and a fixed list of ids (fatalities.js) name the same 42 deaths; a whole popup run opened each
 //   console   no page or console error, no missing file
 //   NODE_PATH=<playwright install> node game/qa/run_editorial_revision_qa.js [--out <dir>] [--only lines|popups|terminal] [--match <text>]
 //   QA_WORKERS=3   pages at once in each browser (default 3)
-// Writes game/qa/editorial_qa_results.json and game/qa/editorial_screenshots/ unless --out is given (never committed).
+// A whole run writes game/qa/editorial_qa_results.json (suite-results.js). Chosen cases (--only, --match) write no results file.
+// With --out both kinds write into that folder instead, results and pictures. Never committed.
 'use strict';
 const fs = require('fs'), http = require('http'), path = require('path');
 const { execFileSync } = require('child_process'), { createRequire } = require('module');
 const ROOT = path.resolve(__dirname, '../..'), arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 let pw; try { pw = createRequire(__filename)('playwright'); } catch (_) { console.error('Playwright required; set NODE_PATH to its installation directory'); process.exit(2); }
-const OUT = arg('--out') ? path.resolve(arg('--out')) : path.join(__dirname, 'editorial_screenshots'), RESULTS = arg('--out') ? path.join(OUT, 'results.json') : path.join(__dirname, 'editorial_qa_results.json');
+const OUT = arg('--out') ? path.resolve(arg('--out')) : path.join(__dirname, 'editorial_screenshots');
 fs.mkdirSync(OUT, { recursive: true });
 const Rules = require('../js/rules.js'), { story } = require('../content/story.generated.js'), R = require('./ch02_routes.js'), ED = require('./editorial_revision_routes.js'), REV = require('./editorial_revision.js');
 const DEATHS = require('../content/death-presentations.generated.js').entries, S = ED.starts(), ONLY = arg('--only'), MATCH = arg('--match'), WORKERS = Math.max(1, +(process.env.QA_WORKERS || 3));
 const KEY = 'cyoa-save:' + story.id, SLOW = 240000; // the machine may be shared: a wait is a limit, never a measurement
-const results = []; const check = (b, g, name, ok, detail) => { results.push({ browser: b, group: g, name, ok: !!ok, detail: ok ? undefined : detail }); if (!ok) console.error('FAIL [' + b + ' / ' + g + '] ' + name + (detail === undefined ? '' : ' ' + JSON.stringify(detail).slice(0, 700))); };
+const F = require('./fatalities.js'), BROWSERS = require('./qa-browsers.js')(), CHOSEN = !!(ONLY || MATCH); let planned = 0, all = 0, failed = 0;
+const RES = require('./suite-results.js')('editorial_qa_results.json', { runs: () => planned, browsers: BROWSERS, partial: CHOSEN && !arg('--out'), chosen: CHOSEN, dir: arg('--out') ? OUT : undefined });
+const check = (b, g, name, ok, detail) => { all++; if (!ok) failed++; RES.add(b, g, name, ok, detail); if (!ok) console.error('FAIL [' + b + ' / ' + g + '] ' + name + (detail === undefined ? '' : ' ' + JSON.stringify(detail).slice(0, 700))); };
 const slug = (t) => t.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 90).toLowerCase();
 const letters = (t) => String(t).normalize('NFKD').replace(/[^A-Za-z0-9]+/g, ''); // punctuation may draw through the listed glyph fallbacks
 const save = (state) => Rules.serialize(story, state, { presented: state.transcript.length });
@@ -46,8 +50,8 @@ function fatal(entry) {
 }
 
 (async () => {
-  const BASE = await serve(false), BEFORE = await serve(true), W = ED.load(), bounds = {};
-  for (const B of require('./qa-browsers.js')()) {
+  const BASE = await serve(false), BEFORE = await serve(true), W = ED.load(), bounds = {}, coverage = {};
+  for (const B of BROWSERS) {
     const browser = await pw[B].launch(B === 'chromium' ? { args: ['--mute-audio'] } : { firefoxUserPrefs: { 'media.volume_scale': '0.0' } }), errs = [], jobs = [];
     const newPage = async () => { const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 }), page = await ctx.newPage(); page.setDefaultTimeout(SLOW);
       page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); }); page.on('response', (r) => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); }); return { ctx, page }; };
@@ -61,6 +65,10 @@ function fatal(entry) {
         if (Date.now() - t > SLOW) throw new Error('never settled: ' + JSON.stringify(s)); await page.waitForTimeout(50); } };
     const take = (page, i) => page.evaluate((n) => { const G = window.CYOA_GAME, k = G.ui.inspector && G.ui.inspector.scenePickup; if (k) return n.choice === k.closeChoice ? G.flow.closeInspector() : G.flow.utility(n.choice === k.readChoice ? 'pickup-read' : 'pickup-use'); if (n.choice) G.flow.choose(G.ui.cards.findIndex((c) => c.id === n.choice)); else { G.flow.toggleInspect(n.item); G.flow.utility(n.verb); } }, i);
     const at = (page) => page.evaluate(() => { const G = window.CYOA_GAME; return { node: G.state.node, flags: JSON.stringify(G.state.flags), inv: G.state.inventory.join(), cards: G.ui.inspector && G.ui.inspector.scenePickup ? [['readChoice', 'READ LABEL'], ['useChoice', 'USE ANTIDOTE'], ['closeChoice', 'CLOSE']].filter(([k]) => G.flow.view().cards.some((c) => c.id === G.ui.inspector.scenePickup[k])).map(([k, t]) => [G.ui.inspector.scenePickup[k], t]) : G.ui.cards.map((c) => [c.id, c.text]), cut: G.layoutCards(G.ui.cards.map((x) => ({ id: x.id, text: x.text }))).filter((l) => l.overflowLines > 0).length }; });
+
+    const opened = coverage[B] = [], listed = F.compare(DEATHS.map((d) => d.id)), told = F.fromStory(story), own = F.compare(told.fatalities);
+    check(B, 'coverage', 'the popup list has the 42 approved deaths, each once and no other', listed.ok, listed);
+    check(B, 'coverage', 'so has the story itself, besides its two surviving endings', own.ok && told.survivors.length === 2, { own, survivors: told.survivors });
 
     if (!ONLY || ONLY === 'lines') for (const g of ED.LIST) { const name = g.id + ' ' + ED.keyOf(g); if (MATCH && !name.includes(MATCH)) continue;
       jobs.push([name, async (page) => {
@@ -77,9 +85,9 @@ function fatal(entry) {
     if (!ONLY || ONLY === 'popups') for (const d of DEATHS) { if (MATCH && !(d.id + d.title).includes(MATCH)) continue; const changed = CHANGED.includes(d);
       jobs.push([d.id, async (page) => {
         const f = fatal(d); if (!f) return check(B, 'popups', d.title + ' (' + d.id + '): has a real death', false);
-        const open = async (base, raw, label) => { await load(page, base, raw); await settle(page); await take(page, f.last); await settle(page); await page.waitForFunction(() => window.CYOA_GAME.endPresentation.isOpen()); await page.waitForTimeout(400); const x = await box(page); await page.screenshot({ path: path.join(OUT, B + '-popup-' + slug(d.title) + label + '.png') }); return x; };
-        const now = await open(BASE, save(f.before), changed ? '-after' : '');
-        check(B, 'popups', d.title + ' (' + d.id + '): opens on its real death with the approved copy, inside the text column, its picture, RETRY / CHECKPOINT / EXIT', now.title === d.title && letters(now.body) === letters(d.body.join(' ')) && now.overflow === 'false' && now.bottom <= 615 && now.art === 314 && now.controls.join() === 'RETRY,CHECKPOINT,EXIT', now);
+        const open = async (base, raw, label) => { await load(page, base, raw); await settle(page); await take(page, f.last); await settle(page); await page.waitForFunction(() => window.CYOA_GAME.endPresentation.isOpen()); await page.waitForTimeout(400); const x = await box(page); x.node = await page.evaluate(() => window.CYOA_GAME.state.chapter + ':' + window.CYOA_GAME.state.node); await page.screenshot({ path: path.join(OUT, B + '-popup-' + slug(d.title) + label + '.png') }); return x; };
+        const now = await open(BASE, save(f.before), changed ? '-after' : ''); opened.push(now.node);
+        check(B, 'popups', d.title + ' (' + d.id + '): opens on its real death with the approved copy, inside the text column, its picture, RETRY / CHECKPOINT / EXIT', now.node === d.id && now.title === d.title && letters(now.body) === letters(d.body.join(' ')) && now.overflow === 'false' && now.bottom <= 615 && now.art === 314 && now.controls.join() === 'RETRY,CHECKPOINT,EXIT', now);
         if (changed) { const env = JSON.parse(save(f.before)); env.version = oldStory.version; const known = new Set(Object.keys(oldStory.initialState.flags)); Object.keys(env.state.flags).forEach((k) => { if (!known.has(k)) delete env.state.flags[k]; });
           const was = await open(BEFORE, JSON.stringify(env), '-before'); (bounds[d.id] = bounds[d.id] || { title: d.title })[B] = { before: { box: was.bodyBox, lines: was.lines, bottom: was.bottom, overflow: was.overflow }, after: { box: now.bodyBox, lines: now.lines, bottom: now.bottom, overflow: now.overflow } };
           check(B, 'popups', d.title + ': only its body changed; title, picture, column and controls stand where they did', was.title === now.title && was.bodyBox[0] === now.bodyBox[0] && was.bodyBox[1] === now.bodyBox[1] && was.body !== now.body, { was, now }); }
@@ -102,9 +110,11 @@ function fatal(entry) {
           check(B, 'terminal', way + ' / ' + end + ': ' + (end === 'suspend' ? 'ending C closes on "Nobody applauds."' : 'ending D closes on "You no longer have a place of employment."') + ' and offers only BEGIN AGAIN', e.node === (end === 'suspend' ? 'ch9_ending_private' : 'ch9_ending_frustrated') && t.endsWith(end === 'suspend' ? 'Nobody applauds.' : 'You no longer have a place of employment.') && e.cards.length === 1 && e.cards[0][1] === 'BEGIN AGAIN', { node: e.node, tail: t.slice(-80), cards: e.cards }); }
       }]); } }
 
-    let n = 0; const work = async () => { const { ctx, page } = await newPage(); while (jobs.length) { const [name, job] = jobs.shift(); try { await job(page); } catch (e) { check(B, 'run', name + ': completed', false, e.message); } if (++n % 25 === 0) console.log(B + ' ' + n + ' done, ' + jobs.length + ' left'); } await ctx.close(); };
-    await Promise.all(Array.from({ length: WORKERS }, work)); check(B, 'console', 'no page or console error, no missing file', !errs.length, errs.slice(0, 5)); await browser.close();
+    planned += jobs.length; let n = 0; const work = async () => { const { ctx, page } = await newPage(); while (jobs.length) { const [name, job] = jobs.shift(), t0 = Date.now(); try { await job(page); } catch (e) { check(B, 'run', name + ': completed', false, e.message); } RES.ran(B, name, (Date.now() - t0) / 1000, null); if (++n % 25 === 0) console.log(B + ' ' + n + ' done, ' + jobs.length + ' left'); } await ctx.close(); };
+    await Promise.all(Array.from({ length: WORKERS }, work));
+    if ((!ONLY || ONLY === 'popups') && !MATCH) { const c = F.compare(opened); check(B, 'coverage', 'every one of the 42 deaths was opened in this browser, once', c.ok, c); }
+    check(B, 'console', 'no page or console error, no missing file', !errs.length, errs.slice(0, 5)); await browser.close();
   }
-  const bad = results.filter((r) => !r.ok); fs.writeFileSync(RESULTS, JSON.stringify({ content: story.version, passed: results.length - bad.length, total: results.length, bounds, failures: bad, checks: results.map((r) => [r.browser, r.group, r.name, r.ok]) }, null, 1));
-  console.log('Editorial revision browser QA: ' + (results.length - bad.length) + '/' + results.length + ' passed; ' + JSON.stringify(bounds)); process.exit(bad.length ? 1 : 0);
+  const good = RES.finish({ content: story.version, chosen: CHOSEN ? { only: ONLY, match: MATCH } : undefined, bounds, deathsOpened: coverage, ...(CHOSEN || BROWSERS.every((b) => F.compare(coverage[b] || []).ok) ? {} : { complete: false }) });
+  console.log('Editorial revision browser QA: ' + (all - failed) + '/' + all + ' passed; ' + JSON.stringify(bounds) + (CHOSEN ? ' (chosen cases only)' : '')); process.exit(good ? 0 : 1);
 })();

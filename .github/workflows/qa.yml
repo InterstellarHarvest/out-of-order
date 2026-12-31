@@ -335,6 +335,10 @@ jobs:
         env:
           SHOTS: ${{ github.event_name == 'workflow_dispatch' && inputs.visual_review && '1' || '' }}
         run: node game/qa/run_loading_layout_qa.js
+      - name: Final editorial revision in the game (every changed line and card on a real playthrough, all 42 death popups on their real deaths, every way into the two surviving endings; docs/122, docs/134)
+        id: editorial_revision
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' editorial_revision ')
+        run: node game/qa/run_editorial_revision_qa.js
       - name: Chapter 5 in the game (Chapter 4 -> 5 printer from all three park exits and the route opening, no replay on reload / RETRY / CHECKPOINT, every review moment's scene at exact 4x, B31 aftermath timing, twelve death popups at 2x, inventory scrolling, SHOUT "SIT!". card, glyph fallback, silent SHOW; docs/109)
         id: ch05
         if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch05 ')
@@ -422,6 +426,7 @@ jobs:
             game/qa/asset_recovery_qa_results.json
             game/qa/accessibility_qa_results.json
             game/qa/loading_layout_qa_results.json
+            game/qa/editorial_qa_results.json
             game/qa/presentation_qa_results.json
             game/qa/qa_results.json
             tools/m2-reception-polish-lab/qa/qa_results.json
@@ -471,6 +476,7 @@ jobs:
             game/qa/asset_recovery_screenshots/*.png
             game/qa/accessibility_screenshots/*.png
             game/qa/loading_layout_screenshots/*.png
+            game/qa/editorial_screenshots/*.png
             game/qa/presentation_screenshots/*.png
             tools/m2-reception-polish-lab/qa/screenshots/*.png
             tools/layout-lab/qa/screenshots/*.png

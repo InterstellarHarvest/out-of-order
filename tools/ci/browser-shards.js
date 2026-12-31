@@ -11,7 +11,7 @@
 //
 // `minutes` is a planning estimate for one browser on GitHub's runner, from the step times of runs 47607602939
 // and 50868981877 (both browsers) halved, and the local Chapter 6 and 7 runs of docs/116; asset_recovery,
-// accessibility and loading_layout from their local case times (docs/133). A shard should stay well
+// accessibility, loading_layout and editorial_revision from their local case times (docs/133, docs/134). A shard should stay well
 // under TIMEOUT; tools/ci/check-qa-artifacts.js fails if a shard's estimate goes over SHARD_BUDGET, or if a browser
 // suite is in no shard, or in two.
 //
@@ -34,8 +34,8 @@ const SHARDS = [
     ['presentation', 0.3], ['m2_reception', 1.2], ['polish_lab', 0.9]] },
   { name: 'ch06', mode: 'each', suites: [['ch06', 28], ['ch06_inventory', 5]] },
   { name: 'ch07', mode: 'each', suites: [['ch07', 48]] },
-  { name: 'ch08', mode: 'each', suites: [['ch08', 20], ['asset_recovery', 5]] },
-  { name: 'ch09', mode: 'each', suites: [['ch09', 20], ['accessibility', 3], ['loading_layout', 1.5]] },
+  { name: 'ch08', mode: 'each', suites: [['ch08', 20], ['asset_recovery', 6]] },
+  { name: 'ch09', mode: 'each', suites: [['ch09', 20], ['accessibility', 3], ['loading_layout', 1.5], ['editorial_revision', 12]] },
   { name: 'labs', mode: 'together', suites: [['layout_lab', 6.4]] }
 ];
 
