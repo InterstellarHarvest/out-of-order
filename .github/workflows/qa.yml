@@ -13,8 +13,8 @@
 #             game, story, art, runtime labs or QA; also on release tags (v*) or a PR labeled
 #             full-browser-qa. Manual chromium/full runs remain available. Regular main pushes
 #             rely on the PR gate instead of paying for a second full browser run.
-#             The layout lab's 8 long-standing failures are
-#             allowed by exact name only (game/qa/known_failures/layout-lab.json); anything else fails.
+#             The layout lab may fail only by exact name
+#             (game/qa/known_failures/layout-lab.json), a list that is now empty (docs/130).
 #
 # When it runs (docs/105; GitHub Actions minutes are not to be spent on routine work):
 #   documentation-only change (docs/**, *.md, *.tsv)    nothing
@@ -353,7 +353,7 @@ jobs:
         id: polish_lab
         if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' polish_lab ')
         run: node tools/m2-reception-polish-lab/qa/run_qa.js
-      - name: Layout lab (only the 8 known failures allowed)
+      - name: Layout lab (failures only by the known list, now empty)
         id: layout_lab
         if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' layout_lab ')
         run: |

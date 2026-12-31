@@ -2,9 +2,9 @@
 window.M1_LAB_DATA = {
  "placementDefault": {
   "schema": "m1-ui-placement-v2",
-  "status": "PROPOSED_FOR_OWNER_REVIEW",
-  "approvedForProduction": false,
-  "note": "Baseline for the placement lab. Every coordinate and display scale here is a proposal awaiting owner acceptance, not an approved production value.",
+  "status": "OWNER_LOCKED_DEFAULT",
+  "approvedForProduction": true,
+  "note": "Owner-final layout-lab default. Geometry and display values were confirmed by the owner's final exported layout JSON (m1-layout-20261107-190916.json, SHA-256 7a728120da84ba0233f9e01b97daac1a5a5e1f17fbdb8c297d4c4da8e007f540). This later owner-final output supersedes earlier M1 geometry notes where they conflict.",
   "shell": {
    "path": "art/ui/shell/layout-final.png",
    "width": 1920,

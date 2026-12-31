@@ -68,7 +68,7 @@ Size the window to at least 1920×1080, choose **1:1**, then **Clean Review**. C
 |---|---|
 | `../../art/ui/sprites/choice_cards/choice_marker_tab.png` | The owner-approved 14×12 hover tab, unused in the current layout. QA pins its hash. |
 | `../../art/ui/fonts/`, `data/fonts.json` | The chosen faces, baked by `scripts/bake_fonts.py` from font files kept locally in `art/ui/fonts/source/` (never in git; licences in `art/ui/fonts/licenses/`). White glyphs, tinted to the two inks as they draw. Not hand-edited: change the script's face list and re-run it, then `build_lab_data.py`. |
-| `data/placement.default.json` | The owner's current defaults, marked as proposed. Reset returns here. |
+| `data/placement.default.json` | The owner's locked production defaults (2026-11-07), which the game follows through `data/lab_data.js`. Reset returns here. |
 | `data/compare_presets.json` | The native and fit-to-bay comparison presets |
 | `data/measured_shell_regions.json` | Shell and sprite measurements |
 | `data/lab_data.js` | Generated bundle of the above, because `file://` pages cannot fetch JSON |

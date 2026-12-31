@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Playwright QA for the placement lab, in Chromium and Firefox.
 //   NODE_PATH="$(npm root -g)" node tools/layout-lab/qa/run_qa.js
+//   ... run_qa.js --baseline   only the static checks and the shipped defaults; writes no results file (docs/130)
 // Assets are hashed from the bytes the browser actually received. A passing run shows the
 // lab behaves as specified; it says nothing about whether the placement looks right.
 'use strict';
@@ -21,6 +22,9 @@ const SHOTS = path.join(__dirname, 'screenshots');
 const START_SHA = 'ca049418ccdf4607acc99fe421de80da4c2bd7f5'; // the accepted sprite package (tag archive/agent/m1-approved-spritesheet-toggle-demo)
 const MARKER_PATH = 'art/ui/sprites/choice_cards/choice_marker_tab.png';
 const MARKER_SHA256 = '982ed250b40d661340d09d569b5cf437884223816afe28be68e28c4053ee05b8';
+// The inspector's X: approved production art (docs/64), kept beside the M1 package and not part of its 29 sprites.
+const CLOSE_PATH = 'art/ui/sprites/inspect_close.png';
+const CLOSE_SHA256 = 'da492070f0fcd1f7acdf92f5822a73618c29f979997001b16718a52a4d2741d6';
 const SHELL_BLOB = 'bd28ac18b210de2a0d1b79bdbef82dc89f865766';
 const SHELL_SHA256 = '79c891e1875b0a6f6cb2006cc2bffded5dbff1a762fd3d91f5ff0806febb9625';
 
@@ -66,12 +70,13 @@ function staticChecks() {
   const PINNED = {
     'design/ui_locked_component_contract_v1.json': 'f44a5b60236e6ff34a61e75daad654f74b5743d291f6f5a1d0b84f6c67c5fae3',
     'design/m1_sprite_manifest.json': '05b3f28289be6230e760e60e58a5a2cb813291a0869fec7f89edfb4827d4e26f',
-    [MARKER_PATH]: MARKER_SHA256
+    [MARKER_PATH]: MARKER_SHA256,
+    [CLOSE_PATH]: CLOSE_SHA256
   };
   const drifted = Object.keys(PINNED).filter((f) => sha256(fs.readFileSync(path.join(ROOT, f))) !== PINNED[f]);
   check(b, 'immutable files match their pinned hashes', drifted.length === 0, drifted);
   const listed = new Set(names.map((n) => sheet.sprites[n].package_path).concat(['sprites/fonts/locked_pixel_font_atlas.png', 'sprites/fonts/locked_pixel_font_atlas.json',
-    'sprites/choice_cards/choice_marker_tab.png', sheet.image, 'm1_approved_sprite_sheet.json', 'm1_approved_sprite_sheet.manifest.js']));
+    'sprites/choice_cards/choice_marker_tab.png', 'sprites/inspect_close.png', sheet.image, 'm1_approved_sprite_sheet.json', 'm1_approved_sprite_sheet.manifest.js']));
   const onDisk = (dir) => fs.readdirSync(path.join(ROOT, PKG, dir), { withFileTypes: true })
     .flatMap((e) => (e.isDirectory() ? onDisk(dir + '/' + e.name) : [dir + '/' + e.name])).filter((f) => !/\.DS_Store$/.test(f));
   const strays = onDisk('sprites').filter((f) => !listed.has(f));
@@ -117,7 +122,9 @@ function staticChecks() {
   check(b, 'buttons default to their labels, each with a known glyph', shipped.utility.show === 'label'
     && shipped.utility.buttons.every((x) => data.actionGlyphs[x.glyph]));
   check(b, 'measured shell identity', measured.shell.sha256 === SHELL_SHA256 && measured.shell.git_blob === SHELL_BLOB);
-  check(b, 'placement is marked unapproved', shipped.approvedForProduction === false && /PROPOSED/.test(shipped.status));
+  // The owner locked this layout on 2026-11-07 (commit fbe0c736); the record names the export it was confirmed by.
+  check(b, 'placement is the owner-locked production default', shipped.approvedForProduction === true && shipped.status === 'OWNER_LOCKED_DEFAULT'
+    && shipped.note.includes('7a728120da84ba0233f9e01b97daac1a5a5e1f17fbdb8c297d4c4da8e007f540'), [shipped.approvedForProduction, shipped.status]);
 
   const ints = [];
   (function walk(v, p) {
@@ -2224,6 +2231,7 @@ async function compareBrowsers(base, a, b) {
 }
 
 (async () => {
+  const only = process.argv.includes('--baseline');
   fs.mkdirSync(SHOTS, { recursive: true });
   staticChecks();
   const server = await startServer();
@@ -2232,6 +2240,7 @@ async function compareBrowsers(base, a, b) {
   const versions = {};
   const names = require('../../../game/qa/qa-browsers.js')();
   for (const name of names) {
+    if (only) { await shippedDefaults(name, base); continue; }
     const b = await playwright[name].launch();
     versions[name] = b.version();
     await b.close();
@@ -2240,7 +2249,7 @@ async function compareBrowsers(base, a, b) {
     await shippedDefaults(name, base);
   }
   // The 2x-display check is a Chromium one (deviceScaleFactor): run when Chromium is selected (game issue #43).
-  if (names.includes('chromium')) await retinaCheck(base);
+  if (!only && names.includes('chromium')) await retinaCheck(base);
   const crossBrowser = defaults.firefox && defaults.chromium ? await compareBrowsers(base, defaults.chromium, defaults.firefox) : null;
   if (crossBrowser) check('both', 'Chromium and Firefox agree within 1 colour level', crossBrowser.maxChannelDelta <= 1, crossBrowser);
   server.close();
@@ -2248,6 +2257,7 @@ async function compareBrowsers(base, a, b) {
 
   const passed = results.filter((r) => r.ok).length;
   const failed = results.filter((r) => !r.ok);
+  if (only) { console.log(`${passed}/${results.length} passed (baseline checks only; no results file written)`); process.exit(failed.length ? 1 : 0); }
   const summary = {
     schema: 'm1-placement-lab-qa-v2',
     note: 'Technical checks only. A pass is not visual approval.',
