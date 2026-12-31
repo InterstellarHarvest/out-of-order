@@ -111,7 +111,7 @@ async function art(page) {
     const imgs = Array.from(document.querySelectorAll('#scene img.art, #portrait img.art'));
     const sized = imgs.every((i) => i.complete && i.naturalWidth > 0 && i.width === i.naturalWidth * (i.closest('#scene') ? 4 : 1) && i.height === i.naturalHeight * (i.closest('#scene') ? 4 : 1));
     return { node: document.body.dataset.node, mode: v.mode, dom, want, sized, overlays: document.querySelectorAll('#sceneOverlay').length,
-      segment: fa ? fa.dataset.segment : null, pageText: fa ? fa.getAttribute('aria-label') : null, inv: G.state.inventory.slice(), flags: Object.assign({}, G.state.flags) };
+      segment: fa ? fa.dataset.segment : null, pageText: fa ? fa.dataset.pageText : null, inv: G.state.inventory.slice(), flags: Object.assign({}, G.state.flags) };
   });
 }
 function same(a) {
