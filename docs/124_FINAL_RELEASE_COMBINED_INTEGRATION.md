@@ -69,7 +69,7 @@ Compared directly with the branches it was made from:
 
 So nothing in the candidate comes from the act of combining, apart from the re-pinned tests and the rebuilt generated files.
 
-**In step with the released game.** Random playthroughs were run in both builds with the same inputs and dice: 499 playthroughs, 34,284 steps, 362 of them started from saves written by the released build. After every step the state both share was the same: place, inventory, flags, checks and seed. 13 playthroughs stopped early at a card an approved decision replaces with another (FR23, FR29, ED028).
+**In step with the released game.** Random playthroughs were run in both builds with the same inputs and dice: 499 playthroughs, 34,284 steps, 362 of them started from saves written by the released build. After every step the state both share was the same: place, inventory, flags, checks and seed. 14 playthroughs stopped early at a card an approved decision replaces with another (FR23, FR29, ED028).
 
 ## 5. Review starting points
 
