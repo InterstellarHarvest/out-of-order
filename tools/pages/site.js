@@ -102,6 +102,17 @@ async function check(dir) {
     const bad = [], errors = [];
     page.on('response', (r) => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url().replace(origin, '')); });
     page.on('requestfailed', (r) => bad.push('failed ' + r.url().replace(origin, '')));
+    // Leaving a page cancels what it is still loading, which would count as a failed request: every page is left only
+    // once nothing has been loading for half a second.
+    let loading = 0, since = Date.now();
+    page.on('request', () => { loading++; });
+    ['requestfinished', 'requestfailed'].forEach((t) => page.on(t, () => { loading--; since = Date.now(); }));
+    const loaded = async () => {
+      for (const end = Date.now() + 60000; loading > 0 || Date.now() - since < 500;) {
+        if (Date.now() > end) throw new Error('still loading after a minute');
+        await new Promise((d) => setTimeout(d, 50));
+      }
+    };
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
@@ -119,6 +130,7 @@ async function check(dir) {
     const wrong = [];
     await page.emulateMedia({ reducedMotion: 'reduce' }); // the menu settled at once: only the address matters here
     for (const q of ['new', 'nomenu', 'nosave', 'seed=review', 'story=reception', 'qa', 'noprinter', 'nodeathpopups', 'new-game=0', 'newsletter=1', 'utm_campaign=x&new', '%6eew', 'qa&new&nomenu&seed=a&story=reception', '#new'].map((x) => (x[0] === '#' ? x : '?' + x))) {
+      await loaded();
       await page.goto('about:blank');
       await page.goto(origin + BASE + '/game/index.html' + q);
       await lit();
