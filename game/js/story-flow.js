@@ -182,14 +182,17 @@
   // What the record on file is, for the main menu: 'none' (none, or the story does not save), 'ok' (this content can load
   // it: restored or migrated), 'refused' (it cannot) or 'unreadable' (the browser does not let it be read: never 'none').
   var onFile = null; // the bytes last read
-  F.probe = function () {
+  var settle = 0;    // ms after which another page load may be able to read a record this one could not vouch for (js/save-store.js)
+  F.probe = function (opts) {
     story = G.story;
     if (!story.save) return Promise.resolve('none');
-    return records().probe().then(function (r) {
+    return records().probe(opts).then(function (r) {
       onFile = r.raw;
+      settle = r.settle || 0;
       return r.access === 'found' ? (loadable(r.raw) ? 'ok' : 'refused') : r.access;
     });
   };
+  F.settle = function () { return settle; };
 
   // Gets a visit ready before anything of it is shown: { ok } or { ok: false, why, status }, and then nothing on file has
   // changed. action: 'continue' or 'new'; opts.unsaved: the player's separate choice to play without saving.
@@ -227,7 +230,9 @@
   // A start without the menu (a story without one, or a development switch): the same preparation, the same refusals.
   function prepareDirect() {
     if (dev('nosave') || !story.save) return F.prepare('new', { unsaved: true });
-    return F.probe().then(function (status) {
+    // On a development address a record put there by a tool (QA, the review starts) is taken as it is, whatever was on
+    // file before (js/save-store.js, trust). The public site has no such address and no start without the menu.
+    return F.probe({ trust: !!G.dev }).then(function (status) {
       if (status === 'unreadable') return { ok: false, why: 'unreadable', status: status };
       if (status === 'ok' && !dev('new')) return F.prepare('continue');
       var refused = status === 'refused' && !dev('new') ? Rules.migrate(story, onFile).reason : null;
@@ -677,7 +682,7 @@
     var v = view();
     // A settled authored ending: a cause-specific presentation may open over it (feature-gated
     // review proof, js/end-presentation.js; off by default). It never steps the rules or saves.
-    if (v.end && (!G.endPresentation || G.endPresentation.missing())) lateRecovery();
+    if (v.end && fatality() && (!G.endPresentation || G.endPresentation.missing())) lateRecovery();
     if (v.end && G.endPresentation) {
       G.renderChoices(performance.now());
       // The key names the attempt too: dying again after a RETRY is a new ending to present.
@@ -698,13 +703,21 @@
     G.focusCard(0);
   }
 
-  // An ending reached without the popups' configuration (it did not load at boot, js/end-presentation.js): ask for it once
-  // more, and otherwise say that RETRY and CHECKPOINT need a reload. The restore points are in the save either way.
+  // Is the state on a fatality? Asked of the story build itself (tools/story-import records the canonical death export's
+  // endings in it), which is there whenever the game is: never of the popups' configuration, which may be what did not
+  // load, and never of the ending having a cause, which a chapter's end and both surviving endings have too (docs/123).
+  function fatality() {
+    var list = G.storyBuild && G.storyBuild.fatalEnds;
+    return Array.isArray(list) && list.indexOf(G.state.chapter + ':' + G.state.node) !== -1;
+  }
+  // A fatality reached without the popups' configuration (it did not load at boot, js/end-presentation.js): ask for it once
+  // more, and otherwise say that RETRY and CHECKPOINT could not be loaded. The restore points are in the save either way.
+  // A visit the player chose not to save is offered no way back to the menu; every other visit is.
+  var RECOVERY = ['recovery', 'norecovery'];
   function lateRecovery() {
     var here = G.state;
-    if (view().cards.some(function (c) { return c.kind === 'continue'; })) return; // a chapter's end, not the game's
     var still = function () { return G.state === here && F.phase === 'choosing' && !modal(); };
-    var sorry = function () { if (still()) G.saveNotice.show(saving ? 'recovery' : 'norecovery'); };
+    var sorry = function () { if (still()) G.saveNotice.show(session === 'unsaved' ? 'norecovery' : 'recovery'); };
     if (!G.endPresentation) return sorry();
     G.endPresentation.ensure().then(function (ok) {
       if (!ok) return sorry();
@@ -763,6 +776,7 @@
     var before = G.state;
     var r = Rules.step(story, G.state, input);
     G.state = r.state;
+    G.saveNotice.drop(RECOVERY); // said of the ending just left
     if (tracking) points = Rules.trackPoints(story, points, before, input, r);
     pendingEvents = r.events;
     if (!replaced) save();
@@ -1037,6 +1051,7 @@
     G.setChoices([]);
     G.state = r.state;
     points = r.points;
+    G.saveNotice.drop(RECOVERY);
     var res = Rules.resume(story, G.state, r.cursor);
     shown = res.from;
     save();

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Save integrity in the real game (docs/120; final release register FR68, FR70, FR01, FR02, FR77, FR78), Chromium and
+// Save integrity in the real game (docs/120, docs/123; final release register FR68, FR70, FR01, FR02, FR77, FR78), Chromium and
 // Firefox. Runs the STAGED public site (tools/pages/site.js build), where the development switches do not exist, and the
 // checkout only for the switches themselves. Every case has its own disposable browser context, so its own storage.
 //   native      the browser's own limits: a really full origin, a page the browser denies all storage (a sandboxed
@@ -127,8 +127,11 @@ async function run(browser, name, c) {
   x.shot = (page, f) => page.screenshot({ path: path.join(OUT, name + '-' + f + '.png') });
   // The blank page: seeds, reads, fills and frees the origin's storage without any game code.
   const blank = await ctx.newPage(); await blank.goto(srv.base + '/blank');
+  // A fresh profile holding these records: nothing else on file, and no mark of an earlier record (js/save-store.js).
+  // x.set is the other thing: one key changed behind the game's back, the mark left as it is.
   // In two tasks: Firefox gives cleared room back only when the task that cleared it is over.
-  x.seed = async (kv) => { await blank.evaluate(() => localStorage.clear()); await blank.evaluate((kv) => { for (const k in kv) localStorage.setItem(k, kv[k]); }, Object.assign({ 'cyoa-settings': FAST }, kv)); };
+  x.seed = async (kv) => { await blank.evaluate(() => { localStorage.clear(); return new Promise((r) => { const d = indexedDB.deleteDatabase('cyoa-save-guard'); d.onsuccess = d.onerror = d.onblocked = () => r(); }); });
+    await blank.evaluate((kv) => { for (const k in kv) localStorage.setItem(k, kv[k]); }, Object.assign({ 'cyoa-settings': FAST }, kv)); };
   x.disk = () => blank.evaluate((K) => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.indexOf(K) === 0) o[k] = localStorage.getItem(k); } return o; }, KEY);
   x.set = (k, v) => blank.evaluate(([k, v]) => (v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v)), [k, v]);
   // Fills the origin through the browser's own quota until `free` characters are left.
@@ -375,6 +378,7 @@ add('dev-switches', async (x) => {
   await open('?new-game=0'); x.check('?new-game=0 is no switch here either', await page.evaluate(() => document.body.dataset.ready) === 'menu' && same(await x.disk(), { [KEY]: ADV }));
 }, { errors: /Saved game not loaded/ });
 // The death popups' configuration ---------------------------------------------------------------------------
+const RECOVERY = 'RECOVERY OPTIONS COULD NOT BE LOADED.'; // owner-approved 2026-12-30 (docs/123)
 const retryRestores = async (x, page, kind) => {
   await page.waitForFunction(() => window.CYOA_GAME.endPresentation.isOpen(), null, { timeout: T });
   const want = Rules.restoreFrom(story, DEATH.r.state, DEATH.points, kind);
@@ -396,9 +400,9 @@ for (const [short, file] of [['end-presentations', 'end-presentations.review.js'
     const p = JSON.parse((await x.disk())[KEY]).points;
     x.check('the record keeps its restore points through a step', !!p.retry && !!p.checkpoint && same(p.checkpoint, JSON.parse(LIVE).points.checkpoint), Object.keys(p || {}));
     await shows(page, 'recovery'); const n = await notice(page); if (short === 'end-presentations') await x.shot(page, 'notice-recovery');
-    x.check('at the death it says the recovery options did not load, and offers a reload', n.text === 'RECOVERY OPTIONS COULD NOT BE LOADED. YOUR VISITOR RECORD IS KEPT. RELOAD BEFORE BEGINNING AGAIN.' && same(n.buttons, ['RELOAD', 'DISMISS']), n);
+    x.check('at the death it says the recovery options did not load, in the approved words, and offers the menu', n.text === RECOVERY && same(n.buttons, ['RETURN TO MENU', 'DISMISS']) && n.role === 'alert' && n.focus === null, n);
     x.srv.faults = []; await page.click('#saveNotice button'); await ready(page, ['menu']); await settledMenu(page); await plate(page, 'continue'); await ready(page, ['true']);
-    x.check('the reload brings the popup back, and CHECKPOINT returns to the chapter as it was entered: items, flags and all', await retryRestores(x, page, 'checkpoint').catch((e) => String(e)) === true);
+    x.check('back through the menu the popup is there again, and CHECKPOINT returns to the chapter as it was entered: items, flags and all', await retryRestores(x, page, 'checkpoint').catch((e) => String(e)) === true);
   }, { errors: /503|Loading failed/i });
 }
 add('config-back-by-the-ending', async (x) => {
@@ -441,6 +445,210 @@ add('death-exit', async (x) => {
   x.check('RETRY, CHECKPOINT and EXIT on a saved death', same(await b(), ['RETRY:true', 'CHECKPOINT:true', 'EXIT:true']), await b());
   await page.click('#endPresentation button:nth-of-type(3)'); await ready(page, ['menu']); await settledMenu(page);
   x.check('EXIT goes to the menu, the record byte for byte as it was', (await menu(page)).save === 'ok' && same(await x.disk(), { [KEY]: DEAD }));
+});
+// Fatalities and nothing else (docs/123, FR77) -----------------------------------------------------------------
+// Both of the popups' files missing for good: at boot, and each time they are asked for again.
+const BOTH = () => [{ match: 'end-presentations.review.js' }, { match: 'death-presentations.generated.js' }];
+const GONE = { errors: /503|Loading failed/i };
+// No visitor-record plate, on show or waiting behind another, for the whole of ms.
+const quiet = async (page, ms) => { for (const end = Date.now() + ms; Date.now() < end;) { if (await page.evaluate(() => { const n = window.CYOA_GAME.saveNotice; return !!document.getElementById('saveNotice') || (n.waiting ? n.waiting().length > 0 : false); })) return false; await page.waitForTimeout(100); } return true; };
+const waiting = (page) => page.evaluate(() => { const n = window.CYOA_GAME.saveNotice; return n.waiting ? n.waiting() : null; }); // null: a build before docs/123
+const choose = (page, id) => page.evaluate((id) => { const g = window.CYOA_GAME; g.flow.choose(g.ui.cards.findIndex((c) => c.id === id)); }, id);
+// As a player who skips nothing: every passage types itself out, CONTINUE is pressed when it is offered.
+async function settleTyped(page) {
+  for (const end = Date.now() + 240000; Date.now() < end;) {
+    const s = await page.evaluate(() => { const b = document.body.dataset, g = window.CYOA_GAME; if (b.ready === 'error') return 'error'; if (b.phase !== 'choosing') return null;
+      if (g.ui.cards.length === 1 && g.ui.cards[0].id === '__continue') { g.flow.choose(0); return null; } return 'choosing'; });
+    if (s) return s;
+    await page.waitForTimeout(100);
+  }
+  throw new Error('did not settle');
+}
+const ended = (page) => page.evaluate(() => { const g = window.CYOA_GAME, t = g.state.transcript, runs = t[t.length - 1].runs.map((r) => r.text.trim()).filter(Boolean);
+  return { node: g.state.node, cards: g.ui.cards.map((c) => c.text), popup: g.endPresentation.isOpen(), missing: g.endPresentation.missing(), last: runs[runs.length - 1], banner: !!document.querySelector('#draftStamp, .draft-stamp, [data-draft]') }; });
+const LAST = { ch9_ending_private: 'Nobody applauds.', ch9_ending_frustrated: 'You no longer have a place of employment.' };
+for (const e of ENDINGS) for (const typed of [false, true]) add('survivor-' + e.node + (typed ? '-typed' : '-skipped'), async (x) => {
+  const S = START[e.id]; await x.seed({ [KEY]: S.save, 'cyoa-settings': typed ? PRINTER : FAST }); x.srv.faults = BOTH();
+  const page = await x.tab(); await go(page, x.site);
+  const t0 = Date.now(); await choose(page, S.next.choice);
+  await page.waitForFunction((n) => window.CYOA_GAME.state.node === n, e.node, { timeout: T });
+  if (typed) await settleTyped(page); else await settle(page);
+  const v = await ended(page), ms = Date.now() - t0;
+  x.note({ ending: e.node, typed, msToItsCard: ms });
+  x.check('surviving ending ' + e.node + (typed ? ', nothing skipped' : ', typing skipped') + ', with the popups\' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved' + (e.node === 'ch9_ending_private' ? ', after its six seconds' : ''),
+    v.missing && v.banner && v.node === e.node && same(v.cards, ['BEGIN AGAIN']) && !v.popup && v.last === LAST[e.node] && (e.node !== 'ch9_ending_private' || ms >= 6000), v);
+  x.check('no recovery warning there, on show or waiting, then or in the three seconds after', await quiet(page, 3000));
+  await x.synced(page); const done = (await x.disk())[KEY];
+  await go(page, x.site);
+  x.check('nor after a reload at the ending', (await ended(page)).node === e.node && await quiet(page, 3000));
+  await take(page); await x.synced(page); const d = await x.disk(), want = Rules.step(story, read(done), { choice: Rules.view(story, read(done)).cards[0].id }).state;
+  x.check('BEGIN AGAIN is still protected: the finished record whole in the backup, exactly the new playthrough the rules begin on file, and no question in a normal replay', d[REPLACED] === done && same(read(d[KEY]), JSON.parse(J(want))) && same(await state(page), JSON.parse(J(want))) && await saving(page) === 'saved' && await quiet(page, 500), { steps: read(d[KEY]).steps });
+}, GONE);
+// A chapter's last node is an ending to the rules, with a cause: it is no fatality.
+const CHAPTER_END = Object.keys(START).find((k) => { try { const r = step(k).r, n = story.chapters[r.state.chapter].nodes[r.state.node]; return n.end && n.choices.some((c) => c.chapter); } catch (e) { return false; } });
+add('chapter-end-no-recovery', async (x) => {
+  const S = START[CHAPTER_END]; await x.seed({ [KEY]: S.save }); x.srv.faults = BOTH();
+  const page = await x.tab(); await go(page, x.site); await choose(page, S.next.choice);
+  const was = step(CHAPTER_END).r.state;
+  await page.waitForFunction((n) => window.CYOA_GAME.state.node === n, was.node, { timeout: T });
+  await settle(page);
+  const cause = await page.evaluate(() => !!window.CYOA_GAME.rules.endCause(window.CYOA_GAME.story, window.CYOA_GAME.state));
+  x.check('a chapter\'s last node (' + was.node + ') with the popups\' files missing: it has an ending cause, and no recovery warning', cause && (await state(page)).node === was.node && await quiet(page, 2500), { cause });
+  await take(page); await x.synced(page);
+  const s = await state(page);
+  x.check('CONTINUE crosses into the next chapter, saved, still with no warning', s.chapter !== was.chapter && await saving(page) === 'saved' && await quiet(page, 1500), { chapter: s.chapter });
+}, GONE);
+add('fatality-through-a-reload', async (x) => {
+  await x.seed({ [KEY]: LIVE }); x.srv.faults = BOTH(); const page = await x.tab(); await go(page, x.site);
+  const boot = x.srv.hits.length;
+  await take(page, 'cross_now'); await x.synced(page); await shows(page, 'recovery');
+  const n = await notice(page), p = JSON.parse((await x.disk())[KEY]).points; await x.shot(page, 'notice-recovery-1a');
+  x.note({ requestsForTheMissingFiles: { atBoot: boot, atTheDeath: x.srv.hits.length - boot } }); // Firefox asks twice more at boot than Chromium
+  x.check('a fatality with both files missing at boot (asked ' + boot + ' times) and again at the death (' + (x.srv.hits.length - boot) + ' more): the approved warning, RETURN TO MENU and DISMISS, the focus left on the card',
+    boot >= 6 && x.srv.hits.length - boot >= 4 && n.kind === 'recovery' && n.text === RECOVERY && same(n.buttons, ['RETURN TO MENU', 'DISMISS']) && n.role === 'alert' && n.focus === null, n);
+  x.check('RETRY and CHECKPOINT are in the record on file all the same', !!p.retry && !!p.checkpoint && same(p.checkpoint, JSON.parse(LIVE).points.checkpoint) && same(p, JSON.parse(J(DEATH.points))), Object.keys(p));
+  await page.click('#saveNotice button:nth-of-type(2)');
+  x.check('DISMISS takes it down, and it does not come back by itself', await quiet(page, 1500) && await page.evaluate(() => /choice/.test(document.activeElement.className)));
+  const before = await x.disk(); await go(page, x.site); await shows(page, 'recovery');
+  x.check('after a reload at the death it is said again; every byte on file is as it was, restore points included', same(await x.disk(), before) && (await notice(page)).text === RECOVERY);
+  x.srv.faults = []; await page.click('#saveNotice button:nth-of-type(1)'); await ready(page, ['menu']); await settledMenu(page);
+  x.check('RETURN TO MENU: the menu, with the record', (await menu(page)).save === 'ok' && same(await x.disk(), before));
+  await plate(page, 'continue'); await ready(page, ['true']);
+  x.check('with the files back the popup opens, and RETRY returns to exactly the state before the death', await retryRestores(x, page, 'retry').catch((e) => String(e)) === true);
+}, GONE);
+add('fatality-unsaved-visit', async (x) => {
+  await x.seed({ [KEY]: ADV }); await x.fill(200000); x.srv.faults = BOTH(); const page = await x.tab(), way = wayToADeath('qa0');
+  await page.addInitScript(() => { const r = crypto.getRandomValues.bind(crypto); crypto.getRandomValues = (a) => { r(a); if (a instanceof Uint32Array && a.length === 2) { a[0] = 946; a[1] = 0; } return a; }; });
+  await menuAt(page, x.site); await plate(page, 'newGame'); await confirms(page); await plate(page, 'newGame'); await asks(page); await page.click('[data-answer=unsaved]'); await ready(page, ['true']); await settle(page);
+  await x.set('filler', null);
+  for (const id of way.path.slice(0, -1)) { await take(page, id); if (!await quiet(page, 0)) x.check('no warning on the way (' + id + ')', false); }
+  await take(page, way.path[way.path.length - 1]); await shows(page, 'norecovery');
+  const n = await notice(page); await x.shot(page, 'notice-recovery-unsaved');
+  x.check('a visit the player chose not to save, played across a chapter to a fatality with the files missing: the same words, DISMISS alone', same(await state(page), way.s) && n.text === RECOVERY && same(n.buttons, ['DISMISS']) && n.role === 'alert', n);
+  await page.click('#saveNotice button');
+  x.check('nothing on file has changed and it is still unsaved', same(await x.disk(), { [KEY]: ADV }) && await saving(page) === 'unsaved' && await quiet(page, 1000));
+}, GONE);
+add('fatality-while-saving-fails', async (x) => {
+  await x.seed({ [KEY]: LIVE }); x.srv.faults = BOTH(); const page = await x.tab(); await go(page, x.site); await x.fill(20);
+  await take(page, 'cross_now'); await shows(page, 'failed');
+  await page.waitForFunction(() => { const n = window.CYOA_GAME.saveNotice; return !n.waiting || n.waiting().length > 0; }, null, { timeout: T });
+  const n = await notice(page); await page.waitForTimeout(1500); const still = await notice(page);
+  x.check('the death step could not be saved: that warning is on show and stays; the recovery warning waits behind it and does not take its place', n.kind === 'failed' && still && still.kind === 'failed' && same(await waiting(page), ['recovery']) && same(await x.disk(), { [KEY]: LIVE }) && await saving(page) === 'failing', [n, await waiting(page)]);
+  await page.click('#saveNotice button'); await shows(page, 'recovery');
+  const r = await notice(page); await x.shot(page, 'notice-recovery-after-failed');
+  x.check('dismissed, it gives way to the recovery warning, with RETURN TO MENU and DISMISS (this visit was being saved)', r.text === RECOVERY && same(r.buttons, ['RETURN TO MENU', 'DISMISS']) && same(await waiting(page), []), r);
+}, GONE);
+const SAFE = Rules.view(story, read(LIVE)).cards.map((c) => c.id).find((id) => { if (id === 'cross_now') return false; try { const s = Rules.step(story, read(LIVE), { choice: id }).state; return !story.chapters[s.chapter].nodes[s.node].end; } catch (e) { return false; } });
+add('fatality-after-another-tab', async (x) => {
+  await x.seed({ [KEY]: LIVE }); x.srv.faults = BOTH(); const a = await x.tab(), b = await x.tab(); await go(a, x.site); await go(b, x.site);
+  await take(b, SAFE); await x.synced(b); const kept = await x.disk(); await shows(a, 'changed');
+  await choose(a, 'cross_now'); await a.waitForFunction((n) => window.CYOA_GAME.state.node === n, DEATH.r.state.node, { timeout: T }); await settle(a);
+  await a.waitForFunction(() => { const n = window.CYOA_GAME.saveNotice; return !n.waiting || n.waiting().length > 0; }, null, { timeout: T });
+  const n = await notice(a);
+  x.check('another tab took the record over, then this one died: its warning is still on show, the recovery warning waits; the other tab\'s record is untouched', n.kind === 'changed' && same(await waiting(a), ['recovery']) && same(await x.disk(), kept) && await saving(a) === 'stale', [n, await waiting(a)]);
+  await a.click('#saveNotice button:nth-of-type(2)'); await shows(a, 'recovery');
+  const r = await notice(a);
+  x.check('KEEP PLAYING, and the recovery warning is shown with RETURN TO MENU and DISMISS', r.text === RECOVERY && same(r.buttons, ['RETURN TO MENU', 'DISMISS']), r);
+  await a.click('#saveNotice button:nth-of-type(1)'); await ready(a, ['menu']); await settledMenu(a);
+  x.check('RETURN TO MENU shows the record the other tab saved', (await menu(a)).save === 'ok' && same(await x.disk(), kept));
+}, GONE);
+add('fatality-and-the-question', async (x) => {
+  await x.seed({ [KEY]: DEAD }); x.srv.faults = BOTH(); const page = await x.tab(); await go(page, x.site); await shows(page, 'recovery'); await x.fill(1000);
+  const again = () => page.evaluate(() => window.CYOA_GAME.flow.choose(0)), node = DEATH.r.state.node;
+  await again(); await shows(page, 'kept'); const q = await notice(page);
+  x.check('BEGIN AGAIN at that death with no room for the backup: the question is asked over the recovery warning, NO focused, and nothing is replaced', q.text === ASKED.kept && q.focus === 'NO: GO BACK' && same(await waiting(page), ['recovery']) && same(await x.disk(), { [KEY]: DEAD }), [q, await waiting(page)]);
+  await page.keyboard.press('Escape'); await shows(page, 'recovery');
+  x.check('NO, and the recovery warning is back: neither was lost', (await notice(page)).text === RECOVERY && (await state(page)).node === node && same(await x.disk(), { [KEY]: DEAD }));
+  await again(); await shows(page, 'kept'); await page.click('#saveNotice button:nth-of-type(2)'); await page.waitForFunction((n) => window.CYOA_GAME.state.node !== n, node, { timeout: T }); await settle(page);
+  x.check('YES begins again unsaved, the record kept; the warning about the ending left behind is gone', await saving(page) === 'unsaved' && same(await x.disk(), { [KEY]: DEAD }) && await quiet(page, 1500));
+}, GONE);
+// Marks and the bytes they name (docs/123, FR78) -----------------------------------------------------------------
+// The menu, however many times the page had to load itself to get there.
+async function menuAcross(page) {
+  for (const end = Date.now() + 30000; Date.now() < end;) {
+    const ok = await page.evaluate(() => { const m = document.getElementById('mainMenu'); return !!(document.body && document.body.dataset.ready === 'menu' && m && m.dataset.phase === 'ready' && m.dataset.lower === 'ready'); }).catch(() => false);
+    if (ok) return;
+    await page.waitForTimeout(100);
+  }
+  throw new Error('no menu');
+}
+const UNREACHABLE = 'VISITOR RECORDS\nCANNOT BE REACHED.\n\nPRESS NEW GAME\nTO BEGIN YOUR VISIT.';
+Object.assign(HOOK, {
+  // This tab sees the record as window.__stale says, whatever is on file, from the moment that is set.
+  staleWhenTold: (K) => { const g = Storage.prototype.getItem; Storage.prototype.getItem = function (k) { return this === window.localStorage && k === K && window.__stale !== undefined ? window.__stale : g.call(this, k); }; },
+  // The first page load of this tab sees `old` under K; the loads after it see what is on file.
+  staleOnce: ([K, old]) => { if (sessionStorage.getItem('stale-once')) return; sessionStorage.setItem('stale-once', '1'); const g = Storage.prototype.getItem; Storage.prototype.getItem = function (k) { return this === window.localStorage && k === K ? old : g.call(this, k); }; },
+  // Once window.__cut is set, the second transaction asked for never answers: a write's claim commits, its bytes never come.
+  cutAfterClaim: () => { const open = IDBFactory.prototype.open; let n = 0; IDBFactory.prototype.open = function () { if (window.__cut && ++n === 2) return {}; return open.apply(this, arguments); }; }
+});
+const playOn = async (x, page) => { await take(page, 'reconsider'); for (let i = 0; i < 3; i++) await take(page); await x.synced(page); return { disk: await x.disk(), state: await state(page) }; };
+add('stale-view-at-continue-simulated', async (x) => {
+  await x.seed({ [KEY]: ADV }); const a = await x.tab(), b = await x.tab(); await a.addInitScript(HOOK.staleWhenTold, KEY);
+  await menuAt(a, x.site); await go(b, x.site); const newer = await playOn(x, b);
+  await a.evaluate((old) => { window.__stale = old; }, ADV);
+  await plate(a, 'continue');
+  await a.waitForFunction(() => document.getElementById('mainMenu').dataset.save === 'unreadable' && document.querySelector('#mainMenu .menu-readout').dataset.typing === 'done', null, { timeout: T });
+  const m = await menu(a); await x.shot(a, 'stale-view-continue');
+  x.check('a tab at the menu whose view of the record is held ' + (read(newer.disk[KEY]).steps - read(ADV).steps) + ' steps out of date: CONTINUE does not load the old record; the menu says records cannot be reached', m.text === UNREACHABLE && m.cont === 'true' && await a.evaluate(() => document.body.dataset.ready) === 'menu' && same(await x.disk(), newer.disk), m);
+  await plate(a, 'newGame'); await asks(a);
+  x.check('NEW GAME there replaces nothing and backs nothing up: it asks whether to begin without saving', (await menu(a)).ask === 'unreadable' && same(await x.disk(), newer.disk));
+  await a.keyboard.press('Escape'); await plate(a, 'newGame'); await asks(a);
+  x.check('and so it stays, however often that page looks', (await menu(a)).ask === 'unreadable' && same(await x.disk(), newer.disk));
+  await a.evaluate(() => { delete window.__stale; });
+  await go(a, x.site);
+  x.check('seeing the disk as it is again, the tab continues from the newest record', same(await state(a), newer.state) && same(await x.disk(), newer.disk));
+  await take(b); await x.synced(b);
+  x.check('and the tab that was playing goes on saving', await saving(b) === 'saved' && read((await x.disk())[KEY]).steps === newer.state.steps + 1);
+});
+add('stale-view-in-play-simulated', async (x) => {
+  await x.seed({ [KEY]: ADV }); const a = await x.tab(), b = await x.tab(); await a.addInitScript(HOOK.staleWhenTold, KEY);
+  await a.addInitScript(() => window.addEventListener('storage', (e) => e.stopImmediatePropagation(), true));
+  await go(a, x.site); await go(b, x.site); await a.evaluate((old) => { window.__stale = old; }, ADV);
+  const newer = await playOn(x, b);
+  await take(a, 'reconsider'); await shows(a, 'changed');
+  x.check('a tab in play whose view is held out of date, and which hears no storage event, still cannot roll the record back: its step is refused by the mark', same(await x.disk(), newer.disk) && await saving(a) === 'stale');
+});
+add('stale-view-at-first-look-simulated', async (x) => {
+  await x.seed({ [KEY]: ADV }); const b = await x.tab(); await go(b, x.site); const newer = await playOn(x, b);
+  const a = await x.tab(); await a.addInitScript(HOOK.staleOnce, [KEY, ADV]);
+  const t0 = Date.now(); await a.goto(x.site); await a.waitForTimeout(1500);
+  const early = await a.evaluate(() => document.body.dataset.ready || null).catch(() => 'navigating');
+  x.check('a page whose first look shows a replaced record: after 1.5 s it has offered no menu on it and written nothing', early === null && same(await x.disk(), newer.disk), early);
+  await menuAcross(a); const ms = Date.now() - t0, m = await menu(a);
+  x.note({ firstLookStale: { msToTheMenu: ms } });
+  x.check('it loads itself again once and then shows the record on file (' + ms + ' ms to the menu)', m.save === 'ok' && ms >= 2000 && ms < 12000 && same(await x.disk(), newer.disk), m);
+  await plate(a, 'continue'); await ready(a, ['true']); await settle(a);
+  x.check('CONTINUE is the newest record, never the replaced one', same(await state(a), newer.state));
+});
+add('write-cut-after-its-claim-simulated', async (x) => {
+  await x.seed({ [KEY]: ADV }); const b = await x.tab(); await b.addInitScript(HOOK.cutAfterClaim);
+  await go(b, x.site); await take(b, 'reconsider'); await x.synced(b); const kept = await x.disk(), landed = await state(b);
+  await b.evaluate(() => { window.__cut = true; }); await take(b); await shows(b, 'failed');
+  x.check('a step whose claim is committed and whose bytes never come (the guard stops answering): the record on file is the last one saved, whole, and the tab says that step was not saved', same(await x.disk(), kept) && await saving(b) === 'failing');
+  await b.close();
+  const c = await x.tab(), t0 = Date.now(); await c.goto(x.site); await menuAcross(c); const ms = Date.now() - t0, m = await menu(c);
+  x.note({ cutAfterClaim: { msToTheMenu: ms } });
+  x.check('the next visit is not locked out: the page loads itself again once (' + ms + ' ms to the menu) and offers that record', m.save === 'ok' && ms >= 2000 && ms < 12000 && same(await x.disk(), kept), m);
+  await plate(c, 'continue'); await ready(c, ['true']); await settle(c); const s = await state(c);
+  await take(c); await x.synced(c);
+  x.check('CONTINUE restores it and the next step is saved', same(s, landed) && await saving(c) === 'saved' && read((await x.disk())[KEY]).steps === landed.steps + 1);
+});
+add('backup-put-back-by-hand', async (x) => {
+  await x.seed({ [KEY]: ADV }); const a = await x.tab(); await menuAt(a, x.site); await plate(a, 'newGame'); await confirms(a); await plate(a, 'newGame'); await ready(a, ['true']); await settle(a); await take(a); await x.synced(a);
+  const d = await x.disk(); await a.close(); await x.set(KEY, d[REPLACED]);
+  const c = await x.tab(), t0 = Date.now(); await c.goto(x.site); await menuAcross(c); const ms = Date.now() - t0, m = await menu(c);
+  x.check('the backup copied back over the record with browser tools (no simulation): the next visit loads itself again once (' + ms + ' ms) and offers it', d[REPLACED] === ADV && m.save === 'ok' && ms >= 2000 && ms < 12000 && (await x.disk())[KEY] === ADV, m);
+  await plate(c, 'continue'); await ready(c, ['true']); await settle(c); const s = await state(c); await take(c, 'reconsider'); await x.synced(c);
+  x.check('CONTINUE restores it exactly and it is saved from there', same(s, read(ADV)) && read((await x.disk())[KEY]).steps === read(ADV).steps + 1);
+});
+add('fresh-page-reads-the-same-bytes', async (x) => {
+  await x.seed({ [KEY]: ADV, [REPLACED]: OLDER }); const a = await x.tab(); await menuAt(a, x.site); await plate(a, 'newGame'); await confirms(a); await plate(a, 'newGame'); await ready(a, ['true']); await settle(a);
+  for (let i = 0; i < 3; i++) await take(a); await x.synced(a);
+  const mine = await a.evaluate((K) => ({ [K]: localStorage.getItem(K), [K + ':replaced']: localStorage.getItem(K + ':replaced') }), KEY), blank = await x.disk();
+  await a.reload(); await menuAcross(a);
+  const after = await a.evaluate((K) => ({ [K]: localStorage.getItem(K), [K + ':replaced']: localStorage.getItem(K + ':replaced') }), KEY);
+  const f = await x.tab(); await f.goto(x.srv.base + '/blank'); const fresh = await f.evaluate((K) => ({ [K]: localStorage.getItem(K), [K + ':replaced']: localStorage.getItem(K + ':replaced') }), KEY);
+  x.check('the record and the backup, byte for byte: as the playing tab sees them, as a page without game code sees them, after a reload, and from a page opened afterwards', same(mine, blank) && same(after, blank) && same(fresh, blank) && blank[REPLACED] === ADV && read(blank[KEY]).steps === 4 && (await menu(a)).save === 'ok', { steps: read(blank[KEY]) && read(blank[KEY]).steps });
 });
 // Beginning again -----------------------------------------------------------------------------------------
 for (const e of ENDINGS) {

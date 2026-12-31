@@ -94,13 +94,17 @@ function readSources(fromDir, bindingsRoot) {
   }
   // The death screens the projected canonical death export draws (game issue #27: their pending bindings).
   let deathArt = [];
+  // The endings that are fatalities, by the same export (docs/123, FR77): the build records them, so the game can tell a
+  // fatality from a surviving ending even when the popups' own files did not load.
+  let fatalEnds = [];
   const deathFile = path.join(fromDir, 'death-presentations.export.json');
   if (fs.existsSync(deathFile)) {
     const exp = load(deathFile, 'death presentations');
     if (exp && Array.isArray(exp.entries)) deathArt = exp.entries.map((e) => e && e.artwork && e.artwork.id).filter((x) => typeof x === 'string');
+    if (exp && Array.isArray(exp.entries)) fatalEnds = exp.entries.map((e) => e && e.when && e.when.end).filter((x) => typeof x === 'string').sort();
   }
   sources.sort((a, b) => (a.path < b.path ? -1 : 1));
-  return { errors, sources, input: { manifest, settings, chapters, items, artwork, bindings, deathArt, conditionalArt } };
+  return { errors, sources, input: { manifest, settings, chapters, items, artwork, bindings, deathArt, fatalEnds, conditionalArt } };
 }
 
 // What the faces draw (docs/104 section 5): { locked, text }. A character a face lacks is still drawable when the face
@@ -319,6 +323,8 @@ function build(opts) {
     // The manifest's own chapter titles and statuses, for the draft stamp (docs/84 section 4.1).
     chapters: src.input.manifest.chapters.map((ch) => ({ id: ch.id, title: ch.title, status: ch.status })),
     draftStops: c.draftStops,
+    // The canonical death export's endings (chapter:node): what is a fatality, as opposed to any other ending.
+    fatalEnds: src.input.fatalEnds || [],
     art: report.art,
     stats: report.stats
   };
