@@ -115,7 +115,8 @@ jobs:
     # every flag each step, which was most of the walk's time. Measured locally the story import takes ~40 min (was ~75)
     # and the whole job ~45 min, with every output byte-identical, so the limit returns to 75 minutes. No check is
     # skipped or weakened.
-    timeout-minutes: 75
+    # docs/134: 61 minutes on a hosted runner on 2026-12-30, and three validators more since: 75 -> 90. No check changes.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
