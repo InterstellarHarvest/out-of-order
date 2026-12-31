@@ -28,7 +28,7 @@
 | FR48 | New attendant pose `quiet_printer` | `attendant_honest` only. The next node keeps `quiet` |
 | FR50 | Bridal lavatory | As before |
 | FR51 to FR54 | Control cabinet, fence mechanism, storage cage, collection bay | As before. Each had reused another scene's picture; now it has its own |
-| FR59 | New landing with an empty hook | The five landing nodes, once `ch6_pressure_handle_retrieved` is set and until `ch6_handwasher_restored` |
+| FR59 | New landing with an empty catch shelf | The five landing nodes, once `ch6_pressure_handle_retrieved` is set and until `ch6_handwasher_restored` |
 | FR60 | Dinner voucher close-up | As before |
 | FR62 | Automobile approach, and three small regions over it | Ball: `ch7_wood_in_transit`. Periscope gone: `ch7_periscope_acquired`. Hat: a passed hat catch while the hat is not carried. Any combination |
 | FR63 | Two new convenience close-ups | `ch7_car_toilet`, following `ch7_car_sanitation_mode`: Manual or Purge. Automatic keeps the original |
@@ -59,12 +59,12 @@ A hat caught with USE BOATHOOK records its own check, `ch7_hat_retrieval_boathoo
 
 1. Pull the story from the merged storyboard `main` commit (`sync.js pull --rev <commit>`), then run `import.js`.
 2. Update the pin in `validate_ch04_redesign.js` and `validate_ch07.js`, `validate_ch08.js` and `validate_ch09.js`.
-3. Run the QA gate, merge this branch, and publish from game `main`: `sync.js publish --storyboard <checkout>`.
+3. Combine with Batch 1 and run the **full QA gate, in both browsers**, on the combined version (owner decision, 2026-12-30). It has not been run on this branch: only the content checks and the Chromium suites of the chapters whose pictures changed. Then merge, and publish from game `main`: `sync.js publish --storyboard <checkout>`.
 4. Finish the storyboard steps in storyboard docs/162.
 
 Keep commit `896fb9b7` reachable. The provenance checks compare with it.
 
-Batch 1 (save integrity) is a separate branch and is not included. Both edit `.github/workflows/qa.yml` and `game/qa/validate_ch09.js`, and no other file. Whichever merges second should run the full gate again.
+Batch 1 (save integrity) is a separate branch and is not included. Both edit `.github/workflows/qa.yml` and `game/qa/validate_ch09.js`, and no other file. The full gate in section 5 covers the two together.
 
 ## 6. Rollback
 

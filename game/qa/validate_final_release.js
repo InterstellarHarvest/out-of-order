@@ -53,7 +53,7 @@ check('selection', 'FR41: the pedestal shows at the named exit once the plant is
 for (const n of ['exit_martin', 'exit_service_clean', 'exit_showroom_reset']) check('selection', 'FR41: no pedestal at ' + n + ', even with the resident recorded', drawn(at('chapter-01:' + n, resident)).overlay === null);
 // FR59
 const LAND = 'art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing', got = { ch6_pressure_handle_retrieved: true }, on = { ch6_handwasher_restored: true };
-for (const n of ['ch6_scullery_walkway', 'ch6_pressure_handle_step', 'ch6_pressure_handle_hook', 'ch6_scullery_tray', 'ch6_scullery_tray_success']) check('selection', 'FR59 ' + n + ': handle on its hook, then an empty hook once taken', drawn(at('chapter-06:' + n)).scene === LAND + '.png' && drawn(at('chapter-06:' + n, { flags: got })).scene === LAND + '_retrieved.png' && P('FR59') === LAND + '_retrieved.png');
+for (const n of ['ch6_scullery_walkway', 'ch6_pressure_handle_step', 'ch6_pressure_handle_hook', 'ch6_scullery_tray', 'ch6_scullery_tray_success']) check('selection', 'FR59 ' + n + ': handle on its shelf, then an empty shelf once taken', drawn(at('chapter-06:' + n)).scene === LAND + '.png' && drawn(at('chapter-06:' + n, { flags: got })).scene === LAND + '_retrieved.png' && P('FR59') === LAND + '_retrieved.png');
 check('selection', 'FR59: the landing is on standby after the handwasher is restored, taken or not', [on, { ...on, ...got }].every((f) => drawn(at('chapter-06:ch6_scullery_walkway', { flags: f })).scene === LAND + '_standby.png'));
 // FR62: all eight combinations, both recorded ways to get the hat.
 const car = (k) => 'art/scenes/Ch7_going_nowhere/car/auto_approach' + k + '.png';

@@ -231,7 +231,7 @@ function alphaValues(buf) {
   for (const [sid, rec] of Object.entries(ART.scenes).filter(([k]) => /^catering\//.test(k))) {
     const built = (story.assets.sceneStates || {})[sid] || [];
     const want = (rec.states || []).map((st) => Object.assign({ id: st.id, layer: st.layer, path: st.suggestedFilename }, st.selection));
-    if (sid === 'catering/industrial_scullery') check(g, 'FR59 (docs/121): the maintenance landing has two exclusive pictures, handle on its hook until it is taken and an empty hook after', same(built.filter((st) => /^maintenance_landing/.test(st.id)), FR59));
+    if (sid === 'catering/industrial_scullery') check(g, 'FR59 (docs/121): the maintenance landing has two exclusive pictures, handle on its shelf until it is taken and an empty shelf after', same(built.filter((st) => /^maintenance_landing/.test(st.id)), FR59));
     check(g, 'scene ' + sid + ': its ' + want.length + ' canonical states are built with their selections (at / if) and approved files', same(built, want), { built, want });
   }
   for (const [sk, list] of Object.entries(COND.states)) {
