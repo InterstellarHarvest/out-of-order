@@ -49,7 +49,8 @@ const INV_PROV = FR.current(JSON.parse(fs.readFileSync(path.join(ROOT, INV_PROV_
 const invArt = (a) => !a.conditional && INV_PROV.some((r) => r.path === a.path);
 const invOk = (art) => INV_PROV.length === 8 && INV_PROV.every((r) => /^items:ch6_[a-z_]+#(slot|inspect)$/.test(r.key))
   && art.filter(invArt).length === 8 && art.filter(invArt).every((a) => !a.binding && a.status === 'integrated' && INV_PROV.some((r) => r.path === a.path && r.sha256 === a.sha256));
-const ch6Art = (a) => !a.conditional && /catering/.test(was(a.path)) && !invArt(a);
+const frNew = (a, folder) => FR.added.some((r) => r.path === a.path) && a.path.includes(folder); // new files have no path before the art/ move
+const ch6Art = (a) => !a.conditional && (/catering/.test(was(a.path)) || frNew(a, '/Ch6_at_your_service/')) && !invArt(a);
 // docs/116: Chapter 7 (Going Nowhere) was bound PENDING INTEGRATION by art/transportation.provenance.json until its reconciliation
 // (docs/116 section 14): its 158 story images are at their canonical paths with no binding, 153 integrated and the 5 owner-resolved
 // reuses `reused`, at the provenance bytes; its 8 death screens reach the popup through the death runtime, not build.art; plus 64
@@ -212,8 +213,8 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   // + 2 Batch B House views (lounge, dining; public docs/107 section 9) = 30 House images.
   // docs/104: + the 29 Pavilion images (14 scenes, 8 conversation backgrounds, 7 poses), `integrated` since the
   // integration-status reconciliation (section 11: game build abaf917 published by sync.js publish).
-  const pavilionArt = (a) => /pavilion_reboot\//.test(was(a.path));
-  check(g, 'every art file is recorded with its artwork status and sha256 (29 integrated Prologue (28 + the corrected bathroom pass slot, no longer a reuse; docs/121) + 30 integrated House + 45 integrated Biology Park + 30 integrated Pavilion images (29 + the FR48 printer pose), 61 Chapter 4 + Staff Pass images ' + CH4_STATUS + ' at their production paths, ' + REDESIGN_SHOWN + ' shown Chapter 4 redesign + quiet alias frames ' + REDESIGN_STATUS + ', 23 conditional references, 10 reused; Chapter 5: 71 story images reconciled with no binding, 58 integrated + 13 reused; its 12 death screens via the death runtime; Chapter 6: 70 story images reconciled, integrated with no binding; its 7 death screens via the death runtime, 8 conditional references; docs/115: 8 inventory images reconciled, integrated with no binding; docs/116: Chapter 7\'s 158 story images reconciled with no binding, 153 integrated + 5 reused, its 8 death screens via the death runtime, 64 conditional references; docs/117: Chapter 8\'s 34 story images reconciled, integrated with no binding, its 4 death screens via the death runtime, 1 conditional reference; docs/119: Chapter 9\'s 11 story images integrated at their canonical paths with no binding)', b.ok
+  const pavilionArt = (a) => /pavilion_reboot\//.test(was(a.path)) || frNew(a, '/Ch3_the_peoples_pavilion/');
+  check(g, 'every art file is recorded with its artwork status and sha256 (29 integrated Prologue (28 + the corrected bathroom pass slot, no longer a reuse; docs/121) + 30 integrated House + 45 integrated Biology Park + 30 integrated Pavilion images (29 + the FR48 printer pose), 61 Chapter 4 + Staff Pass images ' + CH4_STATUS + ' at their production paths, ' + REDESIGN_SHOWN + ' shown Chapter 4 redesign + quiet alias frames ' + REDESIGN_STATUS + ', 23 conditional references, 9 reused; Chapter 5: 71 story images reconciled with no binding, 58 integrated + 13 reused; its 12 death screens via the death runtime; Chapter 6: 70 story images reconciled, integrated with no binding; its 7 death screens via the death runtime, 8 conditional references; docs/115: 8 inventory images reconciled, integrated with no binding; docs/116: Chapter 7\'s 158 story images reconciled with no binding, 153 integrated + 5 reused, its 8 death screens via the death runtime, 64 conditional references; docs/117: Chapter 8\'s 34 story images reconciled, integrated with no binding, its 4 death screens via the death runtime, 1 conditional reference; docs/119: Chapter 9\'s 11 story images integrated at their canonical paths with no binding)', b.ok
     && ch7Ok(b.meta.art) && ch8Ok(b.meta.art) && ch9Ok(b.meta.art)
     && b.meta.art.filter((a) => a.status === 'integrated' && !houseArt(a) && !parkArt(a) && !pavilionArt(a) && !ch4Art(a) && !redesignArt(a) && !ch5Art(a) && !ch6Art(a) && !invArt(a) && !ch7Art(a) && !ch8Art(a) && !ch9Art(a)).length === 29 && frOk(b.meta.art) && b.meta.art.filter((a) => a.status === 'integrated' && houseArt(a)).length === 30
     && b.meta.art.filter((a) => a.status === 'integrated' && parkArt(a)).length === 45
@@ -238,7 +239,7 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
     // docs/116 section 14: Chapter 7 too; docs/117 section 13: Chapter 8 too. No reconciled death screen is in build.art. docs/119 section 13:
     // Chapter 9 too: nothing is bound.
     && !b.meta.art.some((a) => a.kind === 'death-screen') && !b.meta.art.some((a) => a.binding) && invOk(b.meta.art)
-    && b.meta.art.filter((a) => a.status === 'reused' && !ch5Art(a) && !ch7Art(a)).length === 10 /* less the bathroom pass slot, + the pedestal at the public exit (docs/121) */ && b.meta.art.every((a) => a.sha256));
+    && b.meta.art.filter((a) => a.status === 'reused' && !ch5Art(a) && !ch7Art(a)).length === 9 /* 9 before: less the bathroom pass slot, + the pedestal at the public exit (docs/121) */ && b.meta.art.every((a) => a.sha256));
 })();
 
 // 2. Content changes reach the game without engine edits ----------------------------------------
@@ -647,7 +648,8 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   // Game issue #32: every redesign frame the build uses is at the bytes the storyboard integration receipt pins (30 frames).
   const receipt = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/108_ch04_storyboard_integration_receipt_20261201.json'), 'utf8')).frames
     .concat(JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/108_ch04_continuity_owner_approval_receipt_20261202.json'), 'utf8')).aliases.map((x) => ({ path: x.assetPath, sha256: x.sha256 })))
-    .map(relocate); // docs/118: the receipts name the paths before the art/ move
+    .map(relocate) // docs/118: the receipts name the paths before the art/ move
+    .map((r) => ({ ...r, sha256: FR.sha(r.path, r.sha256) })); // docs/121: FR50 corrected the bridal lavatory frame
   const redesignOk = receipt.length === 34 && b.meta.art.filter(redesignArt).length === REDESIGN_SHOWN
     && b.meta.art.filter(redesignArt).every((a) => a.status === REDESIGN_STATUS && !a.binding && receipt.some((r) => r.path === a.path && r.sha256 === a.sha256));
   const ch4Ok = b.meta.art.filter(ch4Art).every((a) => a.status === CH4_STATUS && !a.binding && ch4Prov.some((r) => r.path === a.path && r.sha256 === a.sha256));
