@@ -108,6 +108,7 @@ function build(opts) {
   return structuredClone(builds.get(key));
 }
 const FIXTURE = path.join(__dirname, 'fixtures/story-import');
+const IDENTITY = require('./expected_channel.js').IDENTITY; // the chapters, apart from their approval (docs/135)
 
 const results = [];
 function check(group, name, ok, detail) {
@@ -161,7 +162,7 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
 (function real() {
   const g = 'baseline';
   const b = build();
-  check(g, 'story/ (prologue-00 + chapter-01 drafts) builds as a preview with no errors', b.ok, b.report.errors);
+  check(g, 'story/ builds as a preview with no errors', b.ok, b.report.errors);
   // Game issue #27: + Chapter 4, Something Old, Something Sold (120 nodes). docs/109: + Chapter 5, For Your Protection (181 nodes).
   // docs/114: + Chapter 6, At Your Service (170 nodes).
   // docs/116: + Chapter 7, Going Nowhere (181 nodes). docs/117: + Chapter 8, There Goes the Neighborhood (60 nodes).
@@ -329,7 +330,7 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   check(g, 'a rejected export writes nothing (build returns no text)', bb.text === null);
 })();
 
-// 4. Authored Chapter 1 endings and draft channels ------------------------------------------------
+// 4. Authored Chapter 1 endings; the chapters' titles. Draft and approved channels: validate_release_channel.js (docs/135) ---
 (function drafts() {
   const g = 'draft-stop';
   const b = build();
@@ -346,55 +347,13 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
     }), surviving.map((id) => chapter.nodes[id] && chapter.nodes[id].choices));
   check(g, 'the imported House begins with authored narration, not development-placeholder prose',
     chapter.start === 'house_arrival' && !/DEVELOPMENT PLACEHOLDER/.test(JSON.stringify(chapter.nodes.house_arrival.text)));
-  const t = copySource(STORY);
-  const still = build({ from: t.dir, mode: 'approved' });
-  check(g, 'the approved channel refuses both creatively draft chapters', !still.ok
-    && has(still.report.errors, /prologue-00 is marked "draft"/) && has(still.report.errors, /chapter-01 is marked "draft"/), still.report.errors);
-  t.edit('storyboard-manifest.json', (j) => { j.chapters[0].status = 'approved'; });
-  const half = build({ from: t.dir, mode: 'approved' });
-  check(g, 'marking only Prologue approved cannot promote Chapter 1', !half.ok
-    && has(half.report.errors, /chapter-01 is marked "draft"/) && !has(half.report.errors, /prologue-00 is marked/), half.report.errors);
-  t.edit('storyboard-manifest.json', (j) => { j.chapters[1].status = 'approved'; });
-  const two = build({ from: t.dir, mode: 'approved' });
-  check(g, 'marking Prologue and Chapter 1 approved cannot promote Chapter 2', !two.ok
-    && has(two.report.errors, /chapter-02 is marked "draft"/) && !has(two.report.errors, /chapter-01 is marked/), two.report.errors);
-  t.edit('storyboard-manifest.json', (j) => { j.chapters[2].status = 'approved'; });
-  const three = build({ from: t.dir, mode: 'approved' });
-  check(g, 'marking Prologue, Chapter 1 and Chapter 2 approved cannot promote Chapter 3', !three.ok
-    && has(three.report.errors, /chapter-03 is marked "draft"/) && !has(three.report.errors, /chapter-02 is marked/), three.report.errors);
-  t.edit('storyboard-manifest.json', (j) => { j.chapters[3].status = 'approved'; });
-  const noArt = build({ from: t.dir, mode: 'approved' });
-  // docs/102: every House and Biology Park image the story uses is now produced, so with all three chapters marked
-  // approved no artwork is missing and the draft statuses no longer block. The guard itself is proved on a copy
-  // with one Chapter 2 scene's production path removed: the approved channel must refuse it as missing art.
-  // Game issue #27: Chapter 4 is consumed as a draft, its art bound pending integration: an approved build refuses
-  // exactly those (draft status, pending bindings), never missing artwork for the four earlier chapters.
-  // docs/109: Chapter 5 is consumed as a draft too: it blocks the same way (draft status; its pending binding is gone since section 10).
-  // docs/114: Chapter 6 is consumed as a draft too: it blocks by draft status (its pending binding is gone since section 14).
-  // docs/116: Chapter 7 is consumed as a draft too: it blocks by draft status (its pending binding is gone since section 14).
-  // docs/117: Chapter 8 is consumed as a draft too: it blocks by draft status (its pending binding is gone since section 13).
-  // docs/119: Chapter 9 is consumed as a draft too. Since its reconciliation (section 13) nothing is bound: the draft status alone blocks.
-  check(g, 'with the first four chapters marked approved, no required artwork is missing; only Chapters 4, 5, 6, 7, 8 and 9 (draft) block',
-    !has(noArt.report.errors, /missing required artwork/) && !has(noArt.report.errors, /chapter-0[0-3] is marked "draft"|prologue-00 is marked "draft"/)
-    && has(noArt.report.errors, /chapter-04 is marked "draft"/) && has(noArt.report.errors, /chapter-05 is marked "draft"/) && has(noArt.report.errors, /chapter-06 is marked "draft"/) && has(noArt.report.errors, /chapter-07 is marked "draft"/) && has(noArt.report.errors, /chapter-08 is marked "draft"/) && has(noArt.report.errors, /chapter-09 is marked "draft"/)
-    && noArt.report.errors.every((e) => /chapter-0[456789] is marked "draft"/.test(e)), noArt.report.errors);
-  t.edit('artwork.draft.json', (j) => { j.scenes['biology_park/formal_entrance'].assetPath = null; });
-  const gap = build({ from: t.dir, mode: 'approved' });
-  check(g, 'an unproduced Biology Park scene still prevents an approved build (guard control)',
-    !gap.ok && has(gap.report.errors, /biology_park\/formal_entrance.*missing required artwork/), gap.report.errors);
-  check(g, 'the build records each chapter manifest title/status and stays a preview',
-    JSON.stringify(b.meta.chapters) === JSON.stringify([
-      { id: 'prologue-00', title: 'Prologue — The Last Good Day', status: 'draft' },
-      { id: 'chapter-01', title: 'Chapter 1 — House of Tomorrow', status: 'draft' },
-      { id: 'chapter-02', title: 'Chapter 2 — Biology Park', status: 'draft' },
-      { id: 'chapter-03', title: "Chapter 3 — The People's Pavilion", status: 'draft' },
-      { id: 'chapter-04', title: 'Chapter 4 — Something Old, Something Sold', status: 'draft' },
-      { id: 'chapter-05', title: 'Chapter 5 — For Your Protection', status: 'draft' },
-      { id: 'chapter-06', title: 'Chapter 6 — At Your Service', status: 'draft' },
-      { id: 'chapter-07', title: 'Chapter 7 — Going Nowhere', status: 'draft' },
-      { id: 'chapter-08', title: 'Chapter 8 — There Goes the Neighborhood', status: 'draft' },
-      { id: 'chapter-09', title: 'Chapter 9 — Home, Sweet Home', status: 'draft' }
-    ]) && b.meta.channel === 'preview', b.meta.chapters);
+  const manifest = JSON.parse(fs.readFileSync(path.join(STORY, 'storyboard-manifest.json'), 'utf8'));
+  check(g, 'the build records each chapter\'s id and title, in order, with the status the manifest gives it; a default build is a preview whatever the statuses',
+    JSON.stringify(b.meta.chapters.map((c) => [c.id, c.title])) === JSON.stringify(IDENTITY.chapters.map((c) => [c.id, c.title]))
+    && JSON.stringify(b.meta.chapters.map((c) => c.status)) === JSON.stringify(manifest.chapters.map((c) => c.status)) && b.meta.channel === 'preview', b.meta.chapters);
+  // The real game against game/qa/expected-channel.json, and every way an approved build is refused, on copies whose statuses
+  // are written there (docs/135): the sequence that used to start from the real manifest being a draft.
+  require('./validate_release_channel.js').run((part, name, ok, detail) => check('channel-' + part, name, ok, detail));
 })();
 
 // 5. Chapters, Focus A, independence ---------------------------------------------------------------
@@ -771,17 +730,8 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   const st = b.story;
   const src = (rel) => JSON.parse(fs.readFileSync(path.join(STORY, rel), 'utf8'));
   const manifest = src('storyboard-manifest.json');
-  check(g, 'the manifest lists exactly Prologue and Chapters 1-9 (Chapter 3 the approved reboot file), all draft, each in its own chapter file', JSON.stringify(manifest.chapters) === JSON.stringify([
-    { id: 'prologue-00', title: 'Prologue — The Last Good Day', file: 'chapters/prologue-00.draft.json', status: 'draft' },
-    { id: 'chapter-01', title: 'Chapter 1 — House of Tomorrow', file: 'chapters/chapter-01.draft.json', status: 'draft' },
-    { id: 'chapter-02', title: 'Chapter 2 — Biology Park', file: 'chapters/chapter-02.draft.json', status: 'draft' },
-    { id: 'chapter-03', title: "Chapter 3 — The People's Pavilion", file: 'chapters/chapter-03.reboot-candidate.json', status: 'draft' },
-    { id: 'chapter-04', title: 'Chapter 4 — Something Old, Something Sold', file: 'chapters/chapter-04.wip.json', status: 'draft' },
-    { id: 'chapter-05', title: 'Chapter 5 — For Your Protection', file: 'chapters/chapter-05.draft.json', status: 'draft' },
-    { id: 'chapter-06', title: 'Chapter 6 — At Your Service', file: 'chapters/chapter-06.draft.json', status: 'draft' },
-    { id: 'chapter-07', title: 'Chapter 7 — Going Nowhere', file: 'chapters/chapter-07.draft.json', status: 'draft' },
-    { id: 'chapter-08', title: 'Chapter 8 — There Goes the Neighborhood', file: 'chapters/chapter-08.draft.json', status: 'draft' },
-    { id: 'chapter-09', title: 'Chapter 9 — Home, Sweet Home', file: 'chapters/chapter-09.draft.json', status: 'draft' }]), manifest.chapters);
+  check(g, 'the manifest lists exactly Prologue and Chapters 1-9 (Chapter 3 the approved reboot file), each in its own chapter file, each with a known status', JSON.stringify(manifest.chapters.map(({ id, title, file }) => ({ id, title, file }))) === JSON.stringify(IDENTITY.chapters)
+    && manifest.chapters.every((c) => Object.keys(c).sort().join() === 'file,id,status,title' && ['draft', 'approved'].includes(c.status)), manifest.chapters);
   const pro = src(PROLOGUE);
   const ch1 = src(CHAPTER1);
   check(g, 'no Chapter 1 node lives in the Prologue JSON (and none of the Prologue\'s in Chapter 1)', Object.keys(ch1.nodes).every((id) => !pro.nodes[id])

@@ -3,6 +3,7 @@
 //   1. files     every image is the approved file byte for byte, and names what it supersedes
 //   2. bindings  each correction is used exactly where it was approved
 //   3. selection the engine draws the right picture on both sides of every condition, and never a new one elsewhere
+//   4. channel   the game is the build game/qa/expected-channel.json requires, and drafts cannot be promoted (docs/135)
 // The chapter suites keep their own pins of the artwork approved with each chapter (game/qa/final_release.js maps the two).
 // Run: node game/qa/validate_final_release.js
 'use strict';
@@ -88,5 +89,9 @@ const LIT = P('FR64'), DARK = A.scenes['neighborhood/street_lighting'];
 for (const [node, flags, file] of [['ch8_lighting_passed', { ch8_lighting_route: 'band', ch8_lighting_band_used: true }, LIT], ['ch8_lighting_passed', { ch8_lighting_route: 'ordinary' }, DARK], ['ch8_lighting_passed', { ch8_lighting_route: 'ordinary', ch8_lighting_tested: true }, DARK], ['ch8_street_lighting', {}, DARK], ['ch8_lighting_control', { ch8_lighting_tested: true }, DARK], ['ch8_lighting_band_offer', { ch8_lighting_tested: true }, DARK]])
   check('selection', 'FR64: ' + node + ' ' + JSON.stringify(flags) + ' -> ' + path.basename(file), drawn(at('chapter-08:' + node, { flags, inv: ['rubber_band_ball'] })).scene === file);
 
-console.log('Final release artwork (docs/121): ' + pass + '/' + (pass + fail) + ' passed');
+// 4. The build channel (docs/135): here because this validator runs in every content job, whatever files a change touches.
+require('./validate_release_channel.js').run((part, name, ok, detail) => check('channel-' + part, name, ok, detail));
+
+console.log('Required build channel: ' + require('./expected_channel.js').expected());
+console.log('Final release artwork (docs/121) and build channel (docs/135): ' + pass + '/' + (pass + fail) + ' passed');
 if (fail) process.exitCode = 1;
