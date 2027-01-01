@@ -52,7 +52,7 @@ Every QA step still runs, on every run, with the same command and run condition.
   - `rewritten-identical` (the suite wrote the same bytes as the committed copy, which is common for deterministic results);
   - `untouched-committed-copy`.
 
-  Several results files and four screenshot folders are tracked in git, so an untouched file means its suite did not write it. Rewritten is told from untouched by the file's modified time against the checkout.
+  Several results files are tracked in Git. An untouched file means its suite did not write it. Section 10 covers the four formerly tracked screenshot folders. Rewritten is told from untouched by the file's modified time against the checkout.
 - the outcome of every QA step.
 
 On a failed run, it copies the failed suites' PNGs, and nothing else, into `qa-failure-screenshots/` for upload. The same tables appear on the run's summary page.
@@ -237,3 +237,16 @@ No test changed. Every suite still runs locally for free, as before. The policy 
 - The public repositories (CYOA-storyboard, Trans-plant), whose Actions minutes and storage are free. The storyboard's Pages upload succeeded at 21:09 UTC while CYOA's uploads were being refused.
 
 **Superseded 2026-11-22 by docs/105, amended 2026-11-23.** The draft skip is kept, but the included 2,000 minutes still ran out (about 1,983 minutes from Nov 1–22). Documentation-only changes run no QA. Automatic full browser QA is now reserved for gameplay/story/art/QA PRs and version-tag releases; manual `chromium`/`full` and the free local runner (`node tools/ci/run-local-qa.js`) remain available. See docs/105 for the current policy.
+
+## 10. Generated QA screenshots (2027-01-01)
+
+The post-release cleanup removed 82 generated PNGs (125,668,693 bytes) from the working tree. The suites recreate their output folders on demand.
+
+| Folder | PNGs removed |
+|---|---:|
+| `game/qa/screenshots/` | 30 |
+| `game/qa/story_screenshots/` | 30 |
+| `tools/layout-lab/qa/screenshots/` | 12 |
+| `tools/m2-reception-polish-lab/qa/screenshots/` | 10 |
+
+Git ignores generated screenshot folders under game and tool QA directories. The three promotional images in `docs/release/screenshots/` remain tracked. The original QA captures are available at tag `1.0.0`. For current evidence, use the relevant suite or request the visual review artifacts described in section 3. This cleanup leaves CI retention, release tags and Git history intact.

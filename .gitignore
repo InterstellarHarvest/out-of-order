@@ -72,3 +72,7 @@ game/qa/accessibility_screenshots/
 # Loading and layout QA output (docs/130): never committed
 game/qa/loading_layout_qa_results.json
 game/qa/loading_layout_screenshots/
+
+# Generated browser QA screenshots (docs/100, section 10)
+/game/qa/*screenshots/
+/tools/*/qa/screenshots/
