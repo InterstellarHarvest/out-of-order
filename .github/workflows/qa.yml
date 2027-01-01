@@ -70,6 +70,12 @@ concurrency:
 permissions:
   contents: read
 
+# docs/139: the full story walk needs more than the 2,080 MiB of JavaScript heap that Node 20 gave itself on some runners
+# (about 4 GB on others). This sets the ceiling for every job, every Node process a check starts, and the run on main that
+# a deploy waits for. It is a ceiling per process, not a reservation.
+env:
+  NODE_OPTIONS: --max-old-space-size=6144
+
 jobs:
   scope:
     # Draft PRs run nothing (docs/100 section 9, docs/105).
@@ -118,7 +124,9 @@ jobs:
     # docs/134: 61 minutes on a hosted runner on 2026-12-30, and three validators more since: 75 -> 90. No check changes.
     # docs/138: the approved story has twice the reachable states (179,540 -> 357,945), so the story import takes about twice as
     # long (it was ~54 minutes hosted): 90 -> 150, for an estimated 120-130. No check is skipped or weakened.
-    timeout-minutes: 150
+    # docs/139: the story import has not yet finished hosted on the approved story, and the same walk has varied by about a
+    # quarter between runs: 150 -> 180. No check changes.
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -129,6 +137,37 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      # Both copies (content, browsers) are the same. Fails only when the heap ceiling did not take effect (docs/139).
+      - name: Runner memory (Node, machine and container memory, effective heap ceiling; docs/139)
+        run: |
+          node <<'JS'
+          const os = require('os'), v8 = require('v8'), fs = require('fs'), { spawnSync } = require('child_process');
+          const NEED = 6144, mib = (n) => Math.round(n / 1048576), say = (k, what, v) => console.log(k.padEnd(12) + what + ': ' + v);
+          const read = (f) => { try { return fs.readFileSync(f, 'utf8').trim(); } catch (e) { return null; } };
+          const show = (what, v) => (v === null || v === undefined || v === '' ? say('unavailable', what, '-') : say('measured', what, v));
+          show('Node / V8', process.version + ' / ' + process.versions.v8);
+          show('system', os.type() + ' ' + os.release() + ' ' + process.arch);
+          show('runner image', [process.env.ImageOS, process.env.ImageVersion].filter(Boolean).join(' '));
+          show('logical CPUs', os.cpus().length);
+          show('machine memory', mib(os.totalmem()) + ' MiB, ' + mib(os.freemem()) + ' MiB available now');
+          const swap = /^SwapTotal:\s+(\d+)/m.exec(read('/proc/meminfo') || '');
+          show('swap', swap && mib(swap[1] * 1024) + ' MiB');
+          // The smallest memory.max from this process's control group (v2) up to the root.
+          const group = /^0::(\/.*)$/m.exec(read('/proc/self/cgroup') || ''), limits = [];
+          for (let d = group && group[1]; d; d = d === '/' ? null : d.replace(/\/[^/]*$/, '') || '/') { const m = read('/sys/fs/cgroup' + d + '/memory.max'); if (m) limits.push(m); }
+          const caps = limits.filter((m) => m !== 'max').map(Number);
+          show('container memory limit', limits.length ? (caps.length ? mib(Math.min(...caps)) + ' MiB' : 'none set') : null);
+          say('inferred', 'memory all processes share', mib(Math.min(os.totalmem(), ...caps)) + ' MiB');
+          show('requested heap option', (/--max[-_]old[-_]space[-_]size=\d+/.exec(process.env.NODE_OPTIONS || '') || [])[0]);
+          const heap = mib(v8.getHeapStatistics().heap_size_limit);
+          const kid = spawnSync(process.execPath, ['-p', 'require("v8").getHeapStatistics().heap_size_limit'], { encoding: 'utf8' });
+          const child = mib(Number(kid.stdout) || 0);
+          show('effective heap ceiling', heap + ' MiB; in a child process ' + child + ' MiB');
+          // Outside GitHub (tools/ci/run-local-qa.js) the workflow's setting is absent, so this only reports.
+          const ok = heap >= NEED && child >= NEED, fail = !ok && process.env.GITHUB_ACTIONS === 'true';
+          console.log((ok ? 'PASS the' : fail ? 'FAIL the' : 'NOTE not true here: the') + ' heap ceiling is at least ' + NEED + ' MiB here and in a child process');
+          if (fail) process.exitCode = 1;
+          JS
       # --verify builds story/ (the full import + reachability walk, as --check did) and compares the result
       # with the committed file: a build error or a stale/hand-edited file both fail here.
       - name: Generated story is up to date with story/ (builds it; not stale, not hand-edited)
@@ -256,6 +295,37 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      # Both copies (content, browsers) are the same. Fails only when the heap ceiling did not take effect (docs/139).
+      - name: Runner memory (Node, machine and container memory, effective heap ceiling; docs/139)
+        run: |
+          node <<'JS'
+          const os = require('os'), v8 = require('v8'), fs = require('fs'), { spawnSync } = require('child_process');
+          const NEED = 6144, mib = (n) => Math.round(n / 1048576), say = (k, what, v) => console.log(k.padEnd(12) + what + ': ' + v);
+          const read = (f) => { try { return fs.readFileSync(f, 'utf8').trim(); } catch (e) { return null; } };
+          const show = (what, v) => (v === null || v === undefined || v === '' ? say('unavailable', what, '-') : say('measured', what, v));
+          show('Node / V8', process.version + ' / ' + process.versions.v8);
+          show('system', os.type() + ' ' + os.release() + ' ' + process.arch);
+          show('runner image', [process.env.ImageOS, process.env.ImageVersion].filter(Boolean).join(' '));
+          show('logical CPUs', os.cpus().length);
+          show('machine memory', mib(os.totalmem()) + ' MiB, ' + mib(os.freemem()) + ' MiB available now');
+          const swap = /^SwapTotal:\s+(\d+)/m.exec(read('/proc/meminfo') || '');
+          show('swap', swap && mib(swap[1] * 1024) + ' MiB');
+          // The smallest memory.max from this process's control group (v2) up to the root.
+          const group = /^0::(\/.*)$/m.exec(read('/proc/self/cgroup') || ''), limits = [];
+          for (let d = group && group[1]; d; d = d === '/' ? null : d.replace(/\/[^/]*$/, '') || '/') { const m = read('/sys/fs/cgroup' + d + '/memory.max'); if (m) limits.push(m); }
+          const caps = limits.filter((m) => m !== 'max').map(Number);
+          show('container memory limit', limits.length ? (caps.length ? mib(Math.min(...caps)) + ' MiB' : 'none set') : null);
+          say('inferred', 'memory all processes share', mib(Math.min(os.totalmem(), ...caps)) + ' MiB');
+          show('requested heap option', (/--max[-_]old[-_]space[-_]size=\d+/.exec(process.env.NODE_OPTIONS || '') || [])[0]);
+          const heap = mib(v8.getHeapStatistics().heap_size_limit);
+          const kid = spawnSync(process.execPath, ['-p', 'require("v8").getHeapStatistics().heap_size_limit'], { encoding: 'utf8' });
+          const child = mib(Number(kid.stdout) || 0);
+          show('effective heap ceiling', heap + ' MiB; in a child process ' + child + ' MiB');
+          // Outside GitHub (tools/ci/run-local-qa.js) the workflow's setting is absent, so this only reports.
+          const ok = heap >= NEED && child >= NEED, fail = !ok && process.env.GITHUB_ACTIONS === 'true';
+          console.log((ok ? 'PASS the' : fail ? 'FAIL the' : 'NOTE not true here: the') + ' heap ceiling is at least ' + NEED + ' MiB here and in a child process');
+          if (fail) process.exitCode = 1;
+          JS
       # Installed outside the checkout so no node_modules ever lands in the repository; the QA
       # scripts find it through NODE_PATH, as they do locally.
       # Pinned runner: ubuntu-latest moved to 26.04, which Playwright 1.59.1 does not support.
