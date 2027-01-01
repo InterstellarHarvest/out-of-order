@@ -4,7 +4,7 @@
 
 [Play Out of Order in your browser](https://interstellarharvest.github.io/out-of-order/)
 
-**DRAFT PLAYABLE PREVIEW**
+[![Play Out of Order — two restroom signs point in opposite directions outside the exposition.](docs/release/A-Plaza.png)](https://interstellarharvest.github.io/out-of-order/)
 
 The applause lasts exactly six seconds. You file the timing sheet and head for the restroom. A cheerful drone intercepts you with congratulations, a pink slip and a pencil on a chain.
 
@@ -28,6 +28,17 @@ Your objective is on the desk. Choose a card to speak or act. Click the text whi
 
 </details>
 
+<details>
+<summary>View three screenshots</summary>
+
+[![The entrance kiosk offers a new game beside the turnstiles.](docs/release/screenshots/01-entrance-plaza.png)](docs/release/screenshots/01-entrance-plaza.png)
+
+[![The House of Tomorrow offers refreshments or a turn in the Rest Assured chair.](docs/release/screenshots/02-house-of-tomorrow.png)](docs/release/screenshots/02-house-of-tomorrow.png)
+
+[![An automatic grocer advertises cashless shopping above its mechanical shelves.](docs/release/screenshots/03-automatic-grocer.png)](docs/release/screenshots/03-automatic-grocer.png)
+
+</details>
+
 ### Acknowledgments
 
 Out of Order uses Jersey 15, Press Start 2P and Tiny5. The [font licenses](art/ui/fonts/licenses/) include the copyright notices for all three typefaces.
@@ -36,7 +47,10 @@ Out of Order uses Jersey 15, Press Start 2P and Tiny5. The [font licenses](art/u
 
 ChatGPT assisted with editorial and visual review. Claude Code assisted with implementation, integration and testing.
 
----
+**Version 1.0.0**
+
+<details>
+<summary>Development history and production notes — contains spoilers</summary>
 
 ## Development repository
 
@@ -155,3 +169,5 @@ docs/  design/                    design notes, decisions, contracts
 - Keep milestone plan flexible and the story premise provisional.
 
 Design checkpoint: October 30, 2026 (historical).
+
+</details>
