@@ -1,6 +1,6 @@
 # Release images and repository settings
 
-For whoever maintains the repository. The approved artwork was copied byte for byte from the owner's package `Out-of-Order-6C-Assets.zip` (SHA-256 `d0d41b28…7c7e8b`). Nothing here was recompressed, resized or edited.
+For whoever maintains the repository. The approved artwork was copied byte for byte from the owner's package `Out-of-Order-6C-Assets.zip` (SHA-256 `d0d41b28…7c7e8b`). Those files were not recompressed, resized or edited. `C-Adventure-GitHub.jpg` is the one derivative: a JPEG of `C-Adventure.png` with full colour resolution (4:4:4), made because GitHub limits that upload to 1 MB. No colour value differs from the original by more than 10 of 255; the average difference is 1.3.
 
 ## Approved artwork
 
@@ -8,7 +8,8 @@ For whoever maintains the repository. The approved artwork was copied byte for b
 |---|---|---|---|
 | README, linked to the game | `docs/release/A-Plaza.png` | 1200×630 | `6a103a9af5b23d2ec2b88b822cb3270aba3758fa9df7fa94f79780350553c51b` |
 | Sharing card of the game address | `game/site/B-Notice.png` | 1200×630 | `4d4210638ff9b55f5ddd0644c45d4df511831b62750790744e33a05b04b8164b` |
-| GitHub social preview, launch announcement | `docs/release/C-Adventure.png` | 1200×630 | `3591b53b6562aacdbb7bb6e50c1f0802a34877cd5f53fec1248882f33250aff1` |
+| Launch announcement, and the original of the GitHub social preview | `docs/release/C-Adventure.png` | 1200×630 | `3591b53b6562aacdbb7bb6e50c1f0802a34877cd5f53fec1248882f33250aff1` |
+| GitHub social preview | `docs/release/C-Adventure-GitHub.jpg` | 1200×630, 916,201 bytes | `364c95a6795291e9a9aeceaa749dfa02417387b22caa70416e4fad732cc398bf` |
 | Browser icon | `game/site/favicon-16.png` | 16×16 | `0d23b54e7a4fcd5bc9ac6d450db0511ee2743b684a2e85fd30cf3406f95bcf8f` |
 | Browser icon | `game/site/favicon-32.png` | 32×32 | `203454d5a0cd8d695cb384ec5643c3bebdf99405fbe2cdb7bce8875902ab4a91` |
 | Browser icon | `game/site/favicon-48.png` | 48×48 | `2320d907cb5047e5a251b5ce1d4269226dae9e16c25ba51f151b8bed6f7dfaba` |
@@ -27,16 +28,14 @@ Captured from the staged approved build: content `bda2d36be529`, channel `approv
 
 Route of screenshot 02: `head_to_restroom`, `drone_show_form`, `sign_notice`, `signed_move_on`, `go_to_exit`, `take_box_and_leave`, `enter_exposition`, `pass_turnstile`, `no_property_to_declare`, `continue_to_reception_empty`, `speak_to_receptionist`, `ask_for_restroom`, `wait_for_assistance`, `reject_examiner`, `move_on_disputed`, `leave_reception`, `continue_to_chapter_01`, `enter_show_home`, `hear_house_greeting`, `permit_housekeeping`, `ask_for_bathroom_after_storage`.
 
-### Screenshot 04 is waiting for the owner
+### Three pictures, by decision
 
-The approved picture is the moisture detector without the solution card. The game cannot show that: without the cloth it shows the same card greyed out, naming the cloth. The gallery therefore has three pictures until the owner chooses. Both captures below are in the local review package.
+Nate approved a gallery of three on 31 December 2026. Two other captures stay in the local review package only and are not used:
 
-| Capture | What it shows | SHA-256 |
+| Capture | Why it was left out | SHA-256 |
 |---|---|---|
-| `04-moisture-detector.png` | the approved scene, with USE YELLOW MAINTENANCE CLOTH greyed out | `da667f29c29ecc524a623242d72a7ff747369b4ffb6c65121234d4e5759636fc` |
-| `04-alternative-wide-garden.png` | the same garden one step earlier, with USE SMALL DESK PLANT greyed out | `e8f68f979e7be1b835976149576191ff243f901b740296d28df36e3de93908a9` |
-
-To add the chosen one: copy it to `docs/release/screenshots/`, add its linked image to the README gallery and change "three" to "four" in the gallery's summary line.
+| `04-moisture-detector.png` | a greyed card names the yellow maintenance cloth | `da667f29c29ecc524a623242d72a7ff747369b4ffb6c65121234d4e5759636fc` |
+| `04-alternative-wide-garden.png` | a greyed card names the small desk plant and is cut off | `e8f68f979e7be1b835976149576191ff243f901b740296d28df36e3de93908a9` |
 
 ## Repository settings, prepared and not applied
 
@@ -50,6 +49,6 @@ To add the chosen one: copy it to `docs/release/screenshots/`, add its linked im
 
 To apply these: open the repository page, press the gear beside About, fill in the three fields and save.
 
-**Social preview.** Open Settings, General, Social preview, Edit, Upload an image, and choose `C-Adventure.png`.
+**Social preview.** Open Settings, General, Social preview, Edit, Upload an image, and choose `C-Adventure-GitHub.jpg`.
 
-GitHub asks for a PNG, JPG or GIF under 1 MB there. `C-Adventure.png` is 1,512,790 bytes, so GitHub is expected to refuse it as it is. A smaller copy needs the owner's approval first. GitHub also recommends 1280×640 for best display; the approved image is 1200×630.
+GitHub asks for a PNG, JPG or GIF under 1 MB there, and recommends 1280×640 for best display. The image is 1200×630, as approved.

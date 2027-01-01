@@ -8,13 +8,13 @@
 
 The ten chapters are approved on a local storyboard branch, and the game was promoted from it with its own importer. The approved game has the same content hash and version as the accepted preview. The draft banner is gone because the build is approved; its code is unchanged.
 
-This is a provisional freeze for review, not certification. Three things need attention before release:
+This is a provisional freeze for review, not certification. Nate settled the three open points of the first delivery the same evening, and they are done:
 
-1. **The storyboard cannot publish yet.** `tools/storyboard/qa-smoke.mjs` expects ten draft chapters. It is a step of the storyboard's publishing workflow, so approval would stop publication (section 6).
-2. **Screenshot 04 cannot be captured as approved** (section 11). Nate decides.
-3. **The GitHub social preview image is too large** for GitHub's stated limit (section 10). Nate decides.
+1. **FR87, storyboard tests.** They now expect the ten approved chapters, so they no longer stop publication (section 6).
+2. **Screenshots.** The gallery keeps three pictures (section 11).
+3. **GitHub social preview.** A JPEG under the size limit exists beside the unchanged original (section 10).
 
-None of these is a fault in the game.
+Nothing known blocks the next step. Release still needs the published storyboard commit, the full hosted gate and the manual checks (section 16).
 
 How each result was obtained is marked: **measured** (the real files or game were run), **simulated** (a copy or a stand-in), **read** (source inspection) or **assumed**.
 
@@ -33,7 +33,9 @@ How each result was obtained is marked: **measured** (the real files or game wer
 | 4. QA expects the approved channel | `0a1f0c43dc7849eff2ca88c9a299f800ad06d12b` |
 | 5. Browser icon and sharing card | `cbd2ef60a3918d3cf47502a7f2af4851c465a7d1` |
 | 6. README, release images and screenshots | `5237ce79a96961e9d34296619800cbd44a5bfd6a` |
-| 7. This report | the commit that adds this file |
+| 7. This report, first delivery | `bf38c71c86df9b35b6523a0ad30fffa806390fa1` |
+| 8. Storyboard QA correction, FR87 | `04de6a223a73a915c9722f42e3492cae26a8fb42` (storyboard) |
+| 9. Social preview JPEG, three screenshots, this update | the newest commit of the game branch |
 
 Public `main` was read, not changed: game `7996ae8d6c1ae221e2bd0a665ea8b28594e55e0e`, storyboard `cdc281f6ec6e58d0927509841bb89bc8958af78a`.
 
@@ -64,6 +66,8 @@ Measured, by loading both builds and recomputing their hashes.
 - **Sync.** Done with `sync.js pull --from-git`. `sync.js verify` passes, also against the local storyboard commit. All 42 death entries are identical; only the revision differs.
 - **Pins.** Four validators name the storyboard commit: `validate_ch04_redesign.js:60`, `validate_ch07.js:62`, `validate_ch08.js:57`, `validate_ch09.js:58`. They now name the rehearsal commit, with a comment saying it is local.
 
+**The pin stays at `565fcb70`.** The storyboard branch has since moved to `04de6a22`, which changes four test files and nothing in `story/`, `assets/` or `tools/sync/` (measured). The game therefore already holds exactly the story of the newer commit, and no sync, import or promotion was repeated.
+
 The rehearsal commit is not on GitHub. On GitHub, `sync.js verify --online` must therefore fail until the game is pinned to the published commit. That is intended.
 
 ## 5. Gameplay and saves
@@ -90,20 +94,30 @@ Position, inventory, story marks and available cards were compared. The 648 publ
 
 Not possible: the published game cannot open a save made by this candidate (FR79, section 16).
 
-## 6. Storyboard checks that expect drafts
+## 6. Storyboard checks that expected drafts (FR87)
 
-Batch 6C.5A reported two such checks. That was incomplete. My search then missed these:
+Batch 6C.5A reported two such checks. That was incomplete: my search missed the smoke test, which runs in the publishing workflow, and the browser check, which runs in the review workflow. Corrected in `04de6a22`, tests only:
 
-| Check | Runs in | Effect of approval |
+| Check | Correction | Result |
 |---|---|---|
-| `tools/storyboard/qa-smoke.mjs` | publishing **and** review workflows | **fails** (measured) |
-| `qa-browser.js`, lines 77, 80, 83, 86 | review workflow | should fail (read, not run) |
-| `qa-ch3-reboot-candidate.mjs:23` | no workflow | fails (measured) |
-| `qa-ch3-artwork-briefs.mjs:25` | no workflow | already fails before approval, for another reason (measured) |
+| `qa-smoke.mjs` (publishing and review) | the ten approved statuses; exact headings for all ten chapters | passes |
+| `qa-browser.js` (review) | exact approved headings | 34 of 34, Chromium and Firefox |
+| `qa-ch3-reboot-candidate.mjs` (no workflow) | Chapter 3 is approved | passes |
+| `qa-ch3-artwork-briefs.mjs` (no workflow) | Chapter 3 is approved; two older faults, below | passes |
 
-The other 21 of 22 static workflow checks pass on the approved storyboard.
+**Drafts are still tested.** Both the smoke and the browser check open a copy of the manifest with Chapter 4 set back to draft, held in memory. Only that heading may say "draft". In the smoke test a chapter without a status must say "unlisted". The real manifest is not written.
 
-These files were not changed, because the brief asked for a report and not a correction. A suggested patch is in the review package (`storyboard-qa-approved-status.patch`). In a throwaway copy, `qa-smoke` and `qa-ch3-reboot-candidate` pass with it. Its `qa-browser.js` part has not been run. It changes tests only, under `tools/`, so the story files the game imports stay the same. It needs its own approval.
+**The artwork check had failed since before approval.** It did not know two changes Nate had approved: the FR48 portrait at the record printer, and the Temporary Staff Pass, which left the retired records. It now names all eight portraits and that one item exactly. The retired count is 63, which is 65 less the two staff pass images.
+
+**Negative controls**, in a throwaway copy:
+
+| Change | Result |
+|---|---|
+| None | passes |
+| The viewer always prints "approved" | smoke test fails, at the fixture |
+| Chapter 3 set back to draft | smoke and both Chapter 3 checks fail |
+
+The ten statuses, all chapter names, art records, story text and archives are unchanged. All 23 static checks of the two storyboard workflows pass on `04de6a22`. Two more of its browser checks pass in Chromium and Firefox: artwork previews 64 of 64, timeline 136 of 136. Four others were not run here and wait for the review workflow: the Chapter 5 and Chapter 6 artwork pages and the two artwork lab checks. A search found nothing in them that reads a chapter's status.
 
 ## 7. QA channel
 
@@ -131,7 +145,7 @@ The five approved files are in `game/site/`, byte for byte. Both the root page a
 - **Game address:** title, description, address, `B-Notice.png` and its alternative text, for Open Graph and Twitter cards, on both pages. The image is staged at the address given, 1200×630. The game never loads it while playing.
 - The root page already had a canonical link to the game page. It was kept. The game page has none, and none was added.
 - **Not verified:** how any service shows the card. That needs the public address.
-- **GitHub social preview:** `C-Adventure.png` is 1,512,790 bytes. GitHub asks for less than 1 MB, so it is expected to refuse the file (assumed; no upload was tried). The image was not changed. A smaller copy, made without visible loss if possible, needs Nate's approval.
+- **GitHub social preview:** `C-Adventure.png` is 1,512,790 bytes, over GitHub's stated 1 MB limit. `C-Adventure-GitHub.jpg` was made from it: 1200×630, 916,201 bytes, no crop, full colour resolution. Measured against the original, no colour value differs by more than 10 of 255, and the average difference is 1.3. Compared by eye at 2×, lettering and detail look the same. The original is unchanged, and the sharing card still uses `B-Notice.png`. The upload itself was not tried.
 
 `docs/release/ASSETS.md` holds all checksums, the upload steps, and the About text, website and topics. They are prepared and not applied.
 
@@ -146,12 +160,8 @@ Screenshots are 1920×1080 PNGs from the staged approved game: content `bda2d36b
 | 01 Entrance Plaza | as approved | `cf195b0b382e7e653982628ada8c29015a05c1032c8e7e373402f40102230cb8` |
 | 02 House of Tomorrow | as approved | `fce4846a78ee9590659e19392cf4ce085bed052645ea219c59e656825fe8d37c` |
 | 03 Automatic Grocer | as approved | `774adf825a98bda30a59e3b1616a80dd5a9d9aa80ce6e1f4029de99e30d42f4f` |
-| 04 Moisture Detector | **cannot meet its condition** | `da667f29c29ecc524a623242d72a7ff747369b4ffb6c65121234d4e5759636fc` |
-| 04 alternative, wide garden | for Nate's decision | `e8f68f979e7be1b835976149576191ff243f901b740296d28df36e3de93908a9` |
 
-**Screenshot 04.** The brief wants no solution card and a route without the cloth. Without the cloth, the game shows that card greyed out: "USE YELLOW MAINTENANCE CLOTH. REQUIRES: YELLOW MAINTENANCE CLOTH – NOT IN INVENTORY". With it, the card is active. All 19 genuine saves found at the detector show one or the other. The wide garden view has a greyed card too, USE SMALL DESK PLANT, partly below the edge of the card list.
-
-The README gallery therefore shows three pictures. No substitute was used. Both captures are in the review package.
+Nate approved these three as the whole gallery. Two further captures stay in the review package and are not used: the moisture detector (`da667f29…9636fc`), because the game always shows the solution card there, greyed out without the cloth, and the wide garden (`e8f68f97…3908a9`), which has a greyed card of its own.
 
 ## 12. Checks run
 
@@ -176,7 +186,8 @@ Cards were chosen through the game's own choice function, and typing was skipped
 
 | What failed | Cause | Outcome |
 |---|---|---|
-| Storyboard `qa-smoke` | expects drafts | real; section 6 |
+| Storyboard `qa-smoke` | expected drafts | real; corrected, section 6 |
+| Storyboard `qa-ch3-artwork-briefs` | two approved changes it did not know | corrected, section 6 |
 | Icon corners not transparent (Chromium) | my check shrank the icon first | check corrected, passes |
 | Firefox asked for a missing `/favicon.ico` | my blank helper page has no icon link | a separate visit to the real pages shows only the game's icon |
 | Published saves "differ" | my comparison did not allow for newly added marks | compared all 648; check corrected, passes |
@@ -198,7 +209,7 @@ No check found a fault in the game. Another session on this Mac was running eigh
 | `game/site/B-Notice.png` | Social sharing |
 | `game/index.html` (page head only), `tools/pages/site.js` (root page head, two staging checks, two file types) | Favicon, social sharing |
 | `README.md`, `docs/release/A-Plaza.png`, three files in `docs/release/screenshots/` | README and screenshots |
-| `docs/release/C-Adventure.png`, `docs/release/ASSETS.md`, this report | Documentation |
+| `docs/release/C-Adventure.png`, `docs/release/C-Adventure-GitHub.jpg`, `docs/release/ASSETS.md`, this report | Documentation |
 
 Nothing falls outside these categories. No game script, style, artwork, story text, item, choice, die, ending or save code changed. No workflow changed.
 
@@ -209,9 +220,10 @@ Nothing falls outside these categories. No game script, style, artwork, story te
 | Game branch | `release/1.0.0-candidate-preparation-20261231` |
 | Start | `bf3a4888d73a22daa168cff614185ce7eb03ea40` |
 | Last commit that affects the game or site | `cbd2ef60a3918d3cf47502a7f2af4851c465a7d1` |
-| Final game commit | the commit that adds this report; its number is in the review package |
+| Final game commit | the newest commit of the branch; its number is in the review package |
 | Storyboard branch | `release/1.0.0-storyboard-rehearsal-20261231` |
 | Storyboard pin | `565fcb7054552d110f9fc0328f3bf51099c4b136` (local, provisional) |
+| Storyboard branch head | `04de6a223a73a915c9722f42e3492cae26a8fb42` (same story, corrected tests) |
 | Content hash | `bda2d36be529b3ca3419ee620abb1e00cffbaec694c7f59e98514beaf5de35b2` |
 | Internal version | 198847799 |
 | Channel | `approved` |
@@ -230,7 +242,7 @@ Nothing falls outside these categories. No game script, style, artwork, story te
 
 **Completed.** All corrective batches up to 6C.5A, and FR85 and FR86 in practice. Icon, sharing card, README.
 
-**Verified in this rehearsal.** Promotion, hash identity, sync, approved channel, no draft wording, both endings, representative saves, staging.
+**Verified in this rehearsal.** Promotion, hash identity, sync, approved channel, no draft wording, both endings, representative saves, staging, and the storyboard checks with approved chapters (FR87).
 
 **Remaining automated certification.** The full hosted gate has not run on this candidate. It includes whole runs of suites that have never run on GitHub: accessibility, loading and layout, asset recovery, the final editorial suite with all 42 popups, and the complete story import validator.
 
@@ -248,7 +260,6 @@ Nothing falls outside these categories. No game script, style, artwork, story te
 
 **Before publication**
 
-- Storyboard tests (section 6).
 - The pin must name published storyboard `main`.
 - FR79: the fix-forward rehearsal the register asks for.
 
@@ -256,9 +267,9 @@ Nothing falls outside these categories. No game script, style, artwork, story te
 
 | Step | What runs by itself |
 |---|---|
-| 1. Review this candidate; decide on 04, the social image and the storyboard patch | nothing |
+| 1. Review this candidate | nothing |
 | 2. Approve pushing the review branches | nothing; but the branches become publicly readable |
-| 3. Approve storyboard publication, with the test patch. PR, then merge | the PR runs the review workflow; the merge runs publishing |
+| 3. Approve storyboard publication, from `04de6a22`. PR, then merge | the PR runs the review workflow; the merge runs publishing |
 | 4. Read the resulting storyboard `main` commit | nothing |
 | 5. Pin the game to that commit: sync, four validator pins | nothing |
 | 6. Repeat the checks below | nothing |
@@ -275,7 +286,7 @@ Nothing falls outside these categories. No game script, style, artwork, story te
 
 **Least repetition at step 6**, once the published storyboard commit is known. Do not assume it equals the rehearsal commit.
 
-1. Compare its `story/` folder with `565fcb70`. It should be identical. If not, stop.
+1. Compare its `story/` folder with `565fcb70` (or `04de6a22`, which has the same). It should be identical. If not, stop.
 2. `sync.js pull --rev <commit>`, then `sync.js verify --online`.
 3. Confirm the 42 death entries differ only in the revision.
 4. Update the four pins and run those validators.
@@ -288,13 +299,13 @@ Never run a plain `import.js` after promotion. It would write a preview again.
 
 ## 18. Rollback and forward repair
 
-- **Now:** nothing public depends on these branches. The accepted bases are `bf3a4888` (game) and `db9718d3` (storyboard).
+- **Now:** nothing public depends on these branches. The accepted bases are `bf3a4888` (game) and `db9718d3` (storyboard). The storyboard test correction can be reverted alone.
 - **After release:** repair forward. Fix on a branch from the released commit, run the gate and deploy. Do not go back to `7996ae8d`: it refuses saves made by this version, so players would lose their place.
 - **A wrong approval:** correct it in the storyboard, sync and promote again. Do not edit the lock or the generated file.
 - **Icon, sharing card or README:** each is its own commit and can be reverted alone.
 
 ## 19. Time
 
-Started 19:17:49. Work and checks took about 34 minutes, inside the 75-minute limit.
+Started 19:17:49. Work and checks took about 34 minutes, inside the 75-minute limit. The three corrections afterwards took about 10 minutes, of 20 allowed.
 
-Remaining, estimated: storyboard test correction and its browser check, 10 to 20 minutes; pin and repeated checks, 15 to 25 minutes; hosted gate, 62 to 70 minutes; then Nate's manual checks.
+Remaining, estimated: pin and repeated checks, 15 to 25 minutes; hosted gate, 62 to 70 minutes; then Nate's manual checks.
