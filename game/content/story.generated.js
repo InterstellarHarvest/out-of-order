@@ -4,7 +4,7 @@
   var BUILD = {
     "schema": "cyoa-story-build-v1",
     "importer": 1,
-    "channel": "preview",
+    "channel": "approved",
     "story": "the-acceptable-error",
     "storySchema": "cyoa-story-v2",
     "contentHash": "bda2d36be529b3ca3419ee620abb1e00cffbaec694c7f59e98514beaf5de35b2",
@@ -107,60 +107,60 @@
       },
       {
         "path": "story/storyboard-manifest.json",
-        "sha256": "1cde106de70e0b0e1335abd039fb936b53daeeb950d6b29247f053e69f09e4ef",
-        "gitBlob": "1feeb72fdcb7d77d824d0bdabea1034767df0ec0"
+        "sha256": "00255944c7906c8373c4c5f09416bf93a5ff6d071016031560cdf3a35eead321",
+        "gitBlob": "146dc0cd1de5d204872c78625734cc5b620b0e7b"
       }
     ],
     "chapters": [
       {
         "id": "prologue-00",
         "title": "Prologue — The Last Good Day",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-01",
         "title": "Chapter 1 — House of Tomorrow",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-02",
         "title": "Chapter 2 — Biology Park",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-03",
         "title": "Chapter 3 — The People's Pavilion",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-04",
         "title": "Chapter 4 — Something Old, Something Sold",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-05",
         "title": "Chapter 5 — For Your Protection",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-06",
         "title": "Chapter 6 — At Your Service",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-07",
         "title": "Chapter 7 — Going Nowhere",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-08",
         "title": "Chapter 8 — There Goes the Neighborhood",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-09",
         "title": "Chapter 9 — Home, Sweet Home",
-        "status": "draft"
+        "status": "approved"
       }
     ],
     "draftStops": [],
