@@ -63,7 +63,7 @@ ChatGPT assisted with editorial and visual review. Claude Code assisted with imp
 
 This repository preserves ideas and decisions for a retro-futuristic, branching pulp adventure. It is deliberately a **notebook, not a locked game-design bible**. Rejected and superseded ideas are kept because they may become useful later.
 
-The previous working title was retired on 2026-11-19. `CYOA` remains in technical schemas and internal keys for compatibility; the public [CYOA-storyboard](https://interstellarharvest.github.io/CYOA-storyboard/) repository and Pages URL retain their existing names. The approved v06 main-menu artwork is staged byte-exactly on the [menu review branch](https://github.com/InterstellarHarvest/out-of-order/tree/review/out-of-order-menu-intake/art/ui/main_menu); engine integration is deferred. (Historical: the menu has since been integrated.)
+The previous working title was retired on 2026-11-19. `CYOA` remains in technical schemas and internal keys for compatibility; the public [CYOA-storyboard](https://interstellarharvest.github.io/CYOA-storyboard/) repository and Pages URL retain their existing names. The game uses the [approved v06 main-menu artwork](art/ui/main_menu/).
 
 ### Original direction (historical)
 
