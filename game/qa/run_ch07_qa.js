@@ -20,7 +20,7 @@
 //   inventory   SHOW / USE gestures go where the engine says (no echo for a line-less one); each pickup's ITEM RECEIVED notice
 //               and approved slot art; each Chapter 7 item's approved inspect art
 //   fatal       each of the eight deaths: its popup with its approved art at exact 2x (628x412), RETRY, CHECKPOINT, EXIT
-//   exit        ch7_final_exit from each of its three ways in: END CHAPTER 7., one CONTINUE (into Chapter 8, docs/117)
+//   exit        ch7_final_exit from each of its three ways in: one CONTINUE (into Chapter 8, docs/117)
 //   glyph       the taxi fare sign (cent -> c) and the empty manual toilet (* -> -) are presented with no error
 //   console     no page or console errors
 //   NODE_PATH=<playwright install> node game/qa/run_ch07_qa.js
@@ -41,6 +41,7 @@ box.REVIEW_STARTS = require(path.join(ROOT, 'tools/review/review-starts.js')).lo
 const START = Object.fromEntries(box.REVIEW_STARTS.starts.map((s) => [s.id, s]));
 const Rules = require('../js/rules.js');
 const { story } = require('../content/story.generated.js');
+const Strip = require('./inventory_strip.js'); // docs/138
 const CH = 'chapter-07';
 const N = story.chapters[CH].nodes;
 const PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/transportation.provenance.json'), 'utf8'));
@@ -207,6 +208,7 @@ const server = http.createServer((req, res) => {
     const reveal = async (page, item) => {
       for (const dir of ['#inv-right', '#inv-left']) for (let k = 0; k < 24; k++) {
         const s = await strip(page); if (s.some((x) => x.item === item)) return s;
+        if (await Strip.ended(page, dir)) break; // nothing further this way: turn back
         await page.click(dir); await page.waitForFunction(() => !window.CYOA_GAME.inventoryBusy(performance.now()), null, { timeout: 10000 });
       }
       return strip(page);
@@ -328,7 +330,7 @@ const server = http.createServer((req, res) => {
       if (/^ch7-exit-via-/.test(id)) {
         const g = await page.evaluate(() => ({ node: window.CYOA_GAME.state.node, cards: window.CYOA_GAME.ui.cards.map((c) => ({ kind: c.kind, text: c.text })),
           text: window.CYOA_GAME.state.transcript.filter((e) => e.node === 'ch7_final_exit' && e.src === 'text').map((e) => e.runs.map((r) => r.text).join(' ')).join('\n') }));
-        check(B, 'exit', id + ': ch7_final_exit says END CHAPTER 7. and offers only CONTINUE into Chapter 8', g.node === 'ch7_final_exit' && /END CHAPTER 7\./.test(g.text) && g.cards.length === 1 && g.cards[0].kind === 'continue' && /CONTINUE/.test(g.cards[0].text), g);
+        check(B, 'exit', id + ': ch7_final_exit names no chapter and offers only CONTINUE into Chapter 8', g.node === 'ch7_final_exit' && !/END CHAPTER/.test(g.text) && g.cards.length === 1 && g.cards[0].kind === 'continue' && /CONTINUE/.test(g.cards[0].text), g);
       }
       if (EXPECT[id].node === 'ch7_taxi_fare_sign' || EXPECT[id].node === 'ch7_car_manual_empty') {
         // The fare sign is narration; *SIGH* is a spoken card's text on that node.
@@ -360,13 +362,98 @@ const server = http.createServer((req, res) => {
       await page.screenshot({ path: path.join(OUT, B + '-' + id + '.png') });
     }
 
+    // the left hat (docs/121: FR62 and its extension of 2026-12-31) ---------------------------------------------------------
+    // The fedora is caught three ways, each with a check of its own; caught and then left with the attendant, it lies on the
+    // Lost Property counter, in the close-up and in the wide view of the automobile approach. Every playthrough here is a
+    // genuine one (a review start and this playthrough's own dice), except the one step named SYNTHETIC.
+    {
+      const HAT = 'ch7_brown_fedora', WIDE = 'art/scenes/Ch7_going_nowhere/car/auto_approach', NEAR = 'art/scenes/Ch7_going_nowhere/concourse/lost_property';
+      const WAYS = [['REACH', { choice: 'reach' }, 'ch7_hat_retrieval_reach'], ['HOOK', { choice: 'hook' }, 'ch7_hat_retrieval_boathook'], ['USE BOATHOOK', { item: 'park_boathook', verb: 'use' }, 'ch7_hat_retrieval_boathook_hat']]
+        .map(([way, input, checkId]) => [way, input, checkId, Object.keys(START).find((k) => /^ch7-take-brown-fedora-at-business-hat/.test(k) && JSON.stringify(START[k].next) === JSON.stringify(input))]);
+      check(B, 'hat', 'a genuine start for each of the three ways to catch the fedora', WAYS.every((w) => w[3]), WAYS.map((w) => w[3]));
+      const go = async (choice) => {
+        if (!await page.evaluate((id) => window.CYOA_GAME.ui.cards.some((c) => c.id === id && !c.locked), choice)) throw new Error('no card ' + choice + ' at ' + (await st(page)).node);
+        await take(page, { choice }); await settle(page); await pageOn(page); await settle(page);
+      };
+      const game = () => page.evaluate(() => { const g = window.CYOA_GAME.state; return { node: g.node, hat: g.inventory.includes('ch7_brown_fedora'), checks: Object.fromEntries(Object.entries(g.checks).filter(([k]) => /hat_retrieval/.test(k)).map(([k, v]) => [k, v.ok])), scope: !!g.flags.ch7_periscope_acquired, wood: !!g.flags.ch7_wood_in_transit }; });
+      const reload = async () => { await imagesIdle(page); await page.goto(BASE + '/game/index.html?nomenu'); await ready(page); await settle(page); };
+      // What the two pictures show: `hat` on the counter or not, and exactly the other details named.
+      const look = async (label, hat, also) => {
+        const L = await verifyArt(page, B, 'hat ' + label), base = L.node === 'ch7_auto_approach' ? WIDE : NEAR, got = L.want.regions.map((r) => r.path).sort();
+        const want = [hat && base + '_fedora.png'].concat((also || []).map((k) => base + '_' + k + '.png')).filter(Boolean).sort();
+        check(B, 'hat', label + ' (' + L.node + '): ' + (hat ? 'the hat is on the counter' : 'no hat is drawn') + ((also || []).length ? ', with ' + also.join(' and ') : ''), L.want.scene === base + '.png' && JSON.stringify(got) === JSON.stringify(want), { got, want });
+      };
+      for (const [way, input, checkId, id] of WAYS.filter((w) => w[3])) for (const leave of [true, false]) {
+        const tag = way + (leave ? ', then left' : ', then carried away');
+        await load(page, id); await settle(page);
+        await take(page, input); await settle(page); await pageOn(page); await settle(page);
+        const g0 = await game();
+        check(B, 'hat', tag + ': caught on this playthrough\'s own roll, by ' + checkId + ' alone', g0.node === 'ch7_auto_approach' && g0.hat && JSON.stringify(g0.checks) === JSON.stringify({ [checkId]: true }), g0);
+        await look(tag + ': wide view, hat in hand', false);
+        await go('lost'); await look(tag + ': close-up, hat in hand', false);
+        await go('fedora'); await look(tag + ': showing it to the attendant', false);
+        await go(leave ? 'leave' : 'keep');
+        const g1 = await game();
+        check(B, 'hat', tag + ': ' + (leave ? 'it is no longer carried' : 'it is still carried'), g1.node === 'ch7_lost_property' && g1.hat === !leave, g1);
+        await look(tag + ': close-up', leave);
+        await go('back'); await look(tag + ': wide view', leave);
+        await reload(); await look(tag + ': wide view after a reload', leave);
+        await go('lost'); await look(tag + ': close-up on a second visit', leave);
+        await reload(); await look(tag + ': close-up after a reload', leave);
+        // The periscope on the same playthrough: its own detail goes, and the hat stays as it was.
+        await go('unclaimed'); await look(tag + ': the unclaimed shelf', leave);
+        await go('take'); const g2 = await game();
+        check(B, 'hat', tag + ': the periscope is taken on the same playthrough', g2.scope && !g2.wood, g2);
+        await look(tag + ': the unclaimed shelf, periscope taken', leave, ['periscope_taken']);
+        await go('leave'); await go('back'); await look(tag + ': wide view, periscope taken', leave, ['periscope_taken']);
+        if (!leave) continue;
+        // SYNTHETIC, and the only such step: the waiting ball belongs to another errand (the pneumatic post), so its flag is
+        // set in this genuine save, to see all three details on the counter at once.
+        const raw = JSON.parse(await page.evaluate((k) => localStorage.getItem(k), KEY));
+        raw.state.flags.ch7_wood_in_transit = true;
+        await imagesIdle(page); await page.goto(BASE + SEED); await page.evaluate(([k, v]) => { localStorage.clear(); localStorage.setItem(k, v); }, [KEY, JSON.stringify(raw)]);
+        await page.goto(BASE + '/game/index.html?nomenu'); await ready(page); await settle(page);
+        await look('SYNTHETIC ball flag, ' + tag + ': wide view, ball waiting and periscope taken', true, ['periscope_taken', 'wood']);
+        await go('lost'); await look('SYNTHETIC ball flag, ' + tag + ': close-up, ball waiting and periscope taken', true, ['periscope_taken', 'wood']);
+      }
+      // Never tried.
+      await load(page, WAYS[0][3]); await settle(page); await go('decline');
+      await look('hat left to its journey: wide view', false); await go('lost'); await look('hat left to its journey: close-up', false);
+      // Tried and missed: a playthrough whose own REACH roll fails, found with the game's rules among the review starts.
+      const miss = (() => {
+        for (const id of Object.keys(START).filter((k) => /^ch7-/.test(k))) {
+          const m = Rules.migrate(story, START[id].save); if (!m.ok || m.state.chapter !== CH) continue;
+          let q = [{ s: m.state, path: [] }]; const seen = new Set([m.state.node]);
+          for (let d = 0; d < 7 && q.length; d++) {
+            const nq = [];
+            for (const c of q) {
+              if (c.s.node === 'ch7_business_hat' && !c.s.flags.ch7_hat_attempted) { const r = Rules.step(story, c.s, { choice: 'reach' }).state; if (!r.checks.ch7_hat_retrieval_reach.ok) return { id, path: c.path }; continue; }
+              if (N[c.s.node].end) continue;
+              for (const k of Rules.view(story, c.s).cards) { if (k.locked) continue; let r; try { r = Rules.step(story, c.s, { choice: k.id }).state; } catch (e) { continue; } if (r.chapter !== CH || seen.has(r.node)) continue; seen.add(r.node); nq.push({ s: r, path: c.path.concat(k.id) }); }
+            }
+            q = nq;
+          }
+        }
+        return null;
+      })();
+      check(B, 'hat', 'a genuine playthrough whose REACH misses exists among the review starts', !!miss, miss);
+      if (miss) {
+        await load(page, miss.id); await settle(page); await pageOn(page); await settle(page);
+        for (const c of miss.path) await go(c);
+        await go('reach'); const gm = await game();
+        check(B, 'hat', 'REACH missed on this playthrough\'s own roll (' + miss.id + ' + ' + miss.path.join(' > ') + '): nothing is carried', gm.node === 'ch7_auto_approach' && !gm.hat && JSON.stringify(gm.checks) === JSON.stringify({ ch7_hat_retrieval_reach: false }), gm);
+        await look('missed: wide view', false); await go('lost'); await look('missed: close-up', false); await reload(); await look('missed: close-up after a reload', false);
+      }
+    }
+
     // coverage ---------------------------------------------------------------------------------------------------------
     // The monorail booth and pneumatic dispatch frames show behind their conversations (the scene aperture shows the scene in
     // every mode); the information desk reuses the concourse frame.
     const want = PROV.images.map((i) => i.path);
     const missed = want.filter((p) => !shown.has(p));
     check(B, 'coverage', 'every Chapter 7 image of the provenance (' + want.length + ': scenes, states, portraits, the whole view, Focus, items, deaths) was shown and pixel-compared (items: decoded at native size)', !missed.length, missed);
-    const refs = COND.references.filter((r) => !r.unbound).map((r) => r.path);
+    const refs = COND.references.filter((r) => !r.unbound).map((r) => r.path)
+      .concat(require('./final_release.js').added.filter((r) => r.path.includes('/Ch7_')).map((r) => r.path)); // + the counter details and selector close-ups (docs/121, FR62, FR63)
     const refMissed = refs.filter((p) => !shown.has(p) && !typed.has(p));
     check(B, 'coverage', 'every bound conditional reference (' + refs.length + ') was on screen: ' + refs.filter((p) => shown.has(p)).length + ' at rest (pixel-compared), the rest as their text beat typed', !refMissed.length, refMissed);
     check(B, 'coverage', 'no unbound result cue (owner ruling 4) was ever on screen', COND.references.filter((r) => r.unbound).every((r) => !shown.has(r.path) && !typed.has(r.path)));

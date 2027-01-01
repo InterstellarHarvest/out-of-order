@@ -20,7 +20,7 @@
 //               four consumed components ever leave; every other carried item is still held at the front door
 //   items       the three new items: art, copy, READ; acquisition and spending rules; the selector handle and the inherited kit
 //   deaths      each fatality on a real playthrough: its popup, RETRY and CHECKPOINT restore points
-//   exit        the front door: END CHAPTER 8., one CONTINUE into Chapter 9 (docs/119; BEGIN AGAIN until it existed)
+//   exit        the front door: one CONTINUE into Chapter 9 (docs/119; BEGIN AGAIN until it existed)
 //   walk        the importer's Chapter 8 policy (fourth barrier, walked exhaustively from its arrival profiles)
 //   saves       Chapter 7 saves written by game main b7a1d00 migrate into this build and cross into Chapter 8 carrying everything;
 //               every Chapter 8 review start saves and resumes to the identical state
@@ -35,6 +35,7 @@ const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '../..');
 const Rules = require('../js/rules.js');
+const FR = require('./final_release.js'); // the approved final release corrections (docs/121): FR64, FR65
 const { story, build } = require('../content/story.generated.js');
 
 const results = [];
@@ -53,7 +54,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // 4e59bec, the merge of PR #100 (story/ as 20586a4 of its branch).
 // docs/119: Chapter 9 integration, pinned to the storyboard review branch integration/ch09-gameplay-20261229 (its activation commit, the
 // last that changes story/). Chapter 8 changed only at the front door (the hand-off into Chapter 9).
-const LOCK_PIN = 'fa13b6e2a8a315a0915fd75d422d6d09ba74f7e9'; // storyboard main fa13b6e, the merge of PR #106 (the Chapter 9 art reconciliation, docs/119 section 13); before it d2776ee, the merge of PR #105; // before it: storyboard main 28b984b, the merge of PR #102: art filed by chapter and location (docs/118); before it: storyboard main, the merge of PR #101, the Chapter 8 art reconciliation (story/ as 8c953a4 of its branch)
+const LOCK_PIN = 'd4c8fd5f938e726aa4def0cd2321de10de8ea4c7'; // storyboard main d4c8fd5, the merge of PR #108: the ten chapters approved, for 1.0.0 (docs/137; story/ as 565fcb7 of its branch, the revision docs/136 rehearsed). Before it, the combined final release candidate (storyboard review branch integration/final-release-combined-20261231 db9718d, merged with PR #108; docs/124): the final release artwork (docs/121, reviewed alone at 78e3bfb), the final editorial revision (docs/122, reviewed alone at 62e8715) and the two corrections of 2026-12-31; before it: storyboard main fa13b6e, the merge of PR #106 (the Chapter 9 art reconciliation, docs/119 section 13); before it d2776ee, the merge of PR #105; // before it: storyboard main 28b984b, the merge of PR #102: art filed by chapter and location (docs/118); before it: storyboard main, the merge of PR #101, the Chapter 8 art reconciliation (story/ as 8c953a4 of its branch)
 const REGISTERED = '19aa3af918f32140cb9b6584225e7bb63ea7f458'; // the storyboard revision the PNGs were copied from
 const SHA_SET = '6ae42dd73b55d718b44e55dd385d9d63fa88a076a3ba156c40624f9c0b8aa3ce'; // sha256 of the 39 sorted native SHA-256s of CH8_APPROVED_ART_BINDINGS.json (approval 58ccbbf1)
 const WORDS_SHA = '64e0018be4700b1ac9a95d7aea7948e2c116e8a49bb18fa866168b663cd64a34'; // sha256 of story/chapters/chapter-08.draft.json before the sign paragraphs (game 65e8b1b): the owner-approved text
@@ -121,7 +122,7 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
     && /^[0-9a-f]{40}$/.test(i.source.commit) && /^docs\/chapter-08\/artwork\/review\//.test(i.source.path) && !/preview|_[2-9]x|enlarg/i.test(i.source.path) && i.source.gitBlob === i.gitBlob));
   const foot = imgs.find((i) => i.key === 'scenes:neighborhood/service_footway');
   check(g, 'the service footway is the approved C02 v02 frame; no v01 candidate is named', foot && foot.sha256 === FOOTWAY_V02 && /C02_service_footway_v02_/.test(foot.source.path) && !imgs.some((i) => /C02_[a-z_]*v01/.test(i.source.path)), foot && foot.source.path);
-  for (const i of imgs) {
+  for (const i of FR.current(imgs)) {
     const f = path.join(ROOT, i.path), ok = fs.existsSync(f), buf = ok ? fs.readFileSync(f) : Buffer.alloc(0), p = ok ? png(buf) : {}, rec = record(i.key);
     const alpha = ok && ALPHA.includes(i.kind) ? alphaValues(buf) : null;
     check(g, i.key + ': installed byte for byte at its suggested path, native ' + SIZE[i.kind].join('x') + (ALPHA.includes(i.kind) ? ' RGBA, binary alpha, no hidden colour' : ' opaque') + '; the record integrated at this path, its notes naming these bytes first',
@@ -132,7 +133,7 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
   const onDisk = [];
   const walkDir = (d) => fs.existsSync(path.join(ROOT, d)) && fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walkDir(d + '/' + e.name) : onDisk.push(d + '/' + e.name)));
   ['scenes', 'focus', 'items', 'deaths'].forEach((t) => walkDir('art/' + t + '/Ch8_there_goes_the_neighborhood'));
-  check(g, 'the Chapter 8 art folders hold exactly the 39 approved files, nothing else', same(onDisk.sort(), imgs.map((i) => i.path).concat(COND.references.map((r) => r.path)).sort()), onDisk.length);
+  check(g, 'the Chapter 8 art folders hold exactly the 39 approved files and the FR64 lighting band (docs/121), nothing else', same(onDisk.sort(), imgs.map((i) => i.path).concat(COND.references.map((r) => r.path), FR.added.filter((r) => r.path.includes('/Ch8_')).map((r) => r.path)).sort()) && onDisk.length === 40, onDisk.length);
 }
 
 // 2. Conditional artwork --------------------------------------------------------------------------------------------
@@ -157,7 +158,7 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
   check(g, 'scope: Prologue + Chapters 1-9 in the allowlist, the lock and the build; nothing unconsumed', same(CFG.chapters, all) && same(LOCK.chapters, all) && same(build.chapters.map((c) => c.id), all) && same(LOCK.notConsumed.chapters, []));
   check(g, 'the projection is pinned to storyboard ' + LOCK_PIN.slice(0, 7), LOCK.revision === LOCK_PIN, LOCK.revision);
   check(g, 'Chapter 8 keeps its canonical title and opens at ch8_arrival', (build.chapters.find((c) => c.id === CH) || {}).title === 'Chapter 8 — There Goes the Neighborhood' && C8.title === 'There Goes the Neighborhood' && C8.start === 'ch8_arrival');
-  check(g, 'no pending binding remains (Chapter 8 reconciled, docs/117 section 13; Chapter 9 too, docs/119 section 13); its conditional-art file is listed last', !('pendingArtBindings' in SET) && SET.conditionalArt.length === 4 && SET.conditionalArt[3] === COND_FILE);
+  check(g, 'no pending binding remains (Chapter 8 reconciled, docs/117 section 13; Chapter 9 too, docs/119 section 13); its conditional-art file is listed, before the final release corrections (docs/121)', !('pendingArtBindings' in SET) && SET.conditionalArt.length === 5 && SET.conditionalArt[3] === COND_FILE && SET.conditionalArt[4] === 'art/final_release.conditional-art.json');
   const prof = J('tools/story-import/ch08-arrival-profiles.json'), reads = new Set();
   scanJson(N, (k, v) => { if ((k === 'has' || k === 'lacks') && typeof v === 'string') reads.add(v); if ((k === 'show' || k === 'use') && v && typeof v === 'object' && !Array.isArray(v)) Object.keys(v).forEach((i) => reads.add(i)); });
   const kit = [...reads].filter((i) => !CH8_ITEMS.includes(i)).sort();
@@ -168,8 +169,8 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
 // 4. Build ------------------------------------------------------------------------------------------------------------
 {
   const g = 'build', mine = build.art.filter((a) => /neighborhood\/|\/ch8_/.test(a.path));
-  check(g, 'the build has the 34 story images (38 less the four deaths) integrated at their canonical paths, unbound, and B04a as a conditional reference; no binding remains in the build (Chapter 9 reconciled, docs/119 section 13)', mine.length === 35 && mine.filter((a) => a.conditional === COND_FILE).length === 1 && mine.filter((a) => !a.conditional && a.binding === undefined && a.status === 'integrated').length === 34 && build.art.every((a) => !a.binding || a.binding === 'art/home.provenance.json'), mine.length);
-  for (const i of PROV.images) {
+  check(g, 'the build has the 34 story images (38 less the four deaths) integrated at their canonical paths, unbound, B04a as a conditional reference and the FR64 lighting band as another (docs/121); no binding remains in the build (Chapter 9 reconciled, docs/119 section 13)', mine.length === 36 && mine.filter((a) => a.conditional === COND_FILE).length === 1 && mine.filter((a) => a.conditional === 'art/final_release.conditional-art.json').length === 1 && mine.filter((a) => !a.conditional && a.binding === undefined && a.status === 'integrated').length === 34 && build.art.every((a) => !a.binding || a.binding === 'art/home.provenance.json'), mine.length);
+  for (const i of FR.current(PROV.images)) {
     const b = build.art.filter((a) => a.path === i.path);
     if (i.kind === 'death-screen') check(g, i.key + ' left build.art (the death runtime shows it)', b.length === 0);
     else check(g, i.key + ' is built from its canonical path (no binding) at the approved bytes, integrated', b.length && b.every((a) => a.sha256 === i.sha256 && a.kind === i.kind && a.binding === undefined && a.status === 'integrated'));
@@ -205,16 +206,17 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
   const seen = new Set([C8.start]); for (const q = [C8.start]; q.length;) for (const e of actions(N[q.shift()])) for (const o of [e, e.pass, e.fail]) if (o && o.to && !seen.has(o.to)) { seen.add(o.to); q.push(o.to); }
   check(g, 'every node is linked from ch8_arrival and every link lands on a node', seen.size === 60 && [...seen].every((id) => N[id]));
   // The sign paragraphs (owner's final typography correction, docs/117 section 5): a standalone sign is a run in capitals only,
-  // except machine speech in quotation marks and the chapter-end line.
-  const val = (r) => (typeof r === 'string' ? r : r.desc || ''), isSign = (s) => /[A-Z]/.test(s) && !/[a-z]/.test(s) && s.trim()[0] !== '"' && s !== 'END CHAPTER 8.', joined = []; let signs = 0;
-  const runsOf = (id, a) => { if (!Array.isArray(a)) return; const cond = a.map((r, i) => (r.if ? i : -1)).filter((i) => i >= 0); signs += a.filter((r) => isSign(val(r))).length;
+  // except machine speech in quotation marks.
+  const val = (r) => (typeof r === 'string' ? r : r.desc || ''), isSign = (s) => /[A-Z]/.test(s) && !/[a-z]/.test(s) && s.trim()[0] !== '"', joined = []; let signs = 0;
+  const runsOf = (id, a) => { if (!Array.isArray(a)) return; if (a.some((r) => r.text !== undefined)) return a.forEach((r) => runsOf(id, [].concat(r.text !== undefined ? r.text : r))); const cond = a.map((r, i) => (r.if ? i : -1)).filter((i) => i >= 0); signs += a.filter((r) => isSign(val(r))).length;
     for (let m = 0; m < 1 << cond.length; m++) { const s = a.filter((r, i) => !cond.includes(i) || (m >> cond.indexOf(i)) & 1).map(val);
       for (let i = 1; i < s.length; i++) if ((isSign(s[i]) || isSign(s[i - 1])) && !/\n$/.test(s[i - 1]) && !/^\n/.test(s[i])) joined.push(id + ': ' + s[i - 1].slice(-30) + ' + ' + s[i].slice(0, 30)); } };
   Object.entries(N).forEach(([id, n]) => { runsOf(id, n.text); actions(n).forEach((e) => [e, e.pass, e.fail].forEach((o) => o && runsOf(id, o.result))); });
-  check(g, 'every standalone sign (54) is its own paragraph, whichever conditional runs are shown', signs === 54 && joined.length === 0, { signs, joined: joined.slice(0, 5) });
-  // docs/119: the one change since is the front door's card, its BEGIN AGAIN replaced by exactly one CONTINUE into Chapter 9. Put back, the
+  check(g, 'every standalone sign (56: 54, less the two arrival notices that became conditional paragraphs, plus their four variants) is its own paragraph, whichever conditional runs are shown', signs === 56 && joined.length === 0, { signs, joined: joined.slice(0, 5) });
+  // The chapter as it stood before the final editorial revision (docs/122, game/qa/editorial_revision.json, which holds every
+  // change since against its approved decision). docs/119: the one change since the sign paragraphs is the front door's card, its BEGIN AGAIN replaced by exactly one CONTINUE into Chapter 9. Put back, the
   // chapter hashes as approved.
-  const draft8 = J('story/chapters/chapter-08.draft.json'), doorNow = draft8.nodes.ch8_front_door.choices;
+  const draft8 = JSON.parse(require('./editorial_revision.js').fileBefore('story/chapters/chapter-08.draft.json')), doorNow = draft8.nodes.ch8_front_door.choices;
   draft8.nodes.ch8_front_door.choices = [{ id: 'begin_again', kind: 'system', text: 'BEGIN AGAIN', restart: true }];
   const edges = JSON.stringify(draft8, (k, v) => (typeof v === 'string' ? v.replace(/^\n\n|\n\n$/g, '') : v), 2) + '\n';
   check(g, 'without those blank lines, and with the front door\'s BEGIN AGAIN in place of its one CONTINUE into Chapter 9 (docs/119), the chapter is byte for byte the owner-approved text: no word, punctuation, capital, sign line break or logic changed', sha256(Buffer.from(edges)) === WORDS_SHA
@@ -229,25 +231,29 @@ const actions = (n) => n.choices.concat(...['show', 'use'].map((v) => Object.val
 // 6. Prologue - Chapter 7 against game main ---------------------------------------------------------------------------------
 {
   const g = 'earlier';
+  // The final editorial revision (docs/122) sits on top: its recorded parts, and only those, are put back as game main 7996ae8 built them.
+  // The story as it stood before the two approved revisions since (docs/124): the final editorial revision (docs/122) undone first, then the
+  // final release artwork corrections (docs/121). Each is undone exactly, and its own suite proves every change it made.
+  const storyBefore = require('./final_release.js').before(require('./editorial_revision.js').before(story));
   let main = null;
   try { const b = { module: { exports: {} } }; vm.runInNewContext(execFileSync('git', ['show', MAIN + ':game/content/story.generated.js'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }), b); main = Layout.relocate(b.module.exports.story); } catch (e) { main = null; }
   check(g, 'game main ' + MAIN.slice(0, 7) + '\'s build is readable (git)', !!main);
   if (main) {
-    check(g, 'Prologue and Chapters 1-6: every node identical to game main', Object.keys(main.chapters).filter((c) => c !== 'chapter-07').every((c) => same(story.chapters[c], main.chapters[c])));
-    const m7 = main.chapters['chapter-07'].nodes, changed = Object.keys(N7).filter((id) => !same(N7[id], m7[id])), was = m7.ch7_final_exit, now = N7.ch7_final_exit;
-    check(g, 'Chapter 7: only ch7_final_exit changed', same(changed, ['ch7_final_exit']) && same(Object.keys(N7), Object.keys(m7)), changed);
+    check(g, 'Prologue and Chapters 1-6: every node identical to game main', Object.keys(main.chapters).filter((c) => c !== 'chapter-07').every((c) => same(storyBefore.chapters[c], main.chapters[c])));
+    const m7 = main.chapters['chapter-07'].nodes, changed = Object.keys(storyBefore.chapters['chapter-07'].nodes).filter((id) => !same(storyBefore.chapters['chapter-07'].nodes[id], m7[id])), was = m7.ch7_final_exit, now = storyBefore.chapters['chapter-07'].nodes.ch7_final_exit;
+    check(g, 'Chapter 7: only ch7_final_exit changed', same(changed, ['ch7_final_exit']) && same(Object.keys(storyBefore.chapters['chapter-07'].nodes), Object.keys(m7)), changed);
     check(g, 'ch7_final_exit: its one BEGIN AGAIN became exactly one CONTINUE into chapter-08; narration unchanged', same(Object.assign({}, now, { choices: null }), Object.assign({}, was, { choices: null })) && was.choices.length === 1 && was.choices[0].restart === true
       && same(now.choices, [{ id: 'continue_to_chapter_08_ch7_final_exit', kind: 'continue', text: 'CONTINUE', chapter: CH }]));
     // Chapter 9's own assets and flags (home/*, ch9_*; docs/119) are validate_ch09.js's; it adds no item and no cast entry.
     const keep = (st) => { const a = JSON.parse(JSON.stringify(st.assets)); ['scenes', 'portraits', 'focus', 'sceneStates', 'artStates'].forEach((k) => Object.keys(a[k] || {}).forEach((x) => { if (/neighborhood\/|^home\//.test(x)) delete a[k][x]; })); return a; };
-    check(g, 'every earlier asset binding is unchanged; Chapter 8 only adds its own', same(keep(story), keep(main)));
-    check(g, 'earlier items and cast unchanged; Chapter 8 adds exactly its three items and no cast', Object.keys(main.items).every((k) => same(story.items[k], main.items[k])) && same(Object.keys(story.items).filter((k) => !main.items[k]).sort(), CH8_ITEMS.slice().sort()) && same(main.cast, story.cast));
-    const f0 = main.initialState.flags, f1 = story.initialState.flags, add = Object.keys(f1).filter((f) => !(f in f0) && !/^ch9_/.test(f));
+    check(g, 'every earlier asset binding is unchanged; Chapter 8 only adds its own', same(keep(storyBefore), keep(main)));
+    check(g, 'earlier items and cast unchanged; Chapter 8 adds exactly its three items and no cast', Object.keys(main.items).every((k) => same(storyBefore.items[k], main.items[k])) && same(Object.keys(storyBefore.items).filter((k) => !main.items[k]).sort(), CH8_ITEMS.slice().sort()) && same(main.cast, storyBefore.cast));
+    const f0 = main.initialState.flags, f1 = storyBefore.initialState.flags, add = Object.keys(f1).filter((f) => !(f in f0) && !/^ch9_/.test(f));
     check(g, 'initial flags only gain Chapter 8\'s (40)', Object.keys(f0).every((f) => same(f1[f], f0[f])) && add.length === 40 && add.every((f) => /^ch8_/.test(f)), add.length);
     // Every earlier art file, not only those the build names.
     const ls = (rev) => execFileSync('git', ['ls-tree', '-r', rev, 'art'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }).trim().split('\n').map((l) => l.split(/\s+/)).filter((x) => /\.png$/.test(x[3])).map((x) => [x[3], x[2]]);
-    const old = ls(MAIN), bad = old.filter(([p, blob]) => { const f = path.join(ROOT, Layout.now(p)); return !fs.existsSync(f) || gitBlob(fs.readFileSync(f)) !== blob; });
-    check(g, 'every earlier approved PNG is byte for byte game main\'s (' + old.length + ' files)', old.length > 500 && bad.length === 0, bad.slice(0, 5));
+    const old = ls(MAIN), bad = old.filter(([p, blob]) => { const f = path.join(ROOT, Layout.now(p)); return !fs.existsSync(f) || gitBlob(fs.readFileSync(f)) !== FR.gitBlob(Layout.now(p), blob); });
+    check(g, 'every earlier approved PNG is byte for byte game main\'s, but for the recorded corrections (' + old.length + ' files)', old.length > 500 && bad.length === 0, bad.slice(0, 5));
   }
 }
 
@@ -257,7 +263,7 @@ const S8 = STARTS.filter((s) => /^ch8-/.test(s.id)), BRIDGES = S8.filter((s) => 
 const restore = (id) => { const m = Rules.migrate(story, START[id].save); if (!m.ok) throw new Error(id + ': ' + m.reason); return m; };
 // In play: a sign in the transcript is never drawn in one paragraph with other text (every start's next input, and the four full walks).
 {
-  const isSign = (t) => /[A-Z]/.test(t) && !/[a-z]/.test(t) && t[0] !== '"' && t !== 'END CHAPTER 8.', bad = []; let n = 0;
+  const isSign = (t) => /[A-Z]/.test(t) && !/[a-z]/.test(t) && t[0] !== '"', bad = []; let n = 0;
   for (const s of STARTS.filter((x) => /^ch8-/.test(x.id))) { const s0 = restore(s.id).state; let s1 = s0; for (const i of s.next ? [s.next] : [{ choice: 'continue_to_chapter_08_ch7_final_exit' }].concat(s.route)) s1 = Rules.step(story, s1, i).state;
     for (const e of s1.transcript.slice(s0.transcript.length)) { const t = e.runs.map((r) => r.text), q = t.filter(isSign); n += q.length; if (q.length && t.length > 1) bad.push(s.id + ': ' + t.join(' | ').slice(0, 120)); } }
   check('narrative', 'in play, every sign is written to the transcript as its own paragraph', n > 100 && bad.length === 0, { n, bad: bad.slice(0, 5) });
@@ -405,7 +411,7 @@ const enter = (s) => Rules.step(story, s, { choice: Rules.view(story, s).cards[0
   const g = 'exit', s = START['ch8-node-front-door'], st = step(restore(s.id).state, s.next), v = Rules.view(story, st);
   const shown = st.transcript.filter((e) => e.node === 'ch8_front_door' && e.src === 'text').map((e) => e.runs.map((x) => x.text).join(' ')).join('\n');
   check(g, 'one way leads to the front door (the lighting, passed)', same(Object.keys(N).filter((id) => N[id].choices.some((c) => c.to === 'ch8_front_door')), ['ch8_lighting_passed']));
-  check(g, 'the front door says END CHAPTER 8. and offers only CONTINUE into Chapter 9 (docs/119); no death popup is defined for it', st.node === 'ch8_front_door' && v.end && v.cards.length === 1 && v.cards[0].kind === 'continue' && v.cards[0].text === 'CONTINUE' && enter(st).state.chapter === 'chapter-09' && enter(st).state.node === story.chapters['chapter-09'].start && /END CHAPTER 8\.$/.test(shown.trim()) && !D8.some((e) => e.id === CH + ':ch8_front_door'), shown.slice(-80));
+  check(g, 'the front door names no chapter (docs/122) and offers only CONTINUE into Chapter 9 (docs/119); no death popup is defined for it', st.node === 'ch8_front_door' && v.end && v.cards.length === 1 && v.cards[0].kind === 'continue' && v.cards[0].text === 'CONTINUE' && enter(st).state.chapter === 'chapter-09' && enter(st).state.node === story.chapters['chapter-09'].start && !/END CHAPTER/.test(shown) && !D8.some((e) => e.id === CH + ':ch8_front_door'), shown.slice(-80));
 }
 
 // 14. Walk policy -------------------------------------------------------------------------------------------------------------

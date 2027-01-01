@@ -17,9 +17,15 @@
 // SETTINGS shows the two real switches of js/settings.js on the kiosk screen (chapter printer on / off; motion
 // follow system / reduced), saved at once. CREDITS pages through verified attribution only. No sound.
 //
-// open({ save }) -> Promise<{ action: 'continue' | 'new' }>; body data-ready is 'menu' once it shows. save: 'none' |
-// 'ok' | 'refused' (from a read-only probe). CONTINUE resolves only for a loadable save; NEW GAME over a save asks once
-// on the kiosk screen (NEW GAME again to confirm; CONTINUE or Escape keeps the save). close() removes the layer.
+// open({ save, prepare, ask }) -> Promise<{ action: 'continue' | 'new' }>; body data-ready is 'menu' once it shows. save:
+// 'none' | 'ok' | 'refused' | 'unreadable' (from a read-only probe). CONTINUE resolves only for a loadable save; NEW GAME
+// over a save asks once on the kiosk screen (NEW GAME again to confirm, not by a double click; CONTINUE or Escape keeps the save). close()
+// removes the layer.
+// prepare(action, { unsaved }) -> Promise<{ ok } | { ok: false, why, status }> gets the visit ready (js/story-flow.js
+// F.prepare; docs/120), and the menu is only left once it has. When the record changed meanwhile the menu shows what is
+// there now. When the new visit cannot be saved the screen asks a question of its own (ask: opens on it): two lines of the
+// screen answer it, NO first and focused. The plates do not answer it, and a held key answers nothing, so neither a
+// repeated press of NEW GAME nor its earlier confirmation is ever taken for consent.
 (function () {
   'use strict';
   var G = window.CYOA_GAME;
@@ -48,9 +54,23 @@
     // The replacement confirmation stays compact.
     ok: 'VISITOR RECORD ON FILE.\n\nCONTINUE YOUR VISIT,\nOR BEGIN A NEW ONE.',
     none: 'NO VISITOR RECORD ON FILE.\n\nPRESS NEW GAME\nTO BEGIN YOUR VISIT.',
-    refused: 'YOUR VISITOR RECORD\nCOULD NOT BE READ.\n\nIT HAS BEEN SET ASIDE.\nPRESS NEW GAME.',
-    confirm: 'A NEW VISIT REPLACES\nTHE RECORD ON FILE.\nNEW GAME: CONFIRM.\nCONTINUE: KEEP IT.'
+    // refused: owner-approved wording 2026-12-30 (final release register FR70).
+    refused: 'YOUR VISITOR RECORD\nCOULD NOT BE READ.\n\nPRESS NEW GAME\nTO BEGIN A NEW VISIT.',
+    confirm: 'A NEW VISIT REPLACES\nTHE RECORD ON FILE.\nNEW GAME: CONFIRM.\nCONTINUE: KEEP IT.',
+    // docs/120. unreadable: the browser does not let records be read, so nothing is said about what they hold.
+    unreadable: 'VISITOR RECORDS\nCANNOT BE REACHED.\n\nPRESS NEW GAME\nTO BEGIN YOUR VISIT.',
+    changed: 'THE RECORD ON FILE\nHAS CHANGED.\n\nCONTINUE YOUR VISIT,\nOR BEGIN A NEW ONE.'
   };
+  // The separate question before a visit that will not be saved, by why it cannot be (F.prepare). kept: owner-approved.
+  var ASK = {
+    kept: 'YOUR VISITOR RECORD\nCANNOT BE REPLACED.\nYOUR EXISTING RECORD WILL BE KEPT.\nBEGIN WITHOUT SAVING?',
+    unreadable: 'VISITOR RECORDS\nCANNOT BE REACHED.\n\nBEGIN WITHOUT SAVING?',
+    nofile: 'YOUR VISIT\nCANNOT BE SAVED.\n\nBEGIN WITHOUT SAVING?'
+  };
+  var ANSWERS = [
+    { key: 'stay', text: 'NO: GO BACK.', aria: 'No, go back' },
+    { key: 'unsaved', text: 'YES: BEGIN UNSAVED.', aria: 'Yes, begin without saving' }
+  ];
   // CREDITS: verified attribution only. The three typefaces the game draws with, from their committed SIL OFL 1.1
   // licence files (art/ui/fonts/licenses). No author, studio or contributor is named that the repository does not
   // record (docs/113). [heading, body, ...]; the screen's letterforms have no quotation marks or parentheses.
@@ -81,6 +101,7 @@
 
   var reduced = false;
   var root = null;
+  var release = null; // gives the stage back (js/stage.js, G.isolate)
 
   function url(name) { return G.url(DIR + 'sprites/' + name + '.png'); }
   // Everything the menu shows is decoded before it appears (G.decodeImages; one request per url).
@@ -124,14 +145,15 @@
   function open(opts) {
     var save = (opts && opts.save) || 'none';
     reduced = G.settings ? G.settings.reducedMotion() : !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    return G.decodeImages(images()).then(function () {
-      return new Promise(function (resolve) { build(save, resolve); });
+    return G.watch(G.decodeImages(images())).then(function () {
+      return new Promise(function (resolve, reject) { build(save, resolve, reject, (opts && opts.prepare) || null, (opts && opts.ask) || null); });
     });
   }
 
-  function build(save, resolve) {
+  function build(save, resolve, fail, prepare, ask) {
     var stage = document.getElementById('stage');
-    root = el('div', 'main-menu', stage, { id: 'mainMenu', role: 'dialog', 'aria-label': 'Out of Order' });
+    root = el('div', 'main-menu', stage, { id: 'mainMenu', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Out of Order' });
+    release = G.isolate ? G.isolate(root) : null; // the game is already on the stage under it (docs/128)
     var kiosk = el('div', 'menu-canvas', root);
     var s = Math.max(1920 / W, 1080 / H);
     kiosk.style.transform = 'translate(' + ((1920 - W * s) / 2) + 'px,' + ((1080 - H * s) / 2) + 'px) scale(' + s + ')';
@@ -142,7 +164,7 @@
     off.style.opacity = '1'; on.style.opacity = '0';
     var letters = G.image('menu:bitmap-letterforms'); // decoded by open(): drawn at once
 
-    var state = { phase: 'starting', confirm: false, done: false, mode: 'status', page: 0, settingsShown: false };
+    var state = { phase: 'starting', confirm: false, busy: false, done: false, mode: 'status', page: 0, settingsShown: false };
     var buttons = {};
     // A physical plate: its own approved sprites for every look (hover and keyboard focus share the hover light; no
     // outline). base: sprite prefix; looks it lacks (SETTINGS has no blank or disabled) are never asked of it.
@@ -159,7 +181,8 @@
       b.addEventListener('blur', function () { p.hover = false; p.down = false; paintPlate(p); });
       b.addEventListener('pointerdown', function () { if (p.enabled) { p.down = true; paintPlate(p); } });
       b.addEventListener('pointerup', function () { p.down = false; paintPlate(p); });
-      b.addEventListener('click', function () { if (p.enabled) press(key); });
+      // The second half of a double click (the browser's own count) confirms nothing.
+      b.addEventListener('click', function (e) { if (p.enabled && !p.held && !(state.confirm && e.detail > 1)) press(key); });
       buttons[key] = p;
       paintPlate(p); // not focusable until its circuit lights it
       return p;
@@ -168,15 +191,17 @@
     // loadable save stays disabled.
     function paintPlate(p) {
       var look = p.look;
-      if (p.lit && p.enabled) look = p.down ? 'pressed' : p.hover ? 'hover' : 'lit';
+      if (p.lit && p.held) look = 'lit'; // the screen is asking; this plate does not answer
+      else if (p.lit && p.enabled) look = p.down ? 'pressed' : p.hover ? 'hover' : 'lit';
       else if (p.lit && !p.enabled) look = 'disabled';
       var src = url(p.base + '-' + look);
       if (p.img.getAttribute('src') !== src) p.img.setAttribute('src', src);
       p.node.dataset.look = look;
-      p.node.setAttribute('aria-disabled', p.lit && p.enabled ? 'false' : 'true');
-      p.node.tabIndex = p.lit && p.enabled ? 0 : -1;
+      p.node.setAttribute('aria-disabled', p.lit && p.enabled && !p.held ? 'false' : 'true');
+      p.node.tabIndex = p.lit && p.enabled && !p.held ? 0 : -1;
     }
-    var cont = plate('continue', 'continue', save === 'ok' ? 'Continue' : 'Continue (no saved game)');
+    var contLabel = function () { return save === 'ok' ? 'Continue' : save === 'unreadable' ? 'Continue (saved games cannot be read)' : 'Continue (no saved game)'; };
+    var cont = plate('continue', 'continue', contLabel());
     var neu = plate('newGame', 'new-game', 'New game');
 
     // The kiosk screen: the manifest's 428x506 readout canvas over the readout rectangle.
@@ -283,6 +308,77 @@
     function hideSwitches() {
       if (state.mode === 'settings') state.mode = 'leaving';
       switches.forEach(function (sw) { sw.node.hidden = true; sw.node.tabIndex = -1; });
+      hideAsk();
+    }
+
+    // The question before an unsaved visit: its text, then NO and YES as two rows of the screen (real buttons, drawn as
+    // the SETTINGS switches are).
+    var answers = ANSWERS.map(function (a, i) {
+      var b = el('button', 'menu-answer', screen, { type: 'button', 'aria-label': a.aria, 'data-answer': a.key });
+      b.style.left = (SCREEN.x / 2 - 4) + 'px';
+      b.style.top = ((SCREEN.top + (SCREEN.lines - 2 + i) * SCREEN.pitch - 8) / 2) + 'px';
+      b.style.width = (SCREEN.width / 2 + 8) + 'px';
+      b.style.height = (SCREEN.pitch / 2) + 'px';
+      b.hidden = true;
+      b.tabIndex = -1;
+      b.addEventListener('focus', paintAsk);
+      b.addEventListener('blur', paintAsk);
+      b.addEventListener('click', function () {
+        if (state.mode !== 'asking' || state.busy || state.done) return;
+        hideAsk();
+        if (a.key === 'unsaved') return begin('new', true);
+        rest();
+      });
+      return b;
+    });
+    function paintAsk() {
+      if (state.mode !== 'asking') return;
+      var lines = wrap(ASK[state.ask]).map(function (t) { return { text: t, ink: 'cream' }; });
+      while (lines.length < SCREEN.lines - ANSWERS.length) lines.push({ text: '' });
+      ANSWERS.forEach(function (a, i) { lines.push({ text: a.text, ink: document.activeElement === answers[i] ? 'cream' : 'dim' }); });
+      paintScreen(lines);
+    }
+    function showAsk(why) {
+      stopTyping();
+      state.mode = 'asking';
+      state.ask = why;
+      state.confirm = false; root.dataset.confirm = 'false';
+      root.dataset.screen = 'asking';
+      root.dataset.ask = why;
+      screen.dataset.text = ASK[why];
+      spoken.textContent = ASK[why].replace(/\n+/g, ' ');
+      neu.held = true; paintPlate(neu);
+      answers.forEach(function (b) { b.hidden = false; b.tabIndex = 0; });
+      lowerOn(true);
+      answers[0].focus({ preventScroll: true });
+      paintAsk();
+    }
+    function hideAsk() {
+      if (state.mode === 'asking') state.mode = 'leaving';
+      delete root.dataset.ask;
+      neu.held = false; paintPlate(neu);
+      answers.forEach(function (b) { b.hidden = true; b.tabIndex = -1; });
+    }
+    // Back at the status, on the plate it offers.
+    function rest() { showStatus(); (save === 'ok' ? cont : neu).node.focus({ preventScroll: true }); }
+
+    // Leaves the menu once the visit is ready; otherwise nothing has been replaced, and the screen says what stands.
+    function begin(action, unsaved) {
+      if (!prepare) return finish(action);
+      state.busy = true;
+      prepare(action, { unsaved: !!unsaved }).then(function (r) {
+        state.busy = false;
+        if (r.ok) return finish(action);
+        var could = save !== 'unreadable'; // what the player was told a moment ago
+        save = r.status;
+        root.dataset.save = save;
+        cont.node.setAttribute('aria-label', contLabel());
+        cont.enabled = save === 'ok'; paintPlate(cont);
+        state.confirm = false; root.dataset.confirm = 'false';
+        if (r.why !== 'changed') return showAsk(r.why);
+        type(save === 'ok' && could ? TEXT.changed : TEXT[save]);
+        (save === 'ok' ? cont : neu).node.focus({ preventScroll: true });
+      }, function (err) { state.done = true; fail(err); });
     }
 
     // CREDITS behind the red light: one page per press, then back to the status.
@@ -303,7 +399,8 @@
       lines.push({ text: (page + 1) + '/' + CREDITS.length + '  RED LIGHT: ' + (page + 1 < CREDITS.length ? 'NEXT' : 'CLOSE'), ink: 'dim' });
       paintScreen(lines);
       screen.dataset.text = 'CREDITS ' + (page + 1);
-      spoken.textContent = 'Credits, page ' + (page + 1) + ' of ' + CREDITS.length + '. ' + p.join(' ').toLowerCase();
+      spoken.textContent = 'Credits, page ' + (page + 1) + ' of ' + CREDITS.length + '. ' + p.join(' ').toLowerCase()
+        + (page + 1 < CREDITS.length ? ' Press Credits again for the next page.' : ' Press Credits again to close.'); // what the footer's drawing says (docs/131)
     }
 
     // The narrow lower display (SETTINGS) and the red light (CREDITS): shown once the status is typed.
@@ -351,8 +448,9 @@
     }
 
     function press(key) {
-      if (state.done || state.phase !== 'ready') return;
+      if (state.done || state.busy || state.phase !== 'ready') return;
       if (key === 'settings') {
+        hideAsk();
         if (state.mode === 'settings') { hideSwitches(); showStatus(); lower.node.focus({ preventScroll: true }); return; }
         state.confirm = false; root.dataset.confirm = 'false';
         return showSettings();
@@ -364,14 +462,16 @@
         state.confirm = false; root.dataset.confirm = 'false';
         return showCredits(0);
       }
+      var asking = state.mode === 'asking';
       hideSwitches();
       if (key === 'continue') {
+        if (asking) return rest(); // keep it
         if (state.confirm) { state.confirm = false; root.dataset.confirm = 'false'; type(TEXT[save]); neu.node.focus({ preventScroll: true }); return; }
         if (save !== 'ok') return;
-        return finish('continue');
+        return begin('continue');
       }
       if (save === 'ok' && !state.confirm) { state.confirm = true; root.dataset.confirm = 'true'; type(TEXT.confirm); return; }
-      finish('new');
+      begin('new');
     }
     function finish(action) {
       state.done = true;
@@ -387,6 +487,7 @@
     // Escape cancels the replace confirmation, or leaves SETTINGS / CREDITS for the status.
     function focusables() {
       var list = [cont, neu].filter(function (p) { return p.enabled; }).map(function (p) { return p.node; });
+      if (state.mode === 'asking') list = (cont.enabled ? [cont.node] : []).concat(answers);
       if (state.mode === 'settings') switches.forEach(function (sw) { list.push(sw.node); });
       if (lower.enabled) list.push(lower.node);
       if (lightOn) list.push(light);
@@ -394,8 +495,12 @@
     }
     function onKey(e) {
       if (state.done) return;
+      // A key held down presses once.
+      if (e.repeat && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return; }
+      if (state.busy) return;
       if (e.key === 'Escape') {
-        if (state.confirm) { e.preventDefault(); press('continue'); }
+        if (state.mode === 'asking') { e.preventDefault(); hideAsk(); rest(); }
+        else if (state.confirm) { e.preventDefault(); press('continue'); }
         else if (state.mode === 'settings') { e.preventDefault(); hideSwitches(); showStatus(); lower.node.focus({ preventScroll: true }); }
         else if (state.mode === 'credits') { e.preventDefault(); showStatus(); light.focus({ preventScroll: true }); }
       } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && state.phase === 'ready') {
@@ -412,9 +517,11 @@
     root.dataset.save = save;
     root.dataset.screen = 'status';
     root.dataset.lower = 'off';
+    if (window.CYOA_RECOVERY) window.CYOA_RECOVERY.ready(); // the loading cover goes as the menu comes (game/index.html)
     document.body.dataset.ready = 'menu'; // the menu is on the stage, decoded (the game itself is not started yet)
     if (reduced) {
       settleAll();
+      if (ask && ASK[ask]) return showAsk(ask);
       type(TEXT[save], true);
       (save === 'ok' ? cont : neu).node.focus({ preventScroll: true });
       return;
@@ -433,6 +540,7 @@
     });
     cues.push([TIMING.startReadout, function () {
       settleAll();
+      if (ask && ASK[ask]) return showAsk(ask);
       type(TEXT[save], false);
       (save === 'ok' ? cont : neu).node.focus({ preventScroll: true });
     }]);
@@ -448,10 +556,12 @@
   function close() {
     if (root && root.parentNode) root.parentNode.removeChild(root);
     root = null;
+    if (release) release();
+    release = null;
   }
 
   G.mainMenu = {
     open: open, close: close, isOpen: function () { return !!root; }, images: images,
-    text: TEXT, credits: CREDITS, layout: LAYOUT, timing: TIMING, glyphs: { order: GLYPHS, ink: INK, cell: CELL }, wrap: wrap, screen: SCREEN
+    text: TEXT, ask: ASK, answers: ANSWERS, credits: CREDITS, layout: LAYOUT, timing: TIMING, glyphs: { order: GLYPHS, ink: INK, cell: CELL }, wrap: wrap, screen: SCREEN
   };
 })();

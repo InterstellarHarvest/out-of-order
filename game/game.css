@@ -55,6 +55,25 @@ body { background: #000; overflow: hidden; display: flex; align-items: center; j
 /* Locked cards (game issue #29): the approved card art and type, dimmed; no hover, press or focus feedback. */
 .hit.choice.locked { cursor: default; filter: grayscale(1) brightness(0.78); opacity: 0.72; }
 
+/* Real text for what is drawn on canvas (js/stage.js, G.readable): in the page for assistive technology, never drawn. */
+#stage .visually-hidden { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+
+/* Death popup controls, reached by keyboard: the light edge the notices' buttons have (js/save-notice.js), between the
+   button's own dark edge and a second one, so that it stands out on the pale panel. Never with the mouse. */
+#endPresentation button.hit:focus-visible { box-shadow: inset 0 0 0 4px #244348, inset 0 0 0 8px #f4efda, inset 0 0 0 12px #244348; }
+
+/* The mechanical controls, reached by keyboard (docs/129): the same light edge, thinner, along the control's own metal
+   frame and inside its box, so nothing moves. Only these: a filled slot, an arrow with
+   something its way, NOTES, FILES and the inspector's close button. Gone as soon as the mouse is used (js/stage.js). */
+#stage:not([data-pointer]) :is(#invWindow .slot[aria-disabled=false], #layer-inventory .arrow[aria-disabled=false],
+  #layer-utility .utility:is([data-action=notes], [data-action=files]), #inspectClose):focus-visible::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 0 2px #19393e, inset 0 0 0 5px #f4efda, inset 0 0 0 6px #19393e;
+}
+/* Some items reach nearly to the slot's edge: they are drawn over the mark. */
+#invWindow .slot:focus-visible { isolation: isolate; }
+#invWindow .slot:focus-visible .item-art { z-index: 1; }
+
 /* Choices show no focus or hover marker of any kind (docs/53). */
 
 /* Item-received slip (js/stage.js). PROVISIONAL, drawn in code until approved art exists. */
@@ -135,7 +154,10 @@ body { background: #000; overflow: hidden; display: flex; align-items: center; j
 .main-menu .menu-readout { position: absolute; pointer-events: none; }
 .main-menu .menu-readout canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 /* SETTINGS switches (over their screen rows) and the red light (CREDITS): physical controls, no outline or hover. */
-.main-menu .menu-switch, .main-menu .menu-light { position: absolute; margin: 0; padding: 0; border: 0; background: none; outline: none; cursor: pointer; pointer-events: auto; }
-.main-menu .menu-switch[hidden] { display: none; }
+.main-menu .menu-switch, .main-menu .menu-answer, .main-menu .menu-light { position: absolute; margin: 0; padding: 0; border: 0; background: none; outline: none; cursor: pointer; pointer-events: auto; }
+.main-menu .menu-switch[hidden], .main-menu .menu-answer[hidden] { display: none; }
 .main-menu .menu-light[aria-disabled=true] { cursor: default; }
-.main-menu .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+/* Reached by keyboard, the red light's metal rim lights up; the lamp itself is untouched. Never with the mouse. */
+.main-menu .menu-light:focus-visible { background: radial-gradient(circle, transparent 16px, #f4efda 16px 19px, #19393e 19px 21px, transparent 21px); }
+#saveNotice button { pointer-events: auto; }
+.main-menu .visually-hidden, #saveNotice .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }

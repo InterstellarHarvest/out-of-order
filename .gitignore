@@ -45,6 +45,13 @@ game/qa/locked_cards_screenshots/
 game/qa/main_menu_results.json
 game/qa/main_menu_qa_results.json
 game/qa/main_menu_screenshots/
+game/qa/save_store_results.json
+game/qa/save_integrity_qa_results.json
+game/qa/save_integrity_screenshots/
+
+# Final editorial revision QA run output (docs/122): never committed
+game/qa/editorial_qa_results.json
+game/qa/editorial_screenshots/
 
 # Presentation capabilities QA run output (storyboard docs/137): never committed
 game/qa/presentation_qa_results.json
@@ -53,3 +60,15 @@ game/qa/presentation_screenshots/
 # Local viewing clone of the public storyboard (tools/storyboard/serve.js); never committed
 tools/storyboard/local/
 tools/storyboard/Storyboard.app/
+
+# Asset loading and recovery QA output (docs/126): never committed
+game/qa/asset_recovery_qa_results.json
+game/qa/asset_recovery_screenshots/
+
+# Accessibility QA output (docs/128): never committed
+game/qa/accessibility_qa_results.json
+game/qa/accessibility_screenshots/
+
+# Loading and layout QA output (docs/130): never committed
+game/qa/loading_layout_qa_results.json
+game/qa/loading_layout_screenshots/

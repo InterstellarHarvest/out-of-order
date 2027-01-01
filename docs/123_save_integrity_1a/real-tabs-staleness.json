@@ -1,0 +1,50 @@
+{
+ "chromium inside": {
+  "rendererProcesses": 2,
+  "writes": 1000,
+  "writerMs": 15958,
+  "p50": 0,
+  "p99": 0,
+  "looks": 78611,
+  "behind": 0,
+  "ahead": 0,
+  "maxLagMs": 0,
+  "maxBehindBy": 0
+ },
+ "chromium claim": {
+  "rendererProcesses": 2,
+  "writes": 1000,
+  "writerMs": 16009,
+  "p50": 9.3,
+  "p99": 10.4,
+  "looks": 81539,
+  "behind": 982,
+  "ahead": 0,
+  "maxLagMs": 14.200000017881393,
+  "maxBehindBy": 1
+ },
+ "firefox inside": {
+  "rendererProcesses": null,
+  "writes": 1000,
+  "writerMs": 11471,
+  "p50": 0,
+  "p99": 0,
+  "looks": 12505,
+  "behind": 0,
+  "ahead": 0,
+  "maxLagMs": 0,
+  "maxBehindBy": 0
+ },
+ "firefox claim": {
+  "rendererProcesses": null,
+  "writes": 1000,
+  "writerMs": 15823,
+  "p50": 6,
+  "p99": 14,
+  "looks": 10837,
+  "behind": 993,
+  "ahead": 0,
+  "maxLagMs": 50,
+  "maxBehindBy": 1
+ }
+}

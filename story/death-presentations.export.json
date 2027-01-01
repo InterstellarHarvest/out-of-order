@@ -26,11 +26,11 @@
         "generatedPath": "art/deaths/Ch1_house_of_tomorrow/rest_assured_voluntary.png",
         "proposedPath": "art/deaths/Ch1_house_of_tomorrow/rest_assured_voluntary.png",
         "selectedSource": {
-          "repository": "InterstellarHarvest/CYOA",
-          "branch": "agent/rest-assured-death-visual-proof",
+          "repository": "InterstellarHarvest/out-of-order",
+          "branch": "agent/final-release-art-integration-20261230",
           "path": "art/deaths/Ch1_house_of_tomorrow/rest_assured_voluntary.png",
-          "gitBlob": "fe223d11d2b579777507762a2ddf885d6851d6c9",
-          "sha256": "7f469efa40548568af5dfe3c11602b9c6293282d9574caa5f36fc37113e72d9c",
+          "gitBlob": "97e702224aed661af559cac820e349c91bee4e1f",
+          "sha256": "ff3fe764d998506f5618f0833d6257f53dbe8fdd79158b654d46e0564e57609d",
           "dimensions": "314x206"
         }
       },
@@ -214,9 +214,9 @@
       },
       "title": "FINAL OCCUPANCY",
       "body": [
-        "The collection crew reports that Lot Fifty-Three has suffered considerable damage during removal. The associated toilet is declared beyond repair. Your restroom visit is recorded as COMPLETED. The auctioneer considers this an excellent example of customer satisfaction."
+        "Lot Fifty-Three is damaged beyond repair. Your restroom visit is recorded as COMPLETED. The auctioneer reports excellent customer satisfaction."
       ],
-      "narrativeBeat": "The collection crew reports that Lot Fifty-Three has suffered considerable damage during removal. The associated toilet is declared beyond repair. Your restroom visit is recorded as COMPLETED. The auctioneer considers this an excellent example of customer satisfaction.",
+      "narrativeBeat": "Lot Fifty-Three is damaged beyond repair. Your restroom visit is recorded as COMPLETED. The auctioneer reports excellent customer satisfaction.",
       "artwork": {
         "id": "grand_bellevue/final_occupancy",
         "status": "integrated",
@@ -280,9 +280,9 @@
       },
       "title": "FOLDED FOR CONVENIENCE",
       "body": [
-        "Lot Sixty-One has been successfully reduced to its transport dimensions. The collection crew reports that the unit is somewhat heavier than the manufacturer's specifications suggest. The auction clerk adds a note to the manifest: CONTENTS INCLUDED. No further inspection is deemed necessary."
+        "Lot Sixty-One has been reduced to its transport dimensions. The unit is somewhat heavier than specified. The auction clerk amends the manifest: CONTENTS INCLUDED."
       ],
-      "narrativeBeat": "Lot Sixty-One has been successfully reduced to its transport dimensions. The collection crew reports that the unit is somewhat heavier than the manufacturer's specifications suggest. The auction clerk adds a note to the manifest: CONTENTS INCLUDED. No further inspection is deemed necessary.",
+      "narrativeBeat": "Lot Sixty-One has been reduced to its transport dimensions. The unit is somewhat heavier than specified. The auction clerk amends the manifest: CONTENTS INCLUDED.",
       "artwork": {
         "id": "grand_bellevue/folded_for_convenience",
         "status": "integrated",
@@ -643,9 +643,9 @@
       },
       "title": "PLEASE REMAIN DISPERSED",
       "body": [
-        "The crust closes around your shoulders. THANK YOU FOR YOUR COOPERATION."
+        "The path will reopen in ten minutes. Please allow twenty-four hours for the pedestrian to set."
       ],
-      "narrativeBeat": "The crust closes around your shoulders. THANK YOU FOR YOUR COOPERATION.",
+      "narrativeBeat": "The path will reopen in ten minutes. Please allow twenty-four hours for the pedestrian to set.",
       "artwork": {
         "id": "security_park/please_remain_dispersed",
         "status": "integrated",

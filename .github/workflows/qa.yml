@@ -4,17 +4,17 @@
 #             run at the same time (game issue #43).
 #   content   Node only, ~5 min: the storyboard import (built + compared with the committed file), the
 #             storyboard sync, the glyph ink table, the rules, both route validators, the chapter art and
-#             route validators and the static asset checks. The story-import acceptance suite (~15-19 min)
-#             runs only when the change can affect the importer (tools/ci/changed-scope.js) and on manual
-#             chromium/full runs.
+#             route validators and the static asset checks. The story-import acceptance suite (the longest by far,
+#             about two hours hosted with the whole approved story, docs/138) runs last, and only when the change
+#             can affect the importer (tools/ci/changed-scope.js) and on manual chromium/full runs.
 #   browsers  Playwright, headless Linux: every browser suite, split into parallel shards (game issue #43,
 #             docs/105 section 6): each shard runs a few suites in ONE browser on its own runner (the layout lab
 #             runs with every selected browser in one shard, to compare them). AUTOMATIC on non-draft PRs affecting
 #             game, story, art, runtime labs or QA; also on release tags (v*) or a PR labeled
 #             full-browser-qa. Manual chromium/full runs remain available. Regular main pushes
 #             rely on the PR gate instead of paying for a second full browser run.
-#             The layout lab's 8 long-standing failures are
-#             allowed by exact name only (game/qa/known_failures/layout-lab.json); anything else fails.
+#             The layout lab may fail only by exact name
+#             (game/qa/known_failures/layout-lab.json), a list that is now empty (docs/130).
 #
 # When it runs (docs/105; GitHub Actions minutes are not to be spent on routine work):
 #   documentation-only change (docs/**, *.md, *.tsv)    nothing
@@ -70,6 +70,12 @@ concurrency:
 permissions:
   contents: read
 
+# docs/139: the full story walk needs more than the 2,080 MiB of JavaScript heap that Node 20 gave itself on some runners
+# (about 4 GB on others). This sets the ceiling for every job, every Node process a check starts, and the run on main that
+# a deploy waits for. It is a ceiling per process, not a reservation.
+env:
+  NODE_OPTIONS: --max-old-space-size=6144
+
 jobs:
   scope:
     # Draft PRs run nothing (docs/100 section 9, docs/105).
@@ -101,7 +107,7 @@ jobs:
     # Draft PRs run nothing (docs/100 section 9, docs/105).
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
-    # The story-import acceptance suite re-walks every reachable state per case (~15-19 min); it runs when
+    # The story-import acceptance suite re-walks every reachable state per case; it runs when
     # the change can affect the importer (tools/ci/changed-scope.js) and on every manual chromium/full run.
     # docs/114: Chapter 6's witness walk adds ~30 s to each of its ~54 builds (~33 min locally; the whole job ~36 min on
     # the development Mac, likely slower on a hosted runner), so the limit moves 45 -> 75 minutes. No check is skipped or weakened.
@@ -115,7 +121,12 @@ jobs:
     # every flag each step, which was most of the walk's time. Measured locally the story import takes ~40 min (was ~75)
     # and the whole job ~45 min, with every output byte-identical, so the limit returns to 75 minutes. No check is
     # skipped or weakened.
-    timeout-minutes: 75
+    # docs/134: 61 minutes on a hosted runner on 2026-12-30, and three validators more since: 75 -> 90. No check changes.
+    # docs/138: the approved story has twice the reachable states (179,540 -> 357,945), so the story import takes about twice as
+    # long (it was ~54 minutes hosted): 90 -> 150, for an estimated 120-130. No check is skipped or weakened.
+    # docs/139: the story import has not yet finished hosted on the approved story, and the same walk has varied by about a
+    # quarter between runs: 150 -> 180. No check changes.
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -126,6 +137,37 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      # Both copies (content, browsers) are the same. Fails only when the heap ceiling did not take effect (docs/139).
+      - name: Runner memory (Node, machine and container memory, effective heap ceiling; docs/139)
+        run: |
+          node <<'JS'
+          const os = require('os'), v8 = require('v8'), fs = require('fs'), { spawnSync } = require('child_process');
+          const NEED = 6144, mib = (n) => Math.round(n / 1048576), say = (k, what, v) => console.log(k.padEnd(12) + what + ': ' + v);
+          const read = (f) => { try { return fs.readFileSync(f, 'utf8').trim(); } catch (e) { return null; } };
+          const show = (what, v) => (v === null || v === undefined || v === '' ? say('unavailable', what, '-') : say('measured', what, v));
+          show('Node / V8', process.version + ' / ' + process.versions.v8);
+          show('system', os.type() + ' ' + os.release() + ' ' + process.arch);
+          show('runner image', [process.env.ImageOS, process.env.ImageVersion].filter(Boolean).join(' '));
+          show('logical CPUs', os.cpus().length);
+          show('machine memory', mib(os.totalmem()) + ' MiB, ' + mib(os.freemem()) + ' MiB available now');
+          const swap = /^SwapTotal:\s+(\d+)/m.exec(read('/proc/meminfo') || '');
+          show('swap', swap && mib(swap[1] * 1024) + ' MiB');
+          // The smallest memory.max from this process's control group (v2) up to the root.
+          const group = /^0::(\/.*)$/m.exec(read('/proc/self/cgroup') || ''), limits = [];
+          for (let d = group && group[1]; d; d = d === '/' ? null : d.replace(/\/[^/]*$/, '') || '/') { const m = read('/sys/fs/cgroup' + d + '/memory.max'); if (m) limits.push(m); }
+          const caps = limits.filter((m) => m !== 'max').map(Number);
+          show('container memory limit', limits.length ? (caps.length ? mib(Math.min(...caps)) + ' MiB' : 'none set') : null);
+          say('inferred', 'memory all processes share', mib(Math.min(os.totalmem(), ...caps)) + ' MiB');
+          show('requested heap option', (/--max[-_]old[-_]space[-_]size=\d+/.exec(process.env.NODE_OPTIONS || '') || [])[0]);
+          const heap = mib(v8.getHeapStatistics().heap_size_limit);
+          const kid = spawnSync(process.execPath, ['-p', 'require("v8").getHeapStatistics().heap_size_limit'], { encoding: 'utf8' });
+          const child = mib(Number(kid.stdout) || 0);
+          show('effective heap ceiling', heap + ' MiB; in a child process ' + child + ' MiB');
+          // Outside GitHub (tools/ci/run-local-qa.js) the workflow's setting is absent, so this only reports.
+          const ok = heap >= NEED && child >= NEED, fail = !ok && process.env.GITHUB_ACTIONS === 'true';
+          console.log((ok ? 'PASS the' : fail ? 'FAIL the' : 'NOTE not true here: the') + ' heap ceiling is at least ' + NEED + ' MiB here and in a child process');
+          if (fail) process.exitCode = 1;
+          JS
       # --verify builds story/ (the full import + reachability walk, as --check did) and compares the result
       # with the committed file: a build error or a stale/hand-edited file both fail here.
       - name: Generated story is up to date with story/ (builds it; not stale, not hand-edited)
@@ -147,9 +189,6 @@ jobs:
         run: node game/qa/validate_route.js --v2
       - name: Rules (story engine, fixtures, mutants)
         run: node game/qa/validate_story.js
-      - name: Story import acceptance (incl. Focus A, dice checks, content independence)
-        if: (github.event_name != 'workflow_dispatch' && needs.scope.outputs.story_import == 'true') || (github.event_name == 'workflow_dispatch' && inputs.scope != 'quick')
-        run: node game/qa/validate_story_import.js
       - name: Biology Park routes (engine; every Chapter 2 node and check outcome, gating, antidotes)
         run: node game/qa/validate_ch02_routes.js
       - name: Chapter 1 production art (29-image provenance, registry, state-dependent art on real routes)
@@ -172,10 +211,14 @@ jobs:
         run: node game/qa/validate_ch08.js
       - name: Chapter 9 Home, Sweet Home (12 approved PNGs vs provenance, both bathroom states at their nodes and the fatal node's cylinder, registry, build bindings, counts, approved popup and ending text, the six-second hold and what the validator refuses, Chapters 0-7 unchanged and Chapter 8 only its hand-off, the four engine files, Chapter 8 -> 9 bridge, every review target, ending C only on ch8_arrival_disputed across every state, every item rule, four check ids both ways, the death with RETRY / CHECKPOINT, exhaustive walk policy, 109 Chapter 8 saves of game main + Chapter 9 save / resume; docs/119)
         run: node game/qa/validate_ch09.js
+      - name: Final editorial revision (docs/122) - only the approved changes since game main 7996ae8, and a playthrough to each
+        run: node game/qa/editorial_revision.js && node game/qa/editorial_revision_routes.js --verify
       - name: Locked cards (only item-gated or attempted actions, never story-state guards; refused by the rules; view is pure; owner cases from docs/123; game issue #29)
         run: node game/qa/validate_locked_cards.js
       - name: Main menu art and design lock (20 approved v06 files vs the manifest, design lock, menu code uses the manifest geometry and timing; game issue #37)
         run: node game/qa/validate_main_menu.js
+      - name: Save store (backup before replacement, two tabs, every failure, the public site without development switches; docs/120)
+        run: node game/qa/validate_save_store.js
       - name: Death controls (restore points, attempt-scoped dice, saves; RETRY / CHECKPOINT rules)
         run: node game/qa/validate_death_controls.js
       - name: Presentation capabilities C1 text-led / C2 voice-led (import, validator, rules, gameplay-unchanged proof, mutants; storyboard docs/137)
@@ -184,8 +227,14 @@ jobs:
         run: node game/qa/validate_assets.js
       - name: Art folders (every story image in its chapter and location folder, the 712 moved images byte-identical, 579 saves from before the move; docs/118)
         run: node game/qa/validate_art_layout.js
+      - name: Final release artwork (22 approved files, the 19 corrections' bindings, the right picture on both sides of every condition; docs/121)
+        run: node game/qa/validate_final_release.js
       - name: CI artifact policy (upload paths match the artifact index; retention and conditions, docs/100)
         run: node tools/ci/check-qa-artifacts.js
+      # Last of the checks since docs/138: by far the longest, so that no limit it meets can keep the others from running.
+      - name: Story import acceptance (incl. Focus A, dice checks, content independence)
+        if: (github.event_name != 'workflow_dispatch' && needs.scope.outputs.story_import == 'true') || (github.event_name == 'workflow_dispatch' && inputs.scope != 'quick')
+        run: node game/qa/validate_story_import.js
       - name: Results
         if: always()
         continue-on-error: true
@@ -210,6 +259,7 @@ jobs:
             game/qa/ch09_results.json
             game/qa/locked_cards_results.json
             game/qa/main_menu_results.json
+            game/qa/save_store_results.json
             game/qa/death_controls_results.json
             game/qa/asset_results.json
           if-no-files-found: ignore
@@ -245,6 +295,37 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      # Both copies (content, browsers) are the same. Fails only when the heap ceiling did not take effect (docs/139).
+      - name: Runner memory (Node, machine and container memory, effective heap ceiling; docs/139)
+        run: |
+          node <<'JS'
+          const os = require('os'), v8 = require('v8'), fs = require('fs'), { spawnSync } = require('child_process');
+          const NEED = 6144, mib = (n) => Math.round(n / 1048576), say = (k, what, v) => console.log(k.padEnd(12) + what + ': ' + v);
+          const read = (f) => { try { return fs.readFileSync(f, 'utf8').trim(); } catch (e) { return null; } };
+          const show = (what, v) => (v === null || v === undefined || v === '' ? say('unavailable', what, '-') : say('measured', what, v));
+          show('Node / V8', process.version + ' / ' + process.versions.v8);
+          show('system', os.type() + ' ' + os.release() + ' ' + process.arch);
+          show('runner image', [process.env.ImageOS, process.env.ImageVersion].filter(Boolean).join(' '));
+          show('logical CPUs', os.cpus().length);
+          show('machine memory', mib(os.totalmem()) + ' MiB, ' + mib(os.freemem()) + ' MiB available now');
+          const swap = /^SwapTotal:\s+(\d+)/m.exec(read('/proc/meminfo') || '');
+          show('swap', swap && mib(swap[1] * 1024) + ' MiB');
+          // The smallest memory.max from this process's control group (v2) up to the root.
+          const group = /^0::(\/.*)$/m.exec(read('/proc/self/cgroup') || ''), limits = [];
+          for (let d = group && group[1]; d; d = d === '/' ? null : d.replace(/\/[^/]*$/, '') || '/') { const m = read('/sys/fs/cgroup' + d + '/memory.max'); if (m) limits.push(m); }
+          const caps = limits.filter((m) => m !== 'max').map(Number);
+          show('container memory limit', limits.length ? (caps.length ? mib(Math.min(...caps)) + ' MiB' : 'none set') : null);
+          say('inferred', 'memory all processes share', mib(Math.min(os.totalmem(), ...caps)) + ' MiB');
+          show('requested heap option', (/--max[-_]old[-_]space[-_]size=\d+/.exec(process.env.NODE_OPTIONS || '') || [])[0]);
+          const heap = mib(v8.getHeapStatistics().heap_size_limit);
+          const kid = spawnSync(process.execPath, ['-p', 'require("v8").getHeapStatistics().heap_size_limit'], { encoding: 'utf8' });
+          const child = mib(Number(kid.stdout) || 0);
+          show('effective heap ceiling', heap + ' MiB; in a child process ' + child + ' MiB');
+          // Outside GitHub (tools/ci/run-local-qa.js) the workflow's setting is absent, so this only reports.
+          const ok = heap >= NEED && child >= NEED, fail = !ok && process.env.GITHUB_ACTIONS === 'true';
+          console.log((ok ? 'PASS the' : fail ? 'FAIL the' : 'NOTE not true here: the') + ' heap ceiling is at least ' + NEED + ' MiB here and in a child process');
+          if (fail) process.exitCode = 1;
+          JS
       # Installed outside the checkout so no node_modules ever lands in the repository; the QA
       # scripts find it through NODE_PATH, as they do locally.
       # Pinned runner: ubuntu-latest moved to 26.04, which Playwright 1.59.1 does not support.
@@ -306,6 +387,32 @@ jobs:
         id: main_menu
         if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' main_menu ')
         run: node game/qa/run_main_menu_qa.js
+      - name: Save integrity in the staged public game (full, denied and failing storage, the unsaved-visit question, two tabs, missing popup configuration, addresses, BEGIN AGAIN, the six-second hold; docs/120)
+        id: save_integrity
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' save_integrity ')
+        run: node game/qa/run_save_integrity_qa.js
+      - name: Files that fail, are cut short or never come, in the game (retries, the recovery notice, RELOAD and the step being saved, stalled stylesheet; docs/126, docs/127)
+        id: asset_recovery
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' asset_recovery ')
+        env:
+          SHOTS: ${{ github.event_name == 'workflow_dispatch' && inputs.visual_review && '1' || '' }}
+        run: node game/qa/run_asset_recovery_qa.js
+      - name: Accessible text and the keyboard in the game (narration, focus in menus, panels and popups, choices out of view, the six-second hold; docs/128, docs/129)
+        id: accessibility
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' accessibility ')
+        env:
+          SHOTS: ${{ github.event_name == 'workflow_dispatch' && inputs.visual_review && '1' || '' }}
+        run: node game/qa/run_accessibility_qa.js
+      - name: Loading message, shared files and the screens at common window sizes (fast, ordinary and slow starts; docs/130, docs/132)
+        id: loading_layout
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' loading_layout ')
+        env:
+          SHOTS: ${{ github.event_name == 'workflow_dispatch' && inputs.visual_review && '1' || '' }}
+        run: node game/qa/run_loading_layout_qa.js
+      - name: Final editorial revision in the game (every changed line and card on a real playthrough, all 42 death popups on their real deaths, every way into the two surviving endings; docs/122, docs/134)
+        id: editorial_revision
+        if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' editorial_revision ')
+        run: node game/qa/run_editorial_revision_qa.js
       - name: Chapter 5 in the game (Chapter 4 -> 5 printer from all three park exits and the route opening, no replay on reload / RETRY / CHECKPOINT, every review moment's scene at exact 4x, B31 aftermath timing, twelve death popups at 2x, inventory scrolling, SHOUT "SIT!". card, glyph fallback, silent SHOW; docs/109)
         id: ch05
         if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' ch05 ')
@@ -342,7 +449,7 @@ jobs:
         id: polish_lab
         if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' polish_lab ')
         run: node tools/m2-reception-polish-lab/qa/run_qa.js
-      - name: Layout lab (only the 8 known failures allowed)
+      - name: Layout lab (failures only by the known list, now empty)
         id: layout_lab
         if: (success() || failure()) && steps.pw.outcome == 'success' && contains(matrix.suites, ' layout_lab ')
         run: |
@@ -389,6 +496,11 @@ jobs:
             game/qa/printer_preload_qa_results.json
             game/qa/locked_cards_qa_results.json
             game/qa/main_menu_qa_results.json
+            game/qa/save_integrity_qa_results.json
+            game/qa/asset_recovery_qa_results.json
+            game/qa/accessibility_qa_results.json
+            game/qa/loading_layout_qa_results.json
+            game/qa/editorial_qa_results.json
             game/qa/presentation_qa_results.json
             game/qa/qa_results.json
             tools/m2-reception-polish-lab/qa/qa_results.json
@@ -434,6 +546,11 @@ jobs:
             game/qa/printer_preload_screenshots/*.png
             game/qa/locked_cards_screenshots/*.png
             game/qa/main_menu_screenshots/*.png
+            game/qa/save_integrity_screenshots/*.png
+            game/qa/asset_recovery_screenshots/*.png
+            game/qa/accessibility_screenshots/*.png
+            game/qa/loading_layout_screenshots/*.png
+            game/qa/editorial_screenshots/*.png
             game/qa/presentation_screenshots/*.png
             tools/m2-reception-polish-lab/qa/screenshots/*.png
             tools/layout-lab/qa/screenshots/*.png

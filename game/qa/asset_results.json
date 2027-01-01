@@ -117,33 +117,33 @@
           "key": "scene:conference_hall/reception",
           "cls": "scene",
           "id": "conference_hall/reception",
-          "path": "art/scenes/conference_hall/reception/reception_scene.png"
+          "path": "art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png"
         },
         "portrait:receptionist:background:reception": {
           "key": "portrait:receptionist:background:reception",
           "cls": "background",
           "id": "reception",
-          "path": "art/portraits/receptionist/reception_background.png",
+          "path": "art/scenes/Ch0_the_last_good_day/conference_hall/reception_background.png",
           "portrait": "receptionist"
         },
         "portrait:receptionist:pose:idle": {
           "key": "portrait:receptionist:pose:idle",
           "cls": "pose",
           "id": "idle",
-          "path": "art/portraits/receptionist/receptionist_idle.png",
+          "path": "art/portraits/Ch0_the_last_good_day/receptionist/receptionist_idle.png",
           "portrait": "receptionist"
         },
         "item:wc_key": {
           "key": "item:wc_key",
           "cls": "slot",
           "id": "wc_key",
-          "path": "art/items/bathroom_pass_slot.png"
+          "path": "art/items/Ch0_the_last_good_day/bathroom_pass_slot.png"
         },
         "inspect:wc_key": {
           "key": "inspect:wc_key",
           "cls": "inspect",
           "id": "wc_key",
-          "path": "art/items/bathroom_pass_inspect.png"
+          "path": "art/items/Ch0_the_last_good_day/bathroom_pass_inspect.png"
         }
       }
     },
@@ -305,23 +305,23 @@
       "detail": [
         [
           "scene:conference_hall/reception",
-          "art/scenes/conference_hall/reception/reception_scene.png"
+          "art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png"
         ],
         [
           "portrait:receptionist:background:reception",
-          "art/portraits/receptionist/reception_background.png"
+          "art/scenes/Ch0_the_last_good_day/conference_hall/reception_background.png"
         ],
         [
           "portrait:receptionist:pose:idle",
-          "art/portraits/receptionist/receptionist_idle.png"
+          "art/portraits/Ch0_the_last_good_day/receptionist/receptionist_idle.png"
         ],
         [
           "item:wc_key",
-          "art/items/bathroom_pass_slot.png"
+          "art/items/Ch0_the_last_good_day/bathroom_pass_slot.png"
         ],
         [
           "inspect:wc_key",
-          "art/items/bathroom_pass_inspect.png"
+          "art/items/Ch0_the_last_good_day/bathroom_pass_inspect.png"
         ]
       ]
     },
@@ -402,10 +402,10 @@
       "name": "portrait layering in buildApertures: background -> rear FX -> pose -> front FX, then the shell above",
       "ok": true,
       "detail": [
-        19807,
-        20171,
-        20241,
-        20517
+        20468,
+        20832,
+        20902,
+        21178
       ]
     },
     {
@@ -438,10 +438,10 @@
       "ok": true,
       "detail": {
         "A1": [
-          "one file registered under 2 keys: scene:conference_hall/reception, portrait:receptionist:background:reception (art/portraits/receptionist/reception_background.png)"
+          "one file registered under 2 keys: scene:conference_hall/reception, portrait:receptionist:background:reception (art/scenes/Ch0_the_last_good_day/conference_hall/reception_background.png)"
         ],
         "A2": [
-          "scene:conference_hall/reception (scene) is 564x278, needs 314x206: art/portraits/receptionist/reception_background.png"
+          "scene:conference_hall/reception (scene) is 564x278, needs 314x206: art/scenes/Ch0_the_last_good_day/conference_hall/reception_background.png"
         ],
         "A3": []
       }
@@ -452,10 +452,10 @@
       "ok": true,
       "detail": {
         "A1": [
-          "one file registered under 2 keys: scene:conference_hall/reception, portrait:receptionist:pose:idle (art/scenes/conference_hall/reception/reception_scene.png)"
+          "one file registered under 2 keys: scene:conference_hall/reception, portrait:receptionist:pose:idle (art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png)"
         ],
         "A2": [
-          "portrait:receptionist:pose:idle (pose) is 314x206, needs 564x278: art/scenes/conference_hall/reception/reception_scene.png"
+          "portrait:receptionist:pose:idle (pose) is 314x206, needs 564x278: art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png"
         ],
         "A3": []
       }
@@ -466,10 +466,10 @@
       "ok": true,
       "detail": {
         "A1": [
-          "one file registered under 2 keys: item:wc_key, inspect:wc_key (art/items/bathroom_pass_slot.png)"
+          "one file registered under 2 keys: item:wc_key, inspect:wc_key (art/items/Ch0_the_last_good_day/bathroom_pass_slot.png)"
         ],
         "A2": [
-          "inspect:wc_key (inspect) is 96x96, needs 565x451: art/items/bathroom_pass_slot.png"
+          "inspect:wc_key (inspect) is 96x96, needs 565x451: art/items/Ch0_the_last_good_day/bathroom_pass_slot.png"
         ],
         "A3": []
       }
@@ -480,10 +480,10 @@
       "ok": true,
       "detail": {
         "A1": [
-          "one file registered under 2 keys: item:wc_key, inspect:wc_key (art/items/bathroom_pass_inspect.png)"
+          "one file registered under 2 keys: item:wc_key, inspect:wc_key (art/items/Ch0_the_last_good_day/bathroom_pass_inspect.png)"
         ],
         "A2": [
-          "item:wc_key (slot) is 565x451, needs 96x96: art/items/bathroom_pass_inspect.png"
+          "item:wc_key (slot) is 565x451, needs 96x96: art/items/Ch0_the_last_good_day/bathroom_pass_inspect.png"
         ],
         "A3": []
       }
@@ -575,10 +575,10 @@
       "detail": {
         "A1": [
           "registered but never shown: focus:conference_hall/reception/desk",
-          "one file registered under 2 keys: scene:conference_hall/reception, focus:conference_hall/reception/desk (art/scenes/conference_hall/reception/reception_scene.png)"
+          "one file registered under 2 keys: scene:conference_hall/reception, focus:conference_hall/reception/desk (art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png)"
         ],
         "A2": [
-          "focus:conference_hall/reception/desk (focus) is 314x206, needs 564x278: art/scenes/conference_hall/reception/reception_scene.png"
+          "focus:conference_hall/reception/desk (focus) is 314x206, needs 564x278: art/scenes/Ch0_the_last_good_day/conference_hall/reception_scene.png"
         ],
         "A3": []
       }
@@ -589,10 +589,16 @@
       "ok": true,
       "detail": {
         "A1": [
-          "one file registered under 3 keys: scene:grand_bellevue/wedding_entry, scene:grand_bellevue/ballroom, scene:grand_bellevue/refreshment_table (art/scenes/grand_bellevue/ballroom.png)",
-          "one file registered under 2 keys: scene:grand_bellevue/service_passage, scene:grand_bellevue/bridal_corridor (art/scenes/grand_bellevue/service_passage.png)",
-          "one file registered under 2 keys: scene:grand_bellevue/upper_salvage, scene:grand_bellevue/freight_lift (art/scenes/grand_bellevue/upper_salvage.png)",
-          "one file registered under 2 keys: portrait:pavilion_attendant:background:pavilion_reboot/record_printer, portrait:pavilion_presenter:background:pavilion_reboot/urgency_stage (art/portraits/pavilion_reboot/backgrounds/record_printer.png)"
+          "one file registered under 3 keys: scene:grand_bellevue/wedding_entry, scene:grand_bellevue/ballroom, scene:grand_bellevue/refreshment_table (art/scenes/Ch4_something_old_something_sold/ballroom/ballroom.png)",
+          "one file registered under 2 keys: scene:grand_bellevue/service_passage, scene:grand_bellevue/bridal_corridor (art/scenes/Ch4_something_old_something_sold/service_passage/service_passage.png)",
+          "one file registered under 2 keys: scene:grand_bellevue/upper_salvage, scene:grand_bellevue/freight_lift (art/scenes/Ch4_something_old_something_sold/upper_salvage/upper_salvage.png)",
+          "one file registered under 2 keys: scene:transportation/concourse, scene:transportation/information_desk (art/scenes/Ch7_going_nowhere/concourse/concourse.png)",
+          "one file registered under 2 keys: scene:transportation/promenade, scene:transportation/sidewalks (art/scenes/Ch7_going_nowhere/sidewalks/promenade.png)",
+          "one file registered under 2 keys: scene:transportation/pneumatic_receiving, scene:transportation/transportation_exchange#pneumatic_receiving (art/scenes/Ch7_going_nowhere/pneumatic/transportation_exchange_pneumatic_receiving.png)",
+          "one file registered under 2 keys: scene:transportation/residential_collection_point, scene:transportation/pneumatic_receiving#residential (art/scenes/Ch7_going_nowhere/pneumatic/residential_collection_point.png)",
+          "one file registered under 2 keys: scene:house_of_tomorrow/foyer#named_plant_pedestal, scene:house_of_tomorrow/public_exit#named_plant_pedestal (art/scenes/Ch1_house_of_tomorrow/foyer/foyer_named_plant_pedestal.png)",
+          "one file registered under 2 keys: scene:transportation/promenade#economy, scene:transportation/sidewalks#economy (art/scenes/Ch7_going_nowhere/sidewalks/promenade_economy.png)",
+          "one file registered under 2 keys: portrait:pavilion_attendant:background:pavilion_reboot/record_printer, portrait:pavilion_presenter:background:pavilion_reboot/urgency_stage (art/scenes/Ch3_the_peoples_pavilion/restroom/record_printer_portrait_background.png)"
         ],
         "A2": [],
         "A3": []
@@ -604,10 +610,16 @@
       "ok": true,
       "detail": {
         "A1": [
-          "one file registered under 3 keys: scene:grand_bellevue/wedding_entry, scene:grand_bellevue/ballroom, scene:grand_bellevue/refreshment_table (art/scenes/grand_bellevue/ballroom.png)",
-          "one file registered under 2 keys: scene:grand_bellevue/service_passage, scene:grand_bellevue/bridal_corridor (art/scenes/grand_bellevue/service_passage.png)",
-          "one file registered under 2 keys: scene:grand_bellevue/upper_salvage, scene:grand_bellevue/freight_lift (art/scenes/grand_bellevue/upper_salvage.png)",
-          "one file registered under 2 keys: scene:grand_bellevue/restroom#redesign_20261201_contained, cond:scene:grand_bellevue/restroom#restroom_redesign_active_jet (art/scenes/grand_bellevue/states/restroom_redesign_20261201_contained.png)"
+          "one file registered under 3 keys: scene:grand_bellevue/wedding_entry, scene:grand_bellevue/ballroom, scene:grand_bellevue/refreshment_table (art/scenes/Ch4_something_old_something_sold/ballroom/ballroom.png)",
+          "one file registered under 2 keys: scene:grand_bellevue/service_passage, scene:grand_bellevue/bridal_corridor (art/scenes/Ch4_something_old_something_sold/service_passage/service_passage.png)",
+          "one file registered under 2 keys: scene:grand_bellevue/upper_salvage, scene:grand_bellevue/freight_lift (art/scenes/Ch4_something_old_something_sold/upper_salvage/upper_salvage.png)",
+          "one file registered under 2 keys: scene:transportation/concourse, scene:transportation/information_desk (art/scenes/Ch7_going_nowhere/concourse/concourse.png)",
+          "one file registered under 2 keys: scene:transportation/promenade, scene:transportation/sidewalks (art/scenes/Ch7_going_nowhere/sidewalks/promenade.png)",
+          "one file registered under 2 keys: scene:transportation/pneumatic_receiving, scene:transportation/transportation_exchange#pneumatic_receiving (art/scenes/Ch7_going_nowhere/pneumatic/transportation_exchange_pneumatic_receiving.png)",
+          "one file registered under 2 keys: scene:transportation/residential_collection_point, scene:transportation/pneumatic_receiving#residential (art/scenes/Ch7_going_nowhere/pneumatic/residential_collection_point.png)",
+          "one file registered under 2 keys: scene:house_of_tomorrow/foyer#named_plant_pedestal, scene:house_of_tomorrow/public_exit#named_plant_pedestal (art/scenes/Ch1_house_of_tomorrow/foyer/foyer_named_plant_pedestal.png)",
+          "one file registered under 2 keys: scene:grand_bellevue/restroom#redesign_20261201_contained, cond:scene:grand_bellevue/restroom#restroom_redesign_active_jet (art/scenes/Ch4_something_old_something_sold/restroom/restroom_redesign_20261201_contained.png)",
+          "one file registered under 2 keys: scene:transportation/promenade#economy, scene:transportation/sidewalks#economy (art/scenes/Ch7_going_nowhere/sidewalks/promenade_economy.png)"
         ],
         "A2": [],
         "A3": []
@@ -619,10 +631,16 @@
       "ok": true,
       "detail": {
         "A1": [
-          "one file registered under 3 keys: scene:grand_bellevue/wedding_entry, scene:grand_bellevue/ballroom, scene:grand_bellevue/refreshment_table (art/scenes/grand_bellevue/ballroom.png)",
-          "one file registered under 2 keys: scene:grand_bellevue/service_passage, scene:grand_bellevue/bridal_corridor (art/scenes/grand_bellevue/service_passage.png)",
-          "one file registered under 2 keys: scene:grand_bellevue/upper_salvage, scene:grand_bellevue/freight_lift (art/scenes/grand_bellevue/upper_salvage.png)",
-          "one file registered under 3 keys: scene:grand_bellevue/restroom#redesign_20261201_contained, scene:grand_bellevue/restroom#redesign_20261201_crane, cond:scene:grand_bellevue/restroom#restroom_redesign_crane (art/scenes/grand_bellevue/states/restroom_redesign_20261201_crane.png)"
+          "one file registered under 3 keys: scene:grand_bellevue/wedding_entry, scene:grand_bellevue/ballroom, scene:grand_bellevue/refreshment_table (art/scenes/Ch4_something_old_something_sold/ballroom/ballroom.png)",
+          "one file registered under 2 keys: scene:grand_bellevue/service_passage, scene:grand_bellevue/bridal_corridor (art/scenes/Ch4_something_old_something_sold/service_passage/service_passage.png)",
+          "one file registered under 2 keys: scene:grand_bellevue/upper_salvage, scene:grand_bellevue/freight_lift (art/scenes/Ch4_something_old_something_sold/upper_salvage/upper_salvage.png)",
+          "one file registered under 2 keys: scene:transportation/concourse, scene:transportation/information_desk (art/scenes/Ch7_going_nowhere/concourse/concourse.png)",
+          "one file registered under 2 keys: scene:transportation/promenade, scene:transportation/sidewalks (art/scenes/Ch7_going_nowhere/sidewalks/promenade.png)",
+          "one file registered under 2 keys: scene:transportation/pneumatic_receiving, scene:transportation/transportation_exchange#pneumatic_receiving (art/scenes/Ch7_going_nowhere/pneumatic/transportation_exchange_pneumatic_receiving.png)",
+          "one file registered under 2 keys: scene:transportation/residential_collection_point, scene:transportation/pneumatic_receiving#residential (art/scenes/Ch7_going_nowhere/pneumatic/residential_collection_point.png)",
+          "one file registered under 2 keys: scene:house_of_tomorrow/foyer#named_plant_pedestal, scene:house_of_tomorrow/public_exit#named_plant_pedestal (art/scenes/Ch1_house_of_tomorrow/foyer/foyer_named_plant_pedestal.png)",
+          "one file registered under 3 keys: scene:grand_bellevue/restroom#redesign_20261201_contained, scene:grand_bellevue/restroom#redesign_20261201_crane, cond:scene:grand_bellevue/restroom#restroom_redesign_crane (art/scenes/Ch4_something_old_something_sold/restroom/restroom_redesign_20261201_crane.png)",
+          "one file registered under 2 keys: scene:transportation/promenade#economy, scene:transportation/sidewalks#economy (art/scenes/Ch7_going_nowhere/sidewalks/promenade_economy.png)"
         ],
         "A2": [],
         "A3": []

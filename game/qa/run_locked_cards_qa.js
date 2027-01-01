@@ -101,7 +101,7 @@ const server = http.createServer((req, res) => {
       check(B, 'shown', at + ': the open cards are exactly view().cards, in order (indices unchanged)', JSON.stringify(u.cards) === JSON.stringify(v.cards), { ui: u.cards, view: v.cards });
       check(B, 'look', at + ': approved card sprites, the full words and reason fit, dimmed', ui.dom.every((d) => /^choice_[1-4]line_[abc]$/.test(d.sprite) && /grayscale/.test(d.filter)) && u.locked.every((l) => l.fits)
         && u.locked.every((l, i) => l.reason === v.locked[i].reason.replace('—', '—') || l.reason.replace(/\s+/g, ' ') === v.locked[i].reason), ui.dom);
-      check(B, 'disabled', at + ': each locked card is aria-disabled, never in the tab order, labelled with its words and reason', ui.dom.every((d, i) => d.dis === 'true' && d.tab === -1 && d.label.endsWith('. Unavailable: ' + v.locked[i].reason.toLowerCase() + '.')), ui.dom);
+      check(B, 'disabled', at + ': each locked card is aria-disabled, never in the tab order, labelled with its words and reason', ui.dom.every((d, i) => d.dis === 'true' && d.tab === -1 && /[.!?…]["'”’)]* Unavailable: /.test(d.label) && !/\.\./.test(d.label) && d.label.includes(' Unavailable: ' + v.locked[i].reason.toLowerCase())), ui.dom);
       // inert
       const before = await page.evaluate((k) => ({ node: window.CYOA_GAME.state.node, steps: window.CYOA_GAME.state.steps, save: localStorage.getItem(k), phase: document.body.dataset.phase }), KEY);
       const n = ui.dom.length;

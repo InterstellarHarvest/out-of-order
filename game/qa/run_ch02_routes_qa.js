@@ -9,7 +9,10 @@
 //   - the Scene Pickup Inspector at all three supply sources: environmental INSPECT opens the
 //     565x451 inspector with no Focus A cards ever on screen, READ LABEL, USE ANTIDOTE, close by X
 //     and by Escape (exactly one injector + the item slip), reload inside and after the kit (no
-//     duplicate, no re-collection), and USE from the ordinary inventory inspector.
+//     duplicate, no re-collection), and USE from the ordinary inventory inspector;
+//   - what the dose says when it is used straight from the kit (docs/122, the FR17 extension): 48 genuine playthroughs, three
+//     kits, label unread and read, clean / spores / thorn / both before the dose, the check passing and failing. The line on
+//     the screen is the approved one, once, followed by the exit's own passage; a reload repeats nothing.
 // Writes qa/ch02_route_results_browser.json and screenshots in qa/ch02_route_screenshots/.
 'use strict';
 const fs = require('fs');
@@ -62,7 +65,12 @@ const KITS = [
   const i = r.steps.indexOf(k.open);
   return Object.assign(x, { r, f, k, pre: R.stepAll(story, f.entry, r.steps.slice(0, i)) });
 });
-[...FULL, ...KITS].forEach((x) => { if (!x.f) throw new Error('no seed for ' + x.route); });
+// The dose used straight from the kit: saves stand at the exit with the closed kit, as above.
+const FEEDBACK = R.KIT_FEEDBACK_ROUTES.map((r) => { const f = R.findSeed(story, r), k = R.KIT[r.kit]; return { route: r.name, r, f, k, pre: f && R.stepAll(story, f.entry, r.steps.slice(0, r.steps.indexOf(k.open))) }; });
+const SAID = { clean: 'The injector clicks. You feel exactly as you did before, only punctured.', cured: 'The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination.',
+  failed: 'The expired medicine has no effect. The troubling biological signs remain exactly as they were.' };
+const letters = (t) => String(t).normalize('NFKD').replace(/[^A-Za-z0-9]+/g, ''); // punctuation may draw through the listed glyph fallbacks
+[...FULL, ...KITS, ...FEEDBACK].forEach((x) => { if (!x.f) throw new Error('no seed for ' + x.route); });
 
 // Browser helpers --------------------------------------------------------------------------------
 async function settle(page) {
@@ -204,7 +212,7 @@ async function kit(b, page, base, x) {
     await waitPickup(page, k.readFocus);
     snap = await snapshot(page);
     const t = snap.s.transcript.slice(-3).map((e) => e.runs.map((q) => q.text).join(' ')).join(' ');
-    check(b, x.route, 'READ LABEL reveals the expiry ' + k.expiry + ' in the same inspector; READ is then spent', new RegExp('EXPIRATION: ' + k.expiry).test(t)
+    check(b, x.route, 'READ LABEL reveals the expiry ' + k.expiry + ' in the same inspector; READ is then spent', t.includes('EXPIRATION STATUS: ' + k.expiry)
       && (await page.evaluate(() => document.getElementById('util-0').getAttribute('aria-disabled'))) === 'true', t.slice(0, 200));
     await page.screenshot({ path: path.join(OUT, b + '_' + x.route + '_label.png') });
   } else {
@@ -248,6 +256,42 @@ async function kit(b, page, base, x) {
   check(b, x.route, 'no Focus A proxy card was ever drawn', proxyBefore + (await page.evaluate(() => window.__proxyFrames)) === 0);
 }
 
+// The text on the screen: the narration surface as drawn, page by page until the passage has been told.
+async function tell(page) {
+  const seen = [];
+  for (let i = 0; i < 60; i++) {
+    await page.waitForFunction(() => { const p = document.body.dataset.phase; if (p === 'typing') window.CYOA_GAME.flow.skip(); return p === 'choosing'; }, null, { timeout: 30000, polling: 40 });
+    const t = await page.evaluate(() => { const n = document.getElementById('narration'); return n && getComputedStyle(n).display !== 'none' ? n.dataset.text || '' : ''; });
+    if (seen[seen.length - 1] !== t) seen.push(t);
+    const cont = await page.evaluate(() => !window.CYOA_GAME.ui.inspector && window.CYOA_GAME.ui.cards.length === 1 && window.CYOA_GAME.ui.cards[0].id === '__continue');
+    if (!cont) return seen;
+    await page.evaluate(() => window.CYOA_GAME.flow.choose(0));
+  }
+  throw new Error('presentation continuation never ended');
+}
+async function feedback(b, page, base, x) {
+  const { r, f, k, pre } = x, infected = !!(pre.flags.spore_infected || pre.flags.thorn_infected), want = !infected ? SAID.clean : r.pass ? SAID.cured : SAID.failed;
+  await load(page, base, save(pre));
+  await settle(page);
+  await take(page, k.open);
+  await waitPickup(page, k.focus);
+  if (r.lifecycle === 'read') { await utility(page, 'pickup-read'); await waitPickup(page, k.readFocus); }
+  await utility(page, 'pickup-use');
+  const pages = await tell(page), text = letters(pages.join(' ')), count = (t) => text.split(letters(t)).length - 1;
+  await page.screenshot({ path: path.join(OUT, b + '_' + x.route + '_said.png') });
+  let snap = await snapshot(page);
+  const passage = f.end.transcript.slice(-1)[0].runs.map((q) => q.text).join(' '), fresh = f.end.transcript.length - R.stepAll(story, f.entry, r.steps.slice(0, -1)).transcript.length;
+  check(b, x.route, 'USE ANTIDOTE from the open kit (' + (r.lifecycle === 'read' ? 'label read' : 'label unread') + ', ' + r.infection + ' before it, the check ' + (r.pass ? 'passes' : 'fails') + '): the screen says the ' + (!infected ? 'neutral' : r.pass ? 'cure' : 'no-effect') + ' line, once, and no other outcome line',
+    count(want) === 1 && Object.values(SAID).reduce((n, t) => n + count(t), 0) === 1, pages);
+  check(b, x.route, 'then the exit\'s own passage, once: no line is repeated', fresh === 2 && count(passage) === 1 && text.indexOf(letters(want)) < text.indexOf(letters(passage)), { fresh, pages });
+  check(b, x.route, 'the game stands exactly where the rules walk does: the same roll, infection, kit flags and inventory', snap.s.node === k.at && same(snap.s.flags, f.end.flags) && same(snap.s.checks, f.end.checks) && same(snap.s.inventory, f.end.inventory)
+    && snap.s.checks[r.checkId].ok === r.pass && !snap.cards.includes(k.open), { node: snap.s.node, checks: snap.s.checks[r.checkId] });
+  await reload(page, base);
+  await settle(page);
+  snap = await snapshot(page);
+  check(b, x.route, 'a reload repeats nothing and changes nothing', same(snap.s.transcript, f.end.transcript) && same(snap.s.flags, f.end.flags) && !snap.cards.includes(k.open));
+}
+
 // Reload while the inspector is open: it reopens over the same kit, with nothing granted.
 async function reloadInside(b, page, base) {
   const x = KITS[0];
@@ -271,7 +315,9 @@ async function reloadInside(b, page, base) {
 async function run(b, base) {
   const browser = await pw[b].launch();
   const context = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
-  const jobs = FULL.map((x) => [x.route, (p) => full(b, p, base, x)]).concat(KITS.map((x) => [x.route, (p) => kit(b, p, base, x)]), [['reload_inside_kit', (p) => reloadInside(b, p, base)]]);
+  const only = process.argv[2] ? new RegExp(process.argv[2]) : null; // a scenario-name pattern, for a focused run
+  const jobs = FULL.map((x) => [x.route, (p) => full(b, p, base, x)]).concat(KITS.map((x) => [x.route, (p) => kit(b, p, base, x)]), [['reload_inside_kit', (p) => reloadInside(b, p, base)]],
+    FEEDBACK.map((x) => [x.route, (p) => feedback(b, p, base, x)])).filter(([name]) => !only || only.test(name));
   for (const [name, job] of jobs) {
     const page = await context.newPage();
     const errors = [];
@@ -296,7 +342,7 @@ async function run(b, base) {
   const per = {};
   results.forEach((x) => { const k = x.browser; per[k] = per[k] || { total: 0, passed: 0 }; per[k].total++; if (x.ok) per[k].passed++; });
   fs.writeFileSync(path.join(__dirname, 'ch02_route_results_browser.json'), JSON.stringify({ schema: 'cyoa-ch02-browser-v1', total: results.length,
-    passed: results.length - failed.length, browsers: per, seeds: Object.fromEntries([...FULL, ...KITS].map((x) => [x.route, x.f.seed])), checks: results }, null, 2) + '\n');
+    passed: results.length - failed.length, browsers: per, seeds: Object.fromEntries([...FULL, ...KITS, ...FEEDBACK].map((x) => [x.route, x.f.seed])), checks: results }, null, 2) + '\n');
   console.log('Biology Park browser route QA ' + (results.length - failed.length) + '/' + results.length + ' passed ' + JSON.stringify(per));
   if (failed.length) process.exitCode = 1;
 })().catch((e) => { console.error(e.stack || String(e)); process.exitCode = 1; });

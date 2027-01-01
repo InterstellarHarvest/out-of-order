@@ -1,0 +1,11 @@
+# node docs/123_save_integrity_1a/tools/pmo-reproduction.js <save-store.js>
+## before: game/js/save-store.js at 506bbe626dc4b8728ba61b51a0eb6138355f937e
+control {"ok":true} {"ok":false,"why":"changed","intact":true} {"b":134}
+abort {"ok":true} {"ok":true} {"b":131}
+reprobe {"ok":true} {"ok":true} {"b":131}
+first-probe {"ok":true} {"ok":true} {"b":131}
+## after: game/js/save-store.js of this batch
+control {"ok":true} {"ok":false,"why":"changed","intact":true} {"b":134}
+abort {"ok":false,"why":"guard","intact":true} {"ok":true} {"b":131}
+reprobe {"ok":true} {"ok":false,"why":"unreadable","intact":true} {"b":134}
+first-probe {"ok":true} {"ok":false,"why":"unreadable","intact":true} {"b":134}

@@ -27,6 +27,7 @@ const box = {};
 box.REVIEW_STARTS = require(path.join(ROOT, 'tools/review/review-starts.js')).load(); // the file and its parts
 const START = Object.fromEntries(box.REVIEW_STARTS.starts.map((s) => [s.id, s]));
 const { story } = require('../content/story.generated.js');
+const Strip = require('./inventory_strip.js'); // docs/138: working arrows are clicked, an arrow at its end is pressed
 const N = story.chapters['chapter-06'].nodes;
 const ITEMS = { ch6_educational_wooden_ball: 'ch6_digestive_ball', ch6_concentrated_emergency_dinner: 'ch6_food_emergency_dinner', ch6_detachable_selector_handle: 'ch6_pressure_handle_keep', ch6_complimentary_dinner_voucher: 'ch6_banquet_voucher' };
 const itemOf = (pickNode) => Object.keys(ITEMS).find((i) => ITEMS[i] === pickNode);
@@ -88,6 +89,7 @@ const server = http.createServer((req, res) => {
     const reveal = async (id) => {
       for (const dir of ['#inv-right', '#inv-left']) for (let k = 0; k < 24; k++) {
         const s = await strip(); if (s.shown.some((x) => x.item === id)) return s;
+        if (await Strip.ended(page, dir)) break;
         await page.click(dir); await settleStrip();
       }
       return strip();
@@ -122,10 +124,12 @@ const server = http.createServer((req, res) => {
       check(B, 'departures', id + ': ' + node + ' is a surviving departure offering one CONTINUE into Chapter 7 (docs/116), holding all four', /^ch6_exit_/.test(node) && N[node].end && cards.length === 1 && cards[0].kind === 'continue' && /CONTINUE/.test(cards[0].text)
         && Object.keys(ITEMS).every((i) => st.inv.includes(i)), { node, cards, inv: st.inv });
       check(B, 'strip', id + ': at most six slots visible, six when six or more are held (' + st.inv.length + ' held)', st.shown.length === Math.min(6, st.inv.length), st.shown.length);
-      const seen = new Set(st.shown.map((x) => x.item));
-      for (let k = 0; k < 24; k++) { await page.click('#inv-right'); await settleStrip(); (await strip()).shown.forEach((x) => seen.add(x.item)); }
+      const right = await Strip.walk(page, 'right'), pastEnd = await Strip.pressAtEnd(page, 'right');
       st = await strip();
-      check(B, 'strip', id + ': the arrows scroll the strip to every held item; the end still shows six (or all)', st.inv.every((i) => seen.has(i)) && st.shown.length === Math.min(6, st.inv.length), { inv: st.inv, seen: [...seen] });
+      check(B, 'strip', id + ': the arrows scroll the strip to every held item; the end still shows six (or all)', st.inv.every((i) => right.seen.includes(i)) && st.shown.length === Math.min(6, st.inv.length), { inv: st.inv, seen: right.seen });
+      const left = await Strip.walk(page, 'left'), pastStart = await Strip.pressAtEnd(page, 'left');
+      check(B, 'strip', id + ': each press moves one item both ways, an arrow is unavailable only at its end, and a press there moves nothing', right.wrong.length + left.wrong.length === 0
+        && right.steps === Math.max(0, st.inv.length - 6) && left.steps === right.steps && pastEnd.ok && pastStart.ok, { right, left, pastEnd, pastStart });
       for (const item of Object.keys(ITEMS)) {
         st = await reveal(item);
         const slot = st.shown.find((x) => x.item === item);

@@ -3178,7 +3178,7 @@
         {
           "id": "race_clicker",
           "kind": "action",
-          "text": "TIME THE SERVING ARMS WITH YOUR APPLAUSE TIMING CLICKER.",
+          "text": "TIME YOUR DASH WITH THE CLICKER.",
           "if": {
             "has": "timing_clicker",
             "notFlag": "ch6_lunch_race_done"
@@ -4204,6 +4204,15 @@
         },
         "Acting Director of Vegetation? Oh! Then perhaps you can settle something for us.",
         {
+          "if": {
+            "flag": "ch6_food_dinner_finished"
+          },
+          "desc": "He points to a speck of green on the plate."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_food_dinner_finished"
+          },
           "desc": "He indicates a little green spot in the display cube."
         },
         "Would you consider that a vegetable or an administrative representation of a vegetable?",
@@ -4403,7 +4412,30 @@
       "mode": "narrative",
       "scene": "catering/food_expo",
       "text": [
-        "You stand behind the line.\n\nThe demonstrator starts the timer. The nozzle descends and the little cube swells into an enormous mound of something resembling mashed potatoes.\n\nIt continues swelling until the plate disappears.",
+        {
+          "if": {
+            "flagIs": [
+              "ch6_food_dinner_retreat",
+              "challenge"
+            ]
+          },
+          "desc": "You step back behind the line.\n\nThe nozzle descends. The little cube swells into an enormous mound of something resembling mashed potatoes.\n\nIt continues swelling until the plate disappears."
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch6_food_dinner_retreat",
+              "commit"
+            ]
+          },
+          "desc": "You step back behind the line.\n\nThe dinner keeps growing. There goes the plate."
+        },
+        {
+          "if": {
+            "notFlag": "ch6_food_dinner_retreat"
+          },
+          "desc": "You stand behind the line.\n\nThe demonstrator starts the timer. The nozzle descends and the little cube swells into an enormous mound of something resembling mashed potatoes.\n\nIt continues swelling until the plate disappears."
+        },
         {
           "say": "There we are. A complete meal.",
           "who": "ch6_food_presenter"
@@ -4463,7 +4495,12 @@
           "id": "retreat",
           "kind": "action",
           "text": "STEP BACK BEHIND THE LINE.",
-          "to": "ch6_food_dinner_watch"
+          "to": "ch6_food_dinner_watch",
+          "effects": {
+            "set": {
+              "ch6_food_dinner_retreat": "challenge"
+            }
+          }
         }
       ]
     },
@@ -4496,7 +4533,7 @@
         {
           "id": "clicker",
           "kind": "action",
-          "text": "TIME THE DEMONSTRATION WITH YOUR APPLAUSE TIMING CLICKER.",
+          "text": "USE THE CLICKER TO FINISH THE WAFER BEFORE THE BELL.",
           "if": {
             "has": "timing_clicker",
             "notFlag": "ch6_food_dinner_attempted"
@@ -4543,7 +4580,12 @@
           "id": "retreat",
           "kind": "action",
           "text": "FORGET ABOUT WINNING AND STEP BACK.",
-          "to": "ch6_food_dinner_watch"
+          "to": "ch6_food_dinner_watch",
+          "effects": {
+            "set": {
+              "ch6_food_dinner_retreat": "commit"
+            }
+          }
         }
       ],
       "use": {
@@ -4639,7 +4681,7 @@
       "mode": "narrative",
       "scene": "catering/food_expo",
       "text": [
-        "You recognize the expansion medium from the park.\n\nYou take out the release cartridge and discharge it onto the swelling display mound.\n\nThe mound collapses into a shallow puddle on the enormous plate.",
+        "The label said the cartridge would work.\n\nYou take out the release cartridge and discharge it onto the swelling display mound.\n\nThe mound collapses into a shallow puddle on the enormous plate.",
         {
           "say": "Oh! Is that all we needed?",
           "who": "ch6_food_presenter"
@@ -5215,7 +5257,7 @@
           "say": "PLEASE KEEP CLEAR OF THE DEMONSTRATION AREA.",
           "who": "ch6_cooking_recording"
         },
-        "You take hold of the platter's handle.\n\nIf you can get it under the mould in time, you could save an enormous amount of pudding.\n\nYou have absolutely no idea why this seems important."
+        "You reach for the platter's handle.\n\nIf you can get it under the mould in time, you could save an enormous amount of pudding.\n\nYou have absolutely no idea why this seems important."
       ],
       "choices": [
         {
@@ -5373,8 +5415,7 @@
         {
           "say": "PERFECT RESULTS EVERY TIME.",
           "who": "ch6_cooking_recording"
-        },
-        "Nobody applauds."
+        }
       ],
       "choices": [
         {
@@ -5807,7 +5848,7 @@
         {
           "id": "clicker",
           "kind": "action",
-          "text": "TIME THE TRAY'S JOURNEY WITH YOUR APPLAUSE TIMING CLICKER.",
+          "text": "USE THE CLICKER TO TIME YOUR RIDE ON THE TRAY.",
           "if": {
             "has": "timing_clicker",
             "notFlag": "ch6_scullery_tray_unavailable"
@@ -5985,7 +6026,7 @@
       "text": [
         {
           "if": {
-            "notFlag": "ch6_handwasher_restored"
+            "notFlag": "ch6_pressure_handle_retrieved"
           },
           "desc": "A grey metal cabinet is labelled SHARED WATER SUPPLY.\n\nTwo little gauges are labelled DISHWASHER and HANDWASHER. The dishwasher needle is almost at the top. The handwasher needle is at the bottom.\n\nA separate pipe marked TOILETS runs straight past the cabinet without connecting to it.\n\nThe selector has two positions: DISHWASHER PRIORITY and HANDWASHER PRIORITY."
         },
@@ -6000,7 +6041,7 @@
             "flag": "ch6_pressure_handle_retrieved",
             "notFlag": "ch6_handwasher_restored"
           },
-          "desc": "The selector handle is back in place."
+          "desc": "The handle is in place. DISHWASHER PRIORITY. The handwasher needle is still at the bottom."
         },
         {
           "if": {
@@ -6286,37 +6327,39 @@
       "text": [
         {
           "if": {
-            "notFlag": "ch6_wc_aux_seen"
-          },
-          "desc": "You reach the restroom.\n\nThe door is wide open. From inside comes the unmistakable sound of running water.\n\nA little light on the automatic handwashing station reads OPERATIONAL.\n\nYou take a step forward.\n\nA trolley carrying a stack of dirty plates rolls past you and through the doorway. A second trolley follows.\n\nThe attendant comes out carrying a clean soup bowl."
-        },
-        {
-          "if": {
             "flag": "ch6_wc_aux_seen"
           },
-          "desc": "Dirty plates are still being delivered to the handwashing station. Clean ones emerge on the returning trolleys.\n\nThe attendant looks up from a soup bowl."
+          "text": [
+            "Dirty plates are still being delivered to the handwashing station. Clean ones emerge on the returning trolleys.\n\nThe attendant looks up from a soup bowl.",
+            "\n\nAUXILIARY DISHWASHING STATION\n\nNO PUBLIC ACCESS."
+          ]
         },
         {
-          "say": "Oh, excellent. It's working beautifully now.",
-          "who": "ch6_restroom_attendant"
-        },
-        {
-          "say": "SO I CAN USE THE TOILET?",
-          "who": "you"
-        },
-        {
-          "say": "Well, no. We're washing the dishes in here now.",
-          "who": "ch6_restroom_attendant"
-        },
-        {
-          "say": "BUT THE TOILET STILL WORKS.",
-          "who": "you"
-        },
-        {
-          "say": "Of course. But we can't very well have people using a toilet in a dishwashing area.",
-          "who": "ch6_restroom_attendant"
-        },
-        "He turns the sign around.\n\nAUXILIARY DISHWASHING STATION\n\nNO PUBLIC ACCESS."
+          "text": [
+            "You reach the restroom.\n\nThe door is wide open. From inside comes the unmistakable sound of running water.\n\nA little light on the automatic handwashing station reads OPERATIONAL.\n\nYou take a step forward.\n\nA trolley carrying a stack of dirty plates rolls past you and through the doorway. A second trolley follows.\n\nThe attendant comes out carrying a clean soup bowl.",
+            {
+              "say": "Oh, excellent. It's working beautifully now.",
+              "who": "ch6_restroom_attendant"
+            },
+            {
+              "say": "SO I CAN USE THE TOILET?",
+              "who": "you"
+            },
+            {
+              "say": "Well, no. We're washing the dishes in here now.",
+              "who": "ch6_restroom_attendant"
+            },
+            {
+              "say": "BUT THE TOILET STILL WORKS.",
+              "who": "you"
+            },
+            {
+              "say": "Of course. But we can't very well have people using a toilet in a dishwashing area.",
+              "who": "ch6_restroom_attendant"
+            },
+            "He turns the sign around.\n\nAUXILIARY DISHWASHING STATION\n\nNO PUBLIC ACCESS."
+          ]
+        }
       ],
       "choices": [
         {
@@ -7745,7 +7788,7 @@
       "mode": "narrative",
       "scene": "catering/distribution_hall",
       "text": [
-        "You stand beside the demonstration counter.\n\nThe next roll travels toward the paper-folding arms.\n\nYou have spent most of the day refusing bread rolls. It seems odd that this particular one should present such a challenge."
+        "You stand beside the demonstration counter.\n\nThe next roll travels toward the paper-folding arms.\n\nYou don't particularly want a bread roll. You want to get to it before they wrap it."
       ],
       "choices": [
         {
@@ -8096,8 +8139,7 @@
           "say": "NOT EVEN REMOTELY.",
           "who": "you"
         },
-        "You step onto the public walkway and look for the next building.",
-        "END CHAPTER 6."
+        "You step onto the public walkway and look for the next building."
       ],
       "choices": [
         {
@@ -8139,8 +8181,7 @@
       "mode": "narrative",
       "scene": "catering/backstage_passage",
       "text": [
-        "You open the door.\n\nBehind you, the demonstrator begins explaining the digestive cycle to another audience.\n\nYou have heard quite enough about the subject.\n\nYou walk out into the exhibition grounds, still hoping to find a practical demonstration.",
-        "END CHAPTER 6."
+        "You open the door.\n\nBehind you, the demonstrator begins explaining the digestive cycle to another audience.\n\nYou have heard quite enough about the subject.\n\nYou walk out into the exhibition grounds, still hoping to find a practical demonstration."
       ],
       "choices": [
         {
@@ -8172,8 +8213,7 @@
           "say": "I WOULDN'T WISH TO FIND IT.",
           "who": "you"
         },
-        "You follow the pavement away from the building.",
-        "END CHAPTER 6."
+        "You follow the pavement away from the building."
       ],
       "choices": [
         {
@@ -8207,8 +8247,7 @@
           },
           "desc": "You hope the next building has a sign of its own."
         },
-        "You hear the distant sound of plates clattering.\n\nYou sincerely hope they are not plates being washed in a restroom.",
-        "END CHAPTER 6."
+        "You hear the distant sound of plates clattering.\n\nYou sincerely hope they are not plates being washed in a restroom."
       ],
       "choices": [
         {

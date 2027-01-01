@@ -213,7 +213,7 @@
     "personal_effects_handoff": {
       "mode": "narrative",
       "scene": "workplace/exit",
-      "text": "At the exit, a cardboard box waits under a sign reading PERSONAL EFFECTS. Someone has written your name on the side.\n\nThe lid is taped shut, although no one has bothered to tape your job back together.",
+      "text": "At the exit, a cardboard box waits under a sign reading PERSONAL EFFECTS. Someone has written your name on the side.\n\nThe lid is taped shut.",
       "choices": [
         {
           "id": "take_box_and_leave",
@@ -232,7 +232,7 @@
       "mode": "narrative",
       "scene": "street/outside_workplace",
       "objective": "FIND A PUBLIC BATHROOM.",
-      "text": "Outside, the city proceeds as though nothing has happened.\n\nAcross the street, the Exposition of Everything advertises PUBLIC FACILITIES beside its entrance arch. You shift the cardboard box against your hip. Finally, a practical solution.",
+      "text": "Outside, the city proceeds as though nothing has happened.\n\nAcross the street, the Exposition of Everything advertises PUBLIC FACILITIES beside its entrance arch. You shift the cardboard box against your hip. Something inside clicks. Finally, a practical solution.",
       "choices": [
         {
           "id": "enter_exposition",
@@ -711,7 +711,7 @@
       "mode": "narrative",
       "scene": "exposition/reception",
       "objective": "ASK AT RECEPTION WHERE THE BATHROOM IS.",
-      "text": "Beyond the property counter, the reception hall is spacious and meticulously arranged. A desk occupies the far wall. Behind it, a receptionist looks up as you approach.\n\nAt last, someone who can give you directions.",
+      "text": "Beyond the property counter, the reception hall is spacious and meticulously arranged. A desk occupies the far wall. Behind it sits a receptionist.\n\nAt last, someone who can give you directions.",
       "choices": [
         {
           "id": "speak_to_receptionist",

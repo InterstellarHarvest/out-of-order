@@ -1,0 +1,3375 @@
+{
+ "gameCode": "84e703a",
+ "saveStore": {
+  "total": 75,
+  "passed": 75,
+  "failed": 0,
+  "results": [
+   {
+    "group": "reading",
+    "name": "a record on file is read as its exact bytes",
+    "ok": true
+   },
+   {
+    "group": "reading",
+    "name": "an empty slot is none",
+    "ok": true
+   },
+   {
+    "group": "reading",
+    "name": "a failed read and denied storage are unreadable, never none",
+    "ok": true
+   },
+   {
+    "group": "reading",
+    "name": "reading writes nothing",
+    "ok": true
+   },
+   {
+    "group": "reading",
+    "name": "a record that could not be read at first is not replaced once it can be: the write is refused as changed",
+    "ok": true
+   },
+   {
+    "group": "replacing",
+    "name": "the record goes to the backup byte for byte before it is replaced; the earlier backup rotates out; nothing is ever removed",
+    "ok": true
+   },
+   {
+    "group": "replacing",
+    "name": "an ordinary save writes the record only",
+    "ok": true
+   },
+   {
+    "group": "replacing",
+    "name": "an incompatible record goes to :refused and leaves :replaced alone",
+    "ok": true
+   },
+   {
+    "group": "replacing",
+    "name": "with nothing on file nothing is backed up",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "the backup cannot be written: refused, the record and the earlier backup are byte for byte as they were, and it says so",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "the backup cannot be written: once the cause is gone the same write succeeds, backup first",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "the backup reads back wrong: refused, the record and the earlier backup are byte for byte as they were, and it says so",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "the backup reads back wrong: once the cause is gone the same write succeeds, backup first",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "the backup cannot be read back: refused, the record and the earlier backup are byte for byte as they were, and it says so",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "the backup cannot be read back: once the cause is gone the same write succeeds, backup first",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "the earlier backup cannot be read: refused, the record and the earlier backup are byte for byte as they were, and it says so",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "the earlier backup cannot be read: once the cause is gone the same write succeeds, backup first",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "the new record cannot be written: refused, the record and the earlier backup are byte for byte as they were, and it says so",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "the new record cannot be written: once the cause is gone the same write succeeds, backup first",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "the new record reads back wrong: refused, the record and the earlier backup are byte for byte as they were, and it says so",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "the new record reads back wrong: once the cause is gone the same write succeeds, backup first",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "nothing can be written: refused, the record and the earlier backup are byte for byte as they were, and it says so",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "nothing can be written: once the cause is gone the same write succeeds, backup first",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "there is no room for a second copy: refused, the record and the earlier backup are byte for byte as they were, and it says so",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "there is no room for a second copy: once the cause is gone the same write succeeds, backup first",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "an ordinary save that fails leaves the last good record, and the next step is saved again over it",
+    "ok": true
+   },
+   {
+    "group": "failures",
+    "name": "a record that cannot be read is never written over",
+    "ok": true
+   },
+   {
+    "group": "two tabs",
+    "name": "the observed rollback (134 -> 131): the older tab is refused, the newer record stays",
+    "ok": true
+   },
+   {
+    "group": "two tabs",
+    "name": "and it stays refused, whatever it tries",
+    "ok": true
+   },
+   {
+    "group": "two tabs",
+    "name": "two steps at the same moment with the same step number: one is written, the other refused, never both",
+    "ok": true
+   },
+   {
+    "group": "two tabs",
+    "name": "NEW GAME against a step in the other tab: the first is kept whole, the second refused; the replaced record is in the backup",
+    "ok": true
+   },
+   {
+    "group": "two tabs",
+    "name": "and in the other order: the step is kept, NEW GAME is refused and has backed nothing up",
+    "ok": true
+   },
+   {
+    "group": "two tabs",
+    "name": "a tab whose localStorage has not caught up yet is still refused (the guard's head has moved)",
+    "ok": true
+   },
+   {
+    "group": "two tabs",
+    "name": "a record removed from outside is changed too: it is not written back",
+    "ok": true
+   },
+   {
+    "group": "two tabs",
+    "name": "changed() tells a visit early, and only when the record is another one",
+    "ok": true
+   },
+   {
+    "group": "two tabs",
+    "name": "the same bytes written back by another tab (changed there and back) are still another tab's record",
+    "ok": true
+   },
+   {
+    "group": "guard",
+    "name": "IndexedDB denied: the record can still be read, and nothing is written unguarded",
+    "ok": true
+   },
+   {
+    "group": "guard",
+    "name": "IndexedDB silent: the record can still be read, and nothing is written unguarded",
+    "ok": true
+   },
+   {
+    "group": "guard",
+    "name": "no IndexedDB at all: the same",
+    "ok": true
+   },
+   {
+    "group": "guard",
+    "name": "a wiped guard database: the mark this tab held is gone, so it is refused and nothing is written",
+    "ok": true
+   },
+   {
+    "group": "guard",
+    "name": "and looked at again, the record is taken as one from before there were marks: the next write succeeds",
+    "ok": true
+   },
+   {
+    "group": "guard",
+    "name": "a claim that could not be committed: nothing is written and it says so; the same tab goes on once the guard works",
+    "ok": true
+   },
+   {
+    "group": "guard",
+    "name": "IndexedDB denied after the claim: no byte is written, no backup made, and the next step is saved",
+    "ok": true
+   },
+   {
+    "group": "guard",
+    "name": "IndexedDB silent after the claim: no byte is written, no backup made, and the next step is saved",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "PMO control: 134 is saved, the stale tab's 131 is refused as changed",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "PMO abort: a write whose transaction fails writes nothing and says so (it does not report success); 131 then replaces 130, not 134",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "PMO reprobe: the stale tab looks again, is told the record cannot be reached, and its 131 is refused; 134 stays",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "PMO first-probe: the same when the stale tab's first look is the stale one",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "that page never takes the old bytes, however often it looks and however long it waits; nothing is backed up or written",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "a page that sees the disk as it is finds 134, and saves on from it",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "bytes written, then their transaction fails: the committed claim names them, so 134 is saved and the stale tab is refused",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "and refused again after looking again",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "the tab that wrote goes on saving, and a fresh page finds its record",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "after a refused replacement a fresh page finds the kept record, with no doubt about it",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "a write cut off after its claim: the record is the old one, whole; the first page to look cannot tell, says so, and asks to be loaded again",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "another page at once: still too soon",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "a later page load that sees the same bytes takes them as on file",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "and replaces them as usual, backup first; the earlier pages stay refused",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "a replaced record put back from outside: the page that saw it first never takes it; a later page load does",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "the tab that had been playing is told the record changed",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "an empty slot where the mark knows a record once began: not taken for no record by the page that sees it first (NEW GAME there would back nothing up)",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "a record written since by a build without marks is taken at once, and saved on from",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "and the tab it overtook is refused",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "the same when that look's own transaction fails",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "a look that falls between another tab's claim and its bytes looks again and finds the new record",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "probe({ trust }) takes a re-seeded record at once, under a new mark",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "two records with the same step number are two records: the other tab is refused",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "a mark of a kind this build does not know counts as none: the record is read, and written over only byte for byte",
+    "ok": true
+   },
+   {
+    "group": "marks",
+    "name": "sixty saves on, a view still showing the first record is not taken",
+    "ok": true
+   },
+   {
+    "group": "source",
+    "name": "only save-store.js and settings.js (its own key) write or remove stored data",
+    "ok": true
+   },
+   {
+    "group": "source",
+    "name": "only save-store.js uses IndexedDB",
+    "ok": true
+   },
+   {
+    "group": "source",
+    "name": "only dev-switches.js reads the address for switches (story-flow.js reads it once more, to leave them out of the menu address)",
+    "ok": true
+   },
+   {
+    "group": "source",
+    "name": "the switches exist on a local page only",
+    "ok": true
+   },
+   {
+    "group": "source",
+    "name": "names are exact: ?new-game=0 ?newsletter=1 ?renew ?utm_new=1 ?utm_campaign=new ?x=new&y=seed are no switch; ?new, ?a=b&new and ?%6eew are",
+    "ok": true
+   },
+   {
+    "group": "source",
+    "name": "the staged site has neither the switches nor a mention of them, and is otherwise the same page",
+    "ok": true
+   }
+  ]
+ },
+ "saveIntegrity": {
+  "total": 466,
+  "passed": 466,
+  "failed": 0,
+  "content": 53429423,
+  "browsers": [
+   "chromium",
+   "firefox"
+  ],
+  "notes": [
+   {
+    "browser": "chromium",
+    "case": "quota-new-game",
+    "saveCharacters": 525602,
+    "charactersFreeBesideTheSave": 200000,
+    "capacityMeasured": 4717193
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-older-writes",
+    "newerTabSteps": 134,
+    "olderTabSteps": 131,
+    "onFileAfterwards": "ch8_pavement_information#134"
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-other-order",
+    "newerTabSteps": 134,
+    "olderTabSteps": 131,
+    "onFileAfterwards": "ch8_pavement_information#134"
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_private-skipped",
+    "ending": "ch9_ending_private",
+    "typed": false,
+    "msToItsCard": 6880
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_frustrated-skipped",
+    "ending": "ch9_ending_frustrated",
+    "typed": false,
+    "msToItsCard": 851
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-same-moment",
+    "rounds": 8,
+    "wonBy": {
+     "firstTab": 5,
+     "secondTab": 3
+    }
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_private-typed",
+    "ending": "ch9_ending_private",
+    "typed": true,
+    "msToItsCard": 14777
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-through-a-reload",
+    "requestsForTheMissingFiles": {
+     "atBoot": 6,
+     "atTheDeath": 4
+    }
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_frustrated-typed",
+    "ending": "ch9_ending_frustrated",
+    "typed": true,
+    "msToItsCard": 14922
+   },
+   {
+    "browser": "chromium",
+    "case": "stale-view-at-first-look-simulated",
+    "firstLookStale": {
+     "msToTheMenu": 3147
+    }
+   },
+   {
+    "browser": "chromium",
+    "case": "write-cut-after-its-claim-simulated",
+    "cutAfterClaim": {
+     "msToTheMenu": 3700
+    }
+   },
+   {
+    "browser": "chromium",
+    "case": "hold-while-saving-fails",
+    "holdMs": 6016
+   },
+   {
+    "browser": "chromium",
+    "case": "earlier-builds",
+    "fixtureSetsTried": 8
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-new-game",
+    "saveCharacters": 525602,
+    "charactersFreeBesideTheSave": 200000,
+    "capacityMeasured": 4717193
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-older-writes",
+    "newerTabSteps": 134,
+    "olderTabSteps": 131,
+    "onFileAfterwards": "ch8_pavement_information#134"
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-other-order",
+    "newerTabSteps": 134,
+    "olderTabSteps": 131,
+    "onFileAfterwards": "ch8_pavement_information#134"
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_private-skipped",
+    "ending": "ch9_ending_private",
+    "typed": false,
+    "msToItsCard": 7122
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_frustrated-skipped",
+    "ending": "ch9_ending_frustrated",
+    "typed": false,
+    "msToItsCard": 1109
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_private-typed",
+    "ending": "ch9_ending_private",
+    "typed": true,
+    "msToItsCard": 14754
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-same-moment",
+    "rounds": 8,
+    "wonBy": {
+     "firstTab": 2,
+     "secondTab": 6
+    }
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-through-a-reload",
+    "requestsForTheMissingFiles": {
+     "atBoot": 8,
+     "atTheDeath": 4
+    }
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_frustrated-typed",
+    "ending": "ch9_ending_frustrated",
+    "typed": true,
+    "msToItsCard": 14999
+   },
+   {
+    "browser": "firefox",
+    "case": "stale-view-at-first-look-simulated",
+    "firstLookStale": {
+     "msToTheMenu": 3944
+    }
+   },
+   {
+    "browser": "firefox",
+    "case": "write-cut-after-its-claim-simulated",
+    "cutAfterClaim": {
+     "msToTheMenu": 4206
+    }
+   },
+   {
+    "browser": "firefox",
+    "case": "hold-while-saving-fails",
+    "holdMs": 6012
+   },
+   {
+    "browser": "firefox",
+    "case": "earlier-builds",
+    "fixtureSetsTried": 8
+   }
+  ],
+  "results": [
+   {
+    "browser": "chromium",
+    "case": "incompatible",
+    "name": "looking at the menu changes nothing",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-incompatible",
+    "name": "the approved FR70 message, with its blank line; nothing on file is said or made to have moved",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-incompatible",
+    "name": "the screen asks its own question: kept, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-new-game",
+    "name": "the screen asks its own question: kept, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "incompatible",
+    "name": "NEW GAME keeps the incompatible bytes under :refused, leaves :replaced alone and saves the new visit",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "incompatible",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-new-game",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-incompatible",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-incompatible",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-new-game",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-incompatible",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-new-game",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-incompatible",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-new-game",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-during-play",
+    "name": "the first step that is not saved says so, once, without taking the focus",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-during-play",
+    "name": "DISMISS by keyboard gives the focus back to the card that had it",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-incompatible",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-incompatible",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-during-play",
+    "name": "dismissed, it does not return with every step; the last good record is untouched",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-new-game",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "read-fails-simulated",
+    "name": "the screen asks its own question: unreadable, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "read-fails-simulated",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-during-play",
+    "name": "with room again the next step is saved and only then is it said",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "read-fails-simulated",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-new-game",
+    "name": "a reload still finds the protected record: the same state, flags, items in order, seed and restore points",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "read-fails-simulated",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "read-fails-simulated",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "denied-native",
+    "name": "the browser itself denies storage; the menu does not call that an empty record",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "denied-native",
+    "name": "the screen asks its own question: unreadable, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-new-game",
+    "name": "and it is saved again from there",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-new-game",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "denied-native",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "denied-native",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "denied-native",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "denied-native",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "backup-write-fails-simulated",
+    "name": "the screen asks its own question: kept, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "backup-write-fails-simulated",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "backup-write-fails-simulated",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "backup-write-fails-simulated",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "backup-write-fails-simulated",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "read-fails-simulated",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "read-fails-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-during-play",
+    "name": "good news goes by itself",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "backup-readback-differs-simulated",
+    "name": "the screen asks its own question: kept, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "backup-readback-differs-simulated",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "backup-readback-differs-simulated",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "backup-readback-differs-simulated",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "denied-native",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "denied-native",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "backup-readback-differs-simulated",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-during-play",
+    "name": "a reload continues from the recovered record",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-during-play",
+    "name": "a new episode is announced again",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "quota-during-play",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "replacement-write-fails-simulated",
+    "name": "the screen asks its own question: kept, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "replacement-write-fails-simulated",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "backup-write-fails-simulated",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "backup-write-fails-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "replacement-write-fails-simulated",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "replacement-write-fails-simulated",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "nothing-can-be-saved-simulated",
+    "name": "the screen asks its own question: nofile, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "nothing-can-be-saved-simulated",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "nothing-can-be-saved-simulated",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "replacement-write-fails-simulated",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "no-coordination-simulated",
+    "name": "the screen asks its own question: kept, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "no-coordination-simulated",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "nothing-can-be-saved-simulated",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "no-coordination-simulated",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "no-coordination-simulated",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "nothing-can-be-saved-simulated",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "no-coordination-simulated",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "backup-readback-differs-simulated",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "backup-readback-differs-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "read-fails-once-simulated",
+    "name": "a record found after an earlier read failure is not replaced: the menu shows it and the player decides again",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "read-fails-once-simulated",
+    "name": "then the ordinary confirmation applies, with its backup",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "read-fails-once-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "new-game-rotation",
+    "name": "cancelled at the confirmation: nothing has changed",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "new-game-rotation",
+    "name": "a double click on NEW GAME only asks: it does not confirm itself",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "new-game-rotation",
+    "name": "confirmed: one new visit, the old record whole in the backup, the older backup rotated out, :refused untouched",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "replacement-write-fails-simulated",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "replacement-write-fails-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "nothing-can-be-saved-simulated",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "nothing-can-be-saved-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "no-coordination-simulated",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "no-coordination-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "new-game-rotation",
+    "name": "a second confirmed NEW GAME rotates the one backup again; no further copies",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "new-game-rotation",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "failed-preload",
+    "name": "NEW GAME whose opening cannot be shown replaces nothing",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "failed-preload",
+    "name": "CONTINUE whose scene cannot load writes nothing",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "failed-preload",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-older-writes",
+    "name": "the older tab cannot roll the record back; it is told, and offered the menu",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-other-order",
+    "name": "the older tab cannot roll the record back; it is told, and offered the menu",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-older-writes",
+    "name": "KEEP PLAYING goes on without saving for good, and is not told again",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-other-order",
+    "name": "KEEP PLAYING goes on without saving for good, and is not told again",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-older-writes",
+    "name": "the newer tab goes on saving",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-other-order",
+    "name": "the newer tab goes on saving",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-older-writes",
+    "name": "and the older tab, back through the menu, continues from the newest record",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-older-writes",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-other-order",
+    "name": "and the older tab, back through the menu, continues from the newest record",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-other-order",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "interrupted-start",
+    "name": "reloaded while the opening printer runs: the new visit is on file and loadable, the old record in the backup",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "interrupted-start",
+    "name": "CONTINUE resumes the new visit at its first step",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "interrupted-start",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-replaced-and-removed",
+    "name": "NEW GAME in another tab: this one says so before anything more is played (a storage event)",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "menu-while-record-changes",
+    "name": "a confirmation given for another record does not count: the menu says the record has changed and asks again",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "menu-while-record-changes",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "tab-back-in-focus-simulated",
+    "name": "with the storage event withheld the tab has not heard yet",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-replaced-and-removed",
+    "name": "and does not write over the new visit",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "tab-back-in-focus-simulated",
+    "name": "coming back to it is enough to be told",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "tab-back-in-focus-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "dev-switches",
+    "name": "?nomenu loads the save",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-replaced-and-removed",
+    "name": "a record removed from outside is not written back",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "dev-switches",
+    "name": "?nosave neither reads nor writes",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-replaced-and-removed",
+    "name": "RETURN TO MENU shows what is really there: no record",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-replaced-and-removed",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "dev-switches",
+    "name": "?new keeps the save as NEW GAME does",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "dev-switches",
+    "name": "?new without room for the backup opens the menu on the question and replaces nothing",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-end-presentations-once",
+    "name": "one failed request at boot: asked for again, and the popups are on",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "dev-switches",
+    "name": "nor does ?nomenu with an incompatible record",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "dev-switches",
+    "name": "?story=reception is the fixture, and leaves the saved game alone",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "dev-switches",
+    "name": "?new-game=0 is no switch here either",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "dev-switches",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-end-presentations-once",
+    "name": "the death that follows has its popup; RETRY returns to exactly the state before it",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-end-presentations-once",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-end-presentations-missing",
+    "name": "missing for good: CONTINUE still plays",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-end-presentations-missing",
+    "name": "the record keeps its restore points through a step",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-end-presentations-missing",
+    "name": "at the death it says the recovery options did not load, in the approved words, and offers the menu",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-death-presentations-once",
+    "name": "one failed request at boot: asked for again, and the popups are on",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-death-presentations-once",
+    "name": "the death that follows has its popup; RETRY returns to exactly the state before it",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-death-presentations-once",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-death-presentations-missing",
+    "name": "missing for good: CONTINUE still plays",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-death-presentations-missing",
+    "name": "the record keeps its restore points through a step",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-death-presentations-missing",
+    "name": "at the death it says the recovery options did not load, in the approved words, and offers the menu",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-end-presentations-missing",
+    "name": "back through the menu the popup is there again, and CHECKPOINT returns to the chapter as it was entered: items, flags and all",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-end-presentations-missing",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "public-addresses",
+    "name": "21 addresses, at the game and at the root: always the menu of the released story, no hook, no switch, every record as it was",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "public-addresses",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-back-by-the-ending",
+    "name": "missing at boot, there again by the time a death is on the stage: the popup opens after all",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-back-by-the-ending",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-death-presentations-missing",
+    "name": "back through the menu the popup is there again, and CHECKPOINT returns to the chapter as it was entered: items, flags and all",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "config-death-presentations-missing",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "death-exit",
+    "name": "RETRY, CHECKPOINT and EXIT on a saved death",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "death-exit",
+    "name": "EXIT goes to the menu, the record byte for byte as it was",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "death-exit",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_private-skipped",
+    "name": "surviving ending ch9_ending_private, typing skipped, with the popups' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved, after its six seconds",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_private-skipped",
+    "name": "no recovery warning there, on show or waiting, then or in the three seconds after",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_private-skipped",
+    "name": "nor after a reload at the ending",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_private-skipped",
+    "name": "BEGIN AGAIN is still protected: the finished record whole in the backup, exactly the new playthrough the rules begin on file, and no question in a normal replay",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_private-skipped",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_frustrated-skipped",
+    "name": "surviving ending ch9_ending_frustrated, typing skipped, with the popups' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_frustrated-skipped",
+    "name": "no recovery warning there, on show or waiting, then or in the three seconds after",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-same-moment",
+    "name": "eight rounds of two different choices at the same step and moment: exactly one is on file, whole, and only the other tab is told",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "two-tabs-same-moment",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "unsaved-death",
+    "name": "an unsaved visit played across a chapter to a death (24 steps): RETRY and CHECKPOINT work, EXIT is not offered (there is nothing to come back to)",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_private-typed",
+    "name": "surviving ending ch9_ending_private, nothing skipped, with the popups' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved, after its six seconds",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_frustrated-skipped",
+    "name": "nor after a reload at the ending",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "unsaved-death",
+    "name": "RETRY and CHECKPOINT go where they should",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "unsaved-death",
+    "name": "through all of it, with free storage, not one byte on file has changed; it is still unsaved",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_private-typed",
+    "name": "no recovery warning there, on show or waiting, then or in the three seconds after",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_frustrated-skipped",
+    "name": "BEGIN AGAIN is still protected: the finished record whole in the backup, exactly the new playthrough the rules begin on file, and no question in a normal replay",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_frustrated-skipped",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "unsaved-death",
+    "name": "and a reload finds the kept record",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "unsaved-death",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-through-a-reload",
+    "name": "a fatality with both files missing at boot (asked 6 times) and again at the death (4 more): the approved warning, RETURN TO MENU and DISMISS, the focus left on the card",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-through-a-reload",
+    "name": "RETRY and CHECKPOINT are in the record on file all the same",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-through-a-reload",
+    "name": "DISMISS takes it down, and it does not come back by itself",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-through-a-reload",
+    "name": "after a reload at the death it is said again; every byte on file is as it was, restore points included",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-through-a-reload",
+    "name": "RETURN TO MENU: the menu, with the record",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "chapter-end-no-recovery",
+    "name": "a chapter's last node (service_gate_exit) with the popups' files missing: it has an ending cause, and no recovery warning",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "chapter-end-no-recovery",
+    "name": "CONTINUE crosses into the next chapter, saved, still with no warning",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "chapter-end-no-recovery",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-through-a-reload",
+    "name": "with the files back the popup opens, and RETRY returns to exactly the state before the death",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-through-a-reload",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_private-typed",
+    "name": "nor after a reload at the ending",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_private-typed",
+    "name": "BEGIN AGAIN is still protected: the finished record whole in the backup, exactly the new playthrough the rules begin on file, and no question in a normal replay",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_private-typed",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-while-saving-fails",
+    "name": "the death step could not be saved: that warning is on show and stays; the recovery warning waits behind it and does not take its place",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-while-saving-fails",
+    "name": "dismissed, it gives way to the recovery warning, with RETURN TO MENU and DISMISS (this visit was being saved)",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-while-saving-fails",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-and-the-question",
+    "name": "BEGIN AGAIN at that death with no room for the backup: the question is asked over the recovery warning, NO focused, and nothing is replaced",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-and-the-question",
+    "name": "NO, and the recovery warning is back: neither was lost",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-after-another-tab",
+    "name": "another tab took the record over, then this one died: its warning is still on show, the recovery warning waits; the other tab's record is untouched",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-after-another-tab",
+    "name": "KEEP PLAYING, and the recovery warning is shown with RETURN TO MENU and DISMISS",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-after-another-tab",
+    "name": "RETURN TO MENU shows the record the other tab saved",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-after-another-tab",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-and-the-question",
+    "name": "YES begins again unsaved, the record kept; the warning about the ending left behind is gone",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-and-the-question",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_frustrated-typed",
+    "name": "surviving ending ch9_ending_frustrated, nothing skipped, with the popups' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_frustrated-typed",
+    "name": "no recovery warning there, on show or waiting, then or in the three seconds after",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "stale-view-at-continue-simulated",
+    "name": "a tab at the menu whose view of the record is held 4 steps out of date: CONTINUE does not load the old record; the menu says records cannot be reached",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "stale-view-at-continue-simulated",
+    "name": "NEW GAME there replaces nothing and backs nothing up: it asks whether to begin without saving",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "stale-view-at-continue-simulated",
+    "name": "and so it stays, however often that page looks",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "stale-view-at-continue-simulated",
+    "name": "seeing the disk as it is again, the tab continues from the newest record",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "stale-view-in-play-simulated",
+    "name": "a tab in play whose view is held out of date, and which hears no storage event, still cannot roll the record back: its step is refused by the mark",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "stale-view-in-play-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "stale-view-at-continue-simulated",
+    "name": "and the tab that was playing goes on saving",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "stale-view-at-continue-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_frustrated-typed",
+    "name": "nor after a reload at the ending",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_frustrated-typed",
+    "name": "BEGIN AGAIN is still protected: the finished record whole in the backup, exactly the new playthrough the rules begin on file, and no question in a normal replay",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "survivor-ch9_ending_frustrated-typed",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-unsaved-visit",
+    "name": "a visit the player chose not to save, played across a chapter to a fatality with the files missing: the same words, DISMISS alone",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "stale-view-at-first-look-simulated",
+    "name": "a page whose first look shows a replaced record: after 1.5 s it has offered no menu on it and written nothing",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-unsaved-visit",
+    "name": "nothing on file has changed and it is still unsaved",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fatality-unsaved-visit",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "stale-view-at-first-look-simulated",
+    "name": "it loads itself again once and then shows the record on file (3147 ms to the menu)",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "write-cut-after-its-claim-simulated",
+    "name": "a step whose claim is committed and whose bytes never come (the guard stops answering): the record on file is the last one saved, whole, and the tab says that step was not saved",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "stale-view-at-first-look-simulated",
+    "name": "CONTINUE is the newest record, never the replaced one",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "stale-view-at-first-look-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "begin-again-ch9_ending_private",
+    "name": "BEGIN AGAIN: exactly the new playthrough the rules begin; the finished one whole in the backup",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "begin-again-ch9_ending_private",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "write-cut-after-its-claim-simulated",
+    "name": "the next visit is not locked out: the page loads itself again once (3700 ms to the menu) and offers that record",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "backup-put-back-by-hand",
+    "name": "the backup copied back over the record with browser tools (no simulation): the next visit loads itself again once (3766 ms) and offers it",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fresh-page-reads-the-same-bytes",
+    "name": "the record and the backup, byte for byte: as the playing tab sees them, as a page without game code sees them, after a reload, and from a page opened afterwards",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "fresh-page-reads-the-same-bytes",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "begin-again-quota-ch9_ending_private",
+    "name": "no room to keep the finished record: the ending stays and the plate asks, NO focused",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "begin-again-quota-ch9_ending_private",
+    "name": "Escape is NO: the ending and its card again",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "begin-again-quota-ch9_ending_private",
+    "name": "pressing BEGIN AGAIN again is not an answer",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "begin-again-ch9_ending_frustrated",
+    "name": "BEGIN AGAIN: exactly the new playthrough the rules begin; the finished one whole in the backup",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "begin-again-ch9_ending_frustrated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "write-cut-after-its-claim-simulated",
+    "name": "CONTINUE restores it and the next step is saved",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "write-cut-after-its-claim-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "backup-put-back-by-hand",
+    "name": "CONTINUE restores it exactly and it is saved from there",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "backup-put-back-by-hand",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "begin-again-quota-ch9_ending_private",
+    "name": "YES begins again unsaved, for good, with the finished record on file",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "begin-again-quota-ch9_ending_private",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "begin-again-quota-ch9_ending_frustrated",
+    "name": "no room to keep the finished record: the ending stays and the plate asks, NO focused",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "begin-again-quota-ch9_ending_frustrated",
+    "name": "Escape is NO: the ending and its card again",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "begin-again-quota-ch9_ending_frustrated",
+    "name": "pressing BEGIN AGAIN again is not an answer",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "begin-again-quota-ch9_ending_frustrated",
+    "name": "YES begins again unsaved, for good, with the finished record on file",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "begin-again-quota-ch9_ending_frustrated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "hold-while-saving-fails",
+    "name": "the six-second silence is kept (6016 ms) and nothing appears over it: the notice waits until the ending is told",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "hold-while-saving-fails",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "earlier-builds",
+    "name": "8 records from earlier builds, one per kept set: read without a write, CONTINUE restores them, the next step is saved and reloaded, and NEW GAME keeps their exact bytes",
+    "ok": true
+   },
+   {
+    "browser": "chromium",
+    "case": "earlier-builds",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "incompatible",
+    "name": "looking at the menu changes nothing",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-incompatible",
+    "name": "the approved FR70 message, with its blank line; nothing on file is said or made to have moved",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-incompatible",
+    "name": "the screen asks its own question: kept, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-new-game",
+    "name": "the screen asks its own question: kept, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "incompatible",
+    "name": "NEW GAME keeps the incompatible bytes under :refused, leaves :replaced alone and saves the new visit",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "incompatible",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-incompatible",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-new-game",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-incompatible",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-new-game",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-incompatible",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-new-game",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-incompatible",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-new-game",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-during-play",
+    "name": "the first step that is not saved says so, once, without taking the focus",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-during-play",
+    "name": "DISMISS by keyboard gives the focus back to the card that had it",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-during-play",
+    "name": "dismissed, it does not return with every step; the last good record is untouched",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-incompatible",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-incompatible",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-new-game",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-during-play",
+    "name": "with room again the next step is saved and only then is it said",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "read-fails-simulated",
+    "name": "the screen asks its own question: unreadable, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "read-fails-simulated",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "read-fails-simulated",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-new-game",
+    "name": "a reload still finds the protected record: the same state, flags, items in order, seed and restore points",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "read-fails-simulated",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "read-fails-simulated",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "denied-native",
+    "name": "the browser itself denies storage; the menu does not call that an empty record",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "denied-native",
+    "name": "the screen asks its own question: unreadable, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "denied-native",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "denied-native",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "denied-native",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "denied-native",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-new-game",
+    "name": "and it is saved again from there",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-new-game",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "backup-write-fails-simulated",
+    "name": "the screen asks its own question: kept, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "backup-write-fails-simulated",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "backup-write-fails-simulated",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "backup-write-fails-simulated",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "read-fails-simulated",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "read-fails-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "backup-write-fails-simulated",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-during-play",
+    "name": "good news goes by itself",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "denied-native",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "denied-native",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "backup-readback-differs-simulated",
+    "name": "the screen asks its own question: kept, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-during-play",
+    "name": "a reload continues from the recovered record",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "backup-readback-differs-simulated",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "backup-readback-differs-simulated",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "backup-readback-differs-simulated",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "replacement-write-fails-simulated",
+    "name": "the screen asks its own question: kept, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "backup-readback-differs-simulated",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "replacement-write-fails-simulated",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "replacement-write-fails-simulated",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "replacement-write-fails-simulated",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-during-play",
+    "name": "a new episode is announced again",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "quota-during-play",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "backup-write-fails-simulated",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "backup-write-fails-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "replacement-write-fails-simulated",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "nothing-can-be-saved-simulated",
+    "name": "the screen asks its own question: nofile, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "nothing-can-be-saved-simulated",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "nothing-can-be-saved-simulated",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "nothing-can-be-saved-simulated",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "no-coordination-simulated",
+    "name": "the screen asks its own question: kept, NO first and focused, both answers named",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "nothing-can-be-saved-simulated",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "no-coordination-simulated",
+    "name": "pressing NEW GAME again, twice, and a held Enter on YES answer nothing",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "no-coordination-simulated",
+    "name": "Escape goes back to the status; nothing on file has changed",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "no-coordination-simulated",
+    "name": "Enter on the focused answer is NO",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "no-coordination-simulated",
+    "name": "YES begins the visit unsaved, with nothing written",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "backup-readback-differs-simulated",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "backup-readback-differs-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "read-fails-once-simulated",
+    "name": "a record found after an earlier read failure is not replaced: the menu shows it and the player decides again",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "read-fails-once-simulated",
+    "name": "then the ordinary confirmation applies, with its backup",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "read-fails-once-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "replacement-write-fails-simulated",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "replacement-write-fails-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "new-game-rotation",
+    "name": "cancelled at the confirmation: nothing has changed",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "nothing-can-be-saved-simulated",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "nothing-can-be-saved-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "new-game-rotation",
+    "name": "a double click on NEW GAME only asks: it does not confirm itself",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "new-game-rotation",
+    "name": "confirmed: one new visit, the old record whole in the backup, the older backup rotated out, :refused untouched",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "no-coordination-simulated",
+    "name": "it stays unsaved after storage works again: four steps on, every byte on file is as before",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "no-coordination-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "failed-preload",
+    "name": "NEW GAME whose opening cannot be shown replaces nothing",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "failed-preload",
+    "name": "CONTINUE whose scene cannot load writes nothing",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "failed-preload",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "new-game-rotation",
+    "name": "a second confirmed NEW GAME rotates the one backup again; no further copies",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "new-game-rotation",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-older-writes",
+    "name": "the older tab cannot roll the record back; it is told, and offered the menu",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-other-order",
+    "name": "the older tab cannot roll the record back; it is told, and offered the menu",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-older-writes",
+    "name": "KEEP PLAYING goes on without saving for good, and is not told again",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "interrupted-start",
+    "name": "reloaded while the opening printer runs: the new visit is on file and loadable, the old record in the backup",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "interrupted-start",
+    "name": "CONTINUE resumes the new visit at its first step",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "interrupted-start",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-other-order",
+    "name": "KEEP PLAYING goes on without saving for good, and is not told again",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-older-writes",
+    "name": "the newer tab goes on saving",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-other-order",
+    "name": "the newer tab goes on saving",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-older-writes",
+    "name": "and the older tab, back through the menu, continues from the newest record",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-older-writes",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-other-order",
+    "name": "and the older tab, back through the menu, continues from the newest record",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-other-order",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-replaced-and-removed",
+    "name": "NEW GAME in another tab: this one says so before anything more is played (a storage event)",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "menu-while-record-changes",
+    "name": "a confirmation given for another record does not count: the menu says the record has changed and asks again",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "menu-while-record-changes",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-replaced-and-removed",
+    "name": "and does not write over the new visit",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "tab-back-in-focus-simulated",
+    "name": "with the storage event withheld the tab has not heard yet",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "tab-back-in-focus-simulated",
+    "name": "coming back to it is enough to be told",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "tab-back-in-focus-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-replaced-and-removed",
+    "name": "a record removed from outside is not written back",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-replaced-and-removed",
+    "name": "RETURN TO MENU shows what is really there: no record",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-replaced-and-removed",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "dev-switches",
+    "name": "?nomenu loads the save",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-end-presentations-once",
+    "name": "one failed request at boot: asked for again, and the popups are on",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "dev-switches",
+    "name": "?nosave neither reads nor writes",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "dev-switches",
+    "name": "?new keeps the save as NEW GAME does",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-end-presentations-once",
+    "name": "the death that follows has its popup; RETRY returns to exactly the state before it",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-end-presentations-once",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "dev-switches",
+    "name": "?new without room for the backup opens the menu on the question and replaces nothing",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "dev-switches",
+    "name": "nor does ?nomenu with an incompatible record",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "dev-switches",
+    "name": "?story=reception is the fixture, and leaves the saved game alone",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-end-presentations-missing",
+    "name": "missing for good: CONTINUE still plays",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "dev-switches",
+    "name": "?new-game=0 is no switch here either",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "dev-switches",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-end-presentations-missing",
+    "name": "the record keeps its restore points through a step",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-end-presentations-missing",
+    "name": "at the death it says the recovery options did not load, in the approved words, and offers the menu",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-death-presentations-once",
+    "name": "one failed request at boot: asked for again, and the popups are on",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-death-presentations-once",
+    "name": "the death that follows has its popup; RETRY returns to exactly the state before it",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-death-presentations-once",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-death-presentations-missing",
+    "name": "missing for good: CONTINUE still plays",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-end-presentations-missing",
+    "name": "back through the menu the popup is there again, and CHECKPOINT returns to the chapter as it was entered: items, flags and all",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-end-presentations-missing",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-death-presentations-missing",
+    "name": "the record keeps its restore points through a step",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-death-presentations-missing",
+    "name": "at the death it says the recovery options did not load, in the approved words, and offers the menu",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-back-by-the-ending",
+    "name": "missing at boot, there again by the time a death is on the stage: the popup opens after all",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-back-by-the-ending",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "public-addresses",
+    "name": "21 addresses, at the game and at the root: always the menu of the released story, no hook, no switch, every record as it was",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "public-addresses",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-death-presentations-missing",
+    "name": "back through the menu the popup is there again, and CHECKPOINT returns to the chapter as it was entered: items, flags and all",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "config-death-presentations-missing",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "death-exit",
+    "name": "RETRY, CHECKPOINT and EXIT on a saved death",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "death-exit",
+    "name": "EXIT goes to the menu, the record byte for byte as it was",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "death-exit",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_private-skipped",
+    "name": "surviving ending ch9_ending_private, typing skipped, with the popups' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved, after its six seconds",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_private-skipped",
+    "name": "no recovery warning there, on show or waiting, then or in the three seconds after",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_private-skipped",
+    "name": "nor after a reload at the ending",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_private-skipped",
+    "name": "BEGIN AGAIN is still protected: the finished record whole in the backup, exactly the new playthrough the rules begin on file, and no question in a normal replay",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_private-skipped",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_frustrated-skipped",
+    "name": "surviving ending ch9_ending_frustrated, typing skipped, with the popups' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_frustrated-skipped",
+    "name": "no recovery warning there, on show or waiting, then or in the three seconds after",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "unsaved-death",
+    "name": "an unsaved visit played across a chapter to a death (24 steps): RETRY and CHECKPOINT work, EXIT is not offered (there is nothing to come back to)",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_private-typed",
+    "name": "surviving ending ch9_ending_private, nothing skipped, with the popups' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved, after its six seconds",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-same-moment",
+    "name": "eight rounds of two different choices at the same step and moment: exactly one is on file, whole, and only the other tab is told",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "two-tabs-same-moment",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_frustrated-skipped",
+    "name": "nor after a reload at the ending",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "unsaved-death",
+    "name": "RETRY and CHECKPOINT go where they should",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "unsaved-death",
+    "name": "through all of it, with free storage, not one byte on file has changed; it is still unsaved",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_private-typed",
+    "name": "no recovery warning there, on show or waiting, then or in the three seconds after",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "unsaved-death",
+    "name": "and a reload finds the kept record",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "unsaved-death",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_frustrated-skipped",
+    "name": "BEGIN AGAIN is still protected: the finished record whole in the backup, exactly the new playthrough the rules begin on file, and no question in a normal replay",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_frustrated-skipped",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-through-a-reload",
+    "name": "a fatality with both files missing at boot (asked 8 times) and again at the death (4 more): the approved warning, RETURN TO MENU and DISMISS, the focus left on the card",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-through-a-reload",
+    "name": "RETRY and CHECKPOINT are in the record on file all the same",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-through-a-reload",
+    "name": "DISMISS takes it down, and it does not come back by itself",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-through-a-reload",
+    "name": "after a reload at the death it is said again; every byte on file is as it was, restore points included",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-through-a-reload",
+    "name": "RETURN TO MENU: the menu, with the record",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "chapter-end-no-recovery",
+    "name": "a chapter's last node (service_gate_exit) with the popups' files missing: it has an ending cause, and no recovery warning",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "chapter-end-no-recovery",
+    "name": "CONTINUE crosses into the next chapter, saved, still with no warning",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "chapter-end-no-recovery",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-through-a-reload",
+    "name": "with the files back the popup opens, and RETRY returns to exactly the state before the death",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-through-a-reload",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_private-typed",
+    "name": "nor after a reload at the ending",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_private-typed",
+    "name": "BEGIN AGAIN is still protected: the finished record whole in the backup, exactly the new playthrough the rules begin on file, and no question in a normal replay",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_private-typed",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-while-saving-fails",
+    "name": "the death step could not be saved: that warning is on show and stays; the recovery warning waits behind it and does not take its place",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-while-saving-fails",
+    "name": "dismissed, it gives way to the recovery warning, with RETURN TO MENU and DISMISS (this visit was being saved)",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-while-saving-fails",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-and-the-question",
+    "name": "BEGIN AGAIN at that death with no room for the backup: the question is asked over the recovery warning, NO focused, and nothing is replaced",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-and-the-question",
+    "name": "NO, and the recovery warning is back: neither was lost",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-after-another-tab",
+    "name": "another tab took the record over, then this one died: its warning is still on show, the recovery warning waits; the other tab's record is untouched",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-after-another-tab",
+    "name": "KEEP PLAYING, and the recovery warning is shown with RETURN TO MENU and DISMISS",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-after-another-tab",
+    "name": "RETURN TO MENU shows the record the other tab saved",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-after-another-tab",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-and-the-question",
+    "name": "YES begins again unsaved, the record kept; the warning about the ending left behind is gone",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-and-the-question",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_frustrated-typed",
+    "name": "surviving ending ch9_ending_frustrated, nothing skipped, with the popups' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_frustrated-typed",
+    "name": "no recovery warning there, on show or waiting, then or in the three seconds after",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "stale-view-at-continue-simulated",
+    "name": "a tab at the menu whose view of the record is held 4 steps out of date: CONTINUE does not load the old record; the menu says records cannot be reached",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "stale-view-at-continue-simulated",
+    "name": "NEW GAME there replaces nothing and backs nothing up: it asks whether to begin without saving",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "stale-view-at-continue-simulated",
+    "name": "and so it stays, however often that page looks",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "stale-view-at-continue-simulated",
+    "name": "seeing the disk as it is again, the tab continues from the newest record",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "stale-view-at-continue-simulated",
+    "name": "and the tab that was playing goes on saving",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "stale-view-at-continue-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "stale-view-in-play-simulated",
+    "name": "a tab in play whose view is held out of date, and which hears no storage event, still cannot roll the record back: its step is refused by the mark",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "stale-view-in-play-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-unsaved-visit",
+    "name": "a visit the player chose not to save, played across a chapter to a fatality with the files missing: the same words, DISMISS alone",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_frustrated-typed",
+    "name": "nor after a reload at the ending",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-unsaved-visit",
+    "name": "nothing on file has changed and it is still unsaved",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fatality-unsaved-visit",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_frustrated-typed",
+    "name": "BEGIN AGAIN is still protected: the finished record whole in the backup, exactly the new playthrough the rules begin on file, and no question in a normal replay",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "survivor-ch9_ending_frustrated-typed",
+    "name": "no page or console errors but the expected ones",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "stale-view-at-first-look-simulated",
+    "name": "a page whose first look shows a replaced record: after 1.5 s it has offered no menu on it and written nothing",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "write-cut-after-its-claim-simulated",
+    "name": "a step whose claim is committed and whose bytes never come (the guard stops answering): the record on file is the last one saved, whole, and the tab says that step was not saved",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "stale-view-at-first-look-simulated",
+    "name": "it loads itself again once and then shows the record on file (3944 ms to the menu)",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "stale-view-at-first-look-simulated",
+    "name": "CONTINUE is the newest record, never the replaced one",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "stale-view-at-first-look-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fresh-page-reads-the-same-bytes",
+    "name": "the record and the backup, byte for byte: as the playing tab sees them, as a page without game code sees them, after a reload, and from a page opened afterwards",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "fresh-page-reads-the-same-bytes",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "backup-put-back-by-hand",
+    "name": "the backup copied back over the record with browser tools (no simulation): the next visit loads itself again once (4150 ms) and offers it",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "write-cut-after-its-claim-simulated",
+    "name": "the next visit is not locked out: the page loads itself again once (4206 ms to the menu) and offers that record",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "begin-again-ch9_ending_private",
+    "name": "BEGIN AGAIN: exactly the new playthrough the rules begin; the finished one whole in the backup",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "begin-again-ch9_ending_private",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "begin-again-quota-ch9_ending_private",
+    "name": "no room to keep the finished record: the ending stays and the plate asks, NO focused",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "begin-again-quota-ch9_ending_private",
+    "name": "Escape is NO: the ending and its card again",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "begin-again-quota-ch9_ending_private",
+    "name": "pressing BEGIN AGAIN again is not an answer",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "backup-put-back-by-hand",
+    "name": "CONTINUE restores it exactly and it is saved from there",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "backup-put-back-by-hand",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "begin-again-ch9_ending_frustrated",
+    "name": "BEGIN AGAIN: exactly the new playthrough the rules begin; the finished one whole in the backup",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "begin-again-ch9_ending_frustrated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "write-cut-after-its-claim-simulated",
+    "name": "CONTINUE restores it and the next step is saved",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "write-cut-after-its-claim-simulated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "begin-again-quota-ch9_ending_private",
+    "name": "YES begins again unsaved, for good, with the finished record on file",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "begin-again-quota-ch9_ending_private",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "begin-again-quota-ch9_ending_frustrated",
+    "name": "no room to keep the finished record: the ending stays and the plate asks, NO focused",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "begin-again-quota-ch9_ending_frustrated",
+    "name": "Escape is NO: the ending and its card again",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "begin-again-quota-ch9_ending_frustrated",
+    "name": "pressing BEGIN AGAIN again is not an answer",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "begin-again-quota-ch9_ending_frustrated",
+    "name": "YES begins again unsaved, for good, with the finished record on file",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "begin-again-quota-ch9_ending_frustrated",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "hold-while-saving-fails",
+    "name": "the six-second silence is kept (6012 ms) and nothing appears over it: the notice waits until the ending is told",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "hold-while-saving-fails",
+    "name": "no page or console errors",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "earlier-builds",
+    "name": "8 records from earlier builds, one per kept set: read without a write, CONTINUE restores them, the next step is saved and reloaded, and NEW GAME keeps their exact bytes",
+    "ok": true
+   },
+   {
+    "browser": "firefox",
+    "case": "earlier-builds",
+    "name": "no page or console errors",
+    "ok": true
+   }
+  ]
+ }
+}

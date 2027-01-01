@@ -40,7 +40,12 @@ const SOURCE = 'cf575552fc729b952d99d25bea56dbc81b40619d';
 const PROV_B = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/house_of_tomorrow.batch_b.provenance.json'), 'utf8'));
 const APPROVED_B = { 'house@house_of_tomorrow/lounge': 'a3d55c565d98fa92a8829100e3f0d255b72ff2963b30dd505be687df3a358bbb',
   'house@house_of_tomorrow/dining': '33d7ed46c679bfbf9708edf84608cdf256a1eb22a213b55dd57825b9b6ec1f7a' };
-const HOUSE_ALL = PROV.images.concat(PROV_B.images);
+// Final release corrections (docs/121): the lounge and dining views were corrected at the same path (FR43, FR42), and the
+// public exit gained the approved pedestal as a scene state (FR41). The docs/92 and Batch B records stay as approved.
+const FR = require('./final_release.js');
+const B_NOW = FR.current(PROV_B.images);
+const HOUSE_ALL = PROV.images.concat(B_NOW);
+const FR41 = { id: 'house_of_tomorrow/public_exit#named_plant_pedestal', path: 'art/scenes/Ch1_house_of_tomorrow/foyer/foyer_named_plant_pedestal.png' };
 
 // 1. Intake ------------------------------------------------------------------------------------
 {
@@ -74,13 +79,13 @@ const HOUSE_ALL = PROV.images.concat(PROV_B.images);
   check(g, 'Batch B: exactly the two owner-approved House views (lounge, dining v02) from the pinned storyboard review commit',
     PROV_B.images.length === 2 && PROV_B.sourceRepo === 'InterstellarHarvest/CYOA-storyboard' && /^[0-9a-f]{40}$/.test(PROV_B.sourceCommit) && PROV_B.sourceBranch === 'agent/ch01-house-conversation-art-20261117'
     && PROV_B.images.every((r) => r.kind === 'portrait-view' && APPROVED_B[r.id] === r.sha256), PROV_B.images.map((r) => r.id));
-  PROV_B.images.forEach((r) => {
+  B_NOW.forEach((r) => {
     const file = path.join(ROOT, r.path);
     if (!fs.existsSync(file)) return check(g, r.path + ' exists', false);
     const b = fs.readFileSync(file);
     const w = b.readUInt32BE(16), h = b.readUInt32BE(20), ct = { 2: 'RGB', 6: 'RGBA' }[b[25]];
-    check(g, r.path + ': owner-approved sha256, git blob, 564x278 opaque RGB, production path',
-      sha256(b) === APPROVED_B[r.id] && sha256(b) === r.sha256 && gitBlob(b) === r.sourceGitBlob && b.length === r.bytes && w === 564 && h === 278 && ct === 'RGB'
+    check(g, r.path + ': owner-approved sha256 (as corrected, ' + r.correctedBy + '), git blob, 564x278 opaque RGB, production path',
+      sha256(b) === FR.sha(r.path, APPROVED_B[r.id]) && sha256(b) === r.sha256 && gitBlob(b) === r.sourceGitBlob && b.length === r.bytes && w === 564 && h === 278 && ct === 'RGB'
       && /^art\/portraits\/Ch1_house_of_tomorrow\/house\/(lounge|dining)_conversation\.png$/.test(r.path), { sha: sha256(b), w, h, ct });
   });
   // The pinned source itself, when this clone has the art commit (local review; CI may not).
@@ -120,12 +125,15 @@ const HOUSE_ALL = PROV.images.concat(PROV_B.images);
   // A registered BRIEF (status not-started, no assetPath) is an art requirement, not a placeholder in
   // this build - provided no imported conversation uses it. 2026-11-17: the lounge / dining House views
   // (public docs/107, presentation Batch B) are briefs until generated, reviewed and owner-approved.
-  const extra = Object.keys(at).filter((k) => !HOUSE_ALL.some((r) => r.kind + ' ' + r.id === k));
+  const pedestal = at['scene-state ' + FR41.id];
+  check(g, 'FR41: the public exit shows the approved foyer pedestal overlay itself (same file, no copy), selected by the resident record', pedestal && pedestal.assetPath === FR41.path && pedestal.status === 'reused'
+    && JSON.stringify(pedestal.selection) === JSON.stringify({ at: ['chapter-01:exit_named_plant'], if: { flag: 'plant_registered_as_resident' } }) && HOUSE_ALL.some((r) => r.path === FR41.path), pedestal);
+  const extra = Object.keys(at).filter((k) => k !== 'scene-state ' + FR41.id && !HOUSE_ALL.some((r) => r.kind + ' ' + r.id === k));
   const briefs = extra.filter((k) => at[k].status === 'not-started' && at[k].assetPath === null);
   const houseTalkScenes = new Set(Object.values(story.chapters['chapter-01'].nodes).filter((n) => n.mode === 'dialogue' && n.speaker === 'house').map((n) => n.backdrop || n.scene || story.chapters['chapter-01'].scene));
   check(g, 'registered House view briefs are not used by any imported House conversation', briefs.every((k) => !houseTalkScenes.has(k.replace('portrait-view house@', ''))), { briefs, houseTalkScenes: [...houseTalkScenes] });
   const houseRecords = Object.keys(at).length - briefs.length;
-  check(g, 'every House art record in the registry is one of the 29 docs/92 images or the 2 Batch B views (none left as a placeholder; unused briefs excepted)', houseRecords === 29 + PROV_B.images.length, extra.filter((k) => !briefs.includes(k)));
+  check(g, 'every House art record in the registry is one of the 29 docs/92 images or the 2 Batch B views, plus the FR41 pedestal state (none left as a placeholder; unused briefs excepted)', houseRecords === 29 + PROV_B.images.length + 1, extra.filter((k) => !briefs.includes(k)));
   check(g, 'House intercom is the opaque-complete exception; layered NPC records unchanged',
     hv.format === 'opaque-complete' && !hv.layers && !hv.foregroundFormat && !hv.portraitBackgroundScene
     && ART.portraits['receptionist:default'].foregroundFormat === 'transparent-rgba-png' && Array.isArray(ART.portraits['receptionist:default'].layers));
@@ -133,7 +141,9 @@ const HOUSE_ALL = PROV.images.concat(PROV_B.images);
     !ART.scenes['house_of_tomorrow/foyer'].portraitBackground && !ART.scenes['house_of_tomorrow/portrait_gallery'].portraitBackground);
   // The generated story uses each (BUILD.art carries the hash it was built from).
   const built = {};
-  gen.build.art.forEach((a) => { built[a.path] = a; });
+  gen.build.art.forEach((a) => { if (!(a.path in built)) built[a.path] = a; });
+  const pedestalUses = gen.build.art.filter((a) => a.path === FR41.path).map((a) => [a.id, a.status]).sort();
+  check(g, 'the pedestal file is built twice only: the foyer state (integrated) and its FR41 reuse at the public exit (reused)', JSON.stringify(pedestalUses) === JSON.stringify([['house_of_tomorrow/foyer#named_plant_pedestal', 'integrated'], ['house_of_tomorrow/public_exit#named_plant_pedestal', 'reused']]), pedestalUses);
   HOUSE_ALL.forEach((r) => {
     if (r.id === 'house_of_tomorrow/chair#default_unrestrained') {
       check(g, 'the default chair state is installed but deliberately unbound (docs/92 section 4: no authored view needs it)', !built[r.path]
@@ -149,10 +159,11 @@ const HOUSE_ALL = PROV.images.concat(PROV_B.images);
     && Object.keys(story.assets.portraits.house.views).sort().join() === 'house_of_tomorrow/dining,house_of_tomorrow/foyer,house_of_tomorrow/lounge,house_of_tomorrow/portrait_gallery'); // + Batch B lounge/dining
   check(g, 'album close-up is three semantic pages pairing 1 + 1 + 2 paragraphs',
     JSON.stringify(story.assets.focus['house_of_tomorrow/portrait_gallery/album'].pages.map((p) => p.paragraphs)) === '[1,1,2]');
-  check(g, 'scene states: album_removed (replace), pedestal, 4 storage items, RETURNS (overlays)',
+  check(g, 'scene states: album_removed (replace), pedestal (foyer and, FR41, public exit), 4 storage items, RETURNS (overlays)',
     JSON.stringify(Object.keys(story.assets.sceneStates).filter((k) => k.startsWith('house_of_tomorrow/')).sort().map((k) => [k, story.assets.sceneStates[k].map((s) => s.id + ':' + s.layer)])) === JSON.stringify([
       ['house_of_tomorrow/foyer', ['named_plant_pedestal:overlay']],
       ['house_of_tomorrow/portrait_gallery', ['album_removed:replace']],
+      ['house_of_tomorrow/public_exit', ['named_plant_pedestal:overlay']],
       ['house_of_tomorrow/storage', ['stored_desk_plant:overlay', 'stored_red_stapler:overlay', 'stored_rubber_band_ball:overlay', 'stored_timing_clicker:overlay']],
       ['house_of_tomorrow/utility_exit', ['returns_display:overlay']]]));
   check(g, 'no Chapter 2 or Prologue art changed by this integration', ['biology_park/', 'workplace/', 'exposition/', 'street/'].every((p) =>
@@ -211,8 +222,11 @@ const restoreSame = (s) => {
   const lacking = JSON.parse(JSON.stringify(s)); lacking.inventory = lacking.inventory.filter((x) => x !== 'desk_plant');
   check(g, 'negative control - same node without the plant -> no pedestal', view(lacking).sceneArt.overlay === null);
   const done = step(s, 'give_named_plant_to_house');
-  check(g, 'handover consumes the plant once, registers the resident, next scene has no pedestal', done.node === 'exit_named_plant' && !done.inventory.includes('desk_plant')
-    && done.flags.plant_registered_as_resident === true && art(done) === 'house_of_tomorrow/public_exit||', art(done));
+  check(g, 'handover consumes the plant once, registers the resident, and the pedestal stays in view through the open public door (FR41)', done.node === 'exit_named_plant' && !done.inventory.includes('desk_plant')
+    && done.flags.plant_registered_as_resident === true && art(done) === 'house_of_tomorrow/public_exit||named_plant_pedestal', art(done));
+  check(g, 'FR41: the public-exit pedestal survives save/restore', restoreSame(done));
+  const unregistered = JSON.parse(JSON.stringify(done)); unregistered.flags.plant_registered_as_resident = false;
+  check(g, 'FR41 negative control - public exit without the resident record -> no pedestal', view(unregistered).sceneArt.overlay === null);
   const foyer = seedFor('desk_plant', ENTRY);
   check(g, 'negative control - holding the plant in the foyer elsewhere (welcome) -> no pedestal', foyer.node === 'welcome_home' && view(foyer).sceneArt.overlay === null);
 }

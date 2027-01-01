@@ -3,11 +3,293 @@
 <head>
 <meta charset="utf-8">
 <title>Out of Order</title>
+<meta name="description" content="You’ve lost your job. You still need the restroom. Find a working toilet in a retro-futuristic city built for your convenience.">
+<!-- The browser icon and the sharing card (docs/136). The same on the site's root page, tools/pages/site.js, which checks it. -->
+<link rel="icon" href="site/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="site/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="site/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="site/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="site/favicon.svg" type="image/svg+xml" sizes="any">
+<meta property="og:title" content="Out of Order">
+<meta property="og:description" content="You’ve lost your job. You still need the restroom. Find a working toilet in a retro-futuristic city built for your convenience.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://interstellarharvest.github.io/out-of-order/">
+<meta property="og:image" content="https://interstellarharvest.github.io/out-of-order/game/site/B-Notice.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A printed notice of discontinuation reads Out of Order. Your position has been discontinued. You still need the restroom. Beside it, a crossed-out toilet.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Out of Order">
+<meta name="twitter:description" content="You’ve lost your job. You still need the restroom. Find a working toilet in a retro-futuristic city built for your convenience.">
+<meta name="twitter:image" content="https://interstellarharvest.github.io/out-of-order/game/site/B-Notice.png">
+<meta name="twitter:image:alt" content="A printed notice of discontinuation reads Out of Order. Your position has been discontinued. You still need the restroom. Beside it, a crossed-out toilet.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="game.css">
+<!-- What a player sees when something the game needs does not arrive (docs/126). It is written into the page itself, with
+     its own colours and the system's type, so no missing file can take it away. -->
+<script>
+(function () {
+  'use strict';
+  var R = (window.CYOA_RECOVERY = {});
+  // retryMs: the pause before each further attempt (so three attempts in all); stallMs: how long nothing at all may arrive
+  // before the player is told. A stall is not a failure: what was asked for is still waited for, and the notice goes when it comes.
+  var POLICY = (R.policy = { retryMs: [600, 1800], stallMs: 45000 });
+  // saveMs: how long a RELOAD waits for a step still being saved. rearmMs: how long a warning that comes up later must have
+  // been on show before RELOAD can be the answer to it (docs/127).
+  POLICY.saveMs = 1500;
+  POLICY.rearmMs = 700;
+  // graceMs: how long the start may take before the player is asked to wait (docs/130). A fast start is over by then.
+  POLICY.graceMs = 700;
+  // Owner-approved wording 2026-12-31.
+  var TEXT = (R.text = { lines: ['THE REQUESTED MATERIALS', 'COULD NOT BE DELIVERED.', '', 'PLEASE RELOAD TO TRY AGAIN.'], button: 'RELOAD' });
+  // The message while the game starts: owner-approved wording 2026-12-31 (docs/130). `art` is each line in the game's own
+  // lettering (what R.draw makes of it, pinned by game/qa/run_loading_layout_qa.js), carried here because none of the
+  // game's files need have arrived when it is shown.
+  var STARTING = (R.starting = { lines: ['PLEASE STAND BY', 'YOUR VISIT IS BEING PROCESSED.'], art: [
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKcAAAAVCAYAAAAjFP6SAAAC9klEQVR4AexUS64bMQzr60l6hO56/2V3PUJv0oIBCBAcydbYzsw8PAcQ9KMoWVHy/dv+7A08dAOv4/zx89e/lvjsivWc+orLbMWrTbzGIpu4SDs+wnjMazLf69T3Gs1lttfQJ56+a+apW3nmiM00cT2d1TPu9YxDew4+4hT4r+OE0RIUtPKrc9pPbe/TygHbywMzIj3eXr7aU3nUrtaP4lb1muUpHSceOdsIHBWJ+lRjEX9UG+GqsSpfFZf1jeqjmNdXMF4T+U/gORzn3z+/PyjR0KMxcrpWvtZCWjlwKC/8nihe7V6d5yu1GSaLt97ayvlsFT+boVKrmFU8ynk4Tk2iofrvtH3p6A3Rno5hznHuE7daex/3R/r5G8EJUS7HaA52Lw9MJN4nwlRiq3iax1kZ5IBZENDHqZ1RR18G6ihZ3Wz83X0xP2dUm7Gn6mgvPqtj3Ae+eZxRAYpGBFwuIzxZjXPDz7CII++C+FlxDvhnOd6Bv3oO9KNk7/EfGPDAUsOGEHc4TgApAD5V+IDWfHhHKz+Su6tvZdbKbBWelRifyX3/jjR/OM5sMC3KMKviGFgl463MBJ6sfjR+VV/MrnJ2XtSerVmNj2bI9ufx0nF60cgDwOEywuM1zgnfMZEPnEuEy2JeCz/DXhm/aw70pVTeC6zi3EfucJwAuQD4NMEvkuKzYX6PrfLZE9o539nXez3ZX7WHw3E+4dF4nMhHbyY/FPd79aN57+P+KC/rdAewGe/pM1jlWjX/Kp7p48QgLvpg2o6hz/ysJh90hQu4SCq1ilEOjX8We9X8q3h0b9PHqWRX2tV/hyquOnuVr4qr9j2Lm+0/W895Z3g+7XHi8b2H9/LgGJEeby8/0vPKmlXzz/K8jhMklMoSiM00ObK8xiMsY9QRPsopDjYx1Ij1hNiebvG0arUuwrXyUS6KkVdzsLM4cirE9bTWRPaZ+gj7Os4osWN7A3dv4Gse591b3/1LG9jHWVrTBt2xgX2cd2x99yxt4D8AAAD//1kNbRkAAAAGSURBVAMAT+ZAWE2zGdQAAAAASUVORK5CYII=',
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAS8AAAAVCAYAAAAXSGinAAAFL0lEQVR4AexbS5JUMQwbOAlHYMf9l+w4AjeBUheihMZOnLy8dDMVqlz+SbKTN2RW8/nt/Ds3cG7g3MB/eAOPx+vL12+/aNEZ2IP3PmqRtXCVXqSpNdfI8hYn6kU1amvPY2LotR/VtK8xsZlvYbXncabnded5PooHnxzEtKiGHuv0qNFYo2fdPfs97zzPne99zx3P3HHM2XfPvvsqTnkjHMcyVz2PiaH3fpRXscRl/vF4Zc1eHYtlmFYv44zU79b3XXrzen3XW5335vf61X1W6VTnZbjWHq1ephfVR3UifFTjrKgX1Vp49iq+pQ1+1I9qwNJ6feJmfE97+vHqCWPZCga4Wbtbn3tV51Rx1F3lMbeiVcX1tFbpRHMq2qsw0XyvVWYpR/EaK0ZjxWisGI0rGMUzrvIUpzF1Il/FRdxeraU9/Xj50J8/vn+CeX1FDl3aCr2rGtwFfkQLeJryWIPX+mwMHdqsBnjUgEfeM+Ai6/Gu9nXmrNaoxigee5GDuGIjeGLdZ3MUl2G8PspRvMaui7zXB8ZtyeOFwRTWmLWV/m793q4+3/Me/+6+7+P57PxVOpX5rd+2zve9kNMcW83Br2KBq+AVozH4kSlG4wg7WnM9zyM9x3gecWZrVe13j5f/4Hg+u9BH4UX3gcumPfucd+0X6T77rB9yfnIo/nzBJ5ByOfqW0KVFQjOcSGdl7fF4YWkV5aL07DmO9Z3ed9o5m7Owgxt7r+B9N+Qze4FHq/CJVV/hRRhoRPWsBrxbhu3VodPDaH8Ur9xVMXZwa2k7FnkLjx4wbqhn5ljkGXam/ni8QPSHyQd5H5xdhl1ou2bqnMrZsZ9ydsa796vMmzn/XbqVXfD9aHfgK5p3Yip3i/PrDjMc5d8d/328MChbNquD80zbuVdlln/8nXezc79d59w1p/WdKveq/FG8cu+OK7v5nc9w7j4H9f95vFD0ZT0HZpu92CDchdsrrei7Ib+yH/i0ig6x6is8xYCreTUGD1bFV3Cr9SozZzHY1S3ScgzyCKc1YNy0n8XOQZ5hZ+rvHq8Zkbs5ODRNZ/lvCe1FseI1jrBaA5amdcTYC/6Zxt3gfY9V+63S8f1eJcf53Fq7KVZx0TfQ/mwMXdqMBrnwzsdZvIYcWBpytYyjmLvjJY8XDshFNWbNvWI0dlyUj16a4zEPptqO0Z7HzvXc8btz38fz2X1W6VTmz36PnTvqOSr76m4aq47GitFYMbOx63ke6TrG84gzW6tqL3m8sCQGwhBXDFhYBXsV0/rhavWyudiblmGeWedu8Ff2AJ9W0SHW/dtbhT2P4bx5hT3M0T1H8MS6z06muAzj9VGO4jV2XeS9foSZfrwq/+kVozEWiayCiXiVWqQd1SKt1bhoxpXa7v2q8+46U2V+BXNlvwq3soNiNM70K5iIW+UpTuNIk7UqjvgR39KefrywQEs46kU16MBaPfRXmM7QuKLdw/f6lRlXML35vX519iqd6rwM19qj1cv07qq3dol6UY27tXrEtHyPH/Wjms7o9RU7Gve0w8cLJFpvIHHuM57jmDuedfiRnmM9hx7M68zRo7FGz3rkiaFXDGvqe33Fatziac9j1WjFzvPcud6PcnK016pFPXBZp0ctMvZ7Xrk9LPotfLXXwmEGTDEao6emvSxWPOIMhzr6kaH3xx5/v6yx47WXxeRkfdaJo2cdHrXw8ULj2LmBcwPnBl75Bs7j9cpf5+x2buDcQHoD5/FKr+Y0zg2cG3jlGziP1/zXOcxzA+cGnngDvwEAAP//CZyL7wAAAAZJREFUAwDZotx2oylKaQAAAABJRU5ErkJggg=='] });
+  // Scripts the page can do without, or that the game asks for again itself (js/main.js, js/end-presentation.js).
+  var NOT_FATAL = /(^|\/)(reception|story\.generated|death-presentations\.generated|end-presentations\.review)\.js$/;
+  var on = null; // { kind: 'slow' | 'lost', node, button, note, from }
+  var waits = 0, quiet = 0, clock = null, leaving = false;
+  var asked = null; // the RELOAD waiting for a step to be saved: { clock }
+  var press = null; // the press RELOAD is answering: { at, told: the warning on show when it began }
+
+  function el(tag, parent, css, attrs) {
+    var n = document.createElement(tag);
+    n.style.cssText = css || '';
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  // One line of text: real text always; drawn over in the game's own faces when they are there (R.draw, js/save-notice.js).
+  function write(parent, text, ink, role) {
+    parent.textContent = '';
+    var said = el('span', parent);
+    said.textContent = text || '\u00a0';
+    if (!text || !R.draw) return;
+    var cv = document.createElement('canvas');
+    if (!R.draw(cv, text, ink, role)) return;
+    cv.style.cssText = 'display:block;margin:0 auto;image-rendering:pixelated;pointer-events:none';
+    cv.setAttribute('aria-hidden', 'true');
+    said.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap';
+    parent.appendChild(cv);
+  }
+  function warn() {
+    var text = '';
+    try { text = (R.warning && R.warning()) || ''; } catch (e) { /* the notice itself matters more */ }
+    if (on.warned === text) return;
+    on.warned = text;
+    on.since = performance.now();
+    on.note.textContent = '';
+    on.note.style.display = text ? 'block' : 'none';
+    if (text) text.split('\n').forEach(function (t) { write(el('div', on.note, 'position:relative;min-height:26px'), t, 'dark', 'dialogue'); });
+  }
+  function fit() {
+    var scale = 'scale(' + Math.max(0.6, Math.min(1, window.innerWidth / 1920, window.innerHeight / 1080)) + ')';
+    if (on) on.panel.style.transform = scale;
+    if (plate) plate.style.transform = scale;
+  }
+
+  // While the game starts (docs/130). A plain dark cover, part of the page itself, lies over the unfinished stage from the
+  // first moment; the plate comes on it after POLICY.graceMs, once, as a status message that takes no focus. R.ready takes
+  // both away for good. The recovery notice takes the plate's place, never stands beside it.
+  var plate = null, ready = false;
+  function cover() { return document.getElementById('loading'); }
+  function standBy() {
+    if (ready || on || plate) return;
+    if (!cover()) return setTimeout(standBy, 50); // the page itself is still arriving
+    plate = el('div', cover(), 'box-sizing:border-box;flex:none;padding:30px 44px 19px;text-align:center;background:#e8dfc6;color:#203037;box-shadow:inset 0 0 0 4px #19393e,inset 0 0 0 8px #abc3b9;font:bold 22px/28px "Courier New",Courier,monospace', { id: 'loadingText' });
+    STARTING.lines.forEach(function (t, i) {
+      var line = el('div', plate, 'position:relative;min-height:28px;line-height:28px');
+      el('span', line, 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap').textContent = t;
+      el('img', line, 'display:block;margin:0 auto;image-rendering:pixelated', { src: STARTING.art[i], alt: t, 'aria-hidden': 'true' });
+    });
+    fit();
+  }
+  function noPlate() { if (plate) { plate.remove(); plate = null; } }
+  setTimeout(standBy, POLICY.graceMs);
+  window.addEventListener('resize', fit);
+  // Called when the menu, or a game started without it, is about to be on the stage, whole.
+  R.ready = function () {
+    if (ready) return;
+    ready = true;
+    noPlate();
+    if (cover()) cover().remove();
+    if (!on) document.getElementById('stageFrame').inert = false;
+  };
+  function show(kind) {
+    freeStyles(kind);
+    noPlate();
+    if (on) { on.kind = kind; on.node.dataset.kind = kind; warn(); return; }
+    var node = el('div', document.body || document.documentElement, 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(10,20,24,0.72)',
+      { id: 'assetRecovery', 'data-kind': kind });
+    var panel = el('div', node, 'box-sizing:border-box;width:636px;flex:none;padding:32px 24px 28px;text-align:center;background:#e8dfc6;color:#203037;box-shadow:inset 0 0 0 4px #19393e,inset 0 0 0 8px #abc3b9;font:bold 22px/28px "Courier New",Courier,monospace',
+      { role: 'alertdialog', 'aria-modal': 'true', 'aria-label': 'Out of Order', 'aria-describedby': 'assetRecoveryText assetRecoveryNote' });
+    var text = el('div', panel, '', { id: 'assetRecoveryText' });
+    TEXT.lines.forEach(function (t) { write(el('div', text, 'position:relative;min-height:' + (t ? 28 : 14) + 'px;line-height:' + (t ? 28 : 14) + 'px'), t, 'dark', 'dialogue'); });
+    var note = el('div', panel, 'display:none;margin-top:14px', { id: 'assetRecoveryNote', 'aria-live': 'assertive' });
+    var b = el('button', panel, 'position:relative;display:inline-block;margin:22px 0 0;padding:0 28px;height:44px;border:0;border-radius:0;outline:none;cursor:pointer;font:inherit', { type: 'button', 'data-recovery': 'reload' });
+    // Focus and hover share one look, as everywhere in the game: the light edge.
+    var paint = function (lit) {
+      b.style.background = lit ? '#244348' : '#bacdc0';
+      b.style.color = lit ? '#f4efda' : '#203037';
+      b.style.boxShadow = 'inset 0 0 0 4px ' + (lit ? '#f4efda' : '#244348');
+      write(b, TEXT.button, lit ? 'light' : 'dark', 'labels');
+    };
+    b.addEventListener('focus', function () { paint(true); });
+    b.addEventListener('blur', function () { paint(false); });
+    b.addEventListener('click', reload);
+    on = { kind: kind, node: node, panel: panel, button: b, note: note, warned: '', from: document.activeElement };
+    paint(false);
+    warn();
+    on.since = -Infinity; // what the notice says from the start needs no second look
+    fit();
+    BLOCKED.forEach(function (t) { window.addEventListener(t, guard, { capture: true, passive: false }); });
+    var stage = document.getElementById('stageFrame');
+    if (stage) stage.inert = true;
+    b.focus({ preventScroll: true });
+  }
+  function hide() {
+    if (!on) return;
+    var was = on;
+    on = null;
+    settle(); // a RELOAD still waiting is over with the notice it was pressed on
+    press = null;
+    R.unsure = false;
+    BLOCKED.forEach(function (t) { window.removeEventListener(t, guard, { capture: true }); });
+    var stage = document.getElementById('stageFrame');
+    if (stage) stage.inert = !ready;
+    was.node.remove();
+    standBy(); // still starting: what was late has come, the rest is on its way
+    if (was.from && was.from.isConnected && was.from.focus) was.from.focus({ preventScroll: true });
+  }
+  // Nothing under the notice hears the player. A key held from before (skipping the printer, say) presses nothing here.
+  var BLOCKED = ['keydown', 'keyup', 'keypress', 'pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'dblclick', 'touchstart', 'wheel'];
+  function guard(e) {
+    if (!on) return;
+    var mine = on.button.contains(e.target);
+    if (/^key/.test(e.type)) {
+      e.stopImmediatePropagation();
+      if (mine && e.type === 'keydown' && !e.repeat && (e.key === 'Enter' || e.key === ' ')) pressed();
+      if (e.key === 'Tab' || (!mine && (e.key === 'Enter' || e.key === ' '))) { e.preventDefault(); on.button.focus({ preventScroll: true }); }
+      else if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
+      return;
+    }
+    if (mine) { if (e.type === 'pointerdown') pressed(); return; }
+    e.stopImmediatePropagation();
+    e.preventDefault();
+  }
+  // The page again, once the last step is on file (docs/127). One press is enough when nothing is lost by it, or when the
+  // warning was already on show as the press began. A danger found out after that (the step cannot be saved, another tab has
+  // taken over, or POLICY.saveMs has gone by without an answer) stops the RELOAD: the notice says so, and only a new press
+  // leaves. A held key, the end of the same press or the second half of a double click is no new press.
+  function pressed() { press = { at: performance.now(), told: on.warned }; }
+  function saving() { try { return !!(R.saving && R.saving()); } catch (e) { return false; } } // js/story-flow.js
+  function settle() {
+    if (!asked) return;
+    clearInterval(asked.clock);
+    asked = null;
+    if (on) on.button.removeAttribute('aria-disabled');
+  }
+  function reload() {
+    if (!press) pressed(); // a press that is no key or pointer (a screen reader's)
+    var p = press;
+    press = null;
+    if (leaving || asked) return;
+    if (on.warned && (p.told !== on.warned || p.at - on.since < POLICY.rearmMs)) return;
+    var told = on.warned;
+    var go = function () {
+      settle();
+      R.unsure = saving(); // still no answer: neither saved nor failed, and the warning says that (js/story-flow.js)
+      warn();
+      if (on.warned && on.warned !== told) return;
+      leaving = true;
+      location.reload();
+    };
+    if (!saving() || R.unsure) return go(); // nothing to wait for, or the player has been told and leaves all the same
+    var from = performance.now();
+    on.button.setAttribute('aria-disabled', 'true');
+    asked = { clock: setInterval(function () { if (!saving() || performance.now() - from >= POLICY.saveMs) go(); }, 20) };
+  }
+
+  // Something the game cannot go on without is lost: for good, until RELOAD.
+  R.fail = function () { show('lost'); };
+  R.isOpen = function () { return on ? on.kind : null; };
+  R.refresh = function () { if (on) warn(); };
+  // Something arrived, or was refused: the wait is not a stall.
+  R.progress = function () { quiet = 0; if (on && on.kind === 'slow' && !unstyled) hide(); };
+  // Watches a required wait. Counted in ticks, not by the clock, so a computer that slept has not "waited".
+  R.watch = function (p) {
+    var end = function () {
+      if (--waits) return;
+      clearInterval(clock);
+      clock = null;
+      R.progress();
+    };
+    waits++;
+    quiet = 0;
+    if (!clock) clock = setInterval(function () { quiet += 1000; if (quiet >= POLICY.stallMs && !on) show('slow'); }, 1000);
+    p.then(end, end);
+    return p;
+  };
+
+  // The page's own files, until js/main.js takes over (R.booted). A script the game needs is not asked for again by itself:
+  // the ones after it may not run without it, and none may run twice. Loading stops there and the player reloads.
+  R.watch(new Promise(function (done) { R.booted = done; }));
+  var styles = null; // a promise while the stylesheet is being asked for again
+  R.styles = function () { return styles; };
+  function restyle(link, n) {
+    return new Promise(function (ok, no) {
+      if (n >= POLICY.retryMs.length) return no(new Error('Missing stylesheet: ' + link.getAttribute('href')));
+      setTimeout(function () {
+        var next = document.createElement('link');
+        next.rel = 'stylesheet';
+        next.href = link.getAttribute('href').split('?')[0] + '?again=' + (n + 1);
+        next.onload = function () { R.progress(); ok(); };
+        next.onerror = function () { R.progress(); next.remove(); restyle(link, n + 1).then(ok, no); };
+        document.head.appendChild(next);
+      }, POLICY.retryMs[n]);
+    });
+  }
+  // A stylesheet nobody answers for holds up every script after it (and, while it stood in the head, all drawing: docs/127).
+  // So when the notice comes up it is taken out of the page's way and asked for once more from a script, which holds nothing
+  // up.
+  // The game may go on loading behind the notice, but starts only once the stylesheet is there (js/main.js, R.styles).
+  var styled = false, unstyled = false;
+  function freeStyles(kind) {
+    var link = document.querySelector('link[rel="stylesheet"]');
+    if (styled || unstyled || styles || !link) return;
+    unstyled = true;
+    link.remove();
+    if (kind === 'lost') return; // loading has stopped: only RELOAD is left
+    styles = restyle(link, 0);
+    styles.then(function () { unstyled = false; R.progress(); }, R.fail);
+  }
+  var started = false;
+  document.addEventListener('load', function (e) {
+    if (e.target.tagName === 'LINK') styled = true;
+    if (!started) R.progress();
+  }, true);
+  document.addEventListener('error', function (e) {
+    var t = e.target, src = t && t.getAttribute && (t.getAttribute('src') || t.getAttribute('href') || '');
+    if (started || !src || /[?&]again=/.test(src)) return;
+    if (t.tagName === 'LINK') { styles = restyle(t, 0); styles.catch(R.fail); }
+    else if (t.tagName === 'SCRIPT' && !NOT_FATAL.test(src)) { started = true; console.error('Missing script: ' + src); R.fail(); window.stop(); }
+  }, true);
+  // Everything arrived and the game still did not start (a script cut short, say).
+  window.addEventListener('load', function () { if (!started) { started = true; R.fail(); } });
+  var booted = R.booted;
+  R.booted = function () { started = true; booted(); };
+})();
+</script>
 </head>
 <body>
-<main id="stageFrame" aria-label="Out of Order">
+<!-- Shown while the game starts (docs/130). It stands before the stylesheet: a browser draws nothing at all while one in the
+     head is on its way, but does draw what comes before one in the body. The scripts below still wait for it. -->
+<div id="loading" role="status" style="position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:#0e1b20"></div>
+<link rel="stylesheet" href="game.css">
+<main id="stageFrame" aria-label="Out of Order" inert>
   <div id="stage"></div>
 </main>
 
@@ -16,6 +298,8 @@
 <script src="../tools/layout-lab/data/lab_data.js"></script>
 <script src="../art/ui/m1_approved_sprite_sheet.manifest.js"></script>
 <script src="../art/ui/shell/narrative-overlay.manifest.js"></script>
+<!-- Development only: tools/pages/site.js leaves this line and its file out of the public site (docs/120). -->
+<script src="js/dev-switches.js"></script>
 <script src="content/reception.js"></script>
 <!-- Generated from story/ by tools/story-import/import.js (docs/84). Never edited by hand. -->
 <script src="content/story.generated.js"></script>
@@ -35,6 +319,8 @@
 <script src="js/chapter-transition.js"></script>
 <script src="js/end-presentation.js"></script>
 <script src="js/main-menu.js"></script>
+<script src="js/save-store.js"></script>
+<script src="js/save-notice.js"></script>
 <script src="js/story-flow.js"></script>
 <script src="js/main.js"></script>
 </body>

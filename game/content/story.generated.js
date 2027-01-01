@@ -4,16 +4,21 @@
   var BUILD = {
     "schema": "cyoa-story-build-v1",
     "importer": 1,
-    "channel": "preview",
+    "channel": "approved",
     "story": "the-acceptable-error",
     "storySchema": "cyoa-story-v2",
-    "contentHash": "32f44aeb1bb0b85201f095d75de64947128b34a9fc093ff16d583e39966c6180",
-    "version": 53429423,
+    "contentHash": "bda2d36be529b3ca3419ee620abb1e00cffbaec694c7f59e98514beaf5de35b2",
+    "version": 198847799,
     "sources": [
       {
         "path": "art/catering.conditional-art.json",
         "sha256": "2c5b66d86a792c188c01d3817e99be6f51e54a873fed2f78103d2204720b59b4",
         "gitBlob": "fb028e3b76e915750ea8409395d2eb879af08a27"
+      },
+      {
+        "path": "art/final_release.conditional-art.json",
+        "sha256": "e626d3d56640b8770a9c5825f7d8d7b8e7a369ddf6dda8752cf10b68c35a25e1",
+        "gitBlob": "8d99439a354f5a7779ca54b8f3cebebe9b5b3004"
       },
       {
         "path": "art/grand_bellevue.conditional-art.json",
@@ -27,138 +32,182 @@
       },
       {
         "path": "art/transportation.conditional-art.json",
-        "sha256": "9264f0e4889dba3a8cdd0db4b2e2db075b5b9b123eea519d0c52e9a665bff117",
-        "gitBlob": "d8fcae53565f2b3617a97cd955a693888eb5da4b"
+        "sha256": "bbd2451772607464b791d2c8d0d172ee843fda6082d41fa35cd5597b3d84a66a",
+        "gitBlob": "5e917104e927b3386c41d565bbb6974e637069c8"
       },
       {
         "path": "story/artwork.draft.json",
-        "sha256": "2360a32bcb407789393697d9a3946ae87fefdfb120333aa66c056f72038082d3",
-        "gitBlob": "8e6bd278fdc526624140ea3cf43678e2f30182e8"
+        "sha256": "d3ce7289b565d4bef5847e9c633ea026f7b26d134079d2dee46a56a4362ca793",
+        "gitBlob": "cdf9958ae9804c9ea219d109ec25ebd7444d42fb"
       },
       {
         "path": "story/chapters/chapter-01.draft.json",
-        "sha256": "f8feab06f296e72afac3bd398f019b9218aa66d7f5ddc8114b5de008bc8ea33e",
-        "gitBlob": "9ad1ba1421d309d94a65d54d260a6316ebd64311"
+        "sha256": "be6fd3895a9b665c90e1eff28acacfa5d603dd63933475d8a576ac70a7a59a2c",
+        "gitBlob": "6535e5301974baaf539d746aa82e2cdae400dd23"
       },
       {
         "path": "story/chapters/chapter-02.draft.json",
-        "sha256": "b0d6366956184f7e37d9e8557d8ed87ef2ebc15d1fd092f3230e002205cefa8e",
-        "gitBlob": "077e4349571c4a375034728eaa8f3c45b36a792d"
+        "sha256": "4333fcb0c790c15dabf3f89e8e348a9926c81bf94841f6d8cb2bd9e6a12d67dd",
+        "gitBlob": "0f3e84f88cb9d76706c057e458fb5ee1fa0bca47"
       },
       {
         "path": "story/chapters/chapter-03.reboot-candidate.json",
-        "sha256": "05bd81ccfec93f4b1780e25b1e0795ddbb8d7cbb79bd50decd93f81a5e466edc",
-        "gitBlob": "840746698438873f26a0f8ba8407226375500fe2"
+        "sha256": "8361d9b0ce8f723c8092ce419ddd3e3edc4b7a4098be3951a3c71bd131036a19",
+        "gitBlob": "244ca0cda7e8504c2197ec96cf7323e1dc59cacf"
       },
       {
         "path": "story/chapters/chapter-04.wip.json",
-        "sha256": "400542276140cfbc904038aeb7ac9b4843c4b98d1102a8d6a23adeb7cde9a33c",
-        "gitBlob": "be6f528ae88dd10138763b45c9e4f0fc21c80f9a"
+        "sha256": "f38f178df049e0027e946a0fe77fea121e911b3a0540b1ed90873fb12c261c43",
+        "gitBlob": "980857284aa3e73160d56a518bb436bc53471f0f"
       },
       {
         "path": "story/chapters/chapter-05.draft.json",
-        "sha256": "2cde11e0f2ed46612810959fb42af79a3b67af7850a5da27155a8362b57b99fd",
-        "gitBlob": "2233cd4a2b85e246df010a506a5d9b695ed304fb"
+        "sha256": "282a47f4f3faf896c12f44658dd62dd82fd118ad687570f1cec9934bc1574f70",
+        "gitBlob": "88ba5c887495f040ca2ebe107ad9df1e314a8f23"
       },
       {
         "path": "story/chapters/chapter-06.draft.json",
-        "sha256": "02a1cb356295ca087909a86d20cfb0b002d86d19c23d093c0be2e3f6a6e2f3a5",
-        "gitBlob": "9f08419e34fc5aeba65f1d2a36d87ffbbf3d1a93"
+        "sha256": "c9337e35225031588ee32cff80be482a426224a868f0a9991753048d3c8800dc",
+        "gitBlob": "5e97d001e880890e76e4a5afb9f8c911c8586b04"
       },
       {
         "path": "story/chapters/chapter-07.draft.json",
-        "sha256": "686ea0c40367151e20bd4d5982ce1d591e2a8b758ef91e62bc91eec1aabccc04",
-        "gitBlob": "b047ea699ec4b1c4abb914745b0135f8ca5f2a85"
+        "sha256": "95749b36173bc50cddd06d55df5c1e667c9a7bf1ea0a92613d8b6d2866791c27",
+        "gitBlob": "fb7c934242682ff3610e64c44701482db909e52f"
       },
       {
         "path": "story/chapters/chapter-08.draft.json",
-        "sha256": "21a1c61694c4f4ea1e39396d1c9bd8fd78cad0c88a7a5c4627480ff4bc5983ae",
-        "gitBlob": "fc86aa096c5946f73126e7a96e0cf10fcd2739e1"
+        "sha256": "b03bcc84991ecda03ad30c9e5b783f81905b76847b8de71bdcf8679dc0b63795",
+        "gitBlob": "bda8bfb7aac5ccf1f045772e5f5cb513676622e5"
       },
       {
         "path": "story/chapters/chapter-09.draft.json",
-        "sha256": "3666d540ffdc811860608651efd87ac3d5b572c00ddb0ffb9518748b9945814d",
-        "gitBlob": "ae9f4f92526faa3979c30e3cfbe46385a40d72b7"
+        "sha256": "66bcdb4e38fde5b701b2347ef837cdd4f2c504122ca132f3c0c562520adc8e98",
+        "gitBlob": "aa79c66dc5df135ce4ecef28393e716b5f1b3715"
       },
       {
         "path": "story/chapters/prologue-00.draft.json",
-        "sha256": "577c26c805ac2d4566222a0517d4dbe1a243f920951903f481445482f28eebac",
-        "gitBlob": "d5ab33b8f27e1cb27400d23a2124ce83fe780717"
+        "sha256": "f420929f4586cb100c5565f1c764de2928f5ed37f31b58649382c782c59cd08b",
+        "gitBlob": "45f885f7165c17fac8cbaa1be1ca4b955357ede0"
       },
       {
         "path": "story/death-presentations.export.json",
-        "sha256": "f1726023dc9cbde563d4c0b9de954d562f4a24ffcc1b963395de40365e76a408",
-        "gitBlob": "6677ed87cfc0e4137c9983c8c10504c9614a6d51"
+        "sha256": "803bda4e87ce72e581fc2380f298cf21b1ad4abd2b7a2cd676abde22241b2334",
+        "gitBlob": "fb3b84d5e9c45247601b45d372a23ba81dafa1ec"
       },
       {
         "path": "story/items.draft.json",
-        "sha256": "3c6fd56200485316aeb91a67de68b3fdfdd6729680c912ff1a70f119ac557a0f",
-        "gitBlob": "16eecdd39f188b78bcd2d138bbf04870808960e1"
+        "sha256": "89c0e34cd34ddedb49e27fede76ad707e8faa16a1ee38a42e11cb3e3658066a7",
+        "gitBlob": "d3783121ee61dfc1ccffd7766e55d2a2aa4e7b75"
       },
       {
         "path": "story/runtime-settings.json",
-        "sha256": "2ce4f03086c9db2d6128e72742776f03a51a5581e4a1dbe2d638ae75b4067996",
-        "gitBlob": "3677dbb5d637f71bc7d9d59718332de0a9577e8f"
+        "sha256": "826e1d89bab54a039fee976906c5d1e97426b431b0f4c95bf6ebace54bbd2512",
+        "gitBlob": "9b624d6b30ca05cb0b59aa61070fcd483608cb55"
       },
       {
         "path": "story/storyboard-manifest.json",
-        "sha256": "1cde106de70e0b0e1335abd039fb936b53daeeb950d6b29247f053e69f09e4ef",
-        "gitBlob": "1feeb72fdcb7d77d824d0bdabea1034767df0ec0"
+        "sha256": "00255944c7906c8373c4c5f09416bf93a5ff6d071016031560cdf3a35eead321",
+        "gitBlob": "146dc0cd1de5d204872c78625734cc5b620b0e7b"
       }
     ],
     "chapters": [
       {
         "id": "prologue-00",
         "title": "Prologue — The Last Good Day",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-01",
         "title": "Chapter 1 — House of Tomorrow",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-02",
         "title": "Chapter 2 — Biology Park",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-03",
         "title": "Chapter 3 — The People's Pavilion",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-04",
         "title": "Chapter 4 — Something Old, Something Sold",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-05",
         "title": "Chapter 5 — For Your Protection",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-06",
         "title": "Chapter 6 — At Your Service",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-07",
         "title": "Chapter 7 — Going Nowhere",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-08",
         "title": "Chapter 8 — There Goes the Neighborhood",
-        "status": "draft"
+        "status": "approved"
       },
       {
         "id": "chapter-09",
         "title": "Chapter 9 — Home, Sweet Home",
-        "status": "draft"
+        "status": "approved"
       }
     ],
     "draftStops": [],
+    "fatalEnds": [
+      "chapter-01:exit_chair_fatal",
+      "chapter-02:fatal_hopper",
+      "chapter-02:fatal_planting",
+      "chapter-02:fatal_roots",
+      "chapter-02:fatal_sorter",
+      "chapter-02:fatal_transformation",
+      "chapter-04:fatal_boiler_pressed_and_steamed",
+      "chapter-04:fatal_bridal_made_to_measure",
+      "chapter-04:fatal_lot61_folded",
+      "chapter-04:fatal_stall_final_occupancy",
+      "chapter-05:ch5_bin_fatal_nothing_to_hide",
+      "chapter-05:ch5_boathouse_fatal_under_cover",
+      "chapter-05:ch5_gate_fatal_closed_to_the_public",
+      "chapter-05:ch5_grounds_fatal_off_target",
+      "chapter-05:ch5_grounds_fatal_padded",
+      "chapter-05:ch5_lake_fatal_bycatch",
+      "chapter-05:ch5_lake_fatal_clear_the_deck",
+      "chapter-05:ch5_open_fatal_well_grounded",
+      "chapter-05:ch5_rest_fatal_squeaky_clean",
+      "chapter-05:ch5_robot_read_only",
+      "chapter-05:fatal_perimeter_complete",
+      "chapter-05:fatal_please_remain_dispersed",
+      "chapter-06:ch6_banquet_cross_fatal",
+      "chapter-06:ch6_beverage_institutional_fatal",
+      "chapter-06:ch6_digestive_toilet_fatal",
+      "chapter-06:ch6_dispatch_self_fatal",
+      "chapter-06:ch6_food_dinner_fatal",
+      "chapter-06:ch6_pudding_fatal",
+      "chapter-06:ch6_scullery_tray_fatal",
+      "chapter-07:ch7_car_f04",
+      "chapter-07:ch7_car_f05",
+      "chapter-07:ch7_f01",
+      "chapter-07:ch7_f02",
+      "chapter-07:ch7_f03",
+      "chapter-07:ch7_f06",
+      "chapter-07:ch7_f07",
+      "chapter-07:ch7_f08",
+      "chapter-08:ch8_f01",
+      "chapter-08:ch8_f02",
+      "chapter-08:ch8_f03",
+      "chapter-08:ch8_f04",
+      "chapter-09:ch9_f01"
+    ],
     "art": [
       {
         "kind": "background-reference",
@@ -247,6 +296,22 @@
         "status": "approved",
         "sha256": "1dbc4d0f3c6a63916586b4ec3644968e6517e94c776f524a4b959acedb5e9c22",
         "conditional": "art/neighborhood.conditional-art.json"
+      },
+      {
+        "kind": "focus-reference",
+        "id": "car_toilet_convenience_manual",
+        "path": "art/focus/Ch7_going_nowhere/car/car_toilet_convenience_manual.png",
+        "status": "approved",
+        "sha256": "475e6ee12a6c2d97c6fb848a212ef9eec1ed6cef8832bd6cfbf8cbf55f465f07",
+        "conditional": "art/final_release.conditional-art.json"
+      },
+      {
+        "kind": "focus-reference",
+        "id": "car_toilet_convenience_purge",
+        "path": "art/focus/Ch7_going_nowhere/car/car_toilet_convenience_purge.png",
+        "status": "approved",
+        "sha256": "a636742ff969736cd6c102de994b87047032a8121f5a37b4ba4f20fbf40090de",
+        "conditional": "art/final_release.conditional-art.json"
       },
       {
         "kind": "focus-reference",
@@ -592,7 +657,7 @@
         "id": "neighborhood/news_sample",
         "path": "art/focus/Ch8_there_goes_the_neighborhood/shops/news_sample.png",
         "status": "integrated",
-        "sha256": "13756be12bcfaaa66ac34244d57ebeef3b7fd19a9b0a97cfcc1a89d8b9366b96"
+        "sha256": "c966188ce604cdd434514be55b8cdc1914f71864d70bfd6b17c1a9b55237c584"
       },
       {
         "kind": "focus",
@@ -712,7 +777,7 @@
         "id": "ch6_complimentary_dinner_voucher",
         "path": "art/items/Ch6_at_your_service/ch6_complimentary_dinner_voucher_inspect.png",
         "status": "integrated",
-        "sha256": "b945c29050eb7ddccc339d71eaf344ae2d40ac35630e7b5383b10a0f687f071b"
+        "sha256": "f17207afd33b398eb7406746b04372809c5125c09e27c89a6d0cddf0707b2be4"
       },
       {
         "kind": "item-inspect",
@@ -1152,8 +1217,8 @@
         "kind": "item-slot",
         "id": "wc_key",
         "path": "art/items/Ch0_the_last_good_day/bathroom_pass_slot.png",
-        "status": "reused",
-        "sha256": "5ad9b6f94328d645173b4f0476f4bdde0bac07d4415ab2c7afcba36e8494355d"
+        "status": "integrated",
+        "sha256": "586cd7fe45df4a9e0e563ec9b2f500cc1000001c974a732bb7c0176abdc9b8db"
       },
       {
         "kind": "item-slot",
@@ -1724,6 +1789,13 @@
       },
       {
         "kind": "portrait-pose",
+        "id": "pavilion_attendant:quiet_printer",
+        "path": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/quiet_printer.png",
+        "status": "integrated",
+        "sha256": "25bf408b5ce26bb8c86270eb2d6098fbc53a9db43d4397c6780236d2aaafccb3"
+      },
+      {
+        "kind": "portrait-pose",
         "id": "pavilion_presenter:alarmed",
         "path": "art/portraits/Ch3_the_peoples_pavilion/pavilion_presenter/alarmed.png",
         "status": "integrated",
@@ -1783,7 +1855,7 @@
         "id": "house@house_of_tomorrow/dining",
         "path": "art/portraits/Ch1_house_of_tomorrow/house/dining_conversation.png",
         "status": "integrated",
-        "sha256": "33d7ed46c679bfbf9708edf84608cdf256a1eb22a213b55dd57825b9b6ec1f7a"
+        "sha256": "0e3aa7ad8a0fe628ffc1b80638abeea6e9b7f9e834a97b9b5dea32eeff519a78"
       },
       {
         "kind": "portrait-view",
@@ -1797,7 +1869,7 @@
         "id": "house@house_of_tomorrow/lounge",
         "path": "art/portraits/Ch1_house_of_tomorrow/house/lounge_conversation.png",
         "status": "integrated",
-        "sha256": "a3d55c565d98fa92a8829100e3f0d255b72ff2963b30dd505be687df3a358bbb"
+        "sha256": "8421714949c65cf6746fc231706a3589aec9a578a9bff9abab9fa876dc467115"
       },
       {
         "kind": "portrait-view",
@@ -1811,6 +1883,13 @@
         "id": "house_of_tomorrow/foyer#named_plant_pedestal",
         "path": "art/scenes/Ch1_house_of_tomorrow/foyer/foyer_named_plant_pedestal.png",
         "status": "integrated",
+        "sha256": "e1c42ce00d5fe2ad95d98f74529abb3796be4e2be8ecd9f023844851afa4b4d2"
+      },
+      {
+        "kind": "scene-overlay",
+        "id": "house_of_tomorrow/public_exit#named_plant_pedestal",
+        "path": "art/scenes/Ch1_house_of_tomorrow/foyer/foyer_named_plant_pedestal.png",
+        "status": "reused",
         "sha256": "e1c42ce00d5fe2ad95d98f74529abb3796be4e2be8ecd9f023844851afa4b4d2"
       },
       {
@@ -1847,6 +1926,30 @@
         "path": "art/scenes/Ch1_house_of_tomorrow/utility_exit/utility_exit_returns_display.png",
         "status": "integrated",
         "sha256": "a6df04106deb0da8fb62600b05b3ee9d9a24bc1cf39d008b7b60bfaa63fd9c30"
+      },
+      {
+        "kind": "scene-reference",
+        "id": "auto_approach_fedora",
+        "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_fedora.png",
+        "status": "approved",
+        "sha256": "14a5c04c9a932217a31e2a1df37b67cd98595801436680c0284a7da2c59d4dc6",
+        "conditional": "art/final_release.conditional-art.json"
+      },
+      {
+        "kind": "scene-reference",
+        "id": "auto_approach_periscope_taken",
+        "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_periscope_taken.png",
+        "status": "approved",
+        "sha256": "c126b6e7b58aabd10cd470a89e8fe7afd847f05f81a9c0e60ad96eae704ebaa9",
+        "conditional": "art/final_release.conditional-art.json"
+      },
+      {
+        "kind": "scene-reference",
+        "id": "auto_approach_wood",
+        "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_wood.png",
+        "status": "approved",
+        "sha256": "1f308f482af941445f3498f2e2a7ae44c68feb488b614bea194e572fb946bfa3",
+        "conditional": "art/final_release.conditional-art.json"
       },
       {
         "kind": "scene-reference",
@@ -2394,6 +2497,14 @@
       },
       {
         "kind": "scene-reference",
+        "id": "street_lighting_band",
+        "path": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/street_lighting_band.png",
+        "status": "approved",
+        "sha256": "4eff6bf9af02c2246fcd31f68e9f16d3f30538836c81e2c627bf2083e186bdb4",
+        "conditional": "art/final_release.conditional-art.json"
+      },
+      {
+        "kind": "scene-reference",
         "id": "taxi_arrival_forward",
         "path": "art/scenes/Ch7_going_nowhere/taxi/taxi_arrival_forward.png",
         "status": "approved",
@@ -2568,6 +2679,13 @@
       },
       {
         "kind": "scene-replace",
+        "id": "catering/industrial_scullery#maintenance_landing_retrieved",
+        "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing_retrieved.png",
+        "status": "integrated",
+        "sha256": "3cc0dcd2ac40e5844c2ae877c195869698394e0faca09ecf19f5d4fae8075789"
+      },
+      {
+        "kind": "scene-replace",
         "id": "catering/industrial_scullery#maintenance_landing_standby",
         "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing_standby.png",
         "status": "integrated",
@@ -2662,7 +2780,7 @@
         "id": "grand_bellevue/bridal_lavatory#redesign_20261201_base",
         "path": "art/scenes/Ch4_something_old_something_sold/bridal_suite/bridal_lavatory_redesign_20261201_base.png",
         "status": "integrated",
-        "sha256": "dd319695373e354bd2574c8a72c1980f15012508efadf35cab6f58a7c4a00e09"
+        "sha256": "a67cafda954bc7aacee6f15ea5f983f09d28d0c8b61c5a70537c1f0b4662ae26"
       },
       {
         "kind": "scene-replace",
@@ -3376,7 +3494,7 @@
         "id": "biology_park/groundskeeper",
         "path": "art/scenes/Ch2_biology_park/planting/groundskeeper.png",
         "status": "integrated",
-        "sha256": "5f3ff412dff5b710bfbbe7a33c6f4b4de0ee815208b7854c393b546212371e95"
+        "sha256": "b1419c4c929eef9ba6a3b051b0edda3ccb2683b7e323672d67ea3c99a0499af7"
       },
       {
         "kind": "scene",
@@ -4152,8 +4270,8 @@
         "kind": "scene",
         "id": "security_park/boathouse_collection_bay",
         "path": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_collection_bay.png",
-        "status": "reused",
-        "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa"
+        "status": "integrated",
+        "sha256": "8847afddb182a2df7d7e354ebcc863f4d83aefdd1ece7a1fda819661b1761759"
       },
       {
         "kind": "scene",
@@ -4180,8 +4298,8 @@
         "kind": "scene",
         "id": "security_park/boathouse_storage_cage",
         "path": "art/scenes/Ch5_for_your_protection/boathouse/boathouse_storage_cage.png",
-        "status": "reused",
-        "sha256": "f9949e08030ed0455d9f203ef13a7cf3f7931cc13e3e24937037e0b9cce608fa"
+        "status": "integrated",
+        "sha256": "5f7458506ce3e06b022ce5804fbb58ed964c7904265effda7ad9afe3d5470ab4"
       },
       {
         "kind": "scene",
@@ -4222,8 +4340,8 @@
         "kind": "scene",
         "id": "security_park/control_cabinet",
         "path": "art/scenes/Ch5_for_your_protection/pavilion/control_cabinet.png",
-        "status": "reused",
-        "sha256": "f0ef5d8547902fa39777ea53337dfaf6995c7b1c6232a3c5dea19ef5775db1e0"
+        "status": "integrated",
+        "sha256": "9cab5b1f153e02915e254e9bf08ad7eadbf1a23b5dc7833f0ffa62ba63320b46"
       },
       {
         "kind": "scene",
@@ -4285,8 +4403,8 @@
         "kind": "scene",
         "id": "security_park/fence_mechanism",
         "path": "art/scenes/Ch5_for_your_protection/fence/fence_mechanism.png",
-        "status": "reused",
-        "sha256": "5101cbccc608de86fe9b101b231c6836dccf102c6ff84f40649640f1aab123c3"
+        "status": "integrated",
+        "sha256": "23652e6846b00fc6a5795e7ad83a735cbfae4f637da80f3119aece57cb0313fa"
       },
       {
         "kind": "scene",
@@ -4538,7 +4656,7 @@
         "id": "transportation/auto_approach",
         "path": "art/scenes/Ch7_going_nowhere/car/auto_approach.png",
         "status": "integrated",
-        "sha256": "89f1047d022d23c563ba888acd847f62f8bde7dafb99aed7576337ef1bb709e7"
+        "sha256": "6bcadeac78cf966e1fee8de099b4a15e3c942758438e350adbdd3bff7d30d946"
       },
       {
         "kind": "scene",
@@ -4993,16 +5111,16 @@
         "id": "workplace/exit",
         "path": "art/scenes/Ch0_the_last_good_day/workplace/personal_effects_exit.png",
         "status": "integrated",
-        "sha256": "ecf8f4af9d76304c2404be1de7e9e5713662675f9b13baab0bc15afd2e3dbc04"
+        "sha256": "7092610d593d4c998f286fc0a9ef409e3d58384c669160891f22d8f33bdce704"
       }
     ],
     "stats": {
       "chapters": 10,
       "nodes": 954,
-      "choices": 2210,
-      "reachableStates": 179540,
+      "choices": 2221,
+      "reachableStates": 357945,
       "endings": 64,
-      "endingStates": 351,
+      "endingStates": 357,
       "endingsReached": 64,
       "checks": 147,
       "runsAlwaysShown": [
@@ -5011,7 +5129,7 @@
         "text of chapter-04:hotel_seashell_complaint run 6",
         "result of chapter-07:ch7_board_selector:spoon pass run 1",
         "result of chapter-07:ch7_board_selector:use:park_teaspoon pass run 1",
-        "text of chapter-07:ch7_car_first_road run 3",
+        "text of chapter-07:ch7_car_first_road variant 1 run 3",
         "text of chapter-07:ch7_mono_door run 4",
         "result of chapter-07:ch7_mono_door:hook pass run 0",
         "result of chapter-07:ch7_mono_door:use:park_boathook pass run 0"
@@ -5026,18 +5144,18 @@
             "round": 0,
             "extraFlags": 0,
             "extraChecks": 0,
-            "states": 9353
+            "states": 9505
           },
           {
             "round": 1,
             "extraFlags": 0,
             "extraChecks": 0,
             "extraItems": 0,
-            "states": 12108
+            "states": 12372
           }
         ],
         "playthroughs": 4260,
-        "playthroughSteps": 293447,
+        "playthroughSteps": 293557,
         "proofs": [
           {
             "chapter": "chapter-06",
@@ -5147,7 +5265,7 @@
   var STORY = {
     "schema": "cyoa-story-v2",
     "id": "the-acceptable-error",
-    "version": 53429423,
+    "version": 198847799,
     "profile": "production",
     "save": true,
     "start": "prologue-00",
@@ -5158,6 +5276,7 @@
         "appointment_response": false,
         "botanical_infection_state": false,
         "box_unpacked": false,
+        "ch2_dosed_while_infected": false,
         "ch2_exit_route": false,
         "ch3_exit_route": false,
         "ch4_auction_demonstrator": false,
@@ -5211,6 +5330,7 @@
         "ch4_lot14_dispute_opened": false,
         "ch4_lot14_recalled_temporary": false,
         "ch4_lot31_staff_escort": false,
+        "ch4_lot58_asked_again": false,
         "ch4_lot58_permit_paradox": false,
         "ch4_lot58_toilet_sold_separately": false,
         "ch4_maintenance_access_authorized": false,
@@ -5435,6 +5555,7 @@
         "ch6_food_dinner_attempted": false,
         "ch6_food_dinner_finished": false,
         "ch6_food_dinner_outcome": false,
+        "ch6_food_dinner_retreat": false,
         "ch6_food_director_shown": false,
         "ch6_food_expo_seen": false,
         "ch6_food_foam_released": false,
@@ -5545,6 +5666,7 @@
         "ch7_car_suspension_asked": false,
         "ch7_car_toilet_asked": false,
         "ch7_car_toilet_disabled": false,
+        "ch7_car_toilet_known": false,
         "ch7_car_try_asked": false,
         "ch7_car_voucher_shown": false,
         "ch7_car_waste_asked": false,
@@ -5674,13 +5796,16 @@
         "ch7_property_other_seen": false,
         "ch7_residential_map_seen": false,
         "ch7_return_automatic_asked": false,
+        "ch7_return_copy": false,
         "ch7_return_recipient_asked": false,
+        "ch7_return_via": false,
         "ch7_sanitation_plate_known": false,
         "ch7_screwdriver_acquired": false,
         "ch7_street_toilet_asked": false,
         "ch7_street_toilet_finished": false,
         "ch7_street_toilet_opened": false,
         "ch7_taxi_circles_asked": false,
+        "ch7_taxi_confirm_seen": false,
         "ch7_taxi_deferred_billed": false,
         "ch7_taxi_dest_valid": false,
         "ch7_taxi_destination": false,
@@ -5746,6 +5871,8 @@
         "ch8_refuse_label_fixed": false,
         "ch8_refuse_route": false,
         "ch8_repair_exchange_done": false,
+        "ch8_return_copy": false,
+        "ch8_return_via": false,
         "ch8_service_token_spent": false,
         "ch8_service_token_taken": false,
         "ch8_showroom_photo_verified": false,
@@ -5772,10 +5899,12 @@
         "ch9_plug_tried": false,
         "ch9_refill_route": false,
         "ch9_refill_screw_attempted": false,
+        "ch9_return_copy": false,
         "ch9_return_desk_plant": false,
         "ch9_return_red_stapler": false,
         "ch9_return_rubber_band_ball": false,
         "ch9_return_timing_clicker": false,
+        "ch9_return_via": false,
         "ch9_roll_read": false,
         "ch9_ticket_unfolded": false,
         "ch9_token_spent": false,
@@ -6388,7 +6517,7 @@
             "text": "A chunky glass-vial botanical exposure injector from the first-aid box. The printed handling label is folded beneath a metal clip."
           },
           {
-            "text": "The injector is labelled EXPERIMENTAL BOTANICAL EXPOSURE ANTIDOTE. EXPIRED 1977. Its age means the dose may not work. A successful dose fully cures spore and thorn infections; a failed dose changes nothing."
+            "text": "The injector is labelled EXPERIMENTAL BOTANICAL EXPOSURE ANTIDOTE. EXPIRED DECADES AGO. Its age means the dose may not work. A successful dose fully cures spore and thorn infections; a failed dose changes nothing."
           }
         ],
         "read": {
@@ -6417,7 +6546,7 @@
             "text": "A chunky glass-vial botanical exposure injector from the industrial decontamination locker. The printed handling label is folded beneath a metal clip."
           },
           {
-            "text": "The injector is labelled EXPERIMENTAL BOTANICAL EXPOSURE ANTIDOTE. EXPIRED 1969. Its age means the dose may not work. A successful dose fully cures spore and thorn infections; a failed dose changes nothing."
+            "text": "The injector is labelled EXPERIMENTAL BOTANICAL EXPOSURE ANTIDOTE. EXPIRED DECADES AGO. Its age means the dose may not work. A successful dose fully cures spore and thorn infections; a failed dose changes nothing."
           }
         ],
         "read": {
@@ -6446,7 +6575,7 @@
             "text": "A chunky glass-vial botanical exposure injector from the agricultural exposure dispenser. The printed handling label is folded beneath a metal clip."
           },
           {
-            "text": "The injector is labelled EXPERIMENTAL BOTANICAL EXPOSURE ANTIDOTE. EXPIRED 1981. Its age means the dose may not work. A successful dose fully cures spore and thorn infections; a failed dose changes nothing."
+            "text": "The injector is labelled EXPERIMENTAL BOTANICAL EXPOSURE ANTIDOTE. EXPIRED DECADES AGO. Its age means the dose may not work. A successful dose fully cures spore and thorn infections; a failed dose changes nothing."
           }
         ],
         "read": {
@@ -7351,6 +7480,7 @@
           "poses": {
             "idle": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/idle.png",
             "alarmed": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/alarmed.png",
+            "quiet_printer": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/quiet_printer.png",
             "quiet": "art/portraits/Ch3_the_peoples_pavilion/pavilion_attendant/quiet.png"
           },
           "background": "pavilion_reboot/courtesy_stage",
@@ -7521,6 +7651,19 @@
               ],
               "notFlag": "house_storage_recovered",
               "lacks": "timing_clicker"
+            }
+          }
+        ],
+        "house_of_tomorrow/public_exit": [
+          {
+            "id": "named_plant_pedestal",
+            "layer": "overlay",
+            "path": "art/scenes/Ch1_house_of_tomorrow/foyer/foyer_named_plant_pedestal.png",
+            "at": [
+              "chapter-01:exit_named_plant"
+            ],
+            "if": {
+              "flag": "plant_registered_as_resident"
             }
           }
         ],
@@ -8290,6 +8433,26 @@
               "chapter-06:ch6_scullery_tray_success"
             ],
             "if": {
+              "notFlag": "ch6_handwasher_restored",
+              "flagIs": [
+                "ch6_pressure_handle_retrieved",
+                false
+              ]
+            }
+          },
+          {
+            "id": "maintenance_landing_retrieved",
+            "layer": "replace",
+            "path": "art/scenes/Ch6_at_your_service/scullery/industrial_scullery_maintenance_landing_retrieved.png",
+            "at": [
+              "chapter-06:ch6_scullery_walkway",
+              "chapter-06:ch6_pressure_handle_step",
+              "chapter-06:ch6_pressure_handle_hook",
+              "chapter-06:ch6_scullery_tray",
+              "chapter-06:ch6_scullery_tray_success"
+            ],
+            "if": {
+              "flag": "ch6_pressure_handle_retrieved",
               "notFlag": "ch6_handwasher_restored"
             }
           },
@@ -10621,6 +10784,26 @@
               18,
               14
             ]
+          },
+          {
+            "id": "fedora_left_boathook_use",
+            "ref": "lost_property_fedora",
+            "path": "art/scenes/Ch7_going_nowhere/concourse/lost_property_fedora.png",
+            "at": [
+              "chapter-07:ch7_lost_property",
+              "chapter-07:ch7_lost_hat",
+              "chapter-07:ch7_unclaimed"
+            ],
+            "if": {
+              "passed": "ch7_hat_retrieval_boathook_hat",
+              "lacks": "ch7_brown_fedora"
+            },
+            "region": [
+              219,
+              121,
+              18,
+              14
+            ]
           }
         ],
         "scene:transportation/monorail_interior": [
@@ -11972,6 +12155,142 @@
               "flag": "ch8_service_token_taken"
             }
           }
+        ],
+        "scene:transportation/auto_approach": [
+          {
+            "id": "wood_waiting",
+            "ref": "auto_approach_wood",
+            "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_wood.png",
+            "at": [
+              "chapter-07:ch7_auto_approach"
+            ],
+            "if": {
+              "flag": "ch7_wood_in_transit"
+            },
+            "region": [
+              152,
+              136,
+              9,
+              10
+            ]
+          },
+          {
+            "id": "periscope_taken",
+            "ref": "auto_approach_periscope_taken",
+            "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_periscope_taken.png",
+            "at": [
+              "chapter-07:ch7_auto_approach"
+            ],
+            "if": {
+              "flag": "ch7_periscope_acquired"
+            },
+            "region": [
+              278,
+              125,
+              24,
+              28
+            ]
+          },
+          {
+            "id": "fedora_left_reach",
+            "ref": "auto_approach_fedora",
+            "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_fedora.png",
+            "at": [
+              "chapter-07:ch7_auto_approach"
+            ],
+            "if": {
+              "passed": "ch7_hat_retrieval_reach",
+              "lacks": "ch7_brown_fedora"
+            },
+            "region": [
+              226,
+              125,
+              21,
+              15
+            ]
+          },
+          {
+            "id": "fedora_left_boathook",
+            "ref": "auto_approach_fedora",
+            "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_fedora.png",
+            "at": [
+              "chapter-07:ch7_auto_approach"
+            ],
+            "if": {
+              "passed": "ch7_hat_retrieval_boathook",
+              "lacks": "ch7_brown_fedora"
+            },
+            "region": [
+              226,
+              125,
+              21,
+              15
+            ]
+          },
+          {
+            "id": "fedora_left_boathook_use",
+            "ref": "auto_approach_fedora",
+            "path": "art/scenes/Ch7_going_nowhere/car/auto_approach_fedora.png",
+            "at": [
+              "chapter-07:ch7_auto_approach"
+            ],
+            "if": {
+              "passed": "ch7_hat_retrieval_boathook_hat",
+              "lacks": "ch7_brown_fedora"
+            },
+            "region": [
+              226,
+              125,
+              21,
+              15
+            ]
+          }
+        ],
+        "focus:transportation/car_toilet/convenience": [
+          {
+            "id": "selector_manual",
+            "ref": "car_toilet_convenience_manual",
+            "path": "art/focus/Ch7_going_nowhere/car/car_toilet_convenience_manual.png",
+            "at": [
+              "chapter-07:ch7_car_toilet"
+            ],
+            "if": {
+              "flagIs": [
+                "ch7_car_sanitation_mode",
+                "manual"
+              ]
+            }
+          },
+          {
+            "id": "selector_purge",
+            "ref": "car_toilet_convenience_purge",
+            "path": "art/focus/Ch7_going_nowhere/car/car_toilet_convenience_purge.png",
+            "at": [
+              "chapter-07:ch7_car_toilet"
+            ],
+            "if": {
+              "flagIs": [
+                "ch7_car_sanitation_mode",
+                "purge"
+              ]
+            }
+          }
+        ],
+        "scene:neighborhood/street_lighting": [
+          {
+            "id": "rubber_band",
+            "ref": "street_lighting_band",
+            "path": "art/scenes/Ch8_there_goes_the_neighborhood/residential_street/street_lighting_band.png",
+            "at": [
+              "chapter-08:ch8_lighting_passed"
+            ],
+            "if": {
+              "flagIs": [
+                "ch8_lighting_route",
+                "band"
+              ]
+            }
+          }
         ]
       },
       "inspectViews": {
@@ -12196,7 +12515,7 @@
           "personal_effects_handoff": {
             "mode": "narrative",
             "scene": "workplace/exit",
-            "text": "At the exit, a cardboard box waits under a sign reading PERSONAL EFFECTS. Someone has written your name on the side.\n\nThe lid is taped shut, although no one has bothered to tape your job back together.",
+            "text": "At the exit, a cardboard box waits under a sign reading PERSONAL EFFECTS. Someone has written your name on the side.\n\nThe lid is taped shut.",
             "choices": [
               {
                 "id": "take_box_and_leave",
@@ -12215,7 +12534,7 @@
             "mode": "narrative",
             "scene": "street/outside_workplace",
             "objective": "FIND A PUBLIC BATHROOM.",
-            "text": "Outside, the city proceeds as though nothing has happened.\n\nAcross the street, the Exposition of Everything advertises PUBLIC FACILITIES beside its entrance arch. You shift the cardboard box against your hip. Finally, a practical solution.",
+            "text": "Outside, the city proceeds as though nothing has happened.\n\nAcross the street, the Exposition of Everything advertises PUBLIC FACILITIES beside its entrance arch. You shift the cardboard box against your hip. Something inside clicks. Finally, a practical solution.",
             "choices": [
               {
                 "id": "enter_exposition",
@@ -12694,7 +13013,7 @@
             "mode": "narrative",
             "scene": "exposition/reception",
             "objective": "ASK AT RECEPTION WHERE THE BATHROOM IS.",
-            "text": "Beyond the property counter, the reception hall is spacious and meticulously arranged. A desk occupies the far wall. Behind it, a receptionist looks up as you approach.\n\nAt last, someone who can give you directions.",
+            "text": "Beyond the property counter, the reception hall is spacious and meticulously arranged. A desk occupies the far wall. Behind it sits a receptionist.\n\nAt last, someone who can give you directions.",
             "choices": [
               {
                 "id": "speak_to_receptionist",
@@ -13133,7 +13452,7 @@
           "badge_registration": {
             "mode": "narrative",
             "scene": "house_of_tomorrow/foyer",
-            "text": "Your pale blue Examiner badge slides past the entrance scanner. A green light blinks. A pleasant recorded voice announces: HOUSE OF TOMORROW. DEMONSTRATION PARTICIPANT ACCEPTED. You did not apply for this position.\n\nThe door closes behind you. A wall intercom's recessed faceplate tilts toward you.",
+            "text": "Your pale blue Examiner badge slides past the entrance scanner. A green light blinks. A pleasant recorded voice announces: HOUSE OF TOMORROW. DEMONSTRATION PARTICIPANT ACCEPTED. You did not apply for this position.\n\nThe door closes behind you.",
             "choices": [
               {
                 "id": "hear_house_greeting",
@@ -13228,7 +13547,17 @@
                 }
               }
             ],
-            "text": "A narrow hatch opens in the wall. A polite telescoping arm measures your pocket and removes the first object it considers untidy.\n\nA drawer slides closed with a decisive click. The house calls this a convenience.",
+            "text": [
+              {
+                "if": {
+                  "flag": "house_stored_any"
+                },
+                "text": "A narrow hatch opens in the wall. A polite telescoping arm measures your pocket and removes the first object it considers untidy.\n\nA drawer slides closed with a decisive click. The house calls this a convenience."
+              },
+              {
+                "text": "A polite telescoping arm measures your pocket, finds nothing it is authorized to put away, and withdraws.\n\nA drawer slides closed with a decisive click. The house calls this a convenience."
+              }
+            ],
             "choices": [
               {
                 "id": "ask_for_bathroom_after_storage",
@@ -13332,7 +13661,12 @@
             "text": [
               {
                 "if": {
-                  "flag": "housekeeping_refused"
+                  "flag": "housekeeping_refused",
+                  "flagIs": [
+                    "house_stored_any",
+                    true
+                  ],
+                  "notFlag": "house_storage_recovered"
                 },
                 "text": [
                   {
@@ -13577,7 +13911,7 @@
               {
                 "id": "name_plant_and_leave",
                 "kind": "action",
-                "text": "INTRODUCE YOUR NAMED LIVING PLANT AS THE NEW RESIDENT.",
+                "text": "GIVE YOUR PLANT A NAME AND INTRODUCE IT AS THE NEW RESIDENT.",
                 "if": {
                   "has": "desk_plant"
                 },
@@ -13698,7 +14032,7 @@
                 "desc": "Four places have been laid at a long table. Three chairs are empty. You take the remaining place."
               },
               {
-                "desc": "The house cheerfully discusses the day with the absent family. It addresses one chair as Martin and pauses for a reply that never comes."
+                "desc": "The house inquires after the family, one empty chair at a time."
               },
               "Martin, would you tell us how your day went?"
             ],
@@ -13768,7 +14102,7 @@
               {
                 "id": "trace_martin_map",
                 "kind": "action",
-                "text": "FOLLOW THE SCRATCHED ARROW BEHIND THE WARDROBE.",
+                "text": "FOLLOW THE ARROW ON THE MAP TO THE WARDROBE.",
                 "effects": {
                   "set": {
                     "martin_escape_clue_found": true
@@ -13925,7 +14259,7 @@
                 "occupancy_fault_discovered": true
               }
             },
-            "text": "The shattered chair lies against an unfinished service wall. Beyond the opening, dark ducts and old cables run behind the domestic display. A maintenance screen is still lit.\n\nYou can see the service door at the end of the passage-and rows of occupancy records.",
+            "text": "The shattered chair lies against an unfinished service wall. Beyond the opening, dark ducts and old cables run behind the domestic display. A maintenance screen is still lit.\n\nAt the end of the passage you can see the service door and rows of occupancy records.",
             "choices": [
               {
                 "id": "inspect_monitoring_records",
@@ -14146,7 +14480,7 @@
                 "fake_bathroom_discovered": true
               }
             },
-            "text": "You press the handle. A magnificent rushing-water sound plays from a hidden speaker. The toilet shudders pleasantly. A cheerful bell rings.\n\nNothing moves. You look behind the toilet. It has no pipes. Neither do the sink or the shower.\n\n\"A perfect flush!\" says the house. \"And not a drop of water wasted! Your personal hygiene requirements have been satisfied.\"\n\nYou still desperately need an actual bathroom.",
+            "text": "You press the handle. A magnificent rushing-water sound plays from a hidden speaker. The toilet shudders pleasantly. A cheerful bell rings.\n\nNothing moves. You look behind the toilet. It has no pipes. Neither does the sink. Neither does the shower.\n\n\"A perfect flush!\" says the house. \"And not a drop of water wasted! Your personal hygiene requirements have been satisfied.\"\n\nYou still desperately need an actual bathroom.",
             "choices": [
               {
                 "id": "accept_completed_demonstration",
@@ -14283,7 +14617,7 @@
           "gardener_choices": {
             "mode": "narrative",
             "scene": "biology_park/groundskeeper",
-            "text": "The machine presents a soil bin, a feeder full of seedlings, and a small inspection window. Its planting arms already measure the room.",
+            "text": "The machine presents a soil hopper, a feeder full of seedlings, and a small inspection window. The packing arms make a practice stroke. The floor shakes.",
             "choices": [
               {
                 "id": "examine_landscape_performance",
@@ -14336,7 +14670,7 @@
           "gardener_review": {
             "mode": "narrative",
             "scene": "biology_park/groundskeeper",
-            "text": "A display proudly reports 178 percent habitat compliance. Under the figures is a warning: HUMAN OFFICE BOUNDARIES EXCEEDED. The machine seems delighted by both numbers.",
+            "text": "A display proudly reports 178 percent habitat compliance. Under the figures is a warning: HUMAN OFFICE BOUNDARIES EXCEEDED. The machine seems delighted by both.",
             "choices": [
               {
                 "id": "request_zero_compliance_review",
@@ -14637,7 +14971,7 @@
           "spore_garden": {
             "mode": "narrative",
             "scene": "biology_park/spore_garden",
-            "text": "A clearing opens in the jungle. Beautiful pale blooms release clouds of fine green spores. A dead ventilation fan wears a sign: RESPIRATORY EXPOSURE ADVISORY. A more distant maintenance walkway has lost several sections.",
+            "text": "A clearing opens in the jungle. Beautiful pale blooms release clouds of fine green spores. A motionless ventilation fan wears a sign: RESPIRATORY EXPOSURE ADVISORY. A more distant maintenance walkway has lost several sections.",
             "choices": [
               {
                 "id": "cross_spore_cloud_direct",
@@ -16212,7 +16546,17 @@
           "public_exit_staging": {
             "mode": "narrative",
             "scene": "biology_park/public_exit",
-            "text": "A personnel exit leads back toward the main Exposition. Beside the steel door hangs a closed first-aid box with a botanical exposure pictogram. The seal on its hinged lid looks old.",
+            "text": [
+              {
+                "if": {
+                  "flag": "public_kit_handled"
+                },
+                "text": "The personnel exit leads back to the main Exposition."
+              },
+              {
+                "text": "A personnel exit leads back toward the main Exposition. Beside the steel door hangs a closed first-aid box with a botanical exposure pictogram. The seal on its hinged lid looks old."
+              }
+            ],
             "choices": [
               {
                 "id": "open_public_wall_aid",
@@ -16252,13 +16596,41 @@
                     }
                   ]
                 },
-                "effects": {
-                  "take": [
-                    "botanical_antidote_public"
-                  ]
-                },
+                "effects": [
+                  {
+                    "if": {
+                      "flag": "spore_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "thorn_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  },
+                  {
+                    "take": [
+                      "botanical_antidote_public"
+                    ]
+                  }
+                ],
                 "pass": {
-                  "result": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination.",
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
+                  ],
                   "effects": {
                     "set": {
                       "spore_infected": false,
@@ -16267,7 +16639,17 @@
                   }
                 },
                 "fail": {
-                  "result": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
+                  ]
                 }
               }
             }
@@ -16275,7 +16657,17 @@
           "maintenance_exit_staging": {
             "mode": "narrative",
             "scene": "biology_park/maintenance_exit",
-            "text": "The maintenance exit is an unadorned steel door. Next to it sits an industrial decontamination locker, long neglected but still sealed. It is not the public first-aid box.",
+            "text": [
+              {
+                "if": {
+                  "flag": "maintenance_kit_handled"
+                },
+                "text": "The steel maintenance door leads out of Biology Park."
+              },
+              {
+                "text": "The maintenance exit is an unadorned steel door. Next to it sits an industrial decontamination locker, long neglected but still sealed."
+              }
+            ],
             "choices": [
               {
                 "id": "open_maintenance_aid",
@@ -16315,13 +16707,41 @@
                     }
                   ]
                 },
-                "effects": {
-                  "take": [
-                    "botanical_antidote_maintenance"
-                  ]
-                },
+                "effects": [
+                  {
+                    "if": {
+                      "flag": "spore_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "thorn_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  },
+                  {
+                    "take": [
+                      "botanical_antidote_maintenance"
+                    ]
+                  }
+                ],
                 "pass": {
-                  "result": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination.",
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
+                  ],
                   "effects": {
                     "set": {
                       "spore_infected": false,
@@ -16330,7 +16750,17 @@
                   }
                 },
                 "fail": {
-                  "result": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
+                  ]
                 }
               }
             }
@@ -16338,7 +16768,17 @@
           "customs_exit": {
             "mode": "narrative",
             "scene": "biology_park/agricultural_customs",
-            "text": "Agricultural Customs has cleared your departure. Beside the shipment gate stands an inspection alcove with a small botanical-exposure treatment dispenser. You are free to pass, but the dispenser is optional.",
+            "text": [
+              {
+                "if": {
+                  "flag": "customs_kit_handled"
+                },
+                "text": "Agricultural Customs has cleared your departure. The shipment gate is open."
+              },
+              {
+                "text": "Agricultural Customs has cleared your departure. Beside the shipment gate stands an inspection alcove with a small botanical-exposure treatment dispenser. You are free to pass, but the dispenser is optional."
+              }
+            ],
             "choices": [
               {
                 "id": "open_customs_aid",
@@ -16378,13 +16818,41 @@
                     }
                   ]
                 },
-                "effects": {
-                  "take": [
-                    "botanical_antidote_customs"
-                  ]
-                },
+                "effects": [
+                  {
+                    "if": {
+                      "flag": "spore_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "thorn_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  },
+                  {
+                    "take": [
+                      "botanical_antidote_customs"
+                    ]
+                  }
+                ],
                 "pass": {
-                  "result": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination.",
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
+                  ],
                   "effects": {
                     "set": {
                       "spore_infected": false,
@@ -16393,7 +16861,17 @@
                   }
                 },
                 "fail": {
-                  "result": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
+                  ]
                 }
               }
             }
@@ -16422,6 +16900,24 @@
                 "id": "use_public_from_open_kit",
                 "kind": "action",
                 "text": "USE THE ANTIDOTE DIRECTLY FROM THE OPEN KIT.",
+                "effects": [
+                  {
+                    "if": {
+                      "flag": "spore_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "thorn_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  }
+                ],
                 "check": {
                   "id": "ch2_public_kit_direct",
                   "sides": 6,
@@ -16457,6 +16953,17 @@
                         "thorn_infected": false
                       }
                     }
+                  ],
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
                   ]
                 },
                 "fail": {
@@ -16466,7 +16973,18 @@
                       "public_kit_handled": true,
                       "public_kit_spent": true
                     }
-                  }
+                  },
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
+                  ]
                 }
               },
               {
@@ -16498,12 +17016,30 @@
               "useChoice": "use_public_after_read",
               "closeChoice": "close_public_read_kit_and_take"
             },
-            "text": "You lift the folded label.\n\nANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION: 1977.\n\nThe medicine is decades out of date. The quality of this supply is uncertain; the infection may be too well established for it to work.",
+            "text": "You lift the folded label.\n\nANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION STATUS: LONG OVERDUE.\n\nThe medicine is decades out of date. If anything has taken root, it may be too well established for the medicine to work.",
             "choices": [
               {
                 "id": "use_public_after_read",
                 "kind": "action",
                 "text": "USE THE EXPIRED ANTIDOTE ANYWAY.",
+                "effects": [
+                  {
+                    "if": {
+                      "flag": "spore_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "thorn_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  }
+                ],
                 "check": {
                   "id": "ch2_public_kit_read_use",
                   "sides": 6,
@@ -16539,6 +17075,17 @@
                         "thorn_infected": false
                       }
                     }
+                  ],
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
                   ]
                 },
                 "fail": {
@@ -16548,7 +17095,18 @@
                       "public_kit_handled": true,
                       "public_kit_spent": true
                     }
-                  }
+                  },
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
+                  ]
                 }
               },
               {
@@ -16592,6 +17150,24 @@
                 "id": "use_maintenance_from_open_kit",
                 "kind": "action",
                 "text": "USE THE ANTIDOTE DIRECTLY FROM THE OPEN KIT.",
+                "effects": [
+                  {
+                    "if": {
+                      "flag": "spore_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "thorn_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  }
+                ],
                 "check": {
                   "id": "ch2_maintenance_kit_direct",
                   "sides": 6,
@@ -16627,6 +17203,17 @@
                         "thorn_infected": false
                       }
                     }
+                  ],
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
                   ]
                 },
                 "fail": {
@@ -16636,7 +17223,18 @@
                       "maintenance_kit_handled": true,
                       "maintenance_kit_spent": true
                     }
-                  }
+                  },
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
+                  ]
                 }
               },
               {
@@ -16668,12 +17266,30 @@
               "useChoice": "use_maintenance_after_read",
               "closeChoice": "close_maintenance_read_kit_and_take"
             },
-            "text": "You lift the folded label.\n\nANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION: 1969.\n\nThe medicine is decades out of date. The quality of this supply is uncertain; the infection may be too well established for it to work.",
+            "text": "You lift the folded label.\n\nANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION STATUS: LONG OVERDUE.\n\nThe medicine is decades out of date. If anything has taken root, it may be too well established for the medicine to work.",
             "choices": [
               {
                 "id": "use_maintenance_after_read",
                 "kind": "action",
                 "text": "USE THE EXPIRED ANTIDOTE ANYWAY.",
+                "effects": [
+                  {
+                    "if": {
+                      "flag": "spore_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "thorn_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  }
+                ],
                 "check": {
                   "id": "ch2_maintenance_kit_read_use",
                   "sides": 6,
@@ -16709,6 +17325,17 @@
                         "thorn_infected": false
                       }
                     }
+                  ],
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
                   ]
                 },
                 "fail": {
@@ -16718,7 +17345,18 @@
                       "maintenance_kit_handled": true,
                       "maintenance_kit_spent": true
                     }
-                  }
+                  },
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
+                  ]
                 }
               },
               {
@@ -16762,6 +17400,24 @@
                 "id": "use_customs_from_open_kit",
                 "kind": "action",
                 "text": "USE THE ANTIDOTE DIRECTLY FROM THE OPEN KIT.",
+                "effects": [
+                  {
+                    "if": {
+                      "flag": "spore_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "thorn_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  }
+                ],
                 "check": {
                   "id": "ch2_customs_kit_direct",
                   "sides": 6,
@@ -16797,6 +17453,17 @@
                         "thorn_infected": false
                       }
                     }
+                  ],
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
                   ]
                 },
                 "fail": {
@@ -16806,7 +17473,18 @@
                       "customs_kit_handled": true,
                       "customs_kit_spent": true
                     }
-                  }
+                  },
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
+                  ]
                 }
               },
               {
@@ -16838,12 +17516,30 @@
               "useChoice": "use_customs_after_read",
               "closeChoice": "close_customs_read_kit_and_take"
             },
-            "text": "You lift the folded label.\n\nANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION: 1981.\n\nThe medicine is decades out of date. The quality of this supply is uncertain; the infection may be too well established for it to work.",
+            "text": "You lift the folded label.\n\nANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION STATUS: LONG OVERDUE.\n\nThe medicine is decades out of date. If anything has taken root, it may be too well established for the medicine to work.",
             "choices": [
               {
                 "id": "use_customs_after_read",
                 "kind": "action",
                 "text": "USE THE EXPIRED ANTIDOTE ANYWAY.",
+                "effects": [
+                  {
+                    "if": {
+                      "flag": "spore_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  },
+                  {
+                    "if": {
+                      "flag": "thorn_infected"
+                    },
+                    "set": {
+                      "ch2_dosed_while_infected": true
+                    }
+                  }
+                ],
                 "check": {
                   "id": "ch2_customs_kit_read_use",
                   "sides": 6,
@@ -16879,6 +17575,17 @@
                         "thorn_infected": false
                       }
                     }
+                  ],
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
                   ]
                 },
                 "fail": {
@@ -16888,7 +17595,18 @@
                       "customs_kit_handled": true,
                       "customs_kit_spent": true
                     }
-                  }
+                  },
+                  "result": [
+                    {
+                      "if": {
+                        "flag": "ch2_dosed_while_infected"
+                      },
+                      "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+                    },
+                    {
+                      "text": "The injector clicks. You feel exactly as you did before, only punctured."
+                    }
+                  ]
                 }
               },
               {
@@ -16949,9 +17667,29 @@
                   "flagIs": [
                     "ch2_exit_route",
                     "appeal_biological"
-                  ]
+                  ],
+                  "flag": "spore_infected"
                 },
                 "text": "The legal cultivation order is cancelled. Whether the growth inside you has agreed to the same arrangement is less certain. You reach the Exposition concourse."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch2_exit_route",
+                    "appeal_biological"
+                  ],
+                  "flag": "thorn_infected"
+                },
+                "text": "The legal cultivation order is cancelled. Whether the growth inside you has agreed to the same arrangement is less certain. You reach the Exposition concourse."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch2_exit_route",
+                    "appeal_biological"
+                  ]
+                },
+                "text": "The legal cultivation order is cancelled. You reach the Exposition concourse."
               },
               {
                 "if": {
@@ -17209,7 +17947,7 @@
             "pose": "idle",
             "backdrop": "pavilion_reboot/restroom_entrance",
             "text": [
-              "Good morning! Welcome to the People's Pavilion."
+              "Welcome to the People's Pavilion!"
             ],
             "choices": [
               {
@@ -17365,7 +18103,7 @@
             "pose": "excited",
             "text": [
               {
-                "desc": "You hold up the House of Tomorrow family photograph. Three empty chairs surround a fourth containing only your lap and torso. Your head is outside the frame. The camera zooms in on the paper."
+                "desc": "You hold up the House of Tomorrow family photograph. Three empty chairs fill the picture. At the right edge, your shoes are plainly visible. Your head is not. The camera zooms in on the paper."
               },
               "A photograph! Marvelous!",
               {
@@ -17469,7 +18207,7 @@
             "text": [
               "Yes, but you're demonstrating that.",
               {
-                "desc": "The visitor eventually leaves the audience. AUDIENCE PARTICIPATION: 0%. DEMONSTRATION COMPLETE. The stage begins rolling toward a backstage passage."
+                "desc": "The audience now consists of one empty seat. AUDIENCE PARTICIPATION: 0%. DEMONSTRATION COMPLETE. The stage begins rolling toward a backstage passage."
               }
             ],
             "choices": [
@@ -17538,7 +18276,7 @@
           "locomotion_fail": {
             "mode": "narrative",
             "scene": "pavilion_reboot/exterior_exit",
-            "text": "The safety net catches you and deposits you into a padded wheeled collection cart. A lid closes. HUMAN SAFETY DEMONSTRATION: SUCCESSFUL.\n\nThe cart rolls through a loading door and tips you onto foam cushions outside the Pavilion. You are unhurt. The door closes. A real toilet flushes somewhere inside.\n\nCHAPTER 3 COMPLETE - PERFECTLY SAFE.",
+            "text": "The safety net catches you and deposits you into a padded wheeled collection cart. A lid closes. HUMAN SAFETY DEMONSTRATION: SUCCESSFUL.\n\nThe cart rolls through a loading door and tips you onto foam cushions outside the Pavilion. You are unhurt. The door closes. A real toilet flushes somewhere inside.\n\nPERFECTLY SAFE.",
             "choices": [
               {
                 "id": "continue_to_chapter_04_locomotion_fail",
@@ -17811,7 +18549,7 @@
           "paper_problem_end": {
             "mode": "narrative",
             "scene": "pavilion_reboot/paper_emergency",
-            "text": "You tug the receipt. The printer accelerates. You pull harder; more paper shoots out. The ribbon wraps around the attendant's ankles, passes beneath the counter and climbs an ornamental plant. A visitor catches a heel while stepping over it.\n\n\"Stop pulling!\" the attendant shouts. You stop. The printer doesn't. He presses a red button. PAPER EMERGENCY - EVACUATE THE EXPERIENCE AREA.\n\nTwo enormous safety brushes descend and sweep the paper and everyone standing on it toward an exit. The attendant grabs your shoulder. \"I need you to leave immediately! Especially you! Your experience has already happened!\"\n\nThe brushes push you into daylight. Behind the closing doors, he begs everybody not to touch the receipt.\n\nCHAPTER 3 COMPLETE - PAPER EMERGENCY.",
+            "text": "You tug the receipt. The printer accelerates. You pull harder; more paper shoots out. The ribbon wraps around the attendant's ankles, passes beneath the counter and climbs an ornamental plant. A visitor catches a heel while stepping over it.\n\n\"Stop pulling!\" the attendant shouts. You stop. The printer doesn't. He presses a red button. PAPER EMERGENCY - EVACUATE THE EXPERIENCE AREA.\n\nTwo enormous safety brushes descend and sweep the paper and everyone standing on it toward an exit. The attendant grabs your shoulder. \"I need you to leave immediately! Especially you! Your experience has already happened!\"\n\nThe brushes push you into daylight. Behind the closing doors, he begs everybody not to touch the receipt.\n\nPAPER EMERGENCY.",
             "choices": [
               {
                 "id": "continue_to_chapter_04_paper_problem_end",
@@ -17831,7 +18569,7 @@
             "mode": "dialogue",
             "scene": "pavilion_reboot/record_printer",
             "speaker": "pavilion_attendant",
-            "pose": "quiet",
+            "pose": "quiet_printer",
             "backdrop": "pavilion_reboot/record_printer",
             "text": [
               {
@@ -17969,7 +18707,7 @@
           "door_dash_fail": {
             "mode": "narrative",
             "scene": "pavilion_reboot/exterior_exit",
-            "text": "You run for the doorway, but your shoe catches the rubber threshold mat. The attendant grabs your coat. The visitor grabs your arm. Three grown adults form a human chain across the restroom entrance.\n\n\"I've got him!\" cries the visitor. \"So have I!\" says the attendant. \"Well, one of us ought to let go!\" The attendant does. You and the visitor tumble harmlessly onto the bench.\n\nThe restroom closes. THANK YOU FOR YOUR COOPERATION, chimes the machine. The attendant helps you up and escorts you out the Pavilion's public entrance.\n\nCHAPTER 3 COMPLETE - PLEASE LEAVE.",
+            "text": "You run for the doorway, but your shoe catches the rubber threshold mat. The attendant grabs your coat. The visitor grabs your arm. Three grown adults form a human chain across the restroom entrance.\n\n\"I've got him!\" cries the visitor. \"So have I!\" says the attendant. \"Well, one of us ought to let go!\" The attendant does. You and the visitor tumble harmlessly onto the bench.\n\nThe restroom closes. THANK YOU FOR YOUR COOPERATION, chimes the machine. The attendant helps you up and escorts you out the Pavilion's public entrance.\n\nPLEASE LEAVE.",
             "choices": [
               {
                 "id": "continue_to_chapter_04_door_dash_fail",
@@ -18037,7 +18775,7 @@
           "door_reverse_end": {
             "mode": "narrative",
             "scene": "pavilion_reboot/exterior_exit",
-            "text": "You turn around and walk backward toward the restroom's EXIT THIS WAY sign. The attendant watches, concerned. Your heel crosses the threshold.\n\nEXIT DETECTED. RESTROOM EXPERIENCE SUCCESSFULLY COMPLETED. ELAPSED TIME: ZERO SECONDS. NEW FACILITY RECORD!\n\nThe attendant begins applauding automatically, then realizes what he is doing. A mechanical arm pins FASTEST SATISFIED VISITOR to your coat. The ribbon is not a useful item. The floor carries you outward along the Pavilion's designated exit route.\n\nTHANK YOU FOR YOUR EFFICIENT PARTICIPATION. You try to walk against the floor. PLEASE DO NOT REVERSE A COMPLETED EXPERIENCE.\n\nOutside, you stare at the ribbon. A toilet flushes behind the wall.\n\nCHAPTER 3 COMPLETE - NEW FACILITY RECORD.",
+            "text": "You turn around and walk backward toward the restroom's EXIT THIS WAY sign. The attendant watches, concerned. Your heel crosses the threshold.\n\nEXIT DETECTED. RESTROOM EXPERIENCE SUCCESSFULLY COMPLETED. ELAPSED TIME: ZERO SECONDS. NEW FACILITY RECORD!\n\nThe attendant begins applauding automatically, then realizes what he is doing. A mechanical arm pins FASTEST SATISFIED VISITOR to your coat. The floor carries you outward along the Pavilion's designated exit route.\n\nTHANK YOU FOR YOUR EFFICIENT PARTICIPATION. You try to walk against the floor. PLEASE DO NOT REVERSE A COMPLETED EXPERIENCE.\n\nOutside, you stare at the ribbon. A toilet flushes behind the wall.\n\nNEW FACILITY RECORD.",
             "choices": [
               {
                 "id": "continue_to_chapter_04_door_reverse_end",
@@ -18056,7 +18794,7 @@
           "backstage_exit": {
             "mode": "narrative",
             "scene": "pavilion_reboot/backstage",
-            "text": "Behind the exhibits, the People's Pavilion is considerably less impressive.\n\nPainted scenery leans against concrete walls. Electrical cables hang from hooks. Someone has left half a sandwich on a crate labeled SPONTANEOUS HUMAN RESPONSES. Beside it sits an unopened carton: GENUINE SURPRISE - REFILLS.\n\nYou pass discarded certificates, an overturned podium, and a machine that appears to do nothing except applaud itself. Somewhere beyond the wall, a toilet flushes.\n\nYou stop walking. The sound fades. You consider turning around. Then you remember what happened the last several times you tried to get into that bathroom.\n\nAt the end of the corridor stands a plain metal door.\n\nEXIT\n\nNo camera. No scanner. No instructions about who you are. You push the handle. The door opens. For a moment, the simplicity is almost suspicious.\n\nYou step outside. Across the courtyard, another building has a sign displaying the familiar restroom symbol. You stare at it. Then you start walking.\n\nAfter all, that's what you were trying to do when this whole day began.\n\nCHAPTER 3 COMPLETE.",
+            "text": "Behind the exhibits, the People's Pavilion is considerably less impressive.\n\nPainted scenery leans against concrete walls. Electrical cables hang from hooks. Someone has left half a sandwich on a crate labeled SPONTANEOUS HUMAN RESPONSES. Beside it sits an unopened carton: GENUINE SURPRISE - REFILLS.\n\nYou pass discarded certificates, an overturned podium, and a machine that appears to do nothing except applaud itself. Somewhere beyond the wall, a toilet flushes.\n\nYou stop walking. The sound fades. You consider turning around. Then you remember that, according to the man at the door, you've already been.\n\nAt the end of the corridor stands a plain metal door.\n\nEXIT\n\nNo camera. No scanner. No instructions about who you are. You push the handle. The door opens. For a moment, the simplicity is almost suspicious.\n\nYou step outside. Across the courtyard, another building has a sign displaying the familiar restroom symbol. You stare at it. Then you start walking.\n\nAfter all, that's what you were trying to do when this whole day began.",
             "choices": [
               {
                 "id": "continue_to_chapter_04_backstage_exit",
@@ -18649,7 +19387,7 @@
           "hotel_isolator_entire": {
             "mode": "narrative",
             "scene": "grand_bellevue/maintenance",
-            "text": "You pull down the MAIN lever. Every pipe in the Grand Bellevue gives a theatrical sigh. The flood stops. Somewhere beyond the wall, a fountain sputters out, and a guest complains about the champagne service.\n\nYou have stopped the leak by shutting off every tap in the building. That probably includes the toilets.",
+            "text": "You pull down the ENTIRE HOTEL lever. Every pipe in the Grand Bellevue gives a theatrical sigh. The flood stops. Somewhere beyond the wall, a fountain sputters out, and a guest complains about the champagne service.\n\nYou have stopped the leak by shutting off every tap in the building. That probably includes the toilets.",
             "choices": [
               {
                 "id": "hotel_water_ballroom",
@@ -18786,7 +19524,7 @@
             "speaker": "hotel_commodore_bixby",
             "text": [
               {
-                "desc": "At the edge of the reception, a gentleman in a miniature naval cap has mounted the stolen valve wheel on a silver ice bucket. A green auction paddle sticks out of his coat pocket."
+                "desc": "At the edge of the reception, a gentleman in a miniature naval cap has mounted the brass shutoff wheel on a silver ice bucket. A green auction paddle sticks out of his coat pocket."
               },
               "There she is! Fine little craft, isn't she?",
               {
@@ -18983,7 +19721,7 @@
             "pose": "showman",
             "text": [
               {
-                "desc": "The porter ushers you toward the podium. The elderly gentleman in the crimson dinner jacket looks delighted."
+                "desc": "The elderly gentleman in the crimson dinner jacket looks delighted."
               },
               "Ah! Our dissatisfied gentleman! Welcome, welcome!",
               {
@@ -19435,9 +20173,9 @@
               },
               "People's Pavilion? Isn't that the building across the courtyard?",
               {
-                "desc": "You point to the authorization for a service inspection. The porter reads it again."
+                "desc": "You point to the department printed on the pass."
               },
-              "One service inspection. Doesn't say what sort.",
+              "Human Presentation. Well, we could use another human.",
               {
                 "say": "Ah! A visiting professional! Our merchandise attracts experts from across the Exposition!",
                 "who": "hotel_auctioneer"
@@ -19476,7 +20214,7 @@
                 "ch4_ring_spotted_in_chair": true
               }
             },
-            "text": "The carved wooden arm of Lot Thirty-One fills your view.\n\nA row of small brass tacks secures the dark red upholstery to the frame. One tack has worked loose.\n\nJust beyond it, something silver catches the light.\n\nYou lean closer.\n\nA ring.\n\nA short length of pale blue ribbon is tangled around the band, trapping it between the wooden frame and a fold of fabric. Tiny letters are engraved along the inside, but you cannot make them out from this angle.\n\nThe ring is caught firmly enough that it won't simply fall out.\n\nThe chair shifts slightly as one of the porters adjusts its position. The ring slips a fraction deeper into the upholstery.\n\nYou need to decide what to do before the chair is taken away.",
+            "text": "A brass tack has worked loose on the carved arm of Lot Thirty-One. A pale blue ribbon is caught in the stitching.\n\nTied to it is a silver wedding ring. The engraving is too small to read.\n\nA porter shifts his grip. The ring slips deeper into the gap between the upholstery and the wooden frame.",
             "choices": [
               {
                 "id": "focus_free_ring_stapler",
@@ -19558,7 +20296,7 @@
                 "ch4_ring_slipped_inside_chair": true
               }
             },
-            "text": "You catch the ribbon between your fingers. It seems loose enough. You give it a careful tug.\n\nPing.\n\nThe brass upholstery tack snaps free. The ring slips from the ribbon, strikes the wooden frame, and disappears into the narrow cavity beneath the armrest.\n\nYou hear it rattle downward. Then silence.\n\nYou try to reach into the gap, but your fingers cannot get past the chair's internal supports. Before you can attempt anything else, the porters begin moving the chair.\n\nOne porter calls to the other to watch the arms. The buyer wants the chair in its original condition.\n\nThe chair is lifted onto its trolley. Somewhere inside the upholstery, the wedding ring is still rattling.\n\nYou watch Lot Thirty-One roll toward the collection entrance. The ring isn't lost forever, but you're going to have to follow the chair to retrieve it.",
+            "text": "You catch the ribbon between your fingers. It seems loose enough. You give it a careful tug.\n\nPing.\n\nThe brass upholstery tack snaps free. The ring and its ribbon slip through your fingers, strike the wooden frame and disappear into the narrow cavity beneath the armrest.\n\nYou hear it rattle downward. Then silence.\n\nYou try to reach into the gap, but your fingers cannot get past the chair's internal supports. Before you can attempt anything else, the porters begin moving the chair.\n\nOne porter calls to the other to watch the arms. The buyer wants the chair in its original condition.\n\nThe chair is lifted onto its trolley. Somewhere inside the upholstery, the wedding ring is still rattling.\n\nYou watch Lot Thirty-One roll toward the collection entrance. The ring isn't lost forever, but you're going to have to follow the chair to retrieve it.",
             "choices": [
               {
                 "id": "ring_follow_after_fail",
@@ -19796,10 +20534,6 @@
               }
             },
             "text": [
-              {
-                "say": "I STILL NEED A BATHROOM. CAN YOU HELP ME?",
-                "who": "you"
-              },
               {
                 "say": "There’s a private lavatory off the bridal dressing room upstairs. The organizer has the key.",
                 "who": "hotel_bride"
@@ -20329,22 +21063,37 @@
             },
             "text": [
               {
-                "desc": "You open the staff lavatory. An actual toilet sits beneath a mountain of boxes marked WEDDING FAVORS."
+                "if": {
+                  "flag": "ch4_lot58_toilet_sold_separately"
+                },
+                "text": [
+                  {
+                    "desc": "The assistant is still sorting the wedding favors."
+                  },
+                  "Have you tried the organizer?"
+                ]
               },
               {
-                "desc": "An assistant is stacking place cards on the cistern."
-              },
-              "Oh! Are you here for the favors?",
-              {
-                "say": "NO. THE TOILET.",
-                "who": "you"
-              },
-              "The room was sold to us as overflow storage. The auctioneer called it a convenience facility.",
-              {
-                "desc": "You look at the boxes. They are very convenient for someone else."
-              },
-              "There’s another lavatory off the bridal dressing room upstairs. The organizer has the key.",
-              "Please don’t disturb the boxes. They’re sorted by table number."
+                "text": [
+                  {
+                    "desc": "You open the staff lavatory. An actual toilet sits beneath a mountain of boxes marked WEDDING FAVORS."
+                  },
+                  {
+                    "desc": "An assistant is stacking place cards on the cistern."
+                  },
+                  "Oh! Are you here for the favors?",
+                  {
+                    "say": "NO. THE TOILET.",
+                    "who": "you"
+                  },
+                  "The room was sold to us as overflow storage. The auctioneer called it a convenience facility.",
+                  {
+                    "desc": "You look at the boxes. They are very convenient for someone else."
+                  },
+                  "There’s another lavatory off the bridal dressing room upstairs. The organizer has the key.",
+                  "Please don’t disturb the boxes. They’re sorted by table number."
+                ]
+              }
             ],
             "choices": [
               {
@@ -20371,41 +21120,66 @@
             "mode": "dialogue",
             "scene": "grand_bellevue/staff_lavatory",
             "speaker": "hotel_wedding_assistant",
-            "effects": {
-              "set": {
-                "ch4_lot58_toilet_sold_separately": true
+            "effects": [
+              {
+                "if": {
+                  "flag": "ch4_lot58_toilet_sold_separately"
+                },
+                "set": {
+                  "ch4_lot58_asked_again": true
+                }
+              },
+              {
+                "set": {
+                  "ch4_lot58_toilet_sold_separately": true
+                }
               }
-            },
+            ],
             "text": [
               {
-                "desc": "The assistant looks sympathetic."
+                "if": {
+                  "flag": "ch4_lot58_asked_again"
+                },
+                "text": [
+                  {
+                    "desc": "The assistant moves the box a few inches."
+                  },
+                  "It's still sold."
+                ]
               },
-              "Oh! Of course. Just a moment.",
               {
-                "desc": "She begins removing boxes. You help clear a space around the toilet. For the first time in what feels like hours, you can actually see the seat."
-              },
-              "There! That should—",
-              {
-                "desc": "She stops. A red ribbon is stretched across the toilet lid. Attached to it is an auction tag: LOT 58 — STAFF TOILET. SOLD — COLLECTION AFTER CEREMONY. DO NOT TEST."
-              },
-              {
-                "desc": "The assistant stares at it."
-              },
-              "Oh, dear.",
-              {
-                "desc": "She reads the tag again."
-              },
-              "He sold the room to us for storage and the toilet to somebody else.",
-              {
-                "desc": "She looks genuinely embarrassed."
-              },
-              "I'm terribly sorry. The buyer apparently insists on receiving it in its original condition.",
-              {
-                "desc": "She carefully replaces one of the boxes."
-              },
-              "I really think you should find the wedding organizer.",
-              {
-                "desc": "You look at the toilet. It looks perfectly functional. That somehow makes everything worse."
+                "text": [
+                  {
+                    "desc": "The assistant looks sympathetic."
+                  },
+                  "Oh! Of course. Just a moment.",
+                  {
+                    "desc": "She begins removing boxes. You help clear a space around the toilet. For the first time in what feels like hours, you can actually see the seat."
+                  },
+                  "There! That should—",
+                  {
+                    "desc": "She stops. A red ribbon is stretched across the toilet lid. Attached to it is an auction tag: LOT 58 — STAFF TOILET. SOLD — COLLECTION AFTER CEREMONY. DO NOT TEST."
+                  },
+                  {
+                    "desc": "The assistant stares at it."
+                  },
+                  "Oh, dear.",
+                  {
+                    "desc": "She reads the tag again."
+                  },
+                  "He sold the room to us for storage and the toilet to somebody else.",
+                  {
+                    "desc": "She looks genuinely embarrassed."
+                  },
+                  "I'm terribly sorry. The buyer apparently insists on receiving it in its original condition.",
+                  {
+                    "desc": "She carefully replaces one of the boxes."
+                  },
+                  "I really think you should find the wedding organizer.",
+                  {
+                    "desc": "You look at the toilet. It looks perfectly functional. That somehow makes everything worse."
+                  }
+                ]
               }
             ],
             "choices": [
@@ -20424,7 +21198,7 @@
               {
                 "id": "lot58_return_boilers",
                 "kind": "action",
-                "text": "RETURN TO THE BOILER ROOM AND TRY ANOTHER TOILET.",
+                "text": "TRY THE ENGINEERS’ LAVATORY.",
                 "to": "hotel_boiler_pressure_intro"
               }
             ]
@@ -20477,7 +21251,7 @@
               {
                 "id": "lot58_permit_return_boilers",
                 "kind": "action",
-                "text": "LEAVE THE PAPERWORK BEHIND AND RETURN TO THE BOILER ROOM.",
+                "text": "LEAVE THE PAPERWORK AND HEAD FOR THE BOILER ROOM.",
                 "to": "hotel_boiler_pressure_intro"
               }
             ]
@@ -20493,30 +21267,61 @@
             },
             "text": [
               {
-                "desc": "The boiler room is sweltering. A pressure gauge trembles in the red. Beside it stands a chained door marked ENGINEERS' LAVATORY."
-              },
-              "Closed until we complete the emergency pressure test.",
-              {
-                "say": "THERE'S A TOILET IN THERE?",
-                "who": "you"
-              },
-              "Allegedly.",
-              {
-                "desc": "He points toward a large brass wheel."
-              },
-              "Regulations require an independent volunteer to operate that while I certify the results.",
-              {
-                "desc": "The warning plate reads HIGH-PRESSURE STEAM. The engineer is standing remarkably far away."
+                "if": {
+                  "flag": "ch4_boiler_pressure_relieved",
+                  "flagIs": [
+                    "ch4_boiler_inspection_hold",
+                    true
+                  ]
+                },
+                "text": [
+                  {
+                    "desc": "The door beyond it still reads SANITATION CLEARANCE PENDING."
+                  }
+                ]
               },
               {
-                "say": "AND THEN I CAN USE THE TOILET?",
-                "who": "you"
+                "if": {
+                  "flag": "ch4_boiler_pressure_relieved"
+                },
+                "text": [
+                  {
+                    "desc": "The pressure gauge is still in the green. The passage is open."
+                  },
+                  {
+                    "desc": "The door beyond it still reads SANITATION CLEARANCE PENDING."
+                  }
+                ]
               },
-              "Then you can apply.",
               {
-                "desc": "Somebody coughs behind Boiler Three."
-              },
-              "Gentleman in a wedding suit wouldn't volunteer either. Said he was under enough pressure already."
+                "text": [
+                  {
+                    "desc": "The boiler room is sweltering. A pressure gauge trembles in the red. Beside it stands a chained door marked ENGINEERS' LAVATORY."
+                  },
+                  "Closed until we complete the emergency pressure test.",
+                  {
+                    "say": "THERE'S A TOILET IN THERE?",
+                    "who": "you"
+                  },
+                  "Allegedly.",
+                  {
+                    "desc": "He points toward a large brass wheel."
+                  },
+                  "Regulations require an independent volunteer to operate that while I certify the results.",
+                  {
+                    "desc": "The warning plate reads HIGH-PRESSURE STEAM. The engineer is standing remarkably far away."
+                  },
+                  {
+                    "say": "AND THEN I CAN USE THE TOILET?",
+                    "who": "you"
+                  },
+                  "Then you can apply.",
+                  {
+                    "desc": "Somebody coughs behind Boiler Three."
+                  },
+                  "Gentleman in a wedding suit wouldn't volunteer either. Said he was under enough pressure already."
+                ]
+              }
             ],
             "choices": [
               {
@@ -20831,7 +21636,7 @@
               {
                 "id": "ring_groom_get_directions",
                 "kind": "spoken",
-                "text": "ASK HOW TO REACH THE BRIDAL LAVATORY.",
+                "text": "HOW DO I REACH THE BRIDAL DRESSING ROOM?",
                 "to": "hotel_groom_directions_to_lavatory"
               },
               {
@@ -21016,10 +21821,6 @@
             },
             "text": [
               {
-                "say": "HOW DO I GET TO THE BRIDAL DRESSING ROOM?",
-                "who": "you"
-              },
-              {
                 "say": "Service stairs. Up one floor, then left past the ballroom.",
                 "who": "hotel_groom"
               },
@@ -21141,7 +21942,7 @@
                 "who": "hotel_service_foreman"
               },
               "You push through. Across the courtyard is a small public park: trees, grass, a few promising shrubs. Surely you can find a little privacy there.",
-              "You cross the courtyard and head toward the park.\n\nEND CHAPTER 4."
+              "You cross the courtyard and head toward the park."
             ],
             "choices": [
               {
@@ -22143,7 +22944,7 @@
                 "desc": "The lock clicks open."
               },
               {
-                "desc": "For the first time since entering the hotel, a bathroom door actually opens for you."
+                "desc": "The door opens for the bride."
               }
             ],
             "choices": [
@@ -22163,7 +22964,7 @@
               {
                 "id": "corridor_staff_lavatory",
                 "kind": "action",
-                "text": "TRY THE STAFF LAVATORY AGAIN.",
+                "text": "TRY THE STAFF LAVATORY.",
                 "to": "hotel_staff_lavatory_storage"
               },
               {
@@ -22183,7 +22984,7 @@
                 "ch4_exit_park_approached": true
               }
             },
-            "text": "You leave the bridal corridor and cross the hotel lobby without stopping for another argument. Outside, a small public park lies across the courtyard. Trees, grass, and promising shrubs. You head toward it.\n\nEND CHAPTER 4.",
+            "text": "You leave the bridal corridor and cross the hotel lobby without stopping for another argument. Outside, a small public park lies across the courtyard. Trees, grass, and promising shrubs. You head toward it.",
             "choices": [
               {
                 "id": "continue_to_chapter_05_hotel_bridal_corridor_park_exit",
@@ -22202,7 +23003,17 @@
                 "ch4_seashell_lavatory_entered": true
               }
             },
-            "text": "You step through the unlocked door. A spotless little room awaits. Against one wall is a narrow counter bearing three seashells. There is no toilet, no other fixture, and no explanation. You check again. Still three shells.",
+            "text": [
+              {
+                "if": {
+                  "flag": "ch4_seashell_assessment_appealed"
+                },
+                "text": "You look back at the counter. Still three shells."
+              },
+              {
+                "text": "You step through the unlocked door. A spotless little room awaits. Against one wall is a narrow counter bearing three seashells. There is no toilet, no other fixture, and no explanation. You check again. Still three shells."
+              }
+            ],
             "choices": [
               {
                 "id": "seashell_room_inspect",
@@ -22215,7 +23026,11 @@
                 "kind": "action",
                 "text": "TRY TO USE THE THREE SEASHELLS.",
                 "if": {
-                  "notFlag": "ch4_seashell_first_attempt_failed"
+                  "notFlag": "ch4_seashell_first_attempt_failed",
+                  "flagIs": [
+                    "ch4_seashell_second_attempt_failed",
+                    false
+                  ]
                 },
                 "to": "hotel_seashell_first_attempt"
               },
@@ -22259,7 +23074,11 @@
                 "kind": "action",
                 "text": "TRY USING THE SEASHELLS.",
                 "if": {
-                  "notFlag": "ch4_seashell_first_attempt_failed"
+                  "notFlag": "ch4_seashell_first_attempt_failed",
+                  "flagIs": [
+                    "ch4_seashell_second_attempt_failed",
+                    false
+                  ]
                 },
                 "to": "hotel_seashell_first_attempt"
               },
@@ -22408,10 +23227,24 @@
                 "to": "hotel_seashell_complaint"
               },
               {
+                "id": "instructions_first_try",
+                "kind": "action",
+                "text": "TRY THE THREE SEASHELLS.",
+                "if": {
+                  "notFlag": "ch4_seashell_first_attempt_failed",
+                  "flagIs": [
+                    "ch4_seashell_second_attempt_failed",
+                    false
+                  ]
+                },
+                "to": "hotel_seashell_first_attempt"
+              },
+              {
                 "id": "instructions_retry",
                 "kind": "action",
                 "text": "TRY THE THREE SEASHELLS AGAIN.",
                 "if": {
+                  "flag": "ch4_seashell_first_attempt_failed",
                   "notFlag": "ch4_seashell_second_attempt_failed"
                 },
                 "to": "hotel_seashell_second_attempt"
@@ -22471,10 +23304,24 @@
             ],
             "choices": [
               {
+                "id": "complaint_first_try",
+                "kind": "action",
+                "text": "TRY THE THREE SEASHELLS.",
+                "if": {
+                  "notFlag": "ch4_seashell_first_attempt_failed",
+                  "flagIs": [
+                    "ch4_seashell_second_attempt_failed",
+                    false
+                  ]
+                },
+                "to": "hotel_seashell_first_attempt"
+              },
+              {
                 "id": "complaint_second_try",
                 "kind": "action",
                 "text": "TRY THE SEASHELLS AGAIN.",
                 "if": {
+                  "flag": "ch4_seashell_first_attempt_failed",
                   "notFlag": "ch4_seashell_second_attempt_failed"
                 },
                 "to": "hotel_seashell_second_attempt"
@@ -22680,8 +23527,7 @@
               },
               {
                 "desc": "You head toward the park."
-              },
-              "END CHAPTER 4."
+              }
             ],
             "choices": [
               {
@@ -22938,7 +23784,7 @@
                 "desc": "The stall continues upward. You remain on the restroom floor, fully dressed, with several guests watching through the doorway."
               },
               {
-                "desc": "You straighten your coat and walk past them. One guest glances toward the disappearing toilet."
+                "desc": "You straighten your coat and walk past them. One guest looks up at the rising partitions."
               },
               {
                 "say": "Are you with the removals?",
@@ -23126,10 +23972,6 @@
             "text": [
               {
                 "desc": "You approach the auctioneer while workers carry away the restroom doors."
-              },
-              {
-                "say": "HAVE YOU SOLD ALL THE RESTROOMS, OR IS THERE ONE LEFT?",
-                "who": "you"
               },
               {
                 "say": "Three stalls remain on the premises!",
@@ -23791,7 +24633,7 @@
               {
                 "id": "different_paper",
                 "kind": "action",
-                "text": "USE A DIFFERENT DOCUMENT.",
+                "text": "BACK TO YOUR PAPERWORK.",
                 "effects": {
                   "set": {
                     "ch5_hat_paper": false
@@ -24204,7 +25046,7 @@
               {
                 "id": "follow_timing_clicker",
                 "kind": "action",
-                "text": "TIME THE SWEEP WITH YOUR APPLAUSE TIMING CLICKER.",
+                "text": "USE THE CLICKER TO FOLLOW HIM ACROSS THE LAWN.",
                 "if": {
                   "has": "timing_clicker"
                 },
@@ -28418,6 +29260,10 @@
                 "text": "USE THE TEASPOON TO REMOVE THE CONTROL COVER.",
                 "if": {
                   "flag": "ch5_gate_post_examined",
+                  "flagIs": [
+                    "ch5_bin_inspected",
+                    true
+                  ],
                   "has": "park_teaspoon"
                 },
                 "to": "ch5_gate_cover"
@@ -28462,6 +29308,21 @@
                   }
                 },
                 "to": "ch5_bin_inspect"
+              },
+              {
+                "id": "examine_bin_first",
+                "kind": "action",
+                "text": "GO BACK AND EXAMINE THE BIN.",
+                "if": {
+                  "flag": "ch5_gate_post_examined",
+                  "notFlag": "ch5_bin_inspected",
+                  "flagIs": [
+                    "ch5_bin_spoon_taken",
+                    false
+                  ],
+                  "lacks": "park_teaspoon"
+                },
+                "to": "ch5_bin_inspect"
               }
             ]
           },
@@ -28480,6 +29341,7 @@
                 "kind": "action",
                 "text": "USE THE TEASPOON TO REMOVE THE CONTROL COVER.",
                 "if": {
+                  "flag": "ch5_bin_inspected",
                   "has": "park_teaspoon"
                 },
                 "to": "ch5_gate_cover"
@@ -28496,6 +29358,20 @@
                   "set": {
                     "ch5_bin_returned": true
                   }
+                },
+                "to": "ch5_bin_inspect"
+              },
+              {
+                "id": "examine_bin_first",
+                "kind": "action",
+                "text": "GO BACK AND EXAMINE THE BIN.",
+                "if": {
+                  "notFlag": "ch5_bin_inspected",
+                  "flagIs": [
+                    "ch5_bin_spoon_taken",
+                    false
+                  ],
+                  "lacks": "park_teaspoon"
                 },
                 "to": "ch5_bin_inspect"
               },
@@ -29506,6 +30382,22 @@
               },
               "Through the gap, you can see a thick metal brace across the inside of the door. Its upper end has punched through a pipe. Water runs down the wall behind it.",
               {
+                "if": {
+                  "flagIs": [
+                    "ch5_later_fence",
+                    "active"
+                  ]
+                },
+                "say": "The fence came up through the floor. I’d rather it didn’t come any farther.",
+                "who": "park_clock_maintainer"
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch5_later_fence",
+                    "paused"
+                  ]
+                },
                 "say": "The fence came up through the floor. Don't switch it back on.",
                 "who": "park_clock_maintainer"
               }
@@ -29520,7 +30412,7 @@
               {
                 "id": "retract_fence",
                 "kind": "action",
-                "text": "RETURN TO THE CONTROLS AND FIND A WAY TO LOWER THE FENCE.",
+                "text": "FIND A WAY TO LOWER THE FENCE FROM THE SERVICE ROOM.",
                 "to": "rescue_retract"
               },
               {
@@ -29590,7 +30482,7 @@
               }
             },
             "text": [
-              "Back in the service room, you find a handwheel beneath the control board. A hinged cover has been hiding it.\n\nMANUAL RETRACTION. TURN UNTIL GROUNDS ARE LEVEL.\n\nYou turn.\n\nOutside, the fence descends in short, reluctant jerks. From the restroom comes a scrape, a crash, and a man shouting for you to keep going.\n\nYou keep going.\n\nThe door opens. A man in an Exposition maintenance jacket steps out, holding his trousers above the spreading water.",
+              "In the service room, you find a handwheel beneath the control board. A hinged cover has been hiding it.\n\nMANUAL RETRACTION. TURN UNTIL GROUNDS ARE LEVEL.\n\nYou turn.\n\nOutside, the fence descends in short, reluctant jerks. From the restroom comes a scrape, a crash, and a man shouting for you to keep going.\n\nYou keep going.\n\nThe door opens. A man in an Exposition maintenance jacket steps out, holding his trousers above the spreading water.",
               {
                 "say": "Appreciated.",
                 "who": "park_clock_maintainer"
@@ -30105,7 +30997,7 @@
               },
               "You point through the window.\n\nHe hands you the key.",
               {
-                "say": "Gate, left turn, rear door. I'll deal with this.",
+                "say": "Gate, left turn, rear door. Leave the key on the hook. I'll deal with this.",
                 "who": "park_demonstrator"
               },
               "As you step outside, you hear him lift the switch cover.\n\nThe machinery falls silent. The nozzle sags towards the ground.\n\nYou unlock the staff gate and hang the key on a hook just inside, where he told you to leave it.\n\nThe path behind the building is narrow but clear.\n\nFor several uninterrupted seconds, you simply walk towards a bathroom."
@@ -30348,8 +31240,7 @@
                   "has": "ch5_foam_release_cartridge"
                 },
                 "desc": "At least you now have something that dissolves one of the things preventing you from reaching one."
-              },
-              "END CHAPTER 5."
+              }
             ],
             "choices": [
               {
@@ -30436,7 +31327,7 @@
                 "ch5_exit_route": "dispatch_gate"
               }
             },
-            "text": "The loading gate rolls open. Beyond it is the public footway outside the park.\n\nYou follow the trolley through.\n\nBehind you, someone calls for another replacement shrub.\n\nEND CHAPTER 5.",
+            "text": "The loading gate rolls open. Beyond it is the public footway outside the park.\n\nYou follow the trolley through.\n\nBehind you, someone calls for another replacement shrub.",
             "choices": [
               {
                 "id": "continue_to_chapter_06_dispatch_gate_exit",
@@ -31305,7 +32196,7 @@
               }
             },
             "text": [
-              "You look down at the empty towpath.\n\nThen you take the stairs.\n\nBehind you, a distant loudspeaker requests silence.\n\nYou keep walking towards the buildings beyond the park.\n\nEND CHAPTER 5."
+              "You look down at the empty towpath.\n\nThen you take the stairs.\n\nBehind you, a distant loudspeaker requests silence.\n\nYou keep walking towards the buildings beyond the park."
             ],
             "choices": [
               {
@@ -31617,8 +32508,7 @@
                   ]
                 },
                 "desc": "You follow the service road towards the buildings beyond the park."
-              },
-              "END CHAPTER 5."
+              }
             ],
             "choices": [
               {
@@ -34784,7 +35674,7 @@
               {
                 "id": "race_clicker",
                 "kind": "action",
-                "text": "TIME THE SERVING ARMS WITH YOUR APPLAUSE TIMING CLICKER.",
+                "text": "TIME YOUR DASH WITH THE CLICKER.",
                 "if": {
                   "has": "timing_clicker",
                   "notFlag": "ch6_lunch_race_done"
@@ -35813,6 +36703,15 @@
               },
               "Acting Director of Vegetation? Oh! Then perhaps you can settle something for us.",
               {
+                "if": {
+                  "flag": "ch6_food_dinner_finished"
+                },
+                "desc": "He points to a speck of green on the plate."
+              },
+              {
+                "if": {
+                  "notFlag": "ch6_food_dinner_finished"
+                },
                 "desc": "He indicates a little green spot in the display cube."
               },
               "Would you consider that a vegetable or an administrative representation of a vegetable?",
@@ -36008,7 +36907,30 @@
               }
             },
             "text": [
-              "You stand behind the line.\n\nThe demonstrator starts the timer. The nozzle descends and the little cube swells into an enormous mound of something resembling mashed potatoes.\n\nIt continues swelling until the plate disappears.",
+              {
+                "if": {
+                  "flagIs": [
+                    "ch6_food_dinner_retreat",
+                    "challenge"
+                  ]
+                },
+                "desc": "You step back behind the line.\n\nThe nozzle descends. The little cube swells into an enormous mound of something resembling mashed potatoes.\n\nIt continues swelling until the plate disappears."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch6_food_dinner_retreat",
+                    "commit"
+                  ]
+                },
+                "desc": "You step back behind the line.\n\nThe dinner keeps growing. There goes the plate."
+              },
+              {
+                "if": {
+                  "notFlag": "ch6_food_dinner_retreat"
+                },
+                "desc": "You stand behind the line.\n\nThe demonstrator starts the timer. The nozzle descends and the little cube swells into an enormous mound of something resembling mashed potatoes.\n\nIt continues swelling until the plate disappears."
+              },
               {
                 "say": "There we are. A complete meal.",
                 "who": "ch6_food_presenter"
@@ -36062,7 +36984,12 @@
                 "id": "retreat",
                 "kind": "action",
                 "text": "STEP BACK BEHIND THE LINE.",
-                "to": "ch6_food_dinner_watch"
+                "to": "ch6_food_dinner_watch",
+                "effects": {
+                  "set": {
+                    "ch6_food_dinner_retreat": "challenge"
+                  }
+                }
               }
             ]
           },
@@ -36095,7 +37022,7 @@
               {
                 "id": "clicker",
                 "kind": "action",
-                "text": "TIME THE DEMONSTRATION WITH YOUR APPLAUSE TIMING CLICKER.",
+                "text": "USE THE CLICKER TO FINISH THE WAFER BEFORE THE BELL.",
                 "if": {
                   "has": "timing_clicker",
                   "notFlag": "ch6_food_dinner_attempted"
@@ -36142,7 +37069,12 @@
                 "id": "retreat",
                 "kind": "action",
                 "text": "FORGET ABOUT WINNING AND STEP BACK.",
-                "to": "ch6_food_dinner_watch"
+                "to": "ch6_food_dinner_watch",
+                "effects": {
+                  "set": {
+                    "ch6_food_dinner_retreat": "commit"
+                  }
+                }
               }
             ],
             "use": {
@@ -36238,7 +37170,7 @@
             "mode": "narrative",
             "scene": "catering/food_expo",
             "text": [
-              "You recognize the expansion medium from the park.\n\nYou take out the release cartridge and discharge it onto the swelling display mound.\n\nThe mound collapses into a shallow puddle on the enormous plate.",
+              "The label said the cartridge would work.\n\nYou take out the release cartridge and discharge it onto the swelling display mound.\n\nThe mound collapses into a shallow puddle on the enormous plate.",
               {
                 "say": "Oh! Is that all we needed?",
                 "who": "ch6_food_presenter"
@@ -36812,7 +37744,7 @@
                 "say": "PLEASE KEEP CLEAR OF THE DEMONSTRATION AREA.",
                 "who": "ch6_cooking_recording"
               },
-              "You take hold of the platter's handle.\n\nIf you can get it under the mould in time, you could save an enormous amount of pudding.\n\nYou have absolutely no idea why this seems important."
+              "You reach for the platter's handle.\n\nIf you can get it under the mould in time, you could save an enormous amount of pudding.\n\nYou have absolutely no idea why this seems important."
             ],
             "choices": [
               {
@@ -36977,8 +37909,7 @@
               {
                 "say": "PERFECT RESULTS EVERY TIME.",
                 "who": "ch6_cooking_recording"
-              },
-              "Nobody applauds."
+              }
             ],
             "choices": [
               {
@@ -37404,7 +38335,7 @@
               {
                 "id": "clicker",
                 "kind": "action",
-                "text": "TIME THE TRAY'S JOURNEY WITH YOUR APPLAUSE TIMING CLICKER.",
+                "text": "USE THE CLICKER TO TIME YOUR RIDE ON THE TRAY.",
                 "if": {
                   "has": "timing_clicker",
                   "notFlag": "ch6_scullery_tray_unavailable"
@@ -37583,7 +38514,7 @@
             "text": [
               {
                 "if": {
-                  "notFlag": "ch6_handwasher_restored"
+                  "notFlag": "ch6_pressure_handle_retrieved"
                 },
                 "desc": "A grey metal cabinet is labelled SHARED WATER SUPPLY.\n\nTwo little gauges are labelled DISHWASHER and HANDWASHER. The dishwasher needle is almost at the top. The handwasher needle is at the bottom.\n\nA separate pipe marked TOILETS runs straight past the cabinet without connecting to it.\n\nThe selector has two positions: DISHWASHER PRIORITY and HANDWASHER PRIORITY."
               },
@@ -37598,7 +38529,7 @@
                   "flag": "ch6_pressure_handle_retrieved",
                   "notFlag": "ch6_handwasher_restored"
                 },
-                "desc": "The selector handle is back in place."
+                "desc": "The handle is in place. DISHWASHER PRIORITY. The handwasher needle is still at the bottom."
               },
               {
                 "if": {
@@ -37889,37 +38820,39 @@
             "text": [
               {
                 "if": {
-                  "notFlag": "ch6_wc_aux_seen"
-                },
-                "desc": "You reach the restroom.\n\nThe door is wide open. From inside comes the unmistakable sound of running water.\n\nA little light on the automatic handwashing station reads OPERATIONAL.\n\nYou take a step forward.\n\nA trolley carrying a stack of dirty plates rolls past you and through the doorway. A second trolley follows.\n\nThe attendant comes out carrying a clean soup bowl."
-              },
-              {
-                "if": {
                   "flag": "ch6_wc_aux_seen"
                 },
-                "desc": "Dirty plates are still being delivered to the handwashing station. Clean ones emerge on the returning trolleys.\n\nThe attendant looks up from a soup bowl."
+                "text": [
+                  "Dirty plates are still being delivered to the handwashing station. Clean ones emerge on the returning trolleys.\n\nThe attendant looks up from a soup bowl.",
+                  "\n\nAUXILIARY DISHWASHING STATION\n\nNO PUBLIC ACCESS."
+                ]
               },
               {
-                "say": "Oh, excellent. It's working beautifully now.",
-                "who": "ch6_restroom_attendant"
-              },
-              {
-                "say": "SO I CAN USE THE TOILET?",
-                "who": "you"
-              },
-              {
-                "say": "Well, no. We're washing the dishes in here now.",
-                "who": "ch6_restroom_attendant"
-              },
-              {
-                "say": "BUT THE TOILET STILL WORKS.",
-                "who": "you"
-              },
-              {
-                "say": "Of course. But we can't very well have people using a toilet in a dishwashing area.",
-                "who": "ch6_restroom_attendant"
-              },
-              "He turns the sign around.\n\nAUXILIARY DISHWASHING STATION\n\nNO PUBLIC ACCESS."
+                "text": [
+                  "You reach the restroom.\n\nThe door is wide open. From inside comes the unmistakable sound of running water.\n\nA little light on the automatic handwashing station reads OPERATIONAL.\n\nYou take a step forward.\n\nA trolley carrying a stack of dirty plates rolls past you and through the doorway. A second trolley follows.\n\nThe attendant comes out carrying a clean soup bowl.",
+                  {
+                    "say": "Oh, excellent. It's working beautifully now.",
+                    "who": "ch6_restroom_attendant"
+                  },
+                  {
+                    "say": "SO I CAN USE THE TOILET?",
+                    "who": "you"
+                  },
+                  {
+                    "say": "Well, no. We're washing the dishes in here now.",
+                    "who": "ch6_restroom_attendant"
+                  },
+                  {
+                    "say": "BUT THE TOILET STILL WORKS.",
+                    "who": "you"
+                  },
+                  {
+                    "say": "Of course. But we can't very well have people using a toilet in a dishwashing area.",
+                    "who": "ch6_restroom_attendant"
+                  },
+                  "He turns the sign around.\n\nAUXILIARY DISHWASHING STATION\n\nNO PUBLIC ACCESS."
+                ]
+              }
             ],
             "choices": [
               {
@@ -39341,7 +40274,7 @@
             "mode": "narrative",
             "scene": "catering/distribution_hall",
             "text": [
-              "You stand beside the demonstration counter.\n\nThe next roll travels toward the paper-folding arms.\n\nYou have spent most of the day refusing bread rolls. It seems odd that this particular one should present such a challenge."
+              "You stand beside the demonstration counter.\n\nThe next roll travels toward the paper-folding arms.\n\nYou don't particularly want a bread roll. You want to get to it before they wrap it."
             ],
             "choices": [
               {
@@ -39697,8 +40630,7 @@
                 "say": "NOT EVEN REMOTELY.",
                 "who": "you"
               },
-              "You step onto the public walkway and look for the next building.",
-              "END CHAPTER 6."
+              "You step onto the public walkway and look for the next building."
             ],
             "choices": [
               {
@@ -39740,8 +40672,7 @@
               }
             },
             "text": [
-              "You open the door.\n\nBehind you, the demonstrator begins explaining the digestive cycle to another audience.\n\nYou have heard quite enough about the subject.\n\nYou walk out into the exhibition grounds, still hoping to find a practical demonstration.",
-              "END CHAPTER 6."
+              "You open the door.\n\nBehind you, the demonstrator begins explaining the digestive cycle to another audience.\n\nYou have heard quite enough about the subject.\n\nYou walk out into the exhibition grounds, still hoping to find a practical demonstration."
             ],
             "choices": [
               {
@@ -39773,8 +40704,7 @@
                 "say": "I WOULDN'T WISH TO FIND IT.",
                 "who": "you"
               },
-              "You follow the pavement away from the building.",
-              "END CHAPTER 6."
+              "You follow the pavement away from the building."
             ],
             "choices": [
               {
@@ -39808,8 +40738,7 @@
                 },
                 "desc": "You hope the next building has a sign of its own."
               },
-              "You hear the distant sound of plates clattering.\n\nYou sincerely hope they are not plates being washed in a restroom.",
-              "END CHAPTER 6."
+              "You hear the distant sound of plates clattering.\n\nYou sincerely hope they are not plates being washed in a restroom."
             ],
             "choices": [
               {
@@ -50350,7 +51279,7 @@
               }
             ],
             "text": [
-              "A cream-colored automobile revolves slowly on a polished platform. Tail fins, chrome and an enormous panoramic windshield. You look inside. Two upholstered benches face one another across a folding table. No steering wheel. No pedals.",
+              "A red automobile revolves slowly on a polished platform. Tail fins, chrome and an enormous panoramic windshield. You look inside. Two upholstered benches face one another across a folding table. No steering wheel. No pedals.",
               "NOW EVERYONE CAN BE A PASSENGER."
             ],
             "choices": [
@@ -50414,6 +51343,13 @@
             "mode": "dialogue",
             "scene": "transportation/automobile",
             "speaker": "ch7_car_salesman",
+            "effects": [
+              {
+                "set": {
+                  "ch7_car_toilet_known": true
+                }
+              }
+            ],
             "text": [
               {
                 "who": "ch7_car_salesman",
@@ -50553,21 +51489,89 @@
           "ch7_car_door": {
             "mode": "narrative",
             "scene": "transportation/automobile",
+            "effects": [
+              {
+                "set": {
+                  "ch7_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_via",
+                    "car_door"
+                  ]
+                },
+                "set": {
+                  "ch7_return_copy": "car_door"
+                }
+              },
+              {
+                "set": {
+                  "ch7_return_via": false
+                }
+              }
+            ],
             "text": [
-              "The salesman presses a button on his remote. The revolving platform stops. The passenger door opens."
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_copy",
+                    "car_door"
+                  ]
+                },
+                "text": "The passenger door is still open."
+              },
+              {
+                "if": {
+                  "flag": "ch7_car_toilet_known"
+                },
+                "text": [
+                  "The salesman presses a button on his remote. The revolving platform stops. The passenger door opens."
+                ]
+              },
+              {
+                "text": [
+                  "The salesman presses a button on his remote. The revolving platform stops. The passenger door opens. One bench has a small control panel at the end."
+                ]
+              }
             ],
             "choices": [
+              {
+                "id": "bench",
+                "kind": "action",
+                "text": "SIT ON THE BENCH WITH THE CONTROL PANEL.",
+                "to": "ch7_car_board_toilet",
+                "if": {
+                  "notFlag": "ch7_car_toilet_known"
+                }
+              },
               {
                 "id": "toilet",
                 "kind": "action",
                 "text": "SIT ON THE TOILET-EQUIPPED BENCH.",
-                "to": "ch7_car_board_toilet"
+                "to": "ch7_car_board_toilet",
+                "if": {
+                  "flag": "ch7_car_toilet_known"
+                }
+              },
+              {
+                "id": "opposite_bench",
+                "kind": "action",
+                "text": "SIT ON THE OPPOSITE BENCH.",
+                "to": "ch7_car_board_opposite",
+                "if": {
+                  "notFlag": "ch7_car_toilet_known"
+                }
               },
               {
                 "id": "opposite",
                 "kind": "action",
                 "text": "SIT OPPOSITE.",
-                "to": "ch7_car_board_opposite"
+                "to": "ch7_car_board_opposite",
+                "if": {
+                  "flag": "ch7_car_toilet_known"
+                }
               },
               {
                 "id": "inspect",
@@ -50597,10 +51601,22 @@
                 "to": "ch7_car_chauffeur_inner"
               },
               {
+                "id": "panel_cushion",
+                "kind": "action",
+                "text": "LIFT THE CUSHION ABOVE THE CONTROL PANEL.",
+                "to": "ch7_car_toilet",
+                "if": {
+                  "notFlag": "ch7_car_toilet_known"
+                }
+              },
+              {
                 "id": "cushion",
                 "kind": "action",
                 "text": "LIFT THE TOILET CUSHION.",
-                "to": "ch7_car_toilet"
+                "to": "ch7_car_toilet",
+                "if": {
+                  "flag": "ch7_car_toilet_known"
+                }
               },
               {
                 "id": "table",
@@ -50612,7 +51628,12 @@
                 "id": "back",
                 "kind": "action",
                 "text": "RETURN TO THE PASSENGER DOOR.",
-                "to": "ch7_car_door"
+                "to": "ch7_car_door",
+                "effects": {
+                  "set": {
+                    "ch7_return_via": "car_door"
+                  }
+                }
               }
             ]
           },
@@ -50648,12 +51669,37 @@
                 ]
               },
               {
+                "id": "panel",
+                "kind": "spoken",
+                "text": "WHAT DOES THE PANEL ON THE BENCH DO?",
+                "to": "ch7_car_chauffeur",
+                "if": {
+                  "notFlag": "ch7_car_toilet_asked",
+                  "flagIs": [
+                    "ch7_car_toilet_known",
+                    false
+                  ]
+                },
+                "effects": {
+                  "set": {
+                    "ch7_car_toilet_asked": true
+                  }
+                },
+                "result": [
+                  {
+                    "who": "ch7_automatic_chauffeur",
+                    "say": "Simply lift the cushion above it. Please do not interrupt the automatic sanitation procedure."
+                  }
+                ]
+              },
+              {
                 "id": "toilet",
                 "kind": "spoken",
                 "text": "HOW DO I USE THE TOILET?",
                 "to": "ch7_car_chauffeur",
                 "if": {
-                  "notFlag": "ch7_car_toilet_asked"
+                  "notFlag": "ch7_car_toilet_asked",
+                  "flag": "ch7_car_toilet_known"
                 },
                 "effects": {
                   "set": {
@@ -50727,12 +51773,37 @@
                 ]
               },
               {
+                "id": "panel",
+                "kind": "spoken",
+                "text": "WHAT DOES THE PANEL ON THE BENCH DO?",
+                "to": "ch7_car_chauffeur_inner",
+                "if": {
+                  "notFlag": "ch7_car_toilet_asked",
+                  "flagIs": [
+                    "ch7_car_toilet_known",
+                    false
+                  ]
+                },
+                "effects": {
+                  "set": {
+                    "ch7_car_toilet_asked": true
+                  }
+                },
+                "result": [
+                  {
+                    "who": "ch7_automatic_chauffeur",
+                    "say": "Simply lift the cushion above it. Please do not interrupt the automatic sanitation procedure."
+                  }
+                ]
+              },
+              {
                 "id": "toilet",
                 "kind": "spoken",
                 "text": "HOW DO I USE THE TOILET?",
                 "to": "ch7_car_chauffeur_inner",
                 "if": {
-                  "notFlag": "ch7_car_toilet_asked"
+                  "notFlag": "ch7_car_toilet_asked",
+                  "flag": "ch7_car_toilet_known"
                 },
                 "effects": {
                   "set": {
@@ -50778,8 +51849,129 @@
             "mode": "focus",
             "scene": "transportation/car_toilet",
             "focus": "transportation/car_toilet/convenience",
+            "effects": [
+              {
+                "set": {
+                  "ch7_car_toilet_known": true
+                }
+              },
+              {
+                "set": {
+                  "ch7_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_via",
+                    "car_selector_automatic"
+                  ]
+                },
+                "set": {
+                  "ch7_return_copy": "car_selector_automatic"
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_via",
+                    "car_selector_manual"
+                  ]
+                },
+                "set": {
+                  "ch7_return_copy": "car_selector_manual"
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_via",
+                    "car_selector_purge"
+                  ]
+                },
+                "set": {
+                  "ch7_return_copy": "car_selector_purge"
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_via",
+                    "car_selector_unchanged"
+                  ]
+                },
+                "set": {
+                  "ch7_return_copy": "car_selector_unchanged"
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_via",
+                    "car_cushion_raised"
+                  ]
+                },
+                "set": {
+                  "ch7_return_copy": "car_cushion_raised"
+                }
+              },
+              {
+                "set": {
+                  "ch7_return_via": false
+                }
+              }
+            ],
             "text": [
-              "You lift the cushion. The concealed porcelain toilet has two unlit lamps: AVAILABLE IN MOTION / SANITATION IN PROGRESS. A recessed control reads MANUAL OVERRIDE. The handle is missing."
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_copy",
+                    "car_selector_automatic"
+                  ]
+                },
+                "text": "The selector now reads AUTOMATIC."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_copy",
+                    "car_selector_manual"
+                  ]
+                },
+                "text": "The selector now reads MANUAL."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_copy",
+                    "car_selector_purge"
+                  ]
+                },
+                "text": "The selector now reads PURGE."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_copy",
+                    "car_selector_unchanged"
+                  ]
+                },
+                "text": "You leave the selector as it is."
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_copy",
+                    "car_cushion_raised"
+                  ]
+                },
+                "text": "The cushion is still raised."
+              },
+              {
+                "text": [
+                  "You lift the cushion. The concealed porcelain toilet has two unlit lamps: AVAILABLE IN MOTION / SANITATION IN PROGRESS. A recessed control reads MANUAL OVERRIDE. The handle is missing."
+                ]
+              }
             ],
             "choices": [
               {
@@ -50910,7 +52102,12 @@
                 "id": "back",
                 "kind": "action",
                 "text": "LEAVE THE SELECTOR ALONE.",
-                "to": "ch7_car_toilet"
+                "to": "ch7_car_toilet",
+                "effects": {
+                  "set": {
+                    "ch7_return_via": "car_cushion_raised"
+                  }
+                }
               }
             ],
             "use": {
@@ -51010,7 +52207,8 @@
                 "to": "ch7_car_toilet",
                 "effects": {
                   "set": {
-                    "ch7_car_sanitation_mode": "automatic"
+                    "ch7_car_sanitation_mode": "automatic",
+                    "ch7_return_via": "car_selector_automatic"
                   }
                 }
               },
@@ -51021,7 +52219,8 @@
                 "to": "ch7_car_toilet",
                 "effects": {
                   "set": {
-                    "ch7_car_sanitation_mode": "manual"
+                    "ch7_car_sanitation_mode": "manual",
+                    "ch7_return_via": "car_selector_manual"
                   }
                 }
               },
@@ -51032,7 +52231,8 @@
                 "to": "ch7_car_toilet",
                 "effects": {
                   "set": {
-                    "ch7_car_sanitation_mode": "purge"
+                    "ch7_car_sanitation_mode": "purge",
+                    "ch7_return_via": "car_selector_purge"
                   }
                 }
               },
@@ -51040,7 +52240,12 @@
                 "id": "back",
                 "kind": "action",
                 "text": "LEAVE THE SETTING UNCHANGED.",
-                "to": "ch7_car_toilet"
+                "to": "ch7_car_toilet",
+                "effects": {
+                  "set": {
+                    "ch7_return_via": "car_selector_unchanged"
+                  }
+                }
               }
             ]
           },
@@ -51111,7 +52316,12 @@
                 "id": "back",
                 "kind": "action",
                 "text": "RETURN TO THE TOILET.",
-                "to": "ch7_car_toilet"
+                "to": "ch7_car_toilet",
+                "effects": {
+                  "set": {
+                    "ch7_return_via": "car_cushion_raised"
+                  }
+                }
               }
             ],
             "use": {
@@ -51220,7 +52430,18 @@
             "mode": "narrative",
             "scene": "transportation/car_interior",
             "text": [
-              "A substantial pale green washable curtain follows a curved rail around the toilet-equipped bench.",
+              {
+                "desc": "A substantial pale green washable curtain follows a curved rail around the toilet-equipped bench.",
+                "if": {
+                  "flag": "ch7_car_toilet_known"
+                }
+              },
+              {
+                "desc": "A substantial pale green washable curtain follows a curved rail around the bench with the control panel.",
+                "if": {
+                  "notFlag": "ch7_car_toilet_known"
+                }
+              },
               {
                 "who": "ch7_automatic_chauffeur",
                 "say": "Your privacy is assured. I will, of course, continue monitoring your activities."
@@ -51267,10 +52488,40 @@
           "ch7_car_board_toilet": {
             "mode": "narrative",
             "scene": "transportation/car_interior",
+            "effects": [
+              {
+                "set": {
+                  "ch7_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "notFlag": "ch7_car_toilet_known"
+                },
+                "set": {
+                  "ch7_return_copy": "car_toilet_introduction"
+                }
+              },
+              {
+                "set": {
+                  "ch7_car_toilet_known": true
+                }
+              }
+            ],
             "text": [
               {
                 "who": "ch7_automatic_chauffeur",
                 "say": "Welcome aboard! Passenger detected. Personal convenience facilities are unavailable until we are underway."
+              },
+              {
+                "who": "ch7_automatic_chauffeur",
+                "say": "Your toilet is situated beneath the cushion above the control panel.",
+                "if": {
+                  "flagIs": [
+                    "ch7_return_copy",
+                    "car_toilet_introduction"
+                  ]
+                }
               },
               "You are pleased to encounter a piece of equipment that appears to address your particular requirements."
             ],
@@ -51313,12 +52564,42 @@
           "ch7_car_board_opposite": {
             "mode": "narrative",
             "scene": "transportation/car_interior",
+            "effects": [
+              {
+                "set": {
+                  "ch7_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "notFlag": "ch7_car_toilet_known"
+                },
+                "set": {
+                  "ch7_return_copy": "car_toilet_introduction"
+                }
+              },
+              {
+                "set": {
+                  "ch7_car_toilet_known": true
+                }
+              }
+            ],
             "text": [
               {
                 "who": "ch7_automatic_chauffeur",
                 "say": "Welcome aboard! Please make yourself comfortable."
               },
-              "You have an excellent view of a toilet. This is not quite the relationship you had hoped for."
+              {
+                "who": "ch7_automatic_chauffeur",
+                "say": "Your toilet is situated beneath the cushion above the control panel.",
+                "if": {
+                  "flagIs": [
+                    "ch7_return_copy",
+                    "car_toilet_introduction"
+                  ]
+                }
+              },
+              "You have an excellent view of the cushion. This is not quite the relationship you had hoped for."
             ],
             "choices": [
               {
@@ -51359,25 +52640,61 @@
           "ch7_car_first_road": {
             "mode": "narrative",
             "scene": "transportation/car_interior",
+            "effects": [
+              {
+                "set": {
+                  "ch7_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_via",
+                    "car_first_road"
+                  ]
+                },
+                "set": {
+                  "ch7_return_copy": "car_first_road"
+                }
+              },
+              {
+                "set": {
+                  "ch7_return_via": false
+                }
+              }
+            ],
             "text": [
-              "The salesman waves. The automobile begins moving.",
               {
-                "who": "ch7_automatic_chauffeur",
-                "say": "We are now demonstrating our Ideal Road Surface."
-              },
-              "The absence of discomfort is quite impressive.",
-              {
-                "desc": "AVAILABLE IN MOTION illuminates in green.",
                 "if": {
-                  "notFlag": "ch7_car_toilet_disabled"
-                }
+                  "flagIs": [
+                    "ch7_return_copy",
+                    "car_first_road"
+                  ]
+                },
+                "text": "The automobile glides along the Ideal Road Surface."
               },
               {
-                "who": "ch7_automatic_chauffeur",
-                "say": "Welcome to the wonderful world of automatic motoring!",
-                "if": {
-                  "flag": "ch7_car_entertainment_on"
-                }
+                "text": [
+                  "The salesman waves. The automobile begins moving.",
+                  {
+                    "who": "ch7_automatic_chauffeur",
+                    "say": "We are now demonstrating our Ideal Road Surface."
+                  },
+                  "The absence of discomfort is quite impressive.",
+                  {
+                    "desc": "AVAILABLE IN MOTION illuminates in green.",
+                    "if": {
+                      "notFlag": "ch7_car_toilet_disabled"
+                    }
+                  },
+                  {
+                    "who": "ch7_automatic_chauffeur",
+                    "say": "Welcome to the wonderful world of automatic motoring!",
+                    "if": {
+                      "flag": "ch7_car_entertainment_on"
+                    }
+                  }
+                ]
               }
             ],
             "choices": [
@@ -51424,7 +52741,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch7_curtain_closed": true
+                    "ch7_curtain_closed": true,
+                    "ch7_return_via": "car_first_road"
                   }
                 }
               },
@@ -51438,7 +52756,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch7_curtain_closed": false
+                    "ch7_curtain_closed": false,
+                    "ch7_return_via": "car_first_road"
                   }
                 }
               }
@@ -51492,7 +52811,7 @@
               {
                 "id": "purge",
                 "kind": "action",
-                "text": "SIT DOWN ON THE TOILET.",
+                "text": "START TO SIT DOWN ON THE TOILET.",
                 "to": "ch7_car_purge",
                 "if": {
                   "flagIs": [
@@ -51664,7 +52983,7 @@
               {
                 "id": "handle",
                 "kind": "action",
-                "text": "USE DETACHABLE SELECTOR HANDLE.",
+                "text": "USE THE HANDLE TO SWITCH TO MANUAL.",
                 "if": {
                   "has": "ch6_detachable_selector_handle",
                   "notFlag": "ch7_car_handle_attempted"
@@ -53401,10 +54720,50 @@
             "mode": "dialogue",
             "scene": "transportation/automobile",
             "speaker": "ch7_car_salesman",
+            "effects": [
+              {
+                "set": {
+                  "ch7_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_via",
+                    "car_feedback"
+                  ]
+                },
+                "set": {
+                  "ch7_return_copy": "car_feedback"
+                }
+              },
+              {
+                "set": {
+                  "ch7_return_via": false
+                }
+              }
+            ],
             "text": [
               {
-                "who": "ch7_car_salesman",
-                "say": "Well! What did you think? Remarkable, isn’t it? Four minutes ago you were standing right here, wondering what it would be like to experience the future. And now here you are!"
+                "if": {
+                  "flagIs": [
+                    "ch7_return_copy",
+                    "car_feedback"
+                  ]
+                },
+                "text": [
+                  {
+                    "desc": "The salesman waits for your verdict."
+                  }
+                ]
+              },
+              {
+                "text": [
+                  {
+                    "who": "ch7_car_salesman",
+                    "say": "Well! What did you think? Remarkable, isn’t it? Four minutes ago you were standing right here, wondering what it would be like to experience the future. And now here you are!"
+                  }
+                ]
               }
             ],
             "choices": [
@@ -53418,7 +54777,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch7_car_feedback_nowhere_asked": true
+                    "ch7_car_feedback_nowhere_asked": true,
+                    "ch7_return_via": "car_feedback"
                   }
                 },
                 "result": [
@@ -53477,6 +54837,11 @@
                     "set": {
                       "ch7_car_actual_malfunction": true
                     }
+                  },
+                  {
+                    "set": {
+                      "ch7_return_via": "car_feedback"
+                    }
                   }
                 ],
                 "result": [
@@ -53520,7 +54885,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch7_car_feedback_taxi_asked": true
+                    "ch7_car_feedback_taxi_asked": true,
+                    "ch7_return_via": "car_feedback"
                   }
                 },
                 "result": [
@@ -53538,6 +54904,15 @@
                 ]
               },
               {
+                "id": "taxi_stand",
+                "kind": "action",
+                "text": "FOLLOW THE SALESMAN'S DIRECTIONS TO THE TAXI STAND.",
+                "to": "ch7_taxi",
+                "if": {
+                  "flag": "ch7_car_feedback_taxi_asked"
+                }
+              },
+              {
                 "id": "leave",
                 "kind": "action",
                 "text": "LEAVE.",
@@ -53551,7 +54926,8 @@
             "effects": {
               "set": {
                 "ch7_taxi_destination": "unset",
-                "ch7_taxi_payment": "unset"
+                "ch7_taxi_payment": "unset",
+                "ch7_taxi_confirm_seen": false
               }
             },
             "text": [
@@ -53678,17 +55054,58 @@
             "mode": "dialogue",
             "scene": "transportation/taxi_driver",
             "speaker": "ch7_taxi_driver",
+            "effects": [
+              {
+                "set": {
+                  "ch7_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_via",
+                    "taxi_home"
+                  ]
+                },
+                "set": {
+                  "ch7_return_copy": "taxi_home"
+                }
+              },
+              {
+                "set": {
+                  "ch7_return_via": false
+                }
+              }
+            ],
             "text": [
               {
-                "who": "ch7_taxi_driver",
-                "say": "Home! Certainly, sir! And where is home?"
+                "if": {
+                  "flagIs": [
+                    "ch7_return_copy",
+                    "taxi_home"
+                  ]
+                },
+                "text": [
+                  {
+                    "who": "ch7_taxi_driver",
+                    "say": "Shall I take you to the Municipal Transportation Exchange, sir?"
+                  }
+                ]
               },
               {
-                "act": "You provide your address. The mechanical street directory revolves."
-              },
-              {
-                "who": "ch7_taxi_driver",
-                "say": "Address located! Unfortunately, your residence is situated outside my authorized operating area. The nearest authorized destination is the Municipal Transportation Exchange. Would you like me to take you there?"
+                "text": [
+                  {
+                    "who": "ch7_taxi_driver",
+                    "say": "Home! Certainly, sir! And where is home?"
+                  },
+                  {
+                    "act": "You provide your address. The mechanical street directory revolves."
+                  },
+                  {
+                    "who": "ch7_taxi_driver",
+                    "say": "Address located! Unfortunately, your residence is situated outside my authorized operating area. The nearest authorized destination is the Municipal Transportation Exchange. Would you like me to take you there?"
+                  }
+                ]
               }
             ],
             "choices": [
@@ -53702,7 +55119,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch7_taxi_distance_asked": true
+                    "ch7_taxi_distance_asked": true,
+                    "ch7_return_via": "taxi_home"
                   }
                 },
                 "result": [
@@ -53794,7 +55212,12 @@
                     "who": "ch7_taxi_driver",
                     "say": "Unfortunately, your circumstances have not altered your geographical location."
                   }
-                ]
+                ],
+                "effects": {
+                  "set": {
+                    "ch7_return_via": "taxi_home"
+                  }
+                }
               },
               {
                 "id": "toilet",
@@ -53810,7 +55233,12 @@
                     "who": "ch7_taxi_driver",
                     "say": "Unfortunately, your circumstances have not altered your geographical location."
                   }
-                ]
+                ],
+                "effects": {
+                  "set": {
+                    "ch7_return_via": "taxi_home"
+                  }
+                }
               },
               {
                 "id": "day",
@@ -53826,7 +55254,12 @@
                     "who": "ch7_taxi_driver",
                     "say": "Unfortunately, your circumstances have not altered your geographical location."
                   }
-                ]
+                ],
+                "effects": {
+                  "set": {
+                    "ch7_return_via": "taxi_home"
+                  }
+                }
               }
             ]
           },
@@ -54278,6 +55711,11 @@
                     "ch7_taxi_ticket_origin",
                     "ch7_taxi_home"
                   ]
+                },
+                "effects": {
+                  "set": {
+                    "ch7_return_via": "taxi_home"
+                  }
                 }
               },
               {
@@ -54572,7 +56010,7 @@
                   }
                 ],
                 "result": [
-                  "You extend the little periscope behind his head. For once, you have found a practical application for something you picked up today.\n",
+                  "You extend the little periscope behind his head.\n",
                   "SERVICE INSTRUCTIONS\nDO NOT ADJUST PERSONALITY\nDO NOT LUBRICATE SMILE\nIN THE EVENT OF NAVIGATIONAL ERROR, REQUEST A RETURN TO THE LAST RECOGNIZED LOCATION.",
                   "This final instruction may prove useful."
                 ]
@@ -54599,7 +56037,7 @@
                   }
                 ],
                 "result": [
-                  "You extend the little periscope behind his head. For once, you have found a practical application for something you picked up today.\n",
+                  "You extend the little periscope behind his head.\n",
                   "SERVICE INSTRUCTIONS\nDO NOT ADJUST PERSONALITY\nDO NOT LUBRICATE SMILE\nIN THE EVENT OF NAVIGATIONAL ERROR, REQUEST A RETURN TO THE LAST RECOGNIZED LOCATION.",
                   "This final instruction may prove useful."
                 ]
@@ -54808,32 +56246,88 @@
                 "set": {
                   "ch7_taxi_dest_valid": true
                 }
+              },
+              {
+                "set": {
+                  "ch7_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "flag": "ch7_taxi_confirm_seen",
+                  "flagIs": [
+                    "ch7_taxi_dest_valid",
+                    true
+                  ]
+                },
+                "set": {
+                  "ch7_return_copy": "taxi_confirm"
+                }
+              },
+              {
+                "set": {
+                  "ch7_taxi_confirm_seen": true
+                }
               }
             ],
             "text": [
               {
-                "who": "ch7_taxi_driver",
-                "say": "Splendid!"
-              },
-              {
-                "who": "ch7_taxi_driver",
-                "say": "Municipal Transportation Exchange.",
                 "if": {
                   "flagIs": [
-                    "ch7_taxi_destination",
-                    "exchange"
+                    "ch7_return_copy",
+                    "taxi_confirm"
                   ]
-                }
+                },
+                "text": [
+                  {
+                    "who": "ch7_taxi_driver",
+                    "say": "Municipal Transportation Exchange.",
+                    "if": {
+                      "flagIs": [
+                        "ch7_taxi_destination",
+                        "exchange"
+                      ]
+                    }
+                  },
+                  {
+                    "who": "ch7_taxi_driver",
+                    "say": "Pedestrian exit.",
+                    "if": {
+                      "flagIs": [
+                        "ch7_taxi_destination",
+                        "local"
+                      ]
+                    }
+                  }
+                ]
               },
               {
-                "who": "ch7_taxi_driver",
-                "say": "Pedestrian exit.",
-                "if": {
-                  "flagIs": [
-                    "ch7_taxi_destination",
-                    "local"
-                  ]
-                }
+                "text": [
+                  {
+                    "who": "ch7_taxi_driver",
+                    "say": "Splendid!"
+                  },
+                  {
+                    "who": "ch7_taxi_driver",
+                    "say": "Municipal Transportation Exchange.",
+                    "if": {
+                      "flagIs": [
+                        "ch7_taxi_destination",
+                        "exchange"
+                      ]
+                    }
+                  },
+                  {
+                    "who": "ch7_taxi_driver",
+                    "say": "Pedestrian exit.",
+                    "if": {
+                      "flagIs": [
+                        "ch7_taxi_destination",
+                        "local"
+                      ]
+                    }
+                  }
+                ]
               }
             ],
             "choices": [
@@ -54900,44 +56394,84 @@
             "mode": "dialogue",
             "scene": "transportation/taxi_driver",
             "speaker": "ch7_taxi_driver",
+            "effects": [
+              {
+                "set": {
+                  "ch7_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_via",
+                    "taxi_ready"
+                  ]
+                },
+                "set": {
+                  "ch7_return_copy": "taxi_ready"
+                }
+              },
+              {
+                "set": {
+                  "ch7_return_via": false
+                }
+              }
+            ],
             "text": [
               {
-                "who": "ch7_taxi_driver",
-                "say": "Excellent! I have all the information necessary to commence your journey."
-              },
-              {
-                "act": "A small printer beneath the dashboard produces a strip of paper. The driver tears it off and examines it."
-              },
-              {
-                "who": "ch7_taxi_driver",
-                "say": "One passenger. One destination. No luggage."
-              },
-              {
-                "act": "He glances at your belongings."
-              },
-              {
-                "who": "ch7_taxi_driver",
-                "say": "No luggage of any conventional description, at least."
-              },
-              {
-                "who": "ch7_taxi_driver",
-                "say": "Your transportation is complimentary. Please deposit your ticket in the receptacle when you are seated.",
                 "if": {
                   "flagIs": [
-                    "ch7_taxi_payment",
-                    "ticket"
+                    "ch7_return_copy",
+                    "taxi_ready"
                   ]
-                }
+                },
+                "text": [
+                  {
+                    "desc": "The driver waits."
+                  }
+                ]
               },
               {
-                "who": "ch7_taxi_driver",
-                "say": "Your fare of thirty-five cents will be billed to your residential address. Rest assured that our accounting department knows exactly where you live!",
-                "if": {
-                  "flagIs": [
-                    "ch7_taxi_payment",
-                    "deferred"
-                  ]
-                }
+                "text": [
+                  {
+                    "who": "ch7_taxi_driver",
+                    "say": "Excellent! I have all the information necessary to commence your journey."
+                  },
+                  {
+                    "act": "A small printer beneath the dashboard produces a strip of paper. The driver tears it off and examines it."
+                  },
+                  {
+                    "who": "ch7_taxi_driver",
+                    "say": "One passenger. One destination. No luggage."
+                  },
+                  {
+                    "act": "He glances at your belongings."
+                  },
+                  {
+                    "who": "ch7_taxi_driver",
+                    "say": "No luggage of any conventional description, at least."
+                  },
+                  {
+                    "who": "ch7_taxi_driver",
+                    "say": "Your transportation is complimentary. Please deposit your ticket in the receptacle when you are seated.",
+                    "if": {
+                      "flagIs": [
+                        "ch7_taxi_payment",
+                        "ticket"
+                      ]
+                    }
+                  },
+                  {
+                    "who": "ch7_taxi_driver",
+                    "say": "Your fare of thirty-five cents will be billed to your residential address. Rest assured that our accounting department knows exactly where you live!",
+                    "if": {
+                      "flagIs": [
+                        "ch7_taxi_payment",
+                        "deferred"
+                      ]
+                    }
+                  }
+                ]
               }
             ],
             "choices": [
@@ -54989,7 +56523,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch7_taxi_duration_asked": true
+                    "ch7_taxi_duration_asked": true,
+                    "ch7_return_via": "taxi_ready"
                   }
                 },
                 "result": [
@@ -55025,7 +56560,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch7_taxi_no_toilet_asked": true
+                    "ch7_taxi_no_toilet_asked": true,
+                    "ch7_return_via": "taxi_ready"
                   }
                 },
                 "result": [
@@ -56483,53 +58019,89 @@
           "ch7_mono_depart": {
             "mode": "narrative",
             "scene": "transportation/monorail_interior",
+            "effects": [
+              {
+                "set": {
+                  "ch7_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_via",
+                    "mono_depart"
+                  ]
+                },
+                "set": {
+                  "ch7_return_copy": "mono_depart"
+                }
+              },
+              {
+                "set": {
+                  "ch7_return_via": false
+                }
+              }
+            ],
             "text": [
-              "You climb the staircase. The carriage door slides open. There is nobody else aboard. You step inside. The door closes.",
               {
-                "who": "ch7_monorail_announcement",
-                "say": "Welcome aboard the Monorail of Tomorrow! Your personalized journey is about to commence. Please make yourself comfortable while we take care of everything else."
-              },
-              "The compartment vibrates gently.",
-              {
-                "who": "ch7_monorail_announcement",
-                "say": "We are now departing."
-              },
-              "The platform seems to slip away. You feel yourself pressed gently into the seat. For the first time today, you feel as though things might finally be going your way.",
-              {
-                "desc": "The familiar city skyline emerges beyond the window.",
                 "if": {
                   "flagIs": [
-                    "ch7_mono_destination",
-                    "city"
+                    "ch7_return_copy",
+                    "mono_depart"
                   ]
-                }
+                },
+                "text": "The compartment vibrates gently."
               },
               {
-                "desc": "The scenery gives way to neat lawns and residential streets.",
-                "if": {
-                  "flagIs": [
-                    "ch7_mono_destination",
-                    "residential"
-                  ]
-                }
-              },
-              {
-                "desc": "An elevated railway and covered walkways appear in the distance.",
-                "if": {
-                  "flagIs": [
-                    "ch7_mono_destination",
-                    "exchange"
-                  ]
-                }
-              },
-              {
-                "desc": "The windows reveal an orderly stretch of riverside parkland.",
-                "if": {
-                  "flagIs": [
-                    "ch7_mono_destination",
-                    "riverside"
-                  ]
-                }
+                "text": [
+                  "You climb the staircase. The carriage door slides open. There is nobody else aboard. You step inside. The door closes.",
+                  {
+                    "who": "ch7_monorail_announcement",
+                    "say": "Welcome aboard the Monorail of Tomorrow! Your personalized journey is about to commence. Please make yourself comfortable while we take care of everything else."
+                  },
+                  "The compartment vibrates gently.",
+                  {
+                    "who": "ch7_monorail_announcement",
+                    "say": "We are now departing."
+                  },
+                  "The platform seems to slip away. You feel yourself pressed gently into the seat. For the first time today, you feel as though things might finally be going your way.",
+                  {
+                    "desc": "The familiar city skyline emerges beyond the window.",
+                    "if": {
+                      "flagIs": [
+                        "ch7_mono_destination",
+                        "city"
+                      ]
+                    }
+                  },
+                  {
+                    "desc": "The scenery gives way to neat lawns and residential streets.",
+                    "if": {
+                      "flagIs": [
+                        "ch7_mono_destination",
+                        "residential"
+                      ]
+                    }
+                  },
+                  {
+                    "desc": "An elevated railway and covered walkways appear in the distance.",
+                    "if": {
+                      "flagIs": [
+                        "ch7_mono_destination",
+                        "exchange"
+                      ]
+                    }
+                  },
+                  {
+                    "desc": "The windows reveal an orderly stretch of riverside parkland.",
+                    "if": {
+                      "flagIs": [
+                        "ch7_mono_destination",
+                        "riverside"
+                      ]
+                    }
+                  }
+                ]
               }
             ],
             "choices": [
@@ -56560,7 +58132,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch7_mono_indicator_checked": true
+                    "ch7_mono_indicator_checked": true,
+                    "ch7_return_via": "mono_depart"
                   }
                 },
                 "result": [
@@ -56626,7 +58199,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch7_mono_compartment_checked": true
+                    "ch7_mono_compartment_checked": true,
+                    "ch7_return_via": "mono_depart"
                   }
                 },
                 "result": [
@@ -57507,15 +59081,51 @@
           "ch7_mono_assembly": {
             "mode": "narrative",
             "scene": "transportation/monorail_motion_assembly",
-            "effects": {
-              "set": {
-                "ch7_mono_stationary_known": true
+            "effects": [
+              {
+                "set": {
+                  "ch7_mono_stationary_known": true
+                }
+              },
+              {
+                "set": {
+                  "ch7_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_via",
+                    "mono_assembly"
+                  ]
+                },
+                "set": {
+                  "ch7_return_copy": "mono_assembly"
+                }
+              },
+              {
+                "set": {
+                  "ch7_return_via": false
+                }
               }
-            },
+            ],
             "text": [
-              "Behind the panel are electrical cables, rubber hoses and a substantial mechanical linkage. Beyond it you see the concrete floor of a dimly illuminated room. The concrete floor isn’t moving. You look back at the windows. You haven’t gone anywhere.",
-              "PASSENGER MOTION ASSEMBLY\nSIMULATED ACCELERATION\nSIMULATED BRAKING\nSIMULATED CORNERING\nKEEP CLEAR DURING TRANSPORTATION.",
-              "Apparently, the only thing being transported is your sense of perspective."
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_copy",
+                    "mono_assembly"
+                  ]
+                },
+                "text": "PASSENGER MOTION ASSEMBLY\nSIMULATED ACCELERATION\nSIMULATED BRAKING\nSIMULATED CORNERING\nKEEP CLEAR DURING TRANSPORTATION."
+              },
+              {
+                "text": [
+                  "Behind the panel are electrical cables, rubber hoses and a substantial mechanical linkage. Beyond it you see the concrete floor of a dimly illuminated room. The concrete floor isn’t moving. You look back at the windows. You haven’t gone anywhere.",
+                  "PASSENGER MOTION ASSEMBLY\nSIMULATED ACCELERATION\nSIMULATED BRAKING\nSIMULATED CORNERING\nKEEP CLEAR DURING TRANSPORTATION.",
+                  "Apparently, the only thing being transported is your sense of perspective."
+                ]
+              }
             ],
             "choices": [
               {
@@ -57529,7 +59139,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch7_monorail_walkway_known": true
+                    "ch7_monorail_walkway_known": true,
+                    "ch7_return_via": "mono_assembly"
                   }
                 },
                 "result": [
@@ -57570,7 +59181,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch7_mono_help_called": true
+                    "ch7_mono_help_called": true,
+                    "ch7_return_via": "mono_assembly"
                   }
                 },
                 "result": [
@@ -57611,7 +59223,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch7_monorail_walkway_known": true
+                    "ch7_monorail_walkway_known": true,
+                    "ch7_return_via": "mono_assembly"
                   }
                 },
                 "result": [
@@ -57638,7 +59251,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch7_mono_motion_stopped": true
+                    "ch7_mono_motion_stopped": true,
+                    "ch7_return_via": "mono_assembly"
                   }
                 },
                 "result": [
@@ -57666,7 +59280,12 @@
                 "id": "leave",
                 "kind": "action",
                 "text": "LEAVE THE MACHINERY ALONE.",
-                "to": "ch7_mono_assembly"
+                "to": "ch7_mono_assembly",
+                "effects": {
+                  "set": {
+                    "ch7_return_via": "mono_assembly"
+                  }
+                }
               }
             ]
           },
@@ -74843,10 +76462,44 @@
                 "set": {
                   "ch7_inventory_tally": 0
                 }
+              },
+              {
+                "set": {
+                  "ch7_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_via",
+                    "pneumatic_loading"
+                  ]
+                },
+                "set": {
+                  "ch7_return_copy": "pneumatic_loading"
+                }
+              },
+              {
+                "set": {
+                  "ch7_return_via": false
+                }
               }
             ],
             "text": [
-              "You climb inside the capsule. The attendant lowers the padded restraint without checking its fit."
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_copy",
+                    "pneumatic_loading"
+                  ]
+                },
+                "text": "The lid is still open."
+              },
+              {
+                "text": [
+                  "You climb inside the capsule. The attendant lowers the padded restraint without checking its fit."
+                ]
+              }
             ],
             "choices": [
               {
@@ -74859,7 +76512,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch7_pneumatic_tight": true
+                    "ch7_pneumatic_tight": true,
+                    "ch7_return_via": "pneumatic_loading"
                   }
                 },
                 "result": [
@@ -74877,7 +76531,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch7_pneumatic_secured": true
+                    "ch7_pneumatic_secured": true,
+                    "ch7_return_via": "pneumatic_loading"
                   }
                 },
                 "result": [
@@ -75526,7 +77181,18 @@
               {
                 "desc": "You remember what the attendant said about the Central Parcel Office not being authorized to receive living contents.",
                 "if": {
-                  "notFlag": "ch7_pneumatic_priority"
+                  "notFlag": "ch7_pneumatic_priority",
+                  "flag": "ch7_pneumatic_central_seen"
+                }
+              },
+              {
+                "desc": "You had rather hoped to be delivered to a house.",
+                "if": {
+                  "notFlag": "ch7_pneumatic_priority",
+                  "flagIs": [
+                    "ch7_pneumatic_central_seen",
+                    false
+                  ]
                 }
               },
               {
@@ -75928,7 +77594,7 @@
             "mode": "narrative",
             "scene": "transportation/pneumatic_receiving",
             "text": [
-              "You emerge at your assigned receiving terminal."
+              "You look over the rim of the capsule."
             ],
             "choices": [
               {
@@ -75954,13 +77620,49 @@
           "ch7_pneumatic_returned": {
             "mode": "narrative",
             "scene": "transportation/pneumatic_dispatch",
-            "text": [
-              "After another thoroughly unpleasant journey, the capsule comes to rest. You hear someone press a button outside. The lid opens. The dispatch attendant peers down at you.",
+            "effects": [
               {
-                "who": "ch7_pneumatic_attendant",
-                "say": "Ah! You're back! Unfortunately, the intended recipient was unavailable to accept delivery."
+                "set": {
+                  "ch7_return_copy": false
+                }
               },
-              "You stare at him."
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_via",
+                    "pneumatic_returned"
+                  ]
+                },
+                "set": {
+                  "ch7_return_copy": "pneumatic_returned"
+                }
+              },
+              {
+                "set": {
+                  "ch7_return_via": false
+                }
+              }
+            ],
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_copy",
+                    "pneumatic_returned"
+                  ]
+                },
+                "text": "The attendant waits for you to get out."
+              },
+              {
+                "text": [
+                  "After another thoroughly unpleasant journey, the capsule comes to rest. You hear someone press a button outside. The lid opens. The dispatch attendant peers down at you.",
+                  {
+                    "who": "ch7_pneumatic_attendant",
+                    "say": "Ah! You're back! Unfortunately, the intended recipient was unavailable to accept delivery."
+                  },
+                  "You stare at him."
+                ]
+              }
             ],
             "choices": [
               {
@@ -75973,7 +77675,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch7_return_recipient_asked": true
+                    "ch7_return_recipient_asked": true,
+                    "ch7_return_via": "pneumatic_returned"
                   }
                 },
                 "result": [
@@ -75989,11 +77692,41 @@
                 "text": "YOU SAID IT WOULD OPEN AUTOMATICALLY.",
                 "to": "ch7_pneumatic_returned",
                 "if": {
-                  "notFlag": "ch7_return_automatic_asked"
+                  "notFlag": "ch7_return_automatic_asked",
+                  "flag": "ch7_pneumatic_how_out_asked"
                 },
                 "effects": {
                   "set": {
-                    "ch7_return_automatic_asked": true
+                    "ch7_return_automatic_asked": true,
+                    "ch7_return_via": "pneumatic_returned"
+                  }
+                },
+                "result": [
+                  {
+                    "who": "ch7_pneumatic_attendant",
+                    "say": "And it has!"
+                  },
+                  {
+                    "desc": "He gestures toward the open lid."
+                  }
+                ]
+              },
+              {
+                "id": "automatic_unpromised",
+                "kind": "spoken",
+                "text": "ISN'T IT SUPPOSED TO OPEN AUTOMATICALLY?",
+                "to": "ch7_pneumatic_returned",
+                "if": {
+                  "notFlag": "ch7_return_automatic_asked",
+                  "flagIs": [
+                    "ch7_pneumatic_how_out_asked",
+                    false
+                  ]
+                },
+                "effects": {
+                  "set": {
+                    "ch7_return_automatic_asked": true,
+                    "ch7_return_via": "pneumatic_returned"
                   }
                 },
                 "result": [
@@ -76025,14 +77758,50 @@
           "ch7_residential_collection": {
             "mode": "narrative",
             "scene": "transportation/residential_collection_point",
-            "text": [
-              "You climb out of the capsule into a small municipal building lined with parcel lockers. Beyond the glass doors, you can see houses, parked cars and neatly trimmed hedges.",
-              "Actual houses. Not demonstration houses.",
+            "effects": [
               {
-                "who": "ch7_pneumatic_announcement",
-                "say": "Welcome to your designated Residential Collection Point. We hope your contents have arrived in satisfactory condition."
+                "set": {
+                  "ch7_return_copy": false
+                }
               },
-              "You straighten your clothes. For the first time since entering the World of Transportation, you appear to have been transported somewhere useful."
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_via",
+                    "residential_collection"
+                  ]
+                },
+                "set": {
+                  "ch7_return_copy": "residential_collection"
+                }
+              },
+              {
+                "set": {
+                  "ch7_return_via": false
+                }
+              }
+            ],
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch7_return_copy",
+                    "residential_collection"
+                  ]
+                },
+                "text": "The glass doors lead out to the street."
+              },
+              {
+                "text": [
+                  "You climb out of the capsule into a small municipal building lined with parcel lockers. Beyond the glass doors, you can see houses, parked cars and neatly trimmed hedges.",
+                  "Actual houses. Not demonstration houses.",
+                  {
+                    "who": "ch7_pneumatic_announcement",
+                    "say": "Welcome to your designated Residential Collection Point. We hope your contents have arrived in satisfactory condition."
+                  },
+                  "You straighten your clothes. For the first time since entering the World of Transportation, you appear to have been transported somewhere useful."
+                ]
+              }
             ],
             "choices": [
               {
@@ -76045,7 +77814,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch7_residential_map_seen": true
+                    "ch7_residential_map_seen": true,
+                    "ch7_return_via": "residential_collection"
                   }
                 },
                 "result": [
@@ -85587,8 +87357,7 @@
             "text": [
               "You begin to recognize the streets. Somewhere beyond the next few blocks is your house.\n\nYour furniture.\n\nYour belongings.\n\nYour toilet.",
               "You have never thought of your own home as a particularly remarkable technological achievement. Today, it seems like paradise.",
-              "You keep walking.",
-              "END CHAPTER 7."
+              "You keep walking."
             ],
             "choices": [
               {
@@ -85789,7 +87558,7 @@
                 "to": "ch8_pavement_machine",
                 "result": [
                   "You press the button as the plate rises. Six seconds later, it rises again. You press the clicker a second time. Six seconds.",
-                  "You have finally found a use for your professional experience."
+                  "You still have the knack."
                 ]
               }
             ],
@@ -85808,7 +87577,7 @@
                 "to": "ch8_pavement_machine",
                 "result": [
                   "You press the button as the plate rises. Six seconds later, it rises again. You press the clicker a second time. Six seconds.",
-                  "You have finally found a use for your professional experience."
+                  "You still have the knack."
                 ]
               }
             }
@@ -85923,10 +87692,46 @@
           "ch8_neighbor_gate": {
             "mode": "narrative",
             "scene": "neighborhood/neighbor_gate",
+            "effects": [
+              {
+                "set": {
+                  "ch8_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch8_return_via",
+                    "neighbor_gate"
+                  ]
+                },
+                "set": {
+                  "ch8_return_copy": "neighbor_gate"
+                }
+              },
+              {
+                "set": {
+                  "ch8_return_via": false
+                }
+              }
+            ],
             "text": [
-              "A familiar voice calls from an open window beside the garden gate.",
-              "\"Oh, hello! Mind your step. They've taken the pavement away again.\"",
-              "\"You look as though you've had a day.\""
+              {
+                "if": {
+                  "flagIs": [
+                    "ch8_return_copy",
+                    "neighbor_gate"
+                  ]
+                },
+                "text": "The garden gate is still ajar."
+              },
+              {
+                "text": [
+                  "A familiar voice calls from an open window beside the garden gate.",
+                  "\"Oh, hello! Mind your step. They've taken the pavement away again.\"",
+                  "\"You look as though you've had a day.\""
+                ]
+              }
             ],
             "choices": [
               {
@@ -85945,13 +87750,24 @@
                 },
                 "effects": {
                   "set": {
-                    "ch8_neighbor_told_job": true
+                    "ch8_neighbor_told_job": true,
+                    "ch8_return_via": "neighbor_gate"
                   }
                 },
                 "result": [
-                  "There is a brief pause.",
-                  "\"Oh, I'm sorry. The wireless said half a million people were being given an opportunity to enjoy more free time. I didn't realize you were one of them.\"",
-                  "You don't find yourself feeling particularly free."
+                  {
+                    "if": {
+                      "flag": "ch8_neighbor_notice_shown"
+                    },
+                    "text": "There is a brief pause.\n\n\"Oh, I'm sorry. The wireless said half a million people were being given an opportunity to enjoy more free time. It sounded much nicer on the wireless.\"\n\nYou don't find yourself feeling particularly free."
+                  },
+                  {
+                    "text": [
+                      "There is a brief pause.",
+                      "\"Oh, I'm sorry. The wireless said half a million people were being given an opportunity to enjoy more free time. I didn't realize you were one of them.\"",
+                      "You don't find yourself feeling particularly free."
+                    ]
+                  }
                 ]
               },
               {
@@ -85964,7 +87780,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch8_neighbor_bathroom_asked": true
+                    "ch8_neighbor_bathroom_asked": true,
+                    "ch8_return_via": "neighbor_gate"
                   }
                 },
                 "result": [
@@ -85983,7 +87800,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch8_neighbor_notice_shown": true
+                    "ch8_neighbor_notice_shown": true,
+                    "ch8_return_via": "neighbor_gate"
                   }
                 },
                 "to": "ch8_neighbor_gate",
@@ -86025,7 +87843,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch8_neighbor_notice_shown": true
+                    "ch8_neighbor_notice_shown": true,
+                    "ch8_return_via": "neighbor_gate"
                   }
                 },
                 "to": "ch8_neighbor_gate",
@@ -86123,7 +87942,12 @@
                 "id": "back",
                 "kind": "action",
                 "text": "RETURN TO THE STREET.",
-                "to": "ch8_neighbor_gate"
+                "to": "ch8_neighbor_gate",
+                "effects": {
+                  "set": {
+                    "ch8_return_via": "neighbor_gate"
+                  }
+                }
               }
             ],
             "use": {
@@ -86257,37 +88081,73 @@
           "ch8_shops_approach": {
             "mode": "narrative",
             "scene": "neighborhood/local_shops",
+            "effects": [
+              {
+                "set": {
+                  "ch8_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch8_return_via",
+                    "shops_approach"
+                  ]
+                },
+                "set": {
+                  "ch8_return_copy": "shops_approach"
+                }
+              },
+              {
+                "set": {
+                  "ch8_return_via": false
+                }
+              }
+            ],
             "text": [
               {
-                "desc": "You leave the neighbor's garden with two thoroughly watered shoes.",
                 "if": {
                   "flagIs": [
-                    "ch8_opening_route",
-                    "garden_wet"
+                    "ch8_return_copy",
+                    "shops_approach"
                   ]
-                }
+                },
+                "text": "You are back outside the shops. Your house is on the next block."
               },
               {
-                "desc": "You leave the neighbor's garden with a sense of having been useful to somebody.",
-                "if": {
-                  "flagIs": [
-                    "ch8_opening_route",
-                    "garden_dry"
-                  ]
-                }
-              },
-              {
-                "desc": "You are rather pleased to be walking on ordinary, stationary paving slabs again.",
-                "if": {
-                  "flagIs": [
-                    "ch8_opening_route",
-                    "pavement_shortcut"
-                  ]
-                }
-              },
-              "The little row of neighborhood shops comes into view.",
-              "You recognize the grocer's awning, the chemist's sign and the bright red post box at the corner.",
-              "Your house is on the next block."
+                "text": [
+                  {
+                    "desc": "You leave the neighbor's garden with two thoroughly watered shoes.",
+                    "if": {
+                      "flagIs": [
+                        "ch8_opening_route",
+                        "garden_wet"
+                      ]
+                    }
+                  },
+                  {
+                    "desc": "You leave the neighbor's garden with a sense of having been useful to somebody.",
+                    "if": {
+                      "flagIs": [
+                        "ch8_opening_route",
+                        "garden_dry"
+                      ]
+                    }
+                  },
+                  {
+                    "desc": "You are rather pleased to be walking on ordinary, stationary paving slabs again.",
+                    "if": {
+                      "flagIs": [
+                        "ch8_opening_route",
+                        "pavement_shortcut"
+                      ]
+                    }
+                  },
+                  "The little row of neighborhood shops comes into view.",
+                  "You recognize the grocer's awning, the chemist's sign and the bright red post box at the corner.",
+                  "Your house is on the next block."
+                ]
+              }
             ],
             "choices": [
               {
@@ -86338,7 +88198,12 @@
                 "id": "back",
                 "kind": "action",
                 "text": "RETURN TO THE STREET.",
-                "to": "ch8_shops_approach"
+                "to": "ch8_shops_approach",
+                "effects": {
+                  "set": {
+                    "ch8_return_via": "shops_approach"
+                  }
+                }
               }
             ]
           },
@@ -86630,7 +88495,12 @@
                 "id": "back",
                 "kind": "action",
                 "text": "STEP AWAY FROM THE POST BOX.",
-                "to": "ch8_shops_approach"
+                "to": "ch8_shops_approach",
+                "effects": {
+                  "set": {
+                    "ch8_return_via": "shops_approach"
+                  }
+                }
               }
             ],
             "show": {
@@ -86694,7 +88564,12 @@
                 "id": "back",
                 "kind": "action",
                 "text": "STEP AWAY FROM THE POST BOX.",
-                "to": "ch8_shops_approach"
+                "to": "ch8_shops_approach",
+                "effects": {
+                  "set": {
+                    "ch8_return_via": "shops_approach"
+                  }
+                }
               }
             ]
           },
@@ -86718,14 +88593,50 @@
           "ch8_utility_crossing": {
             "mode": "narrative",
             "scene": "neighborhood/utility_crossing",
+            "effects": [
+              {
+                "set": {
+                  "ch8_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch8_return_via",
+                    "utility_crossing"
+                  ]
+                },
+                "set": {
+                  "ch8_return_copy": "utility_crossing"
+                }
+              },
+              {
+                "set": {
+                  "ch8_return_via": false
+                }
+              }
+            ],
             "text": [
-              "When you round the corner, you discover that someone has dug a trench across the street.",
-              "A magnificent assortment of pipes occupies it. Several are painted the cheerful colors you associate with domestic services.",
-              "A small metal pedestrian bridge has been installed over the trench. It lowers into position as you approach.",
-              "A green lamp briefly illuminates.",
-              "The bridge folds up again.",
-              "\n\nMUNICIPAL SERVICE CROSSING\nPEDESTRIAN PRIORITY EXCEPT DURING SERVICE OPERATIONS\n\n",
-              "A sign beside the railing points to a fixed footway around the end of the trench."
+              {
+                "if": {
+                  "flagIs": [
+                    "ch8_return_copy",
+                    "utility_crossing"
+                  ]
+                },
+                "text": "The bridge continues to rise and fall. The sign points to the fixed footway around the end of the trench."
+              },
+              {
+                "text": [
+                  "Someone has dug a trench across the street.",
+                  "A magnificent assortment of pipes occupies it. Several are painted the cheerful colors you associate with domestic services.",
+                  "A small metal pedestrian bridge has been installed over the trench. It lowers into position as you approach.",
+                  "A green lamp briefly illuminates.",
+                  "The bridge folds up again.",
+                  "\n\nMUNICIPAL SERVICE CROSSING\nPEDESTRIAN PRIORITY EXCEPT DURING SERVICE OPERATIONS\n\n",
+                  "A sign beside the railing points to a fixed footway around the end of the trench."
+                ]
+              }
             ],
             "choices": [
               {
@@ -86738,7 +88649,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch8_bridge_waited": true
+                    "ch8_bridge_waited": true,
+                    "ch8_return_via": "utility_crossing"
                   }
                 },
                 "result": [
@@ -86860,7 +88772,12 @@
                 "id": "back",
                 "kind": "action",
                 "text": "STEP BACK FROM THE CONTROLS.",
-                "to": "ch8_utility_crossing"
+                "to": "ch8_utility_crossing",
+                "effects": {
+                  "set": {
+                    "ch8_return_via": "utility_crossing"
+                  }
+                }
               }
             ],
             "use": {
@@ -87005,7 +88922,12 @@
                 "id": "reconsider",
                 "kind": "action",
                 "text": "THINK BETTER OF IT.",
-                "to": "ch8_utility_crossing"
+                "to": "ch8_utility_crossing",
+                "effects": {
+                  "set": {
+                    "ch8_return_via": "utility_crossing"
+                  }
+                }
               }
             ]
           },
@@ -87152,7 +89074,7 @@
                 }
               },
               {
-                "desc": "You are rather pleased that a piece of equipment intended for one cabinet has found a second use.",
+                "desc": "You are rather pleased you kept the handle.",
                 "if": {
                   "flagIs": [
                     "ch8_utility_route",
@@ -87171,7 +89093,7 @@
               },
               "You pass the utility works and reach the beginning of your own street.",
               "You recognize the little front gardens and the particular arrangement of wires above the rooftops.",
-              "You have almost made it."
+              "At the first garden wall, a little cabinet welcomes you home. You can see your house farther down the street."
             ],
             "choices": [
               {
@@ -87215,16 +89137,62 @@
           "ch8_arrival_record": {
             "mode": "narrative",
             "scene": "neighborhood/arrival_terminal",
-            "effects": {
-              "set": {
-                "ch8_arrival_record_seen": true
+            "effects": [
+              {
+                "set": {
+                  "ch8_arrival_record_seen": true
+                }
+              },
+              {
+                "set": {
+                  "ch8_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch8_return_via",
+                    "arrival_record"
+                  ]
+                },
+                "set": {
+                  "ch8_return_copy": "arrival_record"
+                }
+              },
+              {
+                "set": {
+                  "ch8_return_via": false
+                }
               }
-            },
+            ],
             "text": [
-              "You type in your home address.",
-              "A few mechanical relays click. The little screen lights up.",
-              "\n\nADDRESS RECOGNIZED\nRESIDENTIAL ARRIVAL — COMPLETED\nPERSON: YOU — ORIGINAL\n\n",
-              "You look along the street. Your house is still ahead of you."
+              {
+                "if": {
+                  "flagIs": [
+                    "ch8_return_copy",
+                    "arrival_record"
+                  ],
+                  "flag": "ch8_arrival_disputed"
+                },
+                "text": "ADDRESS RECOGNIZED\nRESIDENTIAL ARRIVAL — COMPLETED\nPERSON: YOU — ORIGINAL\nCORRECTION REQUESTED"
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch8_return_copy",
+                    "arrival_record"
+                  ]
+                },
+                "text": "ADDRESS RECOGNIZED\nRESIDENTIAL ARRIVAL — COMPLETED\nPERSON: YOU — ORIGINAL"
+              },
+              {
+                "text": [
+                  "You type in your home address.",
+                  "A few mechanical relays click. The little screen lights up.",
+                  "\n\nADDRESS RECOGNIZED\nRESIDENTIAL ARRIVAL — COMPLETED\nPERSON: YOU — ORIGINAL\n\n",
+                  "You look along the street. Your house is still ahead of you."
+                ]
+              }
             ],
             "choices": [
               {
@@ -87237,14 +89205,11 @@
                 },
                 "effects": {
                   "set": {
-                    "ch8_arrival_not_yet_pressed": true
+                    "ch8_arrival_not_yet_pressed": true,
+                    "ch8_return_via": "arrival_record"
                   }
                 },
-                "result": [
-                  "The machine pauses.",
-                  "\n\nARRIVAL STATUS IS DETERMINED FROM THE RESIDENTIAL RECORD.\n\n",
-                  "The three original lines reappear."
-                ]
+                "result": "The machine pauses.\n\nARRIVAL STATUS IS DETERMINED FROM THE RESIDENTIAL RECORD."
               },
               {
                 "id": "correct",
@@ -87265,7 +89230,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch8_arrival_diagnostic_seen": true
+                    "ch8_arrival_diagnostic_seen": true,
+                    "ch8_return_via": "arrival_record"
                   }
                 },
                 "to": "ch8_arrival_record",
@@ -87287,7 +89253,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch8_showroom_photo_verified": true
+                    "ch8_showroom_photo_verified": true,
+                    "ch8_return_via": "arrival_record"
                   }
                 },
                 "to": "ch8_arrival_record",
@@ -87310,7 +89277,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch8_forward_status_checked": true
+                    "ch8_forward_status_checked": true,
+                    "ch8_return_via": "arrival_record"
                   }
                 },
                 "result": [
@@ -87335,7 +89303,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch8_arrival_diagnostic_seen": true
+                    "ch8_arrival_diagnostic_seen": true,
+                    "ch8_return_via": "arrival_record"
                   }
                 },
                 "to": "ch8_arrival_record",
@@ -87355,7 +89324,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch8_showroom_photo_verified": true
+                    "ch8_showroom_photo_verified": true,
+                    "ch8_return_via": "arrival_record"
                   }
                 },
                 "to": "ch8_arrival_record",
@@ -87391,7 +89361,12 @@
                 "id": "back",
                 "kind": "action",
                 "text": "RETURN TO THE ARRIVAL RECORD.",
-                "to": "ch8_arrival_record"
+                "to": "ch8_arrival_record",
+                "effects": {
+                  "set": {
+                    "ch8_return_via": "arrival_record"
+                  }
+                }
               },
               {
                 "id": "leave",
@@ -87671,7 +89646,7 @@
               "You could catch the loose corner of the paper if you leaned around the side of the panel.",
               "The delivery arm swings past with another tightly rolled newspaper.",
               "\n\nKEEP CLEAR OF DELIVERY ARC\n\n",
-              "You have already learnt what the headline says."
+              "The headline is free."
             ],
             "choices": [
               {
@@ -87722,7 +89697,7 @@
             "scene": "neighborhood/newspaper_distributor",
             "text": [
               "The little complimentary copy is now in your hand.",
-              "You can read the rest of the news at your leisure.",
+              "You can read the news at your leisure.",
               "You have apparently been granted quite a lot of leisure."
             ],
             "choices": [
@@ -87756,8 +89731,7 @@
             "scene": "neighborhood/newspaper_distributor",
             "text": [
               "Your fingers brush the paper.",
-              "The delivery arm swings toward you. It has a considerably more substantial construction than the newspapers it delivers.",
-              "You finally discover what is meant by breaking news."
+              "The delivery arm catches you under the chin.\n\nThe newspaper lands neatly in the basket."
             ],
             "choices": [
               {
@@ -87994,14 +89968,50 @@
             "mode": "focus",
             "scene": "neighborhood/household_service_truck",
             "focus": "neighborhood/refuse_label",
+            "effects": [
+              {
+                "set": {
+                  "ch8_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch8_return_via",
+                    "refuse_label"
+                  ]
+                },
+                "set": {
+                  "ch8_return_copy": "refuse_label"
+                }
+              },
+              {
+                "set": {
+                  "ch8_return_via": false
+                }
+              }
+            ],
             "text": [
-              "A folded paper collection tag hangs from the bin on a wire clip. One face reads COLLECT. The other reads RETURN TO HOUSEHOLD.",
-              "The fold has come loose. A draught from the truck opens it, then closes it again.",
-              "A little scanner passes over the tag.",
-              "\n\nCOLLECT",
-              "\n\nRETURN TO HOUSEHOLD",
-              "\n\nCOLLECT\n\n",
-              "A nozzle deposits another dollop of foam beside the wheel."
+              {
+                "if": {
+                  "flagIs": [
+                    "ch8_return_copy",
+                    "refuse_label"
+                  ]
+                },
+                "text": "The loose tag flutters in the draught from the truck."
+              },
+              {
+                "text": [
+                  "A folded paper collection tag hangs from the bin on a wire clip. One face reads COLLECT. The other reads RETURN TO HOUSEHOLD.",
+                  "The fold has come loose. A draught from the truck opens it, then closes it again.",
+                  "A little scanner passes over the tag.",
+                  "\n\nCOLLECT",
+                  "\n\nRETURN TO HOUSEHOLD",
+                  "\n\nCOLLECT\n\n",
+                  "A nozzle deposits another dollop of foam beside the wheel."
+                ]
+              }
             ],
             "choices": [
               {
@@ -88014,7 +90024,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch8_refuse_fold_tried": true
+                    "ch8_refuse_fold_tried": true,
+                    "ch8_return_via": "refuse_label"
                   }
                 },
                 "result": [
@@ -88194,7 +90205,12 @@
                 "id": "keep",
                 "kind": "action",
                 "text": "KEEP YOUR NEWSPAPER.",
-                "to": "ch8_refuse_label"
+                "to": "ch8_refuse_label",
+                "effects": {
+                  "set": {
+                    "ch8_return_via": "refuse_label"
+                  }
+                }
               }
             ]
           },
@@ -88253,18 +90269,9 @@
             "scene": "neighborhood/last_houses",
             "text": [
               {
-                "desc": "You have come home with a little fewer broken things than you started with.",
+                "desc": "Whatever it was, it's a washer now.",
                 "if": {
                   "flag": "ch8_repair_exchange_done"
-                }
-              },
-              {
-                "desc": "You are pleased that something from your former desk has finally performed its original function.",
-                "if": {
-                  "flagIs": [
-                    "ch8_refuse_route",
-                    "stapler"
-                  ]
                 }
               },
               "The fronts of the last few houses come into view.",
@@ -88314,11 +90321,47 @@
             "mode": "focus",
             "scene": "neighborhood/street_lighting",
             "focus": "neighborhood/lighting_control",
+            "effects": [
+              {
+                "set": {
+                  "ch8_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch8_return_via",
+                    "lighting_control"
+                  ]
+                },
+                "set": {
+                  "ch8_return_copy": "lighting_control"
+                }
+              },
+              {
+                "set": {
+                  "ch8_return_via": false
+                }
+              }
+            ],
             "text": [
-              "The flat end of a spring-loaded lever protrudes from the little control box. A metal guard runs beneath it.",
-              "\n\nKEEP LEVER DEPRESSED FOR DURATION OF JOURNEY\n\n",
-              "A smaller panel reads AUTOMATIC CUT-OFF AFTER ONE MINUTE.",
-              "You look at the lever. You look at the stretch of pavement it is supposed to illuminate."
+              {
+                "if": {
+                  "flagIs": [
+                    "ch8_return_copy",
+                    "lighting_control"
+                  ]
+                },
+                "text": "KEEP LEVER DEPRESSED FOR DURATION OF JOURNEY"
+              },
+              {
+                "text": [
+                  "The flat end of a spring-loaded lever protrudes from the little control box. A metal guard runs beneath it.",
+                  "\n\nKEEP LEVER DEPRESSED FOR DURATION OF JOURNEY\n\n",
+                  "A smaller panel reads AUTOMATIC CUT-OFF AFTER ONE MINUTE.",
+                  "You look at the lever. You look at the stretch of pavement it is supposed to illuminate."
+                ]
+              }
             ],
             "choices": [
               {
@@ -88331,7 +90374,8 @@
                 },
                 "effects": {
                   "set": {
-                    "ch8_lighting_tested": true
+                    "ch8_lighting_tested": true,
+                    "ch8_return_via": "lighting_control"
                   }
                 },
                 "result": [
@@ -88415,7 +90459,12 @@
                 "id": "keep",
                 "kind": "action",
                 "text": "KEEP YOUR RUBBER BAND.",
-                "to": "ch8_lighting_control"
+                "to": "ch8_lighting_control",
+                "effects": {
+                  "set": {
+                    "ch8_return_via": "lighting_control"
+                  }
+                }
               }
             ]
           },
@@ -88472,8 +90521,7 @@
                 }
               },
               "You stop in front of your front door.",
-              "For the first time today, the next door you need to open is your own.",
-              "END CHAPTER 8."
+              "For the first time today, the next door you need to open is your own."
             ],
             "choices": [
               {
@@ -88821,12 +90869,48 @@
             "mode": "focus",
             "scene": "home/utility_cupboard",
             "focus": "home/service_clock",
+            "effects": [
+              {
+                "set": {
+                  "ch9_return_copy": false
+                }
+              },
+              {
+                "if": {
+                  "flagIs": [
+                    "ch9_return_via",
+                    "clock"
+                  ]
+                },
+                "set": {
+                  "ch9_return_copy": "clock"
+                }
+              },
+              {
+                "set": {
+                  "ch9_return_via": false
+                }
+              }
+            ],
             "text": [
-              "The service clock has closed the waste outlet to keep your bath full. You trace the lines on the little diagram inside the cover. The bath, the floor drain and the toilet all empty through the same valve.",
-              "Two ivory buttons sit beneath the dial.",
-              "\n\nBATH FINISHED     BATH NOT REQUIRED\n\n",
-              "Beside them is a brass slot.",
-              "\n\nLOCAL SERVICES\nONE MANUAL OPERATION\n\n"
+              {
+                "if": {
+                  "flagIs": [
+                    "ch9_return_copy",
+                    "clock"
+                  ]
+                },
+                "text": "BATH FINISHED     BATH NOT REQUIRED\n\nLOCAL SERVICES\nONE MANUAL OPERATION"
+              },
+              {
+                "text": [
+                  "The service clock has closed the waste outlet to keep your bath full. You trace the lines on the little diagram inside the cover. The bath, the floor drain and the toilet all empty through the same valve.",
+                  "Two ivory buttons sit beneath the dial.",
+                  "\n\nBATH FINISHED     BATH NOT REQUIRED\n\n",
+                  "Beside them is a brass slot.",
+                  "\n\nLOCAL SERVICES\nONE MANUAL OPERATION\n\n"
+                ]
+              }
             ],
             "choices": [
               {
@@ -88885,7 +90969,12 @@
                 "id": "back",
                 "kind": "action",
                 "text": "LOOK AT THE OTHER CONTROLS.",
-                "to": "ch9_clock"
+                "to": "ch9_clock",
+                "effects": {
+                  "set": {
+                    "ch9_return_via": "clock"
+                  }
+                }
               }
             ]
           },
@@ -88963,7 +91052,12 @@
                 "id": "keep",
                 "kind": "action",
                 "text": "KEEP THE TOKEN.",
-                "to": "ch9_clock"
+                "to": "ch9_clock",
+                "effects": {
+                  "set": {
+                    "ch9_return_via": "clock"
+                  }
+                }
               }
             ]
           },
@@ -88995,7 +91089,7 @@
             "objective": "CLEAR THE TOILET",
             "text": [
               "The water has gone. Your little yellow duck lies on its side beneath the radiator.",
-              "You lift the toilet lid again.",
+              "You lift the toilet lid.",
               "The bowl gives a polite cough.",
               "A metal cylinder rises from the opening and lodges upright in the bowl. You recognize the Exposition emblem stamped on the end.",
               "A little red band appears around its cap.",
@@ -89023,7 +91117,7 @@
             "focus": "home/property_capsule",
             "text": [
               "A folded pink slip is visible through the little window in the cylinder.",
-              "It is caught upright in the white porcelain. The pipe below it keeps producing short, regular thumps.",
+              "The cylinder is wedged upright in the bowl. The pipe below it keeps producing short, regular thumps.",
               "The red band remains visible.",
               "\n\nKEEP CLEAR DURING DELIVERY\n\n"
             ],
@@ -89862,22 +91956,58 @@
           "ch9_kitchen": {
             "mode": "narrative",
             "scene": "home/kitchen",
-            "text": [
-              "You go to the kitchen.",
-              "The handle is still missing from the drawer you have been meaning to mend. You reach into the cupboard above it and take out a jug.",
-              "The kitchen tap runs perfectly well.",
+            "effects": [
               {
-                "if": {
-                  "has": "desk_plant",
-                  "notFlag": "ch9_plant_home"
-                },
-                "desc": "There is a good spot for a plant on the windowsill."
+                "set": {
+                  "ch9_return_copy": false
+                }
               },
               {
                 "if": {
-                  "has": "ch6_concentrated_emergency_dinner"
+                  "flagIs": [
+                    "ch9_return_via",
+                    "kitchen"
+                  ]
                 },
-                "desc": "You remember the emergency dinner. You have another emergency to attend to first."
+                "set": {
+                  "ch9_return_copy": "kitchen"
+                }
+              },
+              {
+                "set": {
+                  "ch9_return_via": false
+                }
+              }
+            ],
+            "text": [
+              {
+                "if": {
+                  "flagIs": [
+                    "ch9_return_copy",
+                    "kitchen"
+                  ]
+                },
+                "text": "You turn back to the jug."
+              },
+              {
+                "text": [
+                  "You go to the kitchen.",
+                  "The handle is still missing from the drawer you have been meaning to mend. In the cupboard above it is a jug.",
+                  "The kitchen tap runs perfectly well.",
+                  {
+                    "if": {
+                      "has": "desk_plant",
+                      "notFlag": "ch9_plant_home"
+                    },
+                    "desc": "There is a good spot for a plant on the windowsill."
+                  },
+                  {
+                    "if": {
+                      "has": "ch6_concentrated_emergency_dinner"
+                    },
+                    "desc": "You remember the emergency dinner. You have another emergency to attend to first."
+                  }
+                ]
               }
             ],
             "choices": [
@@ -89990,7 +92120,12 @@
                 "id": "continue",
                 "kind": "action",
                 "text": "BACK TO THE JUG.",
-                "to": "ch9_kitchen"
+                "to": "ch9_kitchen",
+                "effects": {
+                  "set": {
+                    "ch9_return_via": "kitchen"
+                  }
+                }
               }
             ]
           },
@@ -89998,7 +92133,7 @@
             "mode": "narrative",
             "scene": "home/kitchen",
             "text": [
-              "You look again at the headline.",
+              "You look at the headline.",
               "\n\nHALF A MILLION BEGIN NEW LIFE OF LEISURE!\n\n",
               "You look at the jug.",
               "You never knew leisure could be such hard work."
@@ -90008,7 +92143,12 @@
                 "id": "continue",
                 "kind": "action",
                 "text": "BACK TO THE JUG.",
-                "to": "ch9_kitchen"
+                "to": "ch9_kitchen",
+                "effects": {
+                  "set": {
+                    "ch9_return_via": "kitchen"
+                  }
+                }
               }
             ]
           },

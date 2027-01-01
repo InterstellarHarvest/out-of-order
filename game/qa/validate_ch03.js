@@ -91,6 +91,14 @@ const SUPERSEDED = ['9207bfdc140dd115783adba2f042ce756d51a288c053a3113f9a46f479e
 // adds Nate's approved Temporary Staff Pass grant (public docs/153); 36a72dc (game issue #27) replaces only the seven
 // endings' BEGIN AGAIN cards with the CONTINUE hand-off into Chapter 4 that records ch3_exit_route.
 const NARRATIVE_SHA256 = '2fdcb088e1a54816081ee5ab780c341e3fc2c0d7957ca61cede67e1fde9d8375';
+// Two approved revisions sit on top of it (docs/124). The final release artwork's FR48 (docs/121) changes one value, the Attendant's pose
+// at attendant_honest (quiet -> quiet_printer, the approved printer pose): blob d8f594ce, sha256 98da61d2. On top of that the final
+// editorial revision (docs/122) changes the wording of eight nodes; the storyboard's record (docs/162) undoes it to d8f594ce byte for byte.
+// SOURCE_SHA256 is the pinned file with both.
+const SOURCE_SHA256 = '86457962ac969ae0e72b52ec0f016a3aa7c138d6d05b7f1fcf77aecdac1db52b';
+// sha256 of story/chapters/chapter-03.reboot-candidate.json as projected from the approved narrative (game main 7996ae8).
+const PROJECTION_SHA256 = '05bd81ccfec93f4b1780e25b1e0795ddbb8d7cbb79bd50decd93f81a5e466edc';
+const FR48 = require('./final_release.js').PROV.images.find((r) => r.issue === 'FR48');
 
 // A PNG decoder for the 8-bit, non-interlaced RGB / RGBA files used here (the alpha contract needs pixels).
 function decodePng(buf) {
@@ -192,13 +200,24 @@ check('registry', 'the canonical Paper Emergency record names v04 first and keep
 
 // 3. Narrative fidelity ----------------------------------------------------------------------------
 const lockEntry = LOCK.files['story/chapters/chapter-03.reboot-candidate.json'];
-check('narrative', 'Chapter 3 is consumed from the locked approved narrative (source sha256 of blob 36a72dc0065f: 857ffdf + the staff-pass grant + the Chapter 4 hand-off), not the archived 62-node legacy file or the review-only layout',
-  LOCK.chapters.includes('chapter-03') && lockEntry && lockEntry.source === 'story/chapters/chapter-03.reboot-candidate.json' && lockEntry.sourceSha256 === NARRATIVE_SHA256
+check('narrative', 'Chapter 3 is consumed from the locked approved narrative (blob 36a72dc0065f: 857ffdf + the staff-pass grant + the Chapter 4 hand-off) with the FR48 pose and the final editorial revision on top, not the archived 62-node legacy file or the review-only layout',
+  LOCK.chapters.includes('chapter-03') && lockEntry && lockEntry.source === 'story/chapters/chapter-03.reboot-candidate.json' && lockEntry.sourceSha256 === SOURCE_SHA256
   && !lockEntry.strippedStoryboardOnly && !LOCK.files['story/chapters/chapter-03.draft.json'] && !LOCK.files['story/chapter-03.reboot-review-layout.json'], lockEntry);
 const proj = J('story/chapters/chapter-03.reboot-candidate.json');
 check('narrative', 'the projection is the whole approved chapter: 34 nodes, start pavilion_arrival, title and scene', Object.keys(proj.nodes).length === 34 && proj.start === 'pavilion_arrival'
   && CH3.start === 'pavilion_arrival' && CH3.title === proj.title && CH3.scene === proj.scene && Object.keys(CH3.nodes).length === 34);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+{
+  const REV = require('./editorial_revision.js'), rel = 'story/chapters/chapter-03.reboot-candidate.json';
+  const text = fs.readFileSync(path.join(ROOT, rel), 'utf8'), at = Object.keys(proj.nodes).filter((id) => proj.nodes[id].pose === 'quiet_printer');
+  // The projection as game main has it (the approved narrative's), and this one with the two revisions put back: the pose, and
+  // the nodes the editorial record names in this chapter.
+  const approved = REV.fileBefore(rel), was = JSON.parse(approved), back = JSON.parse(text.replace('"quiet_printer"', '"quiet"'));
+  const edited = Object.keys(REV.record().nodes).filter((k) => k.indexOf('chapter-03:') === 0).map((k) => k.split(':')[1]);
+  edited.forEach((id) => { back.nodes[id] = was.nodes[id]; });
+  check('narrative', 'FR48 and the editorial revision: the printer pose is used at attendant_honest only; with that one pose and the ' + edited.length + ' recorded editorial nodes put back, the projection is the approved narrative\'s (' + NARRATIVE_SHA256.slice(0, 12) + '), every node and key in its place',
+    same(at, ['attendant_honest']) && text.split('"quiet_printer"').length === 2 && sha256(Buffer.from(approved)) === PROJECTION_SHA256 && edited.length > 0 && !edited.includes('attendant_honest') && same(back, was), { edited, projection: sha256(Buffer.from(approved)) });
+}
 const fidelity = [];
 for (const [id, n] of Object.entries(proj.nodes)) {
   const g = CH3.nodes[id];
@@ -215,8 +234,8 @@ const scenes3 = [...new Set(Object.values(CH3.nodes).map((n) => n.scene).concat(
 check('bindings', '14 Chapter 3 scenes, each bound to its pinned production file', scenes3.length === 14 && scenes3.every((s) => A.scenes[s] === (byKey.get('scenes:' + s) || {}).path), scenes3.filter((s) => A.scenes[s] !== (byKey.get('scenes:' + s) || {}).path));
 for (const sid of ['pavilion_attendant', 'pavilion_presenter']) {
   const p = A.portraits[sid];
-  const poses = sid === 'pavilion_attendant' ? ['alarmed', 'idle', 'quiet'] : ['alarmed', 'excited', 'idle', 'relieved'];
-  check('bindings', sid + ': poses ' + poses.join('/') + ' bound to their pinned 564x278 layers', p && same(Object.keys(p.poses).sort(), poses) && poses.every((x) => p.poses[x] === byKey.get('portraits:' + sid + ':' + x).path), p && p.poses);
+  const poses = sid === 'pavilion_attendant' ? ['alarmed', 'idle', 'quiet', 'quiet_printer'] : ['alarmed', 'excited', 'idle', 'relieved'];
+  check('bindings', sid + ': poses ' + poses.join('/') + ' bound to their pinned 564x278 layers', p && same(Object.keys(p.poses).sort(), poses) && poses.every((x) => p.poses[x] === (x === 'quiet_printer' ? FR48 : byKey.get('portraits:' + sid + ':' + x)).path), p && p.poses);
   const bgScenes = [...new Set(Object.values(CH3.nodes).filter((n) => n.speaker === sid).map((n) => n.scene))].sort();
   check('bindings', sid + ': each conversation location (' + bgScenes.length + ') uses that scene\'s own closer 564x278 background', p && same(Object.keys(p.backgrounds).sort(), bgScenes)
     && bgScenes.every((s) => p.backgrounds[s] === byKey.get('scenes:' + s + '#portraitBackground').path), p && p.backgrounds);

@@ -4,6 +4,7 @@
 // QA_BROWSERS=chromium,firefox (the default) picks the browsers. A browser that cannot launch is
 // recorded as a failure, never skipped silently.
 // A pass shows the slice behaves as specified. It is not visual or narrative approval.
+// This file always runs the whole suite. run_timing_qa.js repeats its two timing-sensitive moments (docs/125).
 'use strict';
 
 const crypto = require('crypto');
@@ -12,6 +13,8 @@ const http = require('http');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const playwright = require('playwright');
+const Strip = require('./inventory_strip.js'); // docs/138: working arrows are clicked, an arrow at its end is pressed
+const Moments = require('./timing_moments.js'); // docs/125: hold a real animation part-way while the test acts
 
 const ROOT = path.resolve(__dirname, '../..');
 // The M2 reception slice is the regression fixture of the content-driven game (docs/84): the page
@@ -108,7 +111,10 @@ const PROVENANCE = ['art/house_of_tomorrow.provenance.json', 'art/house_of_tomor
   // Chapter 8 (docs/117): its 38 records (bound pending integration, reconciled in section 13) and its one conditional Focus reference (B04a), pinned the same way.
   'art/neighborhood.provenance.json', 'art/neighborhood.conditional-art.json',
   // Chapter 9 (docs/119): its 12 records (reconciled, section 13; it has no conditional reference), pinned the same way.
-  'art/home.provenance.json'];
+  'art/home.provenance.json',
+  // Final release corrections (docs/121): 14 corrected images at their places, 8 new ones (6 of them conditional references).
+  'art/final_release.provenance.json', 'art/final_release.conditional-art.json'];
+const FR = require('./final_release.js');
 const Layout = require('./art_layout.js'); // docs/118: earlier commits and receipts name the art by its path before the move
 const REDESIGN_RECEIPT = 'docs/108_ch04_storyboard_integration_receipt_20261201.json';
 // Game issue #37 (docs/113): the 19 approved v06 main-menu sprites are pinned by the menu manifest's own SHA-256s; the
@@ -250,7 +256,9 @@ function staticChecks() {
   const changedSinceStart = git('diff', '--name-only', '--diff-filter=MDRTC', START_SHA, '--', ...M1_PROTECTED).split('\n').filter(Boolean);
   // The lab's own regenerated QA results and screenshots are output, not M1 source.
   // docs/118: art filed into a chapter folder counts as unchanged only while its bytes equal the M2 start's.
-  const onlyMoved = (f) => Layout.was(f) !== f && git('rev-parse', `${START_SHA}:${Layout.was(f)}`) === git('hash-object', f);
+  // docs/121: the bathroom key (FR46) must be the approved correction of exactly the M2 start's bytes.
+  // Git reports a corrected file as its old path deleted, not as a rename, so either path is followed to where the file is now.
+  const onlyMoved = (f) => { const now = Layout.now(f), was = Layout.was(now); return was !== now && fs.existsSync(path.join(ROOT, now)) && FR.gitBlob(now, git('rev-parse', `${START_SHA}:${was}`)) === git('hash-object', now); };
   const outside = changedSinceStart.filter((f) => !MAINTENANCE.includes(f) && !onlyMoved(f) && !/^tools\/layout-lab\/qa\/(qa_results\.json|screenshots\/)/.test(f));
   check(b, 'M1 UI art, actions, items, design and lab are unchanged since M2 began, apart from the owner\'s recorded edits', outside.length === 0, outside);
   // The owner's item-inspector column overlay (docs/45 section 7) is pinned by hash and used
@@ -271,6 +279,7 @@ function staticChecks() {
   // Game issue #32 (docs/108): the 30 approved Chapter 4 redesign frames are pinned by the storyboard integration receipt,
   // including the 6 canonically unbound bases the build installs but does not show.
   JSON.parse(fs.readFileSync(path.join(ROOT, REDESIGN_RECEIPT), 'utf8')).frames.forEach((r) => { provenanceArt[Layout.now(r.path)] = r.sha256; });
+  FR.PROV.images.forEach((r) => { provenanceArt[r.path] = r.sha256; }); // docs/121: a corrected file has the corrected bytes only
   JSON.parse(fs.readFileSync(path.join(ROOT, MENU_MANIFEST), 'utf8')).files.forEach((r) => { provenanceArt['art/ui/main_menu/' + r.path] = r.sha256; });
   Object.keys(MENU_DATA).forEach((f) => { provenanceArt[f] = MENU_DATA[f]; });
   const pinnedByProvenance = (f) => f in provenanceArt && fs.existsSync(path.join(ROOT, f)) && sha256(fs.readFileSync(path.join(ROOT, f))) === provenanceArt[f];
@@ -421,8 +430,8 @@ function staticChecks() {
     if (sha256(fs.readFileSync(path.join(ROOT, 'art/actions', a.file))) !== a.sha256) glyphBad.push(a.file);
   });
   check(b, 'all action glyphs match actions.json hashes', glyphBad.length === 0, glyphBad);
-  check(b, 'bathroom pass slot art is byte-identical to the M2 start commit',
-    git('rev-parse', `${START_SHA}:${Layout.was(PASS_PATH)}`) === git('hash-object', PASS_PATH));
+  check(b, 'bathroom pass slot art is the approved correction (docs/121, FR46) of exactly the M2 start commit\'s file',
+    FR.gitBlob(PASS_PATH, git('rev-parse', `${START_SHA}:${Layout.was(PASS_PATH)}`)) === git('hash-object', PASS_PATH) && FR.byPath.get(PASS_PATH).issue === 'FR46');
   check(b, 'the locked geometry contract is unchanged', git('rev-parse', `${START_SHA}:design/ui_locked_component_contract_v1.json`)
     === git('hash-object', 'design/ui_locked_component_contract_v1.json'));
   const route = Rules.validate(content, Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'art/ui/sprites/fonts/locked_pixel_font_atlas.json'))).mapping));
@@ -476,6 +485,7 @@ async function openGame(browser, base, opts = {}) {
       }).observe(document.body, { attributes: true, attributeFilter: ['data-phase'] });
     });
   });
+  if (opts.mutate) await Moments.mutate(page, ROOT, opts.mutate); // run_timing_qa.js negative controls only
   await page.goto(base + '/' + GAME_URL);
   await page.waitForFunction(() => document.body.dataset.ready, null, { timeout: 15000 });
   return { page, context, errors, bodies };
@@ -584,6 +594,26 @@ async function observeChecks(browser, base, c) {
   await context.close();
 }
 
+// A click while the slip is still fading in (docs/125). The click used to be a 90 ms timer, which a busy browser
+// could run after the fade-in; now the slip's own fade-in is held part-way until a drawn frame shows it there.
+// It falls from the opacity it had, never back up to 1, at the fade-out's own rate, and is gone from the first
+// frame drawn once that is over.
+async function noticeDismissChecks(page, c, opts = {}) {
+  const m = await Moments.dismissDuringFadeIn(page, opts.delay || 0);
+  const M = m.after.filter((x) => x.o !== null);
+  const gone = m.after.find((x) => x.o === null);
+  // The opacity a frame should show, by its own time. After a stall Firefox can stamp the next frame a few ms before the
+  // click (seen: 7 ms, 0.53 for 0.50); that one frame is on the line too, just above the click's own opacity.
+  const line = (f) => (m.click.from * (m.click.due - f)) / (m.click.due - m.click.at);
+  const falls = M.every((x, i) => !i || x.o <= M[i - 1].o);
+  c('early dismiss: the slip is on show and part-way through its fade-in when it is clicked', !!m.seen && m.seen.display !== 'none' && m.seen.o > 0 && m.seen.o < 1
+    && m.seen.age > 0 && m.seen.age < m.fadeIn && !m.seen.leaving, m.seen);
+  c('early dismiss during fade-in: turns into a fade-out from the current opacity (never reaching 1), removed in proportion', !!m.click && m.click.leaving
+    && Math.abs(m.click.from - m.click.current) <= 0.01 && m.click.from > 0 && m.click.from < 1 && Math.abs(m.click.shown - m.click.from) <= 0.01
+    && Math.abs(m.click.due - m.click.at - 220 * m.click.from) <= 1 && falls && M.every((x) => x.o < 1 && Math.abs(x.o - line(x.f)) <= 0.01 && (x.f < m.click.at || x.o <= m.click.from))
+    && M.every((x) => x.f < m.click.due) && !!gone && gone.f >= m.click.due && m.after.slice(m.after.indexOf(gone)).every((x) => x.o === null), { click: m.click, gone, frames: M });
+}
+
 // Item-received slip fades (owner-approved, docs/62 §12) -----------------------------------------
 // Records the slip frame by frame through the production grant path (G.notifyItem).
 async function noticeFadeChecks(browser, base, c) {
@@ -635,13 +665,7 @@ async function noticeFadeChecks(browser, base, c) {
   const eFade = E.filter((x) => x.o !== null && x.o < 1);
   c('early dismiss: a click in the hold starts the fade-out at once (no instant vanish), removed after ~220 ms', eFade.length >= 3 && mono(eFade, -1) && eEnd
     && eEnd.t - 1000 >= 180 && eEnd.t - 1000 <= 340, { eEnd, n: eFade.length });
-  // Early dismiss during the fade-in: falls from the current opacity, never back up to 1.
-  const mid = await record("G.notifyItem('wc_key'); setTimeout(() => document.getElementById('itemNotice').click(), 90);", 3000);
-  const at = mid.log.filter((x) => x.t <= 90 && x.o !== null).pop();
-  const M = mid.log.filter((x) => x.t > 95 && x.o !== null);
-  const mEnd = mid.log.find((x) => x.t > 90 && x.o === null);
-  c('early dismiss during fade-in: turns into a fade-out from the current opacity (never reaching 1), removed in proportion', at && at.o > 0 && at.o < 1
-    && M.every((x) => x.o <= at.o + 0.06) && mono(M, -1) && mEnd && mEnd.t - 90 <= 220 * 0.8 + 80, { at, mEnd });
+  await noticeDismissChecks(page, c);
 
   // Queue: B waits for A's whole fade-out, then has its own fade-in; never two at once.
   const q = await record("G.notifyItem('wc_key'); G.notifyItem('wc_key'); setTimeout(() => document.getElementById('itemNotice').click(), 600);", 6000);
@@ -734,6 +758,135 @@ async function artChecks(browser, base, measured, c) {
 }
 
 // The suite ------------------------------------------------------------------------------------
+// Input while the cards arrive (game issue #42, docs/125) ------------------------------------------
+// The five early clicks must land during the arrival. A slow browser used to finish the arrival first, so a click
+// was rightly accepted and every later check looked at the wrong node. The arrival is now held part-way (its own
+// clock, in this page only) until the clicks are done, then runs on to its end by itself.
+// `before`: the transcript length once the player's first line was sent.
+async function arrivalChecks(page, c, before, opts = {}) {
+  // Skip typing ---------------------------------------------------------------------------
+  await Moments.holdArrival(page); // the next arrival stops part-way until it is released below
+  await page.click('#speechText');
+  c('clicking the dialogue finishes the line at once', (await page.$eval('#speechText', (e) => e.dataset.typing)) === 'false'
+    && (await game(page, () => { const s = window.CYOA_GAME.ui.speech; return s.revealed === s.lines.reduce((n, l) => n + l.text.length, 0); })));
+  c('after a skip, the cards follow after the beat (not at once)', ['beat', 'arriving'].includes(await phase(page)));
+  // Rapid input while cards arrive.
+  const nodeBefore = await game(page, () => window.CYOA_GAME.state.node);
+  const seen = await Moments.arrivalSeen(page, 1600, 560);
+  c('the cards are part-way through their arrival, with a card under the pointer', seen.phase === 'arriving' && seen.kind === 'in' && seen.moving && seen.cardUnderPointer, seen);
+  c('the thumb stays hidden while cards arrive', await page.$eval('#choiceThumb', (e) => e.style.display === 'none'));
+  for (let i = 0; i < 5; i++) {
+    if (opts.delay) await page.waitForTimeout(opts.delay);
+    await page.mouse.click(1600, 560);
+  }
+  const still = await Moments.arrivalSeen(page, 1600, 560);
+  c('clicks on arriving cards are ignored', (await game(page, () => window.CYOA_GAME.state.node)) === nodeBefore
+    && (await game(page, () => window.CYOA_GAME.state.transcript.length)) === before + 1 && still.kind === 'in', still); // 'send': one was taken
+  c('every early click landed while the cards were still arriving', still.phase === 'arriving' && still.moving && still.clicks === 5 && still.clicksWhileArriving === 5, still);
+  await Moments.releaseArrival(page);
+  await waitPhase(page, 'choosing');
+
+  // Choice overflow, independence from speech overflow, reset to top -------------------------
+  const ov = await game(page, () => ({ max: window.CYOA_GAME.choiceMaxScroll(), thumb: window.CYOA_GAME.thumbMetrics() }));
+  c('the misassignment\'s three choices overflow the box', ov.max > 0 && ov.thumb.overflow, ov);
+  if (!opts.noShots) await shot(page, '04_choices_overflow_and_history.png');
+  const speechScroll0 = await game(page, () => window.CYOA_GAME.ui.speech.scrollLine);
+  await page.mouse.move(1600, 700);
+  await page.mouse.wheel(0, 200);
+  await page.waitForTimeout(50);
+  const afterWheel = await game(page, () => ({ c: window.CYOA_GAME.ui.choiceScroll, s: window.CYOA_GAME.ui.speech.scrollLine }));
+  c('the wheel scrolls the choices', afterWheel.c > 0, afterWheel);
+  c('scrolling choices leaves the dialogue where it was', afterWheel.s === speechScroll0, afterWheel);
+  const thumbMoved = await game(page, () => window.CYOA_GAME.thumbMetrics().y);
+  c('the thumb tracks the choice scroll', thumbMoved > labDefaults.scrollbar.track.y, thumbMoved);
+  await page.mouse.move(1600, 420);
+  for (let i = 0; i < 12; i++) await page.mouse.wheel(0, -100);
+  await page.waitForTimeout(50);
+  const afterSpeech = await game(page, () => ({ c: window.CYOA_GAME.ui.choiceScroll, s: window.CYOA_GAME.ui.speech.scrollLine }));
+  c('dialogue scroll-back reaches the first line', afterSpeech.s === 0, afterSpeech);
+  c('scrolling the dialogue leaves the choices where they were', afterSpeech.c === afterWheel.c, afterSpeech);
+  if (!opts.noShots) await shot(page, '05_dialogue_scrolled_back.png');
+  // Keyboard reaches an overflowed card and scrolls to it.
+  await game(page, () => window.CYOA_GAME.focusCard(0));
+  await page.keyboard.press('End');
+  const endState = await game(page, () => ({ idx: document.activeElement.dataset.index, scroll: window.CYOA_GAME.ui.choiceScroll, max: window.CYOA_GAME.choiceMaxScroll() }));
+  c('End focuses the last card and scrolls it into view', endState.idx === '2' && endState.scroll === endState.max, endState);
+  await page.keyboard.press('Enter');
+  await waitPhase(page, 'typing');
+  await page.click('#speechText');
+  await waitPhase(page, 'choosing');
+  c('a new choice set starts at the top', (await game(page, () => window.CYOA_GAME.ui.choiceScroll)) === 0);
+  c('the third card took the practical route', (await game(page, () => window.CYOA_GAME.state.flags.approach)) === 'practical');
+  c('a single choice still arrives as a card', (await game(page, () => window.CYOA_GAME.ui.cards.length)) === 1);
+}
+
+// The X from the keyboard (docs/138, FR89). The approved mark for the keyboard's place (docs/129) may show on it, and nothing else
+// may change while the key is held. Called with the key's tag open by the mouse; leaves it closed.
+async function closeByKeyboardChecks(page, c) {
+  const X = { x: CLOSE_RECT[0], y: CLOSE_RECT[1], width: 44, height: 44 }, W = { x: INSPECT_RECT[0], y: INSPECT_RECT[1], width: INSPECT_RECT[2], height: INSPECT_RECT[3] };
+  const MARK = 6; // the mark's whole width, along the button's edge (game.css)
+  const at = () => game(page, () => { const G = window.CYOA_GAME, S = G.state; return JSON.stringify([S.node, S.transcript.length, S.inventory, S.flags, G.flow.phase, G.ui.cards.map((k) => k.id), G.ui.inv.start]); });
+  const isOpen = () => game(page, () => !!window.CYOA_GAME.ui.inspector);
+  const focus = () => page.evaluate(() => { const e = document.activeElement; return e.id || e.dataset.item || (e.matches('.choice') ? 'card ' + e.dataset.index : ''); });
+  const marked = () => page.evaluate(() => getComputedStyle(document.getElementById('inspectClose'), '::after').boxShadow !== 'none');
+  const look = async () => ({ x: decodePng(await page.screenshot({ clip: X })), all: decodePng(await page.screenshot({ clip: W })), mark: await marked() });
+  // Pixels that differ: in the X's middle, in the mark's own edge, and in the rest of the item's window.
+  const diff = (a, b) => {
+    const n = { middle: 0, edge: 0, around: 0 };
+    for (let y = 0; y < W.height; y++) for (let x = 0; x < W.width; x++) {
+      if (sameRgb(pxAt(a.all, x, y), pxAt(b.all, x, y))) continue;
+      const i = x - (X.x - W.x), j = y - (X.y - W.y);
+      if (i < 0 || j < 0 || i >= 44 || j >= 44) n.around++;
+      else if (Math.min(i, j, 43 - i, 43 - j) < MARK) n.edge++;
+      else n.middle++;
+    }
+    return n;
+  };
+  await game(page, () => { const F = window.CYOA_GAME.flow, real = F.closeInspector; window.__closes = 0; window.__closeWas = real; F.closeInspector = function () { window.__closes++; return real.apply(this, arguments); }; });
+  const press = async (key) => {
+    const was = await at(), idle = await look();
+    await page.keyboard.down(key);
+    const held = await look(), open = await isOpen(), same = (await at()) === was, early = await game(page, () => window.__closes);
+    await page.keyboard.up(key);
+    const r = { idle, held, d: diff(idle, held), open, same, early, closes: await game(page, () => window.__closes), closed: !(await isOpen()), after: (await at()) === was, focus: await focus() };
+    await game(page, () => { window.__closes = 0; });
+    return r;
+  };
+  const sure = (r) => r.open && r.same && r.early === 0 && r.closes === 1 && r.closed && r.after && r.focus === 'card 0'; // the reception gives the focus back to its choices (js/flow.js)
+  const brief = (r) => ({ marks: [r.idle.mark, r.held.mark], d: r.d, open: r.open, same: r.same, early: r.early, closes: r.closes, closed: r.closed, after: r.after, focus: r.focus });
+
+  // Opened by the mouse, then a key: a browser may show the mark from that key on (Chromium), or not (Firefox).
+  await page.focus('#inspectClose');
+  const mouse = await press('Enter');
+  // Opened by the keyboard: the mark is there before the key, in every browser.
+  const keys = {};
+  for (const key of ['Enter', 'Space']) {
+    await page.focus('#invWindow .slot[data-item="wc_key"]');
+    await page.keyboard.press('Enter');
+    for (let i = 0; i < 40 && (await focus()) !== 'inspectClose'; i++) await page.keyboard.press('Tab');
+    keys[key] = await press(key);
+  }
+  await game(page, () => { window.CYOA_GAME.flow.closeInspector = window.__closeWas; delete window.__closes; delete window.__closeWas; });
+  const none = (d) => d.middle + d.edge + d.around === 0, full = keys.Enter.idle;
+  const toMark = diff(mouse.idle, full);
+  c('the keyboard\'s mark on the X is its thin edge only: no pixel of the X itself or of the item\'s window changes', full.mark && !mouse.idle.mark && toMark.edge > 400 && toMark.middle === 0 && toMark.around === 0, toMark);
+  c('the X works from the keyboard after the mouse: while Enter is held nothing changes but that mark, and release closes the item once, back on the choices', sure(mouse)
+    && none(diff(mouse.held, mouse.held.mark ? full : mouse.idle)), brief(mouse));
+  c('reached by the keyboard, the X is marked and nothing at all changes while Enter or Space is held; release closes the item once, back on the choices',
+    Object.values(keys).every((r) => sure(r) && r.idle.mark && r.held.mark && none(r.d)), { Enter: brief(keys.Enter), Space: brief(keys.Space) });
+}
+
+// Once the cards have arrived a real click takes the card, once: a double click sends one line.
+async function genuineClickChecks(page, c) {
+  const at = () => game(page, () => { const S = window.CYOA_GAME.state; return { node: S.node, phase: document.body.dataset.phase, you: S.transcript.filter((t) => t.who === 'player').length, keys: S.inventory.length }; });
+  const was = await at();
+  const box = await page.locator('#choiceViewport button[data-index="0"]').boundingBox();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2, { clickCount: 2 });
+  await waitPhase(page, 'typing');
+  const now = await at();
+  c('once the cards have arrived, a real double click takes the card exactly once', was.phase === 'choosing' && now.you === was.you + 1 && now.node !== was.node && now.keys === was.keys + 1, { was, now });
+}
+
 async function suite(name, base, requests) {
   const browser = await playwright[name].launch();
   const c = (n, ok, d) => check(name, n, ok, d);
@@ -978,57 +1131,13 @@ async function suite(name, base, requests) {
   c('the reply types below in the Dialogue face', reply.role === 'dialogue' && /EXAMINER/.test(reply.text), reply);
   c('the whole send took a sensible time', beatEnd - sendStart < 2500, beatEnd - sendStart);
 
-  // Skip typing ---------------------------------------------------------------------------
-  await page.click('#speechText');
-  c('clicking the dialogue finishes the line at once', (await page.$eval('#speechText', (e) => e.dataset.typing)) === 'false'
-    && (await game(page, () => { const s = window.CYOA_GAME.ui.speech; return s.revealed === s.lines.reduce((n, l) => n + l.text.length, 0); })));
-  c('after a skip, the cards follow after the beat (not at once)', ['beat', 'arriving'].includes(await phase(page)));
-  // Rapid input while cards arrive.
-  const nodeBefore = await game(page, () => window.CYOA_GAME.state.node);
-  await page.waitForFunction(() => document.body.dataset.phase === 'arriving');
-  c('the thumb stays hidden while cards arrive', await page.$eval('#choiceThumb', (e) => e.style.display === 'none'));
-  for (let i = 0; i < 5; i++) await page.mouse.click(1600, 560);
-  c('clicks on arriving cards are ignored', (await game(page, () => window.CYOA_GAME.state.node)) === nodeBefore
-    && (await game(page, () => window.CYOA_GAME.state.transcript.length)) === before + 1);
-  await waitPhase(page, 'choosing');
-
-  // Choice overflow, independence from speech overflow, reset to top -------------------------
-  const ov = await game(page, () => ({ max: window.CYOA_GAME.choiceMaxScroll(), thumb: window.CYOA_GAME.thumbMetrics() }));
-  c('the misassignment\'s three choices overflow the box', ov.max > 0 && ov.thumb.overflow, ov);
-  await shot(page, '04_choices_overflow_and_history.png');
-  const speechScroll0 = await game(page, () => window.CYOA_GAME.ui.speech.scrollLine);
-  await page.mouse.move(1600, 700);
-  await page.mouse.wheel(0, 200);
-  await page.waitForTimeout(50);
-  const afterWheel = await game(page, () => ({ c: window.CYOA_GAME.ui.choiceScroll, s: window.CYOA_GAME.ui.speech.scrollLine }));
-  c('the wheel scrolls the choices', afterWheel.c > 0, afterWheel);
-  c('scrolling choices leaves the dialogue where it was', afterWheel.s === speechScroll0, afterWheel);
-  const thumbMoved = await game(page, () => window.CYOA_GAME.thumbMetrics().y);
-  c('the thumb tracks the choice scroll', thumbMoved > labDefaults.scrollbar.track.y, thumbMoved);
-  await page.mouse.move(1600, 420);
-  for (let i = 0; i < 12; i++) await page.mouse.wheel(0, -100);
-  await page.waitForTimeout(50);
-  const afterSpeech = await game(page, () => ({ c: window.CYOA_GAME.ui.choiceScroll, s: window.CYOA_GAME.ui.speech.scrollLine }));
-  c('dialogue scroll-back reaches the first line', afterSpeech.s === 0, afterSpeech);
-  c('scrolling the dialogue leaves the choices where they were', afterSpeech.c === afterWheel.c, afterSpeech);
-  await shot(page, '05_dialogue_scrolled_back.png');
-  // Keyboard reaches an overflowed card and scrolls to it.
-  await game(page, () => window.CYOA_GAME.focusCard(0));
-  await page.keyboard.press('End');
-  const endState = await game(page, () => ({ idx: document.activeElement.dataset.index, scroll: window.CYOA_GAME.ui.choiceScroll, max: window.CYOA_GAME.choiceMaxScroll() }));
-  c('End focuses the last card and scrolls it into view', endState.idx === '2' && endState.scroll === endState.max, endState);
-  await page.keyboard.press('Enter');
-  await waitPhase(page, 'typing');
-  await page.click('#speechText');
-  await waitPhase(page, 'choosing');
-  c('a new choice set starts at the top', (await game(page, () => window.CYOA_GAME.ui.choiceScroll)) === 0);
-  c('the third card took the practical route', (await game(page, () => window.CYOA_GAME.state.flags.approach)) === 'practical');
-  c('a single choice still arrives as a card', (await game(page, () => window.CYOA_GAME.ui.cards.length)) === 1);
+  // Skip typing, input while the cards arrive, scrolling and the practical route.
+  await arrivalChecks(page, c, before);
 
   // Item: issued, inspected, read, shown ------------------------------------------------------
   c('no item-received slip before any item is granted', (await page.$eval('#itemNotice', (e) => e.style.display)) === 'none'
     && (await game(page, () => window.CYOA_GAME.ui.noticeLog.length)) === 0);
-  await chooseById(page, 'ask-key');
+  await genuineClickChecks(page, c); // ask-key, the one card on show
   c('the key enters the inventory when the receptionist issues it', JSON.stringify(await game(page, () => window.CYOA_GAME.state.inventory)) === '["wc_key"]');
   const notice = await page.$eval('#itemNotice', (e) => ({ shown: e.style.display !== 'none', item: e.dataset.item, text: e.dataset.text, label: e.getAttribute('aria-label'),
     role: e.getAttribute('role'), live: e.getAttribute('aria-live'), x: parseInt(e.style.left), y: parseInt(e.style.top), w: parseInt(e.style.width), h: parseInt(e.style.height) }));
@@ -1321,12 +1430,7 @@ async function suite(name, base, requests) {
   }
   c('a press and release inside the X closes the inspector', !(await game(page, () => window.CYOA_GAME.ui.inspector)));
   await page.click('#invWindow .slot[data-item="wc_key"]');
-  await page.focus('#inspectClose');
-  const kIdle = await page.screenshot({ clip: { x: CLOSE_RECT[0], y: CLOSE_RECT[1], width: 44, height: 44 } });
-  await page.keyboard.down('Enter');
-  const kDown = (await page.screenshot({ clip: { x: CLOSE_RECT[0], y: CLOSE_RECT[1], width: 44, height: 44 } })).equals(kIdle) + ',' + (await game(page, () => !!window.CYOA_GAME.ui.inspector));
-  await page.keyboard.up('Enter');
-  c('the X works from the keyboard: Enter changes nothing on screen while held and closes on release', kDown === 'true,true' && !(await game(page, () => window.CYOA_GAME.ui.inspector)), kDown);
+  await closeByKeyboardChecks(page, c);
   const isOpen = () => game(page, () => !!window.CYOA_GAME.ui.inspector);
   await page.click('#invWindow .slot[data-item="wc_key"]');
   const open1 = await isOpen();
@@ -1365,6 +1469,22 @@ async function suite(name, base, requests) {
     })();
   }));
   c('an unclicked slip dismisses itself after about 3.6 s', timed.shown && timed.ms >= 3500 && timed.ms < 4500, timed);
+
+  // The overlay's three layers, exactly (docs/63, docs/128): the panel image, above it the canvas that draws the text, and
+  // the same text as real text for assistive technology, which is never drawn. Nothing else, and nothing to press.
+  async function overlayLayers(label) {
+    const g = await page.evaluate(() => {
+      const o = document.getElementById('overlay'), cv = document.getElementById('overlayCanvas'), said = o.lastElementChild, s = getComputedStyle(said), r = said.getBoundingClientRect();
+      const a = o.getBoundingClientRect(), flat = (t) => t.replace(/\s+/g, '');
+      return { kids: Array.from(o.children).map((k) => k.tagName + '#' + k.id + '.' + (k.tagName === 'DIV' ? k.className : '')), drawnHidden: cv.getAttribute('aria-hidden'),
+        unseen: [s.position, s.overflow, s.clip, s.width, s.height].join(' '), small: r.width <= 1 && r.height <= 1, silenced: !!said.closest('[aria-hidden=true], [inert]') || s.display === 'none' || s.visibility !== 'visible',
+        words: flat(said.textContent), drawn: flat(cv.dataset.text), paras: Array.from(said.children).every((p) => p.tagName === 'P' && p.textContent.trim()),
+        controls: o.querySelectorAll('a, button, input, select, textarea, [tabindex], [contenteditable]').length, onTop: document.elementFromPoint(a.x + a.width / 2, a.y + a.height / 2).id };
+    });
+    c(label + ' = img#overlayPanel, above it canvas#overlayCanvas, and one unseen text layer; nothing else', g.kids.join() === 'IMG#overlayPanel.,CANVAS#overlayCanvas.,DIV#.visually-hidden' && g.onTop === 'overlayCanvas' && g.controls === 0, g);
+    c(label + ': the unseen layer says, as real text, exactly what the canvas draws, and is never visible', g.words.length > 20 && g.words === g.drawn && g.paras && g.drawnHidden === 'true' && !g.silenced
+      && g.small && /^absolute hidden rect\(0(px)?, 0(px)?, 0(px)?, 0(px)?\) 1px 1px$/.test(g.unseen), g);
+  }
 
   // Pixels: where the text canvas is empty and the shell is clear, the screen is the overlay's own
   // panel file, 1:1 (NOTES: notes_panel_v2.png since Round 2, FILES: files_panel.png).
@@ -1412,6 +1532,7 @@ async function suite(name, base, requests) {
   c('the transcript opens at its latest lines', (await page.$eval('#overlay canvas', (c2) => c2.dataset.scroll)) === String(notesMax), { notesMax });
   c('the transcript is long enough here to scroll (proof 00g is genuinely scrolled)', notesMax > 0, { notesMax });
   await shot(page, '00g_notes_scrolled_to_latest.png');
+  await overlayLayers('NOTES');
   {
     // Structure: the production panel image at 1x under a transparent text-only canvas.
     const g = await page.evaluate(() => {
@@ -1423,7 +1544,6 @@ async function suite(name, base, requests) {
         cvSize: [cv.width, cv.height], st: [s.transform, s.imageRendering, s.opacity, s.filter, s.transitionDuration], anc, title: cv.dataset.title };
     });
     const S = measured.sceneAperture.rect;
-    c('NOTES/FILES overlay = img#overlayPanel under canvas#overlayCanvas (text only)', g.kids.join() === 'IMG#overlayPanel,CANVAS#overlayCanvas', g.kids);
     c('panel: 1255x822 natural, displayed 1:1 at the scene-aperture origin, no transform/filter/opacity/transition, smoothing off',
       g.natural.join() === '1255,822' && JSON.stringify(g.imgBox) === JSON.stringify(S) && JSON.stringify(g.cvBox) === JSON.stringify(S) && g.cvSize.join() === '1255,822'
       && g.st[0] === 'none' && /pixelated|crisp-edges/.test(g.st[1]) && g.st[2] === '1' && g.st[3] === 'none' && parseFloat(g.st[4]) === 0 && g.anc.length === 0, g);
@@ -1455,6 +1575,7 @@ async function suite(name, base, requests) {
     && /RETURNED AT 4:52/.test(await page.$eval('#overlay canvas', (c2) => c2.dataset.text)));
   await shot(page, '10_files_case_file.png');
   await shot(page, '00h_files_open.png');
+  await overlayLayers('FILES');
   await panelPixels('FILES', FILES_PANEL, [512, 52, 748, 87, 630, 70]);
   c('the FILES title is YOUR FILES, fixed outside the scrolled body', (await page.$eval('#overlayCanvas', (c2) => c2.dataset.title)) === 'YOUR FILES'
     && /^YOUR FILES\nAPPOINTMENT: EXAMINER/.test(await page.$eval('#overlayCanvas', (c2) => c2.dataset.text)));
@@ -1536,7 +1657,16 @@ async function suite(name, base, requests) {
   await page.click('#inv-left');
   await page.waitForTimeout(400);
   c('the left arrow steps back one item', (await game(page, () => window.CYOA_GAME.ui.inv.start)) === 0);
-  for (let i = 0; i < 10; i++) await page.click('#inv-right');
+  {
+    const right = await Strip.walk(page, 'right'), pastEnd = await Strip.pressAtEnd(page, 'right');
+    c('the right arrow reaches all nine items in three presses, is unavailable only at the end, and a press there moves nothing', right.wrong.length === 0 && right.steps === 3
+      && right.seen.length === 9 && pastEnd.ok, { right, pastEnd });
+    const left = await Strip.walk(page, 'left'), pastStart = await Strip.pressAtEnd(page, 'left');
+    c('the left arrow comes back the same way, and a press at the start moves nothing', left.wrong.length === 0 && left.steps === 3 && pastStart.ok, { left, pastStart });
+  }
+  // Ten quick presses with the mouse, without waiting for the strip: as many as a hurried player makes, seven of them past the end.
+  await page.mouse.move(805, 982);
+  for (let i = 0; i < 10; i++) { await page.mouse.down(); await page.mouse.up(); }
   c('the strip stops at the last item', (await game(page, () => window.CYOA_GAME.ui.inv.start)) === 3);
   await page.waitForTimeout(400);
   await shot(page, '13_inventory_overflow_qa_items.png', { x: 0, y: 900, width: 860, height: 180 });
@@ -1625,7 +1755,7 @@ async function suite(name, base, requests) {
   return version;
 }
 
-(async () => {
+async function main() {
   fs.mkdirSync(SHOTS, { recursive: true });
   staticChecks();
   const requests = [];
@@ -1665,7 +1795,10 @@ async function suite(name, base, requests) {
   }, null, 2) + '\n');
   console.log(`${passed}/${results.length} passed`, JSON.stringify(byBrowser));
   process.exit(failed.length ? 1 : 0);
-})().catch((err) => {
+}
+
+if (require.main === module) main().catch((err) => {
   console.error(err);
   process.exit(2);
 });
+else module.exports = { startServer, openGame, skipToChoices, waitPhase, arrivalChecks, genuineClickChecks, noticeDismissChecks };

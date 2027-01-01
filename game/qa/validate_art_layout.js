@@ -12,6 +12,7 @@ const vm = require('vm');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const { MAP } = require('./art_layout.js');
+const FR = require('./final_release.js'); // docs/121: 14 images were later corrected at their places, each naming the blob it supersedes
 const Rules = require('../js/rules.js');
 const { story, build } = require('../content/story.generated.js');
 const DEATHS = require('../content/death-presentations.generated.js').entries;
@@ -27,8 +28,8 @@ const old = git('ls-tree', '-r', BEFORE, 'art').trim().split('\n').map((l) => l.
 const from = new Map(MAP.moved.map((m) => [m.from, m]));
 check('move', 'the map lists exactly the ' + old.length + ' story images of game ' + BEFORE.slice(0, 7) + ', at their blobs', old.length === 712 && MAP.moved.length === 712 && old.every(([p, b]) => from.has(p) && from.get(p).blob === b));
 check('move', 'no two images moved to one place, also where capitals do not count', new Set(MAP.moved.map((m) => m.to.toLowerCase())).size === MAP.moved.length);
-const bad = MAP.moved.filter((m) => { const f = path.join(ROOT, m.to); return !fs.existsSync(f) || blob(fs.readFileSync(f)) !== m.blob; });
-check('move', 'every image is at its new place, byte for byte the same', bad.length === 0, bad.slice(0, 5));
+const bad = MAP.moved.filter((m) => { const f = path.join(ROOT, m.to); return !fs.existsSync(f) || blob(fs.readFileSync(f)) !== FR.gitBlob(m.to, m.blob); });
+check('move', 'every image is at its new place, byte for byte the same, apart from the ' + FR.byPath.size + ' approved final release corrections (each at its corrected bytes)', bad.length === 0 && FR.byPath.size === 14 && [...FR.byPath.keys()].every((p) => MAP.moved.some((m) => m.to === p)), bad.slice(0, 5));
 const other = (rev) => git('ls-tree', '-r', rev, 'art/ui', 'art/actions');
 check('move', 'art/ui and art/actions did not move or change', git('diff', '--name-only', BEFORE, '--', 'art/ui', 'art/actions').trim() === '' && other(BEFORE).length > 0);
 

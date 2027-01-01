@@ -3844,6 +3844,54 @@
      "choice": "stop"
     }
    ]
+  },
+  {
+   "name": "car-selector-automatic-return",
+   "why": "Selector handle passes, AUTOMATIC chosen: the seat shows only THE SELECTOR NOW READS AUTOMATIC on this return (storyboard docs/162, FR30).",
+   "entry": "public_walkway:full-kit",
+   "end": "chapter-07:ch7_car_toilet",
+   "steps": [
+    {
+     "choice": "continue"
+    },
+    {
+     "choice": "enter"
+    },
+    {
+     "choice": "transport"
+    },
+    {
+     "choice": "walk"
+    },
+    {
+     "choice": "bypass"
+    },
+    {
+     "choice": "auto"
+    },
+    {
+     "choice": "salesman"
+    },
+    {
+     "choice": "ride"
+    },
+    {
+     "choice": "inspect"
+    },
+    {
+     "choice": "cushion"
+    },
+    {
+     "choice": "override"
+    },
+    {
+     "choice": "handle",
+     "force": "pass"
+    },
+    {
+     "choice": "automatic"
+    }
+   ]
   }
  ]
 }

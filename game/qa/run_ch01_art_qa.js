@@ -111,7 +111,7 @@ async function art(page) {
     const imgs = Array.from(document.querySelectorAll('#scene img.art, #portrait img.art'));
     const sized = imgs.every((i) => i.complete && i.naturalWidth > 0 && i.width === i.naturalWidth * (i.closest('#scene') ? 4 : 1) && i.height === i.naturalHeight * (i.closest('#scene') ? 4 : 1));
     return { node: document.body.dataset.node, mode: v.mode, dom, want, sized, overlays: document.querySelectorAll('#sceneOverlay').length,
-      segment: fa ? fa.dataset.segment : null, pageText: fa ? fa.getAttribute('aria-label') : null, inv: G.state.inventory.slice(), flags: Object.assign({}, G.state.flags) };
+      segment: fa ? fa.dataset.segment : null, pageText: fa ? fa.dataset.pageText : null, inv: G.state.inventory.slice(), flags: Object.assign({}, G.state.flags) };
   });
 }
 function same(a) {
@@ -327,9 +327,10 @@ async function run(name, base) {
     C('reload: pedestal again', a.dom.overlay === 'scene:house_of_tomorrow/foyer#named_plant_pedestal', a.dom);
     await go(['give_named_plant_to_house']);
     a = await probe();
-    C('handover: plant gone once, resident registered, public exit with no pedestal', a.node === 'chapter-01:exit_named_plant' && !a.inv.includes('desk_plant')
-      && a.flags.plant_registered_as_resident === true && a.dom.scene === SC('public_exit') && !a.dom.overlay, a);
-    await px('public exit (single door open) 4x', 'scene', sceneLayers(ST('public_exit.png')));
+    C('handover: plant gone once, resident registered, and the pedestal stays in view through the public exit (docs/121, FR41)', a.node === 'chapter-01:exit_named_plant' && !a.inv.includes('desk_plant')
+      && a.flags.plant_registered_as_resident === true && a.dom.scene === SC('public_exit')
+      && a.dom.overlay === 'scene:house_of_tomorrow/public_exit#named_plant_pedestal', a);
+    await px('public exit (single door open) + pedestal 4x', 'scene', sceneLayers(ST('public_exit.png'), ST('states/foyer_named_plant_pedestal.png')));
     await shot('public_exit');
   });
 

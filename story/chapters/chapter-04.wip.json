@@ -576,7 +576,7 @@
     "hotel_isolator_entire": {
       "mode": "narrative",
       "scene": "grand_bellevue/maintenance",
-      "text": "You pull down the MAIN lever. Every pipe in the Grand Bellevue gives a theatrical sigh. The flood stops. Somewhere beyond the wall, a fountain sputters out, and a guest complains about the champagne service.\n\nYou have stopped the leak by shutting off every tap in the building. That probably includes the toilets.",
+      "text": "You pull down the ENTIRE HOTEL lever. Every pipe in the Grand Bellevue gives a theatrical sigh. The flood stops. Somewhere beyond the wall, a fountain sputters out, and a guest complains about the champagne service.\n\nYou have stopped the leak by shutting off every tap in the building. That probably includes the toilets.",
       "choices": [
         {
           "id": "hotel_water_ballroom",
@@ -715,7 +715,7 @@
       "pose": "delighted",
       "text": [
         {
-          "desc": "At the edge of the reception, a gentleman in a miniature naval cap has mounted the stolen valve wheel on a silver ice bucket. A green auction paddle sticks out of his coat pocket."
+          "desc": "At the edge of the reception, a gentleman in a miniature naval cap has mounted the brass shutoff wheel on a silver ice bucket. A green auction paddle sticks out of his coat pocket."
         },
         "There she is! Fine little craft, isn't she?",
         {
@@ -913,7 +913,7 @@
       "pose": "showman",
       "text": [
         {
-          "desc": "The porter ushers you toward the podium. The elderly gentleman in the crimson dinner jacket looks delighted."
+          "desc": "The elderly gentleman in the crimson dinner jacket looks delighted."
         },
         "Ah! Our dissatisfied gentleman! Welcome, welcome!",
         {
@@ -1370,9 +1370,9 @@
         },
         "People's Pavilion? Isn't that the building across the courtyard?",
         {
-          "desc": "You point to the authorization for a service inspection. The porter reads it again."
+          "desc": "You point to the department printed on the pass."
         },
-        "One service inspection. Doesn't say what sort.",
+        "Human Presentation. Well, we could use another human.",
         {
           "say": "Ah! A visiting professional! Our merchandise attracts experts from across the Exposition!",
           "who": "hotel_auctioneer"
@@ -1411,7 +1411,7 @@
           "ch4_ring_spotted_in_chair": true
         }
       },
-      "text": "The carved wooden arm of Lot Thirty-One fills your view.\n\nA row of small brass tacks secures the dark red upholstery to the frame. One tack has worked loose.\n\nJust beyond it, something silver catches the light.\n\nYou lean closer.\n\nA ring.\n\nA short length of pale blue ribbon is tangled around the band, trapping it between the wooden frame and a fold of fabric. Tiny letters are engraved along the inside, but you cannot make them out from this angle.\n\nThe ring is caught firmly enough that it won't simply fall out.\n\nThe chair shifts slightly as one of the porters adjusts its position. The ring slips a fraction deeper into the upholstery.\n\nYou need to decide what to do before the chair is taken away.",
+      "text": "A brass tack has worked loose on the carved arm of Lot Thirty-One. A pale blue ribbon is caught in the stitching.\n\nTied to it is a silver wedding ring. The engraving is too small to read.\n\nA porter shifts his grip. The ring slips deeper into the gap between the upholstery and the wooden frame.",
       "choices": [
         {
           "id": "focus_free_ring_stapler",
@@ -1493,7 +1493,7 @@
           "ch4_ring_slipped_inside_chair": true
         }
       },
-      "text": "You catch the ribbon between your fingers. It seems loose enough. You give it a careful tug.\n\nPing.\n\nThe brass upholstery tack snaps free. The ring slips from the ribbon, strikes the wooden frame, and disappears into the narrow cavity beneath the armrest.\n\nYou hear it rattle downward. Then silence.\n\nYou try to reach into the gap, but your fingers cannot get past the chair's internal supports. Before you can attempt anything else, the porters begin moving the chair.\n\nOne porter calls to the other to watch the arms. The buyer wants the chair in its original condition.\n\nThe chair is lifted onto its trolley. Somewhere inside the upholstery, the wedding ring is still rattling.\n\nYou watch Lot Thirty-One roll toward the collection entrance. The ring isn't lost forever, but you're going to have to follow the chair to retrieve it.",
+      "text": "You catch the ribbon between your fingers. It seems loose enough. You give it a careful tug.\n\nPing.\n\nThe brass upholstery tack snaps free. The ring and its ribbon slip through your fingers, strike the wooden frame and disappear into the narrow cavity beneath the armrest.\n\nYou hear it rattle downward. Then silence.\n\nYou try to reach into the gap, but your fingers cannot get past the chair's internal supports. Before you can attempt anything else, the porters begin moving the chair.\n\nOne porter calls to the other to watch the arms. The buyer wants the chair in its original condition.\n\nThe chair is lifted onto its trolley. Somewhere inside the upholstery, the wedding ring is still rattling.\n\nYou watch Lot Thirty-One roll toward the collection entrance. The ring isn't lost forever, but you're going to have to follow the chair to retrieve it.",
       "choices": [
         {
           "id": "ring_follow_after_fail",
@@ -1731,10 +1731,6 @@
         }
       },
       "text": [
-        {
-          "say": "I STILL NEED A BATHROOM. CAN YOU HELP ME?",
-          "who": "you"
-        },
         {
           "say": "There’s a private lavatory off the bridal dressing room upstairs. The organizer has the key.",
           "who": "hotel_bride"
@@ -2257,22 +2253,37 @@
       },
       "text": [
         {
-          "desc": "You open the staff lavatory. An actual toilet sits beneath a mountain of boxes marked WEDDING FAVORS."
+          "if": {
+            "flag": "ch4_lot58_toilet_sold_separately"
+          },
+          "text": [
+            {
+              "desc": "The assistant is still sorting the wedding favors."
+            },
+            "Have you tried the organizer?"
+          ]
         },
         {
-          "desc": "An assistant is stacking place cards on the cistern."
-        },
-        "Oh! Are you here for the favors?",
-        {
-          "say": "NO. THE TOILET.",
-          "who": "you"
-        },
-        "The room was sold to us as overflow storage. The auctioneer called it a convenience facility.",
-        {
-          "desc": "You look at the boxes. They are very convenient for someone else."
-        },
-        "There’s another lavatory off the bridal dressing room upstairs. The organizer has the key.",
-        "Please don’t disturb the boxes. They’re sorted by table number."
+          "text": [
+            {
+              "desc": "You open the staff lavatory. An actual toilet sits beneath a mountain of boxes marked WEDDING FAVORS."
+            },
+            {
+              "desc": "An assistant is stacking place cards on the cistern."
+            },
+            "Oh! Are you here for the favors?",
+            {
+              "say": "NO. THE TOILET.",
+              "who": "you"
+            },
+            "The room was sold to us as overflow storage. The auctioneer called it a convenience facility.",
+            {
+              "desc": "You look at the boxes. They are very convenient for someone else."
+            },
+            "There’s another lavatory off the bridal dressing room upstairs. The organizer has the key.",
+            "Please don’t disturb the boxes. They’re sorted by table number."
+          ]
+        }
       ],
       "choices": [
         {
@@ -2300,41 +2311,66 @@
       "scene": "grand_bellevue/staff_lavatory",
       "speaker": "hotel_wedding_assistant",
       "pose": "apologetic",
-      "effects": {
-        "set": {
-          "ch4_lot58_toilet_sold_separately": true
+      "effects": [
+        {
+          "if": {
+            "flag": "ch4_lot58_toilet_sold_separately"
+          },
+          "set": {
+            "ch4_lot58_asked_again": true
+          }
+        },
+        {
+          "set": {
+            "ch4_lot58_toilet_sold_separately": true
+          }
         }
-      },
+      ],
       "text": [
         {
-          "desc": "The assistant looks sympathetic."
+          "if": {
+            "flag": "ch4_lot58_asked_again"
+          },
+          "text": [
+            {
+              "desc": "The assistant moves the box a few inches."
+            },
+            "It's still sold."
+          ]
         },
-        "Oh! Of course. Just a moment.",
         {
-          "desc": "She begins removing boxes. You help clear a space around the toilet. For the first time in what feels like hours, you can actually see the seat."
-        },
-        "There! That should—",
-        {
-          "desc": "She stops. A red ribbon is stretched across the toilet lid. Attached to it is an auction tag: LOT 58 — STAFF TOILET. SOLD — COLLECTION AFTER CEREMONY. DO NOT TEST."
-        },
-        {
-          "desc": "The assistant stares at it."
-        },
-        "Oh, dear.",
-        {
-          "desc": "She reads the tag again."
-        },
-        "He sold the room to us for storage and the toilet to somebody else.",
-        {
-          "desc": "She looks genuinely embarrassed."
-        },
-        "I'm terribly sorry. The buyer apparently insists on receiving it in its original condition.",
-        {
-          "desc": "She carefully replaces one of the boxes."
-        },
-        "I really think you should find the wedding organizer.",
-        {
-          "desc": "You look at the toilet. It looks perfectly functional. That somehow makes everything worse."
+          "text": [
+            {
+              "desc": "The assistant looks sympathetic."
+            },
+            "Oh! Of course. Just a moment.",
+            {
+              "desc": "She begins removing boxes. You help clear a space around the toilet. For the first time in what feels like hours, you can actually see the seat."
+            },
+            "There! That should—",
+            {
+              "desc": "She stops. A red ribbon is stretched across the toilet lid. Attached to it is an auction tag: LOT 58 — STAFF TOILET. SOLD — COLLECTION AFTER CEREMONY. DO NOT TEST."
+            },
+            {
+              "desc": "The assistant stares at it."
+            },
+            "Oh, dear.",
+            {
+              "desc": "She reads the tag again."
+            },
+            "He sold the room to us for storage and the toilet to somebody else.",
+            {
+              "desc": "She looks genuinely embarrassed."
+            },
+            "I'm terribly sorry. The buyer apparently insists on receiving it in its original condition.",
+            {
+              "desc": "She carefully replaces one of the boxes."
+            },
+            "I really think you should find the wedding organizer.",
+            {
+              "desc": "You look at the toilet. It looks perfectly functional. That somehow makes everything worse."
+            }
+          ]
         }
       ],
       "choices": [
@@ -2353,7 +2389,7 @@
         {
           "id": "lot58_return_boilers",
           "kind": "action",
-          "text": "RETURN TO THE BOILER ROOM AND TRY ANOTHER TOILET.",
+          "text": "TRY THE ENGINEERS’ LAVATORY.",
           "to": "hotel_boiler_pressure_intro"
         }
       ]
@@ -2407,7 +2443,7 @@
         {
           "id": "lot58_permit_return_boilers",
           "kind": "action",
-          "text": "LEAVE THE PAPERWORK BEHIND AND RETURN TO THE BOILER ROOM.",
+          "text": "LEAVE THE PAPERWORK AND HEAD FOR THE BOILER ROOM.",
           "to": "hotel_boiler_pressure_intro"
         }
       ]
@@ -2424,30 +2460,61 @@
       },
       "text": [
         {
-          "desc": "The boiler room is sweltering. A pressure gauge trembles in the red. Beside it stands a chained door marked ENGINEERS' LAVATORY."
-        },
-        "Closed until we complete the emergency pressure test.",
-        {
-          "say": "THERE'S A TOILET IN THERE?",
-          "who": "you"
-        },
-        "Allegedly.",
-        {
-          "desc": "He points toward a large brass wheel."
-        },
-        "Regulations require an independent volunteer to operate that while I certify the results.",
-        {
-          "desc": "The warning plate reads HIGH-PRESSURE STEAM. The engineer is standing remarkably far away."
+          "if": {
+            "flag": "ch4_boiler_pressure_relieved",
+            "flagIs": [
+              "ch4_boiler_inspection_hold",
+              true
+            ]
+          },
+          "text": [
+            {
+              "desc": "The door beyond it still reads SANITATION CLEARANCE PENDING."
+            }
+          ]
         },
         {
-          "say": "AND THEN I CAN USE THE TOILET?",
-          "who": "you"
+          "if": {
+            "flag": "ch4_boiler_pressure_relieved"
+          },
+          "text": [
+            {
+              "desc": "The pressure gauge is still in the green. The passage is open."
+            },
+            {
+              "desc": "The door beyond it still reads SANITATION CLEARANCE PENDING."
+            }
+          ]
         },
-        "Then you can apply.",
         {
-          "desc": "Somebody coughs behind Boiler Three."
-        },
-        "Gentleman in a wedding suit wouldn't volunteer either. Said he was under enough pressure already."
+          "text": [
+            {
+              "desc": "The boiler room is sweltering. A pressure gauge trembles in the red. Beside it stands a chained door marked ENGINEERS' LAVATORY."
+            },
+            "Closed until we complete the emergency pressure test.",
+            {
+              "say": "THERE'S A TOILET IN THERE?",
+              "who": "you"
+            },
+            "Allegedly.",
+            {
+              "desc": "He points toward a large brass wheel."
+            },
+            "Regulations require an independent volunteer to operate that while I certify the results.",
+            {
+              "desc": "The warning plate reads HIGH-PRESSURE STEAM. The engineer is standing remarkably far away."
+            },
+            {
+              "say": "AND THEN I CAN USE THE TOILET?",
+              "who": "you"
+            },
+            "Then you can apply.",
+            {
+              "desc": "Somebody coughs behind Boiler Three."
+            },
+            "Gentleman in a wedding suit wouldn't volunteer either. Said he was under enough pressure already."
+          ]
+        }
       ],
       "choices": [
         {
@@ -2764,7 +2831,7 @@
         {
           "id": "ring_groom_get_directions",
           "kind": "spoken",
-          "text": "ASK HOW TO REACH THE BRIDAL LAVATORY.",
+          "text": "HOW DO I REACH THE BRIDAL DRESSING ROOM?",
           "to": "hotel_groom_directions_to_lavatory"
         },
         {
@@ -2951,10 +3018,6 @@
       },
       "text": [
         {
-          "say": "HOW DO I GET TO THE BRIDAL DRESSING ROOM?",
-          "who": "you"
-        },
-        {
           "say": "Service stairs. Up one floor, then left past the ballroom.",
           "who": "hotel_groom"
         },
@@ -3078,7 +3141,7 @@
           "who": "hotel_service_foreman"
         },
         "You push through. Across the courtyard is a small public park: trees, grass, a few promising shrubs. Surely you can find a little privacy there.",
-        "You cross the courtyard and head toward the park.\n\nEND CHAPTER 4."
+        "You cross the courtyard and head toward the park."
       ],
       "choices": [
         {
@@ -4079,7 +4142,7 @@
           "desc": "The lock clicks open."
         },
         {
-          "desc": "For the first time since entering the hotel, a bathroom door actually opens for you."
+          "desc": "The door opens for the bride."
         }
       ],
       "choices": [
@@ -4106,7 +4169,7 @@
         {
           "id": "corridor_staff_lavatory",
           "kind": "action",
-          "text": "TRY THE STAFF LAVATORY AGAIN.",
+          "text": "TRY THE STAFF LAVATORY.",
           "to": "hotel_staff_lavatory_storage"
         },
         {
@@ -4120,7 +4183,7 @@
     "hotel_bridal_corridor_park_exit": {
       "mode": "narrative",
       "scene": "grand_bellevue/courtyard",
-      "text": "You leave the bridal corridor and cross the hotel lobby without stopping for another argument. Outside, a small public park lies across the courtyard. Trees, grass, and promising shrubs. You head toward it.\n\nEND CHAPTER 4.",
+      "text": "You leave the bridal corridor and cross the hotel lobby without stopping for another argument. Outside, a small public park lies across the courtyard. Trees, grass, and promising shrubs. You head toward it.",
       "choices": [
         {
           "id": "continue_to_chapter_05_hotel_bridal_corridor_park_exit",
@@ -4140,7 +4203,17 @@
     "hotel_seashell_room": {
       "mode": "narrative",
       "scene": "grand_bellevue/bridal_lavatory",
-      "text": "You step through the unlocked door. A spotless little room awaits. Against one wall is a narrow counter bearing three seashells. There is no toilet, no other fixture, and no explanation. You check again. Still three shells.",
+      "text": [
+        {
+          "if": {
+            "flag": "ch4_seashell_assessment_appealed"
+          },
+          "text": "You look back at the counter. Still three shells."
+        },
+        {
+          "text": "You step through the unlocked door. A spotless little room awaits. Against one wall is a narrow counter bearing three seashells. There is no toilet, no other fixture, and no explanation. You check again. Still three shells."
+        }
+      ],
       "choices": [
         {
           "id": "seashell_room_inspect",
@@ -4153,7 +4226,11 @@
           "kind": "action",
           "text": "TRY TO USE THE THREE SEASHELLS.",
           "if": {
-            "notFlag": "ch4_seashell_first_attempt_failed"
+            "notFlag": "ch4_seashell_first_attempt_failed",
+            "flagIs": [
+              "ch4_seashell_second_attempt_failed",
+              false
+            ]
           },
           "to": "hotel_seashell_first_attempt"
         },
@@ -4202,7 +4279,11 @@
           "kind": "action",
           "text": "TRY USING THE SEASHELLS.",
           "if": {
-            "notFlag": "ch4_seashell_first_attempt_failed"
+            "notFlag": "ch4_seashell_first_attempt_failed",
+            "flagIs": [
+              "ch4_seashell_second_attempt_failed",
+              false
+            ]
           },
           "to": "hotel_seashell_first_attempt"
         },
@@ -4347,10 +4428,24 @@
           "to": "hotel_seashell_complaint"
         },
         {
+          "id": "instructions_first_try",
+          "kind": "action",
+          "text": "TRY THE THREE SEASHELLS.",
+          "if": {
+            "notFlag": "ch4_seashell_first_attempt_failed",
+            "flagIs": [
+              "ch4_seashell_second_attempt_failed",
+              false
+            ]
+          },
+          "to": "hotel_seashell_first_attempt"
+        },
+        {
           "id": "instructions_retry",
           "kind": "action",
           "text": "TRY THE THREE SEASHELLS AGAIN.",
           "if": {
+            "flag": "ch4_seashell_first_attempt_failed",
             "notFlag": "ch4_seashell_second_attempt_failed"
           },
           "to": "hotel_seashell_second_attempt"
@@ -4411,10 +4506,24 @@
       ],
       "choices": [
         {
+          "id": "complaint_first_try",
+          "kind": "action",
+          "text": "TRY THE THREE SEASHELLS.",
+          "if": {
+            "notFlag": "ch4_seashell_first_attempt_failed",
+            "flagIs": [
+              "ch4_seashell_second_attempt_failed",
+              false
+            ]
+          },
+          "to": "hotel_seashell_first_attempt"
+        },
+        {
           "id": "complaint_second_try",
           "kind": "action",
           "text": "TRY THE SEASHELLS AGAIN.",
           "if": {
+            "flag": "ch4_seashell_first_attempt_failed",
             "notFlag": "ch4_seashell_second_attempt_failed"
           },
           "to": "hotel_seashell_second_attempt"
@@ -4628,8 +4737,7 @@
         },
         {
           "desc": "You head toward the park."
-        },
-        "END CHAPTER 4."
+        }
       ],
       "choices": [
         {
@@ -4888,7 +4996,7 @@
           "desc": "The stall continues upward. You remain on the restroom floor, fully dressed, with several guests watching through the doorway."
         },
         {
-          "desc": "You straighten your coat and walk past them. One guest glances toward the disappearing toilet."
+          "desc": "You straighten your coat and walk past them. One guest looks up at the rising partitions."
         },
         {
           "say": "Are you with the removals?",
@@ -5077,10 +5185,6 @@
       "text": [
         {
           "desc": "You approach the auctioneer while workers carry away the restroom doors."
-        },
-        {
-          "say": "HAVE YOU SOLD ALL THE RESTROOMS, OR IS THERE ONE LEFT?",
-          "who": "you"
         },
         {
           "say": "Three stalls remain on the premises!",

@@ -19,7 +19,7 @@
 //   inventory   each pickup's ITEM RECEIVED notice, approved slot and inspect art; READ on the evening bulletin; the full kit scrolls
 //   fatal       each fatality: its popup with its approved art at exact 2x (628x412), its approved copy, RETRY, CHECKPOINT, EXIT, the
 //               darkened frozen backdrop
-//   exit        the front door: END CHAPTER 8., one CONTINUE, and it enters Chapter 9 through the printer with everything carried
+//   exit        the front door: one CONTINUE, and it enters Chapter 9 through the printer with everything carried
 //               (docs/119; BEGIN AGAIN and a new playthrough until Chapter 9 existed)
 //   console     no page or console errors, no missing file
 //   NODE_PATH=<playwright install> node game/qa/run_ch08_qa.js
@@ -40,6 +40,7 @@ const START = Object.fromEntries(RS.starts.map((s) => [s.id, s]));
 const N8 = require(path.join(ROOT, 'game/content/story.generated.js')).story.chapters['chapter-08'].nodes;
 const Rules = require('../js/rules.js');
 const { story } = require('../content/story.generated.js');
+const Strip = require('./inventory_strip.js'); // docs/138
 const CH = 'chapter-08', C8 = story.chapters[CH], N = C8.nodes;
 const PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/neighborhood.provenance.json'), 'utf8'));
 const COND = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/neighborhood.conditional-art.json'), 'utf8'));
@@ -152,7 +153,7 @@ const server = http.createServer((req, res) => {
     };
     // The text panel (docs/117 section 5): each sign the node always shows is a paragraph of its own; no line is wider than the
     // panel, no paragraph taller than it, and the last page of the passage is on show to its end (nothing cut off or left to scroll).
-    const signLines = (id) => { const n = N8[id]; return n ? [].concat(n.text).filter((r) => typeof r === 'string' && /[A-Z]/.test(r) && !/[a-z]/.test(r) && r.trim()[0] !== '"' && r !== 'END CHAPTER 8.').flatMap((r) => r.split('\n').filter(Boolean)) : []; };
+    const signLines = (id) => { const n = N8[id]; return n ? [].concat(n.text).filter((r) => typeof r === 'string' && /[A-Z]/.test(r) && !/[a-z]/.test(r) && r.trim()[0] !== '"').flatMap((r) => r.split('\n').filter(Boolean)) : []; };
     const panelFits = async (page, label) => {
       const node = await page.evaluate(() => window.CYOA_GAME.state.node);
       const r = await page.evaluate((signs) => {
@@ -209,6 +210,7 @@ const server = http.createServer((req, res) => {
     const reveal = async (page, item) => {
       for (const dir of ['#inv-right', '#inv-left']) for (let k = 0; k < 24; k++) {
         const s = await strip(page); if (s.some((x) => x.item === item)) return s;
+        if (await Strip.ended(page, dir)) break; // nothing further this way: turn back
         await page.click(dir); await page.waitForFunction(() => !window.CYOA_GAME.inventoryBusy(performance.now()), null, { timeout: 10000 });
       }
       return strip(page);
@@ -270,7 +272,7 @@ const server = http.createServer((req, res) => {
       await page.screenshot({ path: path.join(OUT, B + '-front-door-' + id + '.png') });
       // exit: the CONTINUE into Chapter 9 (docs/119), standing on the front door ---------------------------------------------------
       const g = await page.evaluate(() => ({ node: window.CYOA_GAME.state.node, cards: window.CYOA_GAME.ui.cards.map((c) => ({ kind: c.kind, text: c.text })), open: window.CYOA_GAME.endPresentation.isOpen(), text: window.CYOA_GAME.state.transcript.filter((e) => e.node === 'ch8_front_door' && e.src === 'text').map((e) => e.runs.map((r) => r.text).join(' ')).join('\n') }));
-      check(B, 'exit', id + ': the front door says END CHAPTER 8. and offers only CONTINUE into Chapter 9, no death popup', g.node === 'ch8_front_door' && /END CHAPTER 8\./.test(g.text) && g.cards.length === 1 && g.cards[0].kind === 'continue' && /CONTINUE/.test(g.cards[0].text) && !g.open, g);
+      check(B, 'exit', id + ': the front door names no chapter and offers only CONTINUE into Chapter 9, no death popup', g.node === 'ch8_front_door' && !/END CHAPTER/.test(g.text) && g.cards.length === 1 && g.cards[0].kind === 'continue' && /CONTINUE/.test(g.cards[0].text) && !g.open, g);
       await page.evaluate(() => window.CYOA_GAME.focusCard(0)); await page.keyboard.press('Enter'); await page.waitForFunction(() => window.CYOA_GAME.state.chapter === 'chapter-09', null, { timeout: 20000 }); await page.waitForFunction((c) => +(document.body.dataset.printerCount || 0) === c + 1 && !document.getElementById('printTransition'), end.count, { timeout: 60000 }); await settle(page);
       const n = await st(page);
       check(B, 'exit', id + ': its CONTINUE enters Chapter 9 at its opening node after the printer: the inventory and every Chapter 8 flag carried, no new playthrough', n.chapter === 'chapter-09' && n.node === story.chapters['chapter-09'].start && n.steps === end.steps + 1 && n.count === end.count + 1 && n.printer === 'done' && JSON.stringify(n.inv) === JSON.stringify(end.inv) && Object.keys(end.flags).filter((f) => /^ch8_/.test(f)).length > 0 && Object.keys(end.flags).filter((f) => /^ch8_/.test(f)).every((f) => JSON.stringify(n.flags[f]) === JSON.stringify(end.flags[f])), { node: n.node, inv: n.inv, was: end.inv, printer: n.printer });
@@ -377,12 +379,20 @@ const server = http.createServer((req, res) => {
       check(B, 'inventory', prof + ': all ' + inv.length + ' carried items scroll into the strip with their slot art', inv.length >= 14 && !miss.length, { miss, n: inv.length });
       await p.screenshot({ path: path.join(OUT, B + '-inventory-full-kit.png') });
     }
-    jobs.push(kitScroll, ...IDS.filter((k) => START[k].next).map((id) => (p) => moment(p, id)));
+    // FR64 (docs/121): the rubber band left on the lever lights the lamp, before and after a reload, and the ball stays carried.
+    async function bandRoute(p) {
+      const id = 'ch8-node-lighting-band-offer', BAND = 'art/scenes/Ch8_there_goes_the_neighborhood/residential_street/street_lighting_band.png';
+      await load(p, id); await settle(p); await pageOn(p); await take(p, START[id].next); await settle(p); await pageOn(p); await take(p, { choice: 'band' }); await settle(p);
+      const see = async (tag) => { const L = await verifyArt(p, id + ' then band' + tag); const n = await p.evaluate(() => ({ node: window.CYOA_GAME.state.node, ball: window.CYOA_GAME.state.inventory.includes('rubber_band_ball') }));
+        check(B, 'art', 'FR64: ch8_lighting_passed by the rubber band shows the lit lamp and keeps the ball' + tag, n.node === 'ch8_lighting_passed' && n.ball && L.want.scene === BAND && L.dom.scene === BAND, { n, want: L.want.scene, dom: L.dom.scene }); };
+      await see(''); await imagesIdle(p); await p.reload(); await ready(p); await settle(p); await see(' (reloaded)');
+    }
+    jobs.push(bandRoute, kitScroll, ...IDS.filter((k) => START[k].next).map((id) => (p) => moment(p, id)));
     await Promise.all(Array.from({ length: WORKERS }, async () => { const w = await page0(); for (let j = jobs.shift(); j; j = jobs.shift()) await j(w.page); await w.ctx.close(); }));
 
     // coverage ---------------------------------------------------------------------------------------------------------
-    const want = PROV.images.map((i) => i.path).concat([B04A, STREET]), missed = want.filter((p) => !shown.has(p));
-    check(B, 'coverage', 'all 39 approved Chapter 8 images and the residential street were shown and compared (items: decoded at native size)', want.length === 40 && !missed.length, missed);
+    const want = PROV.images.map((i) => i.path).concat([B04A, STREET], require('./final_release.js').added.filter((r) => r.path.includes('/Ch8_')).map((r) => r.path)), missed = want.filter((p) => !shown.has(p));
+    check(B, 'coverage', 'all 39 approved Chapter 8 images, the residential street and the FR64 lighting band (docs/121) were shown and compared (items: decoded at native size)', want.length === 41 && !missed.length, missed);
     check(B, 'coverage', 'all 60 nodes were presented', Object.keys(N).every((n) => nodesSeen.has(n)), Object.keys(N).filter((n) => !nodesSeen.has(n)));
     check(B, 'console', 'no page or console errors, no missing file', errs.length === 0, errs.slice(0, 5));
     await browser.close();

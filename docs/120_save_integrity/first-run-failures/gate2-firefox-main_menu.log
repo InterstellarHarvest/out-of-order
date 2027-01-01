@@ -1,0 +1,7 @@
+# 2026-12-31T00:20:25.430Z node v20.20.2 load 19.9 24.4 87.4
+# QA_BROWSERS=firefox cwd <repo>
+$ node game/qa/run_main_menu_qa.js
+FAIL [firefox / lower] SETTINGS is not on until the status is typed, then flickers on and settles lit in the narrow lower display; the red light becomes CREDITS {"atTyped":"ready","low":{"settings":[1553.8499755859375,828.7333374023438,162.2333221435547,45.81666564941406],"credits":[1733.38330078125,809.933349609375,57.600006103515625,54.0333251953125],"look":"lit","vis":"visible","sTab":0,"sLabel":"Settings","lDis":"false","lLabel":"Credits","lines":"NO VISITOR RECORD|ON FILE.||PRESS NEW GAME|TO BEGIN YOUR VISIT.","ink":12067,"canvas":[428,506]}}
+main menu QA 31/32 FAILED (screenshots: <repo>/game/qa/main_menu_screenshots)
+
+# exit 1 after 126 s, load 26.8 25.6 79.3

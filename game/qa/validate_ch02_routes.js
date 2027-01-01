@@ -227,7 +227,7 @@ const found = {};
       checks.every((c) => c.sides === 6 && c.need === NEED[src] && same(c.mods, mods)), checks);
     check(g, src + ': the only inventory use entry for its injector is at its own exit, keyed to its own item id',
       Object.entries(n).filter(([, x]) => x.use && Object.keys(x.use).some((i) => /antidote/.test(i))).every(([id, x]) => id !== k.at || Object.keys(x.use).join() === k.item));
-    check(g, src + ': READ shows the expiry (' + k.expiry + ')', new RegExp('EXPIRATION: ' + k.expiry).test(n[k.readFocus].text));
+    check(g, src + ': READ shows the expiry (' + k.expiry + ')', n[k.readFocus].text.includes('EXPIRATION STATUS: ' + k.expiry));
     check(g, src + ': both kit focus nodes are scene pickups wired to their real cards', n[k.focus].scenePickup && n[k.focus].scenePickup.item === k.item
       && n[k.focus].scenePickup.useChoice === k.direct && n[k.focus].scenePickup.readChoice === k.read && n[k.focus].scenePickup.closeChoice === k.close
       && n[k.readFocus].scenePickup.readChoice === null && n[k.readFocus].scenePickup.useChoice === k.afterRead && n[k.readFocus].scenePickup.closeChoice === k.closeRead);
@@ -283,12 +283,58 @@ const found = {};
     && back3.checks[k.useCheck] && back3.checks[k.useCheck].ok === used.checks[k.useCheck].ok && !Rules.view(story, back3).items.some((i) => i.id === k.item));
   const readHeld = Rules.step(story, back2, { item: k.item, verb: 'read' }).state;
   check(g, 'a held injector can be inspected and read through the ordinary inventory (its expiry text then shows)',
-    /EXPIRED 1977/.test(Rules.describe ? Rules.describe(story, readHeld, k.item) : JSON.stringify(story.items[k.item].description)) && (readHeld.items[k.item] || []).includes('read'));
+    /EXPIRED DECADES AGO\./.test(Rules.describe ? Rules.describe(story, readHeld, k.item) : JSON.stringify(story.items[k.item].description)) && (readHeld.items[k.item] || []).includes('read'));
   // Healthy player: using a dose changes no infection and creates none.
   const healthy = found.walkway_pass_forest_overhead_biology_appeal_spore_free;
   const atPublic = R.stepAll(story, healthy.entry, R.ROUTES.find((x) => x.name === 'walkway_pass_forest_overhead_biology_appeal_spore_free').steps.slice(0, -1));
   const dosed = R.stepAll(story, atPublic, [k.open, k.direct]);
   check(g, 'a healthy player using a dose is not infected by it', atPublic.node === k.at && !dosed.flags.spore_infected && !dosed.flags.thorn_infected && dosed.node === k.at, dosed.flags);
+}
+
+// 5a. What the dose says, straight from the kit (docs/122: the FR17 extension of 2026-12-31) ---------------
+// The six direct-use cards (three kits, label unread and read) show the approved outcome lines of the same kit's inventory
+// action. 48 genuine playthroughs: clean, spores, thorn or both before the dose; the check passing and failing.
+{
+  const g = 'kit feedback', n = CH2.nodes;
+  const CLEAN = 'The injector clicks. You feel exactly as you did before, only punctured.';
+  const CURED = 'The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination.';
+  const FAILED = 'The expired medicine has no effect. The troubling biological signs remain exactly as they were.';
+  const noted = (fx) => [].concat(fx || []).filter((e) => e.set && e.set.ch2_dosed_while_infected === true);
+  const cardsOf = (k) => [[k.focus, k.direct], [k.readFocus, k.afterRead]].map(([node, id]) => n[node].choices.find((c) => c.id === id));
+  Object.entries(R.KIT).forEach(([src, k]) => {
+    const inv = n[k.at].use[k.item];
+    check(g, src + ': the inventory action still says the approved lines', same(inv.pass.result, [{ if: { flag: 'ch2_dosed_while_infected' }, text: CURED }, { text: CLEAN }]) && same(inv.fail.result, [{ if: { flag: 'ch2_dosed_while_infected' }, text: FAILED }, { text: CLEAN }]));
+    cardsOf(k).forEach((c) => check(g, src + ' ' + c.id + ': its two result lists, and the note of an infection before the dose, are the inventory action\'s own, word for word',
+      same(c.pass.result, inv.pass.result) && same(c.fail.result, inv.fail.result) && noted(c.effects).length === 2 && same(noted(c.effects), noted(inv.effects)) && same(c.effects, noted(c.effects))));
+  });
+  // The story as it was: the six cards without those effects and results, and nothing else different.
+  const was = JSON.parse(JSON.stringify(story));
+  Object.values(R.KIT).forEach((k) => [[k.focus, k.direct], [k.readFocus, k.afterRead]].forEach(([node, id]) => { const c = was.chapters['chapter-02'].nodes[node].choices.find((x) => x.id === id); delete c.effects; delete c.pass.result; delete c.fail.result; }));
+  const linesOf = (a, b) => b.transcript.slice(a.transcript.length).flatMap((e) => e.runs.map((r) => r.text));
+  const rest = (s) => { const c = JSON.parse(JSON.stringify(s)); delete c.transcript; delete c.flags.ch2_dosed_while_infected; return c; };
+  let played = 0;
+  R.KIT_FEEDBACK_ROUTES.forEach((route) => {
+    const f = R.findSeed(story, route), k = R.KIT[route.kit];
+    if (!f) return check(g, route.name + ': a seed whose real rolls play it', false);
+    played++;
+    const before = R.stepAll(story, f.entry, route.steps.slice(0, -1)), after = f.end, lines = linesOf(before, after);
+    const before0 = R.stepAll(was, R.enterChapter2(was, R.houseExit(was, route.house, f.seed)), route.steps.slice(0, -1)), after0 = R.stepAll(was, before0, route.steps.slice(-1)), lines0 = linesOf(before0, after0);
+    const infected = !!(before.flags.spore_infected || before.flags.thorn_infected), want = !infected ? CLEAN : route.pass ? CURED : FAILED;
+    const said = [CLEAN, CURED, FAILED].map((t) => lines.filter((x) => x === t).length);
+    const problems = [];
+    if (!same({ spore_infected: !!before.flags.spore_infected, thorn_infected: !!before.flags.thorn_infected }, route.before) || before.flags.ch2_dosed_while_infected) problems.push('not ' + route.infection + ' before the dose');
+    if (before.node !== (route.lifecycle === 'direct' ? k.focus : k.readFocus) || after.node !== k.at) problems.push('not from the open kit to the exit');
+    if (!after.checks[route.checkId] || after.checks[route.checkId].ok !== route.pass) problems.push('the card\'s own check did not roll this outcome');
+    if (said.reduce((x, y) => x + y, 0) !== 1 || lines[0] !== want) problems.push('says ' + JSON.stringify(lines.slice(0, 2)));
+    if (!lines0.length || !same(lines.slice(1), lines0) || [CLEAN, CURED, FAILED].some((t) => lines0.includes(t))) problems.push('the exit\'s own passage is not what it was');
+    if (!same(rest(after), rest(after0)) || !same(rest(before), rest(before0))) problems.push('something other than the line changed');
+    if (after.flags.ch2_dosed_while_infected !== infected) problems.push('the note of an infection before the dose is wrong');
+    const still = { spore_infected: !!after.flags.spore_infected, thorn_infected: !!after.flags.thorn_infected };
+    if (!same(still, route.pass ? { spore_infected: false, thorn_infected: false } : route.before)) problems.push('infection afterwards ' + JSON.stringify(still));
+    if (after.flags[k.handled] !== true || cards(after).includes(k.open) || after.inventory.includes(k.item)) problems.push('the kit is not spent');
+    check(g, route.name + ' (seed ' + f.seed + '): ' + (infected ? (route.pass ? 'the cure line' : 'the no-effect line') : 'the neutral line') + ', once, then the exit\'s passage; the roll, the infection, the kit and everything else as before', !problems.length, problems);
+  });
+  check(g, 'all 48 are played: 3 kits x label unread and read x clean, spores, thorn, both x pass and fail', played === 48 && R.KIT_FEEDBACK_ROUTES.length === 48);
 }
 
 // 6. Coverage ------------------------------------------------------------------------------------

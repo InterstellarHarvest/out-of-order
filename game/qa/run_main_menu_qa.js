@@ -24,6 +24,7 @@
 //   placement    the plates sit at the manifest's percentages of the painting, on the stage
 //   console      no page or console errors
 //   NODE_PATH=<playwright install> node game/qa/run_main_menu_qa.js
+//   ... run_main_menu_qa.js --credits   the credits scenario alone; writes no results file (docs/131)
 // Writes game/qa/main_menu_qa_results.json and game/qa/main_menu_screenshots/ (not committed).
 'use strict';
 const fs = require('fs');
@@ -34,8 +35,8 @@ const { createRequire } = require('module');
 const ROOT = path.resolve(__dirname, '../..');
 let pw;
 try { pw = createRequire(__filename)('playwright'); } catch (_) { console.error('Playwright required; set NODE_PATH to its installation directory'); process.exit(2); }
+const Moments = require('./timing_moments.js'); // docs/125: the lower display's whole sequence, recorded in the page
 const OUT = path.join(__dirname, 'main_menu_screenshots');
-fs.mkdirSync(OUT, { recursive: true });
 const box = {};
 box.REVIEW_STARTS = require(path.join(ROOT, 'tools/review/review-starts.js')).load(); // the file and its parts
 const START = Object.fromEntries(box.REVIEW_STARTS.starts.map((s) => [s.id, s]));
@@ -55,10 +56,37 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 });
 
-(async () => {
+// The lower display (docs/125). Reading it after the status was typed could come too late: the flicker lasts 0.74 s, and
+// a busy browser had already finished it. Every change is now recorded in the page from before the menu exists.
+// `low`: the settled display, as read by the caller.
+function lowerChecks(c, seq, low) {
+  const cues = MAN.startupTimingMs.settingsFlickerAfterTyping, last = cues[cues.length - 1];
+  c('SETTINGS cannot be seen or used while the status is being typed (looked at on every character)', seq.whileTyping.length >= 20
+    && seq.whileTyping.every((x) => x.lower === 'off' && x.vis === 'hidden' && x.tab === -1 && x.disabled === 'true' && x.light === 'true'), { n: seq.whileTyping.length, bad: seq.whileTyping.filter((x) => x.lower !== 'off' || x.vis !== 'hidden').slice(0, 2) });
+  const order = seq.changes.filter((x) => x.what === 'typing' || x.what === 'lower').map((x) => x.what + ':' + x.to).join();
+  const f = seq.changes.findIndex((x) => x.what === 'lower' && x.to === 'flicker'), r = seq.changes.findIndex((x) => x.what === 'lower' && x.to === 'ready');
+  const during = f >= 0 && r > f ? seq.changes.slice(f, r) : [];
+  const looks = during.filter((x) => x.what === 'look').map((x) => x.to).join();
+  const took = during.length ? seq.changes[r].t - seq.changes[f].t : null;
+  c('the lower display flickers: only after the last character, lit and unlit in turn by the manifest\'s cues, settling after the last cue', /typing:done,lower:flicker,lower:ready$/.test(order) && order.split('lower:flicker').length === 2
+    && looks === 'lit,unlit,lit,unlit,lit' && took >= last - 5, { order, looks, took, last });
+  c('SETTINGS is not on until the status is typed, then flickers on and settles lit in the narrow lower display; the red light becomes CREDITS', f >= 0 && r > f && low.look === 'lit' && low.vis === 'visible'
+    && low.sTab === 0 && low.sLabel === 'Settings' && low.lDis === 'false' && low.lLabel === 'Credits', { order, low });
+}
+const lowerReady = (page) => page.waitForFunction(() => document.getElementById('mainMenu').dataset.lower === 'ready', null, { timeout: 5000 });
+
+const readLower = (page) => page.evaluate(() => { const m = document.getElementById('mainMenu'); const r = (k) => { const b = m.querySelector('[data-plate="' + k + '"]').getBoundingClientRect(); return [b.x, b.y, b.width, b.height]; };
+  const s = m.querySelector('[data-plate=settings]'), l = m.querySelector('[data-plate=credits]'), c = m.querySelector('.menu-readout canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+  let ink = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) ink++;
+  return { settings: r('settings'), credits: r('credits'), look: s.dataset.look, vis: getComputedStyle(s).visibility, sTab: s.tabIndex, sLabel: s.getAttribute('aria-label'), lDis: l.getAttribute('aria-disabled'), lLabel: l.getAttribute('aria-label'),
+    lines: m.querySelector('.menu-readout').dataset.lines, ink, canvas: [c.width, c.height] }; });
+
+async function main() {
+  fs.mkdirSync(OUT, { recursive: true });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const BASE = 'http://127.0.0.1:' + server.address().port;
   const KEY = 'cyoa-save:' + box.REVIEW_STARTS.story;
+  const only = process.argv.includes('--credits');
   for (const name of require('./qa-browsers.js')()) {
     const browser = await pw[name].launch();
     const B = name;
@@ -95,9 +123,53 @@ const server = http.createServer((req, res) => {
       inv: window.CYOA_GAME.state.inventory.join(), printer: document.body.dataset.printer || null, count: +(document.body.dataset.printerCount || 0), menu: !!document.getElementById('mainMenu'), save: document.body.dataset.save }));
     const choosing = (page) => page.waitForFunction(() => document.body.dataset.phase === 'choosing' && !document.getElementById('printTransition'), null, { timeout: 90000 });
 
+    // credits (also alone: --credits) -------------------------------------------------------------------
+    const credits = async () => {
+      const RECORD = START['ch4-bixby'].save;
+      for (const [who, save, opts] of [['a returning visitor', RECORD], ['a first visit', null], ['a returning visitor, reduced motion', RECORD, { reducedMotion: 'reduce' }]]) {
+        const { ctx, page } = await fresh(opts);
+        await open(page, save);
+        await settled(page);
+        await page.waitForFunction(() => document.getElementById('mainMenu').dataset.lower === 'ready', null, { timeout: 5000 });
+        const cr = () => page.evaluate(() => { const m = document.getElementById('mainMenu'); return { screen: m.dataset.screen, page: m.dataset.creditsPage || null, lines: m.querySelector('.menu-readout').dataset.lines,
+          focus: document.activeElement && document.activeElement.dataset.plate || null, spoken: m.querySelector('.menu-readout .visually-hidden').textContent,
+          label: m.querySelector('[data-plate=credits]').getAttribute('aria-label'), live: m.querySelectorAll('[aria-live], [role=status], [role=log], [role=alert]').length, said: (window.__said || []).splice(0) }; });
+        // Every change to the spoken text, one entry for each: a page must be announced once.
+        await page.evaluate(() => { const n = document.querySelector('#mainMenu .menu-readout .visually-hidden'); window.__said = []; new MutationObserver((l) => l.forEach((m) => { if (m.addedNodes.length) window.__said.push(n.textContent); })).observe(n, { childList: true, characterData: true, subtree: true }) });
+        for (let i = 0; i < (save ? 3 : 2); i++) await page.keyboard.press('ArrowDown'); // CONTINUE (focused) -> NEW GAME -> SETTINGS -> red light; no CONTINUE on a first visit
+        const lit = await cr();
+        const pages = [];
+        for (let i = 0; i < 4; i++) { await page.keyboard.press('Enter'); pages.push(await cr()); if (i === 1) await page.screenshot({ path: path.join(OUT, B + '-credits.png') }); }
+        await page.keyboard.press('Enter');
+        const done = await cr();
+        check(B, 'credits', 'the red light is reached by the arrows after SETTINGS; Enter pages through the four credits pages, then back to the status', lit.focus === 'credits'
+          && pages.map((p) => p.page).join() === '1,2,3,4' && pages.every((p) => p.screen === 'credits') && done.screen === 'status' && (save ? /^VISITOR RECORD/ : /^NO VISITOR RECORD/).test(done.lines), { lit: lit.focus, pages: pages.map((p) => p.page), done: done.screen });
+        check(B, 'credits', 'credits name only the three OFL typefaces and their licence (verified attribution), each page with its footer', /^CREDITS\|/.test(pages[0].lines) && /SIL OPEN FONT LICENSE, VERSION 1\.1\./.test(pages[0].lines.replace(/\|/g, ' '))
+          && /^JERSEY 15\|/.test(pages[1].lines) && /COPYRIGHT 2023 THE SOFT TYPE PROJECT AUTHORS\./.test(pages[1].lines.replace(/\|/g, ' ')) && /^PRESS START 2P\|/.test(pages[2].lines) && /^TINY5\|/.test(pages[3].lines)
+          && /1\/4  RED LIGHT: NEXT$/.test(pages[0].lines) && /4\/4  RED LIGHT: CLOSE$/.test(pages[3].lines) && /^credits, page 2 of 4\. jersey 15/i.test(pages[1].spoken), pages.map((p) => p.lines));
+        // docs/131: the footer's instruction is spoken too, at the end of the same single announcement.
+        const NEXT = ' Press Credits again for the next page.', CLOSE = ' Press Credits again to close.', times = (t, x) => t.split(x.trim()).length - 1;
+        const BODY = ['credits the game is set in three typefaces, each under the sil open font license, version 1.1.', 'jersey 15 copyright 2023 the soft type project authors.',
+          'press start 2p copyright 2012 the press start 2p project authors. reserved font name press start 2p.', 'tiny5 copyright 2022-2024 the tiny5 project authors.'];
+        check(B, 'credits', who + ': each page is spoken whole and once, ending with the one right instruction', pages.every((p, i) => p.spoken === 'Credits, page ' + (i + 1) + ' of 4. ' + BODY[i] + (i < 3 ? NEXT : CLOSE)
+          && p.said.length === 1 && p.said[0] === p.spoken && times(p.spoken, NEXT) === (i < 3 ? 1 : 0) && times(p.spoken, CLOSE) === (i < 3 ? 0 : 1)), pages.map((p) => [p.spoken, p.said.length]));
+        check(B, 'credits', who + ': the instruction is not on the screen, nor in the status before or after; the light keeps its name and the focus; no live region is added', pages.every((p) => !/PRESS CREDITS/i.test(p.lines)
+          && p.focus === 'credits' && p.label === 'Credits' && p.live === lit.live) && !/Press Credits/.test(lit.spoken + done.spoken) && done.focus === 'credits', { live: [lit.live, pages.map((p) => p.live)], lit: lit.spoken, done: done.spoken, focus: done.focus });
+        await page.click('#mainMenu [data-plate=credits]');
+        await page.click('#mainMenu [data-plate=credits]');
+        const two = await cr();
+        await page.keyboard.press('Escape');
+        const esc = await cr();
+        check(B, 'credits', 'a pointer on the red light pages too; Escape leaves the credits for the status; the save untouched', two.page === '2' && esc.screen === 'status' && !/Press Credits/.test(esc.spoken) && esc.focus === 'credits' && (await stored(page)).save === save, { two: two.page, esc: esc.screen, spoken: esc.spoken, focus: esc.focus });
+        await idle(page); await ctx.close();
+      }
+    };
+    if (only) { await credits(); check(B, 'console', 'no page or console errors', errs.length === 0, errs.slice(0, 5)); await browser.close(); continue; }
+
     // first + newgame -----------------------------------------------------------------------------------
     {
       const { ctx, page } = await fresh();
+      await Moments.recordLower(page);
       await open(page, null);
       const t0 = Date.now();
       const at = async () => ({ t: Date.now() - t0, m: await menu(page), lamp: await page.evaluate(() => Array.from(document.querySelectorAll('#mainMenu .menu-layer')).slice(1).map((i) => +i.style.opacity)) });
@@ -124,15 +196,9 @@ const server = http.createServer((req, res) => {
       const L = MAN.layoutPercentOfCanvas;
       check(B, 'placement', 'CONTINUE and NEW GAME sit at the manifest\'s percentages of the painting (within 1 px at 1920x1080)', near(done.cont.r, want(L.continue)) && near(done.neu.r, want(L.newGame)), { cont: done.cont.r, neu: done.neu.r, want: [want(L.continue), want(L.newGame)] });
       // lower: SETTINGS and the red light come on only after the status is typed (settingsFlickerAfterTyping).
-      const atTyped = await page.evaluate(() => document.getElementById('mainMenu').dataset.lower);
-      await page.waitForFunction(() => document.getElementById('mainMenu').dataset.lower === 'ready', null, { timeout: 5000 });
-      const low = await page.evaluate(() => { const m = document.getElementById('mainMenu'); const r = (k) => { const b = m.querySelector('[data-plate="' + k + '"]').getBoundingClientRect(); return [b.x, b.y, b.width, b.height]; };
-        const s = m.querySelector('[data-plate=settings]'), l = m.querySelector('[data-plate=credits]'), c = m.querySelector('.menu-readout canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
-        let ink = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) ink++;
-        return { settings: r('settings'), credits: r('credits'), look: s.dataset.look, vis: getComputedStyle(s).visibility, sTab: s.tabIndex, sLabel: s.getAttribute('aria-label'), lDis: l.getAttribute('aria-disabled'), lLabel: l.getAttribute('aria-label'),
-          lines: m.querySelector('.menu-readout').dataset.lines, ink, canvas: [c.width, c.height] }; });
-      check(B, 'lower', 'SETTINGS is not on until the status is typed, then flickers on and settles lit in the narrow lower display; the red light becomes CREDITS', atTyped !== 'ready' && low.look === 'lit' && low.vis === 'visible'
-        && low.sTab === 0 && low.sLabel === 'Settings' && low.lDis === 'false' && low.lLabel === 'Credits', { atTyped, low });
+      await lowerReady(page);
+      const low = await readLower(page);
+      lowerChecks((n, ok, d) => check(B, 'lower', n, ok, d), await Moments.lowerSequence(page), low);
       check(B, 'placement', 'SETTINGS and the red light sit at the manifest\'s percentages of the painting (within 1 px)', near(low.settings, want(L.settings)) && near(low.credits, want(L.creditsHitTarget)), { low, want: [want(L.settings), want(L.creditsHitTarget)] });
       check(B, 'lower', 'the kiosk screen is the manifest\'s 428x506 readout canvas, drawn in the approved letterforms, with the blank line after NO VISITOR RECORD ON FILE.', low.canvas.join() === '428,506' && low.ink > 2000
         && low.lines === 'NO VISITOR RECORD|ON FILE.||PRESS NEW GAME|TO BEGIN YOUR VISIT.', { lines: low.lines, ink: low.ink });
@@ -208,9 +274,9 @@ const server = http.createServer((req, res) => {
       await open(page, bad);
       await settled(page);
       const m = await menu(page);
-      check(B, 'refused', 'an unreadable save: CONTINUE disabled and the kiosk says it could not be read', m.save === 'refused' && m.cont.disabled === 'true' && m.text === 'YOUR VISITOR RECORD\nCOULD NOT BE READ.\n\nIT HAS BEEN SET ASIDE.\nPRESS NEW GAME.', m);
+      check(B, 'refused', 'an unreadable save: CONTINUE disabled and the kiosk says it could not be read', m.save === 'refused' && m.cont.disabled === 'true' && m.text === 'YOUR VISITOR RECORD\nCOULD NOT BE READ.\n\nPRESS NEW GAME\nTO BEGIN A NEW VISIT.', m);
       const badLines = await page.evaluate(() => document.querySelector('#mainMenu .menu-readout').dataset.lines);
-      check(B, 'refused', 'the could-not-be-read status is drawn with one blank line after its opening statement and fits the screen', badLines === 'YOUR VISITOR RECORD|COULD NOT BE READ.||IT HAS BEEN SET|ASIDE.|PRESS NEW GAME.', { badLines });
+      check(B, 'refused', 'the could-not-be-read status is drawn with one blank line after its opening statement and fits the screen', badLines === 'YOUR VISITOR RECORD|COULD NOT BE READ.||PRESS NEW GAME|TO BEGIN A NEW VISIT.', { badLines });
       await page.keyboard.press('Enter'); // NEW GAME is focused; no confirmation for a save that cannot be continued
       await page.waitForFunction(() => !!document.getElementById('printTransition'), null, { timeout: 20000 });
       await page.keyboard.press('Escape');
@@ -286,33 +352,7 @@ const server = http.createServer((req, res) => {
       await idle(page); await ctx.close();
     }
 
-    // credits -------------------------------------------------------------------------------------------
-    {
-      const { ctx, page } = await fresh();
-      await open(page, START['ch4-bixby'].save);
-      await settled(page);
-      await page.waitForFunction(() => document.getElementById('mainMenu').dataset.lower === 'ready', null, { timeout: 5000 });
-      const cr = () => page.evaluate(() => { const m = document.getElementById('mainMenu'); return { screen: m.dataset.screen, page: m.dataset.creditsPage || null, lines: m.querySelector('.menu-readout').dataset.lines,
-        focus: document.activeElement && document.activeElement.dataset.plate || null, spoken: m.querySelector('.menu-readout .visually-hidden').textContent }; });
-      for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowDown'); // CONTINUE (focused) -> NEW GAME -> SETTINGS -> red light
-      const lit = await cr();
-      const pages = [];
-      for (let i = 0; i < 4; i++) { await page.keyboard.press('Enter'); pages.push(await cr()); if (i === 1) await page.screenshot({ path: path.join(OUT, B + '-credits.png') }); }
-      await page.keyboard.press('Enter');
-      const done = await cr();
-      check(B, 'credits', 'the red light is reached by the arrows after SETTINGS; Enter pages through the four credits pages, then back to the status', lit.focus === 'credits'
-        && pages.map((p) => p.page).join() === '1,2,3,4' && pages.every((p) => p.screen === 'credits') && done.screen === 'status' && /^VISITOR RECORD/.test(done.lines), { lit: lit.focus, pages: pages.map((p) => p.page), done: done.screen });
-      check(B, 'credits', 'credits name only the three OFL typefaces and their licence (verified attribution), each page with its footer', /^CREDITS\|/.test(pages[0].lines) && /SIL OPEN FONT LICENSE, VERSION 1\.1\./.test(pages[0].lines.replace(/\|/g, ' '))
-        && /^JERSEY 15\|/.test(pages[1].lines) && /COPYRIGHT 2023 THE SOFT TYPE PROJECT AUTHORS\./.test(pages[1].lines.replace(/\|/g, ' ')) && /^PRESS START 2P\|/.test(pages[2].lines) && /^TINY5\|/.test(pages[3].lines)
-        && /1\/4  RED LIGHT: NEXT$/.test(pages[0].lines) && /4\/4  RED LIGHT: CLOSE$/.test(pages[3].lines) && /^credits, page 2 of 4\. jersey 15/i.test(pages[1].spoken), pages.map((p) => p.lines));
-      await page.click('#mainMenu [data-plate=credits]');
-      await page.click('#mainMenu [data-plate=credits]');
-      const two = await cr();
-      await page.keyboard.press('Escape');
-      const esc = await cr();
-      check(B, 'credits', 'a pointer on the red light pages too; Escape leaves the credits for the status; the save untouched', two.page === '2' && esc.screen === 'status' && (await stored(page)).save === START['ch4-bixby'].save, { two: two.page, esc: esc.screen });
-      await idle(page); await ctx.close();
-    }
+    await credits();
 
     // reduced -------------------------------------------------------------------------------------------
     {
@@ -346,8 +386,11 @@ const server = http.createServer((req, res) => {
     await browser.close();
   }
   server.close();
-  fs.writeFileSync(path.join(__dirname, 'main_menu_qa_results.json'), JSON.stringify({ results }, null, 2) + '\n');
+  if (!only) fs.writeFileSync(path.join(__dirname, 'main_menu_qa_results.json'), JSON.stringify({ results }, null, 2) + '\n');
   const failed = results.filter((r) => !r.ok);
   console.log('main menu QA ' + (results.length - failed.length) + '/' + results.length + (failed.length ? ' FAILED' : ' passed') + ' (screenshots: ' + OUT + ')');
   process.exit(failed.length ? 1 : 0);
-})().catch((e) => { console.error(e); process.exit(1); });
+}
+
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
+else module.exports = { lowerChecks, lowerReady, readLower };

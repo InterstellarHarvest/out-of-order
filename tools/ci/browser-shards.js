@@ -10,7 +10,8 @@
 //   together   one job with every selected browser: the layout lab compares Chromium with Firefox in one process
 //
 // `minutes` is a planning estimate for one browser on GitHub's runner, from the step times of runs 47607602939
-// and 50868981877 (both browsers) halved, and the local Chapter 6 and 7 runs of docs/116. A shard should stay well
+// and 50868981877 (both browsers) halved, and the local Chapter 6 and 7 runs of docs/116; asset_recovery,
+// accessibility, loading_layout and editorial_revision from their local case times (docs/133, docs/134). A shard should stay well
 // under TIMEOUT; tools/ci/check-qa-artifacts.js fails if a shard's estimate goes over SHARD_BUDGET, or if a browser
 // suite is in no shard, or in two.
 //
@@ -27,14 +28,14 @@ const SHARD_BUDGET = 60;   // largest estimate a shard may carry: half again of 
 const SHARDS = [
   { name: 'ch00-ch03', mode: 'each', suites: [
     ['assets_browser', 0.1], ['story', 6.5], ['ch01_routes', 2], ['ch01_art', 2.3], ['end_presentation', 0.7],
-    ['death_controls', 0.9], ['ch02_art', 5.7], ['ch02_routes', 4.8], ['ch03', 5.2]] },
+    ['death_controls', 0.9], ['save_integrity', 5], ['ch02_art', 5.7], ['ch02_routes', 8.5], ['ch03', 5.2]] },
   { name: 'ch04-ch05', mode: 'each', suites: [
     ['ch04', 13], ['printer_preload', 3.3], ['locked_cards', 0.6], ['main_menu', 1.7], ['ch05', 8.5],
     ['presentation', 0.3], ['m2_reception', 1.2], ['polish_lab', 0.9]] },
   { name: 'ch06', mode: 'each', suites: [['ch06', 28], ['ch06_inventory', 5]] },
-  { name: 'ch07', mode: 'each', suites: [['ch07', 45]] },
-  { name: 'ch08', mode: 'each', suites: [['ch08', 20]] },
-  { name: 'ch09', mode: 'each', suites: [['ch09', 20]] },
+  { name: 'ch07', mode: 'each', suites: [['ch07', 48]] },
+  { name: 'ch08', mode: 'each', suites: [['ch08', 20], ['asset_recovery', 6]] },
+  { name: 'ch09', mode: 'each', suites: [['ch09', 20], ['accessibility', 3], ['loading_layout', 1.5], ['editorial_revision', 12]] },
   { name: 'labs', mode: 'together', suites: [['layout_lab', 6.4]] }
 ];
 

@@ -17,8 +17,8 @@
 //   transition  the mode, scene or chapter changes: a short fade, art preloaded first
 //
 // Everything that happens is decided by js/rules.js. This file presents its events in order, saves
-// after every committed step (story.save; ?nosave / ?new for development), and restores or
-// migrates a save on load. It never holds narrative text of its own.
+// after every committed step (story.save), and restores or migrates a save on load. Every read and write
+// of the saved game goes through js/save-store.js (docs/120). It never holds narrative text of its own.
 (function () {
   'use strict';
 
@@ -32,12 +32,12 @@
   var shown = 0; // transcript entries presented so far (the save cursor)
   var group = null; // B CONTINUE groups still to present: { texts, groups, next }
   var after = null; // what the current typing / motion leads to
-  var storageKey = null;
-  var saving = true;
-  // Restore points for the review-gated death controls (docs/96): tracked ONLY when the ending
-  // presentation's gate is on. Off (the default), nothing is tracked and saves are exactly as before.
-  var tracking = false;
+  var saving = false; // the record on file is this visit's latest committed step (or is about to be)
+  // Restore points for the death controls (docs/96): tracked always, whether or not the popups' configuration
+  // loaded (FR77: a visit without it must not write a save without them). Only ?nodeathpopups turns them off.
+  var tracking = true;
   var points = null;
+  var unheld = null; // a presentation hold still to come or going on: { entry: its transcript entry, runs: those before its end }
 
   // The port js/stage.js reads the story through (story-v2) -------------------------------------
   function view() { return Rules.view(story, G.state); }
@@ -58,6 +58,8 @@
       G.state.transcript.forEach(function (e, i) {
         var lead = i === 0 ? 18 : 14;
         var runs = e.runs;
+        // What follows a held silence is not in the notes before it has been told (docs/128).
+        if (unheld && i >= unheld.entry) { if (i > unheld.entry) return; runs = runs.slice(0, unheld.runs); }
         if (!runs.length) return;
         if (e.mode !== 'dialogue') { last = null; return add(G.narrationText(runs), 'dialogue', lead); }
         dialogueParts(runs).forEach(function (p, k) {
@@ -91,6 +93,13 @@
     var c = r.role === 'speech' && r.who && r.who !== 'you' ? story.cast[r.who] : null;
     return c && !c.portrait ? r.who : null;
   }
+  // The parts of paragraphs that are transcript entries from `at` on, each with its speaker's name as NOTES has it.
+  function spokenParts(paras, at) {
+    return paras.reduce(function (a, p, k) {
+      var e = G.state.transcript[at + k];
+      return a.concat(dialogueParts(p).map(function (x) { if (x.who === 'npc' && !x.voice && e) x.speaker = speakerName(e); return x; }));
+    }, []);
+  }
   function dialogueParts(runs) {
     var out = [];
     runs.forEach(function (r) {
@@ -116,64 +125,157 @@
     document.body.dataset.ready = 'error';
     document.body.dataset.error = err && err.message ? err.message : String(err);
     console.error(err);
+    G.lost(err); // the notice and its RELOAD (docs/126): the state on file is the last committed step, so a reload resumes it
   }
 
-  // Saves ---------------------------------------------------------------------------------------
-  function storage() {
-    try { return window.localStorage; } catch (e) { return null; }
+  // Saves (docs/120) ------------------------------------------------------------------------------
+  // session: 'saved'    every committed step is written over the record this visit last wrote;
+  //          'unsaved'  the player chose to play without saving: nothing is read or written again, whatever changes;
+  //          'stale'    the record on file is no longer this visit's (another tab, or it was removed): the same, for good.
+  var session = 'unsaved';
+  var store = null;
+  var failing = false; // the latest write failed: said once, until a write is verified again
+  var queued = null;   // { text, backup } still to write: only the latest step matters
+  var writing = false;
+  function dev(name) { return !!(G.dev && G.dev.has(name)); }
+  function records() { return store || (store = G.saveStore('cyoa-save:' + story.id)); }
+  function loadable(raw) { return Rules.migrate(story, raw).ok; }
+  function backupKey(raw) { return 'cyoa-save:' + story.id + (loadable(raw) ? ':replaced' : ':refused'); }
+  function setSession(s) {
+    session = s;
+    saving = s === 'saved';
+    document.body.dataset.saving = s;
+    tellRecovery();
   }
+  // What the recovery notice (game/index.html, docs/126) must say before a RELOAD that would lose this visit, and the
+  // step it lets finish first (docs/127). It covers the save notices, so their approved words are said there too.
+  function tellRecovery() { if (window.CYOA_RECOVERY) window.CYOA_RECOVERY.refresh(); }
+  if (window.CYOA_RECOVERY) {
+    window.CYOA_RECOVERY.warning = function () {
+      if (G.flow !== F || !G.state) return '';
+      if (session === 'stale') return 'THIS VISIT IS NO LONGER BEING SAVED.';
+      if (session === 'unsaved') return 'THIS VISIT IS NOT BEING SAVED.\nRELOADING WILL END IT.';
+      if (failing) return 'YOUR VISITOR RECORD COULD NOT BE SAVED.\nPROGRESS MAY BE LOST.';
+      // A RELOAD has waited for this step and there is still no answer: it has neither failed nor been saved. PROVISIONAL wording.
+      return window.CYOA_RECOVERY.unsure && (writing || queued) ? 'YOUR VISITOR RECORD HAS NOT BEEN CONFIRMED.\nRECENT PROGRESS MAY BE LOST.' : '';
+    };
+    // Whether a step is still on its way to the file. Asking also looks whether the record is still this visit's. That the
+    // writing is over does not say it worked: what became of it is in the warning.
+    window.CYOA_RECOVERY.saving = function () { look(); return writing || !!queued; };
+  }
+  function envelope() { return Rules.serialize(story, G.state, { presented: shown, points: tracking ? points : undefined }); }
   function save() {
-    if (!saving || !story.save) return;
-    var ls = storage();
-    if (!ls) return;
-    // One write: the state, its cursor and (when tracked) its restore points, atomically together.
-    try { ls.setItem(storageKey, Rules.serialize(story, G.state, { presented: shown, points: tracking ? points : undefined })); } catch (e) { /* storage full or blocked */ }
+    if (session !== 'saved') return;
+    // One write: the state, its cursor and its restore points, atomically together, as they stand at this step.
+    queued = envelope();
+    flush();
   }
-  // { state, cursor, how } from the autosave, or null for a fresh start. A save that does not fit
-  // this content is never loaded: it is kept aside under a separate key and the reason reported.
-  // The main menu's question (game issue #37), answered without changing anything: 'none' (no save, or saving off),
-  // 'ok' (a save this content can load: restored or migrated) or 'refused' (a save it cannot; loadSave sets it aside).
-  F.probeSave = function () {
+  function flush() {
+    if (writing || !queued || session !== 'saved') return;
+    var text = queued;
+    queued = null;
+    writing = true;
+    records().write(text).then(function (r) {
+      writing = false;
+      if (r.ok) written();
+      else if (r.why === 'changed') return overtaken();
+      else {
+        saving = false;
+        document.body.dataset.saving = 'failing';
+        if (!failing) G.saveNotice.show('failed');
+        failing = true;
+        tellRecovery();
+      }
+      flush();
+    });
+  }
+  function written() {
+    saving = true;
+    document.body.dataset.saving = 'saved';
+    if (failing) G.saveNotice.show('resumed');
+    failing = false;
+    tellRecovery();
+  }
+  function overtaken() {
+    queued = null;
+    setSession('stale');
+    G.saveNotice.show('changed');
+  }
+  // The other tab has written, or this one is looked at again: say so before more is played. The guard is in the store.
+  function look() {
+    if (G.flow === F && session === 'saved' && !writing && !queued && records().changed()) overtaken();
+  }
+  window.addEventListener('storage', look);
+  window.addEventListener('focus', look);
+  document.addEventListener('visibilitychange', look);
+
+  // What the record on file is, for the main menu: 'none' (none, or the story does not save), 'ok' (this content can load
+  // it: restored or migrated), 'refused' (it cannot) or 'unreadable' (the browser does not let it be read: never 'none').
+  var onFile = null; // the bytes last read
+  var settle = 0;    // ms after which another page load may be able to read a record this one could not vouch for (js/save-store.js)
+  F.probe = function (opts) {
     story = G.story;
-    var ls = storage();
-    if (!story.save || !ls || /[?&]nosave\b/.test(location.search)) return 'none';
-    var raw = null;
-    try { raw = ls.getItem('cyoa-save:' + story.id); } catch (e) { raw = null; }
-    if (!raw) return 'none';
-    return Rules.migrate(story, raw).ok ? 'ok' : 'refused';
+    if (!story.save) return Promise.resolve('none');
+    return records().probe(opts).then(function (r) {
+      onFile = r.raw;
+      settle = r.settle || 0;
+      return r.access === 'found' ? (loadable(r.raw) ? 'ok' : 'refused') : r.access;
+    });
   };
-  // opts.newGame (the menu's confirmed NEW GAME): a fresh start; a save on file is not destroyed but kept aside under
-  // '<key>:replaced' (one copy, the latest), or '<key>:refused' if this content could not load it (as loadSave does).
-  function loadSave(opts) {
-    var q = location.search;
-    var ls = storage();
-    document.body.dataset.save = 'new';
-    if (opts && opts.newGame && story.save && ls && !/[?&]nosave\b/.test(q)) {
-      try {
-        var had = ls.getItem(storageKey);
-        if (had) { ls.setItem(storageKey + (Rules.migrate(story, had).ok ? ':replaced' : ':refused'), had); ls.removeItem(storageKey); }
-      } catch (e) { /* ignore */ }
-      saving = true;
-      return null;
+  F.settle = function () { return settle; };
+
+  // Gets a visit ready before anything of it is shown: { ok } or { ok: false, why, status }, and then nothing on file has
+  // changed. action: 'continue' or 'new'; opts.unsaved: the player's separate choice to play without saving.
+  //   why  'changed'     the record is not the one the player was shown: they decide again (status: what is there now)
+  //        'kept'        it cannot be replaced; it was read back unchanged
+  //        'unreadable'  the browser does not let records be read
+  //        'nofile'      nothing was on file, but the new visit cannot be saved
+  var visit = null; // the visit made ready: { loaded } or { begun }
+  F.prepare = function (action, opts) {
+    var seen = onFile;
+    if (action === 'continue') {
+      return F.probe().then(function (status) {
+        if (status !== 'ok') return { ok: false, why: 'changed', status: status };
+        visit = { loaded: Rules.migrate(story, onFile) };
+        setSession('saved');
+        return { ok: true };
+      });
     }
-    if (!story.save || /[?&]nosave\b/.test(q)) { saving = !!story.save && !/[?&]nosave\b/.test(q); document.body.dataset.save = 'off'; return null; }
-    if (!ls) { document.body.dataset.save = 'unavailable'; return null; }
-    var raw = null;
-    try { raw = ls.getItem(storageKey); } catch (e) { raw = null; }
-    if (/[?&]new\b/.test(q)) { try { ls.removeItem(storageKey); } catch (e) { /* ignore */ } return null; }
-    if (!raw) return null;
-    var r = Rules.migrate(story, raw);
-    if (!r.ok) {
-      try { ls.setItem(storageKey + ':refused', raw); ls.removeItem(storageKey); } catch (e) { /* ignore */ }
-      document.body.dataset.save = 'refused';
-      document.body.dataset.saveReason = r.reason;
-      console.warn('Saved game not loaded: ' + r.reason + ' (kept as ' + storageKey + ':refused). Starting fresh.');
-      return null;
-    }
-    document.body.dataset.save = r.migrated ? 'migrated' : 'restored';
-    if (r.migrated) console.info('Saved game carried over from content version ' + r.migrated.from + ' to ' + r.migrated.to + (r.migrated.notes.length ? ': ' + r.migrated.notes.join(', ') : ''));
-    return r;
+    var b = Rules.begin(story, { seed: freshSeed() });
+    var pts = tracked() ? Rules.trackPoints(story, null, null, null, b) : undefined;
+    var begun = function (s) { visit = { begun: b }; setSession(s); return { ok: true }; };
+    // The opening's art first: a new game that cannot be shown replaces nothing.
+    return G.watch(G.preloadChapter(b.state.chapter)).then(function () {
+      if (!story.save || (opts && opts.unsaved)) return begun('unsaved');
+      return records().write(Rules.serialize(story, b.state, { presented: 0, points: pts }), backupKey).then(function (r) {
+        if (r.ok) return begun('saved');
+        return F.probe().then(function (status) {
+          var why = r.why === 'changed' || status !== 'unreadable' && onFile !== seen ? 'changed'
+            : status === 'unreadable' ? 'unreadable' : onFile === null ? 'nofile' : 'kept';
+          return { ok: false, why: why, status: status };
+        });
+      });
+    });
+  };
+  // A start without the menu (a story without one, or a development switch): the same preparation, the same refusals.
+  function prepareDirect() {
+    if (dev('nosave') || !story.save) return F.prepare('new', { unsaved: true });
+    // On a development address a record put there by a tool (QA, the review starts) is taken as it is, whatever was on
+    // file before (js/save-store.js, trust). The public site has no such address and no start without the menu.
+    return F.probe({ trust: !!G.dev }).then(function (status) {
+      if (status === 'unreadable') return { ok: false, why: 'unreadable', status: status };
+      if (status === 'ok' && !dev('new')) return F.prepare('continue');
+      var refused = status === 'refused' && !dev('new') ? Rules.migrate(story, onFile).reason : null;
+      return F.prepare('new').then(function (r) {
+        if (r.ok && refused) {
+          visit.refused = refused;
+          console.warn('Saved game not loaded: ' + refused + ' (kept as cyoa-save:' + story.id + ':refused). Starting fresh.');
+        }
+        return r;
+      });
+    });
   }
+  function tracked() { return !(G.endPresentation && G.endPresentation.off); }
 
   // Presenting the current node -------------------------------------------------------------------
   function sceneLabel(id) { return id; }
@@ -302,7 +404,7 @@
     if (v.mode === 'dialogue') {
       G.clearSpeech();
       var parts = [];
-      idx.forEach(function (i) { parts = parts.concat(dialogueParts(t[i].runs)); });
+      idx.forEach(function (i) { parts = parts.concat(spokenParts([t[i].runs], i)); });
       G.addSpeechParts(parts, { instant: true });
       G.surfaces.show(null);
     } else if (v.mode === 'narrative') {
@@ -355,7 +457,7 @@
       case 'echo':
         // docs/137 C2: an echo from a voice-led dialogue is shown where that dialogue is, on Narrative B.
         if (ev.surface && ev.surface !== 'dialogue') return present({ t: 'text', surface: ev.surface, paras: ev.paras });
-        G.addSpeechParts(ev.paras.reduce(function (a, p) { return a.concat(dialogueParts(p)); }, []));
+        G.addSpeechParts(spokenParts(ev.paras, shown));
         shown += ev.paras.length;
         setPhase('reply-beat');
         return later(G.layout.choices.feedback.send.beatMs, next);
@@ -395,8 +497,8 @@
   }
   // Form 27B-6 (game issue #27) ------------------------------------------------------------------
   var restarting = false;
-  // The SETTINGS display's chapter-printer switch (js/settings.js; ?noprinter still turns it off for development).
-  function printerOn() { return !!G.chapterTransition && (G.settings ? G.settings.printer() : !/[?&]noprinter\b/.test(location.search)); }
+  // The SETTINGS display's chapter-printer switch (js/settings.js).
+  function printerOn() { return !!G.chapterTransition && (G.settings ? G.settings.printer() : !dev('noprinter')); }
   // Every chapter this playthrough has entered, in arrival order (the incoming one last), from the transcript
   // the rules keep: only encountered chapters are ever printed. Titles and numbers are canonical metadata.
   function registerRows() {
@@ -414,6 +516,11 @@
       return preloadView(chapter).then(function () {
         applyView(view());
         return G.captureStage({ exclude: [root] });
+      }, function (err) {
+        // The chapter's art is lost (docs/126): the printer stays where it is, under the notice, and never goes on to a
+        // scene that is not there, whether it was playing, skipped or itself unavailable.
+        failed(err);
+        return new Promise(function () {});
       });
     };
   }
@@ -450,7 +557,7 @@
     return h ? G.preloadKeys([G.artKey.scene(h)]) : Promise.resolve();
   }
   function preloadView(chapter) {
-    return G.preloadChapter(chapter).then(preloadHeld);
+    return G.watch(G.preloadChapter(chapter).then(preloadHeld));
   }
   function fadeTick(now) {
     if (!fading) return;
@@ -484,7 +591,7 @@
       return next();
     }
     if (surface === 'dialogue') {
-      G.addSpeechParts(ev.paras.reduce(function (a, p) { return a.concat(dialogueParts(p)); }, []));
+      G.addSpeechParts(spokenParts(ev.paras, shown));
       shown += ev.paras.length;
       after = next;
       return setPhase('typing');
@@ -504,6 +611,7 @@
     // text up to the end of the held run.
     var hold = null;
     if (ev.hold && texts[ev.hold.para]) {
+      unheld = { entry: typingFrom + ev.hold.para, runs: ev.hold.run + 1 };
       hold = { ms: ev.hold.ms, prefix: G.narrationText(ev.paras[ev.hold.para].slice(0, ev.hold.run + 1)),
         index: texts.slice(0, ev.hold.para).filter(function (t) { return t !== ''; }).length };
     }
@@ -533,6 +641,7 @@
       setPhase('holding');
       later(h.ms, function () {
         var more = function () {
+          told();
           if (!rest.length) return afterGroup();
           G.surfaces.appendB(rest);
           after = afterGroup;
@@ -544,6 +653,11 @@
         setPhase('typing');
       });
     };
+  }
+  // The words after the hold are out: the notes have them too, open ones included.
+  function told() {
+    unheld = null;
+    if (G.ui.overlay) G.renderOverlay();
   }
   function afterGroup() {
     if (group && group.next < group.groups.length) return continueCard();
@@ -610,6 +724,7 @@
     var v = view();
     // A settled authored ending: a cause-specific presentation may open over it (feature-gated
     // review proof, js/end-presentation.js; off by default). It never steps the rules or saves.
+    if (v.end && fatality() && (!G.endPresentation || G.endPresentation.missing())) lateRecovery();
     if (v.end && G.endPresentation) {
       G.renderChoices(performance.now());
       // The key names the attempt too: dying again after a RETRY is a new ending to present.
@@ -630,6 +745,28 @@
     G.focusCard(0);
   }
 
+  // Is the state on a fatality? Asked of the story build itself (tools/story-import records the canonical death export's
+  // endings in it), which is there whenever the game is: never of the popups' configuration, which may be what did not
+  // load, and never of the ending having a cause, which a chapter's end and both surviving endings have too (docs/123).
+  function fatality() {
+    var list = G.storyBuild && G.storyBuild.fatalEnds;
+    return Array.isArray(list) && list.indexOf(G.state.chapter + ':' + G.state.node) !== -1;
+  }
+  // A fatality reached without the popups' configuration (it did not load at boot, js/end-presentation.js): ask for it once
+  // more, and otherwise say that RETRY and CHECKPOINT could not be loaded. The restore points are in the save either way.
+  // A visit the player chose not to save is offered no way back to the menu; every other visit is.
+  var RECOVERY = ['recovery', 'norecovery'];
+  function lateRecovery() {
+    var here = G.state;
+    var still = function () { return G.state === here && F.phase === 'choosing' && !modal(); };
+    var sorry = function () { if (still()) G.saveNotice.show(session === 'unsaved' ? 'norecovery' : 'recovery'); };
+    if (!G.endPresentation) return sorry();
+    G.endPresentation.ensure().then(function (ok) {
+      if (!ok) return sorry();
+      return G.decodeImages(G.endPresentation.bootImages()).then(function () { if (still()) ready(); });
+    }).catch(sorry);
+  }
+
   // Taking a card ---------------------------------------------------------------------------------
   var pendingEvents = null;
   F.choose = function (index) {
@@ -641,21 +778,50 @@
       pendingEvents = null;
       G.ui.motion = { kind: 'clear', start: performance.now() };
     } else {
+      if (session === 'saved' && !replaced && story.chapters[G.state.chapter].nodes[G.state.node].end && beginsAgain(card.id)) return beginAgain(index);
       commit({ choice: card.id });
       G.ui.motion = card.kind === 'spoken' ? { kind: 'send', index: index, start: performance.now() } : { kind: 'clear', start: performance.now() };
     }
     setPhase('sending');
     G.renderChoices(performance.now());
   };
+  // BEGIN AGAIN replaces the finished playthrough's record, so it is made ready as NEW GAME is (docs/120): the new visit
+  // is on file, and the finished one in the backup, before anything on the stage changes. When that cannot be done the
+  // ending stays as it is and the plate asks, NO first; only YES begins again, unsaved.
+  var replaced = false; // the step now being committed is on file already
+  function beginsAgain(id) { return Rules.step(story, G.state, { choice: id }).events.some(function (e) { return e.t === 'restart'; }); }
+  function beginAgain(index) {
+    if (writing || queued) return; // the ending itself is still being written (a few ms)
+    var input = { choice: G.ui.cards[index].id };
+    var r = Rules.step(story, G.state, input);
+    var text = Rules.serialize(story, r.state, { presented: shown, points: tracking ? Rules.trackPoints(story, points, G.state, input, r) : undefined });
+    writing = true;
+    setPhase('sending');
+    records().write(text, backupKey).then(function (w) {
+      writing = false;
+      setPhase('choosing');
+      if (w.ok) {
+        written();
+        replaced = true;
+        F.choose(index);
+        replaced = false;
+      } else if (w.why === 'changed') overtaken();
+      else G.saveNotice.show(w.intact ? 'kept' : 'unreachable', {
+        stay: function () { G.focusCard(index); },
+        unsaved: function () { setSession('unsaved'); F.choose(index); }
+      });
+    });
+  }
   // One committed rules step: the new state replaces the old at once and is saved; its events are
   // presented once the cards have gone.
   function commit(input) {
     var before = G.state;
     var r = Rules.step(story, G.state, input);
     G.state = r.state;
+    G.saveNotice.drop(RECOVERY); // said of the ending just left
     if (tracking) points = Rules.trackPoints(story, points, before, input, r);
     pendingEvents = r.events;
-    save();
+    if (!replaced) save();
     return r;
   }
   function delivered() {
@@ -720,18 +886,30 @@
       G.renderAll();
       return;
     }
+    var id = G.ui.inspector.id;
     G.ui.inspector = null;
     G.renderAll();
     refreshCards();
+    // Back to the item it was opened from, while it is there; otherwise the choices have the focus.
+    var slot = id && F.phase === 'choosing' && document.querySelector('#invWindow button[data-item="' + id + '"]');
+    if (slot && slot.style.display !== 'none') slot.focus({ preventScroll: true });
+  };
+  // Where the focus belongs when what covered the stage has gone: the choices, or the text being told.
+  F.focusHome = function () {
+    if (!G.state || modal()) return;
+    if (F.phase === 'choosing' && G.ui.cards.length) return G.focusCard(0);
+    (G.surfaces.mode() ? G.surfaces.focusTarget() : document.getElementById('speechText')).focus({ preventScroll: true });
   };
 
   F.utility = function (action) {
-    if (modal()) return;
+    if (modal() || !G.state) return; // no game behind the menu yet: nothing to note or file
     if (action === 'notes' || action === 'files') {
+      var inside = G.els.overlay.contains(document.activeElement);
       G.ui.overlay = G.ui.overlay === action ? null : action;
       G.ui.overlayScroll = action === 'notes' ? 1e9 : 0;
       G.renderOverlay();
       if (G.ui.overlay) G.els.overlay.focus({ preventScroll: true });
+      else if (inside) document.getElementById(action === 'notes' ? 'util-1' : 'util-2').focus({ preventScroll: true });
       return;
     }
     if (F.phase !== 'choosing') return;
@@ -753,7 +931,7 @@
       pendingEvents = null;
       r.events.forEach(function (ev) {
         if (ev.t === 'text') {
-          G.addSpeechParts(ev.paras.reduce(function (a, p) { return a.concat(dialogueParts(p)); }, []));
+          G.addSpeechParts(spokenParts(ev.paras, shown));
           shown += ev.paras.length;
         }
       });
@@ -800,6 +978,8 @@
   // Frame loop ------------------------------------------------------------------------------------
   function tick(now) {
     G.noticeTick(now);
+    // The visitor-record notice waits while an ending is told (its silence included) or a popup is open.
+    G.saveNotice.tick(now, F.phase === 'holding' || modal() || !!(story.chapters[G.state.chapter].nodes[G.state.node].end && F.phase !== 'choosing'));
     fadeTick(now);
     if (F.phase === 'typing') {
       var done = G.surfaces.mode() ? G.surfaces.typeTick(now) : G.typeTick(now);
@@ -827,29 +1007,36 @@
 
   F.syncInventory = function () {};
 
-  // Start: a saved game (restored, or carried over from an earlier content revision), or a new one.
-  F.start = function (opts) {
+  // Start: a saved game (restored, or carried over from an earlier content revision), or a new one, as made ready by
+  // F.prepare (the menu's choice) or here (no menu). Resolves { ok: false, why, status } when it was refused: nothing has
+  // been shown or written then, and js/main.js opens the menu for the player to decide.
+  F.start = function () {
     story = G.story;
     G.port = PORT;
-    storageKey = 'cyoa-save:' + story.id;
-    tracking = !!(G.endPresentation && G.endPresentation.enabled);
-    var loaded = loadSave(opts);
+    tracking = tracked();
+    return (visit ? Promise.resolve({ ok: true }) : prepareDirect()).then(function (r) { return r.ok ? showVisit() : r; });
+  };
+  function showVisit() {
+    var loaded = visit.loaded, b = visit.begun, refused = visit.refused;
+    visit = null;
     var events;
     if (loaded) {
       G.state = loaded.state;
       points = tracking ? loaded.points || null : null;
+      document.body.dataset.save = loaded.migrated ? 'migrated' : 'restored';
+      if (loaded.migrated) console.info('Saved game carried over from content version ' + loaded.migrated.from + ' to ' + loaded.migrated.to + (loaded.migrated.notes.length ? ': ' + loaded.migrated.notes.join(', ') : ''));
       if (loaded.pointsDropped) console.info('Restore points not kept: ' + loaded.pointsDropped.join('; '));
       var res = Rules.resume(story, G.state, loaded.cursor);
       shown = res.from;
       events = res.events;
     } else {
-      var b = Rules.begin(story, { seed: freshSeed() });
       G.state = b.state;
-      if (tracking) points = Rules.trackPoints(story, null, null, null, b);
+      points = tracking ? Rules.trackPoints(story, null, null, null, b) : null;
+      document.body.dataset.save = session !== 'saved' ? 'off' : refused ? 'refused' : 'new';
+      if (refused) document.body.dataset.saveReason = refused;
       shown = 0;
       // The opening's chapter / scene / mode are set up directly, without a fade.
       events = b.events.filter(function (e) { return ['chapter', 'scene', 'mode'].indexOf(e.t) === -1; });
-      save();
     }
     var fresh = !loaded;
     return preloadView(G.state.chapter).then(function () {
@@ -859,16 +1046,14 @@
       if (fresh && printerOn() && G.state.chapter === story.start) {
         pendingNewGame = true;
         printNewGame(function () { pendingNewGame = false; run(events); });
-        return;
-      }
-      run(events);
+      } else run(events);
+      return { ok: true };
     });
-  };
+  }
   F.begin = F.start;
   // A fresh seed per playthrough (docs/72 section 5.1); ?seed=<x> fixes it for QA.
   function freshSeed() {
-    var m = /[?&]seed=([a-z0-9]+)/i.exec(location.search);
-    if (m) return m[1];
+    if (dev('seed') && /^[a-z0-9]+$/i.test(G.dev.get('seed'))) return G.dev.get('seed');
     try {
       var a = new Uint32Array(2);
       window.crypto.getRandomValues(a);
@@ -886,6 +1071,9 @@
   // EXIT (owner follow-up on PR #41, 2026-12-06): back to the main menu, the game kept exactly as autosaved after its
   // last committed step (nothing is written). Offered on an ending only while the game is being saved and the story's
   // menu exists; the menu's CONTINUE then resumes the save as a reload does, RETRY and CHECKPOINT included.
+  function storage() {
+    try { return window.localStorage; } catch (e) { return null; }
+  }
   function exitAvailable() {
     return !!view().end && saving && !!story.save && !!storage() && !!G.mainMenu && !!G.storyMode;
   }
@@ -917,6 +1105,7 @@
     G.setChoices([]);
     G.state = r.state;
     points = r.points;
+    G.saveNotice.drop(RECOVERY);
     var res = Rules.resume(story, G.state, r.cursor);
     shown = res.from;
     save();
@@ -944,7 +1133,7 @@
       else if (G.ui.overlay) F.utility(G.ui.overlay);
       return;
     }
-    if ((e.key === 'Enter' || e.key === ' ') && F.phase === 'typing' && !e.target.closest('button')) {
+    if ((e.key === 'Enter' || e.key === ' ') && F.phase === 'typing' && !e.defaultPrevented && !e.target.closest('button')) {
       e.preventDefault();
       F.skip();
     }

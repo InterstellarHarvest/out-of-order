@@ -91,7 +91,7 @@
     "gardener_choices": {
       "mode": "narrative",
       "scene": "biology_park/groundskeeper",
-      "text": "The machine presents a soil bin, a feeder full of seedlings, and a small inspection window. Its planting arms already measure the room.",
+      "text": "The machine presents a soil hopper, a feeder full of seedlings, and a small inspection window. The packing arms make a practice stroke. The floor shakes.",
       "choices": [
         {
           "id": "examine_landscape_performance",
@@ -144,7 +144,7 @@
     "gardener_review": {
       "mode": "narrative",
       "scene": "biology_park/groundskeeper",
-      "text": "A display proudly reports 178 percent habitat compliance. Under the figures is a warning: HUMAN OFFICE BOUNDARIES EXCEEDED. The machine seems delighted by both numbers.",
+      "text": "A display proudly reports 178 percent habitat compliance. Under the figures is a warning: HUMAN OFFICE BOUNDARIES EXCEEDED. The machine seems delighted by both.",
       "choices": [
         {
           "id": "request_zero_compliance_review",
@@ -445,7 +445,7 @@
     "spore_garden": {
       "mode": "narrative",
       "scene": "biology_park/spore_garden",
-      "text": "A clearing opens in the jungle. Beautiful pale blooms release clouds of fine green spores. A dead ventilation fan wears a sign: RESPIRATORY EXPOSURE ADVISORY. A more distant maintenance walkway has lost several sections.",
+      "text": "A clearing opens in the jungle. Beautiful pale blooms release clouds of fine green spores. A motionless ventilation fan wears a sign: RESPIRATORY EXPOSURE ADVISORY. A more distant maintenance walkway has lost several sections.",
       "choices": [
         {
           "id": "cross_spore_cloud_direct",
@@ -2021,7 +2021,17 @@
     "public_exit_staging": {
       "mode": "narrative",
       "scene": "biology_park/public_exit",
-      "text": "A personnel exit leads back toward the main Exposition. Beside the steel door hangs a closed first-aid box with a botanical exposure pictogram. The seal on its hinged lid looks old.",
+      "text": [
+        {
+          "if": {
+            "flag": "public_kit_handled"
+          },
+          "text": "The personnel exit leads back to the main Exposition."
+        },
+        {
+          "text": "A personnel exit leads back toward the main Exposition. Beside the steel door hangs a closed first-aid box with a botanical exposure pictogram. The seal on its hinged lid looks old."
+        }
+      ],
       "choices": [
         {
           "id": "open_public_wall_aid",
@@ -2061,13 +2071,41 @@
               }
             ]
           },
-          "effects": {
-            "take": [
-              "botanical_antidote_public"
-            ]
-          },
+          "effects": [
+            {
+              "if": {
+                "flag": "spore_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "if": {
+                "flag": "thorn_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "take": [
+                "botanical_antidote_public"
+              ]
+            }
+          ],
           "pass": {
-            "result": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination.",
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ],
             "effects": {
               "set": {
                 "spore_infected": false,
@@ -2076,7 +2114,17 @@
             }
           },
           "fail": {
-            "result": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ]
           }
         }
       }
@@ -2084,7 +2132,17 @@
     "maintenance_exit_staging": {
       "mode": "narrative",
       "scene": "biology_park/maintenance_exit",
-      "text": "The maintenance exit is an unadorned steel door. Next to it sits an industrial decontamination locker, long neglected but still sealed. It is not the public first-aid box.",
+      "text": [
+        {
+          "if": {
+            "flag": "maintenance_kit_handled"
+          },
+          "text": "The steel maintenance door leads out of Biology Park."
+        },
+        {
+          "text": "The maintenance exit is an unadorned steel door. Next to it sits an industrial decontamination locker, long neglected but still sealed."
+        }
+      ],
       "choices": [
         {
           "id": "open_maintenance_aid",
@@ -2124,13 +2182,41 @@
               }
             ]
           },
-          "effects": {
-            "take": [
-              "botanical_antidote_maintenance"
-            ]
-          },
+          "effects": [
+            {
+              "if": {
+                "flag": "spore_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "if": {
+                "flag": "thorn_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "take": [
+                "botanical_antidote_maintenance"
+              ]
+            }
+          ],
           "pass": {
-            "result": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination.",
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ],
             "effects": {
               "set": {
                 "spore_infected": false,
@@ -2139,7 +2225,17 @@
             }
           },
           "fail": {
-            "result": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ]
           }
         }
       }
@@ -2147,7 +2243,17 @@
     "customs_exit": {
       "mode": "narrative",
       "scene": "biology_park/agricultural_customs",
-      "text": "Agricultural Customs has cleared your departure. Beside the shipment gate stands an inspection alcove with a small botanical-exposure treatment dispenser. You are free to pass, but the dispenser is optional.",
+      "text": [
+        {
+          "if": {
+            "flag": "customs_kit_handled"
+          },
+          "text": "Agricultural Customs has cleared your departure. The shipment gate is open."
+        },
+        {
+          "text": "Agricultural Customs has cleared your departure. Beside the shipment gate stands an inspection alcove with a small botanical-exposure treatment dispenser. You are free to pass, but the dispenser is optional."
+        }
+      ],
       "choices": [
         {
           "id": "open_customs_aid",
@@ -2187,13 +2293,41 @@
               }
             ]
           },
-          "effects": {
-            "take": [
-              "botanical_antidote_customs"
-            ]
-          },
+          "effects": [
+            {
+              "if": {
+                "flag": "spore_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "if": {
+                "flag": "thorn_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "take": [
+                "botanical_antidote_customs"
+              ]
+            }
+          ],
           "pass": {
-            "result": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination.",
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ],
             "effects": {
               "set": {
                 "spore_infected": false,
@@ -2202,7 +2336,17 @@
             }
           },
           "fail": {
-            "result": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ]
           }
         }
       }
@@ -2223,6 +2367,24 @@
           "id": "use_public_from_open_kit",
           "kind": "action",
           "text": "USE THE ANTIDOTE DIRECTLY FROM THE OPEN KIT.",
+          "effects": [
+            {
+              "if": {
+                "flag": "spore_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "if": {
+                "flag": "thorn_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            }
+          ],
           "check": {
             "id": "ch2_public_kit_direct",
             "sides": 6,
@@ -2258,6 +2420,17 @@
                   "thorn_infected": false
                 }
               }
+            ],
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
             ]
           },
           "fail": {
@@ -2267,7 +2440,18 @@
                 "public_kit_handled": true,
                 "public_kit_spent": true
               }
-            }
+            },
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ]
           }
         },
         {
@@ -2299,12 +2483,30 @@
       "mode": "focus",
       "scene": "biology_park/public_exit",
       "focus": "biology_park/public_exit/aid_box_open",
-      "text": "You lift the folded label.\n\nANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION: 1977.\n\nThe medicine is decades out of date. The quality of this supply is uncertain; the infection may be too well established for it to work.",
+      "text": "You lift the folded label.\n\nANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION STATUS: LONG OVERDUE.\n\nThe medicine is decades out of date. If anything has taken root, it may be too well established for the medicine to work.",
       "choices": [
         {
           "id": "use_public_after_read",
           "kind": "action",
           "text": "USE THE EXPIRED ANTIDOTE ANYWAY.",
+          "effects": [
+            {
+              "if": {
+                "flag": "spore_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "if": {
+                "flag": "thorn_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            }
+          ],
           "check": {
             "id": "ch2_public_kit_read_use",
             "sides": 6,
@@ -2340,6 +2542,17 @@
                   "thorn_infected": false
                 }
               }
+            ],
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
             ]
           },
           "fail": {
@@ -2349,7 +2562,18 @@
                 "public_kit_handled": true,
                 "public_kit_spent": true
               }
-            }
+            },
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ]
           }
         },
         {
@@ -2393,6 +2617,24 @@
           "id": "use_maintenance_from_open_kit",
           "kind": "action",
           "text": "USE THE ANTIDOTE DIRECTLY FROM THE OPEN KIT.",
+          "effects": [
+            {
+              "if": {
+                "flag": "spore_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "if": {
+                "flag": "thorn_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            }
+          ],
           "check": {
             "id": "ch2_maintenance_kit_direct",
             "sides": 6,
@@ -2428,6 +2670,17 @@
                   "thorn_infected": false
                 }
               }
+            ],
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
             ]
           },
           "fail": {
@@ -2437,7 +2690,18 @@
                 "maintenance_kit_handled": true,
                 "maintenance_kit_spent": true
               }
-            }
+            },
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ]
           }
         },
         {
@@ -2469,12 +2733,30 @@
       "mode": "focus",
       "scene": "biology_park/maintenance_exit",
       "focus": "biology_park/maintenance_exit/decontamination_kit_open",
-      "text": "You lift the folded label.\n\nANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION: 1969.\n\nThe medicine is decades out of date. The quality of this supply is uncertain; the infection may be too well established for it to work.",
+      "text": "You lift the folded label.\n\nANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION STATUS: LONG OVERDUE.\n\nThe medicine is decades out of date. If anything has taken root, it may be too well established for the medicine to work.",
       "choices": [
         {
           "id": "use_maintenance_after_read",
           "kind": "action",
           "text": "USE THE EXPIRED ANTIDOTE ANYWAY.",
+          "effects": [
+            {
+              "if": {
+                "flag": "spore_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "if": {
+                "flag": "thorn_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            }
+          ],
           "check": {
             "id": "ch2_maintenance_kit_read_use",
             "sides": 6,
@@ -2510,6 +2792,17 @@
                   "thorn_infected": false
                 }
               }
+            ],
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
             ]
           },
           "fail": {
@@ -2519,7 +2812,18 @@
                 "maintenance_kit_handled": true,
                 "maintenance_kit_spent": true
               }
-            }
+            },
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ]
           }
         },
         {
@@ -2563,6 +2867,24 @@
           "id": "use_customs_from_open_kit",
           "kind": "action",
           "text": "USE THE ANTIDOTE DIRECTLY FROM THE OPEN KIT.",
+          "effects": [
+            {
+              "if": {
+                "flag": "spore_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "if": {
+                "flag": "thorn_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            }
+          ],
           "check": {
             "id": "ch2_customs_kit_direct",
             "sides": 6,
@@ -2598,6 +2920,17 @@
                   "thorn_infected": false
                 }
               }
+            ],
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
             ]
           },
           "fail": {
@@ -2607,7 +2940,18 @@
                 "customs_kit_handled": true,
                 "customs_kit_spent": true
               }
-            }
+            },
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ]
           }
         },
         {
@@ -2639,12 +2983,30 @@
       "mode": "focus",
       "scene": "biology_park/agricultural_customs",
       "focus": "biology_park/agricultural_customs/exposure_dispenser_open",
-      "text": "You lift the folded label.\n\nANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION: 1981.\n\nThe medicine is decades out of date. The quality of this supply is uncertain; the infection may be too well established for it to work.",
+      "text": "You lift the folded label.\n\nANTIDOTE FOR EXPERIMENTAL BOTANICAL EXPOSURE. EXPIRATION STATUS: LONG OVERDUE.\n\nThe medicine is decades out of date. If anything has taken root, it may be too well established for the medicine to work.",
       "choices": [
         {
           "id": "use_customs_after_read",
           "kind": "action",
           "text": "USE THE EXPIRED ANTIDOTE ANYWAY.",
+          "effects": [
+            {
+              "if": {
+                "flag": "spore_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            },
+            {
+              "if": {
+                "flag": "thorn_infected"
+              },
+              "set": {
+                "ch2_dosed_while_infected": true
+              }
+            }
+          ],
           "check": {
             "id": "ch2_customs_kit_read_use",
             "sides": 6,
@@ -2680,6 +3042,17 @@
                   "thorn_infected": false
                 }
               }
+            ],
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The injector clicks and empties. The unsettling biological sensations fade. An indicator confirms complete reversal of botanical contamination."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
             ]
           },
           "fail": {
@@ -2689,7 +3062,18 @@
                 "customs_kit_handled": true,
                 "customs_kit_spent": true
               }
-            }
+            },
+            "result": [
+              {
+                "if": {
+                  "flag": "ch2_dosed_while_infected"
+                },
+                "text": "The expired medicine has no effect. The troubling biological signs remain exactly as they were."
+              },
+              {
+                "text": "The injector clicks. You feel exactly as you did before, only punctured."
+              }
+            ]
           }
         },
         {
@@ -2758,9 +3142,29 @@
             "flagIs": [
               "ch2_exit_route",
               "appeal_biological"
-            ]
+            ],
+            "flag": "spore_infected"
           },
           "text": "The legal cultivation order is cancelled. Whether the growth inside you has agreed to the same arrangement is less certain. You reach the Exposition concourse."
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch2_exit_route",
+              "appeal_biological"
+            ],
+            "flag": "thorn_infected"
+          },
+          "text": "The legal cultivation order is cancelled. Whether the growth inside you has agreed to the same arrangement is less certain. You reach the Exposition concourse."
+        },
+        {
+          "if": {
+            "flagIs": [
+              "ch2_exit_route",
+              "appeal_biological"
+            ]
+          },
+          "text": "The legal cultivation order is cancelled. You reach the Exposition concourse."
         },
         {
           "if": {

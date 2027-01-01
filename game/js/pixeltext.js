@@ -41,13 +41,63 @@
     return images[name];
   };
 
+  // Recovery (docs/126): the page's own notice, when there is one (game/index.html; the polish lab has none).
+  var RECOVERY = window.CYOA_RECOVERY || null;
+  var RETRY_MS = RECOVERY ? RECOVERY.policy.retryMs : [600, 1800];
+  // A wait the game cannot go on without: the player is told if nothing at all arrives for too long.
+  G.watch = function (p) { return RECOVERY ? RECOVERY.watch(p) : p; };
+  // Something required is lost for good (js/main.js, js/story-flow.js).
+  G.lost = function (err) { if (RECOVERY) RECOVERY.fail(err); };
+  function arrived() { if (RECOVERY) RECOVERY.progress(); }
+  // One image, once: resolves with the decoded element, rejects with the reason.
+  function loadOnce(url) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { img.decode().then(function () { resolve(img); }, function () { reject('undecodable'); }); };
+      img.onerror = function () { reject('missing'); };
+      img.src = url;
+    });
+  }
+  // The file again, whole and past any cached refusal; the image that follows (and every element drawn from the same url)
+  // reads what this leaves in the cache. A page opened from disk has no fetch for it, and simply loads the image again.
+  function refresh(url) {
+    if (!window.fetch || !/^https?:$/.test(location.protocol)) return Promise.resolve();
+    return fetch(url, { cache: 'reload' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.arrayBuffer();
+    }).then(function () {}, function () { throw 'missing'; });
+  }
+  // One image, asked for again after each pause in `waits`; then its last reason. No attempt is ever cached.
+  function loadImage(url, waits, n) {
+    return (n ? refresh(url) : Promise.resolve()).then(function () { return loadOnce(url); }).then(function (img) { arrived(); return img; }, function (reason) {
+      arrived();
+      if (n >= waits.length) throw reason;
+      return new Promise(function (r) { setTimeout(r, waits[n]); }).then(function () { return loadImage(url, waits, n + 1); });
+    });
+  }
+
+  // The same file under two names (one picture in two scenes, say) is asked for once, retries included (docs/130): the second
+  // name waits, then takes its own element from what the first left in the cache. Nothing is kept once the first is settled.
+  var asking = {}; // url -> { done, tries }
+  function loadShared(url, waits) {
+    var own = function () { return loadImage(url, waits, 0); };
+    var first = asking[url];
+    if (first) return first.done.then(own, function (reason) { if (first.tries < waits.length) return own(); throw reason; });
+    var over = function () { delete asking[url]; };
+    asking[url] = { done: own(), tries: waits.length };
+    asking[url].done.then(over, over);
+    return asking[url].done;
+  }
+
   // Decodes exactly `list` ([{ name, url }]) into the one image cache that G.image reads (engine S3,
   // docs/83). A name already decoded, or still decoding, from the same url is reused and never
   // requested again; a name already bound to a different url is refused. Resolves with
   // { requested, reused } (image names) once every image has decoded. If any image cannot be
   // used, it waits for the rest and then rejects once, with every failure in `err.failures`
-  // ([{ name, url, reason }]) and in the message ('Missing image: <url>' as before for one).
-  G.decodeImages = function (list) {
+  // ([{ name, url, reason }]) and in the message ('Missing image: <url>' as before for one). An image that fails is asked
+  // for twice more first (docs/126); opts.retry false: once only, for a caller with a recovery of its own (the printer).
+  G.decodeImages = function (list, opts) {
+    var waits = opts && opts.retry === false ? [] : RETRY_MS;
     var requested = [];
     var reused = [];
     return Promise.all(list.map(function (item) {
@@ -64,21 +114,14 @@
       }
       requested.push(item.name);
       bound[item.name] = item.url;
-      pending[item.name] = new Promise(function (resolve) {
-        var img = new Image();
-        img.onload = function () {
-          images[item.name] = img;
-          img.decode().then(done, done);
-        };
-        img.onerror = function () {
-          delete bound[item.name]; // a later call may try again
-          done({ name: item.name, url: item.url, reason: 'missing' });
-        };
-        function done(failure) {
-          delete pending[item.name];
-          resolve(failure && failure.reason ? failure : null);
-        }
-        img.src = item.url;
+      pending[item.name] = loadShared(item.url, waits).then(function (img) {
+        images[item.name] = img;
+        delete pending[item.name];
+        return null;
+      }, function (reason) {
+        delete bound[item.name]; // a later call may try again
+        delete pending[item.name];
+        return { name: item.name, url: item.url, reason: reason };
       });
       return pending[item.name];
     })).then(function (results) {

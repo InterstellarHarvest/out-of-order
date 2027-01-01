@@ -218,7 +218,7 @@ module.exports = function ch07Starts({ story, Rules, prior, log }) {
   }
   for (const pre of Object.keys(N).filter((id) => N[id].choices.some((c) => c.to === 'ch7_final_exit'))) {
     T.push({ id: 'ch7-exit-via-' + slug(pre), group: 'Chapter 7 surviving exit (real playthroughs)', label: 'CH7 EXIT VIA ' + big(pre.replace(/^ch7_/, '')),
-      note: 'stands on ' + pre + '; the next card reaches ch7_final_exit (END CHAPTER 7, BEGIN AGAIN)', before: [pre], hit: (b, i, t) => b.node === pre && t.node === 'ch7_final_exit' });
+      note: 'stands on ' + pre + '; the next card reaches ch7_final_exit (CONTINUE into Chapter 8)', before: [pre], hit: (b, i, t) => b.node === pre && t.node === 'ch7_final_exit' });
   }
   // Owner ruling 1: the two texts drawn with a glyph fallback (the taxi fare sign's cent, the empty manual toilet's asterisk).
   for (const [id, what] of [['ch7_taxi_fare_sign', 'cent'], ['ch7_car_manual_empty', 'asterisk']]) T.push({ id: 'ch7-glyph-' + what, group: 'Chapter 7 glyph fallbacks (owner ruling 1, real playthroughs)', label: 'CH7 GLYPH ' + what.toUpperCase() + ' AT ' + big(id.replace(/^ch7_/, '')),

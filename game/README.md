@@ -1,15 +1,20 @@
-# Reception vertical slice (M2)
+# Reception fixture (M2, historical)
 
-The first playable slice of *Out of Order*, bounded by
-`docs/47_M2_RECEPTION_VERTICAL_SLICE_CHARTER.md`. One location, one receptionist, one item.
-The checkpoint report (route graph, state, placeholders, QA, open decisions) is
-`docs/48_M2_RECEPTION_SLICE_CHECKPOINT_01.md`.
+**To play the game, read the [player guide](../README.md) or [play Out of Order in your browser](https://interstellarharvest.github.io/out-of-order/).**
 
-## Play it
+This page documents the reception slice: the first playable piece of *Out of Order*, now kept only as a
+regression fixture for the tests. One location, one receptionist, one item. It was bounded by
+`docs/47_M2_RECEPTION_VERTICAL_SLICE_CHARTER.md`; its checkpoint report (route graph, state, placeholders,
+QA, open decisions) is `docs/48_M2_RECEPTION_SLICE_CHECKPOINT_01.md`.
 
-Online: <https://interstellarharvest.github.io/out-of-order/> (main, Prologue through Chapter 9, the final chapter; it updates after QA passes on main: `.github/workflows/pages.yml`).
+It is written as of M2. "The game", "not yet used" and "current" below mean the slice at that time. The game
+today is the imported story, Prologue through Chapter 9, on the story-v2 engine described further down.
 
-Locally: open `game/index.html` in Chrome or Firefox (double-click works; no server, install or build).
+## Open the fixture
+
+In a checkout only: `game/index.html?story=reception`, in Chrome or Firefox. Without the switch the page opens
+today's game. The public site has no such switch.
+
 Keep it inside the repository: it loads the approved art and the layout lab's data by relative path.
 Or, from the repository root:
 
@@ -17,14 +22,18 @@ Or, from the repository root:
 python3 -m http.server 8137
 ```
 
-then open <http://localhost:8137/game/index.html>.
+then open <http://localhost:8137/game/index.html?story=reception>.
+
+### How the slice behaved (M2)
+
+For the controls of today's game, see the [player guide](../README.md).
 
 - Click the dialogue box (or press Enter/Space) to finish a line. Scroll it to read back.
 - Pick a card by clicking it, or with the arrow keys and Enter. Scroll long choice lists with the wheel or the thumb.
 - Click an item in the inventory (or press Enter / Space on its focused slot) to inspect it. Nothing else opens an item: holding a single item never makes it a target (docs/64). READ, SHOW or USE and a blank button replace the buttons there; the X, Esc or activating the item again closes it.
 - The first utility button in conversation is the **context action**, an optional thing to do in the current situation, defined in content (docs/64). At reception it is OBSERVE (WATCH glyph): it adds a parenthesised, unspoken observation to the history and NOTES, once per encounter, without advancing the conversation.
 - A button whose action is not available here keeps its glyph unlit, does not press, and its tooltip says why: the label as is on the first line, the reason on a second, smaller line (the Labels face at half size; `G.TUNING.tooltip.reasonFace` / `reasonGapY`).
-- Keyboard focus on a choice brings out the brass tab at the card's left edge; the mouse never does.
+- In M2, keyboard focus on a choice brought out the brass tab at the card's left edge; the mouse never did. It was removed after the playtest (docs/53): choices carry no marker.
 - NOTES shows everything said so far; FILES shows your case file. Press the button again or Esc to close.
 
 ## Files
@@ -37,7 +46,10 @@ then open <http://localhost:8137/game/index.html>.
 | `js/stage.js` | Presentation: the art registry `G.ART` (engine S3, docs/83), dialogue box and history, choice cards and thumb, inventory, utility buttons and tooltip, inspector, NOTES/FILES, objective. |
 | `js/pixeltext.js` | Asset paths, the one image cache (`G.decodeImages`, `G.loadImages`, `G.image`) and bitmap text (ported from the lab's `core.js`). |
 | `js/placeholders.js` | Labelled grey dev placeholders, drawn at runtime: only development safety paths now (QA-only slot art, inspect-art fallback). |
-| `js/main.js` | Boot (registers the story's art, decodes everything the stage draws), `G.preloadChapter`, and fit-to-window scaling. `?qa` in the URL exposes QA-only hooks. |
+| `js/save-store.js` | The saved game on disk (docs/120): the only file that reads, backs up or writes it. A record is replaced only after its bytes are in the backup and read back; a tab writes only over the record it last read or wrote, inside one origin-wide IndexedDB transaction. |
+| `js/save-notice.js` | The plate that tells the player a visit is not being saved, is saved again, or was overtaken by another tab (docs/120). |
+| `js/dev-switches.js` | Development switches in the address (`?nomenu`, `?new`, `?nosave`, `?seed=`, `?noprinter`, `?nodeathpopups`, `?story=reception`, `?qa`). Local pages only, and left out of the public site by `tools/pages/site.js` (docs/120). |
+| `js/main.js` | Boot (registers the story's art, decodes everything the stage draws), `G.preloadChapter`, and fit-to-window scaling. `?qa` (a development switch, reception slice only) exposes QA-only hooks. |
 | `qa/validate_route.js` | Node route/state validation: `node game/qa/validate_route.js` (`--v2`: the same checks on the story-v2 engine) |
 | `qa/validate_story.js` | Node story-v2 validation (docs/74): reception compatibility, the fixture, checks, saves, mutants: `node game/qa/validate_story.js` |
 | `qa/validate_assets.js` | Asset contract (docs/72 EF-A1-A3, docs/83): registration, files and PNG class sizes, production paths, the boot list, negative controls: `node game/qa/validate_assets.js`; `--browser` (with `NODE_PATH="$(npm root -g)"`) adds the runtime registry and `G.preloadChapter` in Chromium and Firefox |
@@ -113,7 +125,7 @@ then open <http://localhost:8137/game/index.html>.
 without a card, unreachable nodes, choices or text variants nobody can see, any reachable state with
 no available choice, any state from which the ending cannot be reached, and undrawable characters.
 
-## Story-v2 engine (engine v0 S1 + S2, not yet used by the game)
+## Story-v2 engine (engine v0 S1 + S2, not yet used by the game in M2; today's game runs on it)
 
 `js/rules.js` also holds the general engine from docs/72: the `cyoa-story-v2` schema (chapters,
 dialogue / narrative B / focus A nodes, typed text and choices, conditional effects, Focus return,

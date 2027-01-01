@@ -47,6 +47,11 @@ const SUITES = [
   { id: 'printer_preload', script: 'game/qa/run_printer_preload_qa.js', results: ['game/qa/printer_preload_qa_results.json'], screenshots: ['game/qa/printer_preload_screenshots'] },
   { id: 'locked_cards', script: 'game/qa/run_locked_cards_qa.js', results: ['game/qa/locked_cards_qa_results.json'], screenshots: ['game/qa/locked_cards_screenshots'] },
   { id: 'main_menu', script: 'game/qa/run_main_menu_qa.js', results: ['game/qa/main_menu_qa_results.json'], screenshots: ['game/qa/main_menu_screenshots'] },
+  { id: 'save_integrity', script: 'game/qa/run_save_integrity_qa.js', results: ['game/qa/save_integrity_qa_results.json'], screenshots: ['game/qa/save_integrity_screenshots'] },
+  { id: 'asset_recovery', script: 'game/qa/run_asset_recovery_qa.js', results: ['game/qa/asset_recovery_qa_results.json'], screenshots: ['game/qa/asset_recovery_screenshots'] },
+  { id: 'accessibility', script: 'game/qa/run_accessibility_qa.js', results: ['game/qa/accessibility_qa_results.json'], screenshots: ['game/qa/accessibility_screenshots'] },
+  { id: 'loading_layout', script: 'game/qa/run_loading_layout_qa.js', results: ['game/qa/loading_layout_qa_results.json'], screenshots: ['game/qa/loading_layout_screenshots'] },
+  { id: 'editorial_revision', script: 'game/qa/run_editorial_revision_qa.js', results: ['game/qa/editorial_qa_results.json'], screenshots: ['game/qa/editorial_screenshots'] },
   { id: 'ch05', script: 'game/qa/run_ch05_qa.js', results: ['game/qa/ch05_qa_results.json'], screenshots: ['game/qa/ch05_screenshots'] },
   { id: 'ch06', script: 'game/qa/run_ch06_qa.js', results: ['game/qa/ch06_qa_results.json'], screenshots: ['game/qa/ch06_screenshots'] },
   { id: 'ch06_inventory', script: 'game/qa/run_ch06_inventory_qa.js', results: ['game/qa/ch06_inventory_qa_results.json'], screenshots: ['game/qa/ch06_inventory_screenshots'] },
@@ -114,6 +119,7 @@ function main() {
     try {
       const j = JSON.parse(fs.readFileSync(abs, 'utf8'));
       for (const k of ['total', 'passed', 'failed']) if (typeof j[k] === 'number') entry[k] = j[k];
+      if (j.complete === false) entry.incomplete = true; // a suite cut short (game/qa/suite-results.js)
     } catch (_) { entry.parseError = true; }
     return entry;
   });
@@ -190,7 +196,7 @@ function main() {
     ...suites.map(s => `| \`${s.id}\` | ${s.outcome} | ${s.screenshots.map(d => '`' + d + '`').join(' ')} |`),
     '',
     '| Results file | Origin | Passed / total |', '|---|---|---|',
-    ...results.map(r => `| \`${r.path}\` | ${r.present ? r.origin : 'missing'} | ${r.total != null ? (r.passed != null ? r.passed : '?') + ' / ' + r.total : ''} |`),
+    ...results.map(r => `| \`${r.path}\` | ${r.present ? r.origin : 'missing'} | ${r.total != null ? (r.passed != null ? r.passed : '?') + ' / ' + r.total : ''}${r.incomplete ? ' INCOMPLETE' : ''} |`),
     ''
   ];
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');

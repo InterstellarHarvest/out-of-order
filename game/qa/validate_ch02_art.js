@@ -40,7 +40,10 @@ const ART = JSON.parse(fs.readFileSync(path.join(ROOT, 'story/artwork.draft.json
 const LOCK = JSON.parse(fs.readFileSync(path.join(ROOT, 'story/canon.lock.json'), 'utf8'));
 const SIZE = { scene: [314, 206], 'portrait-background': [564, 278], portrait: [564, 278], focus: [564, 278], 'item-slot': [96, 96], 'item-inspect': [565, 451], 'death-screen': [314, 206] };
 const COLOR = { scene: 'RGB', 'portrait-background': 'RGB', focus: 'RGB', 'item-inspect': 'RGB', 'death-screen': 'RGB', portrait: 'RGBA', 'item-slot': 'RGBA' };
-const byPath = new Map(PROV.images.map((r) => [r.path, r]));
+// Final release correction FR47 (docs/121): the Groundskeeper scene was corrected at the same path. The docs/108 record stays
+// as approved; every file, source and build check below expects the corrected bytes for it.
+const IMAGES = require('./final_release.js').current(PROV.images);
+const byPath = new Map(IMAGES.map((r) => [r.path, r]));
 
 // 1. Intake ----------------------------------------------------------------------------------------
 check('intake', 'the provenance record pins 50 images (docs/108: 50 approved Chapter 2 records)', PROV.schema === 'cyoa-art-provenance-v1' && PROV.images.length === 50 && byPath.size === 50, PROV.images.length);
@@ -50,7 +53,7 @@ check('intake', '28 scenes, 2 portrait backgrounds, 2 portraits, 5 item slots, 5
   JSON.stringify(kinds) === JSON.stringify({ 'death-screen': 5, focus: 3, 'item-inspect': 5, 'item-slot': 5, 'portrait-background': 2, portrait: 2, scene: 28 }), kinds);
 const localCommit = (c) => { try { execFileSync('git', ['-C', ROOT, 'cat-file', '-e', c + '^{commit}'], { stdio: 'ignore' }); return true; } catch (_) { return false; } };
 let sourceChecked = 0;
-for (const r of PROV.images) {
+for (const r of IMAGES) {
   const f = path.join(ROOT, r.path);
   if (!fs.existsSync(f)) { check('intake', r.path + ' exists', false); continue; }
   const b = fs.readFileSync(f);
@@ -78,7 +81,7 @@ function record(key) {
   if (group === 'deathScreens') return ART.deathScreens[rest];
   return null;
 }
-for (const r of PROV.images) {
+for (const r of IMAGES) {
   const rec = record(r.key);
   check('registry', r.key + ' is registered at ' + r.path + ' with a selected status', rec && rec.assetPath === r.path && ['approved', 'integrated'].includes(rec.status) && rec.dimensions === r.width + 'x' + r.height,
     rec && { assetPath: rec.assetPath, status: rec.status, dimensions: rec.dimensions });
@@ -97,7 +100,7 @@ Object.entries(a.focus).forEach(([id, f]) => { if (f && typeof f === 'object') f
 Object.entries(story.items).forEach(([id, it]) => { pathOf['item:' + id] = it.slotArt; pathOf['inspect:' + id] = it.inspectArt; });
 const storyPaths = new Set(Object.values(pathOf).filter(Boolean));
 const deathCh2 = DEATHS.entries.filter((e) => e.id.startsWith('chapter-02:'));
-for (const r of PROV.images) {
+for (const r of IMAGES) {
   if (r.kind === 'death-screen') {
     const e = deathCh2.find((x) => x.artId === r.key.slice('deathScreens:'.length));
     check('registry', r.key + ': the death runtime hands the popup exactly this file and hash', e && e.art && e.art.path === r.path && e.art.sha256 === r.sha256 && e.art.scale === 2 && JSON.stringify(e.art.size) === '[314,206]', e);

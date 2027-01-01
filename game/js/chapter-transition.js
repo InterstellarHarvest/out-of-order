@@ -161,6 +161,9 @@
   // printer is not shown at all (never a partial sheet): the incoming frame is laid out and onDone reports
   // { skipped: true, unavailable: true }, so the boundary completes exactly as a skip does. Space, Enter, Escape or a
   // press while the art loads is a skip, as it is once the printer shows.
+  // Artwork still not here after ART_MS is given up in the same way: a request nobody answers must not hold the player
+  // (docs/126). The loader's own retries are not added to this one.
+  var ART_MS = 20000;
   var waiting = null; // { opts, skip } while the transition artwork decodes
   function artFor(opts) {
     return [PAPER, PRINTER].concat(opts.from === 'menu' ? [MENU] : [])
@@ -199,7 +202,7 @@
     document.addEventListener('pointerdown', onPress, true);
     waiting = w;
     document.body.dataset.printerArt = 'loading';
-    var prepare = function () { return Promise.all(list.map(verify)).then(function () { return G.decodeImages(list); }); };
+    var prepare = function () { return Promise.all(list.map(verify)).then(function () { return G.decodeImages(list, { retry: false }); }); };
     var retry = function (err) {
       console.warn('Form 27B-6 artwork not ready (' + err.message + '); retrying once');
       return new Promise(function (r) { setTimeout(r, 1000); }).then(prepare);
@@ -207,11 +210,12 @@
     // The overlay's own <img> elements are decoded too, before it is mounted: the shared decode above normally makes
     // that immediate, but an image the HTTP cache did not keep is fetched again, and must be whole before it shows.
     var built = null;
-    return prepare().catch(retry).then(function () {
+    var limit = new Promise(function (_, no) { setTimeout(function () { no(new Error('nothing after ' + ART_MS / 1000 + ' s')); }, ART_MS); });
+    return Promise.race([limit, prepare().catch(retry).then(function () {
       if (waiting !== w) return null;
       built = start(opts);
       return built.decoded;
-    }).then(function () {
+    })]).then(function () {
       if (waiting !== w || !built) return null;
       waiting = null; w.drop();
       document.body.dataset.printerArt = 'ready';
@@ -308,6 +312,7 @@
     return { decoded: decoded, mount: mount };
     function mount() {
     stageEl.appendChild(root);
+    var release = G.isolate ? G.isolate(root) : function () {};
     var lengths = rows.map(function (row) { return row.strokes.map(function (p) { var len = p.getTotalLength(); p.style.strokeDasharray = String(len); return len; }); });
 
     function positionFor(index, w, mouthY, k) {
@@ -422,6 +427,7 @@
       var end = function () {
         if (root.parentNode) root.parentNode.removeChild(root);
         cur = null;
+        release();
         if (opts.onDone) opts.onDone({ skipped: !!skipped });
       };
       wantNext();
