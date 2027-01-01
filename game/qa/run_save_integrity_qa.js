@@ -465,7 +465,8 @@ async function settleTyped(page) {
   throw new Error('did not settle');
 }
 const ended = (page) => page.evaluate(() => { const g = window.CYOA_GAME, t = g.state.transcript, runs = t[t.length - 1].runs.map((r) => r.text.trim()).filter(Boolean);
-  return { node: g.state.node, cards: g.ui.cards.map((c) => c.text), popup: g.endPresentation.isOpen(), missing: g.endPresentation.missing(), last: runs[runs.length - 1], banner: !!document.querySelector('#draftStamp, .draft-stamp, [data-draft]') }; });
+  return { node: g.state.node, cards: g.ui.cards.map((c) => c.text), popup: g.endPresentation.isOpen(), missing: g.endPresentation.missing(), last: runs[runs.length - 1], banner: ((n) => !!n && n.getBoundingClientRect().height > 0)(document.getElementById('draftStamp')) }; });
+const STAMPED = require('./expected_channel.js').expected() === 'preview'; // docs/135: the draft banner is on show in a preview, and never in an approved build
 const LAST = { ch9_ending_private: 'Nobody applauds.', ch9_ending_frustrated: 'You no longer have a place of employment.' };
 for (const e of ENDINGS) for (const typed of [false, true]) add('survivor-' + e.node + (typed ? '-typed' : '-skipped'), async (x) => {
   const S = START[e.id]; await x.seed({ [KEY]: S.save, 'cyoa-settings': typed ? PRINTER : FAST }); x.srv.faults = BOTH();
@@ -475,8 +476,8 @@ for (const e of ENDINGS) for (const typed of [false, true]) add('survivor-' + e.
   if (typed) await settleTyped(page); else await settle(page);
   const v = await ended(page), ms = Date.now() - t0;
   x.note({ ending: e.node, typed, msToItsCard: ms });
-  x.check('surviving ending ' + e.node + (typed ? ', nothing skipped' : ', typing skipped') + ', with the popups\' files missing: only BEGIN AGAIN, no popup, the draft banner, its last line as approved' + (e.node === 'ch9_ending_private' ? ', after its six seconds' : ''),
-    v.missing && v.banner && v.node === e.node && same(v.cards, ['BEGIN AGAIN']) && !v.popup && v.last === LAST[e.node] && (e.node !== 'ch9_ending_private' || ms >= 6000), v);
+  x.check('surviving ending ' + e.node + (typed ? ', nothing skipped' : ', typing skipped') + ', with the popups\' files missing: only BEGIN AGAIN, no popup, ' + (STAMPED ? 'the draft banner' : 'no draft banner') + ', its last line as approved' + (e.node === 'ch9_ending_private' ? ', after its six seconds' : ''),
+    v.missing && v.banner === STAMPED && v.node === e.node && same(v.cards, ['BEGIN AGAIN']) && !v.popup && v.last === LAST[e.node] && (e.node !== 'ch9_ending_private' || ms >= 6000), v);
   x.check('no recovery warning there, on show or waiting, then or in the three seconds after', await quiet(page, 3000));
   await x.synced(page); const done = (await x.disk())[KEY];
   await go(page, x.site);

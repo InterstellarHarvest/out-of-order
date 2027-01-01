@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Browser QA for imported stories (docs/84 section 7), Chromium and Firefox.
 //   NODE_PATH="$(npm root -g)" node game/qa/run_story_qa.js
+//   ... run_story_qa.js --channel    only the build channel: the real page, then the fixtures (docs/135). Writes nothing.
 // The game page is the real game/index.html. Where a case needs different content (a rewritten
 // line, the two-chapter fixture, a later content revision), the build is made in Node from an
 // edited COPY of the storyboard JSON (tools/story-import) and served in place of
@@ -16,13 +17,16 @@ const { createRequire } = require('module');
 const ROOT = path.resolve(__dirname, '../..');
 const { build } = require(path.join(ROOT, 'tools/story-import/import.js'));
 const Rules = require(path.join(ROOT, 'game/js/rules.js'));
+const CH = require('./expected_channel.js'), CHANNEL = CH.expected(); // what the real game must be (docs/135)
+const ONLY = process.argv.slice(2).join(' ');
+if (ONLY && ONLY !== '--channel') { console.log('usage: run_story_qa.js [--channel]'); process.exit(2); }
 let playwright;
 try { playwright = createRequire(__filename)('playwright'); } catch (e) {
   console.log('Playwright is not installed here: run with NODE_PATH="$(npm root -g)"');
   process.exit(2);
 }
 const SHOTS = path.join(__dirname, 'story_screenshots');
-fs.mkdirSync(SHOTS, { recursive: true });
+if (!ONLY) fs.mkdirSync(SHOTS, { recursive: true });
 const FIXTURE = path.join(__dirname, 'fixtures/story-import');
 const ACTION_INK = [142, 44, 31];
 
@@ -49,8 +53,8 @@ function variant(from, rel, fn, mode) {
 }
 const PROLOGUE = 'chapters/prologue-00.draft.json';
 const NEW_LINE = 'Good morning! This line was rewritten in the storyboard JSON.';
-const BASE = build();
-const REWRITE = variant(path.join(ROOT, 'story'), PROLOGUE, (j) => { j.nodes.drone_intercepts.text[1] = NEW_LINE; });
+const BASE = ONLY ? null : build(); // the whole story, walked: minutes
+const REWRITE = ONLY ? null : variant(path.join(ROOT, 'story'), PROLOGUE, (j) => { j.nodes.drone_intercepts.text[1] = NEW_LINE; });
 const FIX = variant(FIXTURE);
 const LONG = ['You are in a grey hall. The ceiling is low and the light is the colour of weak tea. A panel is set into the wall.',
   'The floor has been polished so often that it reflects the light fittings, the panel and the counter, all slightly bent.',
@@ -75,6 +79,11 @@ const LONG_FOCUS = ['A small steel panel with one loose screw. The paint around 
 const FIX_FOCUS_LONG = variant(FIXTURE, 'chapters/fx-one.json', (j) => { j.nodes.panel.text = LONG_FOCUS; });
 // The same fixture as an approved build of approved chapters: no draft stamp.
 const FIX_APPROVED = variant(FIXTURE, 'storyboard-manifest.json', (j) => { j.chapters.forEach((c) => { c.status = 'approved'; }); }, 'approved');
+// Its other channels and statuses (docs/135). MIXED is no build the importer makes: the runtime's own second safeguard.
+const statuses = (...s) => (j) => { j.chapters.forEach((c, i) => { c.status = s[i]; }); };
+const FIX_READY = variant(FIXTURE, 'storyboard-manifest.json', statuses('approved', 'approved'));
+const MIXED = { text: FIX_APPROVED.text.replace(/("id": "fx-one",\s+"title": "Fixture one",\s+"status": )"approved"/, '$1"draft"') };
+if (MIXED.text === FIX_APPROVED.text) throw new Error('the mixed fixture was not made');
 const TO_YARD = ['examine_panel', 'take_card', 'stop_examining', 'leave_hall'];
 
 // A save made in Node by playing a route on a build (so a test can start deep in the story).
@@ -162,6 +171,49 @@ const cardInks = (page, index) => page.evaluate((i) => {
   return Object.keys(out);
 }, index);
 
+// The real page: what it loaded and shows is what expected-channel.json requires, and would not pass as the other channel.
+async function realChannel(b, page, where, meta) {
+  const v = await page.evaluate(CH.look), other = CH.CHANNELS.find((c) => c !== CHANNEL), p = CH.pageProblems(CHANNEL, v);
+  check(b, 'build channel, ' + where + ': the real game loaded and shows a ' + CHANNEL + ' build (channel, statuses, stamp, window title)', p.length === 0 && v.build.contentHash === meta.contentHash && v.build.version === meta.version, [p, v]);
+  check(b, 'build channel, ' + where + ': the same page would fail as ' + other, CH.pageProblems(other, v).length > 0);
+}
+// Every combination of channel and status, on the fixture, whatever the real game is (docs/135).
+async function channels(b, context, url) {
+  let errorsAll = [];
+  for (const [kind, name, content] of [['preview', 'a preview of draft chapters', FIX], ['preview', 'a preview of approved chapters', FIX_READY], ['approved', 'an approved build', FIX_APPROVED]]) {
+    const { page, errors } = await open(context, url + '?nosave&seed=qa', content), other = CH.CHANNELS.find((c) => c !== kind);
+    await settle(page, false);
+    for (const where of ['fx-one', 'fx-two']) {
+      if (where === 'fx-two') for (const c of TO_YARD) await take(page, c);
+      const v = await page.evaluate(CH.look), p = CH.pageProblems(kind, v);
+      check(b, 'channel matrix: ' + name + ' at ' + where + (kind === 'preview' ? ' is stamped with its chapter, status and build, under the panels, and its window title says draft' : ' shows no stamp, no draft wording and the plain title'), p.length === 0 && v.chapter === where && v.build.contentHash === content.meta.contentHash, [p, v]);
+      check(b, 'channel matrix: ' + name + ' at ' + where + ' fails as ' + other, CH.pageProblems(other, v).length > 0);
+    }
+    if (kind === 'preview') {
+      const before = await info(page), box = await page.locator('#draftStamp').boundingBox();
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+      const after = await info(page);
+      check(b, 'channel matrix: ' + name + ': a click on the stamp does nothing', JSON.stringify(after) === JSON.stringify(before), [before, after]);
+      const hidden = await page.evaluate((look) => { document.getElementById('draftStamp').style.display = 'none'; return new Function('return (' + look + ')()')(); }, String(CH.look));
+      check(b, 'channel matrix: ' + name + ' with its stamp hidden is caught', CH.pageProblems(kind, hidden).includes('no draft stamp is on show'), hidden);
+    } else {
+      const s = await info(page);
+      check(b, 'channel matrix: an approved build plays as usual (narration, its cards, the item taken)', s.phase === 'choosing' && s.cards.length > 0 && !!s.narration && s.inv.includes('fx_card'), s);
+      const shown = await page.evaluate((look) => { const n = document.createElement('div'); n.id = 'draftStamp'; n.textContent = 'DRAFT'; n.style.cssText = 'position:absolute;left:56px;top:58px;width:200px;height:20px'; document.getElementById('stage').appendChild(n); return new Function('return (' + look + ')()')(); }, String(CH.look));
+      check(b, 'channel matrix: an approved build with a stamp on show is caught', CH.pageProblems(kind, shown).includes('a draft stamp is on show'), shown);
+    }
+    errorsAll = errorsAll.concat(errors);
+    await page.close();
+  }
+  const { page, errors } = await open(context, url + '?nosave&seed=qa', MIXED);
+  await settle(page, false);
+  const v = await page.evaluate(CH.look);
+  check(b, 'channel matrix: an approved channel over a draft chapter (no importer makes it) still shows the stamp, naming the draft, and is caught as approved and as preview', v.stamp && v.stamp.shown && v.data.draft === 'true' && /\nFX-ONE: FIXTURE ONE \[DRAFT\] - BUILD /.test(v.stamp.text) && /DRAFT/.test(v.title)
+    && CH.pageProblems('approved', v).some((x) => /chapter fx-one is draft/.test(x)) && CH.pageProblems('preview', v).length > 0, v);
+  await page.close();
+  return errorsAll.concat(errors);
+}
+
 async function suite(name, base) {
   const b = name;
   const browser = await playwright[name].launch();
@@ -169,30 +221,29 @@ async function suite(name, base) {
   const url = base + '/game/index.html';
   const shot = (page, f) => page.screenshot({ path: path.join(SHOTS, name + '_' + f) });
   let errorsAll = [];
+  if (ONLY) {
+    const { page, errors } = await open(context, url + '?new&seed=qa');
+    await settle(page, false);
+    await realChannel(b, page, 'at the start', require('../content/story.generated.js').build);
+    await page.close();
+    errorsAll = errors.concat(await channels(b, context, url));
+    check(b, 'no console errors, page errors or failed requests', errorsAll.length === 0, errorsAll.slice(0, 5));
+    return browser.close();
+  }
 
   // 1. The prologue opens in Narrative B ------------------------------------------------------------
   let { page, errors } = await open(context, url + '?new&seed=qa');
   await settle(page, false);
   let s = await info(page);
-  check(b, 'the game page plays the imported story by default (preview build, content hash on the body)', await page.evaluate((h) => document.body.dataset.story === 'the-acceptable-error'
-    && document.body.dataset.content === h.slice(0, 12) && document.body.dataset.channel === 'preview', BASE.meta.contentHash));
+  check(b, 'the game page plays the imported story by default (the channel expected-channel.json requires, content hash on the body)', await page.evaluate((h) => document.body.dataset.story === 'the-acceptable-error'
+    && document.body.dataset.content === h[0].slice(0, 12) && document.body.dataset.channel === h[1], [BASE.meta.contentHash, CHANNEL]));
   check(b, 'Narrative B: opening node in B, overlay on, dialogue box hidden, portrait aperture empty', s.mode === 'narrative' && s.overlayShown && s.speechHidden && !s.portraitShown, s);
   check(b, 'Narrative B: the narration holds the authored passage (second person, as written)', /The applause lasts exactly six seconds/.test(s.narration) && /head for the restroom\.$/.test(s.narration), s.narration);
   check(b, 'Narrative B: the scene aperture shows the node\'s scene art', s.sceneArt === 'scene:workplace/applause_station', s.sceneArt);
   check(b, 'a continue card is plain (no quotes, dark ink)', s.cards.length === 1 && s.cards[0].kind === 'continue' && s.cards[0].first === 'CONTINUE' && !s.cards[0].ink, s.cards);
   check(b, 'the objective plaque shows the node objective', s.objective === 'FIND THE BATHROOM.');
   await shot(page, '01_narrative_b.png');
-  const stamp = await page.evaluate(() => {
-    const n = document.getElementById('draftStamp');
-    const kids = Array.from(document.getElementById('stage').children);
-    return n && { text: n.dataset.text, shown: n.style.display !== 'none', draft: document.body.dataset.draft, title: document.title,
-      underOverlay: kids.indexOf(n) < kids.indexOf(document.getElementById('overlay')), box: [n.offsetLeft, n.offsetTop, n.offsetWidth, n.offsetHeight] };
-  });
-  check(b, 'draft identification: the default game is stamped DRAFT PLAYABLE PREVIEW, not approved canon, with its chapter and build', stamp && stamp.shown && stamp.draft === 'true'
-    && /^DRAFT PLAYABLE PREVIEW - NOT APPROVED CANON\nPROLOGUE-00: PROLOGUE - THE LAST GOOD DAY \[DRAFT\] - BUILD D88CA197$/.test(stamp.text.replace(BASE.meta.contentHash.slice(0, 8).toUpperCase(), 'D88CA197')), stamp);
-  check(b, 'draft identification: the window title says draft too', stamp && /DRAFT playable preview: Prologue — The Last Good Day/.test(stamp.title) && /not approved canon/.test(stamp.title), stamp && stamp.title);
-  check(b, 'draft stamp: inside the scene window, under NOTES/FILES and the rest of the UI', stamp && stamp.underOverlay && stamp.box[0] >= 40 && stamp.box[1] >= 45
-    && stamp.box[0] + stamp.box[2] <= 1275 && stamp.box[1] + stamp.box[3] <= 400, stamp);
+  await realChannel(b, page, 'at the start', BASE.meta);
 
   // 2. Dialogue -------------------------------------------------------------------------------------
   await take(page, 'head_to_restroom');
@@ -335,8 +386,7 @@ async function suite(name, base) {
     ['flags', 'inventory', 'items', 'checks', 'seed'].filter((k) => !same(k)).concat(after.objective));
   check(b, 'HAND-OFF: NOTES history continues (every Prologue entry kept, the Chapter 1 entry appended)', after.transcript.length > before.transcript.length
     && JSON.stringify(after.transcript.slice(0, before.transcript.length)) === JSON.stringify(before.transcript) && after.transcript[after.transcript.length - 1].chapter === 'chapter-01');
-  const stamp1 = await page.evaluate(() => document.getElementById('draftStamp').dataset.text);
-  check(b, 'HAND-OFF: the existing draft stamp now names Chapter 1 as a draft', /\nCHAPTER-01: CHAPTER 1 - HOUSE OF TOMORROW \[DRAFT\] - BUILD /.test(stamp1), stamp1);
+  await realChannel(b, page, 'HAND-OFF: in Chapter 1', BASE.meta);
   await shot(page, '10b_handoff_chapter_01.png');
   // The autosave spans chapters: a reload resumes in Chapter 1 with the Prologue's state. The only other record is the
   // backup of the earlier playthrough this one's ?new replaced (docs/120: ?new keeps it, as the menu's NEW GAME does).
@@ -637,12 +687,7 @@ async function suite(name, base) {
     && document.title === 'Out of Order'));
   errorsAll = errorsAll.concat(errors);
   await page.close();
-  ({ page, errors } = await open(context, url + '?nosave&seed=qa', FIX_APPROVED));
-  await settle(page, false);
-  check(b, 'an approved build of approved chapters shows no draft stamp (the stamp follows the storyboard, not code)', await page.evaluate(() => document.body.dataset.draft === 'false'
-    && (!document.getElementById('draftStamp') || document.getElementById('draftStamp').style.display === 'none') && !/DRAFT/.test(document.title)));
-  errorsAll = errorsAll.concat(errors);
-  await page.close();
+  errorsAll = errorsAll.concat(await channels(b, context, url));
   ({ page, errors } = await open(context, 'file://' + path.join(ROOT, 'game/index.html') + '?nosave&seed=qa'));
   await take(page, 'head_to_restroom');
   await take(page, 'drone_show_form');
@@ -664,7 +709,8 @@ async function suite(name, base) {
   }
   server.close();
   const passed = results.filter((r) => r.ok).length;
-  fs.writeFileSync(path.join(__dirname, 'story_qa_results.json'), JSON.stringify({ suite: 'story-browser', passed, total: results.length, content: BASE.meta.contentHash, results }, null, 2) + '\n');
-  console.log('story browser QA ' + passed + '/' + results.length + (passed === results.length ? ' passed' : ' FAILED'));
+  if (!ONLY) fs.writeFileSync(path.join(__dirname, 'story_qa_results.json'), JSON.stringify({ suite: 'story-browser', passed, total: results.length, content: BASE.meta.contentHash, requiredChannel: CHANNEL, results }, null, 2) + '\n');
+  console.log('Required build channel: ' + CHANNEL);
+  console.log('story browser QA ' + (ONLY ? '(--channel only) ' : '') + passed + '/' + results.length + (passed === results.length ? ' passed' : ' FAILED'));
   process.exitCode = passed === results.length ? 0 : 1;
 })();
