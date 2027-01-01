@@ -26,6 +26,25 @@ const ROOT_PAGE = `<!doctype html>
 <meta charset="utf-8">
 <title>Out of Order</title>
 <meta name="description" content="You’ve lost your job. You still need the restroom. Find a working toilet in a retro-futuristic city built for your convenience.">
+<link rel="icon" href="game/site/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="game/site/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="game/site/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="game/site/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="game/site/favicon.svg" type="image/svg+xml" sizes="any">
+<meta property="og:title" content="Out of Order">
+<meta property="og:description" content="You’ve lost your job. You still need the restroom. Find a working toilet in a retro-futuristic city built for your convenience.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://interstellarharvest.github.io/out-of-order/">
+<meta property="og:image" content="https://interstellarharvest.github.io/out-of-order/game/site/B-Notice.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A printed notice of discontinuation reads Out of Order. Your position has been discontinued. You still need the restroom. Beside it, a crossed-out toilet.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Out of Order">
+<meta name="twitter:description" content="You’ve lost your job. You still need the restroom. Find a working toilet in a retro-futuristic city built for your convenience.">
+<meta name="twitter:image" content="https://interstellarharvest.github.io/out-of-order/game/site/B-Notice.png">
+<meta name="twitter:image:alt" content="A printed notice of discontinuation reads Out of Order. Your position has been discontinued. You still need the restroom. Beside it, a crossed-out toilet.">
 <meta http-equiv="refresh" content="0; url=game/index.html">
 <link rel="canonical" href="game/index.html">
 <p><a href="game/index.html">Play Out of Order</a></p>
@@ -82,11 +101,19 @@ async function check(dir) {
   ok('no development switches staged: neither the file nor any mention of it on the page', !have.has(DEV) && !/dev-switches/.test(fs.readFileSync(path.join(dir, 'game/index.html'), 'utf8')));
   ok('root page opens the game', have.has('index.html') && have.has('game/index.html'));
 
+  // The browser icon and the sharing card (docs/136): the same on the root page and the game page, every file they name staged.
+  const head = (f) => { const t = fs.readFileSync(path.join(dir, f), 'utf8'); return { title: (/<title>([^<]*)<\/title>/.exec(t) || [])[1], meta: [...t.matchAll(/<meta (?:name|property)="((?:og|twitter):[^"]+|description)" content="([^"]*)">/g)].map((m) => m[1] + '=' + m[2]),
+    icons: [...t.matchAll(/<link rel="icon" href="([^"]+)"/g)].map((m) => path.posix.join(path.posix.dirname(f), m[1])) }; };
+  const rootHead = head('index.html'), gameHead = head('game/index.html');
+  ok('the root page and the game page carry the same title, description, sharing card and icons, and every icon is staged', rootHead.title === 'Out of Order' && rootHead.meta.length === 15 && rootHead.icons.length === 5 && JSON.stringify(rootHead) === JSON.stringify(gameHead) && rootHead.icons.every((f) => have.has(f)), [rootHead, gameHead]);
+  const shared = (rootHead.meta.find((m) => m.startsWith('og:image=')) || '').slice(9).replace('https://interstellarharvest.github.io/out-of-order/', ''), card = have.has(shared) ? fs.readFileSync(path.join(dir, shared)) : Buffer.alloc(24);
+  ok('the sharing image is staged at the address the pages give, 1200x630', card.readUInt32BE(16) === 1200 && card.readUInt32BE(20) === 630, shared);
+
   // 2. Browser: serve the site under a sub-path, as Pages does, and boot it.
   let chromium;
   try { ({ chromium } = require('playwright')); } catch (e) { ok('Playwright available', false, e.message); return finish(fails); }
   const BASE = '/out-of-order';
-  const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png' };
+  const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.ico': 'image/x-icon', '.svg': 'image/svg+xml' };
   const server = http.createServer((req, res) => {
     const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (!p.startsWith(BASE + '/')) return res.writeHead(404).end();
