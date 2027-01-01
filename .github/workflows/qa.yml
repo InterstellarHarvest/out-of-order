@@ -4,9 +4,9 @@
 #             run at the same time (game issue #43).
 #   content   Node only, ~5 min: the storyboard import (built + compared with the committed file), the
 #             storyboard sync, the glyph ink table, the rules, both route validators, the chapter art and
-#             route validators and the static asset checks. The story-import acceptance suite (~15-19 min)
-#             runs only when the change can affect the importer (tools/ci/changed-scope.js) and on manual
-#             chromium/full runs.
+#             route validators and the static asset checks. The story-import acceptance suite (the longest by far,
+#             about two hours hosted with the whole approved story, docs/138) runs last, and only when the change
+#             can affect the importer (tools/ci/changed-scope.js) and on manual chromium/full runs.
 #   browsers  Playwright, headless Linux: every browser suite, split into parallel shards (game issue #43,
 #             docs/105 section 6): each shard runs a few suites in ONE browser on its own runner (the layout lab
 #             runs with every selected browser in one shard, to compare them). AUTOMATIC on non-draft PRs affecting
@@ -101,7 +101,7 @@ jobs:
     # Draft PRs run nothing (docs/100 section 9, docs/105).
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
-    # The story-import acceptance suite re-walks every reachable state per case (~15-19 min); it runs when
+    # The story-import acceptance suite re-walks every reachable state per case; it runs when
     # the change can affect the importer (tools/ci/changed-scope.js) and on every manual chromium/full run.
     # docs/114: Chapter 6's witness walk adds ~30 s to each of its ~54 builds (~33 min locally; the whole job ~36 min on
     # the development Mac, likely slower on a hosted runner), so the limit moves 45 -> 75 minutes. No check is skipped or weakened.
@@ -116,7 +116,9 @@ jobs:
     # and the whole job ~45 min, with every output byte-identical, so the limit returns to 75 minutes. No check is
     # skipped or weakened.
     # docs/134: 61 minutes on a hosted runner on 2026-12-30, and three validators more since: 75 -> 90. No check changes.
-    timeout-minutes: 90
+    # docs/138: the approved story has twice the reachable states (179,540 -> 357,945), so the story import takes about twice as
+    # long (it was ~54 minutes hosted): 90 -> 150, for an estimated 120-130. No check is skipped or weakened.
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:
@@ -148,9 +150,6 @@ jobs:
         run: node game/qa/validate_route.js --v2
       - name: Rules (story engine, fixtures, mutants)
         run: node game/qa/validate_story.js
-      - name: Story import acceptance (incl. Focus A, dice checks, content independence)
-        if: (github.event_name != 'workflow_dispatch' && needs.scope.outputs.story_import == 'true') || (github.event_name == 'workflow_dispatch' && inputs.scope != 'quick')
-        run: node game/qa/validate_story_import.js
       - name: Biology Park routes (engine; every Chapter 2 node and check outcome, gating, antidotes)
         run: node game/qa/validate_ch02_routes.js
       - name: Chapter 1 production art (29-image provenance, registry, state-dependent art on real routes)
@@ -193,6 +192,10 @@ jobs:
         run: node game/qa/validate_final_release.js
       - name: CI artifact policy (upload paths match the artifact index; retention and conditions, docs/100)
         run: node tools/ci/check-qa-artifacts.js
+      # Last of the checks since docs/138: by far the longest, so that no limit it meets can keep the others from running.
+      - name: Story import acceptance (incl. Focus A, dice checks, content independence)
+        if: (github.event_name != 'workflow_dispatch' && needs.scope.outputs.story_import == 'true') || (github.event_name == 'workflow_dispatch' && inputs.scope != 'quick')
+        run: node game/qa/validate_story_import.js
       - name: Results
         if: always()
         continue-on-error: true

@@ -40,6 +40,7 @@ const START = Object.fromEntries(RS.starts.map((s) => [s.id, s]));
 const N8 = require(path.join(ROOT, 'game/content/story.generated.js')).story.chapters['chapter-08'].nodes;
 const Rules = require('../js/rules.js');
 const { story } = require('../content/story.generated.js');
+const Strip = require('./inventory_strip.js'); // docs/138
 const CH = 'chapter-08', C8 = story.chapters[CH], N = C8.nodes;
 const PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/neighborhood.provenance.json'), 'utf8'));
 const COND = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/neighborhood.conditional-art.json'), 'utf8'));
@@ -209,6 +210,7 @@ const server = http.createServer((req, res) => {
     const reveal = async (page, item) => {
       for (const dir of ['#inv-right', '#inv-left']) for (let k = 0; k < 24; k++) {
         const s = await strip(page); if (s.some((x) => x.item === item)) return s;
+        if (await Strip.ended(page, dir)) break; // nothing further this way: turn back
         await page.click(dir); await page.waitForFunction(() => !window.CYOA_GAME.inventoryBusy(performance.now()), null, { timeout: 10000 });
       }
       return strip(page);

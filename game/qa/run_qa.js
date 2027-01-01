@@ -13,6 +13,7 @@ const http = require('http');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const playwright = require('playwright');
+const Strip = require('./inventory_strip.js'); // docs/138: working arrows are clicked, an arrow at its end is pressed
 const Moments = require('./timing_moments.js'); // docs/125: hold a real animation part-way while the test acts
 
 const ROOT = path.resolve(__dirname, '../..');
@@ -819,6 +820,62 @@ async function arrivalChecks(page, c, before, opts = {}) {
   c('a single choice still arrives as a card', (await game(page, () => window.CYOA_GAME.ui.cards.length)) === 1);
 }
 
+// The X from the keyboard (docs/138, FR89). The approved mark for the keyboard's place (docs/129) may show on it, and nothing else
+// may change while the key is held. Called with the key's tag open by the mouse; leaves it closed.
+async function closeByKeyboardChecks(page, c) {
+  const X = { x: CLOSE_RECT[0], y: CLOSE_RECT[1], width: 44, height: 44 }, W = { x: INSPECT_RECT[0], y: INSPECT_RECT[1], width: INSPECT_RECT[2], height: INSPECT_RECT[3] };
+  const MARK = 6; // the mark's whole width, along the button's edge (game.css)
+  const at = () => game(page, () => { const G = window.CYOA_GAME, S = G.state; return JSON.stringify([S.node, S.transcript.length, S.inventory, S.flags, G.flow.phase, G.ui.cards.map((k) => k.id), G.ui.inv.start]); });
+  const isOpen = () => game(page, () => !!window.CYOA_GAME.ui.inspector);
+  const focus = () => page.evaluate(() => { const e = document.activeElement; return e.id || e.dataset.item || (e.matches('.choice') ? 'card ' + e.dataset.index : ''); });
+  const marked = () => page.evaluate(() => getComputedStyle(document.getElementById('inspectClose'), '::after').boxShadow !== 'none');
+  const look = async () => ({ x: decodePng(await page.screenshot({ clip: X })), all: decodePng(await page.screenshot({ clip: W })), mark: await marked() });
+  // Pixels that differ: in the X's middle, in the mark's own edge, and in the rest of the item's window.
+  const diff = (a, b) => {
+    const n = { middle: 0, edge: 0, around: 0 };
+    for (let y = 0; y < W.height; y++) for (let x = 0; x < W.width; x++) {
+      if (sameRgb(pxAt(a.all, x, y), pxAt(b.all, x, y))) continue;
+      const i = x - (X.x - W.x), j = y - (X.y - W.y);
+      if (i < 0 || j < 0 || i >= 44 || j >= 44) n.around++;
+      else if (Math.min(i, j, 43 - i, 43 - j) < MARK) n.edge++;
+      else n.middle++;
+    }
+    return n;
+  };
+  await game(page, () => { const F = window.CYOA_GAME.flow, real = F.closeInspector; window.__closes = 0; window.__closeWas = real; F.closeInspector = function () { window.__closes++; return real.apply(this, arguments); }; });
+  const press = async (key) => {
+    const was = await at(), idle = await look();
+    await page.keyboard.down(key);
+    const held = await look(), open = await isOpen(), same = (await at()) === was, early = await game(page, () => window.__closes);
+    await page.keyboard.up(key);
+    const r = { idle, held, d: diff(idle, held), open, same, early, closes: await game(page, () => window.__closes), closed: !(await isOpen()), after: (await at()) === was, focus: await focus() };
+    await game(page, () => { window.__closes = 0; });
+    return r;
+  };
+  const sure = (r) => r.open && r.same && r.early === 0 && r.closes === 1 && r.closed && r.after && r.focus === 'card 0'; // the reception gives the focus back to its choices (js/flow.js)
+  const brief = (r) => ({ marks: [r.idle.mark, r.held.mark], d: r.d, open: r.open, same: r.same, early: r.early, closes: r.closes, closed: r.closed, after: r.after, focus: r.focus });
+
+  // Opened by the mouse, then a key: a browser may show the mark from that key on (Chromium), or not (Firefox).
+  await page.focus('#inspectClose');
+  const mouse = await press('Enter');
+  // Opened by the keyboard: the mark is there before the key, in every browser.
+  const keys = {};
+  for (const key of ['Enter', 'Space']) {
+    await page.focus('#invWindow .slot[data-item="wc_key"]');
+    await page.keyboard.press('Enter');
+    for (let i = 0; i < 40 && (await focus()) !== 'inspectClose'; i++) await page.keyboard.press('Tab');
+    keys[key] = await press(key);
+  }
+  await game(page, () => { window.CYOA_GAME.flow.closeInspector = window.__closeWas; delete window.__closes; delete window.__closeWas; });
+  const none = (d) => d.middle + d.edge + d.around === 0, full = keys.Enter.idle;
+  const toMark = diff(mouse.idle, full);
+  c('the keyboard\'s mark on the X is its thin edge only: no pixel of the X itself or of the item\'s window changes', full.mark && !mouse.idle.mark && toMark.edge > 400 && toMark.middle === 0 && toMark.around === 0, toMark);
+  c('the X works from the keyboard after the mouse: while Enter is held nothing changes but that mark, and release closes the item once, back on the choices', sure(mouse)
+    && none(diff(mouse.held, mouse.held.mark ? full : mouse.idle)), brief(mouse));
+  c('reached by the keyboard, the X is marked and nothing at all changes while Enter or Space is held; release closes the item once, back on the choices',
+    Object.values(keys).every((r) => sure(r) && r.idle.mark && r.held.mark && none(r.d)), { Enter: brief(keys.Enter), Space: brief(keys.Space) });
+}
+
 // Once the cards have arrived a real click takes the card, once: a double click sends one line.
 async function genuineClickChecks(page, c) {
   const at = () => game(page, () => { const S = window.CYOA_GAME.state; return { node: S.node, phase: document.body.dataset.phase, you: S.transcript.filter((t) => t.who === 'player').length, keys: S.inventory.length }; });
@@ -1373,12 +1430,7 @@ async function suite(name, base, requests) {
   }
   c('a press and release inside the X closes the inspector', !(await game(page, () => window.CYOA_GAME.ui.inspector)));
   await page.click('#invWindow .slot[data-item="wc_key"]');
-  await page.focus('#inspectClose');
-  const kIdle = await page.screenshot({ clip: { x: CLOSE_RECT[0], y: CLOSE_RECT[1], width: 44, height: 44 } });
-  await page.keyboard.down('Enter');
-  const kDown = (await page.screenshot({ clip: { x: CLOSE_RECT[0], y: CLOSE_RECT[1], width: 44, height: 44 } })).equals(kIdle) + ',' + (await game(page, () => !!window.CYOA_GAME.ui.inspector));
-  await page.keyboard.up('Enter');
-  c('the X works from the keyboard: Enter changes nothing on screen while held and closes on release', kDown === 'true,true' && !(await game(page, () => window.CYOA_GAME.ui.inspector)), kDown);
+  await closeByKeyboardChecks(page, c);
   const isOpen = () => game(page, () => !!window.CYOA_GAME.ui.inspector);
   await page.click('#invWindow .slot[data-item="wc_key"]');
   const open1 = await isOpen();
@@ -1417,6 +1469,22 @@ async function suite(name, base, requests) {
     })();
   }));
   c('an unclicked slip dismisses itself after about 3.6 s', timed.shown && timed.ms >= 3500 && timed.ms < 4500, timed);
+
+  // The overlay's three layers, exactly (docs/63, docs/128): the panel image, above it the canvas that draws the text, and
+  // the same text as real text for assistive technology, which is never drawn. Nothing else, and nothing to press.
+  async function overlayLayers(label) {
+    const g = await page.evaluate(() => {
+      const o = document.getElementById('overlay'), cv = document.getElementById('overlayCanvas'), said = o.lastElementChild, s = getComputedStyle(said), r = said.getBoundingClientRect();
+      const a = o.getBoundingClientRect(), flat = (t) => t.replace(/\s+/g, '');
+      return { kids: Array.from(o.children).map((k) => k.tagName + '#' + k.id + '.' + (k.tagName === 'DIV' ? k.className : '')), drawnHidden: cv.getAttribute('aria-hidden'),
+        unseen: [s.position, s.overflow, s.clip, s.width, s.height].join(' '), small: r.width <= 1 && r.height <= 1, silenced: !!said.closest('[aria-hidden=true], [inert]') || s.display === 'none' || s.visibility !== 'visible',
+        words: flat(said.textContent), drawn: flat(cv.dataset.text), paras: Array.from(said.children).every((p) => p.tagName === 'P' && p.textContent.trim()),
+        controls: o.querySelectorAll('a, button, input, select, textarea, [tabindex], [contenteditable]').length, onTop: document.elementFromPoint(a.x + a.width / 2, a.y + a.height / 2).id };
+    });
+    c(label + ' = img#overlayPanel, above it canvas#overlayCanvas, and one unseen text layer; nothing else', g.kids.join() === 'IMG#overlayPanel.,CANVAS#overlayCanvas.,DIV#.visually-hidden' && g.onTop === 'overlayCanvas' && g.controls === 0, g);
+    c(label + ': the unseen layer says, as real text, exactly what the canvas draws, and is never visible', g.words.length > 20 && g.words === g.drawn && g.paras && g.drawnHidden === 'true' && !g.silenced
+      && g.small && /^absolute hidden rect\(0(px)?, 0(px)?, 0(px)?, 0(px)?\) 1px 1px$/.test(g.unseen), g);
+  }
 
   // Pixels: where the text canvas is empty and the shell is clear, the screen is the overlay's own
   // panel file, 1:1 (NOTES: notes_panel_v2.png since Round 2, FILES: files_panel.png).
@@ -1464,6 +1532,7 @@ async function suite(name, base, requests) {
   c('the transcript opens at its latest lines', (await page.$eval('#overlay canvas', (c2) => c2.dataset.scroll)) === String(notesMax), { notesMax });
   c('the transcript is long enough here to scroll (proof 00g is genuinely scrolled)', notesMax > 0, { notesMax });
   await shot(page, '00g_notes_scrolled_to_latest.png');
+  await overlayLayers('NOTES');
   {
     // Structure: the production panel image at 1x under a transparent text-only canvas.
     const g = await page.evaluate(() => {
@@ -1475,7 +1544,6 @@ async function suite(name, base, requests) {
         cvSize: [cv.width, cv.height], st: [s.transform, s.imageRendering, s.opacity, s.filter, s.transitionDuration], anc, title: cv.dataset.title };
     });
     const S = measured.sceneAperture.rect;
-    c('NOTES/FILES overlay = img#overlayPanel under canvas#overlayCanvas (text only)', g.kids.join() === 'IMG#overlayPanel,CANVAS#overlayCanvas', g.kids);
     c('panel: 1255x822 natural, displayed 1:1 at the scene-aperture origin, no transform/filter/opacity/transition, smoothing off',
       g.natural.join() === '1255,822' && JSON.stringify(g.imgBox) === JSON.stringify(S) && JSON.stringify(g.cvBox) === JSON.stringify(S) && g.cvSize.join() === '1255,822'
       && g.st[0] === 'none' && /pixelated|crisp-edges/.test(g.st[1]) && g.st[2] === '1' && g.st[3] === 'none' && parseFloat(g.st[4]) === 0 && g.anc.length === 0, g);
@@ -1507,6 +1575,7 @@ async function suite(name, base, requests) {
     && /RETURNED AT 4:52/.test(await page.$eval('#overlay canvas', (c2) => c2.dataset.text)));
   await shot(page, '10_files_case_file.png');
   await shot(page, '00h_files_open.png');
+  await overlayLayers('FILES');
   await panelPixels('FILES', FILES_PANEL, [512, 52, 748, 87, 630, 70]);
   c('the FILES title is YOUR FILES, fixed outside the scrolled body', (await page.$eval('#overlayCanvas', (c2) => c2.dataset.title)) === 'YOUR FILES'
     && /^YOUR FILES\nAPPOINTMENT: EXAMINER/.test(await page.$eval('#overlayCanvas', (c2) => c2.dataset.text)));
@@ -1588,7 +1657,16 @@ async function suite(name, base, requests) {
   await page.click('#inv-left');
   await page.waitForTimeout(400);
   c('the left arrow steps back one item', (await game(page, () => window.CYOA_GAME.ui.inv.start)) === 0);
-  for (let i = 0; i < 10; i++) await page.click('#inv-right');
+  {
+    const right = await Strip.walk(page, 'right'), pastEnd = await Strip.pressAtEnd(page, 'right');
+    c('the right arrow reaches all nine items in three presses, is unavailable only at the end, and a press there moves nothing', right.wrong.length === 0 && right.steps === 3
+      && right.seen.length === 9 && pastEnd.ok, { right, pastEnd });
+    const left = await Strip.walk(page, 'left'), pastStart = await Strip.pressAtEnd(page, 'left');
+    c('the left arrow comes back the same way, and a press at the start moves nothing', left.wrong.length === 0 && left.steps === 3 && pastStart.ok, { left, pastStart });
+  }
+  // Ten quick presses with the mouse, without waiting for the strip: as many as a hurried player makes, seven of them past the end.
+  await page.mouse.move(805, 982);
+  for (let i = 0; i < 10; i++) { await page.mouse.down(); await page.mouse.up(); }
   c('the strip stops at the last item', (await game(page, () => window.CYOA_GAME.ui.inv.start)) === 3);
   await page.waitForTimeout(400);
   await shot(page, '13_inventory_overflow_qa_items.png', { x: 0, y: 900, width: 860, height: 180 });

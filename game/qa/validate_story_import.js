@@ -488,7 +488,9 @@ const ROUTE_TO_RECEPTION = ['head_to_restroom', 'drone_show_form', 'sign_notice'
   // Chapter 7 (docs/116) does the same with control-panel and conversation words: DOM / CSS state words ('open', 'close',
   // 'selected', 'locked', 'ready', 'hold', 'button', 'label', 'notice', 'on', 'off', 'switch'), rule and save keys ('pass',
   // 'read', 'ref', 'save', 'start', 'certain', 'think'), and it reuses five of Chapter 6's. Each is only a card id, as above.
-  const CH7_CHOICE_WORDS = ['button', 'certain', 'close', 'hold', 'label', 'locked', 'notice', 'off', 'on', 'open', 'pass', 'read', 'ready', 'ref', 'save', 'selected', 'start', 'switch', 'think'];
+  // 'lost' too (docs/138): the cards EXAMINE LOST PROPERTY. and WHERE DID SOMEBODY LOSE THAT?; in game/index.html it is the loading notice's
+  // state when a file is gone for good (docs/126), which chooses RELOAD and never anything in the story.
+  const CH7_CHOICE_WORDS = ['button', 'certain', 'close', 'hold', 'label', 'locked', 'lost', 'notice', 'off', 'on', 'open', 'pass', 'read', 'ready', 'ref', 'save', 'selected', 'start', 'switch', 'think'];
   // Chapter 8 (docs/117): 'control' (the bridge's EXAMINE card), a word the popup module uses for its own buttons.
   const CH8_CHOICE_WORDS = ['control'];
   // Chapter 9 (docs/119): 'done' (the service clock's PRESS BATH FINISHED card), a word the main menu and the chapter printer use for

@@ -43,6 +43,7 @@ const RS = require(path.join(ROOT, 'tools/review/review-starts.js')).load();
 const START = Object.fromEntries(RS.starts.map((s) => [s.id, s]));
 const Rules = require('../js/rules.js');
 const { story } = require('../content/story.generated.js');
+const Strip = require('./inventory_strip.js'); // docs/138
 const CH = 'chapter-09', CH8 = 'chapter-08', C9 = story.chapters[CH], N = C9.nodes, N8 = N;
 const PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/home.provenance.json'), 'utf8'));
 const DEATHS = require('../content/death-presentations.generated.js').entries;
@@ -216,6 +217,7 @@ const server = http.createServer((req, res) => {
     const reveal = async (page, item) => {
       for (const dir of ['#inv-right', '#inv-left']) for (let k = 0; k < 24; k++) {
         const s = await strip(page); if (s.some((x) => x.item === item)) return s;
+        if (await Strip.ended(page, dir)) break; // nothing further this way: turn back
         await page.click(dir); await page.waitForFunction(() => !window.CYOA_GAME.inventoryBusy(performance.now()), null, { timeout: 10000 });
       }
       return strip(page);

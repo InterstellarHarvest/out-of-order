@@ -30,6 +30,7 @@ const path = require('path');
 const { createRequire } = require('module');
 const ROOT = path.resolve(__dirname, '../..');
 const C = require('./ch03_routes.js');
+const Strip = require('./inventory_strip.js'); // docs/138: working arrows are clicked, an arrow at its end is pressed
 const Rules = C.Rules;
 const story = require('../content/story.generated.js').story;
 const PROV = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/pavilion_reboot.provenance.json'), 'utf8'));
@@ -307,25 +308,27 @@ async function run(b, base) {
         .map((n) => ({ index: Number(n.dataset.index), item: n.dataset.item })).sort((a, b) => a.index - b.index);
       return { start: G.ui.inv.start, inv: G.state.inventory.slice(), shown, busy: G.inventoryBusy(performance.now()) };
     });
-    const settleStrip = () => page.waitForFunction(() => !window.CYOA_GAME.inventoryBusy(performance.now()), null, { timeout: 10000 });
     await load(page, base, save(C.fullPackEnd(story)));
     await take(page, 'continue_to_chapter_03_end_customs');
     let st = await strip();
     Ck('a real playthrough enters Chapter 3 holding all 9 items (more than the six visible slots; nothing dropped or refused)', JSON.stringify(st.inv) === JSON.stringify(inv9), st.inv);
     Ck('exactly six slots are visible, showing items 1-6 in order; items 7-9 are held but scrolled out of view', st.start === 0 && st.shown.length === 6
       && JSON.stringify(st.shown.map((x) => x.item)) === JSON.stringify(inv9.slice(0, 6)), st.shown);
-    const seenItems = new Set(st.shown.map((x) => x.item));
-    for (let k = 0; k < 6; k++) { await page.click('#inv-right'); await settleStrip(); (await strip()).shown.forEach((x) => seenItems.add(x.item)); }
+    const right = await Strip.walk(page, 'right');
+    Ck('the right arrow works for exactly three presses, one item each, and is announced unavailable only at the end', right.wrong.length === 0 && right.steps === 3, right);
+    const pastEnd = await Strip.pressAtEnd(page, 'right');
+    Ck('pressing the right arrow at the end moves nothing', pastEnd.ok, pastEnd);
     st = await strip();
     Ck('the right arrow scrolls the strip to its end: still six visible, now items 4-9 (the 9th fully reachable)', st.start === 3 && st.shown.length === 6
       && JSON.stringify(st.shown.map((x) => x.item)) === JSON.stringify(inv9.slice(3)), st);
-    Ck('scrolling shows every one of the 9 held items', inv9.every((i) => seenItems.has(i)), [...seenItems]);
+    Ck('scrolling shows every one of the 9 held items', inv9.every((i) => right.seen.includes(i)), right.seen);
     await shot('scrolled_to_ninth');
     await page.click('[data-item="botanical_antidote_customs"]');
     await page.waitForFunction(() => { const G = window.CYOA_GAME; return G.ui.inspector && G.ui.inspector.id === 'botanical_antidote_customs'; }, null, { timeout: 10000 });
     Ck('clicking the 9th item\'s slot opens it in the inspector', true);
     await page.evaluate(() => window.CYOA_GAME.flow.toggleInspect('botanical_antidote_customs'));
-    for (let k = 0; k < 6; k++) { await page.click('#inv-left'); await settleStrip(); }
+    const left = await Strip.walk(page, 'left'), pastStart = await Strip.pressAtEnd(page, 'left');
+    Ck('the left arrow goes back one item a press, and pressing it at the start moves nothing', left.wrong.length === 0 && left.steps === 3 && pastStart.ok, { left, pastStart });
     st = await strip();
     Ck('the left arrow returns to items 1-6', st.start === 0 && JSON.stringify(st.shown.map((x) => x.item)) === JSON.stringify(inv9.slice(0, 6)), st);
     await page.reload();
