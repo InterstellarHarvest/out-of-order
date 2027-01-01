@@ -1,4 +1,4 @@
 {
   "about": "Set by hand, never generated (docs/135). The build channel this checkout is required to have: preview (development and review) or approved (a release candidate, only when Nate authorizes the promotion). QA compares the real game with it; nothing copies it from the game.",
-  "channel": "preview"
+  "channel": "approved"
 }
